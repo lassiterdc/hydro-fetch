@@ -13,7 +13,7 @@
 | Source commit | `1fba5826d024cf10ffb5d31ebd268b2900c48651` (`1fba582`) |
 | Source branch | `main` |
 | Absorbed on | 2026-08-17 |
-| Absorbed by | hydro-fetch's project-level design work, at the developer's request |
+| Absorbed by | hydro-fetch's project-level design work |
 
 **The source repository was NOT modified by this absorption.** No file there was edited, deleted, staged, or committed. Its working tree was verified unchanged immediately after the copy. Removing this code from `multidriver-swg` is a separate pass the developer performs; **do not assume it has happened**, and check the tree rather than this sentence.
 
@@ -208,7 +208,7 @@ This section is hydro-fetch's record of every unit of the four files in § 2 tha
 
 | Field | Value |
 |---|---|
-| Decision | The developer decided that these four files move to hydro-fetch, three whole and one in part as § 2 states (§ 1, "Absorbed on") |
+| Decision | These four files move to hydro-fetch, three whole and one in part as § 2 states (§ 1, "Absorbed on") |
 | Decision date | 2026-08-17 |
 | Source repository | `multidriver-swg`, https://github.com/lassiterdc/multidriver-swg |
 | Revision the line ranges refer to | `4f3b50404acc09957946e6cb4d560bce0df76ee6`. The four files are byte-identical there and at the source commit in § 1 (`1fba582`). |
