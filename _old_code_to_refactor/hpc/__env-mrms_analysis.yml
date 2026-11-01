@@ -168,4 +168,4 @@ dependencies:
   - zstd=1.5.2=ha4553b6_0
   - pip:
     - h5py==3.7.0
-prefix: /home/dcl3nd/.conda/envs/mrms_analysis
+

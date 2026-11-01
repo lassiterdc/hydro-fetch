@@ -17,8 +17,8 @@ otherwise. Nothing has been added, renamed, or "improved".
 
 THIS IS NOT A DESIGN. It is a transitional shim whose only job is to make the absorbed
 scripts readable and traceable in isolation. The real path-management layer is a
-refactor deliverable (`01C path management`), and the project-config layer that will
-supersede these constants entirely is the sister projects repo.
+refactor deliverable (path management), and the project-config layer that will
+supersede these constants entirely lives outside this repository.
 
 Source: multidriver-swg @ 1fba5826d024cf10ffb5d31ebd268b2900c48651
         _old_code_to_refactor/_inputs.py
@@ -66,13 +66,13 @@ mm_per_inch = 25.4
 # SCRUBBED. The source value was a hard-coded absolute path into a personal
 # Dropbox folder on a Windows drive letter. It is replaced with an env-var
 # placeholder because hydro-fetch is intended to be a public package and a
-# machine-specific path may not enter a tracked file (roadmap R14).
+# machine-specific path may not enter a tracked file.
 #
 # This single constant is the most instructive artifact in the whole absorption:
 # it is a PROJECT DEFINITION (which gages define the area of interest) trapped
-# inside toolkit code. It is precisely what the sister projects repo exists to
+# inside toolkit code. It is precisely what a project configuration exists to
 # hold, and `_a2` uses it to derive its AOI as a buffered bounding box around
-# these gages -- the exact AOI-derivation rule the roadmap treats as an
+# these gages -- the exact AOI-derivation rule the refactor treats as an
 # architectural parameter.
 dir_hrsd = os.environ.get("HRSD_GAGE_DIR", "{SET_HRSD_GAGE_DIR}/")
 shp_hrsd_gages = dir_hrsd + "rain_gages.shp"

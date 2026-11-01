@@ -16,7 +16,7 @@ dependencies:
   - pytest
   - coverage
   - ipdb
-  # --- added by refactor-plan audit (2026-03-01) ---
+  # --- added 2026-03-01 ---
   # core scientific stack
   - numpy
   - pandas
@@ -41,7 +41,7 @@ dependencies:
   # configuration
   - pydantic>=2
   - pyyaml
-  # workflow orchestration (bioconda; pinned to match snakemake-specialist workspace)
+  # workflow orchestration (bioconda; minimum version pinned)
   - snakemake>=9.15
   # CLI and utilities
   - typer
@@ -49,7 +49,7 @@ dependencies:
   - tenacity
   # visualization
   - matplotlib
-  # --- end refactor-plan additions ---
+  # --- end of the 2026-03-01 additions ---
   - pip:
       - -e .
       # pip-only: not available on conda channels

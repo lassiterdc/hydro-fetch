@@ -8,7 +8,7 @@ Retrieve and process hydrologic datasets including MRMS radar rainfall and AORC 
 pip install hydro-fetch
 ```
 
-> **Note**: PyPI publishing requires one-time setup of [trusted publishers](https://docs.pypi.org/trusted-publishers/) on pypi.org and test.pypi.org. See the [Copier Update Guide](https://github.com/lassiterdc/copier-python-template/blob/main/COPIER_UPDATE_GUIDE.md) for setup instructions.
+> **Note**: PyPI publishing requires one-time setup of [trusted publishers](https://docs.pypi.org/trusted-publishers/) on pypi.org and test.pypi.org.
 
 ## Quick start
 

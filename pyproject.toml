@@ -11,8 +11,8 @@ authors = [
 ]
 requires-python = ">= 3.11"
 readme = "README.md"
-# AGPL-3.0-or-later, the ecosystem's target licence for a member's own source
-# and this project's ruling of 2026-10-28. Supersedes the PolyForm Noncommercial
+# AGPL-3.0-or-later, the licence this project declares since 2026-10-28.
+# It supersedes the PolyForm Noncommercial
 # 1.0.0 declaration this file carried until that date. PEP 639 form: a bare
 # SPDX string, which requires setuptools>=77 and forbids a "License ::" trove
 # classifier. See LICENSE for the full text.

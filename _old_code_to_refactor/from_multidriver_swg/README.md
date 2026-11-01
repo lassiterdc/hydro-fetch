@@ -1,6 +1,6 @@
 # Code absorbed from `multidriver-swg`
 
-**If you are the `multidriver-swg` session, read § 2 first.** It states what is no longer your purview, and § 3 states what still is. The rest of this document is hydro-fetch's own record.
+**If you maintain `multidriver-swg`, read § 2 first.** It states what is no longer your purview, and § 3 states what still is. The rest of this document is hydro-fetch's own record.
 
 ---
 
@@ -13,7 +13,7 @@
 | Source commit | `1fba5826d024cf10ffb5d31ebd268b2900c48651` (`1fba582`) |
 | Source branch | `main` |
 | Absorbed on | 2026-08-17 |
-| Absorbed by | hydro-fetch's project-level design work, on developer directive |
+| Absorbed by | hydro-fetch's project-level design work, at the developer's request |
 
 **The source repository was NOT modified by this absorption.** No file there was edited, deleted, staged, or committed. Its working tree was verified unchanged immediately after the copy. Removing this code from `multidriver-swg` is a separate pass the developer performs; **do not assume it has happened**, and check the tree rather than this sentence.
 
@@ -44,21 +44,21 @@ The unit-by-unit record of what `multidriver-swg` handed over in these four file
 
 ### 2.1 Scope this activates in hydro-fetch
 
-Absorbing `_a_dwnld_and_process_water-level-data.py` **activates the water-level half of hydro-fetch's declared scope.** That scope has always included water level; until this absorption, nothing in the repo did it. Every prior file here is precipitation. This is not a scope expansion beyond what was declared — it is the first code to occupy declared-but-empty scope, and the refactor's system partition has to account for it.
+Absorbing `_a_dwnld_and_process_water-level-data.py` **activates the water-level half of hydro-fetch's declared scope.** That scope has always included water level; until this absorption, nothing in the repo did it. Every prior file here is precipitation. This is not a scope expansion beyond what was declared — it is the first code to occupy declared-but-empty scope, and the refactor has to account for it.
 
 ---
 
 ## 3. Partial absorptions — read these carefully
 
-The developer's instruction was that partial absorptions be made **super explicit**. Two files have boundaries.
+Partial absorptions are stated **explicitly** here. Two files have boundaries.
 
 ### 3.1 `_b_gen_wshed-precip-tseries-from-mrms.py` — the SWMM export is OURS, and that is a decision
 
 The final section (`#%% creating .dat files for swmmm` onward, source lines ~295–331) writes SWMM-format `.dat` rainfall files. A reasonable person could call that the *consumer's* job: hydro-fetch produces rainfall, and formatting it for one particular downstream model is the downstream model's business.
 
-**It was ruled hydro-fetch's on 2026-08-17.** The developer's words: *"i DO think that any formatting and/or pre-processing of rainfall data like watershed wide averages is good. Let's scope in formatting for SWMM. This can be refactored and moved later if needed, but let's do it here."*
+**It was decided on 2026-08-17 that this belongs to hydro-fetch.** Formatting and pre-processing of rainfall data, such as watershed-wide averages, is in scope for hydro-fetch, including formatting for SWMM; it may be refactored and moved later if needed.
 
-**Record this as a decision with stated reversibility, not as an open question.** The distinction matters to you: an undecided seam would mean you should keep thinking about it. A decided-and-reversible one means you should not — it is settled unless and until it is revisited, and the revisiting is hydro-fetch's to initiate.
+**This is a decision with stated reversibility, not an open question.** The distinction matters to you: an undecided seam would mean you should keep thinking about it. A decided-and-reversible one means you should not — it is settled unless and until it is revisited, and the revisiting is hydro-fetch's to initiate.
 
 Nothing in this file is left behind.
 
@@ -150,7 +150,7 @@ gdf = gp.GeoDataFrame(df, geometry=gp.points_from_xy(df.lat, df.lng))
 
 `points_from_xy(x, y)` takes **x first**, and x must be longitude. Passing `lat` as `x` writes the Sewells Point gage shapefile with transposed coordinates — the gage lands in the Indian Ocean. No retained `multidriver-swg` script reads `f_out_a_shp`, which is why this has never bitten anyone, but it sits in the acquisition section hydro-fetch has claimed and it will bite the first person who opens that shapefile.
 
-**Found in review on the `multidriver-swg` side, not by the absorbing agent.** It is recorded here because the original list of three was asserted as complete and was not.
+**Found in review on the `multidriver-swg` side, not during the absorption.** It is recorded here because the original list of three was stated as complete and was not.
 
 ### 5.5 The SWMM export writes `.dat` files for columns that are not gages
 
@@ -192,9 +192,9 @@ Related refactor work: AORC download, point extraction, path management, and GIS
 
 ---
 
-## 7. For the `multidriver-swg` session — the short version
+## 7. For `multidriver-swg` maintainers — the short version
 
-- **Gone from your purview:** AORC S3 download + clip; NOAA CO-OPS water-level/tide/surge **acquisition and characterization**; NCEI station-data loading and QAQC; MRMS→subcatchment watershed rainfall averaging; **and SWMM rainfall formatting** (ruled hydro-fetch's, reversibly).
+- **Gone from your purview:** AORC S3 download + clip; NOAA CO-OPS water-level/tide/surge **acquisition and characterization**; NCEI station-data loading and QAQC; MRMS→subcatchment watershed rainfall averaging; **and SWMM rainfall formatting** (decided to be hydro-fetch's, reversibly).
 - **Still yours:** everything in `_a_dwnld_and_process_water-level-data.py` from `#%% transferred to script b2` onward — surge event selection, thresholds, event summaries and time series. The physical lines exist in our copy for readability; the *scope* did not transfer. Check whether `_b2_event_selection.py` already supersedes them.
 - **Still yours, untouched:** `_b2`–`_b7`, `_d_build_water_level_generator.py`, `__ref_ams_functions.py`, `_inputs.py`, `_utils.py`.
 - **We did not modify your repo.** Verify that yourself rather than taking this line for it.
@@ -208,8 +208,8 @@ This section is hydro-fetch's record of every unit of the four files in § 2 tha
 
 | Field | Value |
 |---|---|
-| Ruling | The developer's ruling that these four files move to hydro-fetch, three whole and one in part as § 2 states (§ 1, "Absorbed on") |
-| Ruling date | 2026-08-17 |
+| Decision | The developer decided that these four files move to hydro-fetch, three whole and one in part as § 2 states (§ 1, "Absorbed on") |
+| Decision date | 2026-08-17 |
 | Source repository | `multidriver-swg`, https://github.com/lassiterdc/multidriver-swg |
 | Revision the line ranges refer to | `4f3b50404acc09957946e6cb4d560bce0df76ee6`. The four files are byte-identical there and at the source commit in § 1 (`1fba582`). |
 | Unit rule | `multidriver-swg`'s extent rule, `tests/correspondence/extent.py` at that revision: every line of a file belongs to exactly one unit, and a unit's key is `{file}:{first}-{last}`, with further `,{first}-{last}` ranges where a unit's lines are not contiguous |
