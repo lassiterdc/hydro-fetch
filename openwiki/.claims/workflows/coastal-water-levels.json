@@ -1,0 +1,106 @@
+{
+  "schemaVersion": 1,
+  "pageVersion": "sha256:894c2a94ea76614f6ded24198ec127c3f35eb1a6cd18fd46076f3d5ddc47ed9d",
+  "claims": [
+    {
+      "id": "claim_e936112f9f5a4dbb8d45dc8aeb06f71f",
+      "statement": "The legacy coastal script hard-codes Sewells Point station 8638610 and a July 1927 start through today, requesting water_level, predictions, hourly_height and high_low using NAVD, English units and local standard time.",
+      "evidence": [
+        {
+          "resource": "repo://_old_code_to_refactor/from_multidriver_swg/_a_dwnld_and_process_water-level-data.py#L48-L121",
+          "version": "repo-lines-v1:sha256:5c7e25eab2cb649dd825a08e0cb801af443bdfc9cb494a831de6daf9c0628c4c:eyJzZWxlY3RlZExpbmVDb3VudCI6NzQsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6Ijg2NDU2MjRhYTk5MTBhNmE0ZGYzMjA2ZTZmN2ZkMjM4MWZjNTc1ODJlMGVkNjA2MTM3YzA5NzE4ZWIwMWJmN2IiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6Ijg2ZDFkMDBjYjNlYjYxYmEyMWRhNDY0Yzg4N2I1MjRhZmU4NGZmYjVjMjk1OWM2OTRhOTMzYmE1NjQ4OWJiYjQiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjJkMDRhMjA1YTdlMGQyYjU5YmU2YzExZTI5ODQ1MTExNjI0NjA2MDZlMWJiZjFkNTQ3YTZhM2JmOWE3MTRhZDYiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjdmMTg0M2M2MWJmZGJhYmI1ZGYxOGE1ODBiMGEzZDhlMTMyNTRiNGRmMzRhMTFjM2U1ODA3NTg4ZDc4ZDY4NTAifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_838bb18843094d6da4629724199dbb3b",
+      "statement": "Annual acquisition attempts a preceding-day cushion and collects non-None product results; per-product exceptions are returned as messages, so the surrounding uncapped retry loop retries escaping exceptions rather than caught product failures and does not ensure complete records.",
+      "evidence": [
+        {
+          "resource": "repo://_old_code_to_refactor/from_multidriver_swg/_a_dwnld_and_process_water-level-data.py#L76-L201",
+          "version": "repo-lines-v1:sha256:202af1c17fc5ac6131513fb0fa7ed66ea0ed9fd8c8c44142f80d90358172b4fd:eyJzZWxlY3RlZExpbmVDb3VudCI6MTI2LCJmaXJzdFNlbGVjdGVkTGluZUhhc2giOiIyMTI3NDZhNTVlNWY0YjMyYTNkYjNmZTM2OTVjZDlmOWVjNjFiOGZhMGNjZjA5MDIyNDk4ZGFmZGQ0YWY1OTU5IiwibGFzdFNlbGVjdGVkTGluZUhhc2giOiI0ZTJjZmVmNmNlYWY0NWI2OWRlOTM0YjBjYzUxN2YwYmI4MTZiZDY1ZjdjYWI2NzViMDcwZDZlOGE5OGFiNDkyIiwicHJlY2VkaW5nQ29udGV4dExpbmVDb3VudCI6MywicHJlY2VkaW5nQ29udGV4dEhhc2giOiI5NDY5YjE4NDQ3ZTZiNmMyNGVlYmQ0MWNlNmE4OWY1ZjQwNjc4NjhkZjVkNTJkM2YyZWUxNDFjNDc5N2I3MmIyIiwiZm9sbG93aW5nQ29udGV4dExpbmVDb3VudCI6MywiZm9sbG93aW5nQ29udGV4dEhhc2giOiIwODQ1ZjBlNTc3NzFlYzFiMTg3ZTY2OGZlYmYyNmQ2YWJhMmZiYWIzOTMyZTY1ZTg3ZDA3MTJkNzk3Mjg5YmFlIn0"
+        }
+      ]
+    },
+    {
+      "id": "claim_fe71cd15610e4077a6d738012ca06a48",
+      "statement": "Processing assumes nonempty product lists, keeps first duplicate timestamps, derives surge from paired valid height and tide values separately for full-resolution and hourly-height products, then converts fixed EST to timezone-naive UTC.",
+      "evidence": [
+        {
+          "resource": "repo://_old_code_to_refactor/from_multidriver_swg/_a_dwnld_and_process_water-level-data.py#L207-L242",
+          "version": "repo-lines-v1:sha256:cc92b55e104fe36ae44585f8d7f10804e12972235ff544fe82074bb48e0fe6a9:eyJzZWxlY3RlZExpbmVDb3VudCI6MzYsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjgzNTlmMTk2MTBhNDUyZTA5N2Q2MWUzMjdkZThmMThlOGQ4OTY0M2E5MzBlZTk1Nzc2MjA0NDQzN2JhNzI1NTIiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6Ijk1MDA0MWM4Mjc2ZmI5YjY0ODViNzZmMjc0NDJmZjRiZWE0ODc3ODE4MGUzMDEyMzEyOGVjNmJiZTk0YjI2ZDYiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImNlM2NmYzgxY2U2NTMyZWI3NzZiOGIzNjM3ODU4OGU3OWQ1MGVhNDQxMDk3OWMwYTI2OWE5NmJjZjNmMDA1NDkiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjJiYzE5NTE2MzU3Y2JlMDM5OTJhZmExNGZhZDMwNTcwNzg3MTI3MGU0YzE1MDc3ZmQ4N2Y4YWQxNjMzYmIyNzkifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_241d3b434e704201a74b144b72fc0263",
+      "statement": "Acquisition writes two surge CSVs, metadata JSON and a shapefile with transposed latitude/longitude geometry, and serializes full-resolution water level rather than surge to tab-separated SWMM date/time/value records without creating output directories in that section.",
+      "evidence": [
+        {
+          "resource": "repo://_old_code_to_refactor/from_multidriver_swg/_a_dwnld_and_process_water-level-data.py#L245-L272",
+          "version": "repo-lines-v1:sha256:28470560ba431f642e29cce862c0aea4615dc98fa27967461108bb0949880584:eyJzZWxlY3RlZExpbmVDb3VudCI6MjgsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjNmZWVkNmY5MTI1MDU4ZjExMzcxNDMzZjFlYThlNDJlOTYxNzM0YzQyMzFiOTRiYWUwNTE2MGJlZWM4NGExN2YiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjEwNDdjN2Q5NzBkM2U4ZmQ0N2MzN2VhYmExNTUzMzVhZGU3NTNlZjQ1M2NiZGFmZTZmYmE4OTU1Y2Y5ZTUzNzYiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImJlNWE1MmI2OWRkOTY2NWVkYzI0NDZmYWMxZWUwNDlkOGE2M2RmYjYzNDg0NzZkYzZjYjBlM2ZlNzkyMjYzNjIiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImVmNTFmNTBkYzQ5OGNiNDRiMTJiYzI2ZGJkZjBiYWY4Yjk3YjIwYTM3NTQ2OWEzYzBjODQzYjdmMDExMTFmOTMifQ"
+        },
+        {
+          "resource": "repo://_old_code_to_refactor/from_multidriver_swg/_paths.py#L89-L96",
+          "version": "repo-lines-v1:sha256:6253af90c6caea6f1d16298874270e172c525176c9cc4d707549d2cfd0bf1997:eyJzZWxlY3RlZExpbmVDb3VudCI6OCwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiYTA1YWMzNmVjZWYwMmVmZTYyMWVhMDZjMWE4ZGY5YTM1OTczYzkyODE4YTNjMjI3OTlkOGRlYzIwODI4ZjBlNiIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiZTE0YjA1Njk3MjYwYzU4MDk2N2VmZWRkYzNjYWVjZDI3MjM2YTljNWQ0MDQ4M2FmYmJiMGVkNDUwMTcxMjYwNiIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiOGU2MWYwYTgxOGY1OTI2ODUxODExNzYzYzFkOGFiNWU1OGY1MmZlOWFmNzRmOTkyMDRmZTJmY2UxMmNlNTcxYiIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiNDEzODVhODgwMzYyY2YwMzA5MDViOTJhYTFjNjRmYmVkNmJiNzdmYWU1OTU2MDM4ZWJlNDk1ZTcyOTBlM2QzZCJ9"
+        }
+      ]
+    },
+    {
+      "id": "claim_b2ac7dbc337d4e308fb6c92852dcd189",
+      "statement": "Absorbed output paths use an environment override or CWD-derived root, place NOAA products under stochastic-rescaling outputs and SWMM water levels under the model time-series tree.",
+      "evidence": [
+        {
+          "resource": "repo://_old_code_to_refactor/from_multidriver_swg/_paths.py#L33-L54",
+          "version": "repo-lines-v1:sha256:fb0e5bf69558d00b4e1128769a7e108615609c2be4716e99c653ba509370b68b:eyJzZWxlY3RlZExpbmVDb3VudCI6MjIsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImJkODY4YmUwZDE1YTRlYzJkMWY0MzQ3ZGIzYjI0OWFhY2YxY2VjYjMwYjAwZTQyYmJhMGY0YjlkODRhZWMzNDkiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQwYjk2YmJmODA0ZDUyMTg3ZGVlNDlhYjZjMjAwYjRhMTIzNzkzOTg2ZjVmMTY0ZDE4M2U3Y2I5ZDBiMGRlZTgiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImI4NGU0YzFjMzhjOTdkOGU4MGNjZTQxZDQ1ZWMyZGM3ZjgyMDk3MDMwNDA2MjdmNzU4NzdlMjFiMTJhMmYzZWUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImUxZmU3NmQzZDM4Y2FjYTg1NWUwMmJkMjNiNmRlZWQzNWZlNDZjNDE5ZjRkMDMxNDkyNTE1ZmI1MjkwM2IyNTEifQ"
+        },
+        {
+          "resource": "repo://_old_code_to_refactor/from_multidriver_swg/_paths.py#L83-L105",
+          "version": "repo-lines-v1:sha256:9f67e345561526945571945ea7fdb4742a211aece7de03592da41c3e05e9f95e:eyJzZWxlY3RlZExpbmVDb3VudCI6MjMsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjgxNWVhYWM2NzcyYWY2NWFjOGYzYmMxMWJjMmQ1N2ZmMWMyMWE1YzJjNDcyNjU1NzQ1Mzk2ZGY4NTNjOTg1ZWMiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjMwNTIyMzdiNWI2MGFmMDE3MzY4NWVkY2YwZWZjYzljY2Q4NGVlYzhlNGY1NjYyMTkyNzkzYTVhODg5YjAxZTgiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjFjMTdlMmM3YTIzMDI4NTYxOGMzMjA1MzQ3MzBmNWUxYmJiMDg4Yjc3MDZmYTM0ZjgxZTA4Yjg2Zjg2MWZiM2MiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjU4MDBlMzliOWYxYjhiY2UyNDUwYzEwOWNkNzc1ZmRmZjJkODA2OTkzY2Y4OGU4MjMxYmZlMjU5NTgxYjY0MmIifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_2614cf2f9296499a85468fadb07d295f",
+      "statement": "Pairwise characterization computes squared differences and an exact-zero fraction that assumes zero exists, while distributional characterization uses Cramer–von Mises and rank-sum tests at alpha 0.05 and interactive unsaved plots.",
+      "evidence": [
+        {
+          "resource": "repo://_old_code_to_refactor/from_multidriver_swg/_a_dwnld_and_process_water-level-data.py#L274-L345",
+          "version": "repo-lines-v1:sha256:e96293be49811204a95de124b9e642d695ec615eb7e30445f898148fdf954cc0:eyJzZWxlY3RlZExpbmVDb3VudCI6NzIsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImE2MDQ3ZWEzNzI0YTczZDQxMWNkMjU5NmQ1MWJiMzc4OGMwODA3MjhkMjYyZjNjZTU0NjlkYTIyZWI5ZjI0YTQiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImEwZDU0YTAyNDYyYjVkZGY5OThlNmI2MGM0MmY1YThlZmEwNmNiOTMxZTA0YTVhMzE2ODdhOTE3ODMyZGUwNjIiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjBmY2EwMzg0OTc4MWVlNDJhNmUyZmYwMDk3OGE4YTAzNDFhOGVhNjIxYzBhYTBhNmQwMzE0Mjc0NmVjMmY4MzIiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImQwN2MyYzk3Mzk3MWE3YjE5YzFkOTdlODE1NmFlZDc1MGZhMjZiOTJjMDI5OWQyMGRmNzg5NDNmODVkODFkYTkifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_ac6edb9dfa19428bbbc520b8ac2c00fc",
+      "statement": "The characterization search advances hourly start dates one year at a time while retaining the full-resolution record, stopping when either test fails to reject on raw surge or daily maxima; it neither requires both tests nor proves distribution equality.",
+      "evidence": [
+        {
+          "resource": "repo://_old_code_to_refactor/from_multidriver_swg/_a_dwnld_and_process_water-level-data.py#L347-L384",
+          "version": "repo-lines-v1:sha256:ebd6a476762b60b9222b418b6d50c228b199d3d8603b29f59e37f799f7bdd57e:eyJzZWxlY3RlZExpbmVDb3VudCI6MzgsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImZjM2M3YmVkOTJjZWZiMTAzNDI1ZDAwOTRkZTI2ZGUxMzNhYzFiOTU3M2M3ZTczMmM1ZTE1NDVlMDBhZmMxYjAiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImZkNzI5MDVhMmQwYjhiM2IyM2I1ODc2NTA0NDc2NmUzY2FjYWNhZjkyOGEyMTVlOTQzOGZiZjFkZmRkZmIwMDMiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjcyY2RjMGUwOGE0N2I3MTI0NGQ2YzIwZGM3NWI4ZmE2YzFlYTQ1MDQ5MzdiYTFlZjg1NTM2ODU2MGQ0MjUyZTMiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImE0OTYzYWM5MGRlZDk5NThhZjY0OWE0N2YxMTk2Nzc1ZjM1NDQ5MmU5MzNjOTQ3OWJmZGQ1NzUxNDU5NGU2ZTIifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_da38b0668dfa480fb138f25e8382f9ef",
+      "statement": "The retained event-selection tail remains multidriver-swg scope and defines surge_event_selection but calls undefined wlevel_event_selection before event exports, so full execution can fail after acquisition products were written.",
+      "evidence": [
+        {
+          "resource": "repo://_old_code_to_refactor/from_multidriver_swg/README.md#L65-L77",
+          "version": "repo-lines-v1:sha256:485399c9261a6f7464ce58af614e7530de4695fe39c3ebe8f98077a7782c98ec:eyJzZWxlY3RlZExpbmVDb3VudCI6MTMsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6Ijg0OWU5MDc1NDgwYmRiNjBiZjliZTEyNzdlYTcwZDc5NWRhMzZkMTQ3ODk3MGQ0ODRlZWQ1NDQ1ZDEzNWE4NGUiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjY4OTdlY2Y5ZjU3OWYxMDcyYTI5NjgyOTM5YTQ3YzY5NTM0YWY4ZjU1NmY4OGFlZmJjZDU2MzQzYWQzMDEzMTAiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6Ijg0ODhjZjE5ZjAyNzYyNWFlZjhhMGVkZTZhMjkyMjYzMzg4ZTAyMGRjYmQyMjkyNTJiN2Y2YTM4OGUwOGNhYTQiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjAwMWYyZWMxNzU5M2MxMDU0ZWI0NjM2N2Q4NDUzZWYyNGExNzNjZTk2YjcxMTdkOTFmOWE2OGQ0NGZlZjhiMDEifQ"
+        },
+        {
+          "resource": "repo://_old_code_to_refactor/from_multidriver_swg/_a_dwnld_and_process_water-level-data.py#L386-L488",
+          "version": "repo-lines-v1:sha256:36f34e2d0b2979d59b09cb2f5b6927699ed72dd2a843b919c73f83e3cbef54a3:eyJzZWxlY3RlZExpbmVDb3VudCI6MTAzLCJmaXJzdFNlbGVjdGVkTGluZUhhc2giOiIwYzM0MjMzMmIyZTFiNGQ5NzI3N2E2NDk0OTBiZWM1NzdjZmQwZDcxN2QyODg3NTEyNmViOWY0YTI2NWY5MTIxIiwibGFzdFNlbGVjdGVkTGluZUhhc2giOiJlZjlmYmEwM2YxZDVhMDYyMWUwYWMzY2ZiNGNiYWQxNTQ5MTZlOGU3NmIxMmI5NTY3YTVlNDY2YjRmN2IyYTBiIiwicHJlY2VkaW5nQ29udGV4dExpbmVDb3VudCI6MywicHJlY2VkaW5nQ29udGV4dEhhc2giOiIzNGZlZTIwZGQ0MTc1YTdlYWE5YWI1MzkxNWEyZmNiZWUwNjU3ZTU3ODRmNmY2YWM0N2U0ZWIwMDI1NGFlZDJmIiwiZm9sbG93aW5nQ29udGV4dExpbmVDb3VudCI6MywiZm9sbG93aW5nQ29udGV4dEhhc2giOiI4N2I3Y2M4N2M4MWYzNzZhNGI3MzJkOTY0ZTkzNWZhYzJjMzYxNWJhYjRkODUxODE5MzQyYWNiZmM1ZTRkYWIzIn0"
+        },
+        {
+          "resource": "repo://_old_code_to_refactor/from_multidriver_swg/_paths.py#L27-L155",
+          "version": "repo-lines-v1:sha256:61d08d924aee88b8b4ecc98c250d153aa0570e507b417b19ab85a2e61138f8aa:eyJzZWxlY3RlZExpbmVDb3VudCI6MTI5LCJmaXJzdFNlbGVjdGVkTGluZUhhc2giOiIzNzI3YWRmZjUyNGUwNjE2MDIyZWFkZDhmNGFmMjFhMDc3OGIyOWZjNGM3N2JkZmVmZDFhZmNlMmNiZjVlNGI3IiwibGFzdFNlbGVjdGVkTGluZUhhc2giOiI2NTdhMjM2MTg2NTY0NTdhNWE3ZGNkMTExMGM1ZTBmMTU2MTQ0MjE5ZmI0ZjBkMzdlY2Q4YzdmZWRiMzgyNWMxIiwicHJlY2VkaW5nQ29udGV4dExpbmVDb3VudCI6MywicHJlY2VkaW5nQ29udGV4dEhhc2giOiI2NGNlNWFiNWIxN2Q2MWQ1M2MyZGQxOTNkMmQ3Mjc2NjNkYWQzZDMyYmIxMzk4MzJiMTg4ZjljYWVkNzdmMjViIiwiZm9sbG93aW5nQ29udGV4dExpbmVDb3VudCI6MCwiZm9sbG93aW5nQ29udGV4dEhhc2giOiJlM2IwYzQ0Mjk4ZmMxYzE0OWFmYmY0Yzg5OTZmYjkyNDI3YWU0MWU0NjQ5YjkzNGNhNDk1OTkxYjc4NTJiODU1In0"
+        }
+      ]
+    }
+  ],
+  "verification": {
+    "by": "openwiki/0.9.0",
+    "at": "2026-11-20T07:39:11.002Z"
+  }
+}

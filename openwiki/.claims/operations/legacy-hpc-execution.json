@@ -1,0 +1,122 @@
+{
+  "schemaVersion": 1,
+  "pageVersion": "sha256:2a4d3ffe88b2e7085614db5dfacea2a2528912c7d30cf0fd18043f4e2b7bb1f9",
+  "claims": [
+    {
+      "id": "claim_d25d5bcdd19f454bba3dd9219104917f",
+      "statement": "Current hydro_fetch uses Python 3.11 with scientific dependencies and editable installation, unlike historical analysis Python 3.8.13 and processing Python 3.10.5 exports; the wrapper instead assumes modules and a Python 3.11 search path.",
+      "evidence": [
+        {
+          "resource": "repo://_old_code_to_refactor/hpc/__env-mrms_analysis.yml#L136-L136",
+          "version": "repo-lines-v1:sha256:229377befc974bf35129f492834f8137f2ddd2d3a5f408aca9802a63ed6d1fb6:eyJzZWxlY3RlZExpbmVDb3VudCI6MSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiMjI5Mzc3YmVmYzk3NGJmMzUxMjlmNDkyODM0ZjgxMzdmMmRkZDJkM2E1ZjQwOGFjYTk4MDJhNjNlZDZkMWZiNiIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiMjI5Mzc3YmVmYzk3NGJmMzUxMjlmNDkyODM0ZjgxMzdmMmRkZDJkM2E1ZjQwOGFjYTk4MDJhNjNlZDZkMWZiNiIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiYWZhMGRiYTQ5MDI5OTJlMWViOTlhYzhjNjkwNzliMTJiM2E3OWMyNDgzMWQxNTE3YjgzNTZlYmZlMGI4NDJhMSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiMzQxNzJlMThhMjE5MWRmNWYxN2Q2Yjk4YTdiMDY1YzBjMDBjY2YxNmMxNzE3YWRmNTVhMmUwNjJkYTA0MjdkMiJ9"
+        },
+        {
+          "resource": "repo://_old_code_to_refactor/hpc/__env-mrms_processing.yml#L82-L85",
+          "version": "repo-lines-v1:sha256:d051b62a12dc21409b7fbb670b7233822b54429c964d2f4dfc94bb10304d3b3f:eyJzZWxlY3RlZExpbmVDb3VudCI6NCwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiZjI0NWNhMDgyOWU5MzA2ZGZkYjhkNjMxMGY4NTY5OTQzMzRmNDBmZmM1OWUzZTk2YmQ0YTk5ZDg0ZTc0N2UxZSIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiMzFjOWY4YmI1MjBkZWQzMjhlOWU3YTU4OTdmYWE1OTcyZWJlYTg3N2IzNWZmYjllNDdkMzAwZTlmODJhNTYxOCIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiZDg1OTMwNzVhY2NmOGQ1OGY0NjU3YjIwZDcyZjNkZWQ5OWEzMjVmYjcxZDhkNTM0YzQ1ZjI0ODllODhlMWQ2MiIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiYjA3MjI0NDA4M2I3MDNjMjE4NGM4MDk2ZTQxMjYzZDg3ZTE0M2JhYjc3OTA1NTAyZDY0NjMxZTk0MTUzYjFlMyJ9"
+        },
+        {
+          "resource": "repo://_old_code_to_refactor/hpc/da2_resampling_to_same_tstep.sh#L18-L31",
+          "version": "repo-lines-v1:sha256:3c9e5cef74a8896651f5d99ed4408fdaa3c192d9ca92a79c0bff2677e42ea677:eyJzZWxlY3RlZExpbmVDb3VudCI6MTQsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImZiYzExZTIwMDRiNWRmZDg1Y2QxZDI3NTFkOTM4ODRjOGE3OTk0Mjk2NDRkNWZmYWY4MzE0ZDdkNGM1YzMxMjQiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjFhYzAxY2RmMWY0NDJkOGI1OTUwZjQ0ZDUxNzM5ODFkN2M3NjNjZDZhNDRmZjljN2U5YmU3MGM2YzM4M2MzMTEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImI4YTYzODRmZDhiZjgyZmIzNmM5YTZhODg4OGI2Mjc1MjU4YTM4OTczMzYxNWJlZWI4NGU3NzYxNjllY2UwNTEiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImU4MTVmOWRlMjc2OTc5ZmY3YTg4MjQ5Yjc2YzQ3NTRhZWI2MDMzYzYxOTQ1YjU3MDBlOWZlYjBiNGUyMGQ3ZDUifQ"
+        },
+        {
+          "resource": "repo://environment.yaml#L7-L56",
+          "version": "repo-lines-v1:sha256:aab0f240de442f7f822d234495390a96ba63b403a04e00a390ef2cfec4c674b3:eyJzZWxlY3RlZExpbmVDb3VudCI6NTAsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjUyYjk1N2ZkOGJlOWQ3NjBhYWJlODVmNTgzZWJjMDUwYTc4NjIzY2FkOWU0OTJhYjVjOWIwMjYyNTM2NWUyMjciLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6Ijg4MDA1MzQyMDMyNzE2NWYzMzEwNmYwNWJkMWI5ZDM4MzQzOTRhMGVmYWIyODk5OTZiYzcwMjJhZWQzOTU3MTQiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjZkZjA2ZTliODA3YTUzMGVmYTljNzE4NGFlYzQ1YWE3MjI5NDk2MWRkZDZiMWUwOWJmZjgxYThlYmY2ZDhjZTUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjowLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_63f461aa277e4c669de1163b85dc31a3",
+      "statement": "HPC associative-array roots, local Windows paths and absorbed environment/CWD-based roots are distinct configuration systems; some full-resolution daily products are scratch-resident while normalized outputs are in project data.",
+      "evidence": [
+        {
+          "resource": "repo://_old_code_to_refactor/from_multidriver_swg/_paths.py#L33-L78",
+          "version": "repo-lines-v1:sha256:603e15078d32e417f249cef6ff6b3fd52c0143c08df492f8e1ec8fb1c02d5a57:eyJzZWxlY3RlZExpbmVDb3VudCI6NDYsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImJkODY4YmUwZDE1YTRlYzJkMWY0MzQ3ZGIzYjI0OWFhY2YxY2VjYjMwYjAwZTQyYmJhMGY0YjlkODRhZWMzNDkiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjBkOTA4MDAzNWQ0YTQ5YzkzZTdjNjNkZjE5Y2JmMTUyNjRiMGY2MTQyNzYyZmE0YWMwNTFkZDFiODRjNzU2ZmQiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImI4NGU0YzFjMzhjOTdkOGU4MGNjZTQxZDQ1ZWMyZGM3ZjgyMDk3MDMwNDA2MjdmNzU4NzdlMjFiMTJhMmYzZWUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImU3MzcxNDM5NjVkYzY5ZjUwMjQ2YWVmZDYyNmQ5ODY1NTU4NmY4NmMwOWU0YWU0YTE2NjAzZmJlODRiNjQ0NTYifQ"
+        },
+        {
+          "resource": "repo://_old_code_to_refactor/hpc/__directories.sh#L14-L78",
+          "version": "repo-lines-v1:sha256:f5a3d38644b9b756d70b9d6cdca1d4864659b8c18cec24c4ad5b688390fc5d9e:eyJzZWxlY3RlZExpbmVDb3VudCI6NjUsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImZlYTQ3MzMwMjRlMTY4NzYyYjgzODhlN2M1ZTcwM2NmYTUwMDE4OGI5MWQ1MGE5NmM5YjE1NjFhMGM5ZDA3ZDAiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImEwNzMxZTMyMzEzYzQ0ODNlNGY1YjhiMWRkMzllNzlkMWUwZjNmYTUzMjM1OGRkZGY2NWUxNWZiNzc5MGNkYzIiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImY4MDc0NTIyNGZjNzQwM2RhOWYwMDBiZjhkMjFiOWMwZjQ1MmExNWVmOTNjMmMwYjM4MzIxNGJjYzU2ZmZjNWQiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjE0YjZhOWQ0ZWQ1N2UxNGZmNTViOWI0ZDMyOTYwOTcxNWY3ZmNhMzY0M2I4MDc5ZjQzOGI4MTc1ZDk1NWY2OTQifQ"
+        },
+        {
+          "resource": "repo://_old_code_to_refactor/local/__filepaths.py#L1-L24",
+          "version": "repo-lines-v1:sha256:8967f2b0e3359d02c44782021b6dcd4f3a2c49e7932a351de701c5375bbd9137:eyJzZWxlY3RlZExpbmVDb3VudCI6MjQsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjdmOGUwYmI2NmIwOWU4ZDcyNGZjMTQxMzI5ZWEyNTRiMGI4MGVhM2E2ZDlmMzM4ZGRhYzAzYjQyMzAxYTE1NmQiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImEyZDFjM2M3Y2I3MmUyMDlhMjZmOWJhNjNmODQyNDZmZWM5ZjVmMDg2ODA2ODM5NjJkYjgwZGE0NWFlZjJjZjkiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjowLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjRjMDQwZGJmOGVhNTMzMzc3ZGYzN2FhYmExOTQ5MDY0Nzc3NWEwNzEwMmYxNGI1ZTY4NjcyMTUzNjBjODIyZjMifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_47164b9ce88048b99b8637230b748bd0",
+      "statement": "The resampling array loops each day index across 2001–2024 using a modulo-four leap-year helper and positional Python arguments rather than structured package configuration.",
+      "evidence": [
+        {
+          "resource": "repo://_old_code_to_refactor/hpc/__utils.sh#L40-L69",
+          "version": "repo-lines-v1:sha256:be27750021ca9af1b906d803e33b092a741ff39f7968c3fe8b6d9eb5a7d42125:eyJzZWxlY3RlZExpbmVDb3VudCI6MzAsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjgxY2NjOThjODFlMTQyYjk0YzJjODIwNzFmNzEwZDU2ODc1YTI4ZDdmYWEwMWJhMTU1NjIxMzdhNTI3ZTY2NjMiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImE4YjdjN2VjNzFlYzZjY2JjN2UzMjIwNTMwNmI1Zjk1NDVjN2Y0OGVhMWYwMWViMWVhOTBjZTQ2ZTIzM2U1MjQiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjA5ZjkzMDgzYzE5NzEyMWI5ODI3MDBiYThhZmFiZDE3MjJjZjFkM2U3NDA0NTA5ZTgwZWZhMjcyNDdmNjJmMDciLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjIxMzY0YjIxMTE2NmMzMzQxZTMzODhhZDhhODdjZjEyYmMxZmQ3ODQ5N2ExN2I2YTBhMjNlNzUyMzA3Nzg5MGQifQ"
+        },
+        {
+          "resource": "repo://_old_code_to_refactor/hpc/_da2_resampling_to_same_tstep.py#L99-L111",
+          "version": "repo-lines-v1:sha256:16ccec0ba8dc6fcbbb2551b6285a869243dcefbe9bba21ab5aad2a39b6e84aee:eyJzZWxlY3RlZExpbmVDb3VudCI6MTMsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjA4ODUyNjRiNzhhYzM4ZjVlMzkyZjM0MjZiYWUxMmFmODU1M2E2MWI1NTQwMzY3OGMyNjEyZGM4NDA4NDkyOTciLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImMwZDlmN2Y3OTc1M2E2N2MwZWY2MjFlOTIwZDNiNzg3NWNiMzA1NjRmZmEzOGQ4N2E4NTcyMzM2OTU0ZDcwMzciLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjRkNmE0NWJhOWEwYTcwYjFiZjFiZjc5MGUwNTdhZWU0ZmM0MTFkODljYjJhZjVjOGRiMWU5OGJkOWZkMTM0MTMiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjM3MTQyODg0Y2ZkYzRkOGNlODQwZDcxN2JmOTY4MjQ5MDUwMjFlZDFhYmYyMDFlMjQxNjU1MjI3ZjViNDk4NDgifQ"
+        },
+        {
+          "resource": "repo://_old_code_to_refactor/hpc/da2_resampling_to_same_tstep.sh#L1-L10",
+          "version": "repo-lines-v1:sha256:c31cda3e2abf8dcffab079badbd42e624afd9fa0abbd46102dfd5ac9bf3cd2ae:eyJzZWxlY3RlZExpbmVDb3VudCI6MTAsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImI4NzVmOTI4NTQ2YWVlNzg1NWNiMWRiOWFmYzhhYjNmMWE4YTM0ZDQzZGU1YmJkNjJmNzA3NmQ3YmE5ZjM5MTciLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImNiMTBmODM5YjdmNGM4OTBkMTIxOWFmYjM4OTFlNTMzYjliYTJhNTYyMDBjZTE1NWNiMWVjMzc2YmIzYjdlOTUiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjowLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6Ijg0YTM0YTVkNGYzNmFmMDdkOTljNDMwYjQzZmMyZTUzMzg2OGVkNzkyYmQ2Mzk5MDJjZTI0NjMwZjI1OWI2ZTMifQ"
+        },
+        {
+          "resource": "repo://_old_code_to_refactor/hpc/da2_resampling_to_same_tstep.sh#L60-L80",
+          "version": "repo-lines-v1:sha256:94dafdc21f5e673e461e420fc856ca01b36055e33f9dbdf500dc5935a1ef9def:eyJzZWxlY3RlZExpbmVDb3VudCI6MjEsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImUyODM2N2U4M2ExMjAwMDkzZGFmZGQ1NDg4NGE0MGU0YTE1YzQyYzM4NWY3ZDQ1M2Y0ZmU2YTU1NTJlYTQyODgiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImE0YzNlZDA0YTk1YTNkYTE0YTlkMjM1YzgzZDg2OGJlZDdjMGY0NWNmN2YzZmFhNzUxZWU4ZjUwNTk4ZDIyMTEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjYxYTc0MTU1MzAxMGZjYzI2M2FiOWI0YmNiZTFiYzk0YTM1NDI2NTYyMTZlMDFjNGYzMGJhNmMwMmM5ZDRjYzQiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjowLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_d03aad4eddd64a229d343f68574618c0",
+      "statement": "The shared log archiver selects one array task using scontrol with fallback index 1 and moves older top-level output files to an archive, suppressing failures; the monitoring script contains only directives and proposed monitoring comments.",
+      "evidence": [
+        {
+          "resource": "repo://_old_code_to_refactor/hpc/__utils.sh#L1-L37",
+          "version": "repo-lines-v1:sha256:b975c13ce2f7db8a3b22b57b14d96395701c483897a46366dba9a8517db3f3b5:eyJzZWxlY3RlZExpbmVDb3VudCI6MzcsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImI4NzVmOTI4NTQ2YWVlNzg1NWNiMWRiOWFmYzhhYjNmMWE4YTM0ZDQzZGU1YmJkNjJmNzA3NmQ3YmE5ZjM5MTciLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQxMmNhMzQ1Y2NmNzViZjljMDgwNmJjZTY5NWJlOGRlODA4Yjc5OTg0MjUxYTdhNTRkMjAyY2Y2MTAxZGQ0NTEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjowLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjQ3ZjgyOTQ3NmJhYzc5YTA4MDhlZjgzNmIyZWE2YjVkNWE2N2NkMTUyN2VmYTAyZGVjMTM5YTY2YjgxNDE2NDYifQ"
+        },
+        {
+          "resource": "repo://_old_code_to_refactor/hpc/_script_output_monitoring.sh#L1-L21",
+          "version": "repo-lines-v1:sha256:d3fa6a1759ee1b4887bc229da2e917aac9a5daedb147e5748ab12689428b358f:eyJzZWxlY3RlZExpbmVDb3VudCI6MjEsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImI4NzVmOTI4NTQ2YWVlNzg1NWNiMWRiOWFmYzhhYjNmMWE4YTM0ZDQzZGU1YmJkNjJmNzA3NmQ3YmE5ZjM5MTciLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjFhY2YwNzMxYjIyYjYxMjMxYWI4NzA2MThlMDdmMjhmNTg3YjRhYmFjNzczNGY4YjVmYzA5ZDU0NjA4ZGQzMDQiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjowLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjowLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_b2b93b63eb164b38bb2074e4d31d475b",
+      "statement": "Resampler restart logic combines performance export status with output-open and coordinate checks, deletes old outputs when rebuilding, and returns success for missing input; its finished message and performance CSV must not be equated with validated scientific completeness.",
+      "evidence": [
+        {
+          "resource": "repo://_old_code_to_refactor/hpc/_da2_resampling_to_same_tstep.py#L114-L201",
+          "version": "repo-lines-v1:sha256:3f824587ea3d24d809d05690dcf71af25053e922b3e567bf01e92bbd91c96cbe:eyJzZWxlY3RlZExpbmVDb3VudCI6ODgsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6Ijc0OTlhNjZkOTQ4Y2U3YTgwYTA0OGEzNjFiMzU5NzU4OWFjYjBlZjM2MzY1ODZhZjAyNTIxMWMzODI4YzkxNTUiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6Ijg5YzFlMTUyYmU0NWEzN2Q4NGI0NWY4YTJmMDAzOWMwMDE2ZmE2Mzk2MTM4ZjQzNWFmN2U4YWNmNzUyOGE4MWIiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjJlZTAwYmM0YzA1ZDA4NDcyNzk4MjFiZWNiZWI2NmZjYWY2ZDk0NDI0NzhhMTE1MDBhOWI4YjZhMjQ5MGRhZWYiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjQ5M2Q2MTYxZDU1NjZmOGJjYjY3NjE5MzA4NWFhYjFkMmU4NGJkYzRmNTQzOTlkOGMzOTg1ODE2YzczYzJhODkifQ"
+        },
+        {
+          "resource": "repo://_old_code_to_refactor/hpc/_da2_resampling_to_same_tstep.py#L803-L817",
+          "version": "repo-lines-v1:sha256:3130505f5645e91585804c635020940f55f1e50e88f8f4a16bb75317884088dd:eyJzZWxlY3RlZExpbmVDb3VudCI6MTUsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQ1YWExZjgyNTlkMTQ5NTc3ZWRlZTMxYjM2MjMyYjc0YjZiYzU2ZTkzMjc0ZDQyMjkzYmY5OTM1NDYwMjZkNDciLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjVlZjAxN2RiMzE0ODQ0NDExNTM5NTBkZjI3Y2ZmODQxMjUxODFlZDhiNTY1MzU1ODU1MmRkZGI3ZmVjZDdmZTEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjMxMDliNmY1ZDQ5OTBmZDcxZDBlNzc4ZjI5NDUxMTA2MmVlOWI0YzE1ZTU4NDgyMjhiMTk0N2YyNTY3YjczZTYiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6Ijk0YjRmODk0OTRmNTNhMmE1YWVkOGY4YzBiYjUzMGQwYzZmY2MyYzA5YmJjMDkwM2M1Njg5MzU3MjY5NjM5OTYifQ"
+        },
+        {
+          "resource": "repo://_old_code_to_refactor/hpc/_da2_resampling_to_same_tstep.py#L843-L862",
+          "version": "repo-lines-v1:sha256:7b07f9307cd488f97ffcc03b967f12f8cf3d69315baf8523cc8874babbe32e60:eyJzZWxlY3RlZExpbmVDb3VudCI6MjAsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImRlZDZiMDIyYjVmZjU5ODYwZGE3ZGIyMjY1ZDQwMzUxMjlmMzI3OGJiNzY5MzYzMGM3ZjAyOWIwNjliN2Y0ZmEiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjVjYzlhMjc3YjJiZDljMjhkYWY5NjUxOTEzZDE5ZGZjY2Y4NTM2Njc4NjExMTMyNDE3YmNmMmE0ZTZhODk1MDQiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImYyZmM1YjVmYzMxNDU2Y2Y2YThmYmQ4ZjNlNTRjNDE3ZmJhNmQwNDYxNTFhNGQ1ZDIxOGNmMWNiZmQ4Yzg3NDkiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjoxLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjE1N2ExMDkzNmQ5ZmYyMjgyYzBiMmVhMWE0OGUwNTI1YzBkYTJlYzJmOTdlZDZhOWUxYjk3M2UzZjY3ZTU0MWYifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_a064f761421746a3913fe055512b937d",
+      "statement": "Legacy cleanup recursively removes wildcard scratch intermediates before and after resampling without a success guard, and separate deletion jobs can erase entire raw roots without downstream validation; the scratch-deletion wrapper also names inconsistent environments.",
+      "evidence": [
+        {
+          "resource": "repo://_old_code_to_refactor/hpc/da2_resampling_to_same_tstep.sh#L74-L78",
+          "version": "repo-lines-v1:sha256:3557ad8201ff9451494bb5be3a252bd2a17c4abd83874ad82f1edf8de7ae608a:eyJzZWxlY3RlZExpbmVDb3VudCI6NSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiZmJlNjI0ZjFmM2U2ZWM5NjdlZTVkYWM0NmIxODA4ZjMwZjY5ZDUzZGU1NTVhODgyZWE2NDc2MjRiNWVjNGE1MSIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiN2RhZmVlMmYyYWI2ZDhmNjU4NWQ1MWZmMDY0NTJiOWNkMDhhZGM0OWQ3MDBkMTliZTMwOWRkNzQ4ZGJhNmE0ZSIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiNGFhNjg1MmY2ZGVlNjc2MjZjOGUzOWU5NzIwZGMzNDc2OTgyYTMzNTVlYjBhNjI5MmM1OTk3MzZkMzMzMjEwZCIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjIsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiM2MxMDNiNmJjMmVlYzI4ZWYxOGU3NGM5YmZlOWYxNmRkM2E1YjI5YTc4OGE1NDVlM2UyYzA3MjUzNDViYzBkYiJ9"
+        },
+        {
+          "resource": "repo://_old_code_to_refactor/hpc/da3_deleting_scratch.sh#L25-L50",
+          "version": "repo-lines-v1:sha256:8f572b297d479882178e1c71dc4fd2b45dfdd1e784e57533b4bab28aa2387ef2:eyJzZWxlY3RlZExpbmVDb3VudCI6MjYsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImI2Y2NhZjE0MWY5YzUyMTliYzMyMTYzNTFkYWUyZTdjNDI5Y2YyOGVkYjJjMGExZGExYTE4Nzg5NGQwZjc0NDciLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImE0YzNlZDA0YTk1YTNkYTE0YTlkMjM1YzgzZDg2OGJlZDdjMGY0NWNmN2YzZmFhNzUxZWU4ZjUwNTk4ZDIyMTEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjExZjExYzA5OTVmMjQ3ZjcyM2E0ZTM3MzM4NTIzZjAxYzY3ZDAxZmIwNGEyOTViOGEyOGU1ZjY4OWNjMTY5YTAiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjowLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUifQ"
+        },
+        {
+          "resource": "repo://_old_code_to_refactor/hpc/g_mrms_delete_raw_data.sh#L12-L28",
+          "version": "repo-lines-v1:sha256:ee6a0af52b208adbc49f6a56b564add28436a55b17233e09c635760aeb625188:eyJzZWxlY3RlZExpbmVDb3VudCI6MTcsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjI0MzUxNjlkMmY2NjIxN2VlNTEyMjc4YWQ5NGEyNzk0YTYwOTc5MmQ0YmRmNGU0MDg5ZmYzMDk1OTA5NTFjNTYiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjM3NjlkMjM3Y2Q0MjBiOWQzOGI5ODFhMGE0ZjY3NzAxOTBhNGE4M2RjYTFmZTU2YzRmNWJhMWUyY2JjMGVmNzYiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6Ijg0YTM0YTVkNGYzNmFmMDdkOTljNDMwYjQzZmMyZTUzMzg2OGVkNzkyYmQ2Mzk5MDJjZTI0NjMwZjI1OWI2ZTMiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjFlYWMxNDgyYzQyNTZkZGRhOGEyMTYwODE5MmRkZjg4NTc2OGViOTg0OTY2ODgwNTY2NjMwZGU1MDRhODAwZTYifQ"
+        }
+      ]
+    }
+  ],
+  "verification": {
+    "by": "openwiki/0.9.0",
+    "at": "2026-11-20T07:39:11.002Z"
+  }
+}

@@ -1,0 +1,116 @@
+{
+  "schemaVersion": 1,
+  "pageVersion": "sha256:42218b354cc7d30d1dcb0380e4d6ad989b8657b042e6a81d6c1af02e296f6239",
+  "claims": [
+    {
+      "id": "claim_641126bc20d444c4ae831d89dcb3d95f",
+      "statement": "The installed package exposes a version and greeting rather than the legacy hydrologic pipeline; hydrologic acquisition implementations are staged as legacy research code.",
+      "evidence": [
+        {
+          "resource": "repo://_old_code_to_refactor/from_multidriver_swg/README.md#L185-L191",
+          "version": "repo-lines-v1:sha256:473f784bc326c0f7b39059636794e0219d9c184cfbf59692915692ee34ca9ad0:eyJzZWxlY3RlZExpbmVDb3VudCI6NywiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiNzAxMWQzMTVmNWY0ZmVjMDk3NTA1ODJjMmQzODk1MmM4ZWRmODZmYzM5YjkwY2JkMjEzNjA5MjE5NTQyM2YzNyIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiMWRjMThlYjM1ZDU4ZjA3MTM4NjliZDZjZjQ2MGZlZGY0NTJkMzE0Zjk2NDQ4ZTQ3MWM0YjVmZDgxYzU4MTEwNSIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiMjMzMjViNmJkOTBiYzkzODljZWIzNTUyN2VlY2ZiNjkxOGY0ZmMxZDA2MzRkZmVkOWJkZjE2OTdkOWE0ZWU5MyIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiMDAxZjJlYzE3NTkzYzEwNTRlYjQ2MzY3ZDg0NTNlZjI0YTE3M2NlOTZiNzExN2Q5MWY5YTY4ZDQ0ZmVmOGIwMSJ9"
+        },
+        {
+          "resource": "repo://pyproject.toml#L1-L27",
+          "version": "repo-lines-v1:sha256:e413da39bef4f1aa56da5a9256135f4dfc2521e8de9aeee836a5dd209af466df:eyJzZWxlY3RlZExpbmVDb3VudCI6MjcsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjA0NTY5OTQ2YWM5YmJlN2NiMmNkZWMzZjhiZWNmMzQzNzUwYzU4YjliMzIxZWMyMTk1YmZiYWFiMmFhOGM0YmEiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImY5NDE2ZTA5Zjc4YmEzMTZjMDMyNTY4MjEzYjg1NWVlNzU2ZTQxNTY1ZDkxOGYwOTUxOWM4MWZkNjIwZjQwNjAiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjowLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImJiODUwZDA5MWFlODI4MTg0YWQ0YjAyYTliNjdkN2M1NGI0OGE4ZGI3ZTE1OWFhNzA1ZDk3YmMyMzA2MGFkNTQifQ"
+        },
+        {
+          "resource": "repo://src/hydro_fetch/__init__.py#L1-L15",
+          "version": "repo-lines-v1:sha256:84b7faabb00078db9321ca4d81820634366afd2aff6f442a9b403e569380138b:eyJzZWxlY3RlZExpbmVDb3VudCI6MTUsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjA3MjEyMTgwMWNlNDI5YTg1ZGY4MTc0MGJhZjdmNDNlNTdlZWFmNGQyODJhZTE0Y2I0YmNkZmZkZDE4NWRhMzkiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjA4MDc2NGFhYjU3OGI5ZDc3MTVjM2JlOTNiNGVkYzUxZWY1YmEwMTYwMGVhZTE1ZmY5ZjRjMjAwMmUwYTU5ZmUiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjowLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjowLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_7e222f2f1e0245e9a54fdcd3a3a6fb88",
+      "statement": "Hydro-fetch owns observed-input acquisition, characterization and SWMM rainfall formatting, while the physically retained surge-event-selection tail remains multidriver-swg scope; the absorption record does not establish changes to the source repository.",
+      "evidence": [
+        {
+          "resource": "repo://_old_code_to_refactor/from_multidriver_swg/README.md#L18-L28",
+          "version": "repo-lines-v1:sha256:50f4761bf4a6f9705f253ab169a76afc54aa702384b0f7b1e30c6eac87f5d08e:eyJzZWxlY3RlZExpbmVDb3VudCI6MTEsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImYwZTkwNDE5NDQ2Y2JlYmMwNzk0ZmE2ZWFiYTdjZWNjMzc4ZDVkNmRkMmQ2NTU2YjIyNDhhMGY0ZTJkNmI3MDIiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImUzMGQ2MDUxZjI2YTZmNDdkNmZiMzM3NTgzZTNkMGI4N2FhMzQwMWE1MjMzMmViMmQ0YzAzMjVmZDg4YWJjNDkiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjI3NDk4ZGJkNDc3YjBhODM1NTIxNzFmN2YwZmI1ZWJkNTQ4MDNiNDYyM2U5ZTMwNTU3ZjcwMDNlMzMyYjM0ZGIiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjAwMWYyZWMxNzU5M2MxMDU0ZWI0NjM2N2Q4NDUzZWYyNGExNzNjZTk2YjcxMTdkOTFmOWE2OGQ0NGZlZjhiMDEifQ"
+        },
+        {
+          "resource": "repo://_old_code_to_refactor/from_multidriver_swg/README.md#L55-L77",
+          "version": "repo-lines-v1:sha256:64f049c7a00b914e927b81b5fcca1268c6be7e923645cfcb63ad25f547a021e4:eyJzZWxlY3RlZExpbmVDb3VudCI6MjMsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImM1NzUzYjVhNjYyYjdmMWU5MmIzMzhhN2QwYzBhODM0ODI0OWQzNGQxYThhNGRiYTg5YjNlZGMzY2E1ZGQwZTIiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjY4OTdlY2Y5ZjU3OWYxMDcyYTI5NjgyOTM5YTQ3YzY5NTM0YWY4ZjU1NmY4OGFlZmJjZDU2MzQzYWQzMDEzMTAiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImVhYmI0ZGI4YTc1Zjk5ZTFlNDMzNGUwYjg5NDRkMmZmZWQwMDhkNGRiYjBjMzEzNGMzYzQ4MWZkZjdhZDY4YTMiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjAwMWYyZWMxNzU5M2MxMDU0ZWI0NjM2N2Q4NDUzZWYyNGExNzNjZTk2YjcxMTdkOTFmOWE2OGQ0NGZlZjhiMDEifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_d3a3f5e923024c46ba9d2c7cec607338",
+      "statement": "The gage extractor writes separate yearly rainfall and QAQC Zarr products, and the watershed consumer concatenates these separately before combining MRMS and AORC spatial time series into CSV and SWMM outputs.",
+      "evidence": [
+        {
+          "resource": "repo://_old_code_to_refactor/from_multidriver_swg/_b_gen_wshed-precip-tseries-from-mrms.py#L118-L147",
+          "version": "repo-lines-v1:sha256:589b27dfd9aae7e13c964b20e15d623801de598190ab8010f0de8739d3d24a05:eyJzZWxlY3RlZExpbmVDb3VudCI6MzAsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjZkMGQ2NjJlYjIwYWQ1Y2Y4YzViMGRmMTQ3YTc2Y2E5NDU3MjA1ZTJjNDY4NWZiZjMxMjUwYjdmZDBhM2IzMDkiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjA0NGQ4NzUwZmE5NTRmODJkZDNjMmQ3ZjI2Y2U1MGQ0MmU0MzZjMWEwMjFlNTRkOTU2NGRkMzU4N2I2OGRjNzMiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjFkZTYwOTdlMmY4MGQyNjZmODdlMGVmZGVkOGY4MjI3ZTUyYTJiNmU1ZTI4YTkzMzc5ZGQ4YjMzNTQ3Nzc2MTgiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImQ5NjQ3NzliNDE5MTlhYzZmOThjZTYyMmI4ZDM0NGI4Mjg5OWM2MzExZTdkODRjYmQzYTA1OWNlMDkzMjEwZDkifQ"
+        },
+        {
+          "resource": "repo://_old_code_to_refactor/from_multidriver_swg/_b_gen_wshed-precip-tseries-from-mrms.py#L180-L231",
+          "version": "repo-lines-v1:sha256:395837c6e5783b265e454e7da8fb24ee6868517057994e5712656e305697ae37:eyJzZWxlY3RlZExpbmVDb3VudCI6NTIsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImYxYWNjZTlhN2YyMDRlMGJmNzI2N2RlYzQwNGQ5MWQzZjVjYmEyMWVjM2U3YmE4OGQ5YmRmYjQzY2RjMTkxZDYiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjNmNGFkYWVmNWFmMWE2MmVkMDFiZTgyYmRlNjk1MWExNWE1ODdjOWYyODljYmNkNGE2NDZiYzRkNTYyMTcxYmMiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjZhNTNlZWRjZWU2ZDEzYmE2M2IwOTVjMDY2M2M1NmViYzA0YWFkNTI2YmJkYWY4NDUwY2U2YzU4OGRjNTViMTIiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImY4ODU5ZmU5ODJjOTYwZGFlM2I4ODg0YTY5MDQ1ZWM0MzRiNzllOGU0NTdiNjgxNjAzNjdmNjc2NTMwYzJkOTQifQ"
+        },
+        {
+          "resource": "repo://_old_code_to_refactor/from_multidriver_swg/_b_gen_wshed-precip-tseries-from-mrms.py#L259-L344",
+          "version": "repo-lines-v1:sha256:aecc900db6c9e5b535112c409ca05f6a4d4b689bb9abf5e497f0a5256a0cbfc7:eyJzZWxlY3RlZExpbmVDb3VudCI6ODYsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjBkNWNlZjZlMDkwMzI1ZDc2MmUwMWI3MGRhMzM3NTYyMWZiZDFjNmMyZjBlODBiN2Y1MDBkMmRmMmMzYWMwNTAiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjkwYWRkNWQ5ZTRjZTA4NmQyMmU4Yzc0YjNmNDE0MmZkYzVlMTA4ODVkZjRiMWI3MWE1ODkwYTkxZmUzYmRmZjAiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjczNmJmNWRmNTUyNzljZmI0MmZkOGRjZWNiMjQyM2FiN2Q1ODVlMzQxMzY4ZmMwNzE5MzVmOWEyZWFjMTQzZjQiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjoyLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImIwNWNiMzVlZjQwZTNmZDE2MGM1OWIxZGU1Y2ExMThhZDBhNDNhOTdhOWNiYmUxZTVmOGY0NzE1YjhhYWEyN2EifQ"
+        },
+        {
+          "resource": "repo://_old_code_to_refactor/hpc/_i_extract_mrms_at_gages.py#L127-L142",
+          "version": "repo-lines-v1:sha256:ff2e8fb9222828811f49c06293f3b98c4fa1c1cd7dcb38825e1c213aaf03b5a0:eyJzZWxlY3RlZExpbmVDb3VudCI6MTYsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImMxN2ViNmFkOThmN2IwNGM4ZDE3ZmJiM2RlMzRkMDNkYjNhYmU5MmNjOGQyN2U2MWJhMWM2Y2YxYjY2NzFmYjIiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImJlZWMxN2RiOThiMjE3M2E2NzU2YmNiODYxOGE5NTliYTdlYTZlM2Q5MWE0ZTEzNjIxMzNlOTY3YzgzYWQzMDAiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6Ijg0NDFiY2ZiMDBjNTJlOWM2YzMzMzVkNWI3OWU3Mjk3NDgwNzczZjhhNzgzODYyNmUyMGVhN2Q0NDk3MjcyZWYiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjI1ZDM3YjJkMTFhMmU0NTliZGI1Y2Y4MmZiNmYxYzZjMWYwODEzZDEzZGI1NzhmZjc5YjljOGExMTgwM2Y3MzEifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_3d01c86d12824bbb9ebf896e5fe3ccb7",
+      "statement": "The absorbed AORC downloader writes local aorc.zarr with overwrite mode; cluster and absorbed workflows use distinct site-specific and environment/CWD-derived path systems rather than a unified project configuration.",
+      "evidence": [
+        {
+          "resource": "repo://_old_code_to_refactor/from_multidriver_swg/_a2_dwnld_aorc_pre_mrms.py#L70-L75",
+          "version": "repo-lines-v1:sha256:29e573002570663033c9ffb2d389c51d6ff14d58a946df47d5cd64630b192039:eyJzZWxlY3RlZExpbmVDb3VudCI6NiwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiZTg0N2FmNzMzZDkzMjcxYzA4MTI5ZmY5YTNjZmQzZTkxMjA5YmJkZTA3NzA5NWJkOGRlNTJlODI0MmExMjdmMCIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiOGZiMjA3NzgzOWQ0Y2FhYzVjMjJmMzhlZTk1YzliZWY5NGNiMjI0NDY4MzNlOTgxMTUxYjkxNWJkMmUwMzUyZiIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiOTJmMmFmY2QxZTFhYjAxY2E1Yjg0YTM4NzhmODRlNjY2Zjg1NDA2YzdiZmZiMTAyZDNlZDJlYTlmNDgzMmZiMSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiNGI3MDA3YzljODIyZjZjYzFlMWU5MDBjOGI2ZWFlYjBlZWI4NzRkYmRhZWRkZDg2MTFjNTMzODFkMzIyMDM2ZiJ9"
+        },
+        {
+          "resource": "repo://_old_code_to_refactor/from_multidriver_swg/_paths.py#L33-L78",
+          "version": "repo-lines-v1:sha256:603e15078d32e417f249cef6ff6b3fd52c0143c08df492f8e1ec8fb1c02d5a57:eyJzZWxlY3RlZExpbmVDb3VudCI6NDYsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImJkODY4YmUwZDE1YTRlYzJkMWY0MzQ3ZGIzYjI0OWFhY2YxY2VjYjMwYjAwZTQyYmJhMGY0YjlkODRhZWMzNDkiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjBkOTA4MDAzNWQ0YTQ5YzkzZTdjNjNkZjE5Y2JmMTUyNjRiMGY2MTQyNzYyZmE0YWMwNTFkZDFiODRjNzU2ZmQiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImI4NGU0YzFjMzhjOTdkOGU4MGNjZTQxZDQ1ZWMyZGM3ZjgyMDk3MDMwNDA2MjdmNzU4NzdlMjFiMTJhMmYzZWUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImU3MzcxNDM5NjVkYzY5ZjUwMjQ2YWVmZDYyNmQ5ODY1NTU4NmY4NmMwOWU0YWU0YTE2NjAzZmJlODRiNjQ0NTYifQ"
+        },
+        {
+          "resource": "repo://_old_code_to_refactor/hpc/__directories.sh#L14-L39",
+          "version": "repo-lines-v1:sha256:6dbf35cc7363a2a3daaf76358c4377bb6a2cc907e8064c60e5150bba2e4f64cf:eyJzZWxlY3RlZExpbmVDb3VudCI6MjYsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImZlYTQ3MzMwMjRlMTY4NzYyYjgzODhlN2M1ZTcwM2NmYTUwMDE4OGI5MWQ1MGE5NmM5YjE1NjFhMGM5ZDA3ZDAiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjkyYzdlZWJlMjc4MWUwY2Y3N2E5NGU1MDNlY2I1ZmM5Njk3OGJhMzE0N2U3OWU3MjFkY2M3NjFhYmQ1MTE0NjAiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImY4MDc0NTIyNGZjNzQwM2RhOWYwMDBiZjhkMjFiOWMwZjQ1MmExNWVmOTNjMmMwYjM4MzIxNGJjYzU2ZmZjNWQiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImQzNTdmZmRlNjkxMTVlZDMzNDAxZjNkM2UzYTRjMzkyYjNlOGNkMTFjMjY2MDM2ZWQ2YjdhMTQyOTVjOGM2YzAifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_6f2f469eeec6470a88c1b143df9dc6c6",
+      "statement": "The coastal script independently catches product failures, computes surge from paired water-level and tide records, converts EST to timezone-naive UTC, and exports CSV, metadata, shapefile and SWMM water levels; its shapefile geometry passes latitude as x.",
+      "evidence": [
+        {
+          "resource": "repo://_old_code_to_refactor/from_multidriver_swg/_a_dwnld_and_process_water-level-data.py#L207-L272",
+          "version": "repo-lines-v1:sha256:e1cf7376fea8fb66de571b7040b64777f9b0b59b11448dbb18170d04bc968a24:eyJzZWxlY3RlZExpbmVDb3VudCI6NjYsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjgzNTlmMTk2MTBhNDUyZTA5N2Q2MWUzMjdkZThmMThlOGQ4OTY0M2E5MzBlZTk1Nzc2MjA0NDQzN2JhNzI1NTIiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjEwNDdjN2Q5NzBkM2U4ZmQ0N2MzN2VhYmExNTUzMzVhZGU3NTNlZjQ1M2NiZGFmZTZmYmE4OTU1Y2Y5ZTUzNzYiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImNlM2NmYzgxY2U2NTMyZWI3NzZiOGIzNjM3ODU4OGU3OWQ1MGVhNDQxMDk3OWMwYTI2OWE5NmJjZjNmMDA1NDkiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImVmNTFmNTBkYzQ5OGNiNDRiMTJiYzI2ZGJkZjBiYWY4Yjk3YjIwYTM3NTQ2OWEzYzBjODQzYjdmMDExMTFmOTMifQ"
+        },
+        {
+          "resource": "repo://_old_code_to_refactor/from_multidriver_swg/_a_dwnld_and_process_water-level-data.py#L76-L121",
+          "version": "repo-lines-v1:sha256:304ef65bb958cfd45228ab509dd54dabb713749cb571cf93b5a534fc3cb7c546:eyJzZWxlY3RlZExpbmVDb3VudCI6NDYsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjIxMjc0NmE1NWU1ZjRiMzJhM2RiM2ZlMzY5NWNkOWY5ZWM2MWI4ZmEwY2NmMDkwMjI0OThkYWZkZDRhZjU5NTkiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6Ijg2ZDFkMDBjYjNlYjYxYmEyMWRhNDY0Yzg4N2I1MjRhZmU4NGZmYjVjMjk1OWM2OTRhOTMzYmE1NjQ4OWJiYjQiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6Ijk0NjliMTg0NDdlNmI2YzI0ZWViZDQxY2U2YTg5ZjVmNDA2Nzg2OGRmNWQ1MmQzZjJlZTE0MWM0Nzk3YjcyYjIiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjdmMTg0M2M2MWJmZGJhYmI1ZGYxOGE1ODBiMGEzZDhlMTMyNTRiNGRmMzRhMTFjM2U1ODA3NTg4ZDc4ZDY4NTAifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_f17028c4d170416895c650866ea56c2a",
+      "statement": "The watershed script adds mean and bias-status columns but exports all columns as SWMM gages, allowing non-gage artifacts.",
+      "evidence": [
+        {
+          "resource": "repo://_old_code_to_refactor/from_multidriver_swg/_b_gen_wshed-precip-tseries-from-mrms.py#L279-L344",
+          "version": "repo-lines-v1:sha256:4f3be5824af50401e580b10e1ea554211c3f63eeb2734996dc96636bea7772df:eyJzZWxlY3RlZExpbmVDb3VudCI6NjYsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjNmOGFkMmFjYWU0MTllZWE1OTgyMTM4YzVlMTA5YWQ0NGIxNTJlMmY5ZjIzNGZhOGE5NzVhZTIyY2M0MzQwMzEiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjkwYWRkNWQ5ZTRjZTA4NmQyMmU4Yzc0YjNmNDE0MmZkYzVlMTA4ODVkZjRiMWI3MWE1ODkwYTkxZmUzYmRmZjAiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjJjMGY2Yjc4YTA0YjViNTM4NTU4MjAyZGYwMzQ3ZTJhNmNjZWVhOWViMDNiNmIxOTAxNzJkY2YzY2JlMWNkNTkiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjoyLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImIwNWNiMzVlZjQwZTNmZDE2MGM1OWIxZGU1Y2ExMThhZDBhNDNhOTdhOWNiYmUxZTVmOGY0NzE1YjhhYWEyN2EifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_642e89565a9e468d9ab6e17b03855266",
+      "statement": "The absorption record identifies NCEI station QAQC as in scope but records acquisition as absent and consumer-side NCEI preprocessing as pending extraction.",
+      "evidence": [
+        {
+          "resource": "repo://_old_code_to_refactor/from_multidriver_swg/README.md#L173-L183",
+          "version": "repo-lines-v1:sha256:8bde9e270084d1c21fc6594e34df9d889c8d959d0252dbe1ca7476849d5d704b:eyJzZWxlY3RlZExpbmVDb3VudCI6MTEsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjA1ZDY0NjI1ZDE3N2Y0OTQ2NGY5OGJhZjdkMmJiMDE4Y2ZmNGU3ZDViMWQ2Y2JhM2Q3Yzc5ZTdlYzc1ZDEwOTEiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQ0NzhjNzQ2OGM4YTA1ZjY3NmUzOWJiYzBiZDYzYmNiMzYyZjI1OTIyNzM0OTZhNTUwY2VjZWMwYzljOTlkNWYiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjQxNGNkZDViYWFlZTY0MDE0MzJiMzhkZjA2MTBjNGI0YWI3NzBiYjE3NGJkNDgzNzE5NDA4ZjYzMjdkZjVjY2UiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjRhZTZmNDQyOTI0Y2VlMDIxZTlmMTMyZWIyYTlmYjJiNTg2MDI0OGE4NWZiNmJiZjFjYTdiMjg1MzkzOGMyZTcifQ"
+        }
+      ]
+    }
+  ],
+  "verification": {
+    "by": "openwiki/0.9.0",
+    "at": "2026-11-20T07:39:11.002Z"
+  }
+}

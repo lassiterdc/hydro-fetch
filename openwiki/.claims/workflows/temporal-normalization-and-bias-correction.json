@@ -1,0 +1,130 @@
+{
+  "schemaVersion": 1,
+  "pageVersion": "sha256:0539247e29ae606714cb744611f6f798d49db2cc4f9b77984bb50e0d39d9e446",
+  "claims": [
+    {
+      "id": "claim_cab2d51263464e2d9f56c668472710bf",
+      "statement": "The daily correction script actively selects AORC, two-minute cadence and Zarr output; the wrapper runs 2001–2024 and deletes date-prefixed scratch paths before and after each call without passing the optional AOI.",
+      "evidence": [
+        {
+          "resource": "repo://_old_code_to_refactor/hpc/_da2_resampling_to_same_tstep.py#L28-L35",
+          "version": "repo-lines-v1:sha256:62e0e465376083b472330debc6b475bc9d720c8c6ebd1ece29ff00566445fc62:eyJzZWxlY3RlZExpbmVDb3VudCI6OCwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiYWIwMjgzMWViNzhiNWI4OGVkMTM5ODk3Y2Y5OWQ2NzQ2NzYyNjljOTI0ZTliOTIxMTFmNTNiMmJhODY3MTA3NyIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiZGZkODZiM2M2ZGYwYjc2MTVkMjBiMDk4YmUwNjkxYmVmM2I3MThmOTcxNzE1MTgwOWRmMDM0MDVjMjRiM2U5NCIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiY2U0OTRkMzViZTkwMTQyYTVlM2QyOGYzNDU2NjJhZGEzMjY0ZGM4ZDAxOGQ5Zjc2NzBmOGY1NmNlYmM1ZWRlMSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiZGFmNTk2MGU1NTM2NzE3ZDQwZGE3Y2Y3MmY4MDUxNDk5ZWVkMzlhNTk1OGNiNTliMWZmNGYxZDY5NzliNDkwNCJ9"
+        },
+        {
+          "resource": "repo://_old_code_to_refactor/hpc/da2_resampling_to_same_tstep.sh#L60-L80",
+          "version": "repo-lines-v1:sha256:94dafdc21f5e673e461e420fc856ca01b36055e33f9dbdf500dc5935a1ef9def:eyJzZWxlY3RlZExpbmVDb3VudCI6MjEsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImUyODM2N2U4M2ExMjAwMDkzZGFmZGQ1NDg4NGE0MGU0YTE1YzQyYzM4NWY3ZDQ1M2Y0ZmU2YTU1NTJlYTQyODgiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImE0YzNlZDA0YTk1YTNkYTE0YTlkMjM1YzgzZDg2OGJlZDdjMGY0NWNmN2YzZmFhNzUxZWU4ZjUwNTk4ZDIyMTEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjYxYTc0MTU1MzAxMGZjYzI2M2FiOWI0YmNiZTFiYzk0YTM1NDI2NTYyMTZlMDFjNGYzMGJhNmMwMmM5ZDRjYzQiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjowLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_0ba8c6f71c7c4b3e8c7b8264be5e9e9b",
+      "statement": "Missing raw input exits successfully; resume checks combine CSV export flags and duplicate-coordinate inspection but can retain check2=true after a failed output open, while failed checks remove previous output and CSVs.",
+      "evidence": [
+        {
+          "resource": "repo://_old_code_to_refactor/hpc/_da2_resampling_to_same_tstep.py#L136-L138",
+          "version": "repo-lines-v1:sha256:704815448776bfef33e7afa54330555fe9b26f86f77002f03fce1f8380ccce03:eyJzZWxlY3RlZExpbmVDb3VudCI6MywiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiMGQ0OTM4ZTM2MmM3NjY4NmMwNmQyOWM4NTg1YjY1MDUzNTBlOGExMzYwMzVlY2E2Yjc3MGMwNWIzM2EzZDIwNyIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiY2JkMTYyMDE4YzY4ODM5NDA5ZWE3YjAxODVjZTdjODUyOGMwYWNlZTU5ZTM3MzVlMjMwMWE3NjI0YTIzMWJkOSIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiMzM0YzhlYTUwNzdlNTgxOTFmOTZlYjYwM2M1ZGNmMjI0NmUxYjI3MWEyYTI5NDRmNDEzY2ViZWQzOWEzOTViYSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiZmY2NTQ2MmQ5MDhmZjhiOTk1MWU3ODI2YTVjNGZjMWRlYTJmNWE5YjQzMmVmNDA2N2U1Nzk3NmQ4YzIxNzM5NyJ9"
+        },
+        {
+          "resource": "repo://_old_code_to_refactor/hpc/_da2_resampling_to_same_tstep.py#L158-L201",
+          "version": "repo-lines-v1:sha256:d0324a18fc2635cea3cabddb6996019bf44d327ac2c698d724e2e233a6d257b7:eyJzZWxlY3RlZExpbmVDb3VudCI6NDQsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjM1MjM5NzExZTRiYmMxZWY0NDNlYzIwOTVmYTkxMWJjZDQwZjkxNDg0OTM1MzJjM2ZiMTY4OWQ4OTM5YTMyMGEiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6Ijg5YzFlMTUyYmU0NWEzN2Q4NGI0NWY4YTJmMDAzOWMwMDE2ZmE2Mzk2MTM4ZjQzNWFmN2U4YWNmNzUyOGE4MWIiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImQ3MjIzMTA2ZmQ4NzQyYjcwZWEyMzNmOWRjMzU5ZjRiMDJiYmIwNjliNzI4M2VlZjc2MjQ5OTUxNmJkN2I5YzgiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjQ5M2Q2MTYxZDU1NjZmOGJjYjY3NjE5MzA4NWFhYjFkMmU4NGJkYzRmNTQzOTlkOGMzOTg1ODE2YzczYzJhODkifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_0e72c7644f744cbc993970ec20536a36",
+      "statement": "Normalization zero-fills missing/negative MRMS, optionally clips an assumed degree rectangle, recenters upper-left coordinates for AORC, flags non-24-hour duration, and changes cadence by one-minute forward-fill then averaging before scratch persistence.",
+      "evidence": [
+        {
+          "resource": "repo://_old_code_to_refactor/hpc/_da2_resampling_to_same_tstep.py#L203-L213",
+          "version": "repo-lines-v1:sha256:3d1ce9e99d99711c8691a17251f88aac33e307e764ad9d843905eba0223960da:eyJzZWxlY3RlZExpbmVDb3VudCI6MTEsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjE3ZWI0MmMyMTM3NzFlYWNhZTNkODViNjQ3YWM0MmYyMTk1M2MzMTcyOThmN2JlYzdhMTY2MzBjYmNiMTdmYmQiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImY1ZmQ0YjM4ZjIwOTM2NDA3OWNlYWE5ZTRhN2FhMjg2MzdkZjZjNWY4ODliMWIzNDU3ODk2YjRlZGM3MjRjNDAiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImYwODgyYWYxZDEzM2E1NTdkNmIwODNjYzhkMTI0ZGZlZmJiY2QwZjU1YWYxOWJiMWZkZGM3YTg0NjlhZGY0ZGMiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjgxOTdlNjQ3YzU3NjlkNGY1MjRkOWQyNmRjYTE2OTc5NWU4YjQzZTVjZTc1OTMxZmJiYjljOTNmNDRjYjNjYjQifQ"
+        },
+        {
+          "resource": "repo://_old_code_to_refactor/hpc/_da2_resampling_to_same_tstep.py#L592-L641",
+          "version": "repo-lines-v1:sha256:b30a364dc3ca6050a54cba0dcda0ead696c4b13fb73998b8f1cb5714efdd2e9b:eyJzZWxlY3RlZExpbmVDb3VudCI6NTAsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjNmMDBhMTM3YjM3OGE4MDc5M2NlMzE2Y2JjYmQ2N2E2N2NmODI0NWM1ODMxNmM4N2E4MTM3NDM3Zjg4Nzc1YzUiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjliZTBmOGYwNWNiNmUzOGYxMTQ0MzM1ZTRiZjE4ZTI2OGIzYzZkMWNmNjZmMTk0MTQzNTRlYzJhMmFhZDQxMmIiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImZhMzU4YWJiZjkwZGZkZTMwNTVhNjM2MTMyMjEwYzRkYWRiN2Q2NDMwZGMzMmVmOWQyYmJmN2MwMTFmN2MxNzQiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImFiNzNmYTdmNDgyZTkwNmFmNmE5Njk5ZjFjYzUzNTk1NTQxYjllMTRkN2NkMDE3MjBjMzFiNDYwNGQzNzg1MzkifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_334329b8ae87499faa77faece2bc511d",
+      "statement": "Reference loading shifts Stage IV times back one hour, while AORC requires APCP_surface from yearly reference-root/data Zarrs with exact kg/m^2 units; spatial resampling assumes EPSG:4326 and average reprojection.",
+      "evidence": [
+        {
+          "resource": "repo://_old_code_to_refactor/hpc/__utils.py#L105-L129",
+          "version": "repo-lines-v1:sha256:6b85fe2b156bb02d05fb6c41267e22a7cab32bc39d5ed6cd8bf552d853ad86d6:eyJzZWxlY3RlZExpbmVDb3VudCI6MjUsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjZjNTMzYThlYjA3Y2JhYjRlMzRlOTI0N2QwODc2OTE0YWMxMGI0NmZlNzc3OWY4ZDVhNjAyMjlkZWZiMzg4NjYiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjRjMDM2ZTVkMjRjODQ0YTJmZGM0NGQ3NjI4MDUxYWI5YmEwOTAyY2ZmMjdkYzE1NjY1ZGU3NDE3M2VkZWY0ZGIiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImIyNDllYmMwYTgzMWJiZWI0ZWM5MGY4OGM0NmVhZWRmZDRkZTlkNmMxZGFlYzlmNjI2OWNiMmMxY2YzMWNlNzYiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjhmZjIwMWRiZTViYmJiMjFlZDUyOWVjYjc0NTI5NDM3YTI1Mjk4ODRmZmM4NWY2YzA3ZmRiNjFhNWZiZWE4MGIifQ"
+        },
+        {
+          "resource": "repo://_old_code_to_refactor/hpc/__utils.py#L78-L92",
+          "version": "repo-lines-v1:sha256:5c9d1686a161877a38c3dcca80cc5a5aa0b3087b680092af66e505a93b7cd407:eyJzZWxlY3RlZExpbmVDb3VudCI6MTUsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImI0N2ZlMDUzZmFkNTlhNjM5OWRmNzg1MjNlYmVmYzQ4YjJiNzVjYjQzODM3NGZiOGFiMjljNTA3MjkwNzZkYzgiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImQ3ZTE4NjFjMTEzYTYxYzUwOTAyOTg1N2Y0NGY3NmQ1OTFkYTM5ZGMyOTUyYWU1MTFlMjE4OTgyOWFmMGQ5NzAiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImU0ZGVlYmRkOTU3NWMzYTIxN2I5NTdlMmU4YTE0ZDA0ZTc4YTdmNjYxMzliZTVhNzIwMTE3MGZlZjg2MTAzOGIiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjljZGQ2NTExYTI0N2Q4ZDY3MGY4OTlkOTFkNzk5NmU3MzEwMTE1ZDcxOWU5YjZjOTM3OTY4NGEyZjhlMTNmMjIifQ"
+        },
+        {
+          "resource": "repo://_old_code_to_refactor/hpc/_da2_resampling_to_same_tstep.py#L654-L688",
+          "version": "repo-lines-v1:sha256:ec0a48b4837d73f73e1dbbb3e6e6db3458192533f3bdd453df6647aba3267bad:eyJzZWxlY3RlZExpbmVDb3VudCI6MzUsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjFiY2I1MTc3YmU3ZDhmNmU3YzhkNGU0ZDM4Yjc4OGQwYjRkM2Y0ZmU2YjYzN2U1ODMyZjRjZGViMzc1ZGY2NmMiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImZkNzdhMmZlOTEzYTQ3YWVmODBlNjRjYzY3Y2MzYWQwOTBlNDA2NTIzMDIzMzJhZTkxYmRjMmU4OWFjNDJmYTkiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImI3YmE4OTIwYjU2MzM1M2VhNDY1ZGE2NTJhOWI3ZmI0MjZmYjA5MGJmZjY1YmM0Nzc3YmIyNzdmMDYxY2IxNWQiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6Ijk5YjE3N2YwMjE4ODZiYzcyYzdmZWRjMjM5YjNhOTNjMzcwMDA5ZmQxZmUxN2VlZjk2OTRhYTU5YTcxODQ5ODQifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_1ff1d60928e246f2a9315d810a898daf",
+      "statement": "Correction computes hourly reference/MRMS ratios, uses factor one for nonpositive MRMS or reference, clamps to 0.01–20, returns factors to MRMS space/time, and adds positive reference rainfall only where hourly MRMS is zero.",
+      "evidence": [
+        {
+          "resource": "repo://_old_code_to_refactor/hpc/__utils.py#L55-L57",
+          "version": "repo-lines-v1:sha256:7c393135c143da94c830ab3e51ca3725ca23b9249e35c834d1f4093e7fd6996b:eyJzZWxlY3RlZExpbmVDb3VudCI6MywiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiMGJlNGRlZGI1YzkwZTE4ZTIzY2YzZDBjMmI3MmMyYzBjOTg2OTkxZTZlNDhlMWNiNzc5YzQ4ZGExOGQzOTBmYSIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiYzlkMTYyZjk1MDEyMjMzZjRiZTJkYThiYWExNTM3NDExMTE4ODg2NWExMWQyNWVjNjkzZmEyYmJkMDA1MmE3NiIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiMGM1ZWVlM2U5NDhhYzA4MTlhNWM3MDRhN2UwMmRiYTVlYjE2MGNmNGVkZDU2MjdlMDkwYmQ3NjFhYzhkYTM4MiIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiYWI2NjQ0MjQ1ODUzYjA3OTc3YzJlOWYzMmI3MTc1OGFjNTQ5M2FlOTBlNTM5M2E0YTAwODZmMGZhOGVkMDE4NiJ9"
+        },
+        {
+          "resource": "repo://_old_code_to_refactor/hpc/_da2_resampling_to_same_tstep.py#L274-L394",
+          "version": "repo-lines-v1:sha256:917c35bd2f0d27640d6c061743625a18ab3bb394670caa1445baea1970af4482:eyJzZWxlY3RlZExpbmVDb3VudCI6MTIxLCJmaXJzdFNlbGVjdGVkTGluZUhhc2giOiJhZGE1YzY2ZTE3YjE0NTM5NzgzNGI4Yzg1NGRjNDE5M2UyMTI1MTgwYTg5OTZhMTRjMzE4ODMzMjZiMmVmYmNmIiwibGFzdFNlbGVjdGVkTGluZUhhc2giOiJkMWZmZjI2ODc5YzU2M2RjNGY3NzkzMGIxYTQyZjAxMjNjYTRkZTVjY2ZkZjZkY2ZiYTAxZTUyZmIzMjU4Y2QzIiwicHJlY2VkaW5nQ29udGV4dExpbmVDb3VudCI6MywicHJlY2VkaW5nQ29udGV4dEhhc2giOiJmZWFjNTE2MGIwOGU0MzMyYWI3ZGM3NDk1OTNjOGQ5MjU2YzUxMDk3MTY2OWY1MDdhNjU5N2M2YmVhYTg5NGNlIiwiZm9sbG93aW5nQ29udGV4dExpbmVDb3VudCI6MywiZm9sbG93aW5nQ29udGV4dEhhc2giOiJmNDFkYzU3MGZkNWQ4NWQ4YWYzMTAyZTE5NzkzYjQ5NzM1NTdhZjU4NDQyYzFiNmEwYzNhMTBjMDc0MjU1YzEwIn0"
+        }
+      ]
+    },
+    {
+      "id": "claim_dbae97ccbffc45be8de928f675895337",
+      "statement": "Correction materializes multiple scratch Zarrs and emits factor statistics, daily mean-rate-times-24 depths, fill contributions/hours, reference differences and domain-mean ratios, with NaN ratios for nonpositive reference total.",
+      "evidence": [
+        {
+          "resource": "repo://_old_code_to_refactor/hpc/_da2_resampling_to_same_tstep.py#L215-L219",
+          "version": "repo-lines-v1:sha256:9799fc11eec64a2a21dff244d58b691632f8819e1d1dbaeb986fbb31fe5ec004:eyJzZWxlY3RlZExpbmVDb3VudCI6NSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiYjI4MWYzNzU1ODE5NDFkYmM0NmIyYjMwMTQ4MWYwM2E5NmI4MWE1NTgyYjdiNmNmMGQxNzQ5MmU3YTIyZTBhMyIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiMWZlZTg1ZTU2OTFlODI2YzA0ZGY2NDU1MDMxOTY3MzlkM2U4N2UzNjYwY2JlNjgyM2ZhMmM0MTRkMGY2MjU5ZSIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiNjdkMGZhMDcxNTY4NzdkNzc2MzhjYzE0ZjVhY2FhOTZjZDljZDAzNmUzYzMzMTE1YzczNDZmOWY0NDM0NjAyOCIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiNjljYmEyOGVkNTQ5ZDdlOWZhNWJiNmY0MTRhMWE1NGQzN2VhZjU3NTczMTZmZmNlZTRlZTY5NjY3MzY4ZmZhNCJ9"
+        },
+        {
+          "resource": "repo://_old_code_to_refactor/hpc/_da2_resampling_to_same_tstep.py#L350-L446",
+          "version": "repo-lines-v1:sha256:2e06bda483ddf872f1cd4389a35ec7a0ee0924145aca0d3e6e4a9e7a47a334c2:eyJzZWxlY3RlZExpbmVDb3VudCI6OTcsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImNkNzdiNTQyOWM5M2NkZWYxNGE3MWEyODQ3ZWY5MTMwYjhiNzJmYjA3M2UwOWQ0MTI0NmVmMDMwZWUxNDUwZjgiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjI4NTViYzA3ZGQ3NWIxYTVkNzQ3MjhjYzEzMThkMTA1ZjFmOGYzNzUzYzQ2YzhjYjdmYzNmNDcxZDBmYjdhMGUiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjcwY2Q2YTNmZTIyNmNjMjk3M2YzNzZkZjRiMGIyZjU4MDUwOWQyYjQwYmE0MzQ1M2MwMjQ3MDMyOTJjYTAyNmIiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImM0ZDA5ZWRkNTIwN2E5NzE3NGM2N2M0ZDgwMDUyYWE1ZGY0ZDhjN2JmOWQyOWM0NjIyNzZlMzVkZjBjYWRlMmUifQ"
+        },
+        {
+          "resource": "repo://_old_code_to_refactor/hpc/_da2_resampling_to_same_tstep.py#L454-L555",
+          "version": "repo-lines-v1:sha256:b58befeb32764c24215c9d05e0ea2c9f46abab0e06ec78a70e0bcccc1b79cbe7:eyJzZWxlY3RlZExpbmVDb3VudCI6MTAyLCJmaXJzdFNlbGVjdGVkTGluZUhhc2giOiJlZDc2N2Y1MDNhYjM0ZWU0MDdhZWU3ZGYxMDZkYzkyNmJkZjA2NjgwZWRiYjE3ZjJkMjdlNzNhODUyNDJkYzUyIiwibGFzdFNlbGVjdGVkTGluZUhhc2giOiIyOGM3ZjIzZDI5ZjUxZDI3ZjFhNTVkOTE2NzE0ZWNkZGIwODQ4YjQyYjAxOWViNjg3OWM4YWMxZWU4YzkwOTVkIiwicHJlY2VkaW5nQ29udGV4dExpbmVDb3VudCI6MywicHJlY2VkaW5nQ29udGV4dEhhc2giOiJiMTQ4NDRjODMxNjNmZmQ4OWY2MDcxN2Y2NDhiMjI1YTRjZWQxMjVhNWQ4ZTRiZjFjNTgwYzczNjA1YTRhYzg1IiwiZm9sbG93aW5nQ29udGV4dExpbmVDb3VudCI6MywiZm9sbG93aW5nQ29udGV4dEhhc2giOiJjNjU1OTJiMzQ5OTY5YzhhYjVjOGY5OGJjZWMzZGVkMDk5YWU3Mzk4ODM2YTM0MWIwMjBmNzFlMjU0ZWQzNjU2In0"
+        }
+      ]
+    },
+    {
+      "id": "claim_83d1c4b4de7b4b3ead2b5115fc42dd23",
+      "statement": "Exports distinguish corrected and intended uncorrected products via bias_corrected, write consolidated compressed Zarr, optionally convert to NetCDF, and incorrectly flag NetCDF export exceptions as problem_exporting_nc=false.",
+      "evidence": [
+        {
+          "resource": "repo://_old_code_to_refactor/hpc/__utils.py#L71-L76",
+          "version": "repo-lines-v1:sha256:8c46eb88199bc115708e8119092216c3f8f416ae737ef1e698b52176d51dbd27:eyJzZWxlY3RlZExpbmVDb3VudCI6NiwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiYjIxNWNmMjFjMTQyNzhmZjZhNTFmYTJlOTg3OWY5Mzg5MWExY2U1NWU3MGRlOTRlZjAwMTI5ZGIxYzE1MTNiMyIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiOGUxMGVmNzQxMjQ3YTBiOWQ0YmEwODZlNGQ4N2RjOThkY2UwMjc0YTJhNDVmZWEyMGExNTYzZWE3NWE5ZGRkYiIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiZTcwZWMxZjk1ZTMyNTA3ZGZkNjNmMjc5YWE4NmU2YTMzZmUxMDA2MDg5Y2Q3ZTE2Mjg4NjNhNjgwMmQwNDUzZSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiYmZjNTcwZjI2YjA4MDZkMGM5OTdhZWYxNzg5NzQ4MWI4YmVjY2U5ZWZjNDViYmFmY2I2NmJmNTMyMzQxZGY5ZCJ9"
+        },
+        {
+          "resource": "repo://_old_code_to_refactor/hpc/_da2_resampling_to_same_tstep.py#L766-L841",
+          "version": "repo-lines-v1:sha256:ca1bf5f650fd9f5e265b55e6c6c20b996f6ac1b1c1855ef97b656e152c547945:eyJzZWxlY3RlZExpbmVDb3VudCI6NzYsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjdlNmQwZjE3MGM5YjZlZDEyYjUzZmNlNmM3M2E0YjE5YTJlNDlkYWRjMGE5NGMyZDEzOTk0YTdlODcwZDc2NTMiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjEwNzIxOGZkMGU2YmUwN2JjYWMwNmU1NDRiM2QzMWY0NDUwNjFlYzExN2VhYmRmYzdhMWM4YjdkOGZiZTljODAiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImMyZDBlNmM1Yjc3ZTU1NzQ4N2ZjOTY1YzVlZDFjN2Q3M2FkNjgyZjdkZmYxZDE4NGY1ZWY2M2U2NTZlZjBmYWIiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjIxNWI3Y2E5OTdhMGM3ZGMzZjRjYmQ3ZWFmZTE1MmJhODI5NWUxN2M0NTlkZjcyMzAyZjM4ODdhYjFkNjQwZmIifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_77e15a93b6354e349d9f8564f7890dbb",
+      "statement": "Reference-load failure can abort before intended fallback because ds_ref is sorted outside its availability guard; scratch cleanup and performance/input-attribute CSVs occur only at the end, not transactionally.",
+      "evidence": [
+        {
+          "resource": "repo://_old_code_to_refactor/hpc/_da2_resampling_to_same_tstep.py#L689-L702",
+          "version": "repo-lines-v1:sha256:52dd814aa229a66ad1d02c09f44d88fca360a6b75963192f7890edc8520b7106:eyJzZWxlY3RlZExpbmVDb3VudCI6MTQsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImM4YTc0ZjE1NjFlZGMwYjA3YjhlNmYxZmJkZGNjNWE5NTM2MGI4OThhMjdlZTFkMjRiMGMzYWQwMTFlYmJjMjIiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjdlNmQwZjE3MGM5YjZlZDEyYjUzZmNlNmM3M2E0YjE5YTJlNDlkYWRjMGE5NGMyZDEzOTk0YTdlODcwZDc2NTMiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjJkYjBlMTkxNWNkMDk5NmZiN2Q1ZjdhODVhMzUxYTcwZGM1NTQ3ZjAzNjk2MzcyOTU5YWMzNDAyZTdmOGUyM2UiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjFhZWRhOWMyZDk2NjU0M2U5ZDNhYjk0ZTE5NmFiMmM4ZTVhMjI0OGEzN2NiOWQ3NzNhMDI4ZGE4NGFjMTkzMTIifQ"
+        },
+        {
+          "resource": "repo://_old_code_to_refactor/hpc/_da2_resampling_to_same_tstep.py#L843-L862",
+          "version": "repo-lines-v1:sha256:7b07f9307cd488f97ffcc03b967f12f8cf3d69315baf8523cc8874babbe32e60:eyJzZWxlY3RlZExpbmVDb3VudCI6MjAsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImRlZDZiMDIyYjVmZjU5ODYwZGE3ZGIyMjY1ZDQwMzUxMjlmMzI3OGJiNzY5MzYzMGM3ZjAyOWIwNjliN2Y0ZmEiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjVjYzlhMjc3YjJiZDljMjhkYWY5NjUxOTEzZDE5ZGZjY2Y4NTM2Njc4NjExMTMyNDE3YmNmMmE0ZTZhODk1MDQiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImYyZmM1YjVmYzMxNDU2Y2Y2YThmYmQ4ZjNlNTRjNDE3ZmJhNmQwNDYxNTFhNGQ1ZDIxOGNmMWNiZmQ4Yzg3NDkiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjoxLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjE1N2ExMDkzNmQ5ZmYyMjgyYzBiMmVhMWE0OGUwNTI1YzBkYTJlYzJmOTdlZDZhOWUxYjk3M2UzZjY3ZTU0MWYifQ"
+        }
+      ]
+    }
+  ],
+  "verification": {
+    "by": "openwiki/0.9.0",
+    "at": "2026-11-20T07:39:11.002Z"
+  }
+}

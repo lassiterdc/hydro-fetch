@@ -1,0 +1,108 @@
+{
+  "schemaVersion": 1,
+  "pageVersion": "sha256:5610a2a1c1540212969758dab93b4a184fae7872c73b2741fc41cd7ad1f1246a",
+  "claims": [
+    {
+      "id": "claim_83334226410c450f9c4a89fc9df33e7c",
+      "statement": "NSSL acquisition maps array tasks to 2001–2011, resumes tar downloads with certificate checks disabled, extracts and deletes archives, then separately gunzips date-matching files.",
+      "evidence": [
+        {
+          "resource": "repo://_old_code_to_refactor/hpc/aa_download_mrms_nssl.sh#L8-L34",
+          "version": "repo-lines-v1:sha256:7aad608f9e00e6227b09c5b1304fd1bef6e2fc5a956706af5d2f467869ca9394:eyJzZWxlY3RlZExpbmVDb3VudCI6MjcsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjJmMzY2YjIyODdlNTA3NDExNTc2NTNiMGFkZmVmNzY2OWJjODU4OTBhYWM3NjkwZTUwOWM3MzI4Y2I0OGNmZTIiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImE4ZTcwMjIwNTY2MDdiZWUwNTRhOGU3NGJiMDE5OWEwNGU1MDdmOWQ3M2U1YjBlMDliYjVkZGZiOWRlYmEwNjciLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjQxNmYyOTFmNDljNzdmMzBmYjgwYTkzZDM2NDFmYjJjOWYyZjJhMDQwNjZhOThkNzA1MDFlZjljZWY2MzBlNTkiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjoyLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjkwYTU1Njk4MjExNGI2Yjc2OGE0ZGJlYTI4YjU2YTRhYWQ4NTBiMzc0MDkzODQwNDg3ZTRiZjk5OGM4YzFmMTcifQ"
+        },
+        {
+          "resource": "repo://_old_code_to_refactor/hpc/ab_unzip_mrms_grib_nssl.sh#L30-L52",
+          "version": "repo-lines-v1:sha256:5613989792b8e655770e238d7053c39bd3d32e213ea8e84bd86c2fdf598910cd:eyJzZWxlY3RlZExpbmVDb3VudCI6MjMsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImUyODM2N2U4M2ExMjAwMDkzZGFmZGQ1NDg4NGE0MGU0YTE1YzQyYzM4NWY3ZDQ1M2Y0ZmU2YTU1NTJlYTQyODgiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImE0YzNlZDA0YTk1YTNkYTE0YTlkMjM1YzgzZDg2OGJlZDdjMGY0NWNmN2YzZmFhNzUxZWU4ZjUwNTk4ZDIyMTEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImQwNjNlYjFjNzNkYzgxY2M1ZmY0ODI4ZjA3ZGFhOWY1YjIzOTY1ZjVmNWY1NWNlZWQ5Mjc1YzA2MTJjZjU1NDYiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjowLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_774acdaa00674544b54f14c5ef6aff81",
+      "statement": "Mesonet acquisition targets 2024–2025 from 20240927 through yesterday, parses provider listings, skips existing uncompressed GRIB files, and leaves failed streamed-download destinations without integrity validation or pipefail.",
+      "evidence": [
+        {
+          "resource": "repo://_old_code_to_refactor/hpc/c_download_mrms_mesonet.sh#L20-L58",
+          "version": "repo-lines-v1:sha256:4afc5c4b256b78ab157d1e42ced25add701329c94d5441b57577d8893cbc02b2:eyJzZWxlY3RlZExpbmVDb3VudCI6MzksImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjczZTIxNjQ4NmRlZjQwZTU0ZmU4NGVlNmFiN2QxNjExYTdmNmEyNzgzNTQyOWViNjQwMDUxMGVlNmJmOWYzOGIiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6Ijg0ZTc2MDQyNmE4ZTNhODYwZGQxNTBlNmMxMTc4YmFhNmJmMTgyNGM1N2ZlODI3M2IwMmI0YTVjZTQ1M2FhNzEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjA4ZjIyMTA5YmE4MjE1YTMwNmU4MTFkMTQzZjUwZjQ0YmRlNGFhYTliMDYwZDU1N2EwYWYyM2JkMzcyY2EzZTUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImZkZmExMWYyYWRlMjU5MDNkMTJhNjJmZGQ2M2QzZDk4NmFkYzE1ZTM5NTA5NTcwMGQ4MjA5OTc3NTcxY2RkNDAifQ"
+        },
+        {
+          "resource": "repo://_old_code_to_refactor/hpc/c_download_mrms_mesonet.sh#L60-L102",
+          "version": "repo-lines-v1:sha256:e8bb3ea4be74eb3299c45db9a68099ff6faa6647320849b9a86c32a08d42a7d2:eyJzZWxlY3RlZExpbmVDb3VudCI6NDMsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjljNjEwYmFhOTg1Y2FkOWRlMWRhMTI1ZjNhOTIzYjYwOTNjYjZlNmY4Y2MwM2Y2MzVkZmM5OTU2YzU1Yjk0ODkiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImE0YzNlZDA0YTk1YTNkYTE0YTlkMjM1YzgzZDg2OGJlZDdjMGY0NWNmN2YzZmFhNzUxZWU4ZjUwNTk4ZDIyMTEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjQ5N2Q4NDg3NjA5YzAzMDYxODQxMWRlOGU1ZWQ1N2M4YjE0N2JiYTY4ZjViNTcxOThmYjQyZTAzZjQ2ZjJlY2YiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjowLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_a132c0fbe63f4d678dec00ad06ee5715",
+      "statement": "Quantized acquisition requests every minute of 2012–2014, skips existing filenames, removes sub-2-KiB files, and concatenates repo with an already absolute configured raw directory; daily preprocessing does not support its active non-GRIB path.",
+      "evidence": [
+        {
+          "resource": "repo://_old_code_to_refactor/hpc/__directories.sh#L15-L38",
+          "version": "repo-lines-v1:sha256:6234fed16bcd72639a42ef7aa36bc3ef45954da13bf719dbec47f6f3b80df375:eyJzZWxlY3RlZExpbmVDb3VudCI6MjQsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImZkYTcwNTY2OWRjNTllY2MzMWEzODU2MmNhNmZkZTNkMGRkY2MwYWEwNDc2YWFiYzNiZjUzM2ZhMjVjMzIyMWYiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjAwZmQ5NGM5NDEyMTY4NzA3N2QxYTk4ZmVkYjI5M2I2Zjc3NjA1ZTAzY2Y3MWVjZGU0NGM1MjI0NjA1NTI2OTIiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImJjZTAyN2FmZGQzZTVjMWI0MTQ2NmM1ODc4NjcxZGEzNGI2YjA3YmZlNzFiMzgzZjI2NmI2NDA3MmVkMmIwYTgiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImQzODc1MGJjMmNmZDkwN2UxNGZjMzNmYzYxY2U3ZmEwYmFlZDNkNTJjOTExODdiNjAwMzAxMGQ3NWYyMWFlZjQifQ"
+        },
+        {
+          "resource": "repo://_old_code_to_refactor/hpc/_da_cmbn_to_dly_ncs_frmtd_for_RainyDay.py#L370-L374",
+          "version": "repo-lines-v1:sha256:2a288c48806e9a00ca716f39fff7e7cb04a719b4b8b64d194f544c0b4577a039:eyJzZWxlY3RlZExpbmVDb3VudCI6NSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiYTk3YjQ3YmI4MWNlOTNjYmE2N2FmYzA4Njk4YTgwY2ZhMDkzYTg2NjdlOWM5Zjk2NTMzNzgxOGQ2NTc4ZDE4NSIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiODFjZGYyMWI5ZTg4NWY0MzI4MjE5NzhkNDlkYjgyMjgyZGU3Yzk5MTEyMmRiZWViZDIzNmZmNTg0Mjg1MzdiNSIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiZmZjNzE4MTM2M2E1ZWFmNjhlNDRjN2JhZmU1ZWE4N2NlZDA4Yjc2ODExMDQ5NzlmMDliOGRjOWM5N2FjNjViZSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiYThlZjc2NTFkNGFmNDM2NTFmNTM4YmYzYmVhODk4NzRiNjE1NjBhYmU3NDNlODliY2UzN2YzNWYyNjUyMWQ2OCJ9"
+        },
+        {
+          "resource": "repo://_old_code_to_refactor/hpc/b_download_mrms_quantized_netcdf.sh#L12-L75",
+          "version": "repo-lines-v1:sha256:cd1e65e2298fe6e0f6b1cb87604cf405acf1cbe83757be33315ce996fe1e1a28:eyJzZWxlY3RlZExpbmVDb3VudCI6NjQsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjczZTIxNjQ4NmRlZjQwZTU0ZmU4NGVlNmFiN2QxNjExYTdmNmEyNzgzNTQyOWViNjQwMDUxMGVlNmJmOWYzOGIiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImE0YzNlZDA0YTk1YTNkYTE0YTlkMjM1YzgzZDg2OGJlZDdjMGY0NWNmN2YzZmFhNzUxZWU4ZjUwNTk4ZDIyMTEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6Ijg0YTM0YTVkNGYzNmFmMDdkOTljNDMwYjQzZmMyZTUzMzg2OGVkNzkyYmQ2Mzk5MDJjZTI0NjMwZjI1OWI2ZTMiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjowLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_61e51ed102194b26a664a23d3aefac14",
+      "statement": "The HPC AORC downloader selects 2024 and 2025 and anonymously syncs full yearly S3 Zarr trees beneath raw_aorc/data, reporting sizes and timing without a script-level sync-success guard.",
+      "evidence": [
+        {
+          "resource": "repo://_old_code_to_refactor/hpc/d_download_AORC.sh#L8-L64",
+          "version": "repo-lines-v1:sha256:f9c81b57026c1c191f99b786d1df02a8923681a06d5cb2d4bdcb84cd8efbf3e2:eyJzZWxlY3RlZExpbmVDb3VudCI6NTcsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImI5YzUwN2RkZDRkNDJmODM2YWVjZDM5YmEyMDMxYmI3OGZjMTA2ZTFkZmQ5MjVhM2E2ZmY4YTUzMDU0MGYyNGUiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjgyMTJhYzM1NGE3ZWFiZTY1MmJkMWYxZjFmYjM0OGY4NGQ0NjNmODhlYzczYWQzMmE0NzdiODNkMDAzNjk5YWEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6Ijc5MWI5YjJiNmEzNzViMDQ5YTllMDg0ZTA3ODIwN2M5YWYyZTg5YWEyZGM4YjlhOThkOWFiZTE5ZWJjY2U4YjIiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjoxLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjAxYmE0NzE5YzgwYjZmZTkxMWIwOTFhN2MwNTEyNGI2NGVlZWNlOTY0ZTA5YzA1OGVmOGY5ODA1ZGFjYTU0NmIifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_1b7e9099bc7f48bb838b159ed7e4aa49",
+      "statement": "The absorbed AORC downloader requests the exclusive-end range 1979–2023, selects APCP_surface as rainrate, buffers gages by 2500 source-CRS units before reprojection, clips a bounding box, and shifts negative longitude labels by 360.",
+      "evidence": [
+        {
+          "resource": "repo://_old_code_to_refactor/from_multidriver_swg/_a2_dwnld_aorc_pre_mrms.py#L27-L29",
+          "version": "repo-lines-v1:sha256:b890f7d2e5cc05592a4e7ee45134ef82da70fa0f89b4edabf0a434c7cfee752a:eyJzZWxlY3RlZExpbmVDb3VudCI6MywiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiYjQ1Yzk5N2FlODA3OTlmMGY4NzkxYjJhOTY1MzViMmIwYmM4OWY2YTg1NGRkYTM5NWUxZDA5NDNjMTY3NGQ5OSIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiM2U1MGZkZDA4YzI5ODVkZjA4NjQ3ZmNmNWJjNjBiNGJlZTkyZTQ3NDQ0MzgxMzlhNjQ3ZDM3M2YwM2FlOGU4YiIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiZmQwMGFjOGFjNjQ4NTA3MTQ4OGM3YTI1OWZjZTgzNmNjYTcxM2UyNzgwMmFjZTk4MjY4NWIxNWQ4NDFjNTQ2ZCIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiOTEwYzNlMWY0MGYyMGI5YjU0ZmRiZWMyZjA1OWU4ZDZmZjljM2YyZmM4Nzg5MWMzZDlhYzVhMzllZGU0MmNiYSJ9"
+        },
+        {
+          "resource": "repo://_old_code_to_refactor/from_multidriver_swg/_a2_dwnld_aorc_pre_mrms.py#L50-L70",
+          "version": "repo-lines-v1:sha256:3302276e2ce47b04d6f87921c8ebe5fe0ddde23a9c137b3041834c6f4621334f:eyJzZWxlY3RlZExpbmVDb3VudCI6MjEsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjdiZmJkNGJiNzk5MTAyNzZiNGY5ZmJmYzRiZDE5MTJiZWNiMzhkZWY5NTNlMDQzYzRlM2VjYjk2Y2EwZWY2MzkiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImU4NDdhZjczM2Q5MzI3MWMwODEyOWZmOWEzY2ZkM2U5MTIwOWJiZGUwNzcwOTViZDhkZTUyZTgyNDJhMTI3ZjAiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjZlNGJkNGRjMzczZjgwNWY2N2E2ODE1ZDQ4ZDAxYzI1OTE5NjQ0MTcwMjIzMTBiOGQ0NDU2YmMxMWNmNjY4MTYiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImQ5MWJiNmFhZDA0ZDA5YTI1MDcxZjUxY2VmM2EzOTY0MTRhZDdmODU5MmI1YTFhMmZlYzIyZmU5MzFlNjM0Y2EifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_1e06eddd4694412dafd38b0cf4f92938",
+      "statement": "The absorbed AORC script overwrites a consolidated combined store with 720-by-2-by-3 chunks; separate historical writes are commented out but trailing opens still require those stores.",
+      "evidence": [
+        {
+          "resource": "repo://_old_code_to_refactor/from_multidriver_swg/_a2_dwnld_aorc_pre_mrms.py#L72-L102",
+          "version": "repo-lines-v1:sha256:014018a44c3351e64dc842d114397b5faa64a9cca99bf5b1ebd63a136b4b74f5:eyJzZWxlY3RlZExpbmVDb3VudCI6MzEsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjU0OWU3NzE1YzllNGRiYzQ5YWQ1MWU3YzJlZTAzMDJmZjBiOTAwODFiZTliODg4ZjVlY2YxMDNjYTgwYzI0ZTkiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImNmNGU0M2FlN2U3MjU3ZTMyZDUxZTFjODViYTJjYTNjNGU4MTEwNjRiMGRhODA0YzJlMmI3MTkxYmVkNjQyY2EiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjYwNjE2ODY4YjJmYmZkYzg5ZDZmOTYyYzhjODk4MWZiYWRmNWM3NmQ0NjMzMTNiNDAwNGVhNzljZGQ1ODQwNmYiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjowLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_dd90719a6dcf440ab2a5d5323e2bae46",
+      "statement": "Absorbed path settings use MULTIDRIVER_SWG_LEGACY_ROOT or a cwd-dependent root, and derive the external gage shapefile from the directly concatenated HRSD_GAGE_DIR prefix.",
+      "evidence": [
+        {
+          "resource": "repo://_old_code_to_refactor/from_multidriver_swg/_paths.py#L110-L113",
+          "version": "repo-lines-v1:sha256:29ce60c0b9335f57f169780b0693e3f9e547d6ecd26304628d85936e981a6415:eyJzZWxlY3RlZExpbmVDb3VudCI6NCwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiMDM3NzU0YjhlNjQ5MGNlYWFjMDI1YTRjNjRlMjllNzEwMWRhMDRhZTNhYmVmMzQxZDU5MDMxYzUyOWY3NWQ2NyIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiZWMwYjJlMWY4YWQyZmJhNTMzOThjNTUzOTkwZjhiOWZhNTBhZTcyMWQzODdhM2ZhZjBmMGJjM2Q0ZjA3NWVjNiIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiMmM0Yzc5ODIxYjYxNDA0NjEwNWRjZjYwNmU0ZTM4ZGViNmEwZTBjNzU2MzBiY2MxYzNlNGZkYWI1NDM1MDBhNCIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiNTQzMDhlMDFmMWNhODIxYzlkYzdlNjNkNTlhNTJkYTRkMmQ5NjAyN2M5YjdkMmQzODlmYWUyMmU2MjYzNmRiZSJ9"
+        },
+        {
+          "resource": "repo://_old_code_to_refactor/from_multidriver_swg/_paths.py#L46-L55",
+          "version": "repo-lines-v1:sha256:c99de3055b057c542af217c6a5cb736cb4a00f8946a8f7b204cd01a27b03eece:eyJzZWxlY3RlZExpbmVDb3VudCI6MTAsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImI2NjE1OTdmOTJjMmI0NmYzZThkZTljYmY2Y2YyOTU3NGFlNTJmZjZmMmZhMWI3MGY1YTIwN2YxNDlkNDcwMzgiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjYwNzg2YzRjZGY4ZThjMWIxYzViYTJjYjAzMTQxMDk3NTIxODAzYmFiMDdhNmU3NjQxYjExY2U3NjJiOTM1NWMiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjY2OWEwZTY2MjBlZWZjN2ZiZDM0ODhlYjg4ZTFkMzJiNTUxN2FlMjA2NTYyMThjNjE4MmY0NDU5NTFkNWY3NDEiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImY5ZTZmMDlhYjM1YTgwNmU5ZjE4OGQzMDUyNWIxNzJlYmU5MTNlZDEzYzI2MzQ2MzNlMmRlNDMwMTg0YjFjYTcifQ"
+        },
+        {
+          "resource": "repo://_old_code_to_refactor/from_multidriver_swg/_paths.py#L77-L78",
+          "version": "repo-lines-v1:sha256:be10b7d293f76801f06e67d21fd6e6824fc9ed9e3b72638d076579a8fd7061c0:eyJzZWxlY3RlZExpbmVDb3VudCI6MiwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiM2FkZTM3MDgzZjhlODE0MDUwY2E3ZDMwMzUwN2Q3MWU3YWQzYTQyY2U0ZDIwM2U1Njc2MzI0MWY3OWI4M2M2YyIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiMGQ5MDgwMDM1ZDRhNDljOTNlN2M2M2RmMTljYmYxNTI2NGIwZjYxNDI3NjJmYTRhYzA1MWRkMWI4NGM3NTZmZCIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiMzY5YTVjNjdjODViOGI5YmMxNDZmZmRhN2IxMjc4NTJiYTdkMzg1M2M4ODgzMGI0YTNiMWRhODNmODVmNDgwNiIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiZTczNzE0Mzk2NWRjNjlmNTAyNDZhZWZkNjI2ZDk4NjU1NTg2Zjg2YzA5ZTRhZTRhMTY2MDNmYmU4NGI2NDQ1NiJ9"
+        }
+      ]
+    }
+  ],
+  "verification": {
+    "by": "openwiki/0.9.0",
+    "at": "2026-11-20T07:39:11.002Z"
+  }
+}

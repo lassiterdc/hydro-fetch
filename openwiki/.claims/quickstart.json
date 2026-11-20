@@ -1,0 +1,100 @@
+{
+  "schemaVersion": 1,
+  "pageVersion": "sha256:62dcae4f443293840c6896df32f9ec816439c6a82cbc0165d1f3d11bcc940fcd",
+  "claims": [
+    {
+      "id": "claim_6f465ee4be484f04a13c4b641e7cc854",
+      "statement": "The implemented source package exposes only a greeting and version 0.1.0, with no CLI entrypoint declared in packaging metadata or hydrologic API implemented in its sole source module.",
+      "evidence": [
+        {
+          "resource": "repo://pyproject.toml#L1-L38",
+          "version": "repo-lines-v1:sha256:c5de4190a6bfeecae72c1ce38ac86c6e163ffe9186ba544130a0fd7a4f187652:eyJzZWxlY3RlZExpbmVDb3VudCI6MzgsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjA0NTY5OTQ2YWM5YmJlN2NiMmNkZWMzZjhiZWNmMzQzNzUwYzU4YjliMzIxZWMyMTk1YmZiYWFiMmFhOGM0YmEiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6Ijk0MGViOWQwNmM5ODI4MmE3NTc4ZTE3MWYxOTI3YzliOTA4MjhmODljZGJjMzExNmNhMDNkNDYyYWZmMzViM2IiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjowLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjowLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUifQ"
+        },
+        {
+          "resource": "repo://src/hydro_fetch/__init__.py#L1-L15",
+          "version": "repo-lines-v1:sha256:84b7faabb00078db9321ca4d81820634366afd2aff6f442a9b403e569380138b:eyJzZWxlY3RlZExpbmVDb3VudCI6MTUsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjA3MjEyMTgwMWNlNDI5YTg1ZGY4MTc0MGJhZjdmNDNlNTdlZWFmNGQyODJhZTE0Y2I0YmNkZmZkZDE4NWRhMzkiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjA4MDc2NGFhYjU3OGI5ZDc3MTVjM2JlOTNiNGVkYzUxZWY1YmEwMTYwMGVhZTE1ZmY5ZjRjMjAwMmUwYTU5ZmUiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjowLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjowLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_06676962c96d4e439480b0d45fdf4fd9",
+      "statement": "Documented source installation uses Python 3.11 and editable pip installation, with an optional docs extra; usage calls hydro_fetch.hello rather than a hydrologic workflow.",
+      "evidence": [
+        {
+          "resource": "repo://docs/installation.md#L1-L18",
+          "version": "repo-lines-v1:sha256:a179907fbf921d6e7a63a7bede42810e5ffb8260212840c679e01e9bfc87935a:eyJzZWxlY3RlZExpbmVDb3VudCI6MTgsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6Ijk2NTAwNzc1ZjRiMDM0YmNjYjQ5YTM2YWRmOTVjYTc2ODZjZDEwMzc3ZmFmZDcxMTYxMDBkNmI4M2E3ZTM1NTEiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6Ijg4NTFhNTRlOWYyYzYxNjU0ODg0NjI0OTRlYjRlMjViZTdiZmQ5OGUwZjZlYTg3ZGNkZmFlNWE3OTJhZmVlNDIiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjowLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjowLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUifQ"
+        },
+        {
+          "resource": "repo://docs/usage.md#L1-L12",
+          "version": "repo-lines-v1:sha256:ff55a9d4b003ab2efda9f57f60c5f4eaa0a60aacd3e7c121f770f44e36e65490:eyJzZWxlY3RlZExpbmVDb3VudCI6MTIsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjBiY2FjMDRmMDFkZmU5MzY4NzY1YTY5NzU5YjhkNjQzNDk1NDg2MzBkNjA2YTRmMTRjYjVlMWM3ODQ0NTRjMjciLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQ3YzA2YzU2MWQ1YzMyNzM0MzY4NTI2OGE0NmIzMzkxZjM5OThlZWU4OTBkMmJlNTFmMGQyMWNjNGE1M2FlNmQiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjowLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjowLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUifQ"
+        },
+        {
+          "resource": "repo://pyproject.toml#L12-L27",
+          "version": "repo-lines-v1:sha256:58feb36ab8eb8f67f225b974f49734f7314d129a420b080f3f5cadf5eea6070b:eyJzZWxlY3RlZExpbmVDb3VudCI6MTYsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjkyZTc4NWQyMzE2YmM2ZDJlZjkwMjA2N2UwMWE0ZWFjOGM1MTI5NDc2MTAxMDFlNGMzNDE1N2JjMmY4YzJlN2MiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImY5NDE2ZTA5Zjc4YmEzMTZjMDMyNTY4MjEzYjg1NWVlNzU2ZTQxNTY1ZDkxOGYwOTUxOWM4MWZkNjIwZjQwNjAiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImU2ZTI4MTg5Nzc3Zjg4NTVjOTA5OTUyYzYzZjY2ODNkOTI1NWRmOTdlMTUyMzcwNjA2ZWM2MjJjZGJjZDRlYjMiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImJiODUwZDA5MWFlODI4MTg0YWQ0YjAyYTliNjdkN2M1NGI0OGE4ZGI3ZTE1OWFhNzA1ZDk3YmMyMzA2MGFkNTQifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_9e9d8616dbf448a8a13c050eb46edfc5",
+      "statement": "The Conda environment includes scientific, geospatial, data-format, cloud, development and orchestration dependencies with an editable checkout install, but legacy HPC wrappers separately activate mrms_processing and site-specific modules.",
+      "evidence": [
+        {
+          "resource": "repo://_old_code_to_refactor/hpc/__directories.sh#L14-L26",
+          "version": "repo-lines-v1:sha256:22dc72ed6e42fbddca6c1443137d624b71d3b26a7485b52c0427a5a6b4aedc25:eyJzZWxlY3RlZExpbmVDb3VudCI6MTMsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImZlYTQ3MzMwMjRlMTY4NzYyYjgzODhlN2M1ZTcwM2NmYTUwMDE4OGI5MWQ1MGE5NmM5YjE1NjFhMGM5ZDA3ZDAiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjlkYWRhZWE5MzllN2I0OTlmZWNjMDUxZGM3YTYzYjRmZTVhZDUwNzkxMmRjODJiNDdlOTMwNmU1Mjc3OWE5ZjEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImY4MDc0NTIyNGZjNzQwM2RhOWYwMDBiZjhkMjFiOWMwZjQ1MmExNWVmOTNjMmMwYjM4MzIxNGJjYzU2ZmZjNWQiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjZlOTc0NzNlOWVkNDlkY2RhMDBlMjdjODAzMDBkMGVhYWE2MTcxYzg1MmQwNzkwZDc3ODBmYWNhZWQ3ZDAxODMifQ"
+        },
+        {
+          "resource": "repo://_old_code_to_refactor/hpc/da_cmbn_to_dly_ncs_frmtd_for_RainyDay.sh#L52-L57",
+          "version": "repo-lines-v1:sha256:a0745ffbee901f0fd848c93df082602762790b47ae06fcffde14196e79e56dee:eyJzZWxlY3RlZExpbmVDb3VudCI6NiwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiZmJjMTFlMjAwNGI1ZGZkODVjZDFkMjc1MWQ5Mzg4NGM4YTc5OTQyOTY0NGQ1ZmZhZjgzMTRkN2Q0YzVjMzEyNCIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiMjQzNTE2OWQyZjY2MjE3ZWU1MTIyNzhhZDk0YTI3OTRhNjA5NzkyZDRiZGY0ZTQwODlmZjMwOTU5MDk1MWM1NiIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiOGNlZmMzNzY4Zjg4OGFhNGNkY2VjYzcxN2M3NmI5ZjJjY2FhYjNlMDM1ZjIwODU0NTNjNjdlOWVkNjkyNjlhYyIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiMzE2ZGU1NTMwZGY2YTMyMGRiNTU2NTBkMmQ2ODI4MjkzNGNhYzc0NGM1ZTcwMGU0M2I1ZTliOTgzMjNlOWVmYSJ9"
+        },
+        {
+          "resource": "repo://environment.yaml#L1-L56",
+          "version": "repo-lines-v1:sha256:b2de5173ba028791cae6e9ec9846e7e35b3e5356f7706c275f73896b16a51b77:eyJzZWxlY3RlZExpbmVDb3VudCI6NTYsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjZkODI0ZTQwZjVhMmYxYjQyODVlYmEzMjVlN2M1YTkzMWY2MDZjN2U4NTU5ZTY4ZjJlOWVhNGVjZTBkNzZlNzUiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6Ijg4MDA1MzQyMDMyNzE2NWYzMzEwNmYwNWJkMWI5ZDM4MzQzOTRhMGVmYWIyODk5OTZiYzcwMjJhZWQzOTU3MTQiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjowLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjowLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_e9601415b7204cf2b95ca0c5c8815f2f",
+      "statement": "Legacy daily preprocessing/correction exports Zarr while the older hourly/daily aggregation consumer expects NetCDF, and correction's reference sorting outside availability guards can fail before uncorrected fallback.",
+      "evidence": [
+        {
+          "resource": "repo://_old_code_to_refactor/hpc/_da2_resampling_to_same_tstep.py#L689-L702",
+          "version": "repo-lines-v1:sha256:52dd814aa229a66ad1d02c09f44d88fca360a6b75963192f7890edc8520b7106:eyJzZWxlY3RlZExpbmVDb3VudCI6MTQsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImM4YTc0ZjE1NjFlZGMwYjA3YjhlNmYxZmJkZGNjNWE5NTM2MGI4OThhMjdlZTFkMjRiMGMzYWQwMTFlYmJjMjIiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjdlNmQwZjE3MGM5YjZlZDEyYjUzZmNlNmM3M2E0YjE5YTJlNDlkYWRjMGE5NGMyZDEzOTk0YTdlODcwZDc2NTMiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjJkYjBlMTkxNWNkMDk5NmZiN2Q1ZjdhODVhMzUxYTcwZGM1NTQ3ZjAzNjk2MzcyOTU5YWMzNDAyZTdmOGUyM2UiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjFhZWRhOWMyZDk2NjU0M2U5ZDNhYjk0ZTE5NmFiMmM4ZTVhMjI0OGEzN2NiOWQ3NzNhMDI4ZGE4NGFjMTkzMTIifQ"
+        },
+        {
+          "resource": "repo://_old_code_to_refactor/hpc/_da2_resampling_to_same_tstep.py#L780-L804",
+          "version": "repo-lines-v1:sha256:c4388840f870ebbcaf3577299e608cb82f31b6a941d85214c67ec1301636357f:eyJzZWxlY3RlZExpbmVDb3VudCI6MjUsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjM3ODQ0YWFhM2FjODRhYjgxOTMwNWVjNDU3ZTkzZmQ3YmMzMDA5ZWZjYTZmODc2NGU2MjA1YjUwNWU1YjRhMjEiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjA0M2U5M2FkYjM5M2M5YWU3MjM0NjZlYzVmMDc5MjM2Y2NiYjJiN2Y0MjUwY2YyNmIxNzg5OTgyODNkYmRiMjMiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjVjNDQ2OWFhYTBlN2Y5NjI0YmYzNjYyYWQ1ZDFkOWQ5ZmQ1M2YxYTAwN2E5MDRiODNjNTM1MGRlYTc2YWYzOWYiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjIxZWE3Zjk4Y2E1NDMxZDkyMDdiY2UzYjMzM2I4ZTRmMDUzYjhiNzk1ZGU0ZTU2NjljYzEwNGRmM2VkNTQ5NWMifQ"
+        },
+        {
+          "resource": "repo://_old_code_to_refactor/hpc/_da_cmbn_to_dly_ncs_frmtd_for_RainyDay.py#L668-L674",
+          "version": "repo-lines-v1:sha256:aefa5e949eb19fbb202bbd183df1f9ebf466fa836947c25f7bbca74517192386:eyJzZWxlY3RlZExpbmVDb3VudCI6NywiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiNTE0OWYyMjY5YTEzYTk5NTAzZjVlZjk3ZmQ1YzE0OGYzODgxM2I3ZGE0YjUzMDI2ZDRmYTIzYTI0ZWIyM2Y5NiIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiZDY5ZGM0MzM4M2E1MTAxODVhMDI0MGJjZWEzYmU1ZTVlMmMyNDJmOGNmOGQyYTc4MmE5OThlNGU5ZGM5MzAzZiIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiYzE1Y2VkM2VlMWRhOWYyNGIyNDQzMzVmM2ZhMjZjNTUwMDdlMzQyMmE1NzUzZDNmNTdlYTNiZDA0YThiMzM5MyIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiYjQ1YWIzOWNkMzEzY2M2ZDdjOWRlYTNiYzk4MzZlMDYxNGZhYjcwOWY5MDI5NzU4ZjM4ZWQ0Y2I2MjBmZjk4NyJ9"
+        },
+        {
+          "resource": "repo://_old_code_to_refactor/hpc/_db_resampling_to_hourly_and_daily_timesteps.py#L30-L47",
+          "version": "repo-lines-v1:sha256:65ae1d46c2d6c4c4227308e5ec7ee497b0593f033d1ceec895ce52fc7be0ddaf:eyJzZWxlY3RlZExpbmVDb3VudCI6MTgsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjMwZWMxNWVlZWYxNDAwZWM1MTYyYmJmMDRlZDNmZmZkY2QwMWY3YmM4YmUyYzE5NDdkZGNlN2Y2NjI2MDRiMTkiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjEyZmY4NjZkYTAyNmI0ODM4NmE1NjIxMGVkYWQxYWMzNzMxNmYyOTA3ZGJhMmFiYjViMWIwZmVlM2JlNWYyZTYiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjAwNjI0NDg0NzgwNGU5MWM3ZDQwMzJlMmY4NDc4OTRmNmFhOTM0ZmM3MzY2ODllMmYyZGNjMjMyNGRiMmQ2NDkiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImQwNzYxZjFlYmE3OTYxOTE5ZWJkNDYyOWFiYjcwODQwZjE5MjIwZDYxMWQ1OGY3Y2RjY2U0ODg1MGEwNGQ0ZDQifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_2d283839b86c4419b42d6687733bd4fc",
+      "statement": "Current source declares AGPL-3.0-or-later, whereas the README records older published v0.1.0 metadata as PolyForm Noncommercial and notes trusted-publisher setup for publishing.",
+      "evidence": [
+        {
+          "resource": "repo://README.md#L27-L33",
+          "version": "repo-lines-v1:sha256:8df9dc385092ce2b77e0a24fe634235c27dd9333da9ce789796337519003c318:eyJzZWxlY3RlZExpbmVDb3VudCI6NywiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiYWUwNzBkYTY5NWYzM2VlZTlhZDlhNmYxMmNiMmMyYzVkODA3NDEwM2M4ZGY1Y2UzOTZmZjVhNjVlZGU4Y2UzNyIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiYTZlN2YwNGNiMDNmOWU4OTgyYWIxZTc3Mjk0NzA2YjBkYmEzZTExNTc1MzkzZTUxNDNhOWEyNjg2ZjdiY2RmMSIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiYzE4NWFlY2E0ZGRlYzNmMTg3OGI2OGFmZjc0NWZiMjc4YTJkYzAzZmYyZTA5YTNkMjAxMGZhZDM4NjA0N2MwMSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjAsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiZTNiMGM0NDI5OGZjMWMxNDlhZmJmNGM4OTk2ZmI5MjQyN2FlNDFlNDY0OWI5MzRjYTQ5NTk5MWI3ODUyYjg1NSJ9"
+        },
+        {
+          "resource": "repo://README.md#L5-L11",
+          "version": "repo-lines-v1:sha256:a5e8df2b17cd062c6cff15d6324b5f07459919c63dd578196e89a1833577c2f3:eyJzZWxlY3RlZExpbmVDb3VudCI6NywiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiYzMyZmRkY2YyMWJkZDZlOTQ1OTA5YzBjN2U5NDFiMjc5ZjY2MzE1ZTUyMzExMjI2MzAwZjAxY2Y2NjE1NmFlMCIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiYzIzM2NiNmM1MzA1ZWJjZmM5MjRkMDllMjI0OWM5Y2I1M2E5MjJkNGY0ODM2MzM5OTRjYjljZDI5YzI1ZmJiOSIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiOWRkZTFmNmNlYWM0MGJlYjgzZGQyYzhlZThiZWM3ZjdmMTEzZDgxYTE1ZDVkOTQ2OWIzYzMzMDEyY2QyOTI1ZSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiMTIwNDk0MTA5MzJhN2I5NzhhNDBkZmU2MWIzMWI0ZjQ2MWE4MWExNjFhZTI0NzdmZWEwMjUyYTkzYzkzNzE2ZCJ9"
+        },
+        {
+          "resource": "repo://pyproject.toml#L14-L20",
+          "version": "repo-lines-v1:sha256:cf59de00c7ec21c5cdd36eb41519eb9ec19ac55275e4ed28d688ee12e5c6ba0e:eyJzZWxlY3RlZExpbmVDb3VudCI6NywiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiMDE2ZWViMmRlMzE4MTU0NzNiYWU4NzhjNjI2NDM4YTAyNDZjZGJiYWRlODVkYzc3NGIwNzhmZTBiYjk0MDQ4MiIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiNzZhYjQ3MWNlNTk3OTAwMWVjNTFmOTc4OTNjYjdkYjU0OWQwNzQyZTE3OWIxN2U5MzBiNDNiYjlmM2FjZTVlOSIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiYzc2ZjQ5Y2Q3OTg3MzUzODY5ZTYwMWNkYjE2NTlhMzU0YjIwMWRlOTk5NTZmM2RlMzM5MGY3YWZiZWUwOWVlNCIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiN2I2ODQ1OTFhNzhkZjRmODcxYjE4N2QxZDQ4NTRiNDhiZjgzZTdkZmFmNWZkYzA3MjdjYmYwMjlmZWI5YzdiMCJ9"
+        }
+      ]
+    }
+  ],
+  "verification": {
+    "by": "openwiki/0.9.0",
+    "at": "2026-11-20T07:39:11.002Z"
+  }
+}

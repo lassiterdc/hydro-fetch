@@ -1,0 +1,110 @@
+{
+  "schemaVersion": 1,
+  "pageVersion": "sha256:8b278648768afc50cad9df2d46b2c97db85c88054ad333bb0868ad462149fcf2",
+  "claims": [
+    {
+      "id": "claim_21e3b6515d29465eb3b4ad85e98fbbf6",
+      "statement": "The gage extractor clips a buffered gage bounding box with 0–360 longitude bounds, repairs duplicate coordinates using a reference grid and fills missing uncorrected-day fields from a bias-corrected template; it assumes usable reference datasets.",
+      "evidence": [
+        {
+          "resource": "repo://_old_code_to_refactor/hpc/_i_extract_mrms_at_gages.py#L31-L117",
+          "version": "repo-lines-v1:sha256:9b2fc6caeb1f81cc79650b53a269445b4aad8735360b7beb49f143c7bc0a88f3:eyJzZWxlY3RlZExpbmVDb3VudCI6ODcsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjI1MTQzZTJmZTk2MjNmYWIwNDI0MzEzY2RlNzRlNmQ3NGQyZTdhY2JlMjQ2NjQyYmJhYmRlODkxOTZjNTNlYzEiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImE2OWUzMTA3NzJiYzZlYTdmZWY0OTBmZjQ1NDg3M2IzMGVjMzg3NGRmNWMwMzI1ZjVjYWJjODJiMTkyN2JhMTMiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImNlNGZkMGE1ZGY2YTc1OTA5ZDBkYjk0NTE5NWNmMmU4ZjBlNGE0YWFkMTIxM2UxNmI3ZWRkZTQyZDljYjc5NGIiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjJjMTg1OWE3NjYwZGJiOWZkMzY4MmM4NGJjOGE3NzBmNTZmNzA2NTEzY2U1ZDkwNmI1NmFhN2JlZWEyYTcyNGMifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_4433cef22f7b47a1a4a7d7fe692ee767",
+      "statement": "Extraction separates time-bearing rainfall from date-indexed QAQC and overwrites yearly Zarr outputs; its SLURM wrapper also attempts all-year processing on array index 1 without a dependency barrier.",
+      "evidence": [
+        {
+          "resource": "repo://_old_code_to_refactor/hpc/_i_extract_mrms_at_gages.py#L108-L142",
+          "version": "repo-lines-v1:sha256:97d7cadd4d1064a231fc63d7adb0771c2e4f32ea05628244e4a692af19dc7d7c:eyJzZWxlY3RlZExpbmVDb3VudCI6MzUsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImE0NTkxMDQ1NWI0NWI3ZDdlZDhlZjBlNDA5ZWJmM2RmMGVkMmUwNTgyY2Y1NDRkZjMyZjhiYjM2NjAyZDYxZGQiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImJlZWMxN2RiOThiMjE3M2E2NzU2YmNiODYxOGE5NTliYTdlYTZlM2Q5MWE0ZTEzNjIxMzNlOTY3YzgzYWQzMDAiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImQ1YWRkMzk5ZjVkZjE2OTM3NzRkYmNjMDk2NzFiZjViOWZkMTJiMWUzMzgwZTE4ZjNjYzUxYTM3NWU1MDRmYjQiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjI1ZDM3YjJkMTFhMmU0NTliZGI1Y2Y4MmZiNmYxYzZjMWYwODEzZDEzZGI1NzhmZjc5YjljOGExMTgwM2Y3MzEifQ"
+        },
+        {
+          "resource": "repo://_old_code_to_refactor/hpc/i_extract_mrms_data_at_gages.sh#L32-L41",
+          "version": "repo-lines-v1:sha256:4f885abdae01f6a9b3302fe77842c536ce892a8fa0236c91cf81b787f814f929:eyJzZWxlY3RlZExpbmVDb3VudCI6MTAsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImRiNWJkZWUzMWRhZWQxZTgwZGI2YzJmM2U4NWI5OGQyNzI1ODU4YWFhN2JhZDM3ODc5NDM3YmFiNzU1NjI3NDIiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImI0YmRjODQ4MTA5NzIyYTM4M2QwYTk3MmM2ZWI4NTlmMmFiZDI5NTY1YjhjNGNjNzE5OWU3YzllYjcwOGYxYjciLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6Ijg2ZDU1Njc3ZDU0YWNjNTA5MjM2M2ZkOGY0MGJhYTM2ZWZiZjliZWM1ZGYyYTZhMzE2N2Y2ZWJmYWY4YmI0YjQiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjowLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_45125fdc9a8941a690e00bab6cff8371",
+      "statement": "The watershed consumer loads rainfall and QAQC on different temporal dimensions, normalizes longitudes above 180 and separately plots QAQC daily-total comparisons.",
+      "evidence": [
+        {
+          "resource": "repo://_old_code_to_refactor/from_multidriver_swg/_b_gen_wshed-precip-tseries-from-mrms.py#L118-L174",
+          "version": "repo-lines-v1:sha256:ce8a43f3bfcc0d1b8217e3ee1cafe039dde9415a03a7bff3ba51dae18f15a577:eyJzZWxlY3RlZExpbmVDb3VudCI6NTcsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjZkMGQ2NjJlYjIwYWQ1Y2Y4YzViMGRmMTQ3YTc2Y2E5NDU3MjA1ZTJjNDY4NWZiZjMxMjUwYjdmZDBhM2IzMDkiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImY0MjJjMzY1N2M1M2U1ZGNlZTVkM2VlOTM5Y2NlYzU3ZjkyYjAwMGQ0YzgzMzNkM2E3ZmQ0ZDNkMmZjMDllNTUiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjFkZTYwOTdlMmY4MGQyNjZmODdlMGVmZGVkOGY4MjI3ZTUyYTJiNmU1ZTI4YTkzMzc5ZGQ4YjMzNTQ3Nzc2MTgiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjhmN2YyMmNiYWI5ZDg2NTQyOWFjZDA5M2RjMzMxZTU1OWE4OGFiMGFhYzRlZDcwNjBjMmE0NTM4NGUwOWJhNDQifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_2275ae79a2eb4d7ea230638d33dca811",
+      "statement": "Subcatchments are matched by centroid to nearest MRMS grid points with grid points projected to EPSG:2284, and AORC points are matched to selected MRMS points with duplicate AORC matches rejected; this is not area-weighted averaging.",
+      "evidence": [
+        {
+          "resource": "repo://_old_code_to_refactor/from_multidriver_swg/_b_gen_wshed-precip-tseries-from-mrms.py#L177-L231",
+          "version": "repo-lines-v1:sha256:bdd4b457b7099633e0cbe679e6721854ef076ed0b0862952eae7e28764fbae7c:eyJzZWxlY3RlZExpbmVDb3VudCI6NTUsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjExNWUyOGMzNWUwMmRiYTIxMjcwODkyYmQ1ZTRhZjIyNzY0ZjJjOTYxMzY2NmZmY2JkOTQ5MTk2NzhhNjc1NTIiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjNmNGFkYWVmNWFmMWE2MmVkMDFiZTgyYmRlNjk1MWExNWE1ODdjOWYyODljYmNkNGE2NDZiYzRkNTYyMTcxYmMiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImE3ZTgyYjY4MDMwOTkxYmRkOTQ1OWY0NTk4OWQzODI0OWU3MmRiMTU4MjliOWNjZWFkOTA4NTE4NDY2ODhjYjciLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImY4ODU5ZmU5ODJjOTYwZGFlM2I4ODg0YTY5MDQ1ZWM0MzRiNzllOGU0NTdiNjgxNjAzNjdmNjc2NTMwYzJkOTQifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_5ff9b7a805d04a418faa24d6f2028661",
+      "statement": "Series generation uses exact rainrate selection, drops missing and duplicate records, sorts times, adds an unweighted rain_mean and requires common bias-correction status; MRMS and AORC are written separately rather than actively gap-filled together.",
+      "evidence": [
+        {
+          "resource": "repo://_old_code_to_refactor/from_multidriver_swg/_b_gen_wshed-precip-tseries-from-mrms.py#L137-L148",
+          "version": "repo-lines-v1:sha256:fe0312cddde1b7997c8b3e10f13db4a154a8adc7640f4e78588b871e9ed8b4dc:eyJzZWxlY3RlZExpbmVDb3VudCI6MTIsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImM4ODhjNzRlZTVlZDRmOGIzODIxN2Q2NTJlZjM2ZDdkYzM3MjM5NmI0ZGRhOGU3YjVhZWU1NDQzYjM2YWRjYjEiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImM1MzJhMWE3YjI2YTJlN2YzYWM4MTg1NDcxNTZkYmFlY2IzNzNkYzk4MzcwMzQ2YmNlOWUxMWY5ZmFhMDM0ODQiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImI0ZWEzNGNjNjJlZTRlZTY1OTIwNzRlOTgxZTRlMjkwMGNiNjM1ZmQ0MGFkODY4NjRiMTZiNTc1Y2NmYzRmN2YiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjAzN2E5YWVlYmJlNWI3ZDExNWVkY2YzY2MxMmZiOTFiZTg3MjhmODIxMDQwYTc4NjlmZjc2ZmRjYTFlYjdjNjEifQ"
+        },
+        {
+          "resource": "repo://_old_code_to_refactor/from_multidriver_swg/_b_gen_wshed-precip-tseries-from-mrms.py#L253-L303",
+          "version": "repo-lines-v1:sha256:611da11c9296668bd6df32987373eb008d0c919f78d578e1b83809215c5e8879:eyJzZWxlY3RlZExpbmVDb3VudCI6NTEsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImJlMzM1NWRhYjIyNmNkYTNhNWNlNjFlYzVhZjJkZGNhOTRhYWY5NTBlYTI2YTQ0ZjU4MmViNzdmMWIzYTc0MjIiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjdlMTQyZDE2NzhlZjljOWYyMjkyNzc4NzUxMGQ1OWNjMTg0YTU5MWVhYzljYzcyMTFhNDE4Y2M0N2E2NWIyYzIiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjEwODlkNWZjNDE2YjViZjRkYTNkYTVkYmE2YjM1Nzc3NjcwYjYyMTk1OGEzNmUwYjJkY2YyOWI3YjYyOTQ3MTYiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjZhM2NmNTE5MjM1NGY3MTYxNWFjNTEwMzRiM2U5N2MyMGVkYTk5NjQzZmNhZjViYmU2ZDQxYWQ1OWJkMTIxNjcifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_374338c461984c9289948b19a35aa0d6",
+      "statement": "SWMM export divides rates by 25.4, keeps positive values and writes date/time/value rows with comment headers per table column, erroneously treating mean and status columns as gages.",
+      "evidence": [
+        {
+          "resource": "repo://_old_code_to_refactor/from_multidriver_swg/_b_gen_wshed-precip-tseries-from-mrms.py#L308-L344",
+          "version": "repo-lines-v1:sha256:18381d0dab3f1e94dd15f67ccdff4275130cf0d7652e00060e823c366c748fe9:eyJzZWxlY3RlZExpbmVDb3VudCI6MzcsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjAyNTUwZWVjYmU4YWI3NGVkZDNkMDkwMzdiMmRmNzkwNmE1ZjM1MWMyYzgwMTNjMWVkMzg3MjljM2RlYTllMjciLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjkwYWRkNWQ5ZTRjZTA4NmQyMmU4Yzc0YjNmNDE0MmZkYzVlMTA4ODVkZjRiMWI3MWE1ODkwYTkxZmUzYmRmZjAiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjZhM2NmNTE5MjM1NGY3MTYxNWFjNTEwMzRiM2U5N2MyMGVkYTk5NjQzZmNhZjViYmU2ZDQxYWQ1OWJkMTIxNjciLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjoyLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImIwNWNiMzVlZjQwZTNmZDE2MGM1OWIxZGU1Y2ExMThhZDBhNDNhOTdhOWNiYmUxZTVmOGY0NzE1YjhhYWEyN2EifQ"
+        },
+        {
+          "resource": "repo://_old_code_to_refactor/from_multidriver_swg/_paths.py#L61-L61",
+          "version": "repo-lines-v1:sha256:d8ff4b729d794c519c2bc4ff9f18dbd1b41c4c1d4f190b795ad7b76f1191042a:eyJzZWxlY3RlZExpbmVDb3VudCI6MSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiZDhmZjRiNzI5ZDc5NGM1MTljMmJjNGZmOWYxOGRiZDFiNDFjNGMxZDRmMTkwYjc5NWFkN2I3NmYxMTkxMDQyYSIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiZDhmZjRiNzI5ZDc5NGM1MTljMmJjNGZmOWYxOGRiZDFiNDFjNGMxZDRmMTkwYjc5NWFkN2I3NmYxMTkxMDQyYSIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiN2UzZTRmNTIzMTJkYWE3NDExMDM2YTFmNjRmMjdhYWFlODYxYWNiOWVlNDEyODU4NWFlY2ZkZjg3MDU4YjUzMyIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiODNkYjM5NWNkYjczZGE2MGIzZjViYmQzMDVhNjBmOGI3OTcwMDBmZDE2OTIwN2NjOTVhZTVlYjRhMDhjNjFlMCJ9"
+        }
+      ]
+    },
+    {
+      "id": "claim_23f65555974a42a287cf692c67a5c498",
+      "statement": "SWMM rainfall formatting is explicitly hydro-fetch scope, while artifact paths and subcatchment-to-raingage mappings remain legacy path/index conventions.",
+      "evidence": [
+        {
+          "resource": "repo://_old_code_to_refactor/from_multidriver_swg/README.md#L55-L63",
+          "version": "repo-lines-v1:sha256:0f751042d29995bfcf3588ed8da88ba7a54d8282a9e569f6ea9544752bfc599c:eyJzZWxlY3RlZExpbmVDb3VudCI6OSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiYzU3NTNiNWE2NjJiN2YxZTkyYjMzOGE3ZDBjMGE4MzQ4MjQ5ZDM0ZDFhOGE0ZGJhODliM2VkYzNjYTVkZDBlMiIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiMTdiM2Q0ZTk2N2FmNmM0OTRlOGU4YjlhOTU1MmY0YjUwNzllOGY0N2E4YjRlMDljYzEyYTNhMzMzYmY4NWJiNCIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiZWFiYjRkYjhhNzVmOTllMWU0MzM0ZTBiODk0NGQyZmZlZDAwOGQ0ZGJiMGMzMTM0YzNjNDgxZmRmN2FkNjhhMyIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiZDFlMWMzZTkzODg4Yzk2Nzg5MzI3ZjhkYWY4Yzc4ZWQ0MzMyMTdlM2EyOGQ1MjViNjc3MGMwNzBlYzAxZGMyMSJ9"
+        },
+        {
+          "resource": "repo://_old_code_to_refactor/from_multidriver_swg/_b_gen_wshed-precip-tseries-from-mrms.py#L252-L257",
+          "version": "repo-lines-v1:sha256:d8cd226d492ad9c8783b61c80badac87b502001dd7108c4a94a48638875f5720:eyJzZWxlY3RlZExpbmVDb3VudCI6NiwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiNTUyZmVkNjlkODU3YTc0Y2I1Zjk5MzlhMDI1M2ZhNzc3OWU3Nzg2OWE5NjBhMTRiMDJhZTNmYjlkNjdjYTA4OCIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiN2FhZjg1YTNiMzAxMTk5YjkzMjQ3YWFhNTIyOWI3NjgwZmFiYjliMGY4M2Y4OThhMjY2NzI3ZmI1MzU5NjcwMSIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiZTI5ZWVlZjMzODNkZDQxMzBhOGE4ZDQ0MDhmYjZlNjIyMTc4YWQxYmQ0MDdlZjJlMjg4NzAwNjg1OTRhOGI0MiIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiYTBlYzA0Mjc5NGY0NjNiNGEwMjRiZDgxM2NkN2ExOTgzMGQyMjI5NGI5NGJlMjZhYjcyZDhiNTRiNTdlZTgyZiJ9"
+        },
+        {
+          "resource": "repo://_old_code_to_refactor/from_multidriver_swg/_paths.py#L118-L122",
+          "version": "repo-lines-v1:sha256:d136a648e8364604517f4c8b4a5e139e6d35b633b7ee4187ec4b1f9b604bb3ef:eyJzZWxlY3RlZExpbmVDb3VudCI6NSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiMDY0OWFjNzE1MzNmMjI1ZmVlMjJjMDZhOGZiZGIxNTU0ZjBiODA0MjYxM2U2MzdmNjkwZDM0M2RhMThkMTVlZCIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiNmEzYzNiYzExNDRiNGY5MDlhMjdhYmFkNDQyN2QyMzQwNTdhNWExNzhlY2ZlOTRkOTVjMTFlZGFjNjRlZjc3ZCIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiNTY1ZmIwZmM3Y2RiZGMzOThlZWQxNzU3MDhmNWZlN2JhN2FjZDhkZGZiZjJiNjI3NjY2MmMxMzliMjkxMDlmYiIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiNjEzNGFhNmNhODNhMTlhOTRiMTBhMTEwN2E4OTdiNmRkYjU1NTFiYzc3ZjhkOTkwMjhhM2I2YTNlOWY5ZGU5MCJ9"
+        }
+      ]
+    },
+    {
+      "id": "claim_25435f13e1c84a918983735b21ab7426",
+      "statement": "The local gage-event comparison assigns UTC, requires UTC gage events, backfills to one-minute rates, averages into 15-minute bins, converts to inches of depth and exports only matched event records.",
+      "evidence": [
+        {
+          "resource": "repo://_old_code_to_refactor/local/a2_create_mrms_vs_gage_csv.py#L35-L112",
+          "version": "repo-lines-v1:sha256:5751721cddfb45a332f80d66c277cdb3c59f61a17b303be495aa6f09d7c83b92:eyJzZWxlY3RlZExpbmVDb3VudCI6NzgsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjY5N2ZjNzg5MjM3OTkzNjE1ODNkOTEzMDRlNjcwZTdlN2IyZmVjZDI3ZGIyYmJjNGM5NmI3ODA5YzExYTJjNWMiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImQ0ZDllM2MyYzdmYWI2Zjg0YTI0ZGYxYWU5ZGVlNWQ4ZmU2NjQwOWI0ZWE3MGNkZTY3NDMwZTdjMzgxMmMzMDkiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjE4MjBhYzE4ZGE4NzUwMjEzYmMzNTM3NmMxMjhmZGY4M2U1NWRkNTYwYTQ5OTAyMDI2ZWQ4NzE3ZTYyNzFjNDAiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjoyLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImZhMmIxMzMwNDZhNzdmNTk5NjY2YTM4MmQ5ZTM5ZDRmMzE4NjJiNjUwZjI2ZjZhYmJmMjA1NmZhMzkwMWU2ZTcifQ"
+        }
+      ]
+    }
+  ],
+  "verification": {
+    "by": "openwiki/0.9.0",
+    "at": "2026-11-20T07:39:11.002Z"
+  }
+}

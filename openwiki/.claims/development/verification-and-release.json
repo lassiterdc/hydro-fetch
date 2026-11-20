@@ -1,0 +1,126 @@
+{
+  "schemaVersion": 1,
+  "pageVersion": "sha256:62ffbe047897b948ef325ce4ebc209adb308f2c88c3fa204b112442539875d80",
+  "claims": [
+    {
+      "id": "claim_92268e72ffa542efac562e347c1eb133",
+      "statement": "Pytest targets tests, but reference-guard CI invokes an absent tests/test_planning_references.py before running the scanner; no hydrologic test coverage is present in the current empty tests directory.",
+      "evidence": [
+        {
+          "resource": "repo://.github/workflows/planning-reference-guard.yml#L12-L24",
+          "version": "repo-lines-v1:sha256:b7075358baa50721609eced10cd7918966179130a34f0717a9170880f83215d2:eyJzZWxlY3RlZExpbmVDb3VudCI6MTMsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImE4MWI4NjRiMzc4MDdmMmVhMDgwNzgwZTJhNmFiN2VlOGVlNmE2MzNjYjc1ZTUzYjE0N2I0MmJjYWFhODE4NWYiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjVlMTk1YzM5ODc2Yzg0ZjU4OGUzYjkyYmJhMDdjYzVjNTk2NDA1YjAyZjBlMDBjNGI3NjVjZDM5OWU4NWE0OTkiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImVlYmUyODEzYjUzZjM3NGM0NmM5OGMyYmQxOWQ1MDg0NWFmZTUyYTdmZTE4ZjUxM2RkNjVhYTQxYzliZmU5ODciLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjowLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUifQ"
+        },
+        {
+          "resource": "repo://pyproject.toml#L36-L38",
+          "version": "repo-lines-v1:sha256:dea41a42b775bbb0cd3837d3a62de266c474ef06dd71cb431b796e1e3da1290d:eyJzZWxlY3RlZExpbmVDb3VudCI6MywiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiODY3NmU2NDE0NjVhNjU1MWU5ZTljZmZkN2ZhYTFlNmE0MmY5YjcyNDgwOTgxM2M5MDNkN2VkY2I1MmYzMDA2ZiIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiOTQwZWI5ZDA2Yzk4MjgyYTc1NzhlMTcxZjE5MjdjOWI5MDgyOGY4OWNkYmMzMTE2Y2EwM2Q0NjJhZmYzNWIzYiIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiNDU4YTAwMWM3MjEwNGJhMDdmOGE3NjEzMGI0OWE3MjM2ZTdkOTM3MjNiMDQyZDNkN2E5YzVmMzdlMTc0OTcyNCIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjAsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiZTNiMGM0NDI5OGZjMWMxNDlhZmJmNGM4OTk2ZmI5MjQyN2FlNDFlNDY0OWI5MzRjYTQ5NTk5MWI3ODUyYjg1NSJ9"
+        }
+      ]
+    },
+    {
+      "id": "claim_9d9a948f1deb483e8e37414db3336fbc",
+      "statement": "The Conda environment supplies scientific and developer tools and an editable install, whereas package metadata declares documentation extras rather than scientific runtime requirements.",
+      "evidence": [
+        {
+          "resource": "repo://environment.yaml#L7-L56",
+          "version": "repo-lines-v1:sha256:aab0f240de442f7f822d234495390a96ba63b403a04e00a390ef2cfec4c674b3:eyJzZWxlY3RlZExpbmVDb3VudCI6NTAsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjUyYjk1N2ZkOGJlOWQ3NjBhYWJlODVmNTgzZWJjMDUwYTc4NjIzY2FkOWU0OTJhYjVjOWIwMjYyNTM2NWUyMjciLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6Ijg4MDA1MzQyMDMyNzE2NWYzMzEwNmYwNWJkMWI5ZDM4MzQzOTRhMGVmYWIyODk5OTZiYzcwMjJhZWQzOTU3MTQiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjZkZjA2ZTliODA3YTUzMGVmYTljNzE4NGFlYzQ1YWE3MjI5NDk2MWRkZDZiMWUwOWJmZjgxYThlYmY2ZDhjZTUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjowLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUifQ"
+        },
+        {
+          "resource": "repo://pyproject.toml#L1-L27",
+          "version": "repo-lines-v1:sha256:e413da39bef4f1aa56da5a9256135f4dfc2521e8de9aeee836a5dd209af466df:eyJzZWxlY3RlZExpbmVDb3VudCI6MjcsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjA0NTY5OTQ2YWM5YmJlN2NiMmNkZWMzZjhiZWNmMzQzNzUwYzU4YjliMzIxZWMyMTk1YmZiYWFiMmFhOGM0YmEiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImY5NDE2ZTA5Zjc4YmEzMTZjMDMyNTY4MjEzYjg1NWVlNzU2ZTQxNTY1ZDkxOGYwOTUxOWM4MWZkNjIwZjQwNjAiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjowLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImJiODUwZDA5MWFlODI4MTg0YWQ0YjAyYTliNjdkN2M1NGI0OGE4ZGI3ZTE1OWFhNzA1ZDk3YmMyMzA2MGFkNTQifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_707287c70c8f45a1a63a0e77d4781b78",
+      "statement": "Ruff fix and format hooks exclude legacy code, with lint configuration using line length 120 and ignoring E501.",
+      "evidence": [
+        {
+          "resource": "repo://.pre-commit-config.yaml#L1-L9",
+          "version": "repo-lines-v1:sha256:470850fdc628c5e32b7c3b90917e2aa2b6daa9b6c0769b2b0b0f0e9f08d538e4:eyJzZWxlY3RlZExpbmVDb3VudCI6OSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiNWExMTBkYjVhOTM1N2NkYTFkNzgyMTZjZGMwYmY4YjI1NWUzMzhjYmMxZjMyN2UwZGYwOGNmYzc3MzkxZGRlZiIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiNzBhOWI4OWE0NDQ1ZjQwZWY5NGM5YWUzMmFhMzFlY2M3Zjg2NzFkZWY5YmRkNDFmYzQ3Y2I2NTcwMzY3YzJlZCIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjAsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiZTNiMGM0NDI5OGZjMWMxNDlhZmJmNGM4OTk2ZmI5MjQyN2FlNDFlNDY0OWI5MzRjYTQ5NTk5MWI3ODUyYjg1NSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiYzg4Nzc2YTllOGJlZTJmYTE3YmM3MGI5MjhmZTE0OGI1NTcxZjllZTI4NjNhMWRhYWQ2MzE0NmMyY2VmZDdiNyJ9"
+        },
+        {
+          "resource": "repo://pyproject.toml#L29-L34",
+          "version": "repo-lines-v1:sha256:dcb73d5a7ec0ffe4898df9e4dcd50c6a6a8d1a3bdefc530e54212238e1dd84a9:eyJzZWxlY3RlZExpbmVDb3VudCI6NiwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiNzc0NWZhYjg2YjEyMWRjODViNGY3ODY3MzM5YTEzZmVlODA0YzhhMDJmNDcxMDY1NzJmMmJmMDY2NGQ1OTUxZCIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiNmFmYmVkNTBhYTg4OGFlNWQ3ODE0ZDg4OGQ5OTFjZmM3OWI4OTBhMzU1Yzk4M2QzZjgyOTA3NDQyYTllNDZjNiIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiMjNjOGUxZTZiNWY5YWNlMzlhZDBlYzFjMDE4YWJkODlmZmU3YjQ4Yjc3YzQ2ZGU5MzAyY2MxMjBkYmIzNDc1YyIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiNTcwMjE1YTM3ODk4YTYzYTI1OWZhZTA1NDY5NjIzMDk4MDU1YmE2NjM5MTkzNDg2YzNmNzY4NzRhMTIyZDIxYyJ9"
+        }
+      ]
+    },
+    {
+      "id": "claim_0f5c856297a540ab8f404d2732141690",
+      "statement": "The always-run reference scanner scans tracked and nonignored untracked paths and UTF-8 text, excludes itself, its test and legacy code suffixes, supports same-line text-match suppression and returns clean/matches/nothing statuses without guaranteeing full detection.",
+      "evidence": [
+        {
+          "resource": "repo://.pre-commit-config.yaml#L17-L24",
+          "version": "repo-lines-v1:sha256:659206c4a0cb02d9b9f0a1450bafb48698b67464f687e56f7b878c78dace2335:eyJzZWxlY3RlZExpbmVDb3VudCI6OCwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiMTA1YWM3YTc4Y2U4ODNmYTE4YjcwN2U4MmYzNTVmNGRkNDQ5Y2ZlY2M3OTJmZWQxZjBkZDI4YWUzZjYwOTg1NSIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiNGQ4ZjgwYjVhNzNlODRiMjY2ZDQ5ZDc3ZGI1NDg1NzQzNjJlNzkxNjBjMDliZjQ2MDExMTJmM2JhZjNlY2RhMSIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiMDhjOGFmMzc1MzY0MTBkNzdlZTg4NDVmNWU3MzBhMmU0ZDk5ZGQ2MzE5MWVlZmFmMzZhMmY2NWZlNWU4NjY5OSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjAsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiZTNiMGM0NDI5OGZjMWMxNDlhZmJmNGM4OTk2ZmI5MjQyN2FlNDFlNDY0OWI5MzRjYTQ5NTk5MWI3ODUyYjg1NSJ9"
+        },
+        {
+          "resource": "repo://scripts/check_planning_references.py#L11-L144",
+          "version": "repo-lines-v1:sha256:d9668fbac7cfe828c1793e887716f049a231a804f275a7b16522f1d488d44a8a:eyJzZWxlY3RlZExpbmVDb3VudCI6MTM0LCJmaXJzdFNlbGVjdGVkTGluZUhhc2giOiJlNTU0ZTQxNzRhYTE2ZmRkYzk3YmM3MWIwY2ZhMmE4ZDVhZDE5NDViMjYwZDAxMzk5OWIwOGMyZWQ4YzBhMmNjIiwibGFzdFNlbGVjdGVkTGluZUhhc2giOiIxNjIzM2IzZmZlYTMyYTIzZGY1MzA2NTM0MzQ4ZjJkZWU3NzZhNWE2Zjc0ZmI1MzMxNzVkZGM1MzlhOGZlNDY0IiwicHJlY2VkaW5nQ29udGV4dExpbmVDb3VudCI6MywicHJlY2VkaW5nQ29udGV4dEhhc2giOiIwYzY5MjVkNTlhMjYxZmQ5Y2QxMDcwNGJkZThiNDY5NmQ2ODkxOGFkZWZlODNlNDBhMDMxY2QyNDNkY2FmMmJiIiwiZm9sbG93aW5nQ29udGV4dExpbmVDb3VudCI6MywiZm9sbG93aW5nQ29udGV4dEhhc2giOiIzZDQxMzQwY2MyMzlhMTU5Y2U5YjYwMjJlOWY2MzIyODMyZTJlYWQ3NmNhZTllNDc1NGQyMTBlYjhmYjZkNWU4In0"
+        }
+      ]
+    },
+    {
+      "id": "claim_748cb3730d024855a4715d6c26149620",
+      "statement": "ReadTheDocs installs the package and documentation requirements with Python 3.11 and builds MkDocs, whose API reference expands hydro_fetch from src.",
+      "evidence": [
+        {
+          "resource": "repo://.readthedocs.yaml#L1-L15",
+          "version": "repo-lines-v1:sha256:cd97e52ddbab70b4f3353f0084b49b908f889b50230f3f28e4f6fd4dac35ccad:eyJzZWxlY3RlZExpbmVDb3VudCI6MTUsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjE2ZTBkMWFmZDZlOTYwMzZiNzc2YWIyMDY4NGRhMzVmMDc1YzUwZDZmM2MwZmQ1OTlkZGM4MjE4ZWJiZGZiNTYiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImQwNGIxMjJmMjNjZTA4YTk0YzhmNjVkNTA2ODg1ZjkwNzE3MmRlOTdmMjJkMTFmOGQ1YWY0ZWI1ZGFmZjJhZGIiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjowLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjowLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUifQ"
+        },
+        {
+          "resource": "repo://docs/api.md#L1-L3",
+          "version": "repo-lines-v1:sha256:9c7b1403253433e641b3d06b9481834c7c653b95882992cc939642d747779f2e:eyJzZWxlY3RlZExpbmVDb3VudCI6MywiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiNTEzM2VlODRiMzVhYjQyMjU4Mzk4MGFmZDY1NzMwZDRkMWViMWJjMDcyODFkZDQ5NDY5ZGFjODk1YTcwMmQ5ZiIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiY2IzMzE2NDMwYTQzYjc0NjEyNzY2MTgyZWJlMzBkMDMwMmRjN2E0YzQ4YjA2M2UyZGIxNTU4NmU0ZTYxZTg5NiIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjAsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiZTNiMGM0NDI5OGZjMWMxNDlhZmJmNGM4OTk2ZmI5MjQyN2FlNDFlNDY0OWI5MzRjYTQ5NTk5MWI3ODUyYjg1NSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjAsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiZTNiMGM0NDI5OGZjMWMxNDlhZmJmNGM4OTk2ZmI5MjQyN2FlNDFlNDY0OWI5MzRjYTQ5NTk5MWI3ODUyYjg1NSJ9"
+        },
+        {
+          "resource": "repo://mkdocs.yml#L24-L35",
+          "version": "repo-lines-v1:sha256:44392070b4ce6fa5222d1f69fa37711c7821ccab3f61af125a43f1d4c8913e1a:eyJzZWxlY3RlZExpbmVDb3VudCI6MTIsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImYwN2UwZDUxNTYzOWIxYTlhY2Y5NDllM2JkYjNmOWMwNWE1NWQyMjYzYzIyNjgzNjVjZTQxZWE5Yzg0Y2U4MjYiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImQ3ZjA2MGE4YzNmZDBiOGRhNzEyNGM1OTljZjAxMjRkNGFhMTVmOGQzYTVjMjM5OGExYzFlZWJkZjg4MTRlZTIiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjQyNGNlZDM1ZDkwZDMxY2VhODVhMzA3NmEzYmY0ZWRjMTJlNTQ5OGFlNjg1YjlhYjcxZjllZGU3ZGUzYmRkMWUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjowLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUifQ"
+        },
+        {
+          "resource": "repo://requirements.txt#L1-L3",
+          "version": "repo-lines-v1:sha256:dff50db8242afcabb8bd487004c805a0052e752af90a4e0cc4bae3e14e89c314:eyJzZWxlY3RlZExpbmVDb3VudCI6MywiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiYjBhZWE2NmUzMDIzOTQ3MjNjNDNlMDE3ZWZjYmE3YWVmMDU4ZGFjYTRkYWQ0ZDRkZTljYTExODA0MmVjMzc2MiIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiNjExZTlhN2U4YTA5ZmViMDFlNTdiYjEyYTRiYjYxYTg5N2U3YTQ3MGI3OGNjZWViYzhiMGNmMWYwZTYxY2VmYyIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjAsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiZTNiMGM0NDI5OGZjMWMxNDlhZmJmNGM4OTk2ZmI5MjQyN2FlNDFlNDY0OWI5MzRjYTQ5NTk5MWI3ODUyYjg1NSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjAsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiZTNiMGM0NDI5OGZjMWMxNDlhZmJmNGM4OTk2ZmI5MjQyN2FlNDFlNDY0OWI5MzRjYTQ5NTk5MWI3ODUyYjg1NSJ9"
+        }
+      ]
+    },
+    {
+      "id": "claim_7868ba7ead3641b3affe50b73a309a5a",
+      "statement": "The scheduled/manual OpenWiki workflow fetches full history, uses Node 22, preserves completed progress in a PR after update failure, removes transient run state and propagates the failure at the end.",
+      "evidence": [
+        {
+          "resource": "repo://.github/workflows/openwiki-update.yml#L3-L88",
+          "version": "repo-lines-v1:sha256:4d2eaf624268c8a06ccb14f725e957840ffd872103b0aeaf351115355b59732e:eyJzZWxlY3RlZExpbmVDb3VudCI6ODYsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImU5NmRjNDgxNDlmNWE4M2QxZWQ2ZGJiMzliYmM3ZTJiOTAyYWEzZDM0ZDZiZDVhZTRiMjkxYjY4ZGYwY2E3OWEiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjM2NzE4ZjA2N2I1ZTVjMWYwOTkxYTZlNzQ3MjZmZTJhMjNkMjY0MzQ1ZTA4ZTRlYWQwNGZhZjczYzI3ZWQ0NDMiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjoyLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImM1YjFmMjRlNjE4MDVlZTFhOWJjNzgwNDdlMWU0YjNkODYxNTdkNmUzN2Q4YWMwYmNiZWJkNWU2NWU1ZWYxYWEiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjowLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_8018822506154a69827fbab024774bc3",
+      "statement": "Tag-triggered releases build distributions, publish to TestPyPI, then publish to PyPI after both preceding jobs; publication requests OIDC tokens and requires trusted-publisher setup, without a release test job.",
+      "evidence": [
+        {
+          "resource": "repo://.github/workflows/publish.yml#L3-L66",
+          "version": "repo-lines-v1:sha256:2e9b88a0a5fa2021cffcc6ef1f92915bd83a6c183f705699a822fd3555153f85:eyJzZWxlY3RlZExpbmVDb3VudCI6NjQsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImU5NmRjNDgxNDlmNWE4M2QxZWQ2ZGJiMzliYmM3ZTJiOTAyYWEzZDM0ZDZiZDVhZTRiMjkxYjY4ZGYwY2E3OWEiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImVjMzMzOGI1N2QyMTJhMTY5ZTQxZDRiNTE1N2MyZmVlNzBlOTA5NjQ0MTFkYmI0YjE4MDgzMWU1NzM0YWYxNWEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjoyLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6Ijc5ZTZjZGVmMTBjZTFmZGE1ZmMzYWQyYTU5ZDE0OTY1NDlhMGM5NWViMTk2NWU4YzgyZTE2NWMyNGIyZjdkOWEiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjowLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUifQ"
+        },
+        {
+          "resource": "repo://README.md#L11-L11",
+          "version": "repo-lines-v1:sha256:c233cb6c5305ebcfc924d09e2249c9cb53a922d4f483633994cb9cd29c25fbb9:eyJzZWxlY3RlZExpbmVDb3VudCI6MSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiYzIzM2NiNmM1MzA1ZWJjZmM5MjRkMDllMjI0OWM5Y2I1M2E5MjJkNGY0ODM2MzM5OTRjYjljZDI5YzI1ZmJiOSIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiYzIzM2NiNmM1MzA1ZWJjZmM5MjRkMDllMjI0OWM5Y2I1M2E5MjJkNGY0ODM2MzM5OTRjYjljZDI5YzI1ZmJiOSIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiZmZmYjNlMjhkNzg1NGNhNjc2NTE4ZjA3NmE4YWIwZjJmODFmOGI2NTU1Yzg4N2Q4MDAwOGNhYmIwZmRlMTE1YyIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiMTIwNDk0MTA5MzJhN2I5NzhhNDBkZmU2MWIzMWI0ZjQ2MWE4MWExNjFhZTI0NzdmZWEwMjUyYTkzYzkzNzE2ZCJ9"
+        }
+      ]
+    },
+    {
+      "id": "claim_8a99ba9fd13a46fdbc259cab3bae5574",
+      "statement": "Current source licensing is AGPL-3.0-or-later, while README records the earlier PolyForm Noncommercial metadata on the immutable published v0.1.0 artifact.",
+      "evidence": [
+        {
+          "resource": "repo://README.md#L27-L33",
+          "version": "repo-lines-v1:sha256:8df9dc385092ce2b77e0a24fe634235c27dd9333da9ce789796337519003c318:eyJzZWxlY3RlZExpbmVDb3VudCI6NywiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiYWUwNzBkYTY5NWYzM2VlZTlhZDlhNmYxMmNiMmMyYzVkODA3NDEwM2M4ZGY1Y2UzOTZmZjVhNjVlZGU4Y2UzNyIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiYTZlN2YwNGNiMDNmOWU4OTgyYWIxZTc3Mjk0NzA2YjBkYmEzZTExNTc1MzkzZTUxNDNhOWEyNjg2ZjdiY2RmMSIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiYzE4NWFlY2E0ZGRlYzNmMTg3OGI2OGFmZjc0NWZiMjc4YTJkYzAzZmYyZTA5YTNkMjAxMGZhZDM4NjA0N2MwMSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjAsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiZTNiMGM0NDI5OGZjMWMxNDlhZmJmNGM4OTk2ZmI5MjQyN2FlNDFlNDY0OWI5MzRjYTQ5NTk5MWI3ODUyYjg1NSJ9"
+        },
+        {
+          "resource": "repo://pyproject.toml#L14-L20",
+          "version": "repo-lines-v1:sha256:cf59de00c7ec21c5cdd36eb41519eb9ec19ac55275e4ed28d688ee12e5c6ba0e:eyJzZWxlY3RlZExpbmVDb3VudCI6NywiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiMDE2ZWViMmRlMzE4MTU0NzNiYWU4NzhjNjI2NDM4YTAyNDZjZGJiYWRlODVkYzc3NGIwNzhmZTBiYjk0MDQ4MiIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiNzZhYjQ3MWNlNTk3OTAwMWVjNTFmOTc4OTNjYjdkYjU0OWQwNzQyZTE3OWIxN2U5MzBiNDNiYjlmM2FjZTVlOSIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiYzc2ZjQ5Y2Q3OTg3MzUzODY5ZTYwMWNkYjE2NTlhMzU0YjIwMWRlOTk5NTZmM2RlMzM5MGY3YWZiZWUwOWVlNCIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiN2I2ODQ1OTFhNzhkZjRmODcxYjE4N2QxZDQ4NTRiNDhiZjgzZTdkZmFmNWZkYzA3MjdjYmYwMjlmZWI5YzdiMCJ9"
+        }
+      ]
+    }
+  ],
+  "verification": {
+    "by": "openwiki/0.9.0",
+    "at": "2026-11-20T07:39:11.002Z"
+  }
+}

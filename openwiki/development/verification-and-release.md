@@ -1,0 +1,78 @@
+---
+type: development
+title: Development checks, documentation, and release
+description: Configured static checks, scientific environment, documentation builds and trusted-publisher release ordering, including missing tests and historical licensing differences.
+tags: [development, verification, documentation, release]
+verified:
+  - by: openwiki/0.9.0
+    at: 2026-11-20T07:39:11.002Z
+sources:
+  - id: openwiki-source-6d4b4e707b8d60b6ccfa3425
+    resource: repo://.github/workflows/openwiki-update.yml
+  - id: openwiki-source-ff9d28e05b78a73c37546a3a
+    resource: repo://.github/workflows/planning-reference-guard.yml
+  - id: openwiki-source-f2608d0d515da097485b6ec5
+    resource: repo://.github/workflows/publish.yml
+  - id: openwiki-source-4d1645cb6317345817452838
+    resource: repo://.pre-commit-config.yaml
+  - id: openwiki-source-6e09e0d9c31ea84dca1d9414
+    resource: repo://.readthedocs.yaml
+  - id: openwiki-source-98b4fef5bee3b5a0d880f16b
+    resource: repo://docs/api.md
+  - id: openwiki-source-790678b0228405d401f13444
+    resource: repo://environment.yaml
+  - id: openwiki-source-757f2a5291d89612677f740d
+    resource: repo://mkdocs.yml
+  - id: openwiki-source-05ccef8d4cf1698187f20464
+    resource: repo://pyproject.toml
+  - id: openwiki-source-23775c3de52f3ab95a13cb8b
+    resource: repo://README.md
+  - id: openwiki-source-373640cd8a0886cee69db282
+    resource: repo://requirements.txt
+  - id: openwiki-source-0214d61012bf83ecd64f24fe
+    resource: repo://scripts/check_planning_references.py
+generated: { by: "omp", at: "2026-11-20T07:39:11.002Z" }
+---
+
+# Development checks, documentation, and release
+
+## Verification surfaces and current gaps
+
+`pyproject.toml` selects `tests` for pytest, but that directory is currently empty. There is no hydrologic unit-test suite here to validate scientific results. The planning-reference CI workflow nevertheless invokes `tests/test_planning_references.py` before running the scanner; that referenced self-test is absent. Configuration is not evidence that this check passes.
+
+The Conda environment supplies Python 3.11, Ruff, pytest, coverage, scientific and geospatial libraries, cloud access and data-format support, plus an editable package install. Snakemake and its SLURM executor plugin are dependencies, not proof of an implemented workflow. Package metadata requires Python >=3.11 and setuptools >=77, declares version 0.1.0, and has only a documentation optional-dependency group; it does not declare the scientific environment as runtime package requirements.
+
+Ruff hooks use revision `v0.9.0`, apply fixes and formatting, and exclude `_old_code_to_refactor/`. The configured lint selection covers errors, warnings, imports, naming, modern Python, bugbear, comprehensions and simplifications, with line length 120 and E501 ignored. These hooks do not establish scientific equivalence of legacy processing.
+
+## Reference scanner
+
+The local pre-commit hook always runs `python3 scripts/check_planning_references.py` with no filename list. CI configures Python 3.12 and runs the same scanner after its self-test. The scanner uses Git's tracked-plus-untracked, nonignored file list, not just changed lines.
+
+Its exclusions are narrow: the scanner and its named test exclude themselves, and legacy `.py`, `.sh` and `.ipynb` files are out of scope. Legacy Markdown is not excluded. It checks paths and UTF-8 text for curated identifier and private-process patterns. Files containing NUL bytes or invalid UTF-8 skip text scanning. A same-line `planning-ref-ok:` marker suppresses a text match and prints the skip; it does not suppress filename matches.
+
+Exit status is 0 for a clean scan, 1 for matches, and 2 when no text files were scanned. A clean result is not a confidentiality guarantee: unrecognized phrases, copied prose and machine paths can evade its patterns.
+
+## Documentation systems
+
+MkDocs publishes the conventional `docs/` site with Material, search and mkdocstrings. Its navigation includes home, installation, usage and API reference; `docs/api.md` expands `hydro_fetch`, with the Python handler searching `src`. ReadTheDocs configures Ubuntu 24.04/Python 3.11, installs the package and `requirements.txt`, then uses `mkdocs.yml`. The requirements file contains the three documentation packages, not the scientific stack.
+
+OpenWiki is a separate repository-memory publication under `openwiki/`, not an entry in the MkDocs navigation. Its workflow is scheduled daily at 08:00 UTC or manually dispatched, fetches full Git history and installs Node 22 plus pinned OpenWiki, Mermaid and jsdom versions. It runs an update with provider credentials, permits that step to fail temporarily, removes transient run state, and opens an update PR containing completed progress. A final step propagates an update failure. This preserves partial documentation work without declaring the generation successful.
+
+## Distribution and release ordering
+
+A push of a tag matching `v*` starts the release workflow:
+
+1. Build a wheel and source distribution using `python -m build`; upload `dist/` as a workflow artifact.
+2. Publish that artifact to TestPyPI in the `testpypi` environment.
+3. Only after both build and TestPyPI succeed, publish the same artifact to PyPI in the `pypi` environment.
+
+Both publication jobs request `id-token: write` and use the PyPA publishing action. The README requires one-time trusted-publisher setup on **both** package indexes. Environment approvals and index-side publisher configuration are external prerequisites; the YAML alone cannot demonstrate that they exist. The release workflow contains no test job or installation check between build and publication.
+
+Current tracked metadata and the README declare AGPL-3.0-or-later, including the legacy corpus. The README separately records that the already published `v0.1.0` distribution predates relicensing and carries PolyForm Noncommercial 1.0.0 metadata that cannot be changed after publication. Do not use current source licensing to describe that historical artifact's metadata.
+
+## Related pages
+
+- [Quickstart](../quickstart.md)
+- [System scope](../architecture/scope-and-data-flow.md)
+- [Legacy HPC execution](../operations/legacy-hpc-execution.md)
+- [Quality control and aggregates](../workflows/quality-control-and-aggregates.md)
