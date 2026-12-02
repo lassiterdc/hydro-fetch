@@ -5,14 +5,14 @@ description: Configured static checks, scientific environment, documentation bui
 tags: [development, verification, documentation, release]
 verified:
   - by: openwiki/0.9.0
-    at: 2026-11-20T07:39:11.002Z
+    at: 2026-12-02T16:26:38.963Z
 sources:
-  - id: openwiki-source-6d4b4e707b8d60b6ccfa3425
-    resource: repo://.github/workflows/openwiki-update.yml
   - id: openwiki-source-ff9d28e05b78a73c37546a3a
     resource: repo://.github/workflows/planning-reference-guard.yml
   - id: openwiki-source-f2608d0d515da097485b6ec5
     resource: repo://.github/workflows/publish.yml
+  - id: openwiki-source-bc2d5dc4dc9e4c0bc96de362
+    resource: repo://.omp/mcp.json
   - id: openwiki-source-4d1645cb6317345817452838
     resource: repo://.pre-commit-config.yaml
   - id: openwiki-source-6e09e0d9c31ea84dca1d9414
@@ -31,7 +31,7 @@ sources:
     resource: repo://requirements.txt
   - id: openwiki-source-0214d61012bf83ecd64f24fe
     resource: repo://scripts/check_planning_references.py
-generated: { by: "omp", at: "2026-11-20T07:39:11.002Z" }
+generated: { by: "omp", at: "2026-12-02T16:26:38.963Z" }
 ---
 
 # Development checks, documentation, and release
@@ -56,7 +56,7 @@ Exit status is 0 for a clean scan, 1 for matches, and 2 when no text files were 
 
 MkDocs publishes the conventional `docs/` site with Material, search and mkdocstrings. Its navigation includes home, installation, usage and API reference; `docs/api.md` expands `hydro_fetch`, with the Python handler searching `src`. ReadTheDocs configures Ubuntu 24.04/Python 3.11, installs the package and `requirements.txt`, then uses `mkdocs.yml`. The requirements file contains the three documentation packages, not the scientific stack.
 
-OpenWiki is a separate repository-memory publication under `openwiki/`, not an entry in the MkDocs navigation. Its workflow is scheduled daily at 08:00 UTC or manually dispatched, fetches full Git history and installs Node 22 plus pinned OpenWiki, Mermaid and jsdom versions. It runs an update with provider credentials, permits that step to fail temporarily, removes transient run state, and opens an update PR containing completed progress. A final step propagates an update failure. This preserves partial documentation work without declaring the generation successful.
+OpenWiki is a separate repository-memory publication under `openwiki/`, not an entry in the MkDocs navigation. `.omp/mcp.json` configures the host to launch `openwiki mcp --host omp`; this is an MCP server configuration, not evidence of scheduled execution or successful generation. The current `.github/workflows/` directory contains the planning-reference guard and package publication workflows, but no `openwiki-update.yml`. There is no current workflow here establishing scheduled OpenWiki updates or partial-progress update PRs.
 
 ## Distribution and release ordering
 

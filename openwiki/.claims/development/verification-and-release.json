@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "pageVersion": "sha256:62ffbe047897b948ef325ce4ebc209adb308f2c88c3fa204b112442539875d80",
+  "pageVersion": "sha256:f244e7a25a6667c719cea41bd0609613415bc8bc5a9fb03a321454114ad3bd04",
   "claims": [
     {
       "id": "claim_92268e72ffa542efac562e347c1eb133",
@@ -81,16 +81,6 @@
       ]
     },
     {
-      "id": "claim_7868ba7ead3641b3affe50b73a309a5a",
-      "statement": "The scheduled/manual OpenWiki workflow fetches full history, uses Node 22, preserves completed progress in a PR after update failure, removes transient run state and propagates the failure at the end.",
-      "evidence": [
-        {
-          "resource": "repo://.github/workflows/openwiki-update.yml#L3-L88",
-          "version": "repo-lines-v1:sha256:4d2eaf624268c8a06ccb14f725e957840ffd872103b0aeaf351115355b59732e:eyJzZWxlY3RlZExpbmVDb3VudCI6ODYsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImU5NmRjNDgxNDlmNWE4M2QxZWQ2ZGJiMzliYmM3ZTJiOTAyYWEzZDM0ZDZiZDVhZTRiMjkxYjY4ZGYwY2E3OWEiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjM2NzE4ZjA2N2I1ZTVjMWYwOTkxYTZlNzQ3MjZmZTJhMjNkMjY0MzQ1ZTA4ZTRlYWQwNGZhZjczYzI3ZWQ0NDMiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjoyLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImM1YjFmMjRlNjE4MDVlZTFhOWJjNzgwNDdlMWU0YjNkODYxNTdkNmUzN2Q4YWMwYmNiZWJkNWU2NWU1ZWYxYWEiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjowLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUifQ"
-        }
-      ]
-    },
-    {
       "id": "claim_8018822506154a69827fbab024774bc3",
       "statement": "Tag-triggered releases build distributions, publish to TestPyPI, then publish to PyPI after both preceding jobs; publication requests OIDC tokens and requires trusted-publisher setup, without a release test job.",
       "evidence": [
@@ -117,10 +107,34 @@
           "version": "repo-lines-v1:sha256:cf59de00c7ec21c5cdd36eb41519eb9ec19ac55275e4ed28d688ee12e5c6ba0e:eyJzZWxlY3RlZExpbmVDb3VudCI6NywiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiMDE2ZWViMmRlMzE4MTU0NzNiYWU4NzhjNjI2NDM4YTAyNDZjZGJiYWRlODVkYzc3NGIwNzhmZTBiYjk0MDQ4MiIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiNzZhYjQ3MWNlNTk3OTAwMWVjNTFmOTc4OTNjYjdkYjU0OWQwNzQyZTE3OWIxN2U5MzBiNDNiYjlmM2FjZTVlOSIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiYzc2ZjQ5Y2Q3OTg3MzUzODY5ZTYwMWNkYjE2NTlhMzU0YjIwMWRlOTk5NTZmM2RlMzM5MGY3YWZiZWUwOWVlNCIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiN2I2ODQ1OTFhNzhkZjRmODcxYjE4N2QxZDQ4NTRiNDhiZjgzZTdkZmFmNWZkYzA3MjdjYmYwMjlmZWI5YzdiMCJ9"
         }
       ]
+    },
+    {
+      "id": "claim_bfdf207630594614a0f3eef6f2612260",
+      "statement": "The omp host configures OpenWiki as an MCP server launched with `openwiki mcp --host omp`; this configuration does not establish scheduled execution or successful generation.",
+      "evidence": [
+        {
+          "resource": "repo://.omp/mcp.json#L1-L12",
+          "version": "repo-lines-v1:sha256:e822f7b0ee65a3aea73889e18a0428a48d4678316c0da01e2b4ffef6f022c933:eyJzZWxlY3RlZExpbmVDb3VudCI6MTIsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImE2ZmIwOGZkYTFhY2I5NTdiNjExNmJkMzc4MTFhMWZlNDFhMDE2MTFjMDYzMWVkYmY3ODZkNjg4OWEyN2E1NWMiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQxMmNhMzQ1Y2NmNzViZjljMDgwNmJjZTY5NWJlOGRlODA4Yjc5OTg0MjUxYTdhNTRkMjAyY2Y2MTAxZGQ0NTEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjowLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjowLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_409bbf1bab56442d8d98332a8ffb6856",
+      "statement": "The current GitHub workflows provide planning-reference checks and package publication, but no OpenWiki scheduled-update or partial-progress-PR workflow.",
+      "evidence": [
+        {
+          "resource": "repo://.github/workflows/planning-reference-guard.yml#L1-L24",
+          "version": "repo-lines-v1:sha256:b92a4e5b27e4170628fb2b02f090887f56c0af188f2eea6ffffd8daa3817467d:eyJzZWxlY3RlZExpbmVDb3VudCI6MjQsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImNmMWJkN2I0MjMzMGY0NmJmYzI5Mzc2OTJiOTYyYzJlZjc3NTBiYWNmNDJkYmE1NjI0YzhmMmVmODMyYmU4MzciLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjVlMTk1YzM5ODc2Yzg0ZjU4OGUzYjkyYmJhMDdjYzVjNTk2NDA1YjAyZjBlMDBjNGI3NjVjZDM5OWU4NWE0OTkiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjowLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjowLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUifQ"
+        },
+        {
+          "resource": "repo://.github/workflows/publish.yml#L1-L66",
+          "version": "repo-lines-v1:sha256:c23620186ea4a5e3619a7816c6f23b4be851d3834e9f4e15ae0eacef92880b71:eyJzZWxlY3RlZExpbmVDb3VudCI6NjYsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImVkNTRkOWFiM2NmNGQyYTQ2NDJmM2U5NWUwNTMyOTJmOTFkZmNkYTg0OWViZjUwZjE0NzdiOTZlYjNiYmVlZTciLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImVjMzMzOGI1N2QyMTJhMTY5ZTQxZDRiNTE1N2MyZmVlNzBlOTA5NjQ0MTFkYmI0YjE4MDgzMWU1NzM0YWYxNWEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjowLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjowLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUifQ"
+        }
+      ]
     }
   ],
   "verification": {
     "by": "openwiki/0.9.0",
-    "at": "2026-11-20T07:39:11.002Z"
+    "at": "2026-12-02T16:26:38.963Z"
   }
 }
