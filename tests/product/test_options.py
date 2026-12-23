@@ -1,0 +1,170 @@
+import json
+import warnings
+
+import pytest
+
+from hydro_fetch.product.options import (
+    KnownIssueWarning,
+    OptionRefused,
+    RegistryError,
+    implementation,
+    known_issue_report,
+    load_registry,
+    resolve,
+    resolve_source,
+)
+
+REGISTRY = """
+decisions:
+  estimator:
+    owner: correction
+    policy: selection_required
+    options:
+      ratio:
+        state: supported
+        implementation: json:dumps
+        window_dependence: {temporal: independent, spatial: independent}
+        known_issues: [unstable near zero]
+        settings:
+          upper:
+            type: float
+            contested: {range: [10, 100]}
+          count:
+            type: int
+            default: 1
+            ground: one value is enough
+      quantile:
+        state: enabled_future
+  fill:
+    owner: resampling
+    policy: named_default
+    default: missing
+    ground: it is the only option that is not wrong
+    options:
+      missing:
+        state: supported
+        implementation: json:loads
+        window_dependence: {temporal: independent, spatial: independent}
+      zero:
+        state: ruled_out
+        reason: missing would read as zero
+datasets:
+  gauges:
+    state: supported
+    quantities: [rain, stage]
+    classes: [time_series]
+    axes: [valid_time, horizontal]
+    arose: observed
+  radar:
+    state: supported
+    quantities: [rain]
+    classes: [grid]
+    axes: [valid_time, horizontal]
+    arose: observed
+  model:
+    state: enabled_future
+    quantities: [rain]
+    classes: [grid]
+    axes: [valid_time, horizontal]
+    arose: forecast
+"""
+
+
+@pytest.fixture
+def registry(tmp_path):
+    path = tmp_path / "options.yaml"
+    path.write_text(REGISTRY, encoding="utf-8")
+    return load_registry(path)
+
+
+@pytest.mark.parametrize(
+    ("decision", "selection", "settings", "value"),
+    [
+        ("unheard_of", "ratio", {}, "ratio"),
+        ("estimator", None, {"upper": 20}, None),
+        ("estimator", "median", {}, "median"),
+        ("estimator", "quantile", {}, "quantile"),
+        ("fill", "zero", None, "zero"),
+        ("estimator", "ratio", {"upper": 20, "lower": 3}, 3),
+        ("estimator", "ratio", {}, {}),
+        ("estimator", "ratio", {"upper": "20"}, "20"),
+        ("estimator", "ratio", {"upper": True}, True),
+        ("estimator", "ratio", {"upper": float("inf")}, float("inf")),
+        ("estimator", "ratio", {"upper": 20, "count": 1.5}, 1.5),
+    ],
+)
+def test_refusal_names_the_decision_and_the_value_received(registry, decision, selection, settings, value):
+    with pytest.raises(OptionRefused) as refused:
+        resolve(decision, selection, settings, registry=registry)
+    assert (refused.value.decision, refused.value.value) == (decision, value)
+    assert decision in str(refused.value)
+    assert repr(value) in str(refused.value)
+
+
+@pytest.mark.filterwarnings("ignore::hydro_fetch.product.options.KnownIssueWarning")
+def test_equal_numbers_of_different_types_give_one_key(registry):
+    first = resolve("estimator", "ratio", {"upper": 1, "count": 2}, registry=registry)
+    second = resolve("estimator", "ratio", {"upper": 1.0, "count": 2.0}, registry=registry)
+    assert first.key == second.key
+    assert json.dumps(first.settings, sort_keys=True) == '{"count": 2, "upper": 1.0}'
+
+
+def test_named_default_applies_when_nothing_is_selected(registry):
+    assert resolve("fill", registry=registry).option == "missing"
+
+
+def test_a_known_issue_warns_on_every_resolve_and_is_reported(registry):
+    with warnings.catch_warnings(record=True) as caught:
+        warnings.simplefilter("default")
+        warnings.simplefilter("always", KnownIssueWarning)
+        steps = [resolve("estimator", "ratio", {"upper": 20}, registry=registry) for _ in range(2)]
+    assert steps[0].settings == {"upper": 20.0, "count": 1}
+    assert [str(item.message) for item in caught] == ["estimator=ratio: unstable near zero"] * 2
+    assert known_issue_report(registry=registry) == "estimator=ratio: unstable near zero"
+
+
+def test_implementation_imports_the_named_function(registry):
+    assert implementation(resolve("fill", registry=registry), registry=registry) is json.loads
+
+
+def test_resolve_source_returns_the_named_datasets(registry):
+    assert resolve_source("rain", ["radar", "gauges"], registry=registry) == ("radar", "gauges")
+
+
+@pytest.mark.parametrize(
+    ("quantity", "datasets", "value"),
+    [
+        ("wind", ["radar"], ["radar"]),
+        ("rain", [], []),
+        ("rain", None, None),
+        ("rain", "radar", "radar"),
+        ("rain", ["radar", "satellite"], "satellite"),
+        ("rain", ["model"], "model"),
+        ("stage", ["radar"], "radar"),
+    ],
+)
+def test_source_refusals(registry, quantity, datasets, value):
+    with pytest.raises(OptionRefused) as refused:
+        resolve_source(quantity, datasets, registry=registry)
+    assert (refused.value.decision, refused.value.value) == (quantity, value)
+
+
+def test_shipped_registry_loads_with_no_entry():
+    shipped = load_registry()
+    assert (dict(shipped.decisions), dict(shipped.datasets)) == ({}, {})
+
+
+@pytest.mark.parametrize(
+    ("old", "new", "entry"),
+    [
+        ("contested: {range: [10, 100]}", "contested: {range: [100, 10]}", "settings.upper"),
+        ("    policy: selection_required\n", "    policy: selection_required\n    default: ratio\n", "estimator"),
+        ("default: missing", "default: zero", "fill"),
+        ("implementation: json:dumps", "implementation: json.dumps", "options.ratio"),
+    ],
+)
+def test_a_contradictory_entry_is_refused_at_load(tmp_path, old, new, entry):
+    path = tmp_path / "options.yaml"
+    path.write_text(REGISTRY.replace(old, new), encoding="utf-8")
+    with pytest.raises(RegistryError, match=entry):
+        load_registry(path)

@@ -18,12 +18,25 @@ readme = "README.md"
 # classifier. See LICENSE for the full text.
 license = "AGPL-3.0-or-later"
 license-files = ["LICENSE"]
+dependencies = [
+    "numpy",
+    "xarray",
+    "zarr",
+    "netcdf4",
+    "pyyaml",
+    "shapely",
+]
 
 [project.optional-dependencies]
 docs = [
     "mkdocs",
     "mkdocs-material",
     "mkdocstrings[python]",
+]
+test = [
+    "pytest",
+    "rocrate",
+    "pyld",
 ]
 
 [tool.ruff]

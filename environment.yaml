@@ -51,6 +51,6 @@ dependencies:
   - matplotlib
   # --- end of the 2026-03-01 additions ---
   - pip:
-      - -e .
+      - -e .[test]
       # pip-only: not available on conda channels
       - snakemake-executor-plugin-slurm

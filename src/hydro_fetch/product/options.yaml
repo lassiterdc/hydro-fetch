@@ -1,0 +1,38 @@
+# Registry of methodological decisions, their options, and the datasets that supply each quantity.
+# Entries: 0 decisions, 0 datasets. Completeness is unmeasured.
+#
+# decisions:
+#   <decision>:
+#     owner: <system that owns the choice>
+#     policy: selection_required          # or named_default, which also needs:
+#     default: <option>                   #   the option used when none is selected
+#     ground: <why it is right in nearly every case>
+#     options:
+#       <option>:
+#         state: supported                # supported | enabled_future | blocked | ruled_out
+#         implementation: <module>:<function>                       # supported only
+#         window_dependence: {temporal: independent, spatial: dependent}  # supported only
+#         known_issues: [<text>]          # supported only, optional
+#         interface_change: <text>        # blocked only
+#         reason: <text>                  # ruled_out only
+#         settings:                       # supported only, optional
+#           <contested setting>:
+#             type: float                 # float | int | str | bool
+#             contested: {range: [0.01, 0.05]}       # or {values: [...]}; there is no default
+#             relation: exact             # optional: exact | contains | not_compared
+#           <settled setting>:
+#             type: int
+#             default: 1
+#             ground: <why this one value>
+#
+# datasets:
+#   <dataset>:
+#     state: supported                    # same states, with interface_change or reason as above
+#     quantities: [<quantity it provides>]
+#     classes: [<product class>]
+#     axes: [<axis role>]
+#     arose: <how the data arose>
+#     library: <library to wrap>          # optional
+
+decisions: {}
+datasets: {}

@@ -1,0 +1,160 @@
+version: "1.0"
+
+fields:
+  conforms_to:
+    group: core
+    determinism: deterministic
+    subsumption: exact
+  source_list:
+    group: core
+    determinism: deterministic
+    subsumption: contains
+  step_list:
+    group: core
+    determinism: deterministic
+    subsumption: exact
+  requested_span:
+    group: core
+    determinism: deterministic
+    subsumption: contains
+  retrieved_span:
+    group: core
+    determinism: deterministic
+    subsumption: contains
+  chain_complete:
+    group: core
+    determinism: deterministic
+    subsumption: exact
+  code_identity:
+    group: core
+    determinism: deterministic
+    subsumption: exact
+  config_identity:
+    group: core
+    determinism: deterministic
+    subsumption: exact
+  units:
+    group: physical
+    determinism: deterministic
+    subsumption: exact
+  timestep:
+    group: physical
+    determinism: deterministic
+    subsumption: exact
+  timezone:
+    group: physical
+    determinism: deterministic
+    subsumption: exact
+  crs:
+    group: physical
+    determinism: deterministic
+    subsumption: exact
+  datum:
+    group: physical
+    determinism: deterministic
+    subsumption: exact
+  feature_id:
+    group: extension
+    determinism: deterministic
+    subsumption: exact
+  feature_authority:
+    group: extension
+    determinism: deterministic
+    subsumption: exact
+  run_start:
+    group: volatile
+    determinism: volatile
+    subsumption: not_compared
+  run_end:
+    group: volatile
+    determinism: volatile
+    subsumption: not_compared
+  run_duration:
+    group: volatile
+    determinism: volatile
+    subsumption: not_compared
+  host:
+    group: volatile
+    determinism: volatile
+    subsumption: not_compared
+  scheduler_job_id:
+    group: volatile
+    determinism: volatile
+    subsumption: not_compared
+  published:
+    group: volatile
+    determinism: volatile
+    subsumption: not_compared
+  modified:
+    group: volatile
+    determinism: volatile
+    subsumption: not_compared
+  acting_agent:
+    group: volatile
+    determinism: volatile
+    subsumption: not_compared
+
+axis_roles:
+  valid_time:
+    standard_name: time
+    extent_kind: interval
+    relation: contains
+  vertical:
+    standard_name: height
+    extent_kind: interval
+    relation: contains
+  horizontal:
+    standard_name: null
+    extent_kind: area
+    relation: contains
+  realization:
+    standard_name: null
+    extent_kind: labels
+    relation: contains
+  forecast_reference_time:
+    standard_name: null
+    extent_kind: interval
+    relation: exact
+  feature:
+    standard_name: null
+    extent_kind: labels
+    relation: contains
+
+classes:
+  grid:
+    geometry: grid
+    axes:
+      - valid_time
+      - vertical
+      - horizontal
+    extension_fields: []
+    physical:
+      units: required
+      timestep: required
+      timezone: required
+      crs: required
+      datum: not_applicable
+  time_series:
+    geometry: points
+    axes:
+      - valid_time
+      - horizontal
+    extension_fields:
+      - feature_id
+      - feature_authority
+    physical:
+      units: required
+      timestep: required
+      timezone: required
+      crs: required
+      datum: optional
+
+formats:
+  netcdf:
+    channel_class: container
+    writer: hydro_fetch.product.container:write_netcdf
+    reader: hydro_fetch.product.container:read_netcdf
+  zarr:
+    channel_class: container
+    writer: hydro_fetch.product.container:write_zarr
+    reader: hydro_fetch.product.container:read_zarr
