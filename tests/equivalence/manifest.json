@@ -1,0 +1,1419 @@
+{
+  "files": {
+    "_old_code_to_refactor/from_multidriver_swg/README.md": {
+      "items": [
+        [
+          1,
+          302
+        ]
+      ],
+      "kind": "text",
+      "lines": 302,
+      "parses": true,
+      "sha256": "1a7142f18624a45d7be93dd55795d1ed4d3dd655773fc09de21906ffa8bb60b3"
+    },
+    "_old_code_to_refactor/from_multidriver_swg/_a2_dwnld_aorc_pre_mrms.py": {
+      "items": [
+        [
+          1,
+          29
+        ],
+        [
+          30,
+          49
+        ],
+        [
+          50,
+          68
+        ],
+        [
+          69,
+          71
+        ],
+        [
+          72,
+          99
+        ],
+        [
+          100,
+          102
+        ]
+      ],
+      "kind": "python",
+      "lines": 102,
+      "parses": true,
+      "sha256": "42088383250b07335a4c02d421d6ab04caf3eb958a975546e5fbc7fbf9489f49"
+    },
+    "_old_code_to_refactor/from_multidriver_swg/_a_dwnld_and_process_water-level-data.py": {
+      "items": [
+        [
+          1,
+          9
+        ],
+        [
+          10,
+          74
+        ],
+        [
+          75,
+          122
+        ],
+        [
+          123,
+          206
+        ],
+        [
+          207,
+          273
+        ],
+        [
+          274,
+          281
+        ],
+        [
+          282,
+          304
+        ],
+        [
+          305,
+          307
+        ],
+        [
+          308,
+          317
+        ],
+        [
+          318,
+          346
+        ],
+        [
+          347,
+          355
+        ],
+        [
+          356,
+          385
+        ],
+        [
+          386,
+          390
+        ],
+        [
+          391,
+          454
+        ],
+        [
+          455,
+          470
+        ],
+        [
+          471,
+          488
+        ],
+        [
+          489,
+          509
+        ]
+      ],
+      "kind": "python",
+      "lines": 509,
+      "parses": true,
+      "sha256": "904c9ac192cd1f40f92b7cde71e494726905bd834de264dacae1c8d7d355a765"
+    },
+    "_old_code_to_refactor/from_multidriver_swg/_b_gen_wshed-precip-tseries-from-mrms.py": {
+      "items": [
+        [
+          1,
+          26
+        ],
+        [
+          27,
+          46
+        ],
+        [
+          47,
+          50
+        ],
+        [
+          51,
+          117
+        ],
+        [
+          118,
+          138
+        ],
+        [
+          139,
+          143
+        ],
+        [
+          144,
+          149
+        ],
+        [
+          150,
+          175
+        ],
+        [
+          176,
+          181
+        ],
+        [
+          182,
+          207
+        ],
+        [
+          208,
+          245
+        ],
+        [
+          246,
+          251
+        ],
+        [
+          252,
+          258
+        ],
+        [
+          259,
+          260
+        ],
+        [
+          261,
+          294
+        ],
+        [
+          295,
+          299
+        ],
+        [
+          300,
+          307
+        ],
+        [
+          308,
+          335
+        ],
+        [
+          336,
+          346
+        ]
+      ],
+      "kind": "python",
+      "lines": 346,
+      "parses": true,
+      "sha256": "07c736a1afdf80d9cd618730e12d468fc6cb14295848905174bec41a014d0fd9"
+    },
+    "_old_code_to_refactor/from_multidriver_swg/_c_gen_ncei_hrly_and_daily_data.py": {
+      "items": [
+        [
+          1,
+          31
+        ],
+        [
+          32,
+          35
+        ],
+        [
+          36,
+          45
+        ],
+        [
+          46,
+          50
+        ],
+        [
+          51,
+          100
+        ],
+        [
+          101,
+          107
+        ]
+      ],
+      "kind": "python",
+      "lines": 107,
+      "parses": true,
+      "sha256": "eb63fa39860c8503e647d81b4f51942454d4dd4ab3073c16f367a27409b73d5f"
+    },
+    "_old_code_to_refactor/from_multidriver_swg/_local_utils.py": {
+      "items": [
+        [
+          1,
+          19
+        ],
+        [
+          20,
+          25
+        ]
+      ],
+      "kind": "python",
+      "lines": 25,
+      "parses": true,
+      "sha256": "0d3d3f0933860c8708d7633def6c2449eba5d481c4a8133e1816e9c41639a49c"
+    },
+    "_old_code_to_refactor/from_multidriver_swg/_paths.py": {
+      "items": [
+        [
+          1,
+          155
+        ]
+      ],
+      "kind": "python",
+      "lines": 155,
+      "parses": true,
+      "sha256": "492de7a78ed66bf7051ee178e9c6d7314b37caf909797039ca8eeb6d698063d8"
+    },
+    "_old_code_to_refactor/hpc/__directories.sh": {
+      "items": [
+        [
+          1,
+          93
+        ]
+      ],
+      "kind": "text",
+      "lines": 93,
+      "parses": true,
+      "sha256": "8bf70494b0d46003235e3988cbf163824ef8a278bba2aff8b148aff2606ee79b"
+    },
+    "_old_code_to_refactor/hpc/__env-mrms_analysis.yml": {
+      "items": [
+        [
+          1,
+          171
+        ]
+      ],
+      "kind": "text",
+      "lines": 171,
+      "parses": true,
+      "sha256": "fe3a832228005ec54e24b45f8519df5e45f7131378023edc0bd99e117b7254aa"
+    },
+    "_old_code_to_refactor/hpc/__env-mrms_processing.yml": {
+      "items": [
+        [
+          1,
+          140
+        ]
+      ],
+      "kind": "text",
+      "lines": 140,
+      "parses": true,
+      "sha256": "0c9c12dafa453c24bfe11f972b125778f09ff549a16526f7e36e2bb0306a1a69"
+    },
+    "_old_code_to_refactor/hpc/__utils.py": {
+      "items": [
+        [
+          1,
+          5
+        ],
+        [
+          6,
+          18
+        ],
+        [
+          19,
+          34
+        ],
+        [
+          35,
+          69
+        ],
+        [
+          70,
+          77
+        ],
+        [
+          78,
+          93
+        ],
+        [
+          94,
+          104
+        ],
+        [
+          105,
+          134
+        ],
+        [
+          135,
+          152
+        ],
+        [
+          153,
+          156
+        ],
+        [
+          157,
+          196
+        ]
+      ],
+      "kind": "python",
+      "lines": 196,
+      "parses": true,
+      "sha256": "b2e74a410e759a8692ec932ab33756957ec80a07b1916c563b4d504a15e2b464"
+    },
+    "_old_code_to_refactor/hpc/__utils.sh": {
+      "items": [
+        [
+          1,
+          275
+        ]
+      ],
+      "kind": "text",
+      "lines": 275,
+      "parses": true,
+      "sha256": "2124af0e34420244eaa142e7e68f6baeaa46f226684b30466d96f1a15bbed443"
+    },
+    "_old_code_to_refactor/hpc/_da2_resampling_to_same_tstep.py": {
+      "items": [
+        [
+          1,
+          96
+        ],
+        [
+          97,
+          114
+        ],
+        [
+          115,
+          139
+        ],
+        [
+          140,
+          155
+        ],
+        [
+          156,
+          207
+        ],
+        [
+          208,
+          214
+        ],
+        [
+          215,
+          220
+        ],
+        [
+          221,
+          265
+        ],
+        [
+          266,
+          449
+        ],
+        [
+          450,
+          558
+        ],
+        [
+          559,
+          863
+        ]
+      ],
+      "kind": "python",
+      "lines": 863,
+      "parses": true,
+      "sha256": "387f4a0ef039f65bc39df6a29d31238e1a1d82dc243b93c328daedec06164085"
+    },
+    "_old_code_to_refactor/hpc/_da3_qaqc_resampling.py": {
+      "items": [
+        [
+          1,
+          28
+        ],
+        [
+          29,
+          64
+        ],
+        [
+          65,
+          81
+        ],
+        [
+          82,
+          90
+        ],
+        [
+          91,
+          99
+        ],
+        [
+          100,
+          104
+        ],
+        [
+          105,
+          223
+        ],
+        [
+          224,
+          289
+        ]
+      ],
+      "kind": "python",
+      "lines": 289,
+      "parses": true,
+      "sha256": "d25607c11116d548ac85502dce51d9d91a8f5696f17a4eed98eda39d269b2ca9"
+    },
+    "_old_code_to_refactor/hpc/_da3b_qaqc_preprocessing.py": {
+      "items": [
+        [
+          1,
+          15
+        ],
+        [
+          16,
+          19
+        ],
+        [
+          20,
+          26
+        ],
+        [
+          27,
+          37
+        ],
+        [
+          38,
+          70
+        ],
+        [
+          71,
+          128
+        ]
+      ],
+      "kind": "python",
+      "lines": 128,
+      "parses": true,
+      "sha256": "6487cb62e4d06ac59858cbb879b0880d0f7798674877ab0e326ab1a135706e59"
+    },
+    "_old_code_to_refactor/hpc/_da3c_deleting_questionable_data.py": {
+      "items": [
+        [
+          1,
+          5
+        ],
+        [
+          6,
+          7
+        ],
+        [
+          8,
+          24
+        ]
+      ],
+      "kind": "python",
+      "lines": 24,
+      "parses": true,
+      "sha256": "a79ef4819f23a4c95c6b1756fe66069bbb6452d6182cc1c58a2d53fa7bef1e16"
+    },
+    "_old_code_to_refactor/hpc/_da_cmbn_to_dly_ncs_frmtd_for_RainyDay.py": {
+      "items": [
+        [
+          1,
+          80
+        ],
+        [
+          81,
+          99
+        ],
+        [
+          100,
+          133
+        ],
+        [
+          134,
+          168
+        ],
+        [
+          169,
+          181
+        ],
+        [
+          182,
+          410
+        ],
+        [
+          411,
+          428
+        ],
+        [
+          429,
+          651
+        ],
+        [
+          652,
+          691
+        ],
+        [
+          692,
+          695
+        ]
+      ],
+      "kind": "python",
+      "lines": 695,
+      "parses": true,
+      "sha256": "617b5174b667bc5f1da11f416b2d672af697bccdaa0e2ee58e540292ad188828"
+    },
+    "_old_code_to_refactor/hpc/_db2_consolidating_qaqc.py": {
+      "items": [
+        [
+          1,
+          5
+        ],
+        [
+          6,
+          18
+        ]
+      ],
+      "kind": "python",
+      "lines": 18,
+      "parses": true,
+      "sha256": "d88c6578e21d1d44832565d8340de7d93e1d64b7982266d03218e201616cfbb9"
+    },
+    "_old_code_to_refactor/hpc/_db_resampling_to_hourly_and_daily_timesteps.py": {
+      "items": [
+        [
+          1,
+          3
+        ],
+        [
+          4,
+          17
+        ],
+        [
+          18,
+          20
+        ],
+        [
+          21,
+          29
+        ],
+        [
+          30,
+          124
+        ]
+      ],
+      "kind": "python",
+      "lines": 124,
+      "parses": true,
+      "sha256": "f328ef2e8d9e3f2bc0ef2839213389d22ce324bafb4eec214088008e3972a2b0"
+    },
+    "_old_code_to_refactor/hpc/_dc_combining_daily_totals_in_annual_netcdfs.py": {
+      "items": [
+        [
+          1,
+          3
+        ],
+        [
+          4,
+          22
+        ],
+        [
+          23,
+          35
+        ],
+        [
+          36,
+          54
+        ],
+        [
+          55,
+          66
+        ],
+        [
+          67,
+          72
+        ],
+        [
+          73,
+          74
+        ]
+      ],
+      "kind": "python",
+      "lines": 74,
+      "parses": true,
+      "sha256": "77c94ea8537af6347f754550f47497f81f939e3d824f745e3195c1a503ec8f7c"
+    },
+    "_old_code_to_refactor/hpc/_evaluate_errors.py": {
+      "items": [
+        [
+          1,
+          8
+        ],
+        [
+          9,
+          67
+        ],
+        [
+          68,
+          76
+        ],
+        [
+          77,
+          84
+        ],
+        [
+          85,
+          92
+        ],
+        [
+          93,
+          100
+        ],
+        [
+          101,
+          109
+        ],
+        [
+          110,
+          117
+        ],
+        [
+          118,
+          121
+        ],
+        [
+          122,
+          125
+        ],
+        [
+          126,
+          129
+        ]
+      ],
+      "kind": "python",
+      "lines": 129,
+      "parses": true,
+      "sha256": "85bb374716d13974ef05e8772921c5883c64cb425a924591b2800f23e64680b5"
+    },
+    "_old_code_to_refactor/hpc/_ha2_generate_annual_statistics_netcdfs_stageIV.py": {
+      "items": [
+        [
+          1,
+          27
+        ],
+        [
+          28,
+          41
+        ],
+        [
+          42,
+          83
+        ],
+        [
+          84,
+          93
+        ],
+        [
+          94,
+          143
+        ],
+        [
+          144,
+          150
+        ]
+      ],
+      "kind": "python",
+      "lines": 150,
+      "parses": true,
+      "sha256": "8ac28a13f40c944866c9939ad13a004f88dc0be24879e6cb4d32affa08b5c0e5"
+    },
+    "_old_code_to_refactor/hpc/_ha_generate_annual_statistics_netcdfs.py": {
+      "items": [
+        [
+          1,
+          29
+        ],
+        [
+          30,
+          35
+        ],
+        [
+          36,
+          49
+        ],
+        [
+          50,
+          81
+        ],
+        [
+          82,
+          88
+        ],
+        [
+          89,
+          91
+        ]
+      ],
+      "kind": "python",
+      "lines": 91,
+      "parses": true,
+      "sha256": "b83c05aa6eeda677196c84708596255fb1cb0ddc1ba92635511d2675d05df10a"
+    },
+    "_old_code_to_refactor/hpc/_hb2_generate_annual_statistics_plots_stageIV.py": {
+      "items": [
+        [
+          1,
+          37
+        ],
+        [
+          38,
+          43
+        ],
+        [
+          44,
+          49
+        ],
+        [
+          50,
+          66
+        ],
+        [
+          67,
+          70
+        ],
+        [
+          71,
+          76
+        ],
+        [
+          77,
+          99
+        ],
+        [
+          100,
+          121
+        ]
+      ],
+      "kind": "python",
+      "lines": 121,
+      "parses": true,
+      "sha256": "cfe5f909c3ec8a69252db6ec091062b33ef975329c53b7f78d208c59a1614b50"
+    },
+    "_old_code_to_refactor/hpc/_hb_generate_annual_statistics_plots.py": {
+      "items": [
+        [
+          1,
+          40
+        ],
+        [
+          41,
+          45
+        ],
+        [
+          46,
+          51
+        ],
+        [
+          52,
+          80
+        ],
+        [
+          81,
+          84
+        ],
+        [
+          85,
+          137
+        ],
+        [
+          138,
+          159
+        ]
+      ],
+      "kind": "python",
+      "lines": 159,
+      "parses": true,
+      "sha256": "76cef5fc611ae6a84a5640dcda3ccf29ec260a2387e8796438f672ac339a6eaa"
+    },
+    "_old_code_to_refactor/hpc/_i_extract_mrms_at_gages.py": {
+      "items": [
+        [
+          1,
+          23
+        ],
+        [
+          24,
+          29
+        ],
+        [
+          30,
+          38
+        ],
+        [
+          39,
+          52
+        ],
+        [
+          53,
+          68
+        ],
+        [
+          69,
+          145
+        ]
+      ],
+      "kind": "python",
+      "lines": 145,
+      "parses": true,
+      "sha256": "7d87e5c51d0064f9aad46f9bd850fdb89c2c0b1f67795f7961b286d3436537eb"
+    },
+    "_old_code_to_refactor/hpc/_script_output_monitoring.sh": {
+      "items": [
+        [
+          1,
+          21
+        ]
+      ],
+      "kind": "text",
+      "lines": 21,
+      "parses": true,
+      "sha256": "d3fa6a1759ee1b4887bc229da2e917aac9a5daedb147e5748ab12689428b358f"
+    },
+    "_old_code_to_refactor/hpc/aa_download_mrms_nssl.sh": {
+      "items": [
+        [
+          1,
+          36
+        ]
+      ],
+      "kind": "text",
+      "lines": 36,
+      "parses": true,
+      "sha256": "da40e53d127fa98a3506c7619f6fa816d08bfa255ea4eef683d95de363881fe4"
+    },
+    "_old_code_to_refactor/hpc/ab_unzip_mrms_grib_nssl.sh": {
+      "items": [
+        [
+          1,
+          52
+        ]
+      ],
+      "kind": "text",
+      "lines": 52,
+      "parses": true,
+      "sha256": "5b5fa72aadbca760506ff822967c2bd004746483927f9ba5f5b46e691c4f187a"
+    },
+    "_old_code_to_refactor/hpc/b_download_mrms_quantized_netcdf.sh": {
+      "items": [
+        [
+          1,
+          75
+        ]
+      ],
+      "kind": "text",
+      "lines": 75,
+      "parses": true,
+      "sha256": "74af3eae8fba00404502e0d188ee282975388fe190a967957d4a6afb70602543"
+    },
+    "_old_code_to_refactor/hpc/c_download_mrms_mesonet.sh": {
+      "items": [
+        [
+          1,
+          102
+        ]
+      ],
+      "kind": "text",
+      "lines": 102,
+      "parses": true,
+      "sha256": "e55082e6362f10d37e5e1d78ed54616d191f4480e662293f3b3dcd2a9cf016dc"
+    },
+    "_old_code_to_refactor/hpc/d_download_AORC.sh": {
+      "items": [
+        [
+          1,
+          65
+        ]
+      ],
+      "kind": "text",
+      "lines": 65,
+      "parses": true,
+      "sha256": "20147850f8e6f4e68f79ac9100e44ea8d76df9b6e75657172aebd041c679723e"
+    },
+    "_old_code_to_refactor/hpc/da2_resampling_to_same_tstep.sh": {
+      "items": [
+        [
+          1,
+          80
+        ]
+      ],
+      "kind": "text",
+      "lines": 80,
+      "parses": true,
+      "sha256": "5b3b891fb7de9267fa747e5052a02aeebda4f3dea02d1e86ca795e4424a6ff02"
+    },
+    "_old_code_to_refactor/hpc/da3_deleting_scratch.sh": {
+      "items": [
+        [
+          1,
+          50
+        ]
+      ],
+      "kind": "text",
+      "lines": 50,
+      "parses": true,
+      "sha256": "a723346d15a4d67273a516682aed0b5f100f1719c2f64f77df90db008b1c934c"
+    },
+    "_old_code_to_refactor/hpc/da3_qaqc_resampling.sh": {
+      "items": [
+        [
+          1,
+          35
+        ]
+      ],
+      "kind": "text",
+      "lines": 35,
+      "parses": true,
+      "sha256": "a79817e31dcaeb4ced70f26c1f131a5ae7244edf3b4608504cca4d5f46fb704d"
+    },
+    "_old_code_to_refactor/hpc/da3b_qaqc_preprocessing.sh": {
+      "items": [
+        [
+          1,
+          34
+        ]
+      ],
+      "kind": "text",
+      "lines": 34,
+      "parses": true,
+      "sha256": "ea4b09504598813b6f38915391f31643c748e0eb05670c9dfe5fdc80919f3e80"
+    },
+    "_old_code_to_refactor/hpc/da3c_deleting_questionable_data.sh": {
+      "items": [
+        [
+          1,
+          28
+        ]
+      ],
+      "kind": "text",
+      "lines": 28,
+      "parses": true,
+      "sha256": "2bdf2dc2ffc7615eb1890d83eb27b25ea0727fcedd8f4e6325ba4ff88ce19951"
+    },
+    "_old_code_to_refactor/hpc/da_cmbn_to_dly_ncs_frmtd_for_RainyDay.sh": {
+      "items": [
+        [
+          1,
+          79
+        ]
+      ],
+      "kind": "text",
+      "lines": 79,
+      "parses": true,
+      "sha256": "236b5508006a17e11b9322759541ed9631b047afc45eef33d5838d113c69ad6f"
+    },
+    "_old_code_to_refactor/hpc/db2_consolidationg_qaqc.sh": {
+      "items": [
+        [
+          1,
+          21
+        ]
+      ],
+      "kind": "text",
+      "lines": 21,
+      "parses": true,
+      "sha256": "33e7c27d0f2dd1c3dbe2ac8a04ba76847fc96630047b9c8c0f56f6338378a49d"
+    },
+    "_old_code_to_refactor/hpc/db_resampling_to_hourly_and_daily_timesteps.sh": {
+      "items": [
+        [
+          1,
+          42
+        ]
+      ],
+      "kind": "text",
+      "lines": 42,
+      "parses": true,
+      "sha256": "ca71335906b999ed299334d3899ca90d24001232236cf457ca5b044cb250cc48"
+    },
+    "_old_code_to_refactor/hpc/g_mrms_delete_raw_data.sh": {
+      "items": [
+        [
+          1,
+          35
+        ]
+      ],
+      "kind": "text",
+      "lines": 35,
+      "parses": true,
+      "sha256": "9f19e71de7632b705b2a78d4e361b3b730fa189a769a9c3602085a43bf66a25d"
+    },
+    "_old_code_to_refactor/hpc/i_extract_mrms_data_at_gages.sh": {
+      "items": [
+        [
+          1,
+          41
+        ]
+      ],
+      "kind": "text",
+      "lines": 41,
+      "parses": true,
+      "sha256": "a6ed34ce7515aae2491b5437864ce99881293b512413ecca1d783afc55dc3db6"
+    },
+    "_old_code_to_refactor/local/__env-mrms_analysis.yml": {
+      "items": [
+        [
+          1,
+          201
+        ]
+      ],
+      "kind": "text",
+      "lines": 201,
+      "parses": true,
+      "sha256": "4c51b6000b54286e928c9796179682532cbdcc4c338bd747afd923fca16f04f5"
+    },
+    "_old_code_to_refactor/local/__filepaths.py": {
+      "items": [
+        [
+          1,
+          87
+        ],
+        [
+          88,
+          92
+        ],
+        [
+          93,
+          111
+        ],
+        [
+          112,
+          114
+        ],
+        [
+          115,
+          117
+        ],
+        [
+          118,
+          120
+        ],
+        [
+          121,
+          126
+        ],
+        [
+          127,
+          129
+        ],
+        [
+          130,
+          134
+        ]
+      ],
+      "kind": "python",
+      "lines": 134,
+      "parses": true,
+      "sha256": "71c916795a930f4d4d751c22135420557c79a5e4858999d85dfa1a1860f36386"
+    },
+    "_old_code_to_refactor/local/_hb_generate_annual_statistics_plots.py": {
+      "items": [
+        [
+          1,
+          34
+        ],
+        [
+          35,
+          104
+        ],
+        [
+          105,
+          177
+        ]
+      ],
+      "kind": "python",
+      "lines": 177,
+      "parses": true,
+      "sha256": "cd6e820f63cd7b7dc497abde96529eb4ec18efc57afefad7f131f7533d93182a"
+    },
+    "_old_code_to_refactor/local/a0_qaqc_bias_corrected_mrms_data.py": {
+      "items": [
+        [
+          1,
+          16
+        ],
+        [
+          17,
+          60
+        ],
+        [
+          61,
+          71
+        ],
+        [
+          72,
+          90
+        ],
+        [
+          91,
+          94
+        ],
+        [
+          95,
+          162
+        ],
+        [
+          163,
+          168
+        ],
+        [
+          169,
+          172
+        ],
+        [
+          173,
+          193
+        ],
+        [
+          194,
+          212
+        ]
+      ],
+      "kind": "python",
+      "lines": 212,
+      "parses": true,
+      "sha256": "8d180858cfbd4150510f00dfae377ed91995468066ac21a905887d2cbd37fdd7"
+    },
+    "_old_code_to_refactor/local/a1_created_daily_and_monthly_local_mrms_netcdfs.py": {
+      "items": [
+        [
+          1,
+          10
+        ],
+        [
+          11,
+          35
+        ],
+        [
+          36,
+          45
+        ],
+        [
+          46,
+          50
+        ],
+        [
+          51,
+          54
+        ],
+        [
+          55,
+          86
+        ]
+      ],
+      "kind": "python",
+      "lines": 86,
+      "parses": true,
+      "sha256": "80a7ca95fd423b77047c33f35a3d309ec4baf1b56999a3deb5de130a954b18ec"
+    },
+    "_old_code_to_refactor/local/a2_create_mrms_vs_gage_csv.py": {
+      "items": [
+        [
+          1,
+          13
+        ],
+        [
+          14,
+          24
+        ],
+        [
+          25,
+          27
+        ],
+        [
+          28,
+          34
+        ],
+        [
+          35,
+          40
+        ],
+        [
+          41,
+          43
+        ],
+        [
+          44,
+          53
+        ],
+        [
+          54,
+          82
+        ],
+        [
+          83,
+          100
+        ],
+        [
+          101,
+          104
+        ],
+        [
+          105,
+          108
+        ],
+        [
+          109,
+          114
+        ]
+      ],
+      "kind": "python",
+      "lines": 114,
+      "parses": true,
+      "sha256": "7ccf687b29968b84e91d818100e20cdf312dcc6e652594b3e21e47226c304c70"
+    },
+    "_old_code_to_refactor/local/annual_totals_hexbin.png": {
+      "items": [
+        [
+          1,
+          2886
+        ]
+      ],
+      "kind": "binary",
+      "lines": 2886,
+      "parses": true,
+      "sha256": "54947da8f0282d4cb47485086f0b5a4d42a464f1570a72385fdcde314a6e513c"
+    },
+    "_old_code_to_refactor/local/b_generate_visualizations_of_gaga_vs_mrms_events.py": {
+      "items": [
+        [
+          1,
+          29
+        ],
+        [
+          30,
+          36
+        ],
+        [
+          37,
+          41
+        ],
+        [
+          42,
+          55
+        ],
+        [
+          56,
+          72
+        ],
+        [
+          73,
+          78
+        ],
+        [
+          79,
+          132
+        ],
+        [
+          133,
+          147
+        ],
+        [
+          148,
+          230
+        ],
+        [
+          231,
+          264
+        ]
+      ],
+      "kind": "python",
+      "lines": 264,
+      "parses": true,
+      "sha256": "74cb5dcb4e7e63c6794f3d7808e30f9a50ad07b2f0ac3ce0dddc5a0ba33684cf"
+    },
+    "_old_code_to_refactor/local/c_download_nexrad_metadata.py": {
+      "items": [
+        [
+          1,
+          12
+        ],
+        [
+          13,
+          38
+        ],
+        [
+          39,
+          57
+        ],
+        [
+          58,
+          72
+        ],
+        [
+          73,
+          74
+        ]
+      ],
+      "kind": "python",
+      "lines": 74,
+      "parses": true,
+      "sha256": "737fc71e909feb4060d6f9a0323e96630412a91dabe28f9117716d44236a95a0"
+    },
+    "_old_code_to_refactor/local/d_compare_gaga_vs_mrms_events_vs_stageIV.py": {
+      "items": [
+        [
+          1,
+          52
+        ],
+        [
+          53,
+          88
+        ],
+        [
+          89,
+          94
+        ],
+        [
+          95,
+          150
+        ],
+        [
+          151,
+          168
+        ],
+        [
+          169,
+          223
+        ],
+        [
+          224,
+          396
+        ],
+        [
+          397,
+          404
+        ],
+        [
+          405,
+          449
+        ],
+        [
+          450,
+          466
+        ],
+        [
+          467,
+          605
+        ],
+        [
+          606,
+          644
+        ]
+      ],
+      "kind": "python",
+      "lines": 644,
+      "parses": true,
+      "sha256": "ecd67de6a37c4090659020dad334efa4eb1ca5258f26083e6f33f994e4f8d95c"
+    }
+  },
+  "pattern": "_old_code_to_refactor",
+  "rule": {
+    "name": "cells-and-definitions",
+    "version": 1
+  },
+  "set_digest": "bb29dbf60e63b8503b5f999eb99747d1512b8fd75b4c8793f66e19783b8dedb7",
+  "unparseable": 0
+}

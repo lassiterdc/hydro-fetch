@@ -1,0 +1,63 @@
+[[system]]
+name = "acquisition"
+sentence = "Getting source data."
+
+[[system]]
+name = "normalization"
+sentence = "Bringing source data to the canonical form."
+
+[[system]]
+name = "resampling"
+sentence = "Changing the time step or grid."
+
+[[system]]
+name = "correction"
+sentence = "Correcting one product by another."
+
+[[system]]
+name = "reduction"
+sentence = "Reducing gridded data to areas or points."
+
+[[system]]
+name = "query"
+sentence = "Finding what a store holds."
+
+[[system]]
+name = "product"
+sentence = "Product identity, containers and records."
+
+[[system]]
+name = "orchestration"
+sentence = "Running the processing steps."
+
+[[system]]
+name = "delivery"
+sentence = "Handing products to their users."
+
+[[system]]
+name = "estate"
+sentence = "Projects, locations and external data."
+
+[[system]]
+name = "equivalence"
+sentence = "Showing the new code computes what the old code did."
+
+[[system]]
+name = "approach-comparison"
+sentence = "Comparing alternative methods."
+
+[[system]]
+name = "fitness"
+sentence = "Judging whether a product is fit for a use."
+
+[[system]]
+name = "documentation-and-examples"
+sentence = "Documentation and worked examples."
+
+[[system]]
+name = "packaging-and-release"
+sentence = "Packaging, environments and releases."
+
+[[system]]
+name = "test-result-legibility"
+sentence = "Making test outcomes readable."
