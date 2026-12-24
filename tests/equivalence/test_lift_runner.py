@@ -1,5 +1,6 @@
 from __future__ import annotations
 
+import ast
 import os
 
 import pytest
@@ -161,14 +162,33 @@ def test_digest_refuses_a_name_its_module_defines():
         "tmp = 1\ntry:\n    print(tmp)\nfinally:\n    del tmp\n",
         "a = 2\nz = [a * i for i in range(3)]\n",
         "def f(x: Kind):\n    return x\nKind\n",
+        "tmp = 1\ntry:\n    pass\nfinally:\n    print(tmp)\n    del tmp\n",
+        "tmp = 1\ntry:\n    pass\nfinally:\n    print(tmp)\ndel tmp\n",
+        "import os\ntry:\n    import sys\nexcept ImportError:\n    os.getcwd()\ndel os\n",
+        "w = 2\ntotal = sum(w * v for v in range(3))\ndel w\n",
+        "def f():\n    return g()\ndef g():\n    return 1\n",
     ],
 )
 def test_ordinary_legacy_forms_are_accepted(source):
     declared = {"Kind"} if "Kind" in source else set()
-    lr.check_names([("a.py", compile(source, "a.py", "exec", dont_inherit=True))], declared)
+    lr.check_names([("a.py", ast.parse(source))], declared)
 
 
 @pytest.mark.parametrize("source", ["class C:\n    x = y\ny = 1\n", "z = [a * i for i in range(3)]\na = 2\n"])
 def test_a_name_read_before_it_is_set_is_refused_on_every_version(source):
     with pytest.raises(lr.LiftError):
-        lr.check_names([("a.py", compile(source, "a.py", "exec", dont_inherit=True))], set())
+        lr.check_names([("a.py", ast.parse(source))], set())
+
+
+def finish(ns):
+    return ns
+
+
+def test_a_nested_definition_is_not_a_module_name():
+    def declare(loaded):
+        def finish(ns):
+            return ns
+
+        return {}, finish
+
+    assert lr.declaration_digest(declare)

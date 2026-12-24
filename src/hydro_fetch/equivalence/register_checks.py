@@ -141,7 +141,7 @@ def check(root: Path, only: str | None = None, enumeration: Iterable[Item] | Non
             findings.append(str(error))
             continue
         data = (root / path).read_bytes()
-        lines = data.decode("utf-8", errors="replace").splitlines()
+        lines = data.decode("utf-8-sig", errors="replace").splitlines()
         detected = commented_code(lines) if path.endswith(".py") else set()
         counts = dict.fromkeys(expected, 0)
         for row in rows:

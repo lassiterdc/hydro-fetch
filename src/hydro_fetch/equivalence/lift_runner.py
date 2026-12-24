@@ -150,6 +150,9 @@ def _module_definitions(function: Callable[..., Any], tree: ast.Module) -> list[
     read = {n.id for n in ast.walk(tree) if isinstance(n, ast.Name) and isinstance(n.ctx, ast.Load)}
     bound = {n.id for n in ast.walk(tree) if isinstance(n, ast.Name) and isinstance(n.ctx, ast.Store)}
     bound |= {n.arg for n in ast.walk(tree) if isinstance(n, ast.arg)}
+    definitions = ast.FunctionDef | ast.AsyncFunctionDef | ast.ClassDef
+    bound |= {n.name for top in tree.body for n in ast.walk(top) if n is not top and isinstance(n, definitions)}
+    bound |= {n.name for n in ast.walk(tree) if isinstance(n, ast.ExceptHandler) and n.name}
     return sorted(name for name in read - imported - bound if name in vars(module))
 
 
@@ -180,18 +183,26 @@ def old_side(
 _IMMEDIATE = ("<listcomp>", "<setcomp>", "<dictcomp>")
 
 
-def _walk(code: types.CodeType, local: set[str], missing: dict[str, int], used: set[str], deferred: list) -> None:
+def _walk(
+    code: types.CodeType, local: set[str], missing: dict[str, int], used: set[str], deferred: list, gone: set[str]
+) -> None:
     """Read the instructions in order, entering class bodies where they run. Function bodies are kept for later."""
     line = code.co_firstlineno
     deleted: set[tuple[str, int]] = set()
+    seen: set[tuple] = set()
     for instruction in dis.get_instructions(code):
         position = getattr(instruction, "positions", None)
         line = position.lineno if position and position.lineno else line
         name = instruction.argval
         operation = instruction.opname
+        if (isinstance(name, types.CodeType) or operation in _LOADS) and position and position.lineno:
+            read = (operation, name, position)  # a `finally` body is compiled twice
+            if read in seen:
+                continue
+            seen.add(read)
         if isinstance(name, types.CodeType):
             if not name.co_flags & _OPTIMIZED or name.co_name in _IMMEDIATE:
-                _walk(name, set(local), missing, used, deferred)
+                _walk(name, set(local), missing, used, deferred, gone)
             else:
                 deferred.append(name)
         elif operation in _LOADS:
@@ -206,6 +217,7 @@ def _walk(code: types.CodeType, local: set[str], missing: dict[str, int], used: 
                 missing.setdefault(name, line)
             deleted.add((name, line))
             local.discard(name)
+            gone.add(name)
 
 
 def _function_reads(code: types.CodeType, supplied: set[str], missing: dict[str, int], used: set[str]) -> None:
@@ -216,7 +228,7 @@ def _function_reads(code: types.CodeType, supplied: set[str], missing: dict[str,
                 _function_reads(name, supplied, missing, used)
             else:
                 deferred: list[types.CodeType] = []
-                _walk(name, set(supplied), missing, used, deferred)
+                _walk(name, set(supplied), missing, used, deferred, set())
                 for body in deferred:
                     _function_reads(body, supplied, missing, used)
         elif instruction.opname in ("LOAD_GLOBAL", "LOAD_NAME"):
@@ -233,18 +245,30 @@ def _assigned_globals(code: types.CodeType) -> set[str]:
     return found
 
 
+def _statements(tree: ast.Module) -> list[types.CodeType]:
+    """Each top-level statement compiled alone, so that a later `del` is not read before an earlier handler."""
+    future = [n for n in tree.body if isinstance(n, ast.ImportFrom) and n.module == "__future__"]
+    return [
+        compile(ast.Module([*future, n] if n not in future else future, []), "<check>", "exec", dont_inherit=True)
+        for n in tree.body
+    ]
+
+
 @promotable("equivalence")
-def check_names(texts: list[tuple[str, types.CodeType]], declared: set[str]) -> None:
+def check_names(texts: list[tuple[str, ast.Module]], declared: set[str]) -> None:
     """Refuse a name no earlier text, declaration or builtin supplies, and a declared name nobody reads."""
     supplied = set(declared)
     used: set[str] = set()
-    for path, code in texts:
+    for path, tree in texts:
+        code = compile(tree, path, "exec", dont_inherit=True)
         missing: dict[str, int] = {}
         deferred: list[types.CodeType] = []
+        gone: set[str] = set()
         supplied |= _assigned_globals(code) - _module_stores(code)
-        _walk(code, supplied, missing, used, deferred)
-        for body in deferred:
-            _function_reads(body, supplied, missing, used)
+        for statement in _statements(tree):
+            _walk(statement, supplied, missing, used, deferred, gone)
+        for body in deferred:  # a function may be called before a later `del`
+            _function_reads(body, supplied | gone, missing, used)
         if missing:
             where = ", ".join(f"{name} (line {line})" for name, line in missing.items())
             raise LiftError(f"{path}: names used before anything supplies them: {where}")
@@ -275,14 +299,14 @@ def _source(root: Path, item: Item, adapted: bool) -> str:
     return changed
 
 
-def _compile(root: Path, key: str, adapted: bool) -> tuple[str, types.CodeType]:
+def _parse(root: Path, key: str, adapted: bool) -> tuple[str, ast.Module]:
     item = parse_key(key)
     padded = "\n" * (item.first - 1) + _source(root, item, adapted)
     tree = ast.parse(padded, item.path)
     for node in ast.walk(tree):
         if isinstance(node, ast.ImportFrom) and any(alias.name == "*" for alias in node.names):
             raise LiftError(f"{item.path}:{node.lineno}: a star import needs a declared, adapted copy")
-    return item.path, compile(tree, item.path, "exec", dont_inherit=True)
+    return item.path, tree
 
 
 @promotable("equivalence")
@@ -292,14 +316,14 @@ def run_lift(root: Path, declaration: Declaration) -> OldSide:
     load = lambda: load_inputs(root, declaration.inputs)  # noqa: E731
     names, finish = declaration.function(load())
     keys = (*declaration.supporting, declaration.item)
-    texts = [_compile(root, key, declaration.adapted) for key in keys]
+    texts = [_parse(root, key, declaration.adapted) for key in keys]
     if declaration.adapted and not any(text_path(root, parse_key(key), ".adapted.txt").is_file() for key in keys):
         raise LiftError(f"{declaration.item}: declared adapted and no adapted copy exists")
     check_names(texts, set(names))
     namespace = {"__name__": "lifted", "__builtins__": builtins, **names}
     try:
-        for _, code in texts:
-            exec(code, namespace)
+        for path, tree in texts:
+            exec(compile(tree, path, "exec", dont_inherit=True), namespace)
         value = finish(namespace)
     except SystemExit as error:
         raise LiftError(f"{declaration.item}: the legacy text called exit({error.code!r})") from error

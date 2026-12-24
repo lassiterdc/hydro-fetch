@@ -82,3 +82,10 @@ def test_missing_file_row_and_duplicate(root):
 
 def test_a_comment_line_inside_a_string_is_not_commented_code():
     assert rc.commented_code(['s = """', "# x = load()", '"""', "# y = f(s)"]) == {4}
+
+
+def test_a_byte_order_mark_does_not_hide_strings(root):
+    write(root, {A: '\ufeffs = """\n# y = f(s)\n"""\n'})
+    write(root, {FILE: f'legacy_file = "{A}"\n'})
+    assert not any("commented-out" in line for line in rc.check(root).findings)
+    assert not any("commented-out" in line for line in rc.check(root).findings)

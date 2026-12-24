@@ -55,6 +55,9 @@ class Evidence:
         stored = ("agrees", "environment", "declaration_digest", "independent")
         if self.reference_value is not None and not all(hasattr(self.reference_value, name) for name in stored):
             raise ValueError("reference_value must be None or a stored value")
+        inner = getattr(self.reference_value, "independent", None)
+        if inner is not None and not all(hasattr(inner, name) for name in stored[:3]):
+            raise ValueError("reference_value.independent must be None or a stored value")
 
     @property
     def key(self) -> str:

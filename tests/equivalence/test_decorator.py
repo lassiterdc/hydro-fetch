@@ -75,6 +75,8 @@ def test_a_mistyped_other_version_or_value_is_refused_at_load(root):
         run(root, lambda n: [1], evidence=fields(root, rejected_arms=RejectedArms("add", (f"{LEGACY}/b.py:1-9",))))
     with pytest.raises(ValueError, match="stored value"):
         Evidence(**fields(root, reference_value=3.14))
+    with pytest.raises(ValueError, match="independent"):
+        Evidence(**fields(root, reference_value=Stored([1], independent=3.14)))
 
 
 def test_mark_accepts_only_new_code_wrong(root):

@@ -76,7 +76,7 @@ gate = {date = "2026-12-23", quote = "q2 agreed"}
 lines = [318, 346]
 digest = "lines-inclusive:1:009724a029f96d17f546bef9bb5b5e28ed7d68dc611b0203fe76a87ce0182088"
 verdict = "scope-in"
-reason = "Keep Cram\u00e9r\u2013von Mises and rank-sum at 0.05; drop histogram plotting."
+reason = "Keep Cramér–von Mises and rank-sum at 0.05, and both series' means, medians and percent differences; drop histogram plotting."
 system = "fitness"
 gate = {date = "2026-12-23", quote = "q2 agreed"}
 
