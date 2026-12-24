@@ -1,0 +1,25 @@
+#%%  
+fl_in_zarr = fldr_zarr_fullres_daily +"{}.zarr".format(in_date)
+fl_out_zarr = fldr_zarr_fullres_daily_constant_tstep +"{}.zarr".format(in_date)
+fl_out_csv = fldr_scratch_csv +"da2_resampling_{}.csv".format(in_date)
+fl_out_csv_qaqc = fldr_scratch_csv +"qaqc_of_daily_fullres_data_{}.csv".format(in_date)
+
+# remove any previously exported intermediate outputs
+prev_yr = int(in_date[0:4])-1
+lst_prev_scratch_files = glob(f"{fldr_scratch_zarr}{prev_yr}{in_date[4:]}*")
+if len(lst_prev_scratch_files) > 0:
+    print("Warning: for some reason, scratch files from the previous year were not deleted when the script ended. Investigate possible script kills.")
+    try:
+        for f in lst_prev_scratch_files:
+            shutil.rmtree(f)
+    except:
+        pass
+
+# if (not overwrite_existing_outputs) and Path(fl_out_zarr).exists():
+#     print(f"File already exists and overwrite_existing_outputs is set to {overwrite_existing_outputs}. Not reprocessing {fl_out_zarr}")
+#     sys.exit(0)
+
+if not Path(fl_in_zarr).exists():
+    print(f"Raw zarr file not found. Skipping {fl_in_zarr}")
+    sys.exit(0)
+

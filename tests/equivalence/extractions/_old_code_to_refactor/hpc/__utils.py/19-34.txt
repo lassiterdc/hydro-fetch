@@ -1,0 +1,16 @@
+#%% user options
+# use data from 8/2013 - 2014?
+# this will likely stay 'False' because I found that
+# these data truncated heavy rainfall causing obvious
+# underestimation of annual rainfall totals
+use_quantized_data = False
+
+# gage data information
+gage_id_attribute_in_shapefile = "MONITORING"
+
+# plotting options
+## script hb
+plt_hb_width = 14
+plt_hb_height = plt_hb_width / 1.5
+# even 2013-2014 data is included in analysis, it is preferable not to include it in the computation of mean annual rainfall
+exclude_2013to2014_from_mean_for_anamolies_plot = True

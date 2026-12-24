@@ -1,0 +1,4 @@
+def __convert_degrees_west_to_degrees_east(x):
+    coord_conv = (360 - x)
+    return coord_conv
+

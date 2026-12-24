@@ -1,0 +1,8 @@
+legacy_file = "_old_code_to_refactor/hpc/__utils.sh"
+
+[[item]]
+lines = [1, 275]
+digest = "lines-inclusive:1:2124af0e34420244eaa142e7e68f6baeaa46f226684b30466d96f1a15bbed443"
+verdict = "discard"
+reason = "Slurm log archiving and day-of-year to date conversion, which a standard date library replaces."
+obvious = "Slurm log archiving and day-of-year to date conversion, which a standard date library replaces."

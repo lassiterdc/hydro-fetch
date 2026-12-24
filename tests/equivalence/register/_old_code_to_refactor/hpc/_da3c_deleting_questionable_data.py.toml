@@ -1,0 +1,22 @@
+legacy_file = "_old_code_to_refactor/hpc/_da3c_deleting_questionable_data.py"
+
+[[item]]
+lines = [1, 5]
+digest = "lines-inclusive:1:99e3b9ff0d5f2acfbf6859de36cd0b63c229d4c5368494c04b7b66d3f26c5413"
+verdict = "discard"
+reason = "Imports."
+obvious = "Imports."
+
+[[item]]
+lines = [6, 7]
+digest = "lines-inclusive:1:47e5d33dfa851095c0b7c959282cfbb484bd045c4e7db501195e9bd60d5720cc"
+verdict = "discard"
+reason = "Hard-coded scratch path, overwritten."
+obvious = "Hard-coded scratch path, overwritten."
+
+[[item]]
+lines = [8, 24]
+digest = "lines-inclusive:1:453f22da3d9632eeec1b7d9e624e5d5cb2a52019f8f0d87a1884e61154811b12"
+verdict = "discard"
+reason = "Renames files so RainyDay skips them; the bad dates are kept in the settings item of __utils.py."
+gate = {date = "2026-12-23", quote = "i do NOT want to consider RainyDay in how data from hydrofetch is recorded"}

@@ -1,0 +1,6 @@
+#%%
+# ds_qaqc = xr.open_dataset(lst_fs_qaqc[0], engine = "zarr", consolidated = True).chunk(dict(date = 1))
+ds_qaqc = xr.open_mfdataset(lst_fs_qaqc, engine = "zarr", concat_dim="date", combine="nested")
+ds_subset = ds_qaqc[["mrms_biascorrected_daily_totals_mm", "mrms_nonbiascorrected_daily_totals_mm","ref_daily_totals_mm"]]
+ds_subset.coords["year"] = ds_subset['date'].dt.strftime('%Y')
+ds_subset.coords["year_month"] = ds_subset['date'].dt.strftime('%Y-%m')

@@ -1,0 +1,19 @@
+#%% load dataset
+try:
+    ds = xr.open_mfdataset(f_in_nc, concat_dim="time", combine='nested',
+                     combine_attrs="drop_conflicts", chunks={"time":1},
+                     coords="minimal")
+except:
+    files = f_in_nc
+    # if len(files)>0:
+    #     print("ERROR: The file is present but the dataset failed to load. The matching file is:")
+    #     print(files)
+    # else:
+    #     print("Files does not exist for this day.")
+    sys.exit("Failed to open dataset for {}. Filename: {}".format(in_date, files))
+
+ds = xr.open_mfdataset(f_in_nc, concat_dim="time", combine='nested',
+                     combine_attrs="drop_conflicts", chunks={"time":1},
+                     coords="minimal")
+
+# print("Loaded dataset. Creating zarr file...")

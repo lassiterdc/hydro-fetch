@@ -1,0 +1,29 @@
+#%%
+# ---------------------------------------------------------------------------
+# ABSORBED FROM multidriver-swg @ 1fba582 -- see README.md in this directory.
+# Source path: _old_code_to_refactor/_a2_dwnld_aorc_pre_mrms.py
+# Absorption:  FULL. Nothing in this file was left behind.
+# Edits from source: ONLY the two import lines below (`_inputs` -> `_paths`,
+#                    `_utils` -> `_local_utils`). Everything else is byte-identical.
+# ---------------------------------------------------------------------------
+from pathlib import Path
+import os
+from _paths import *  # ABSORPTION EDIT: was `from _inputs import *`
+import xarray as xr
+os.environ['USE_PYGEOS'] = '0'
+import geopandas as gpd
+import numpy as np
+import pandas as pd
+from glob import glob
+import rioxarray
+import xarray as xr
+import fsspec
+import numpy as np
+import s3fs
+import zarr
+from _local_utils import *  # ABSORPTION EDIT: was `from _utils import *`
+import dask
+
+current_year = 2024
+
+base_url = f's3://noaa-nws-aorc-v1-1-1km'

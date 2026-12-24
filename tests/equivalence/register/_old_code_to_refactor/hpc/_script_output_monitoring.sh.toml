@@ -1,0 +1,8 @@
+legacy_file = "_old_code_to_refactor/hpc/_script_output_monitoring.sh"
+
+[[item]]
+lines = [1, 21]
+digest = "lines-inclusive:1:d3fa6a1759ee1b4887bc229da2e917aac9a5daedb147e5748ab12689428b358f"
+verdict = "discard"
+reason = "Job header and pseudocode comments only."
+obvious = "Job header and pseudocode comments only."

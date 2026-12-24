@@ -1,0 +1,8 @@
+legacy_file = "_old_code_to_refactor/hpc/g_mrms_delete_raw_data.sh"
+
+[[item]]
+lines = [1, 35]
+digest = "lines-inclusive:1:9f19e71de7632b705b2a78d4e361b3b730fa189a769a9c3602085a43bf66a25d"
+verdict = "discard"
+reason = "Deletes raw download folders."
+obvious = "Deletes raw download folders."

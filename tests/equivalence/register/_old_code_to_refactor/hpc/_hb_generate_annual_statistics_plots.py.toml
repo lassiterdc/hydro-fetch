@@ -1,0 +1,53 @@
+legacy_file = "_old_code_to_refactor/hpc/_hb_generate_annual_statistics_plots.py"
+
+[[item]]
+lines = [1, 40]
+digest = "lines-inclusive:1:25abd754d6eb156f94b988a0b2b573247caec14e286168a33b831b7af41c42d9"
+verdict = "discard"
+reason = "Imports and plot settings."
+obvious = "Imports and plot settings."
+commented = [{lines = [27, 27], treatment = "dropped"}]
+
+[[item]]
+lines = [41, 45]
+digest = "lines-inclusive:1:42a98b05b5bd6e89486ee7d7d19417536dda0ec2c1ebd1c1d422478a7fe6b7e3"
+verdict = "discard"
+reason = "Hard-coded paths."
+obvious = "Hard-coded paths."
+
+[[item]]
+lines = [46, 51]
+digest = "lines-inclusive:1:18593be648280d706c335ac7e24b0b30c490ec21a3976f337882e85181d26059"
+verdict = "discard"
+reason = "Command-line paths."
+obvious = "Command-line paths."
+
+[[item]]
+lines = [52, 80]
+digest = "lines-inclusive:1:3eabf1bb284f100185db1b82eb1449414e3fbb6258e66c493fb93dfe754948fe"
+verdict = "discard"
+reason = "Plot preparation: longitude shift, state filter, NEXRAD boundary clip and colour range."
+gate = {date = "2026-12-23", quote = "q3 agreed"}
+
+[[item]]
+lines = [81, 84]
+digest = "lines-inclusive:1:df68331a5fe8dfa22ff3fb0b1e9105a7cff5c9a676dd70ff15b4b67510f6c03c"
+verdict = "discard"
+reason = "Panel layout."
+obvious = "Panel layout."
+
+[[item]]
+lines = [85, 137]
+digest = "lines-inclusive:1:6420077f08ac1b928e33f019d0622cf578f3b432bcb8f39a2f581aa73746018e"
+verdict = "discard"
+reason = "Draws one annual-total map per year."
+gate = {date = "2026-12-23", quote = "q3 agreed"}
+commented = [{lines = [101, 101], treatment = "dropped"}, {lines = [129, 129], treatment = "dropped"}, {lines = [134, 134], treatment = "dropped"}]
+
+[[item]]
+lines = [138, 159]
+digest = "lines-inclusive:1:31dcd22a7e839049772459934965f0b0040a6cb5a61a7dab3c72824d744f21c5"
+verdict = "discard"
+reason = "Commented-out code."
+obvious = "Commented-out code."
+commented = [{lines = [139, 139], treatment = "dropped"}, {lines = [141, 147], treatment = "dropped"}, {lines = [149, 149], treatment = "dropped"}, {lines = [151, 151], treatment = "dropped"}, {lines = [156, 156], treatment = "dropped"}]

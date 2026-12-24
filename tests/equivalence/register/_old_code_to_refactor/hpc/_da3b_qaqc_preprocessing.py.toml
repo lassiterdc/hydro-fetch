@@ -1,0 +1,48 @@
+legacy_file = "_old_code_to_refactor/hpc/_da3b_qaqc_preprocessing.py"
+
+[[item]]
+lines = [1, 15]
+digest = "lines-inclusive:1:c1b138fdba150dad66d2d7a7fbf162d4501ced95342203ee7ebd45f0eab356ea"
+verdict = "discard"
+reason = "Imports."
+obvious = "Imports."
+
+[[item]]
+lines = [16, 19]
+digest = "lines-inclusive:1:e5a6f009ade78868d6dfe3b74242d9242c6f44ebbf2bd6c4feaebe068931ba99"
+verdict = "discard"
+reason = "Interactive scratch values, immediately overwritten."
+obvious = "Interactive scratch values, immediately overwritten."
+commented = [{lines = [19, 19], treatment = "dropped"}]
+
+[[item]]
+lines = [20, 26]
+digest = "lines-inclusive:1:9ed00f28a75764d5bc2da6783fdb77fcd8a283c4ae7edd1a40d0b6b903b0a222"
+verdict = "discard"
+reason = "Command-line arguments and file path."
+obvious = "Command-line arguments and file path."
+
+[[item]]
+lines = [27, 37]
+digest = "lines-inclusive:1:030018adea4bd9d27cc9fc0b644622b6631da2280531da32f1ec1ecdbdf5472c"
+verdict = "scope-in"
+reason = "Defines year, month and year-month groupings for diagnostics."
+system = "fitness"
+gate = {date = "2026-12-23", quote = "q2 agreed"}
+
+[[item]]
+lines = [38, 70]
+digest = "lines-inclusive:1:ac1cd81c7a853660e52b7749324ea1b9f83c11c02bf52d022e476b6b4430e842"
+verdict = "scope-in"
+reason = "NetCDF writer with optional Stage IV resolution copy; the Stage IV copy is dropped."
+system = "delivery"
+gate = {date = "2026-12-23", quote = "q2 agreed"}
+
+[[item]]
+lines = [71, 128]
+digest = "lines-inclusive:1:4627d31db4fb120f5b79484f26b7d45a3ba7d8d54e3437df81f5ab3612f0062c"
+verdict = "scope-in"
+reason = "Sum, min, max, mean and quantiles of diagnostics, plus Stage IV grid; the Stage IV copy is dropped."
+system = "fitness"
+gate = {date = "2026-12-23", quote = "q2 agreed"}
+commented = [{lines = [98, 98], treatment = "dropped"}, {lines = [103, 103], treatment = "dropped"}, {lines = [108, 108], treatment = "dropped"}, {lines = [113, 113], treatment = "dropped"}, {lines = [116, 117], treatment = "dropped"}, {lines = [121, 121], treatment = "dropped"}]

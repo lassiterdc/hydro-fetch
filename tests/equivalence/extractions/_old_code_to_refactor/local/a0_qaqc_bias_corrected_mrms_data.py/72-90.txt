@@ -1,0 +1,19 @@
+# define functions for computing whether points are within 10% of 1 to 1 line
+def comp_dist_to_1to1_line(df, xvar, yvar):
+    # https://en.wikipedia.org/wiki/Distance_from_a_point_to_a_line
+    b = 1
+    a = -1*b
+    c = 0
+    x0 = df[xvar]
+    y0 = df[yvar]
+
+    dist = np.abs(a * x0 + b * y0 + c) / np.sqrt(a**2 + b**2)
+    nearest_x = (b * (b*x0 - a * y0) - a * c) / (a**2 + b**2)
+    nearest_y = (a*(-b*x0 + a*y0) - b*c)/(a**2 + b**2)
+
+    dist.name = "distance_to_1to1_line"
+    nearest_x.name = "x_coord_of_nearest_pt_on_1to1_line"
+    nearest_y.name = "y_coord_of_nearest_pt_on_1to1_line"
+
+    return dist, nearest_x, nearest_y
+

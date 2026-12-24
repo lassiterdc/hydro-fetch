@@ -1,0 +1,8 @@
+legacy_file = "_old_code_to_refactor/hpc/da_cmbn_to_dly_ncs_frmtd_for_RainyDay.sh"
+
+[[item]]
+lines = [1, 79]
+digest = "lines-inclusive:1:236b5508006a17e11b9322759541ed9631b047afc45eef33d5838d113c69ad6f"
+verdict = "discard"
+reason = "Slurm wrapper per day; processes only from 20240927 up to yesterday."
+gate = {date = "2026-12-23", quote = "q7 agreed"}

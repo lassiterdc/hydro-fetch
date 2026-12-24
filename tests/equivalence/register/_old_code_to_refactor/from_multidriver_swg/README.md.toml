@@ -1,0 +1,8 @@
+legacy_file = "_old_code_to_refactor/from_multidriver_swg/README.md"
+
+[[item]]
+lines = [1, 302]
+digest = "lines-inclusive:1:1a7142f18624a45d7be93dd55795d1ed4d3dd655773fc09de21906ffa8bb60b3"
+verdict = "discard"
+reason = "Provenance, scope decisions and defect notes; no code to reproduce."
+obvious = "Provenance, scope decisions and defect notes; no code to reproduce."

@@ -1,0 +1,83 @@
+legacy_file = "_old_code_to_refactor/local/a0_qaqc_bias_corrected_mrms_data.py"
+
+[[item]]
+lines = [1, 16]
+digest = "lines-inclusive:1:da13de396932367f690efb753cfa3c8a879c20e5aab2633d673b4273873f3ee2"
+verdict = "discard"
+reason = "Imports and hard-coded paths."
+obvious = "Imports and hard-coded paths."
+commented = [{lines = [7, 7], treatment = "dropped"}]
+
+[[item]]
+lines = [17, 60]
+digest = "lines-inclusive:1:bb60161468111aabcfe6b23593257bc0bd6455f97ec0c299d130362395c6219b"
+verdict = "discard"
+reason = "Multi-panel plot helper that this script never calls."
+obvious = "Multi-panel plot helper that this script never calls."
+commented = [{lines = [52, 53], treatment = "dropped"}]
+
+[[item]]
+lines = [61, 71]
+digest = "lines-inclusive:1:286641e445becabe444e1311fee496ff5c3533a11e4e4a2618cd440afcef5557"
+verdict = "discard"
+reason = "Colour-limit helper that this script never calls."
+obvious = "Colour-limit helper that this script never calls."
+
+[[item]]
+lines = [72, 90]
+digest = "lines-inclusive:1:c8c81e3239f2d2d91bd0881fc225ccf3d38d312581a1ea8139fdc4e129c4a017"
+verdict = "scope-in"
+reason = "Distance from each point to the 1:1 line; feeds the agreement score."
+system = "fitness"
+gate = {date = "2026-12-23", quote = "q2 agreed"}
+
+[[item]]
+lines = [91, 94]
+digest = "lines-inclusive:1:b19559c3e046bfd12259a4c568bb2b73af2b65e48c2f98baf16ad90e99e8c722"
+verdict = "scope-in"
+reason = "Fraction of points within a tolerance band around the 1:1 line."
+system = "fitness"
+gate = {date = "2026-12-23", quote = "q2 agreed"}
+
+[[item]]
+lines = [95, 162]
+digest = "lines-inclusive:1:7a27938544133face7b2df55b8b42202ad6a6f1d7b1af09116aa1df7a6cf59ed"
+verdict = "scope-in"
+reason = "Keep the corrected and uncorrected versus reference agreement fractions; drop hexbin drawing."
+system = "fitness"
+gate = {date = "2026-12-23", quote = "q2 agreed"}
+commented = [{lines = [105, 105], treatment = "dropped"}, {lines = [146, 146], treatment = "dropped"}, {lines = [157, 157], treatment = "dropped"}]
+
+[[item]]
+lines = [163, 168]
+digest = "lines-inclusive:1:8687f2dd8536cf47733c2fddaeddc09205177ecc9c4aff87f9fc83272de50982"
+verdict = "scope-in"
+reason = "Combines daily QAQC stores, selects corrected, uncorrected and reference totals, labels year and month."
+system = "fitness"
+gate = {date = "2026-12-23", quote = "q2 agreed"}
+commented = [{lines = [164, 164], treatment = "dropped"}]
+
+[[item]]
+lines = [169, 172]
+digest = "lines-inclusive:1:17be290cced389a396aae7615910b4d4c221ffb91a95fea1272ae3e14149a395"
+verdict = "discard"
+reason = "Year list and commented-out scratch."
+obvious = "Year list and commented-out scratch."
+commented = [{lines = [172, 172], treatment = "dropped"}]
+
+[[item]]
+lines = [173, 193]
+digest = "lines-inclusive:1:707dfa4a80de3f457d02261e9e3005da2bb0e934a781d0c81932c65d2134015e"
+verdict = "scope-in"
+reason = "Keep yearly sums and the filter requiring uncorrected and reference above zero; drop plotting."
+system = "fitness"
+gate = {date = "2026-12-23", quote = "q2 agreed"}
+
+[[item]]
+lines = [194, 212]
+digest = "lines-inclusive:1:556187edf3d5333a701d54a9fdd4beaa604ea5a2c422b527ff9b3cae3bec6f5e"
+verdict = "scope-in"
+reason = "Same as yearly, by year-month; drop plotting."
+system = "fitness"
+gate = {date = "2026-12-23", quote = "q2 agreed"}
+commented = [{lines = [205, 206], treatment = "dropped"}]

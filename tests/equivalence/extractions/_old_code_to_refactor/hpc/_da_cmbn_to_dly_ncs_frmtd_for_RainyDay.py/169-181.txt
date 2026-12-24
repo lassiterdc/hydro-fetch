@@ -1,0 +1,13 @@
+#%% function to extract timestep from filename
+def extract_file_timestep(fname):
+    fname = fname.split('/')[-1]
+    fname = fname.split(".")
+    ftype = fname.pop(-1)
+    fname = ''.join(fname)
+    str_tstep = fname.split("_")[-1]
+    if ftype == "nc":
+        date_format = '%Y%m%d%H%M'
+    if ftype == "grib2":
+        date_format = '%Y%m%d-%H%M%S'
+    tstep = pd.to_datetime(str_tstep, format=date_format)
+    return tstep

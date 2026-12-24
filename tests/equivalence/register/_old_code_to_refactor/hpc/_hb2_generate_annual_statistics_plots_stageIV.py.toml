@@ -1,0 +1,61 @@
+legacy_file = "_old_code_to_refactor/hpc/_hb2_generate_annual_statistics_plots_stageIV.py"
+
+[[item]]
+lines = [1, 37]
+digest = "lines-inclusive:1:f9859c9e20fb0446b0cdadf67372f0b763eada2104d57ad14ffcc846493467bc"
+verdict = "discard"
+reason = "Imports and plot settings."
+obvious = "Imports and plot settings."
+commented = [{lines = [15, 15], treatment = "dropped"}, {lines = [24, 24], treatment = "dropped"}, {lines = [30, 36], treatment = "dropped"}]
+
+[[item]]
+lines = [38, 43]
+digest = "lines-inclusive:1:ed2c1f6596ae0824d660aeee96258045c5bae05a21f4e446716facd1d7541795"
+verdict = "discard"
+reason = "Hard-coded paths."
+obvious = "Hard-coded paths."
+
+[[item]]
+lines = [44, 49]
+digest = "lines-inclusive:1:88cd4ea124f32a05ce413f46694a58af8f33eb1c0665adcd90fe7c2e427c4fb5"
+verdict = "discard"
+reason = "Command-line paths."
+obvious = "Command-line paths."
+
+[[item]]
+lines = [50, 66]
+digest = "lines-inclusive:1:894151e53711d67984262636f2e175226d2c1e82a692af83937c79cd4d47c528"
+verdict = "discard"
+reason = "Loads both annual files; the upsampling section is only comments."
+obvious = "Loads both annual files; the upsampling section is only comments."
+commented = [{lines = [59, 60], treatment = "dropped"}, {lines = [65, 65], treatment = "dropped"}]
+
+[[item]]
+lines = [67, 70]
+digest = "lines-inclusive:1:49898a9a7148a7fe007e4ea4bd2f30dc4545708bcf438878c3f9d64c54abf081"
+verdict = "discard"
+reason = "Panel layout."
+obvious = "Panel layout."
+
+[[item]]
+lines = [71, 76]
+digest = "lines-inclusive:1:774c735de49565cf64c22453a5ea1e99cc23f9e3426a76265998a391a8d3b27b"
+verdict = "discard"
+reason = "MRMS annual maps."
+gate = {date = "2026-12-23", quote = "q3 agreed"}
+
+[[item]]
+lines = [77, 99]
+digest = "lines-inclusive:1:254dfba63a71707e98586d2eb32f0fff9cbfd3a6adb906814d5844b73b9e29bc"
+verdict = "discard"
+reason = "Stage IV annual maps for visual comparison; the difference section is empty."
+gate = {date = "2026-12-23", quote = "q3 agreed"}
+commented = [{lines = [91, 91], treatment = "dropped"}, {lines = [96, 96], treatment = "dropped"}]
+
+[[item]]
+lines = [100, 121]
+digest = "lines-inclusive:1:7c73316dc961880fd513bbddde463192ba23632fa1ce5d8c78277e58287ac089"
+verdict = "scope-in"
+reason = "Yearly anomaly against the multi-year mean excluding 2013-2014; drop plotting and Stage IV."
+system = "fitness"
+gate = {date = "2026-12-23", quote = "q3 agreed"}

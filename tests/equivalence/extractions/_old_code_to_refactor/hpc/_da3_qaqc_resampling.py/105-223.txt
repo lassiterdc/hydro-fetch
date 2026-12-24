@@ -1,0 +1,119 @@
+
+# consolidating qaqc statistics into monthly netcdf files
+df_dates = pd.to_datetime(df_successes.date,format="%Y%m%d").sort_values().astype(str).str.split("-", expand = True)
+df_dates.columns = ["year", "month", "day"]
+df_yearmonths = df_dates.loc[:, ["year", "month"]].drop_duplicates()
+# subset target years
+df_yearmonths = df_yearmonths[df_yearmonths.year.astype(int) == int(year)].reset_index(drop = True)
+print("Creating monthly outputs of qaqc data.....")
+n_days_per_month_to_test = None
+bm_time0 = time.time()
+
+lst_monthly_outputs = []
+if use_previous_scratcj_outputs_if_available:
+    lst_monthly_outputs = return_monthly_files_for_year(year)
+    lst_monthly_outputs.sort()
+# n_days_per_month_to_test = 3
+for id, row in df_yearmonths.iterrows():
+    bm_time = time.time()
+    year = row.year
+    month = row.month
+    fl_scratch_out_qaqc = fldr_scratch_zarr + "da3_qaqc_{}{}.zarr".format(year, month)
+    if fl_scratch_out_qaqc in lst_monthly_outputs:
+        continue
+    lst_f_outputs = glob(fldr_out + "{}{}*.{}".format(year, month, final_output_type))
+    lst_f_outputs.sort()
+    # lst_ds_qaqc = []
+    lst_fs_date = []
+    if use_previous_scratcj_outputs_if_available:
+        lst_fs_date = return_daily_files_for_yearmonth(year, month)
+    for f_out in lst_f_outputs:
+        ds_day = xr.open_dataset(f_out, engine = engine).chunk(dict(time = 1))
+        lst_das = []
+        date = ds_day.time.values[0]
+        str_date = str(pd.to_datetime(date).date())
+        fl_scratch_out_qaqc_day = fldr_scratch_zarr + "da3_qaqc_{}.zarr".format(str_date)
+        if fl_scratch_out_qaqc_day in lst_fs_date:
+            continue
+        # break
+        if ds_day["bias_corrected"].values[0] == False: # only doing this for bias corrected dates
+            # print(f"{str_date} not bias corrected so no bias correction qaqc outputs to export")
+            continue
+        for dvar in ds_day.data_vars:
+            include = True
+            for coord in ds_day[dvar].coords: # if time is one of the coordinates, do not include it
+                if "time" in coord:
+                    include = False
+            if include:
+                da_to_include = ds_day[dvar].reset_coords()[dvar] # isolate just the dataarray and the used coordinates
+                # add as a coordinate the date
+                da_to_include = da_to_include.assign_coords({"date":date})
+                lst_das.append(da_to_include)
+        ds_day_qaqc = xr.Dataset({da.name: da for da in lst_das})
+        # export day to temporary zarr
+        bm_time_day = time.time()
+        encoding = define_zarr_compression(ds_day_qaqc)
+        dc_chnk = dict(latitude = 100, longitude = 100, quantile=3, bias_corrected = 1)
+        ds_day_qaqc_loaded = ds_day_qaqc.load()
+        ds_day_qaqc_loaded.to_zarr(fl_scratch_out_qaqc_day, mode = "w", encoding = encoding, consolidated=True)
+        # lst_daily_outputs.append(fl_scratch_out_qaqc_day)
+        lst_fs_date.append(fl_scratch_out_qaqc_day)
+        print(f"Time to export {str_date} qaqc stats to zarr (min): {((time.time() - bm_time_day)/60):.2f} | total script runtime (min): {((time.time() - start_time)/60):.2f}")
+        del ds_day_qaqc_loaded
+    if len(lst_fs_date) == 0:
+        print(f"{year}-{month} no files were created for this month")
+        continue
+    #%% work
+    # lst_fs_date = glob(fldr_scratch_zarr + "da3_qaqc_{}.zarr".format("2003-12*"))
+    s_dup_check_results = pd.Series(index = lst_fs_date, dtype="object")
+    for f in lst_fs_date:
+        ds_day = xr.open_dataset(f, engine = engine, consolidated = True)
+        result = check_duplicates(ds_day, dims=['latitude', "longitude"])
+        s_dup_check_results.loc[f] = result
+    # use the first non-dupilcated dataset as the reference
+    f_ref = s_dup_check_results[s_dup_check_results == "no_duplicates"].index[0]
+    reference_ds = xr.open_dataset(f_ref, engine = engine, consolidated = True)
+    latitudes = reference_ds['latitude']
+    longitudes = reference_ds['longitude']
+    lst_ds_date = []
+    for f in lst_fs_date:
+        ds_day = xr.open_dataset(f, engine = engine, consolidated = True).chunk(dict(bias_corrected=-1))
+        if s_dup_check_results.loc[f] != "no_duplicates":
+            ds_day = ds_day.assign_coords({
+                'latitude': latitudes,
+                'longitude': longitudes
+            })
+        lst_ds_date.append(ds_day)
+    ds_qaqc = xr.concat(lst_ds_date, dim="date")
+    #%% end work
+    # ds_qaqc = xr.open_mfdataset(lst_fs_date, engine = "zarr", concat_dim="date", combine="nested")
+    bm_time = time.time()
+    encoding = define_zarr_compression(ds_qaqc)
+    # dc_chnk = dict(date=-1, latitude = 100, longitude = 100, quantile=3, bias_corrected = 1)
+    ds_qaqc.to_zarr(fl_scratch_out_qaqc, mode = "w", encoding = encoding, consolidated=True)
+    lst_monthly_outputs.append(fl_scratch_out_qaqc)
+    print(f"Time to export {year}-{month} qaqc stats to zarr (min): {((time.time() - bm_time)/60):.2f} | total script runtime (min): {((time.time() - start_time)/60):.2f}")
+    # delete the daily files
+    for f in lst_fs_date:
+        shutil.rmtree(f)
+print(f"Time to export monthly qaqc stats to zarr for year {year} (min): {((time.time() - bm_time0)/60):.2f} | total script runtime (min): {((time.time() - start_time)/60):.2f}")
+
+
+# consolidate to yearly datasets
+if len(lst_monthly_outputs) == 0:
+    print(f"There was no data for year {year}")
+    sys.exit(0)
+
+# #%% work
+
+# lst_monthly_outputs = return_monthly_files_for_year(year)
+
+# import numpy as np
+# for trial_year in np.arange(2001, 2024):
+#     return_monthly_files_for_year(trial_year)
+#     if len(lst_monthly_outputs) > 1:
+#         print(f"year = {trial_year}")
+#         break
+
+# lst_monthly_outputs.sort()
+# lst_monthly_outputs = lst_monthly_outputs[:-2]

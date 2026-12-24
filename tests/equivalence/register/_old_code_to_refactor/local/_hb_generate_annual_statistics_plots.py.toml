@@ -1,0 +1,24 @@
+legacy_file = "_old_code_to_refactor/local/_hb_generate_annual_statistics_plots.py"
+
+[[item]]
+lines = [1, 34]
+digest = "lines-inclusive:1:baa8e7a4a10cc6a0549e516cdc7a364df723845ecaaeb57fdeaf2b5314209b85"
+verdict = "discard"
+reason = "Imports and plot font settings."
+obvious = "Imports and plot font settings."
+
+[[item]]
+lines = [35, 104]
+digest = "lines-inclusive:1:93969953dc6b229831954f95535288ef8942bbb5588f2138c0981a4b8797f5dd"
+verdict = "discard"
+reason = "Plot preparation: longitude shift, coarsen to 0.1\u00b0, radar-boundary clip, mm to inches, colour limit. An hpc twin exists."
+gate = {date = "2026-12-23", quote = "q3 agreed"}
+commented = [{lines = [44, 44], treatment = "dropped"}, {lines = [98, 98], treatment = "dropped"}, {lines = [101, 101], treatment = "dropped"}]
+
+[[item]]
+lines = [105, 177]
+digest = "lines-inclusive:1:dc80e3023b608146b1c938ccc7ec73c6fbfc72f5b741369a5ab5830a80393f9b"
+verdict = "discard"
+reason = "Draws and saves annual-total map panels."
+gate = {date = "2026-12-23", quote = "q3 agreed"}
+commented = [{lines = [125, 125], treatment = "dropped"}, {lines = [133, 134], treatment = "dropped"}, {lines = [140, 142], treatment = "dropped"}, {lines = [144, 145], treatment = "dropped"}]

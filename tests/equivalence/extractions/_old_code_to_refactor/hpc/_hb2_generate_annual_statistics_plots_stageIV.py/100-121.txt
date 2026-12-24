@@ -1,0 +1,22 @@
+#%% plotting anomolies
+ds_yearly_rainrate = ds_yearly.rainrate.copy()
+# if quantized data is not being used, exclude these years
+idx_times = []
+if exclude_2013to2014 == True:
+    exclude_times = [2013, 2014]
+    for year in ds_yearly.time.values:
+        if year not in exclude_times:
+            idx_times.append(year)
+    ds_yearly_rainrate = ds_yearly.rainrate.sel({"time":idx_times})
+
+ds_yearly_rainrate_mean = ds_yearly_rainrate.mean(dim=["time"])
+
+ds_yearly_anomolies = ds_yearly.rainrate - ds_yearly_rainrate_mean
+
+ds_yearly_anomolies.plot.pcolormesh(x="longitude", y="latitude", col="time",
+                                   col_wrap = ncols, robust=True, figsize = [width, width/width_to_height], cmap='jet',
+                                   cbar_kwargs={"label":"This scale is colored according to the 2nd and 98th percentiles."})
+plt.savefig(fldr_plots.format("all_years_anomolies_rel_to_avg_excluding_2012-2014"), dpi=300)
+
+print("Script runtime: {}".format(time.time() - bm_time))
+

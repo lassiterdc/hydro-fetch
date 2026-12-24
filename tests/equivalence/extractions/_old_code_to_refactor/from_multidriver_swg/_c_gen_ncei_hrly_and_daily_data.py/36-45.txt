@@ -1,0 +1,10 @@
+#%% define functions
+def find_stations_with_min_record_length(df, sta_colname, date_colname, cutoff):
+    df = df[[sta_colname, date_colname]]
+    df_starts = df.groupby(by=sta_colname).min()[date_colname]
+    df_ends = df.groupby(by=sta_colname).max()[date_colname]
+    df_dur = df_ends.dt.year - df_starts.dt.year
+    df_stations_meeting_critiera = df_dur[df_dur > min_record_length]
+    print("{} stations had a record length of at least {} years. {} stations were dropped.".format(len(df_stations_meeting_critiera), cutoff, len(df_ends)-len(df_stations_meeting_critiera)))
+    return list(df_stations_meeting_critiera.index.values)
+

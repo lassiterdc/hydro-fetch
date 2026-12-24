@@ -1,0 +1,19 @@
+#%%
+ds_subset_yearmonthly_totals = ds_subset.groupby("year_month").sum()
+ds_subset_yearmonthly_totals = ds_subset_yearmonthly_totals.load()
+# subset only where the mrms and reference data have non zero totals
+condition = (ds_subset_yearmonthly_totals["mrms_nonbiascorrected_daily_totals_mm"] > 0) & \
+            (ds_subset_yearmonthly_totals["ref_daily_totals_mm"] > 0)
+if condition.sum() > 0:
+    ds_subset_yearmonthly_totals = ds_subset_yearmonthly_totals.where(condition, drop=True)
+else:
+    print("No valid data points matching the condition.")
+
+# df_yearmonthly_totals = ds_subset_yearmonthly_totals.to_dataframe().dropna()
+# plt_hexbin(df_yearmonthly_totals, fig_fpath = f"{f_plot_ptrn}annual_totals_hexbin.png", fig_title = "yearmonthly total comparison")
+
+for yr_mnth in ds_subset["year_month"].to_series().unique():
+    print(yr_mnth)
+    ds_sub_yr = ds_subset_yearmonthly_totals.sel(year_month = str(yr_mnth))
+    df_yearmonthly_totals = ds_sub_yr.to_dataframe().dropna()
+    plt_hexbin(df_yearmonthly_totals, fig_fpath = "{}hexbins_yearmonthtotals_by_yearmonth/{}_hexbin_yearmonthly_tots.png".format(f_plot_ptrn,yr_mnth), fig_title = "yearmonth {} yearmonthly total comparison".format(yr_mnth))

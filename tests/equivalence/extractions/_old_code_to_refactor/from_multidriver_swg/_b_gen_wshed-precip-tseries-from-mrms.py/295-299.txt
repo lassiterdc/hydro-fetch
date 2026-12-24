@@ -1,0 +1,5 @@
+#%% export csv files
+df_aorc_tseries = create_time_series(ds_aorc, df_aorc_at_subs_unique)
+df_aorc_tseries.to_csv(f_aorc_rainfall)
+print(f"Created {f_aorc_rainfall}")
+

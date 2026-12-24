@@ -1,0 +1,10 @@
+#%% load HRSD data
+gage_ids = df_mrms_long.overlapping_gage_id.unique()
+
+df_events_wide = pd.read_csv(fl_events, parse_dates=["Time"])
+dti = pd.DatetimeIndex(df_events_wide.Time)
+if dti.tz != pytz.utc:
+    sys.exit("The timezone of the gage data is either non-UTC or unassigned. Exiting script...")
+
+df_events_long = pd.melt(df_events_wide, id_vars = ["Time", "event_id"], value_vars = gage_ids,
+                        var_name = "gage_id", value_name = "gage_rainfall")

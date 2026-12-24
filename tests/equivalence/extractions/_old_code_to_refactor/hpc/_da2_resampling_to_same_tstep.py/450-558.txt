@@ -1,0 +1,109 @@
+def process_bias_corrected_dataset(ds_mrms_biascorrected_filled, ds_mrms, ds_ref_proceeding, ds_correction_to_mrms,
+                                    ds_ref_where_mrms_is_0_and_ref_is_not, lst_tmp_files_to_delete,
+                                      lst_quants = [0.1,0.5,0.9]):
+    #ds_mrms_biascorrected_filled, ds_mrms, ds_ref_proceeding, ds_correction_to_mrms, ds_ref_where_mrms_is_0_and_ref_is_not,lst_quants
+    # quantiles of correction factor
+    lst_new_data_arrays = ["mean_daily_correction_factor", "max_daily_correction_factor",
+                            "mrms_nonbiascorrected_daily_totals_mm", "mrms_biascorrected_daily_totals_mm",
+                                "total_ref_fillvalues_mm", "frac_of_tot_biascrctd_rain_from_ref_fill",
+                                "hours_of_ref_fillvalues", "ref_daily_totals_mm", "mrms_biascorrected_minus_ref_mm",
+                                    "mrms_nonbiascorrected_minus_ref_mm"]
+    # where the non-bias corrected mrms dataset is zero, assign np.nan to the bias correction factor
+    total_mb_mrms, dic_chunks_mrms = estimate_chunk_memory(ds_mrms)
+    ds_correction_to_mrms = xr.where((ds_mrms == 0), x = np.nan, y = ds_correction_to_mrms).chunk(dic_chunks_mrms)
+    # compute quantiles of bias correction factor
+    da_quant = ds_correction_to_mrms.chunk(dict(time=-1, latitude = "auto", longitude = "auto")).rainrate.quantile(q=lst_quants, dim = "time", skipna = True)
+    ds_mrms_biascorrected_filled["correction_factor_quantile"] = da_quant
+    #
+    ## write temporary file
+    # bm_time = time.time()
+    # tmp_zarr = f"{fldr_scratch_zarr}{in_date}_ds_mrms_biascorrected_filled2.zarr"
+    # lst_tmp_files_to_delete.append(tmp_zarr)
+    # # gc.collect()
+    # ds_mrms_biascorrected_filled.chunk(dict(time = "auto", latitude = "auto", longitude = "auto")).to_zarr(tmp_zarr, mode = "w",
+    #                                                                                                                     encoding = define_zarr_compression(ds_mrms_biascorrected_filled))
+    # ds_mrms_biascorrected_filled = xr.open_zarr(store=tmp_zarr).chunk(dict(time = "auto", latitude = "auto", longitude = "auto"))
+    # # gc.collect()
+    # print("exported _ds_mrms_biascorrected_filled2 to zarr")
+    # print(f"Time to export (min): {((time.time() - bm_time)/60):.2f} | total script runtime (min): {((time.time() - start_time)/60):.2f}")
+    #
+    #
+    # mean correction factor
+    ds_correction_daily_mean = ds_correction_to_mrms.mean("time", skipna = True)
+    ds_mrms_biascorrected_filled["mean_daily_correction_factor"] = ds_correction_daily_mean.rainrate
+    # min correction factor
+    ds_correction_daily_min = ds_correction_to_mrms.min("time", skipna = True)
+    ds_mrms_biascorrected_filled["min_daily_correction_factor"] = ds_correction_daily_min.rainrate
+    # max correction factor
+    ds_correction_daily_max = ds_correction_to_mrms.max("time", skipna = True)
+    ds_mrms_biascorrected_filled["max_daily_correction_factor"] = ds_correction_daily_max.rainrate
+    #
+    # # gc.collect()
+    # tmp_bias_crctd_fld = f"{fldr_scratch_zarr}{in_date}_bias_crctd_fld3.zarr"
+    # lst_tmp_files_to_delete.append(tmp_bias_crctd_fld)
+    # ds_mrms_biascorrected_filled.chunk(dict(time = "auto", latitude = "auto", longitude = "auto")).to_zarr(tmp_bias_crctd_fld, mode = "w")
+    # ds_mrms_biascorrected_filled = xr.open_zarr(store=tmp_bias_crctd_fld).chunk(dict(time = "auto", latitude = "auto", longitude = "auto"))
+    # print("exported scratch zarr with suffix _bias_crctd_fld3.zarr")
+    #
+    # computing daily total uncorrected mrms
+    ds_mrms_biascorrected_filled["mrms_nonbiascorrected_daily_totals_mm"] = ds_mrms.rainrate.mean("time")*24
+    # computing daily total corrected mrms
+    ds_mrms_biascorrected_filled["mrms_biascorrected_daily_totals_mm"] = ds_mrms_biascorrected_filled.rainrate.mean("time")*24
+    # total ref fill values for the day
+    ds_ref_fillvals_daily_tot = ds_ref_where_mrms_is_0_and_ref_is_not.rainrate.mean("time")*24 # mean mm/hr per day times 24 hours in day
+    #
+    # bm_time = time.time()
+    # # gc.collect()
+    # tmp_bias_crctd_fld = f"{fldr_scratch_zarr}{in_date}_bias_crctd_fld4.zarr"
+    # lst_tmp_files_to_delete.append(tmp_bias_crctd_fld)
+    # ds_mrms_biascorrected_filled.chunk(dict(time = "auto", latitude = "auto", longitude = "auto")).to_zarr(tmp_bias_crctd_fld, mode = "w",
+    #                                                                                                        encoding = define_zarr_compression(ds_mrms_biascorrected_filled))
+    # ds_mrms_biascorrected_filled = xr.open_zarr(store=tmp_bias_crctd_fld).chunk(dict(time = "auto", latitude = "auto", longitude = "auto"))
+    # # gc.collect()
+    # print("exported scratch zarr with suffix _bias_crctd_fld4.zarr")
+    # print(f"Time to export (min): {((time.time() - bm_time)/60):.2f} | total script runtime (min): {((time.time() - start_time)/60):.2f}")
+    #
+    ds_mrms_biascorrected_filled["total_ref_fillvalues_mm"] = ds_ref_fillvals_daily_tot
+    #
+    # # gc.collect()
+    # tmp_bias_crctd_fld = f"{fldr_scratch_zarr}{in_date}_bias_crctd_fld5.zarr"
+    # lst_tmp_files_to_delete.append(tmp_bias_crctd_fld)
+    # ds_mrms_biascorrected_filled.chunk(dict(time = "auto", latitude = "auto", longitude = "auto")).to_zarr(tmp_bias_crctd_fld, mode = "w", encoding = define_zarr_compression(ds_mrms_biascorrected_filled))
+    # ds_mrms_biascorrected_filled = xr.open_zarr(store=tmp_bias_crctd_fld).chunk(dict(time = "auto", latitude = "auto", longitude = "auto"))
+    # print("exported scratch zarr with suffix _bias_crctd_fld5.zarr")
+    #
+    # fraction of daily total rain from ref fillvals
+    ds_frac_tot_rain_from_fillvals = ds_mrms_biascorrected_filled["total_ref_fillvalues_mm"]/ds_mrms_biascorrected_filled["mrms_biascorrected_daily_totals_mm"]
+    ds_mrms_biascorrected_filled["frac_of_tot_biascrctd_rain_from_ref_fill"] = ds_frac_tot_rain_from_fillvals
+    #
+    # bm_time = time.time()
+    # # gc.collect()
+    # tmp_bias_crctd_fld = f"{fldr_scratch_zarr}{in_date}_bias_crctd_fld6.zarr"
+    # lst_tmp_files_to_delete.append(tmp_bias_crctd_fld)
+    # ds_mrms_biascorrected_filled.chunk(dict(time = "auto", latitude = "auto", longitude = "auto")).to_zarr(tmp_bias_crctd_fld, mode = "w",
+    #                                                                                                        encoding = define_zarr_compression(ds_mrms_biascorrected_filled))
+    # ds_mrms_biascorrected_filled = xr.open_zarr(store=tmp_bias_crctd_fld).chunk(dict(time = "auto", latitude = "auto", longitude = "auto"))
+    # print("exported scratch zarr with suffix _bias_crctd_fld6.zarr")
+    # print(f"Time to export (min): {((time.time() - bm_time)/60):.2f} | total script runtime (min): {((time.time() - start_time)/60):.2f}")
+    # gc.collect()
+    #
+    # total time ref fill values were used
+    n_tsteps_of_ref_fill = xr.where(ds_ref_where_mrms_is_0_and_ref_is_not.rainrate>0, 1, 0).sum(dim='time')
+    s_times = pd.Series(ds_ref_where_mrms_is_0_and_ref_is_not.time.values)
+    tstep_hours = s_times.diff().mode()[0] / np.timedelta64(1, 'h')
+    hrs_of_ref_fill = n_tsteps_of_ref_fill*tstep_hours
+    hrs_of_ref_fill = xr.where(hrs_of_ref_fill>0, hrs_of_ref_fill, 0)
+    ds_mrms_biascorrected_filled["hours_of_ref_fillvalues"] = hrs_of_ref_fill
+    # computing daily total ref in mrms coordinates
+    ## spatially resample stage iv to mrms resolution
+    ds_ref_proceeding_to_mrms= spatial_resampling(ds_ref_proceeding, ds_mrms, "latitude", "longitude")
+    ds_mrms_biascorrected_filled["ref_daily_totals_mm"] = ds_ref_proceeding_to_mrms.rainrate.mean("time")*24
+    # computing differences in daily totals between ref and mrms (bias and nonbias corrected)
+    ds_dif_crctd = ds_mrms_biascorrected_filled["mrms_biascorrected_daily_totals_mm"] - ds_mrms_biascorrected_filled["ref_daily_totals_mm"]
+    ds_dif_uncrctd = ds_mrms_biascorrected_filled["mrms_nonbiascorrected_daily_totals_mm"] - ds_mrms_biascorrected_filled["ref_daily_totals_mm"]
+    ds_mrms_biascorrected_filled["mrms_biascorrected_minus_ref_mm"] = ds_dif_crctd
+    ds_mrms_biascorrected_filled["mrms_nonbiascorrected_minus_ref_mm"] = ds_dif_uncrctd
+    return ds_mrms_biascorrected_filled, lst_new_data_arrays, lst_tmp_files_to_delete
+# xds_mrms_biascorrected_filled= bias_correct_and_fill_mrms(ds_mrms, ds_ref)
+
+

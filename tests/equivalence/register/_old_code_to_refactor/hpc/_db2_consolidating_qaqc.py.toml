@@ -1,0 +1,15 @@
+legacy_file = "_old_code_to_refactor/hpc/_db2_consolidating_qaqc.py"
+
+[[item]]
+lines = [1, 5]
+digest = "lines-inclusive:1:ea5b0df844ea46a77bfe8f4c1ee80c0a929ec9ce3efd10ce20035430854cb9a4"
+verdict = "discard"
+reason = "Imports."
+obvious = "Imports."
+
+[[item]]
+lines = [6, 18]
+digest = "lines-inclusive:1:212a8e212fcc4885f1164fae9c6f97044351c0900012ceadef9964446cdcfcea"
+verdict = "discard"
+reason = "Run-status gathering and log scanning are left out."
+gate = {date = "2026-12-23", quote = "q7 agreed"}

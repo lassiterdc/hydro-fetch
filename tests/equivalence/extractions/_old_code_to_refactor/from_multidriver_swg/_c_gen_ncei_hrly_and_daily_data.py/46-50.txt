@@ -1,0 +1,5 @@
+def filter_stations_with_min_record(df, sta_colname = "STATION", date_colname = "DATE", cutoff=min_record_length):
+    sta_ids = find_stations_with_min_record_length(df, sta_colname, date_colname, cutoff)
+    df_subset = df[df[sta_colname].isin(sta_ids)]
+    return df_subset
+

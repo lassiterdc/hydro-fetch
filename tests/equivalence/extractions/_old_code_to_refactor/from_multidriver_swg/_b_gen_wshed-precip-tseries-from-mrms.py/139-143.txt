@@ -1,0 +1,5 @@
+# transform to normal coordiante system
+def transform_to_4326(ds):
+    if ds.longitude.to_series().max() > 180:
+        ds["longitude"] = ds["longitude"] - 360
+    return ds

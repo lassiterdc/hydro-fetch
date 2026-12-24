@@ -1,0 +1,49 @@
+legacy_file = "_old_code_to_refactor/from_multidriver_swg/_a2_dwnld_aorc_pre_mrms.py"
+
+[[item]]
+lines = [1, 29]
+digest = "lines-inclusive:1:9b6c400dd936544a0ace3688caefbbc81888cca13f852bfc8fa292fd9a8ae442"
+verdict = "scope-in"
+reason = "Keep AORC bucket URL and exclusive end year 2024; drop header and imports."
+system = "acquisition"
+gate = {date = "2026-12-23", quote = "q12 agreed (plus the MRMS hourly)"}
+
+[[item]]
+lines = [30, 49]
+digest = "lines-inclusive:1:bb8893585790c2e0db54f4feecce6839c6cb804cd98229cec99a2d8be3f4a29e"
+verdict = "discard"
+reason = "Local dask client setup and commented single-year example."
+obvious = "Local dask client setup and commented single-year example."
+commented = [{lines = [33, 34], treatment = "dropped"}, {lines = [38, 39], treatment = "dropped"}, {lines = [41, 41], treatment = "dropped"}, {lines = [43, 44], treatment = "dropped"}, {lines = [46, 46], treatment = "dropped"}]
+
+[[item]]
+lines = [50, 68]
+digest = "lines-inclusive:1:7c6cefc9ffc3ac26ddd3f18066544c2a696a06c165cbcbcc805dfee5dbfb2fc8"
+verdict = "scope-in"
+reason = "Opens yearly APCP_surface stores, renames to rainrate, clips to 2500-unit buffered gage bounding box, converts longitude to 0-360."
+system = "acquisition"
+obvious = "Opens yearly APCP_surface stores, renames to rainrate, clips to 2500-unit buffered gage bounding box, converts longitude to 0-360."
+
+[[item]]
+lines = [69, 71]
+digest = "lines-inclusive:1:60616868b2fbfdc89d6f962c8c8981fbadf5c76d463313b4004ea79cdd58406f"
+verdict = "scope-in"
+reason = "Record requested: 1979 up to, excluding, current_year, over the gage area."
+system = "acquisition"
+obvious = "Record requested: 1979 up to, excluding, current_year, over the gage area."
+
+[[item]]
+lines = [72, 99]
+digest = "lines-inclusive:1:ef2665d0ccd303bc5c2c7a4d9451e6a9b952bb02cf3791c66edfb0681ccdd2d4"
+verdict = "scope-in"
+reason = "Keep live zarr write (chunks 720/2/3, compressed); drop commented variants."
+system = "product"
+obvious = "It is the only write of the data the script downloads."
+commented = [{lines = [78, 79], treatment = "dropped"}, {lines = [81, 82], treatment = "dropped"}, {lines = [86, 87], treatment = "dropped"}, {lines = [91, 91], treatment = "dropped"}, {lines = [93, 93], treatment = "dropped"}, {lines = [97, 98], treatment = "dropped"}]
+
+[[item]]
+lines = [100, 102]
+digest = "lines-inclusive:1:bdbab0d7cd5f659f3b62462670de0f767dba883df11d3ec9c75a2074ed460715"
+verdict = "discard"
+reason = "Reopens two other stores into an unused variable."
+obvious = "Reopens two other stores into an unused variable."

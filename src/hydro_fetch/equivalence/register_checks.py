@@ -11,6 +11,7 @@ import ast
 import io
 import re
 import tokenize
+import warnings
 from collections.abc import Iterable
 from pathlib import Path
 
@@ -25,7 +26,9 @@ _MARKER = re.compile(r"^\s*# ?%%|^#!|^\s*#.*coding[:=]")
 def _is_code(body: str) -> bool:
     for source in (body, f"{body} pass"):
         try:
-            statements = ast.parse(source).body
+            with warnings.catch_warnings():
+                warnings.simplefilter("ignore", SyntaxWarning)
+                statements = ast.parse(source).body
         except (SyntaxError, ValueError):
             continue
         if not statements:

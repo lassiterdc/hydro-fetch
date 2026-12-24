@@ -1,0 +1,6 @@
+
+ds_mrms = transform_to_4326(ds_mrms)
+ds_qaqc = transform_to_4326(ds_qaqc)
+ds_aorc = transform_to_4326(ds_aorc)
+# ds_aorc = xr.open_mfdataset([f_aorc_data_pre_mrms, f_aorc_data_missing_mrms_fill], engine = "zarr", concat_dim = "time", combine = "nested")
+

@@ -1,0 +1,7 @@
+#%% append subcatchment geodataframe with associated rain time series
+raingage_id = df_mrms_at_subs.index.values
+sub_name = gdf_subs.NAME.values
+
+df_subs_raingages = pd.DataFrame({"subcatchment_id":sub_name, "raingage_id":raingage_id})
+df_subs_raingages.to_csv(f_out_b_csv_subs_w_mrms_grid)
+

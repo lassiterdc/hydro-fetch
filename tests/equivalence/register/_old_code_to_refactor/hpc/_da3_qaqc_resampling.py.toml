@@ -1,0 +1,64 @@
+legacy_file = "_old_code_to_refactor/hpc/_da3_qaqc_resampling.py"
+
+[[item]]
+lines = [1, 28]
+digest = "lines-inclusive:1:fb223bf9ed47675745ba4a2397f2920b77dabc81f4d297ef18b341ce46c391d9"
+verdict = "discard"
+reason = "Imports and format switch."
+obvious = "Imports and format switch."
+commented = [{lines = [23, 28], treatment = "dropped"}]
+
+[[item]]
+lines = [29, 64]
+digest = "lines-inclusive:1:a7933cfe35e682b471559dd096954e278f7b4fcb5a305f1117297e573fe41549"
+verdict = "discard"
+reason = "Run-status gathering and log scanning are left out."
+gate = {date = "2026-12-23", quote = "q7 agreed"}
+
+[[item]]
+lines = [65, 81]
+digest = "lines-inclusive:1:850dbbcb89f54149cec35dce81bcd0c988769daa938fad4b23a3f9e266ef9a35"
+verdict = "scope-in"
+reason = "Repeat of the duplicate-coordinate check."
+system = "fitness"
+gate = {date = "2026-12-23", quote = "q9 agreed"}
+commented = [{lines = [74, 74], treatment = "dropped"}, {lines = [78, 78], treatment = "dropped"}]
+
+[[item]]
+lines = [82, 90]
+digest = "lines-inclusive:1:29c96d3871fd4027d9c70e1db302276dd0506ada500cef99d7ba37494933f62b"
+verdict = "discard"
+reason = "Scratch resume helper, switched off by flag."
+obvious = "Scratch resume helper, switched off by flag."
+
+[[item]]
+lines = [91, 99]
+digest = "lines-inclusive:1:97b20168f1802d783193bfb177b87eb1ad4ee003234a9ec9149be1fe3cd551d3"
+verdict = "discard"
+reason = "Scratch resume helper, switched off by flag."
+obvious = "Scratch resume helper, switched off by flag."
+
+[[item]]
+lines = [100, 104]
+digest = "lines-inclusive:1:a88d92d3b4bf0c45f4e37831c730bef0af2992497a0b158f716d89359be45ee5"
+verdict = "discard"
+reason = "Never called."
+obvious = "Never called."
+
+[[item]]
+lines = [105, 223]
+digest = "lines-inclusive:1:af2cb3d0338315248c6fe914277c80a55b34a831a480c63e76a41aeba0b849ea"
+verdict = "scope-in"
+reason = "Collects diagnostics for bias-corrected days into months; repairs duplicated coordinates."
+system = "fitness"
+gate = {date = "2026-12-23", quote = "q2 agreed"}
+commented = [{lines = [120, 120], treatment = "dropped"}, {lines = [130, 130], treatment = "dropped"}, {lines = [142, 142], treatment = "dropped"}, {lines = [144, 144], treatment = "dropped"}, {lines = [163, 163], treatment = "dropped"}, {lines = [171, 171], treatment = "dropped"}, {lines = [193, 193], treatment = "dropped"}, {lines = [196, 196], treatment = "dropped"}, {lines = [213, 213], treatment = "dropped"}, {lines = [215, 220], treatment = "dropped"}, {lines = [222, 223], treatment = "dropped"}]
+
+[[item]]
+lines = [224, 289]
+digest = "lines-inclusive:1:64d6f8225024d35a9858248a3ea46c6f5cd9ece3c1336a5eef2bb6224c153dee"
+verdict = "scope-in"
+reason = "Writes yearly diagnostics and cleans scratch; commented reference-resolution export is dead."
+system = "fitness"
+gate = {date = "2026-12-23", quote = "q2 agreed"}
+commented = [{lines = [236, 236], treatment = "dropped"}, {lines = [252, 258], treatment = "dropped"}, {lines = [260, 264], treatment = "dropped"}, {lines = [266, 269], treatment = "dropped"}, {lines = [271, 287], treatment = "dropped"}]

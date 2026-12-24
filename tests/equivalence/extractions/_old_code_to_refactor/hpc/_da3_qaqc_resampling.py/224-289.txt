@@ -1,0 +1,66 @@
+#%% end work
+fl_out_qaqc_out = fldr_out + "_qaqc_of_resampled_data_{}.zarr".format(year)
+dc_chnk = dict(date=30, latitude = 500, longitude = 1000)
+ds_qaqc_year = xr.open_mfdataset(lst_monthly_outputs, engine = "zarr", concat_dim="date", combine="nested")
+ds_qaqc_year = ds_qaqc_year.chunk(dc_chnk)
+bm_time = time.time()
+encoding = define_zarr_compression(ds_qaqc_year)
+
+
+ds_qaqc_year.to_zarr(fl_out_qaqc_out, mode = "w", encoding = encoding, consolidated=True)
+print(f"Time to export {year} qaqc stats to zarr (min): {((time.time() - bm_time)/60):.2f} | total script runtime (min): {((time.time() - start_time)/60):.2f}")
+
+# ds_qaqc_year_test = xr.open_dataset(date_test, engine = engine, consolidated=True).chunk(dc_chnk)
+
+# scratch files once netcdf has been created
+for f in lst_monthly_outputs:
+    try:
+        shutil.rmtree(f)
+    except:
+        pass
+    try:
+        os.remove(f)   
+    except:
+        pass
+
+
+
+#%% work - exporting version at reference resolution
+# bias_correction_reference = "aorc"
+# if bias_correction_reference == "stageiv":
+#     f_nc_stageiv = glob(fldr_bias_crxn_ref + "*/*")
+#     f_nc_stageiv = f_nc_stageiv[-1]
+#     ds_ref = xr.open_dataset(f_nc_stageiv)
+#     ds_ref = process_dans_stageiv(ds_ref)
+#     ds_ref['time'] = ds_ref.time - pd.Timedelta(1, "hours")
+# elif bias_correction_reference == "aorc":
+#     lst_f_aorc_yr = glob(f"{fldr_bias_crxn_ref}/data/2022*") # using 2022
+#     f_aorc_yr = lst_f_aorc_yr[0]
+#     da_aorc_rainfall = xr.open_dataset(f_aorc_yr, engine = "zarr", chunks = 'auto')["APCP_surface"]
+#     da_aorc_rainfall = da_aorc_rainfall.sel(time="20220501") # arbitrarily selecting may 1st
+#     da_aorc_rainfall.name = "rainrate" # rename like mrms
+#     if da_aorc_rainfall.attrs["units"] != "kg/m^2": # verify units (these are equivalent to mm/hr)
+#         sys.exit(f'WARNING: AORC RAINFALL UNITS NOT RECOGNIZED da_aorc_rainfall.attrs["units"]={da_aorc_rainfall.attrs["units"]}')
+#     ds_ref = da_aorc_rainfall.to_dataset()
+#     if ds_ref.longitude.values.min() < 0:
+#         ds_ref["longitude"] = ds_ref.longitude + 360
+
+# lst_outs_year_ref_res = []
+# print("Creating yearly outputs of qaqc data.....")
+# for year in df_yearmonths.year.unique():
+#     f_out_resampled = fldr_out + "_qaqc_of_resampled_data_{}_ref_res.zarr".format(year)
+#     lst_outs_year_ref_res.append(f_out_resampled)
+#     bm_time = time.time()
+#     lst_f_scratch_out = glob(fldr_scratch_zarr + "da3_qaqc_{}*.zarr".format(year))
+#     ds_qaqc_year = xr.open_mfdataset(lst_f_scratch_out, engine = "zarr", chunks = "auto")
+#     bm_time2 = time.time()
+#     ds_ref_subset = clip_ds_to_another_ds(ds_ref, ds_qaqc_year)
+#     ds_qaqc_year_to_ref = spatial_resampling(ds_qaqc_year, ds_ref_subset, "latitude", "longitude", missingfillval = 0)
+#     bm_time = time.time()
+#     encoding = define_zarr_compression(ds_qaqc_year_to_ref)
+#     dc_chnk = dict(date=-1, latitude = 3500, longitude = 3500, quantile=3, bias_corrected = 1)
+#     ds_qaqc_year_to_ref.chunk(dc_chnk).to_zarr(f_out_resampled, mode = "w", encoding = encoding, consolidated=True)
+#     print(f"Time to export {year} qaqc stats at ref res to zarr (min): {((time.time() - bm_time)/60):.2f} | total script runtime (min): {((time.time() - start_time)/60):.2f}")
+# print("Done creating yearly outputs of qaqc data.....")
+
+#%% end work

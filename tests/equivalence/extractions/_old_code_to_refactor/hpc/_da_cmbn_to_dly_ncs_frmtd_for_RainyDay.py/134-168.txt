@@ -1,0 +1,35 @@
+#%% files
+files = glob(fldr_mesonet_grib) + glob(fldr_nssl_grib)
+
+if use_quantized_data == True:
+    files = files + glob(fldr_mesonet_nc_frm_png)
+
+if len(files) == 0: # if there's no data, stop script
+    print("There appears to be no data for {} because the length of the list of files is 0.".format(in_date))
+    sys.exit(0)
+
+if use_subset_of_files_for_testing == True:
+    files = files[0:subset_size]
+    print("Warning: this script is running with a subset of the data to speedily inspect results. If this is undesired, set use_subset_of_files_for_testing to False.")
+
+files.sort()
+
+idx_files = glob(fldr_mesonet_grib + '*.idx*')
+deleted_files = False
+for index_file in idx_files:
+    os.remove(index_file)
+    deleted_files = True
+if deleted_files:
+    print(f"Deleted grib index files")
+
+
+# extract most recent latitude and longitude
+# print("Most recent file downloaded: {}".format(f_most_recent_grib))
+# extract filename of most recent  from the Iowa State Environmental Mesonet
+files_mesonet_grib_all = glob(fldr_mesonet_grib_all)
+files_mesonet_grib_all.sort()
+f_most_recent_grib = files_mesonet_grib_all[-1]
+with xr.open_dataset(f_most_recent_grib, engine='cfgrib') as ds:
+    ds = ds.sortby(["latitude", "longitude"])
+    v_lats_most_recent = ds["latitude"].astype(np.float32)
+    v_lons_most_recent = ds["longitude"].astype(np.float32)

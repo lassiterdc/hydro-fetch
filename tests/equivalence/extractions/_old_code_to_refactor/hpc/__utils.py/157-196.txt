@@ -1,0 +1,40 @@
+def return_corner_coords():
+    """Returns 4 hardcoded variables: the latitude and longitude of the northwest corner of the grid 
+    and the latitude and longitude of the southeast corner of the grid, respecitvely.
+    Latitude units are degrees north and longitude units are in degrees east"""
+    s_nw_corner_lon_deg_east = __convert_degrees_west_to_degrees_east(s_nw_corner_lon)
+    s_se_corner_lon_deg_east = __convert_degrees_west_to_degrees_east(s_se_corner_lon)
+    return s_nw_corner_lat, s_nw_corner_lon_deg_east, s_se_corner_lat, s_se_corner_lon_deg_east
+
+# def return_chunking_parameters(script_prefix, num_lats=num_lats, num_lons=num_lons):
+#     if script_prefix == "da":
+#         chnk_sz = da_chnk_sz
+#     elif script_prefix == "db":
+#         chnk_sz = db_chnk_sz
+#     elif script_prefix == "dc":
+#         chnk_sz = dc_chnk_sz
+#     elif script_prefix == "ha":
+#         chnk_sz = ha_chnk_sz
+#     elif script_prefix == "ha2":
+#         chnk_sz = ha_chnk_sz
+#         num_lats = 900
+#         num_lons = 2100
+#     elif script_prefix == "hb":
+#         chnk_sz = hb_chnk_sz
+#     elif script_prefix == "i":
+#         chnk_sz = i_chnk_sz
+    # else:
+    #     sys.exit("The chunks size for this script has not been assigned!")
+
+    # return chnk_sz, size_of_float32, MB_per_bit, num_lats, num_lons
+
+# def return_colorbar_percentile_for_plotting_gridded_precip_data():
+#     return cbar_percentile, nearest_int_for_rounding
+
+
+
+
+
+
+
+

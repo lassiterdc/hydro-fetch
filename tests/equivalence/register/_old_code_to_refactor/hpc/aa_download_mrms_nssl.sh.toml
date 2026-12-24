@@ -1,0 +1,9 @@
+legacy_file = "_old_code_to_refactor/hpc/aa_download_mrms_nssl.sh"
+
+[[item]]
+lines = [1, 36]
+digest = "lines-inclusive:1:da40e53d127fa98a3506c7619f6fa816d08bfa255ea4eef683d95de363881fe4"
+verdict = "scope-in"
+reason = "Keep source URL for 2001-2011 reanalysis yearly tar files. Drop Slurm."
+system = "acquisition"
+obvious = "Keep source URL for 2001-2011 reanalysis yearly tar files. Drop Slurm."

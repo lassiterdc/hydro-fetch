@@ -1,0 +1,18 @@
+#%% Make final adjustments and quality checks to resulting daily dataset
+# sort
+def check_for_center(ds_comb, s_nw_corner_lat, s_nw_corner_lon,
+                    s_se_corner_lat, s_se_corner_lon):
+    # assumes all latitude and longitude values have the same coordinate system
+    v_lats = ds_comb.latitude.values
+    v_lons = ds_comb.longitude.values
+    s_ds_nw_corner_lat = np.round((max(v_lats)), 3)
+    s_ds_nw_corner_lon = np.round(min(v_lons), 3)
+    s_ds_se_corner_lat = np.round(min(v_lats), 3)
+    s_ds_se_corner_lon = np.round(max(v_lons), 3)
+    s_ds_minus_center_nw_corner_lat = np.round(s_ds_nw_corner_lat - s_nw_corner_lat, 3)
+    s_ds_minus_center_nw_corner_lon = np.round(s_ds_nw_corner_lon - s_nw_corner_lon, 3)
+    s_ds_minus_center_se_corner_lat = np.round(s_ds_se_corner_lat - s_se_corner_lat, 3)
+    s_ds_minus_center_se_corner_lon = np.round(s_ds_se_corner_lon - s_se_corner_lon, 3)
+    return s_ds_minus_center_nw_corner_lat, s_ds_minus_center_nw_corner_lon, s_ds_minus_center_se_corner_lat, s_ds_minus_center_se_corner_lon
+
+

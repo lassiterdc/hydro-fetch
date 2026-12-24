@@ -1,0 +1,140 @@
+legacy_file = "_old_code_to_refactor/from_multidriver_swg/_a_dwnld_and_process_water-level-data.py"
+
+[[item]]
+lines = [1, 9]
+digest = "lines-inclusive:1:aba5ba9598bd7f1d06bf7a31d834e5827a673a0f30a69448579381c085e75e80"
+verdict = "discard"
+reason = "Module docstring."
+obvious = "Module docstring."
+
+[[item]]
+lines = [10, 74]
+digest = "lines-inclusive:1:f7a41f7e43600a1be6a877e51eebcabb4ebbf50aee6346ca3add4d664d66a50d"
+verdict = "scope-in"
+reason = "Keep station 8638610, start 1927-07-01, products, NAVD, english units, local standard time; drop header and imports."
+system = "acquisition"
+obvious = "Keep station 8638610, start 1927-07-01, products, NAVD, english units, local standard time; drop header and imports."
+commented = [{lines = [46, 46], treatment = "dropped"}]
+
+[[item]]
+lines = [75, 122]
+digest = "lines-inclusive:1:7dd49ef6b2287ab391bc6d35d613ae2b3bf5d53608a386c1e225937ea4fd4d09"
+verdict = "scope-in"
+reason = "Fetches four CO-OPS products, each failing independently with the error collected."
+system = "acquisition"
+obvious = "Fetches four CO-OPS products, each failing independently with the error collected."
+
+[[item]]
+lines = [123, 206]
+digest = "lines-inclusive:1:4cac8e34071918a3be0d1aa532064c32e6e1cfb02e5acce9e5cfc8fff1be0e50"
+verdict = "scope-in"
+reason = "Year-by-year download with one leading cushion window for timezone shift; drop debug comments."
+system = "acquisition"
+obvious = "Year-by-year download with one leading cushion window for timezone shift; drop debug comments."
+commented = [{lines = [131, 132], treatment = "dropped"}, {lines = [134, 134], treatment = "dropped"}, {lines = [136, 136], treatment = "dropped"}, {lines = [139, 139], treatment = "dropped"}, {lines = [158, 158], treatment = "dropped"}, {lines = [174, 174], treatment = "dropped"}, {lines = [177, 177], treatment = "dropped"}, {lines = [179, 179], treatment = "dropped"}, {lines = [190, 191], treatment = "dropped"}, {lines = [203, 204], treatment = "dropped"}]
+
+[[item]]
+lines = [207, 273]
+digest = "lines-inclusive:1:669d42cb6e24d4204a982fc9e425fa7ed853ff8d16e67b286f9c35fb552cf7af"
+verdict = "scope-in"
+reason = "Deduplicate, surge = level minus prediction, EST to UTC; also csv, metadata, shapefile and SWMM export."
+system = "normalization"
+obvious = "Deduplicate, surge = level minus prediction, EST to UTC; also csv, metadata, shapefile and SWMM export."
+commented = [{lines = [221, 221], treatment = "dropped"}, {lines = [232, 232], treatment = "dropped"}]
+
+[[item]]
+lines = [274, 281]
+digest = "lines-inclusive:1:29e58ccd015942d6b57197c6ca18c570818116960992198ef5c0434f3a160b28"
+verdict = "discard"
+reason = "Diagnostic difference helper, used only to explore what CO-OPS products represent."
+obvious = "An exploratory helper; nothing it computes is saved or used."
+
+[[item]]
+lines = [282, 304]
+digest = "lines-inclusive:1:1f51d6b69bda2dac80b54cd7dd6d25bc2d18f5c6929a506c412da81f81800d57"
+verdict = "discard"
+reason = "Exploratory checks on whether hourly and high/low readings are instantaneous or aggregated."
+obvious = "Exploratory checks; nothing they compute is saved or used."
+commented = [{lines = [283, 285], treatment = "dropped"}, {lines = [287, 287], treatment = "dropped"}]
+
+[[item]]
+lines = [305, 307]
+digest = "lines-inclusive:1:f579c2c488d468fa1bc12a8f0c30b182b8b611b16c9cf58b06ce881602a97d2c"
+verdict = "discard"
+reason = "Cell header and imports."
+obvious = "Cell header and imports."
+
+[[item]]
+lines = [308, 317]
+digest = "lines-inclusive:1:d0c49b00a0777decfc358ba5ad3f6a68dcfb9058b6b29b13c2bbb049800427ef"
+verdict = "scope-in"
+reason = "Two-sample test wrapper: reject when p-value is below alpha."
+system = "fitness"
+gate = {date = "2026-12-23", quote = "q2 agreed"}
+
+[[item]]
+lines = [318, 346]
+digest = "lines-inclusive:1:009724a029f96d17f546bef9bb5b5e28ed7d68dc611b0203fe76a87ce0182088"
+verdict = "scope-in"
+reason = "Keep Cram\u00e9r\u2013von Mises and rank-sum at 0.05; drop histogram plotting."
+system = "fitness"
+gate = {date = "2026-12-23", quote = "q2 agreed"}
+
+[[item]]
+lines = [347, 355]
+digest = "lines-inclusive:1:33226a4db59ebb1368dd675d864f7e375ea671beac93cd5a22d030d6b9bc6dcf"
+verdict = "scope-in"
+reason = "Maps reject/fail_to_reject to boolean; commented calls are dead."
+system = "fitness"
+gate = {date = "2026-12-23", quote = "q2 agreed"}
+commented = [{lines = [353, 354], treatment = "dropped"}]
+
+[[item]]
+lines = [356, 385]
+digest = "lines-inclusive:1:4efec5b000b88f97a2e95486a10f48db150f0f540965ca076763decfb0b1e62b"
+verdict = "scope-in"
+reason = "Advances hourly record start by year until either test fails to reject, for raw or daily maxima."
+system = "fitness"
+gate = {date = "2026-12-23", quote = "q2 agreed"}
+commented = [{lines = [362, 362], treatment = "dropped"}]
+
+[[item]]
+lines = [386, 390]
+digest = "lines-inclusive:1:a8c08e3509be0ce4b5f3ff91e0bb5b6876b7ee013bea0d0ddbbbf16df5de2f4c"
+verdict = "scope-out"
+reason = "Constants for surge event selection, which stayed with the stochastic weather project."
+destination = {project = "multidriver-swg", member = true, record = "src/multidriver_swg/combined_event_identification/surge_selection.py", commit = "91dbf6965f", blocking = "surge event selection is already implemented there", date = "2026-12-23"}
+gate = {date = "2026-12-23", quote = "q8 agreed, and it probably already is"}
+
+[[item]]
+lines = [391, 454]
+digest = "lines-inclusive:1:0f3c4359a9877024c3ee1a546f85e109d4490084249e6fb0b93f0ee6fa535e46"
+verdict = "scope-out"
+reason = "surge_event_selection; README says multidriver-swg retains it in its _utils.py."
+destination = {project = "multidriver-swg", member = true, record = "src/multidriver_swg/combined_event_identification/surge_selection.py", commit = "91dbf6965f", blocking = "surge event selection is already implemented there", date = "2026-12-23"}
+gate = {date = "2026-12-23", quote = "q8 agreed, and it probably already is"}
+commented = [{lines = [403, 403], treatment = "dropped"}, {lines = [413, 413], treatment = "dropped"}, {lines = [416, 416], treatment = "dropped"}, {lines = [424, 424], treatment = "dropped"}]
+
+[[item]]
+lines = [455, 470]
+digest = "lines-inclusive:1:fab6e463ab0736fa98e7efc4d11d43c1cab5a5a2e531f3cc83a012b4fba8094f"
+verdict = "scope-out"
+reason = "Threshold search targeting five events per year, for event selection."
+destination = {project = "multidriver-swg", member = true, record = "src/multidriver_swg/combined_event_identification/surge_selection.py", commit = "91dbf6965f", blocking = "surge event selection is already implemented there", date = "2026-12-23"}
+gate = {date = "2026-12-23", quote = "q8 agreed, and it probably already is"}
+
+[[item]]
+lines = [471, 488]
+digest = "lines-inclusive:1:6f27d86e0d96d9f1051d9f798d8f604481cdf628f0bcf1b281947f0c805e581e"
+verdict = "scope-out"
+reason = "Selects and exports events, compares hourly against 6-minute peaks."
+destination = {project = "multidriver-swg", member = true, record = "src/multidriver_swg/combined_event_identification/surge_selection.py", commit = "91dbf6965f", blocking = "surge event selection is already implemented there", date = "2026-12-23"}
+gate = {date = "2026-12-23", quote = "q8 agreed, and it probably already is"}
+
+[[item]]
+lines = [489, 509]
+digest = "lines-inclusive:1:a7bceab0ed9d31262ed4aacc6967833b65a5261524e3f6774cab9a5e1898a3a4"
+verdict = "scope-out"
+reason = "Cross-checks that hourly and 6-minute event sets agree."
+destination = {project = "multidriver-swg", member = true, record = "src/multidriver_swg/combined_event_identification/surge_selection.py", commit = "91dbf6965f", blocking = "surge event selection is already implemented there", date = "2026-12-23"}
+gate = {date = "2026-12-23", quote = "q8 agreed, and it probably already is"}

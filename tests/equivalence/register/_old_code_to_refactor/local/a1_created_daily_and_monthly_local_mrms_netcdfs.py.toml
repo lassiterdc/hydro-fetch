@@ -1,0 +1,48 @@
+legacy_file = "_old_code_to_refactor/local/a1_created_daily_and_monthly_local_mrms_netcdfs.py"
+
+[[item]]
+lines = [1, 10]
+digest = "lines-inclusive:1:729a673675bd5301dfad54f521f6319f796fed2cf82b075ec8e276cf1210e787"
+verdict = "discard"
+reason = "Imports and path lookup."
+obvious = "Imports and path lookup."
+
+[[item]]
+lines = [11, 35]
+digest = "lines-inclusive:1:3c7ac4b44589b0417a48a40439b83a818ef4696218909d88a2598e277407ed10"
+verdict = "scope-in"
+reason = "Concatenates files on time and removes stale attributes and variables."
+system = "normalization"
+gate = {date = "2026-12-23", quote = "q5 agreed, at least as a functionality"}
+
+[[item]]
+lines = [36, 45]
+digest = "lines-inclusive:1:3b6dc10a970dec6459b864c6c26a4dfc2453080d96b6a9663be6741edec5c71d"
+verdict = "scope-in"
+reason = "Sets units, names and descriptions on resampled rainfall."
+system = "product"
+gate = {date = "2026-12-23", quote = "q5 agreed, at least as a functionality"}
+
+[[item]]
+lines = [46, 50]
+digest = "lines-inclusive:1:41f9981aedb05c57253d8ed2346d4c7d2047a1bc139117b6cc892daa4f858684"
+verdict = "scope-in"
+reason = "Monthly depth is mean rate \u00d7 calendar days \u00d7 24; missing data is silently filled by the mean. A mean times the period length fills gaps silently."
+system = "resampling"
+gate = {date = "2026-12-23", quote = "q5 agreed, at least as a functionality"}
+
+[[item]]
+lines = [51, 54]
+digest = "lines-inclusive:1:bb2b97c197ccc2f8851a5d6c1aedea7fa918fe9353ee71498db61b56059a5a21"
+verdict = "scope-in"
+reason = "Daily depth is mean rate \u00d7 24. A mean times the period length fills gaps silently."
+system = "resampling"
+gate = {date = "2026-12-23", quote = "q5 agreed, at least as a functionality"}
+
+[[item]]
+lines = [55, 86]
+digest = "lines-inclusive:1:b74c9cc26341d30ead31a0cdb20a69f32e1e95787354a73e0b57ad558270907a"
+verdict = "scope-in"
+reason = "Keep time sort and monthly and daily mean resampling; drop file writes and timing. A mean times the period length fills gaps silently."
+system = "resampling"
+gate = {date = "2026-12-23", quote = "q5 agreed, at least as a functionality"}

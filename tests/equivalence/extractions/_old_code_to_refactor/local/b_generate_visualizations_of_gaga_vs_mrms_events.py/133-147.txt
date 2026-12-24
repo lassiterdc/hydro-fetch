@@ -1,0 +1,15 @@
+def plot_histogram_of_mrms_vs_gage_data(df, title, fname, bins=20, txt_x = 0.02, txt_y = 0.8):
+    dif = df.loc[:, 'mrms_precip_in'] - df.loc[:, 'gage_precip_in']
+    mean_dif = np.mean(dif)
+    interval = st.norm.interval(confidence=0.95, loc=mean_dif, scale=st.sem(dif))
+    str_int = str(np.round(interval, 4))
+    CI_range = round(abs(interval[0] - interval[1])/2, 5)
+    fig, ax = plt.subplots(dpi=300)
+    dif.plot.hist(bins=bins, ax=ax)
+    plt.text(txt_x, txt_y, ('$\mu=' + str(round(mean_dif, 5)) + '\pm ' + str(CI_range) + r' \ (\alpha=95 \%) $'), transform=ax.transAxes)
+    ax.set_title(title)
+    ax.set_xlabel("Difference (in)")
+    ax.set_ylabel("Count")
+    plt.tight_layout()
+    plt.savefig(fldr_out_plots+fname)
+

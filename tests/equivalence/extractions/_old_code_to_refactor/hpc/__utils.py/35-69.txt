@@ -1,0 +1,35 @@
+#%% hard coding
+# associated function: remove_vars
+coords_to_delete = ["step", "heightAboveSea", "valid_time"] # do not contain useful information
+attrs_to_delete = ['source', 'problems'] # not valid for aggregated timestep
+
+# These coordiantes represent the latitude and longitude coordinates
+# of the northwest and southeast most gridcells in the dataset
+# provided by Dr. Jian Zhang, the lead on the 2001-2011 MRMS reanalysis
+# dataset (https://doi.org/10.25638/EDC.PRECIP.0001)
+s_nw_corner_lat = 54.995 # degrees north
+s_nw_corner_lon = 129.995 # degrees west
+s_se_corner_lat = 20.005 # degrees north
+s_se_corner_lon = 60.005 # degrees west
+
+# chunking parameters
+size_of_float32 = 32 # bits
+MB_per_bit = 1.25e-7
+num_lats = 3500
+num_lons = 7000
+
+lst_quants = [0.1,0.5,0.9] # quantiles of rainfall correction factors for each day of consolidated rainyday ready mrms data
+crxn_upper_bound = 20 # upper bound of correction factor
+crxn_lower_bound = 0.01 # lower bound of correction factor
+# target timestep
+target_tstep = 5 # minutes
+
+# target chunk size per script
+da_chnk_sz = "10000MB" # script seems to succeed when this is 1/4 of the memory allocated (I didn't try to push it)
+db_chnk_sz = dc_chnk_sz = ha_chnk_sz = hb_chnk_sz = "5000MB" 
+i_chnk_sz = "10000MB"
+i_chnk_sz_space = 90 # determined through trial and error measuring completion speed
+
+# percentile for colorbar for plotting mrms data
+cbar_percentile = 0.98
+nearest_int_for_rounding = 50

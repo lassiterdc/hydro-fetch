@@ -1,0 +1,90 @@
+legacy_file = "_old_code_to_refactor/hpc/__utils.py"
+
+[[item]]
+lines = [1, 5]
+digest = "lines-inclusive:1:62f49b270094d2e75ceaf56de030d93297f6184380737dc51bdd81b2d7d035d6"
+verdict = "discard"
+reason = "Imports only."
+obvious = "Imports only."
+
+[[item]]
+lines = [6, 18]
+digest = "lines-inclusive:1:5ebdb9019751f62e9ca82844b6d1d0d4e0720bc0c1e4352b3a739f7ff5459750"
+verdict = "scope-in"
+reason = "Keep only the January 2015 bad-data omission dates; the rest is path constants. Becomes project configuration, not a fixed value in code."
+system = "fitness"
+gate = {date = "2026-12-23", quote = "though these should probably be more of a 'project-specific' config"}
+commented = [{lines = [7, 7], treatment = "dropped"}]
+
+[[item]]
+lines = [19, 34]
+digest = "lines-inclusive:1:77bbd5590c30f7f4af03f901016254d7602b1c8248fbaa86a9e421b440726fb9"
+verdict = "scope-in"
+reason = "Keep 2013-2014 exclusion from mean annual rainfall and quantized-data-off choice; drop plot sizes. Becomes project configuration, not a fixed value in code."
+system = "reduction"
+gate = {date = "2026-12-23", quote = "though these should probably be more of a 'project-specific' config"}
+
+[[item]]
+lines = [35, 69]
+digest = "lines-inclusive:1:fc6bf3be160dbabf169dd119fbb8dc153c14b155ab1a15d073558ab738c862e2"
+verdict = "scope-in"
+reason = "Keep correction bounds 0.01-20, quantiles, grid corners, removed metadata list; drop chunk and colorbar settings."
+system = "correction"
+obvious = "Keep correction bounds 0.01-20, quantiles, grid corners, removed metadata list; drop chunk and colorbar settings."
+
+[[item]]
+lines = [70, 77]
+digest = "lines-inclusive:1:a56711e5b54b29b7ca5ee0c587a114cfb2a0500718d4dc2e07e16ce41aa45d11"
+verdict = "scope-in"
+reason = "Zarr compression settings used for every output."
+system = "delivery"
+obvious = "Zarr compression settings used for every output."
+
+[[item]]
+lines = [78, 93]
+digest = "lines-inclusive:1:0c0132e587e0f4e807fc309a6571a086ddd97a1ef1d91288add190f5828d5bfb"
+verdict = "discard"
+reason = "Stage IV cleanup is not reproduced."
+gate = {date = "2026-12-23", quote = "i actually would say no"}
+
+[[item]]
+lines = [94, 104]
+digest = "lines-inclusive:1:1f1624aaef7342ff2927d4276c8379e4f540f0386306642ccb4ad0f13536d633"
+verdict = "scope-in"
+reason = "Clips one grid to another grid's bounding box."
+system = "query"
+obvious = "Clips one grid to another grid's bounding box."
+
+[[item]]
+lines = [105, 134]
+digest = "lines-inclusive:1:476dda81bc43ac4056f3ae389929f97e50d6e1aaf94c5c2f8981da59002ab4e6"
+verdict = "scope-in"
+reason = "Area-average regridding with fill value for cells outside overlap."
+system = "resampling"
+obvious = "Area-average regridding with fill value for cells outside overlap."
+commented = [{lines = [106, 106], treatment = "dropped"}, {lines = [124, 124], treatment = "dropped"}, {lines = [132, 133], treatment = "dropped"}]
+
+[[item]]
+lines = [135, 152]
+digest = "lines-inclusive:1:a82ab5177f6263ef47caa405dc2370275ebbeea42f72d831671343b7131f81fc"
+verdict = "scope-in"
+reason = "Strips unneeded coordinates and attributes from the combined product."
+system = "normalization"
+obvious = "Strips unneeded coordinates and attributes from the combined product."
+
+[[item]]
+lines = [153, 156]
+digest = "lines-inclusive:1:e7c05531e4819835e89bc2ac74052b93e745ec540569bff0bce2556f04127c3a"
+verdict = "scope-in"
+reason = "Degrees-west to degrees-east longitude conversion."
+system = "normalization"
+obvious = "Degrees-west to degrees-east longitude conversion."
+
+[[item]]
+lines = [157, 196]
+digest = "lines-inclusive:1:8f81f64343f77637dc91c4141bf4af561849d73169a96dab851c8789cf859960"
+verdict = "scope-in"
+reason = "Returns reference grid corner coordinates; commented chunking code is dead."
+system = "normalization"
+obvious = "Returns reference grid corner coordinates; commented chunking code is dead."
+commented = [{lines = [165, 167], treatment = "dropped"}, {lines = [169, 169], treatment = "dropped"}, {lines = [171, 171], treatment = "dropped"}, {lines = [173, 173], treatment = "dropped"}, {lines = [175, 177], treatment = "dropped"}, {lines = [179, 179], treatment = "dropped"}, {lines = [181, 181], treatment = "dropped"}, {lines = [183, 183], treatment = "dropped"}, {lines = [185, 185], treatment = "dropped"}, {lines = [187, 188], treatment = "dropped"}]

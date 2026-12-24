@@ -1,0 +1,5 @@
+def convert_mm_per_hr_to_mm_per_month(ds):
+    hrs_in_month = pd.to_datetime(ds.time.values).days_in_month * 24
+    ds["rainrate"] = ds.rainrate * hrs_in_month # mm/hr * hrs
+    return ds
+

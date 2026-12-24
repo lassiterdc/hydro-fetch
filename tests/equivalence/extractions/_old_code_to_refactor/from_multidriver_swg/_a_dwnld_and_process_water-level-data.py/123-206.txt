@@ -1,0 +1,84 @@
+#%% execute loop to download data
+lst_problems = []
+lst_dfs_wl = []
+lst_dfs_tide_pred = []
+lst_dfs_hourly_height = []
+lst_dfs_high_low = []
+count = -1
+for y in years:
+    # if y == 2020:
+    #     break
+    # else:
+    #     continue
+    count += 1
+    # print("downloading data for year {}".format(y))
+    problem = "none"
+    yr = str(y)
+    # e_yr = str(y)
+
+    if y == 1927:
+        b_date = record_start
+    else:
+        b_date = yr + b_md
+
+    if y == end_year:
+        e_date = yr + end_md
+    else:
+        e_date = yr + e_md
+    
+    try:
+        # download day prior to first day desired (in case time zone conversion causes truncation)
+        if dwnlded_time_cushion == False:
+            b_date_cushion = str(y-1) + e_md
+            e_date_cushion = yr + b_md
+
+            data_wl, data_tide_pred, data_hourly_height, data_high_low, lst_errors = dwnld_data(sta, b_date_cushion, e_date_cushion)
+            # data_wl, data_tide_pred = dwnld_data(sta, b_date_cushion, e_date_cushion)
+            if data_wl is not None:
+                lst_dfs_wl.append(data_wl)
+            if data_tide_pred is not None:
+                lst_dfs_tide_pred.append(data_tide_pred)
+            if data_hourly_height is not None:
+                lst_dfs_hourly_height.append(data_hourly_height)
+            if data_high_low is not None:
+                lst_dfs_high_low.append(data_high_low)
+            dwnlded_time_cushion = True
+        
+        err = True
+        download_attempt = 0
+        print("Begin: {}, End: {}".format(b_date, e_date))
+        while err == True:
+            download_attempt += 1
+            # print('download attempt {}...'.format(download_attempt))
+            try:
+                data_wl, data_tide_pred, data_hourly_height, data_high_low, lst_errors = dwnld_data(sta, b_date, e_date)
+                # data_wl, data_tide_pred = dwnld_data(sta, b_date, e_date)
+                err = False
+                # print("####################################")
+            except:
+                pass
+        if data_wl is not None:
+            lst_dfs_wl.append(data_wl)
+        if data_tide_pred is not None:
+            lst_dfs_tide_pred.append(data_tide_pred)
+        if data_hourly_height is not None:
+            lst_dfs_hourly_height.append(data_hourly_height)
+        if data_high_low is not None:
+            lst_dfs_high_low.append(data_high_low)        
+        # dfs_wl.append(data_wl)
+        # dfs_tide_pred.append(data_tide_pred)
+    except Exception as e:
+        problem = e
+        print("Failed to download data for year {}. Problem: {}".format(yr, problem))
+        print(e)
+    if (len(lst_errors) == 3) and (data_tide_pred is not None):
+        print("no data was downloaded (other than tidal predictions)")
+    else:
+        for item in lst_errors:
+            print(item)
+    lst_problems.append(problem)
+    # dcl work
+    # if count == 5:
+    #     break
+    # end dcl work
+

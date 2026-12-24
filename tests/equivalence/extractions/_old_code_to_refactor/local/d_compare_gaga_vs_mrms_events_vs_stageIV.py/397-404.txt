@@ -1,0 +1,8 @@
+def compute_ci_bootstrap(dif, alpha, round_to):
+    from scipy.stats import bootstrap
+    data = (dif.values,)  # samples must be in a sequence
+    res = bootstrap(data, np.mean, confidence_level=alpha)
+    CI_low = round(res.confidence_interval.low, round_to)
+    CI_high = round(res.confidence_interval.high, round_to)
+    return CI_low, CI_high
+

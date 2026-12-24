@@ -1,0 +1,26 @@
+#%% create hexplots comparing bias and non-bias-corrected daily totals
+ds_subset = ds_qaqc[["mrms_biascorrected_daily_totals_mm", "mrms_nonbiascorrected_daily_totals_mm","ref_daily_totals_mm"]]
+ds_subset.coords["year"] = ds_subset['date'].dt.strftime('%Y')
+# ds_subset.coords["year_month"] = ds_subset['date'].dt.strftime('%Y-%m')
+
+# ds_subset_yearly_totals = ds_subset.groupby("year").sum()
+# ds_subset_yearly_totals = ds_subset_yearly_totals.load()
+# # subset only where the mrms and reference data have non zero totals
+# condition = (ds_subset_yearly_totals["mrms_nonbiascorrected_daily_totals_mm"] > 0) & \
+#             (ds_subset_yearly_totals["ref_daily_totals_mm"] > 0)
+# if condition.sum() > 0:
+#     ds_subset_yearly_totals = ds_subset_yearly_totals.where(condition, drop=True)
+# else:
+#     print("No valid data points matching the condition.")
+
+years = pd.unique(ds_subset.date.dt.year.values)
+
+df_qaqc_daily = ds_subset.to_dataframe()
+
+plt_hexbin(df_qaqc_daily, fig_fpath = f"{fld_out_b}plots/daily_totals_hexbin.png", fig_title = "daily total comparison")
+
+for yr in ds_subset.year.to_series().unique():
+    ds_sub_yr = ds_subset.sel(date = yr)
+    df_yearly_totals = ds_sub_yr.to_dataframe().dropna()
+    plt_hexbin(df_yearly_totals, fig_fpath = "{}plots/daily_totals_by_year/year_{}_dailly_tots.png".format(fld_out_b,yr), fig_title = "year {} daily total comparison".format(yr))
+

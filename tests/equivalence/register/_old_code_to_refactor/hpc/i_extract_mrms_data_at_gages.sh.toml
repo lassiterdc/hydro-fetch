@@ -1,0 +1,8 @@
+legacy_file = "_old_code_to_refactor/hpc/i_extract_mrms_data_at_gages.sh"
+
+[[item]]
+lines = [1, 41]
+digest = "lines-inclusive:1:a6ed34ce7515aae2491b5437864ce99881293b512413ecca1d783afc55dc3db6"
+verdict = "discard"
+reason = "Slurm wrapper; runs 2001-2011 and 2015-2024, plus one all-years run."
+gate = {date = "2026-12-23", quote = "q7 agreed"}

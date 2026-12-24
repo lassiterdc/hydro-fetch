@@ -1,0 +1,5 @@
+def create_time_mask_to_exclude_target_years(tseries):
+    dti_years = pd.DatetimeIndex(tseries).year
+    exclude = dti_years.where((dti_years != 2012) & (dti_years != 2013) & (dti_years != 2014))
+    mask = exclude >= 0 # this yields a False at nan locations
+    return mask

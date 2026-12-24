@@ -1,0 +1,30 @@
+#%% moving through months of hourly data until we get evidence that the hourly and daily data come from same distribution
+for start_date in tqdm(pd.Series(df_comb_hrly.index.date).unique()):
+    if (start_date.day == 1) and (start_date.month == 1): # move forward a year at a time
+        pass
+    else:
+        continue
+    # print('investigating {} onward...'.format(start_date))
+    df_comb_hrly_subset = df_comb_hrly.loc[start_date:]
+    cmv_result_daily_max, ranksum_result_daily_max = compare_stats(df_comb.surge_ft.resample("1D").max().dropna(),
+                                                                    df_comb_hrly_subset.surge_ft_hrly.resample("1D").max().dropna(),
+                                                                    txt_about_data = "Comparing daily maxes of the 6-minute surge data to hourly surge data",
+                                                                    plot = False)
+    cmv_result_all, ranksum_result_all = compare_stats(df_comb.surge_ft,
+                                                        df_comb_hrly_subset.surge_ft_hrly,
+                                                        txt_about_data = "Comparing 6-minute surge data to hourly surge data",
+                                                        plot = False)
+    
+    if (succeeded_stat_test(cmv_result_all) + succeeded_stat_test(ranksum_result_all)) > 0:
+        print("succeeded a statistical test for hourly dates {} and onward".format(start_date))
+        compare_stats(df_comb.surge_ft, df_comb_hrly_subset.surge_ft_hrly,
+                       txt_about_data = "Comparing 6-minute surge data to hourly surge data")
+        break
+
+    if (succeeded_stat_test(cmv_result_daily_max) + succeeded_stat_test(ranksum_result_daily_max)) > 0:
+        print("succeeded a statistical test for hourly dates {} and onward".format(start_date))
+        compare_stats(df_comb.surge_ft.resample("1D").max().dropna(),
+                      df_comb_hrly_subset.surge_ft_hrly.resample("1D").max().dropna(),
+                      txt_about_data = "Comparing daily maxes of the 6-minute surge data to hourly surge data")
+        break
+

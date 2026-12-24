@@ -1,0 +1,45 @@
+legacy_file = "_old_code_to_refactor/hpc/_ha_generate_annual_statistics_netcdfs.py"
+
+[[item]]
+lines = [1, 29]
+digest = "lines-inclusive:1:b7ef381a05ef7316bd2fc006de92eea485640af1203ab22b0d8fdc93175f0e56"
+verdict = "discard"
+reason = "Imports, chunk sizing and a quantized-data flag used by the yearly step."
+obvious = "Imports, chunk sizing and a quantized-data flag used by the yearly step."
+commented = [{lines = [4, 4], treatment = "dropped"}]
+
+[[item]]
+lines = [30, 35]
+digest = "lines-inclusive:1:008ab8de1cda8eecb146ec4c4d8a9fc2173e2dceccc8f3d09a89ed1e4e122e46"
+verdict = "discard"
+reason = "Command-line paths."
+obvious = "Command-line paths."
+
+[[item]]
+lines = [36, 49]
+digest = "lines-inclusive:1:343ca59ae0eadd620bb5b8e18759bf100b0f7037d34ff2679a71864a716fba64"
+verdict = "discard"
+reason = "Plain load, time sort, metadata stripping and concatenation."
+obvious = "Plain load, time sort, metadata stripping and concatenation."
+
+[[item]]
+lines = [50, 81]
+digest = "lines-inclusive:1:cbda7ffe3157d70a99fa423cc9c62c96c7b1726925d02f691b9586d246df8757"
+verdict = "scope-in"
+reason = "Annual total is mean daily value times days in year, so gaps are filled implicitly. Can drop 2012-2014. A mean times the period length fills gaps silently."
+system = "resampling"
+gate = {date = "2026-12-23", quote = "q5 agreed, at least as a functionality"}
+
+[[item]]
+lines = [82, 88]
+digest = "lines-inclusive:1:f2b1184972fec7351a837cd9ee1dec59e29a6c0f52bdc4e6ef16843d0d01fee7"
+verdict = "discard"
+reason = "Export through a temporary zarr store to NetCDF."
+obvious = "Export through a temporary zarr store to NetCDF."
+
+[[item]]
+lines = [89, 91]
+digest = "lines-inclusive:1:4033edc6fe3208560cfc388e0acefbfc091778f24f020e8489894303f2445327"
+verdict = "discard"
+reason = "Removes the temporary store."
+obvious = "Removes the temporary store."

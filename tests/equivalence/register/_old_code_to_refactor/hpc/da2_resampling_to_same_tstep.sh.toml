@@ -1,0 +1,8 @@
+legacy_file = "_old_code_to_refactor/hpc/da2_resampling_to_same_tstep.sh"
+
+[[item]]
+lines = [1, 80]
+digest = "lines-inclusive:1:5b3b891fb7de9267fa747e5052a02aeebda4f3dea02d1e86ca795e4424a6ff02"
+verdict = "discard"
+reason = "Slurm wrapper per day of year, 2001-2024, passing AORC as reference."
+gate = {date = "2026-12-23", quote = "q7 agreed"}

@@ -1,0 +1,38 @@
+
+
+df_mrms_at_subs_unique, df_mrms_at_subs = return_gridcells_nearest_subcatchments(ds_mrms, gdf_subs)
+
+# find the aorc gridcells nearest the mrms gridcells
+# df_aorc_at_subs_unique, ___ = return_gridcells_nearest_subcatchments(ds_aorc, gdf_subs)
+
+gdf_mrms = gpd.GeoDataFrame(geometry=gpd.points_from_xy(x=df_mrms_at_subs_unique.x_lon, y=df_mrms_at_subs_unique.y_lat), crs="EPSG:4326")
+gdf_mrms_state_plane = gdf_mrms.to_crs("EPSG:2284")
+
+df_aorc_locs = ds_aorc.isel(time = 0).to_dataframe().reset_index()[["latitude", "longitude"]]
+gdf_aorc = gpd.GeoDataFrame(geometry=gpd.points_from_xy(x=df_aorc_locs.longitude, y=df_aorc_locs.latitude), crs="EPSG:4326")
+gdf_aorc_state_plane = gdf_aorc.to_crs("EPSG:2284")
+
+gdf_aorc_nearest_mrms_idx = gpd.sjoin_nearest(gdf_mrms_state_plane, gdf_aorc_state_plane, how='left')
+
+# gdf_aorc_nearest_mrms = gdf_aorc_state_plane.loc[gdf_aorc_nearest_mrms_idx["index_right"]]
+
+gdf_aorc_nearest_mrms = gdf_aorc.loc[gdf_aorc_nearest_mrms_idx["index_right"]]
+
+df_aorc_at_subs_unique = pd.DataFrame(index = gdf_aorc_nearest_mrms.index, data = dict(x_lon = gdf_aorc_nearest_mrms.geometry.x, y_lat = gdf_aorc_nearest_mrms.geometry.y))
+
+if df_aorc_at_subs_unique.duplicated().sum() > 0:
+    sys.exit("there are duplicate aorc values in a dataframe that should only have unique values")
+# lst_s_aorc_nearest_to_mrms = []
+# for idx, row in df_mrms_at_subs_unique.iterrows():
+#     min_dist = np.inf
+#     s_nearest_point = pd.Series(dtype=float)
+    
+#     for idx2, row2 in df_aorc_at_subs_unique.iterrows():
+#         dist = ((row.x_lon - row2.x_lon)**2 + (row.y_lat - row2.y_lat)**2)**0.5
+#         if dist < min_dist:
+#             s_nearest_point.loc["id"] = idx2
+#             s_nearest_point.loc["x_lon"] = row2.x_lon
+#             s_nearest_point.loc["y_lat"] = row2.y_lat
+#     lst_s_aorc_nearest_to_mrms.append(s_nearest_point)
+
+

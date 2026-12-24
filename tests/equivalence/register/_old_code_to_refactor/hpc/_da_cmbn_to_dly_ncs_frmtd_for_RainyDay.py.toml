@@ -1,0 +1,85 @@
+legacy_file = "_old_code_to_refactor/hpc/_da_cmbn_to_dly_ncs_frmtd_for_RainyDay.py"
+
+[[item]]
+lines = [1, 80]
+digest = "lines-inclusive:1:afbf63186e77e87425ce77f1b8b284a1046014a86b178eab558007721aa48bee"
+verdict = "discard"
+reason = "Imports, flags, commented scratch; grid corners come from __utils."
+obvious = "Imports, flags, commented scratch; grid corners come from __utils."
+commented = [{lines = [28, 28], treatment = "dropped"}, {lines = [41, 41], treatment = "dropped"}, {lines = [51, 60], treatment = "dropped"}, {lines = [62, 62], treatment = "dropped"}, {lines = [64, 67], treatment = "dropped"}, {lines = [69, 74], treatment = "dropped"}, {lines = [76, 78], treatment = "dropped"}]
+
+[[item]]
+lines = [81, 99]
+digest = "lines-inclusive:1:182deb5b0e313e669df75071447e65a970ca63188e4e9f1ba588b4abb404dd67"
+verdict = "discard"
+reason = "Command-line arguments and SLURM leap-day guard."
+obvious = "Command-line arguments and SLURM leap-day guard."
+commented = [{lines = [92, 92], treatment = "dropped"}, {lines = [94, 94], treatment = "dropped"}]
+
+[[item]]
+lines = [100, 133]
+digest = "lines-inclusive:1:fd7a918a82184bb20624b8afb33e63a0e160b8e80e6e04d2e6049543d144ebc2"
+verdict = "scope-in"
+reason = "Skips processed dates but redoes the latest, possibly partial, year."
+system = "orchestration"
+obvious = "Skips processed dates but redoes the latest, possibly partial, year."
+
+[[item]]
+lines = [134, 168]
+digest = "lines-inclusive:1:2105f6c09e9a4b2aadc7e3c915d996b2ca63a92f5a4358e570bf2dcfe8d33245"
+verdict = "scope-in"
+reason = "Keep input file selection and newest-file reference grid; drop index deletion."
+system = "normalization"
+obvious = "Keep input file selection and newest-file reference grid; drop index deletion."
+commented = [{lines = [160, 160], treatment = "dropped"}]
+
+[[item]]
+lines = [169, 181]
+digest = "lines-inclusive:1:d57d798fdc366718d77c65abc5688cdfbc413481947b9983efbaad71add3fe5a"
+verdict = "scope-in"
+reason = "Parses timestamps from file names."
+system = "normalization"
+obvious = "Parses timestamps from file names."
+
+[[item]]
+lines = [182, 410]
+digest = "lines-inclusive:1:8ca273c0f2bf682b0ce8e1e81e61ac113a810ff1c33fbc8eaa67fbecd272509a"
+verdict = "scope-in"
+reason = "Keep GRIB combining, grid snapping, corrupt-file re-download (acquisition), metadata; quantized branch is dead."
+system = "normalization"
+obvious = "Keep GRIB combining, grid snapping, corrupt-file re-download (acquisition), metadata; quantized branch is dead."
+commented = [{lines = [199, 199], treatment = "dropped"}, {lines = [203, 210], treatment = "dropped"}, {lines = [212, 212], treatment = "dropped"}, {lines = [227, 227], treatment = "dropped"}, {lines = [229, 229], treatment = "dropped"}, {lines = [232, 232], treatment = "dropped"}, {lines = [236, 236], treatment = "dropped"}, {lines = [242, 242], treatment = "dropped"}, {lines = [308, 308], treatment = "dropped"}, {lines = [313, 313], treatment = "dropped"}, {lines = [321, 321], treatment = "dropped"}, {lines = [323, 324], treatment = "dropped"}, {lines = [326, 326], treatment = "dropped"}, {lines = [375, 375], treatment = "dropped"}, {lines = [377, 377], treatment = "dropped"}, {lines = [379, 384], treatment = "dropped"}, {lines = [389, 394], treatment = "dropped"}, {lines = [396, 396], treatment = "dropped"}, {lines = [398, 399], treatment = "dropped"}, {lines = [402, 410], treatment = "dropped"}]
+
+[[item]]
+lines = [411, 428]
+digest = "lines-inclusive:1:1ec8eb256c776e86345378e075866b6c50433512adcb4069ef83b3792a1e7dfb"
+verdict = "scope-in"
+reason = "Measures grid corner offsets from expected cell centers."
+system = "fitness"
+obvious = "Measures grid corner offsets from expected cell centers."
+
+[[item]]
+lines = [429, 651]
+digest = "lines-inclusive:1:b2efbddcd7a87beb94dd76c051de7b560bd6ca2e37803ea8322a865e4afed2db"
+verdict = "scope-in"
+reason = "Keep time-step, gap, unit, grid and bad-value rules; drop the RainyDay corner shift and format."
+system = "normalization"
+gate = {date = "2026-12-23", quote = "i do NOT want to consider RainyDay in how data from hydrofetch is recorded"}
+commented = [{lines = [459, 459], treatment = "dropped"}, {lines = [475, 475], treatment = "dropped"}, {lines = [505, 505], treatment = "dropped"}, {lines = [513, 513], treatment = "dropped"}, {lines = [517, 517], treatment = "dropped"}, {lines = [572, 573], treatment = "dropped"}, {lines = [622, 622], treatment = "dropped"}]
+
+[[item]]
+lines = [652, 691]
+digest = "lines-inclusive:1:df2ad3dbb923bee21b215a58ca52a0b0997bc703605bf44f45b6448187fedd9b"
+verdict = "scope-in"
+reason = "Writes the daily compressed Zarr; commented NetCDF export is dead."
+system = "delivery"
+obvious = "Writes the daily compressed Zarr; commented NetCDF export is dead."
+commented = [{lines = [678, 681], treatment = "dropped"}, {lines = [686, 689], treatment = "dropped"}, {lines = [691, 691], treatment = "dropped"}]
+
+[[item]]
+lines = [692, 695]
+digest = "lines-inclusive:1:789c0a06cf8223e2e38725ee5f39c04d7d73c8c672d515dbe3bab6f3909f346c"
+verdict = "discard"
+reason = "Runtime message."
+obvious = "Runtime message."
+commented = [{lines = [695, 695], treatment = "dropped"}]

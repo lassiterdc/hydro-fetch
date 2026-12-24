@@ -1,0 +1,12 @@
+#%% export to zarr
+bm_time = time.time()
+ds.to_zarr(fl_out_zar, mode="w")
+
+# load zarr and export to netcdf
+ds_from_zarr = xr.open_zarr(store=fl_out_zar, chunks={'time':chnk_sz})
+# print("Time to create zarr: {}".format(time.time() - bm_time))
+ds_from_zarr.to_netcdf(f_out_nc_daily, encoding= {"rainrate":{"zlib":True}})
+
+# delete zarr file
+shutil.rmtree(fl_out_zar)
+# print("Created year-long netcdf of daily totals by first exporting to zarr then to netcdf: {}".format(time.time() - bm_time))

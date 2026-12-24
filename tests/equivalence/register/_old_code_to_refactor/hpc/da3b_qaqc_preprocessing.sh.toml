@@ -1,0 +1,8 @@
+legacy_file = "_old_code_to_refactor/hpc/da3b_qaqc_preprocessing.sh"
+
+[[item]]
+lines = [1, 34]
+digest = "lines-inclusive:1:ea4b09504598813b6f38915391f31643c748e0eb05670c9dfe5fdc80919f3e80"
+verdict = "discard"
+reason = "Slurm wrapper over three groupings."
+gate = {date = "2026-12-23", quote = "q7 agreed"}

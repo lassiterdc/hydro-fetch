@@ -1,0 +1,46 @@
+legacy_file = "_old_code_to_refactor/hpc/_ha2_generate_annual_statistics_netcdfs_stageIV.py"
+
+[[item]]
+lines = [1, 27]
+digest = "lines-inclusive:1:b765d569c0074bc0bea9cbbeab36ecbe6f714765dee3493dca1b842b40d8b2cc"
+verdict = "discard"
+reason = "Imports and chunk sizing."
+obvious = "Imports and chunk sizing."
+
+[[item]]
+lines = [28, 41]
+digest = "lines-inclusive:1:daa9df60bbb619786b0572b4a1728f01bc1e0e24dad597accf30eeaab128c23d"
+verdict = "discard"
+reason = "Hard-coded and command-line paths."
+obvious = "Hard-coded and command-line paths."
+
+[[item]]
+lines = [42, 83]
+digest = "lines-inclusive:1:6ce299e637be308d37a6cddfda41e2c5e90a5d336745cd07827d93246fa0184c"
+verdict = "discard"
+reason = "Stage IV processing is not reproduced."
+gate = {date = "2026-12-23", quote = "i actually would say no"}
+commented = [{lines = [46, 46], treatment = "dropped"}, {lines = [48, 49], treatment = "dropped"}, {lines = [52, 53], treatment = "dropped"}, {lines = [55, 57], treatment = "dropped"}, {lines = [62, 63], treatment = "dropped"}, {lines = [73, 73], treatment = "dropped"}, {lines = [80, 80], treatment = "dropped"}]
+
+[[item]]
+lines = [84, 93]
+digest = "lines-inclusive:1:246e67e93dd4c594bb4fa1a6d707cef5a1b10970a2d9bbb19e4fb6822d70830e"
+verdict = "discard"
+reason = "Stage IV processing is not reproduced."
+gate = {date = "2026-12-23", quote = "i actually would say no"}
+commented = [{lines = [93, 93], treatment = "dropped"}]
+
+[[item]]
+lines = [94, 143]
+digest = "lines-inclusive:1:e4000fcf3379f024c697fc9feb0170a9436931596afb3ee24a473b79122afdb6"
+verdict = "discard"
+reason = "Stage IV processing is not reproduced."
+gate = {date = "2026-12-23", quote = "i actually would say no"}
+commented = [{lines = [105, 105], treatment = "dropped"}, {lines = [136, 136], treatment = "dropped"}, {lines = [139, 139], treatment = "dropped"}, {lines = [141, 141], treatment = "dropped"}, {lines = [143, 143], treatment = "dropped"}]
+
+[[item]]
+lines = [144, 150]
+digest = "lines-inclusive:1:34294afdf3e584b294f2921656b93d685c6cca912ab1ab2263d2f6673227e637"
+verdict = "discard"
+reason = "Stage IV processing is not reproduced."
+gate = {date = "2026-12-23", quote = "i actually would say no"}

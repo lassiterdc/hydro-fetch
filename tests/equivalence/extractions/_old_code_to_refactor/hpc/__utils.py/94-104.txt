@@ -1,0 +1,11 @@
+def clip_ds_to_another_ds(ds_to_clip, ds_target, lat_varname="latitude", lon_varname="longitude"):
+    # assuming ds_target is rectangular
+    ## define coordinate boundaries based on ds_target
+    max_lat = ds_target[lat_varname].values.max()
+    min_lat = ds_target[lat_varname].values.min()
+    max_lon = ds_target[lon_varname].values.max()
+    min_lon = ds_target[lon_varname].values.min()
+    ## subset ds_to_clip based on boundaries defined above
+    ds_clipped = ds_to_clip.where((ds_to_clip[lat_varname] >= min_lat) & (ds_to_clip[lat_varname] <= max_lat) & (ds_to_clip[lon_varname] >= min_lon) & (ds_to_clip[lon_varname] <= max_lon), drop = True)
+    return ds_clipped
+
