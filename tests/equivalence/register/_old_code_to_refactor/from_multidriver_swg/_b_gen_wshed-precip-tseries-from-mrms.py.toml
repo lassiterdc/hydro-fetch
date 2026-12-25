@@ -13,7 +13,7 @@ lines = [27, 46]
 digest = "lines-inclusive:1:2ce6d5d04cc875a24000eb157c08abae0c311f9a340aebc33de63254129f36ec"
 verdict = "scope-in"
 reason = "Distance and nearest point to the 1:1 line."
-system = "approach-comparison"
+system = "fitness"
 gate = {date = "2026-12-23", quote = "q2 agreed"}
 
 [[item]]
@@ -21,7 +21,7 @@ lines = [47, 50]
 digest = "lines-inclusive:1:b19559c3e046bfd12259a4c568bb2b73af2b65e48c2f98baf16ad90e99e8c722"
 verdict = "scope-in"
 reason = "Fraction of points with distance at most nearest_x times half the tolerance."
-system = "approach-comparison"
+system = "fitness"
 gate = {date = "2026-12-23", quote = "q2 agreed"}
 
 [[item]]
@@ -29,7 +29,7 @@ lines = [51, 117]
 digest = "lines-inclusive:1:2a80f35c733ee3526fea7f070cf31111a9081b96a8ede8ed09a91e16a0a959ed"
 verdict = "scope-in"
 reason = "Keep the within-tolerance fractions for corrected and uncorrected totals; drop hexbin drawing."
-system = "approach-comparison"
+system = "fitness"
 gate = {date = "2026-12-23", quote = "q2 agreed"}
 commented = [{lines = [61, 61], treatment = "dropped"}, {lines = [102, 102], treatment = "dropped"}, {lines = [113, 113], treatment = "dropped"}]
 
@@ -63,7 +63,7 @@ lines = [150, 175]
 digest = "lines-inclusive:1:cc49ac7455548d3e82524e03f73cdbc4fc6c7d25e924a6ccb01666f2de51da1b"
 verdict = "scope-in"
 reason = "Daily corrected, uncorrected and reference totals compared overall and by year (NaNs dropped per year only)."
-system = "approach-comparison"
+system = "fitness"
 gate = {date = "2026-12-23", quote = "q2 agreed"}
 commented = [{lines = [153, 153], treatment = "dropped"}, {lines = [155, 156], treatment = "dropped"}, {lines = [159, 161], treatment = "dropped"}, {lines = [163, 163], treatment = "dropped"}]
 

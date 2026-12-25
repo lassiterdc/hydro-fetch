@@ -12,7 +12,7 @@ lines = [53, 88]
 digest = "lines-inclusive:1:b3a257ab5ef684ce720229af921947d83d508958389b31fc964e46fc3db66f09"
 verdict = "scope-in"
 reason = "Joins MRMS, Stage IV and gage values, filters values 10 or above, totals events, ranks top 15. The Stage IV part is dropped."
-system = "approach-comparison"
+system = "fitness"
 gate = {date = "2026-12-23", quote = "i actually would say no"}
 commented = [{lines = [86, 86], treatment = "dropped"}]
 
@@ -21,7 +21,7 @@ lines = [89, 94]
 digest = "lines-inclusive:1:3803ee1daa98904368be853fcf7b0beab7ba33a7b0bd17db8f2d33f04dce70a3"
 verdict = "scope-in"
 reason = "Same 2012 to 2014 mask as in b. Becomes project configuration, not a fixed value in code."
-system = "approach-comparison"
+system = "fitness"
 gate = {date = "2026-12-23", quote = "though these should probably be more of a 'project-specific' config"}
 
 [[item]]
@@ -62,7 +62,7 @@ lines = [397, 404]
 digest = "lines-inclusive:1:25df8cd11af86f893e83ac0378f32271768afaf20ca84c925889adc1d146388c"
 verdict = "scope-in"
 reason = "Bootstrap confidence interval for the mean difference."
-system = "approach-comparison"
+system = "fitness"
 gate = {date = "2026-12-23", quote = "q2 agreed"}
 
 [[item]]
@@ -70,7 +70,7 @@ lines = [405, 449]
 digest = "lines-inclusive:1:ec4f6118597345ee3bfffff3b6775dd77d327c603ab460ffc43e136f52cddc2b"
 verdict = "scope-in"
 reason = "Keep both products' differences from gage and their intervals; drop binning and drawing. The Stage IV part is dropped."
-system = "approach-comparison"
+system = "fitness"
 gate = {date = "2026-12-23", quote = "q2 agreed"}
 commented = [{lines = [437, 438], treatment = "dropped"}]
 
