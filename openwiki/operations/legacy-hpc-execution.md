@@ -5,7 +5,7 @@ description: Explains cluster-specific SLURM launchers, competing path systems, 
 tags: [operations, hpc, slurm, storage, legacy]
 verified:
   - by: openwiki/0.9.0
-    at: 2026-11-20T07:39:11.002Z
+    at: 2026-12-26T05:45:29.862Z
 sources:
   - id: openwiki-source-44430ab12e80984d026cc27f
     resource: repo://_old_code_to_refactor/from_multidriver_swg/_paths.py
@@ -31,14 +31,16 @@ sources:
     resource: repo://_old_code_to_refactor/local/__filepaths.py
   - id: openwiki-source-790678b0228405d401f13444
     resource: repo://environment.yaml
-generated: { by: "omp", at: "2026-11-20T07:39:11.002Z" }
+  - id: openwiki-source-05ccef8d4cf1698187f20464
+    resource: repo://pyproject.toml
+generated: { by: "omp", at: "2026-12-26T05:45:29.862Z" }
 ---
 
 # Legacy execution environments and data lifecycle
 
 ## Environment boundaries
 
-The current root `environment.yaml` defines `hydro_fetch` on Python 3.11 with scientific, geospatial and developer tools and an editable installation. It includes Snakemake and a SLURM executor plugin; those dependencies do not establish an implemented Snakemake workflow.
+The current root `environment.yaml` defines `hydro_fetch` on Python 3.11 with scientific, geospatial and developer tools. It installs the package editable with the `test` extra (`-e .[test]`), which adds pytest, rocrate and pyld through package metadata. The environment also includes Snakemake and a SLURM executor plugin; those dependencies do not establish an implemented Snakemake workflow.
 
 Historical cluster exports are different environments: `__env-mrms_analysis.yml` pins Python 3.8.13 and `__env-mrms_processing.yml` pins Python 3.10.5, including platform-specific build strings. Do not equate them with the current environment. The resampling wrapper loads `gcc openmpi eccodes miniforge`, activates `mrms_processing`, and manually sets executable/library/Python search paths, including a Python 3.11 site-packages path. That mismatch with the historical processing export requires attention before execution. The wrapper also constructs `LD_LIBRARY_PATH` and `PYTHONPATH` using the current `PATH`, not their respective previous values.
 

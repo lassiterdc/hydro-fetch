@@ -1,0 +1,122 @@
+{
+  "schemaVersion": 1,
+  "pageVersion": "sha256:c0e635462792e217c8fdb3cbe1af25d21a760c457f079ebda6c0c7ad8b719840",
+  "claims": [
+    {
+      "id": "claim_43446681cd6347d986fffae16d1dcc8c",
+      "statement": "The manifest inventories tracked legacy files from working-tree bytes; Python itemization uses cell markers and top-level definitions, while other nonempty files and unparseable Python get whole-file items.",
+      "evidence": [
+        {
+          "resource": "repo://src/hydro_fetch/equivalence/corpus_record.py#L51-L140",
+          "version": "repo-lines-v1:sha256:ade14f7ac9c468e8c59b68047bcdbc0257e88760ccf143c208756a204ca62b60:eyJzZWxlY3RlZExpbmVDb3VudCI6OTAsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImFlODgzODRlZWM0Mjg0ZTE4Y2EwMDc4NTJlNDg2Yjg0ODdjMTE3NmZiMmQ2NmMzOTg0ZDZlZGFlZWZlMjI4ZDciLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQ4OTNmNDBlMzc4MWViODk2YzgyZDA0NmEwODA2N2ExMWUzNWNkZjJmMWRmYWYyNmZlYTkwYjhkYjY2NzY0MTMiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImNiZjFkZGIyOTQwNTE0MzA4MjUyNGY2NGNmMzkxZmZkMzZjY2FkMTdlYzhiN2I1OGFkZTRhZTcwN2ZlMTEwMjEiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImI0MWM2ZTc5OWM3OTcwZjdmZjZlNzFmZmVkMTkyMTdlOGRiMjExOWIwN2EzYjMxN2M4M2VkNGRiYTA4ZjY1ZDcifQ"
+        },
+        {
+          "resource": "repo://src/hydro_fetch/equivalence/range_cutter.py#L19-L25",
+          "version": "repo-lines-v1:sha256:4ff0916160caf66fc17eed5ba07c4e5631a0748f6014150dc27c98f603669c1d:eyJzZWxlY3RlZExpbmVDb3VudCI6NywiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiYWU4ODM4NGVlYzQyODRlMThjYTAwNzg1MmU0ODZiODQ4N2MxMTc2ZmIyZDY2YzM5ODRkNmVkYWVlZmUyMjhkNyIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiNWUzZTY1YTU1YmI0M2VmMmNlMjRkZGNiNjM5NjFjYjUzOTJjODcwMDZjM2ViZGVkYmNlNTZmYWExZDJhY2M4OCIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiMTM3YmIyOGQ2ZDM3NjU3MGMzNGI1ZmNkNzdiYTJkZDNlNzM2OGViODZmMDYwYWIwYTgxZGE2NzY0YzlkNDBkMSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiM2JlNDgxMTg2ZjYzOGY5YjIxNWNiMDkyOWM0NjlhNTE0NjNmZmI5NjIyMjQ5ZDAyMWQzZmMxNzRmZGVhYTNjYSJ9"
+        }
+      ]
+    },
+    {
+      "id": "claim_eed9c150e39246dba79583946f33795c",
+      "statement": "The manifest CLI rewrites tests/equivalence/manifest.json, and the check compares a rebuilt inventory with the recorded rule, file entries and header.",
+      "evidence": [
+        {
+          "resource": "repo://src/hydro_fetch/equivalence/corpus_record.py#L155-L163",
+          "version": "repo-lines-v1:sha256:11c0bf81f40d5c3b57b006834fc7b9d388f23c86b750a3402ed0d72411bde177:eyJzZWxlY3RlZExpbmVDb3VudCI6OSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiYmZiMGI5ZTBhMTRiOGUzYjU2MjQ5OTcyMzgzMGQ5ZGJjNGRkZDk2YTBhMGYzNmNlZGU4MTBiZDJiZGFjMTVmMyIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiZTMzNzZiZTdjZDFhNjc1NGQ5Y2FiMDUxZTYyMjZlYWU2ODI4YTIxY2RjYWVkY2NmOGFhYjBjNDJmZWExN2M5MCIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiNjM1YjY5ZjNlYjNjOTE0NGU0ZjI2OWE4ODM0Yjk1ZjNkMDdhZmQwNzhjOTU5NjA1NzQwODNjNTBlMzE3YTZhNCIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiNzBjZTNmMjRhYjQ3YzJmNWE5ZDMzN2YzNzdlZDg1NzNmYTU2NTg0MDc2NDAyZjFhZjA1NGEzZGVkNjE5NDYyZiJ9"
+        },
+        {
+          "resource": "repo://src/hydro_fetch/equivalence/corpus_record.py#L17-L24",
+          "version": "repo-lines-v1:sha256:d242cd78510a4459d87b0073d52b80c626dd03e6ab7640860740f2aabd4f1b4a:eyJzZWxlY3RlZExpbmVDb3VudCI6OCwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiOWEwZjAxOTExOTYzMWExYjczZjQ5NmY4NmMwZWIyOWQzODU1MTEyMDk2YmRkYTAyNTU3YWZkOTU0YjhjMTI3YSIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiYzdhYTcxZjdjYmRkMzk2NGRhY2ZhMWE5NTgzMWU5YzNhODE5YmEyZDkyY2M2N2Y0OTk4Y2FjY2ZiMTkyNmMzNCIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiYmM2NWQ5ZGQ3OTQyOTk0MjY0N2QxYzYwMWQ3MzA5OWRlMDc3MjZhMjM5M2VhYzc2NzE1MGJjNGVhNDFlNGIwZCIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiMWM2OWYzNGViOWRmMTRlNmYyZTEyMTgwMzc1MDViNTRjYTNlNjM4ZmFhNGVhM2NlNzdkOTMzMGM1MzEzZTU0MyJ9"
+        },
+        {
+          "resource": "repo://src/hydro_fetch/equivalence/corpus_record.py#L212-L238",
+          "version": "repo-lines-v1:sha256:9eb2fa05f5a5ea533aa3ed4c5fec186ee814661835dd7d5122da6314a4b8f930:eyJzZWxlY3RlZExpbmVDb3VudCI6MjcsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjU2OTY3NWVhMDA4Y2I3YmQ4NjgzNTlmMjljYWZkODE1YTlkN2VlNTQwOGM1NDhiOWZkNjFkMTUxNGNmYzQ5NDQiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImZlMzE0OWE3YjZkZmU0NTQ5MWZkMmRkZTE2OGVlMjY3NGIxZDcxNTgwMGNiOWQ2YTI4NzI5ZWFiNmYyODViYmUiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjgxYzE5YmUyNTRmMjMzNTUxN2FhODM2NGJhYTk3ZDM5ZjRjN2FhODYwMWQxYTg5MzJkNmYwMzdmZDY1MDExNzYiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjowLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_fcf86f328a314f1096f530e7b5f4e0f6",
+      "statement": "Citations cut tracked files on one-based inclusive spans without normalizing line terminators, refusing out-of-bounds ranges and inconsistent line counts.",
+      "evidence": [
+        {
+          "resource": "repo://src/hydro_fetch/equivalence/range_cutter.py#L28-L61",
+          "version": "repo-lines-v1:sha256:8e514a7fdb3b0abf7ddf63c6554f1f5e622687811bda78c8871c0d31ec39f140:eyJzZWxlY3RlZExpbmVDb3VudCI6MzQsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjJmZDljOGNjYzY0NWIxYTgxMGUxMjk4YWZkZTIwOTRlMDNkNDkyMTRjN2VlNGFjNWRmZGRjZmNhNzk3NWZhNGMiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImVlMWUwMjgyMzM3ZTIyNGNlNjhlOTczYjBhNmNmYWI0MDdmMWM5NDlhZTE0NTkwNGJhZmIwMzg5NTk3ZmZjMGEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImViZGZiNDNhZjc3NGMxOWZlOTQyZjk2MWZlMjhiZWViZDI4MThkNTc4ZmVkNDg4ZDM0ZDIwMmY5Njg2OGQzMzEiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjowLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_bbeabba66cc7419cabeac95ac145bb6a",
+      "statement": "The register requires one ruling per item and validates digests, reasons, comment treatments and scope decisions; scope-out requires approval and receiver metadata, and a member destination without a blocking note is counted open.",
+      "evidence": [
+        {
+          "resource": "repo://src/hydro_fetch/equivalence/register.py#L14-L21",
+          "version": "repo-lines-v1:sha256:ce656025bc99af09d68ce8bd638fd36d081f036a935893bfa62f7c08c1a4cce7:eyJzZWxlY3RlZExpbmVDb3VudCI6OCwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiZGQ1ODUwMjJkYzBhMzljYjJkODdhZTkxYTRkY2ViMTViZDI0N2VlZjBjZjIyNjc0NTQyYmM2YjM0MzA2MDkwYyIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiNGMxOGI0ODkzZDY5MzQyNmQ3MDMzZDQ0MzQ3NDljNmQ0YTNhNzAwN2ExMzUwOTRlYzkzZmRlYTdjYTIxMDhlMiIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiYjJlN2U2OWQ1NjY0NjNiMmIyMzBiYTE2ZTg4ZjlkYmQwYWYyODFmMmFhMTQyMjg4ZDdkMjZmMDI4NDJkMWI2NCIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiNzBjZTNmMjRhYjQ3YzJmNWE5ZDMzN2YzNzdlZDg1NzNmYTU2NTg0MDc2NDAyZjFhZjA1NGEzZGVkNjE5NDYyZiJ9"
+        },
+        {
+          "resource": "repo://src/hydro_fetch/equivalence/register_checks.py#L118-L163",
+          "version": "repo-lines-v1:sha256:de2c0999df431dc79a4dcdc31e06ed6408d910f65801c84649ee2172692206f7:eyJzZWxlY3RlZExpbmVDb3VudCI6NDYsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImRlMGQwNWJlZWFiNTZhODg4M2Y4NGQ0MTdhMjI5Y2VlMDE5MGE2MWVhYzBhY2E1NGNkMzg5M2Y1NzViOWVjNDIiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjNlMmUwZDJhM2Q4N2UwMmZlNzI5MzA0MWY0NzU2ZDdjOWQ0ZmZmOGZlN2U4Yzc4N2RjYjg0ZDY1ZTU0YmNhOWQiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImE2Zjk0ZGY4YWJkNDEyYWM0YWViNzcwYTkxYmJkMWNkNGI4MmE4NTkwZDJjMWQ5M2ZhNmMwOGJmYjg5MTU2ZWMiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImU2MDI4MTA3MzVlZDE1Y2ZlNjE1YzAwZWZlMmEzZTk3NjQ2OTgwOGUyYWRjMjU3YmFkZjQ5MmE2NzQyOTc0MTYifQ"
+        },
+        {
+          "resource": "repo://src/hydro_fetch/equivalence/register_checks.py#L62-L110",
+          "version": "repo-lines-v1:sha256:2783945aa65d7023c8c136b276cbc600078b2d7a2a30d627d55d2894521faaeb:eyJzZWxlY3RlZExpbmVDb3VudCI6NDksImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImFiMGY5NTg0M2I5YzZhMDg3ZGQyNWJkNWRmN2Y2YjQ5NGFkZTQyYjc3MzFlNGE1OGM0ZGMwMDljMTIzZGQ5OWIiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjMwYzFmMTg4ZjE0MmVkN2E4MjQ2ODBiMjA3MTcyYzU1MTliYzYxNGE0OGZkYTdjZjE2N2VkYjhkZGY3OTk1NmMiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjRmYmQwMDkzMTRiYzI3MDg0MTY3MzRhMDJhZTVmZjM5YTFlNDhhMDUwYmU5MWY0M2IyZmFhOTIwMDJjNjJiZmMiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjZjMGIwM2NiMWEyNmM4OTEzYTViN2Y2ZDA3ZGU4NzA5NWIwMGNjYTZiOTFhOTFiZGYzN2ZkZDY0NzE0NmIzZGIifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_dd327c5280dd4b14b486cb604fde6e03",
+      "statement": "The extraction writer rebuilds selected plain text and digest records while preserving adapted copies and diffs; its check distinguishes source, text and record drift and reports orphaned files.",
+      "evidence": [
+        {
+          "resource": "repo://src/hydro_fetch/equivalence/extraction_store.py#L23-L29",
+          "version": "repo-lines-v1:sha256:93103c21d9cbd4161cae209eb3d52e7e5f68afab9ca556022d05886f80667a0f:eyJzZWxlY3RlZExpbmVDb3VudCI6NywiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiYjEyMGFkY2RiNjMzNTM3Mzc4YjYzMWEyMTYxNzcxZjljYzJhZGQ3ZGIxMjQ3MzZhN2E1YzU4Yjk5YThhNTYxMCIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiNGYwMjg3ZTExYmQ0ZThlMzJiZTU2MWM0NTgxODJhZWY3ZWE2NzVhOWE5ODI3MTAxNmE3ZjkwNjBmMTYxODlkZiIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiMmRiNGE4MTRlYjhlNDZkYmZlYzg0Y2FiNmVkNGI3ZDQ3NWQ5MGRlYTFiZGQyZDgxZjRhODA2YmI5YTg2N2M2MiIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiZWJhNDIwMzk4NTAzYzhmNTMwM2Y2ZDk5ODQ4YjQwYmQ5YjZmYjFjZjQzY2M0MTdkYjViYTNmNDBhY2UzYzFhYiJ9"
+        },
+        {
+          "resource": "repo://src/hydro_fetch/equivalence/extraction_store.py#L52-L132",
+          "version": "repo-lines-v1:sha256:061c12ceea89d0891722a9377ee4157112937d549cfddb3601be6fa9a16e722d:eyJzZWxlY3RlZExpbmVDb3VudCI6ODEsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImFlODgzODRlZWM0Mjg0ZTE4Y2EwMDc4NTJlNDg2Yjg0ODdjMTE3NmZiMmQ2NmMzOTg0ZDZlZGFlZWZlMjI4ZDciLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjU3MmVlZDM0ZjVjYWUxYTU2OTdjNDhjNDc3M2Q4OGQwNmY0OWUzNTQ3NmY5MjFlNjNjOTM1YzM4Y2NiMGU4MWQiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjhjYzRhN2QxY2M3OTZhYmEzZTQ2NzIzMzI3ZjUxN2U5ZjgxMTk4MmQyNTBmMDcwMjk4NmU0YjU3NjRhZDk1ODkiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImY4MzRhMzYxODVjNzljMmEwOGRiZDFjNzE2Mzc2NDIxMDI0OTdlNTMyYzVlOWNhNDE5NDIwYTJlNGU5YzA1YTcifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_25582056d2ae43fb903ac8fbdc71541f",
+      "statement": "The register and stored-text checks depend on a clean corpus record; the check runner marks dependents void when a prerequisite is not clean.",
+      "evidence": [
+        {
+          "resource": "repo://src/hydro_fetch/equivalence/corpus_record.py#L197-L209",
+          "version": "repo-lines-v1:sha256:33230e1a18f5fc451bcc2dc1800f9bd5e9f8b247d50be143df8d1ca16f24241c:eyJzZWxlY3RlZExpbmVDb3VudCI6MTMsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImFlODgzODRlZWM0Mjg0ZTE4Y2EwMDc4NTJlNDg2Yjg0ODdjMTE3NmZiMmQ2NmMzOTg0ZDZlZGFlZWZlMjI4ZDciLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjcwZTRmYjRkNDIzZWMzZTYwYTFkMDNkYjA4OGU1N2U4YjM1MjIxZDkxMzg0OTM2YTg4ZmQ5Mzg5NzllZDlkOTYiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjgzYmVkN2YxNTE4OGVkNTUwOGYyZDE4NWM3YTNlM2EwNTAwNTdiODUyMTgyNjUzNjA3Yjc2YmVkZmQzZDcwOTEiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjMyNGM3Y2EwMWExMzQ2ZDE1OTJiZTJhYTM4Yjg5ZWQ4MDg1NDEzMGZhOTdmYzc2MzZjMmUwNTYwZGEwMGI2ZjEifQ"
+        },
+        {
+          "resource": "repo://src/hydro_fetch/equivalence/extraction_store.py#L135-L135",
+          "version": "repo-lines-v1:sha256:2cefdb76579a764e14ccfc5141a0d13b3aeb5aec29a952616ec312b88b20e618:eyJzZWxlY3RlZExpbmVDb3VudCI6MSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiMmNlZmRiNzY1NzlhNzY0ZTE0Y2NmYzUxNDFhMGQxM2IzYWViNWFlYzI5YTk1MjYxNmVjMzEyYjg4YjIwZTYxOCIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiMmNlZmRiNzY1NzlhNzY0ZTE0Y2NmYzUxNDFhMGQxM2IzYWViNWFlYzI5YTk1MjYxNmVjMzEyYjg4YjIwZTYxOCIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiY2M2ZjU4Y2FkMWZlMjI1NjgyNWQ1ZGIzYTdlY2QxNzA4Mjg3NjNlMDQxNDQ3NThkODkxNGE0YWYyMWYzODA3MCIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjAsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiZTNiMGM0NDI5OGZjMWMxNDlhZmJmNGM4OTk2ZmI5MjQyN2FlNDFlNDY0OWI5MzRjYTQ5NTk5MWI3ODUyYjg1NSJ9"
+        },
+        {
+          "resource": "repo://src/hydro_fetch/equivalence/register_checks.py#L166-L166",
+          "version": "repo-lines-v1:sha256:d30ecfe8faffa543aca839470ba605f028bde3e4a71b36ce2282c35a2d0897ee:eyJzZWxlY3RlZExpbmVDb3VudCI6MSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiZDMwZWNmZThmYWZmYTU0M2FjYTgzOTQ3MGJhNjA1ZjAyOGJkZTNlNGE3MWIzNmNlMjI4MmMzNWEyZDA4OTdlZSIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiZDMwZWNmZThmYWZmYTU0M2FjYTgzOTQ3MGJhNjA1ZjAyOGJkZTNlNGE3MWIzNmNlMjI4MmMzNWEyZDA4OTdlZSIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiYWQ2NGM5NTZhNDkyZGVhOGRlZWI0NjNhM2Y4NTIwYTliZGEwMjY2MjkzMjZlMDE4ZTJkMGM0ZjZlNTE2YWQ1YSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiYzQxNTc3NmE5OWYxNDE1NjU5ZGUyNmViNGRiMjYxODYzZmExMjE5NjY2MGM5NTc4NTNhNjMxMzE5YmZkOWI4NiJ9"
+        }
+      ]
+    },
+    {
+      "id": "claim_b3e80d620e8f4c329a677507245bbc8f",
+      "statement": "Retrofit checks traverse static imports to identify comparison surfaces and detect legacy imports; the optional downstream scan reports NotMeasured when its configured directory is unavailable.",
+      "evidence": [
+        {
+          "resource": "repo://src/hydro_fetch/equivalence/retrofit_surface.py#L53-L117",
+          "version": "repo-lines-v1:sha256:38e2462d87e7d42fedead7facdc07af41045e251cb087d77647f63ec9928b0a1:eyJzZWxlY3RlZExpbmVDb3VudCI6NjUsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImQzODE0MDI2ODVhODA5ZjQxNzA5NzU3YjQ5NjJhZWYyNzQ3NzMwYTZjMzE3NmZhYmUxNmM1MWIzNDJiOGI5Y2EiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImFkZDI0NDU4MmI2ZmIwM2QyM2I4NDE1YWJlY2QzNDZiMGM5ZjQ2NmI2Zjc1MmIwNjgxODljZTdlOWEyZGMzNTAiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjQ4N2MwZGVlMzM5YzRhMGY4MjRhNGM2ZDk1ZGZmMTA0MjFkYTNiNDJmOGI4N2ViMzhhNWQ1ZTEzOGY5ZTc3ODQiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjowLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_9d8bcd24ea024ba995947be587d8f350",
+      "statement": "The promotable marker tags a function or class for potential extraction without changing its identity or moving its implementation.",
+      "evidence": [
+        {
+          "resource": "repo://src/hydro_fetch/markers.py#L14-L28",
+          "version": "repo-lines-v1:sha256:93091053f49b7cdfda042b4b2ce9f94d9904cd95107e75635b2bd9385f8a9c36:eyJzZWxlY3RlZExpbmVDb3VudCI6MTUsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImNjNjc4NjM0NDkxMjE2ZDJlMTYzMWIzNWE1ZmU2YTA0ZmJkZTYzMWZiZjY5ZDYwZTFiODJkNTUzMGYxMmZkZTQiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImMzYzI0ZTFkMGM0YzU0MjUwN2UzODUxZmU4MjVhOTNiYzUyODliYWFhYjczM2ExMTZlMzczZGI3OTExZmMwOTMiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjNhYzM5ODI5NGI0NzYzNmRhYzlmNTM1M2FiYTBmNzIyMGI5NzYxMDJiMmVkNzZlN2U5ZjRmZTBlMmJiMzFjZGUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6Ijg1OWM3MDZmZTNlYzA2ODIyMWVlMmM1NzMyNmM2NTkzN2I5NTU0ZjM2N2UxMDE0Y2IyZWJhMzJmYmMyOWE4ZjkifQ"
+        }
+      ]
+    }
+  ],
+  "verification": {
+    "by": "openwiki/0.9.0",
+    "at": "2026-12-26T05:45:29.862Z"
+  }
+}

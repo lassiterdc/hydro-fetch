@@ -1,22 +1,26 @@
 {
   "schemaVersion": 1,
-  "pageVersion": "sha256:42218b354cc7d30d1dcb0380e4d6ad989b8657b042e6a81d6c1af02e296f6239",
+  "pageVersion": "sha256:93040b79eb815bed1df57e21808ebac7cb2d4dec98aa80a9a241b12cfbe7d908",
   "claims": [
     {
       "id": "claim_641126bc20d444c4ae831d89dcb3d95f",
-      "statement": "The installed package exposes a version and greeting rather than the legacy hydrologic pipeline; hydrologic acquisition implementations are staged as legacy research code.",
+      "statement": "The top-level module exposes a version and greeting, but the installed package also includes product infrastructure; the scientific workflows described here remain staged as legacy research code, not a pipeline CLI.",
       "evidence": [
         {
           "resource": "repo://_old_code_to_refactor/from_multidriver_swg/README.md#L185-L191",
           "version": "repo-lines-v1:sha256:473f784bc326c0f7b39059636794e0219d9c184cfbf59692915692ee34ca9ad0:eyJzZWxlY3RlZExpbmVDb3VudCI6NywiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiNzAxMWQzMTVmNWY0ZmVjMDk3NTA1ODJjMmQzODk1MmM4ZWRmODZmYzM5YjkwY2JkMjEzNjA5MjE5NTQyM2YzNyIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiMWRjMThlYjM1ZDU4ZjA3MTM4NjliZDZjZjQ2MGZlZGY0NTJkMzE0Zjk2NDQ4ZTQ3MWM0YjVmZDgxYzU4MTEwNSIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiMjMzMjViNmJkOTBiYzkzODljZWIzNTUyN2VlY2ZiNjkxOGY0ZmMxZDA2MzRkZmVkOWJkZjE2OTdkOWE0ZWU5MyIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiMDAxZjJlYzE3NTkzYzEwNTRlYjQ2MzY3ZDg0NTNlZjI0YTE3M2NlOTZiNzExN2Q5MWY5YTY4ZDQ0ZmVmOGIwMSJ9"
         },
         {
-          "resource": "repo://pyproject.toml#L1-L27",
-          "version": "repo-lines-v1:sha256:e413da39bef4f1aa56da5a9256135f4dfc2521e8de9aeee836a5dd209af466df:eyJzZWxlY3RlZExpbmVDb3VudCI6MjcsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjA0NTY5OTQ2YWM5YmJlN2NiMmNkZWMzZjhiZWNmMzQzNzUwYzU4YjliMzIxZWMyMTk1YmZiYWFiMmFhOGM0YmEiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImY5NDE2ZTA5Zjc4YmEzMTZjMDMyNTY4MjEzYjg1NWVlNzU2ZTQxNTY1ZDkxOGYwOTUxOWM4MWZkNjIwZjQwNjAiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjowLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImJiODUwZDA5MWFlODI4MTg0YWQ0YjAyYTliNjdkN2M1NGI0OGE4ZGI3ZTE1OWFhNzA1ZDk3YmMyMzA2MGFkNTQifQ"
+          "resource": "repo://pyproject.toml#L5-L40",
+          "version": "repo-lines-v1:sha256:cec03c969910a9494ea44f9da5c253787a4dbce7ef6b04cb4007778d255e841c:eyJzZWxlY3RlZExpbmVDb3VudCI6MzYsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjcwMmE4MWMzODM2ZWRlZjJkMGJhMTFkMjM1M2ZiNmRhYmM3NzcxNTBhN2NhODNlYTBkOWU5YTcwMzEzZmVhYmIiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImY5NDE2ZTA5Zjc4YmEzMTZjMDMyNTY4MjEzYjg1NWVlNzU2ZTQxNTY1ZDkxOGYwOTUxOWM4MWZkNjIwZjQwNjAiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjNlZjI0YjU0YWE4MTU4YTM2MWJmNjVjMDA4ZGQ2MThmNzc1MjFhODNhNGJlZTU2OWFmMGU1YjkwODE2OGM2MjUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImJiODUwZDA5MWFlODI4MTg0YWQ0YjAyYTliNjdkN2M1NGI0OGE4ZGI3ZTE1OWFhNzA1ZDk3YmMyMzA2MGFkNTQifQ"
         },
         {
           "resource": "repo://src/hydro_fetch/__init__.py#L1-L15",
           "version": "repo-lines-v1:sha256:84b7faabb00078db9321ca4d81820634366afd2aff6f442a9b403e569380138b:eyJzZWxlY3RlZExpbmVDb3VudCI6MTUsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjA3MjEyMTgwMWNlNDI5YTg1ZGY4MTc0MGJhZjdmNDNlNTdlZWFmNGQyODJhZTE0Y2I0YmNkZmZkZDE4NWRhMzkiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjA4MDc2NGFhYjU3OGI5ZDc3MTVjM2JlOTNiNGVkYzUxZWY1YmEwMTYwMGVhZTE1ZmY5ZjRjMjAwMmUwYTU5ZmUiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjowLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjowLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUifQ"
+        },
+        {
+          "resource": "repo://src/hydro_fetch/product/__init__.py#L1-L1",
+          "version": "repo-lines-v1:sha256:8f4b921b89da294503414b8c140e3346c26dfd7821d66a5c034c7892a1f2f944:eyJzZWxlY3RlZExpbmVDb3VudCI6MSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiOGY0YjkyMWI4OWRhMjk0NTAzNDE0YjhjMTQwZTMzNDZjMjZkZmQ3ODIxZDY2YTVjMDM0Yzc4OTJhMWYyZjk0NCIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiOGY0YjkyMWI4OWRhMjk0NTAzNDE0YjhjMTQwZTMzNDZjMjZkZmQ3ODIxZDY2YTVjMDM0Yzc4OTJhMWYyZjk0NCIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjAsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiZTNiMGM0NDI5OGZjMWMxNDlhZmJmNGM4OTk2ZmI5MjQyN2FlNDFlNDY0OWI5MzRjYTQ5NTk5MWI3ODUyYjg1NSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjAsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiZTNiMGM0NDI5OGZjMWMxNDlhZmJmNGM4OTk2ZmI5MjQyN2FlNDFlNDY0OWI5MzRjYTQ5NTk5MWI3ODUyYjg1NSJ9"
         }
       ]
     },
@@ -107,10 +111,34 @@
           "version": "repo-lines-v1:sha256:8bde9e270084d1c21fc6594e34df9d889c8d959d0252dbe1ca7476849d5d704b:eyJzZWxlY3RlZExpbmVDb3VudCI6MTEsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjA1ZDY0NjI1ZDE3N2Y0OTQ2NGY5OGJhZjdkMmJiMDE4Y2ZmNGU3ZDViMWQ2Y2JhM2Q3Yzc5ZTdlYzc1ZDEwOTEiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQ0NzhjNzQ2OGM4YTA1ZjY3NmUzOWJiYzBiZDYzYmNiMzYyZjI1OTIyNzM0OTZhNTUwY2VjZWMwYzljOTlkNWYiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjQxNGNkZDViYWFlZTY0MDE0MzJiMzhkZjA2MTBjNGI0YWI3NzBiYjE3NGJkNDgzNzE5NDA4ZjYzMjdkZjVjY2UiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjRhZTZmNDQyOTI0Y2VlMDIxZTlmMTMyZWIyYTlmYjJiNTg2MDI0OGE4NWZiNmJiZjFjYTdiMjg1MzkzOGMyZTcifQ"
         }
       ]
+    },
+    {
+      "id": "claim_6e539cab3832419083d1c5551c4c9ba5",
+      "statement": "The product writer validates and writes artifacts with provenance sidecars from explicit artifact, origin, run context and parent record inputs rather than reading configuration or logs.",
+      "evidence": [
+        {
+          "resource": "repo://src/hydro_fetch/product/emit.py#L1-L7",
+          "version": "repo-lines-v1:sha256:8a77df3aafb1e496b79ec72d3743784841ba26c50d580af8315626263b559b6e:eyJzZWxlY3RlZExpbmVDb3VudCI6NywiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiZDYxNDkyN2Y2ZWM3ZjY2NWJmM2YwNjg0NjI2NTMxNDlmNWQyNjhjMWM4MDZmMjJlYmY2MDc2NjEwNTVlZDU1MyIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiYTMwM2VjZGQ0YTRkMTBmMTljNzNmZDQyZmQxMjQzN2ZkMzM1NGE4MjY4MTYwNWRhNTI1NWE5N2EzOTA2OGRiYiIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjAsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiZTNiMGM0NDI5OGZjMWMxNDlhZmJmNGM4OTk2ZmI5MjQyN2FlNDFlNDY0OWI5MzRjYTQ5NTk5MWI3ODUyYjg1NSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiNTViNmU4NzA2YjQzMDQ3ZjJhNmRiNjdmMTMyNjM4NTk1NjA0ZTY3ZjM2OTY2ODc2Y2UwMTU4ZjAwNTNlNmJkMSJ9"
+        }
+      ]
+    },
+    {
+      "id": "claim_019fed0a3440483f9448c1156ada508d",
+      "statement": "The equivalence tooling records legacy items as source line ranges in a manifest to support migration and verification.",
+      "evidence": [
+        {
+          "resource": "repo://src/hydro_fetch/equivalence/corpus_record.py#L1-L4",
+          "version": "repo-lines-v1:sha256:2ba5dbf0d15607334ee525c43cd0d41f9f99b237da2328d46bdee16b80364870:eyJzZWxlY3RlZExpbmVDb3VudCI6NCwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiNDUxM2QwNTA3MmIxZjMwNDZiOGY2NmFmOTI3MjZkOWU2M2ExOTk2NGM3ZjE4OWJhZmI4NWMxMmYzY2E1MWRlZCIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiYTMwM2VjZGQ0YTRkMTBmMTljNzNmZDQyZmQxMjQzN2ZkMzM1NGE4MjY4MTYwNWRhNTI1NWE5N2EzOTA2OGRiYiIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjAsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiZTNiMGM0NDI5OGZjMWMxNDlhZmJmNGM4OTk2ZmI5MjQyN2FlNDFlNDY0OWI5MzRjYTQ5NTk5MWI3ODUyYjg1NSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiNTViNmU4NzA2YjQzMDQ3ZjJhNmRiNjdmMTMyNjM4NTk1NjA0ZTY3ZjM2OTY2ODc2Y2UwMTU4ZjAwNTNlNmJkMSJ9"
+        },
+        {
+          "resource": "repo://src/hydro_fetch/equivalence/corpus_record.py#L17-L40",
+          "version": "repo-lines-v1:sha256:0b0a6d5b61ddcbfb7b41ce0f68971b6206812f253f096b168526159088345ef5:eyJzZWxlY3RlZExpbmVDb3VudCI6MjQsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjlhMGYwMTkxMTk2MzFhMWI3M2Y0OTZmODZjMGViMjlkMzg1NTExMjA5NmJkZGEwMjU1N2FmZDk1NGI4YzEyN2EiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjU2MDEwNzUxYmRiM2NjYjAwNTg0ZGMwMDllZTBmZTExYTIxNjQ5Y2M3ODYzODJmN2NiNTNiNGVmZTFkYjMxYTkiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImJjNjVkOWRkNzk0Mjk5NDI2NDdkMWM2MDFkNzMwOTlkZTA3NzI2YTIzOTNlYWM3NjcxNTBiYzRlYTQxZTRiMGQiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6Ijk4ZWE4MDg0ZDI4ZTE0NDVhZmUwZWVmNWIxNGQ3NDJmNzQ2ZTQ0YTY5NTc1NGUwYmVkMmUyNWRlNTE5MTkxY2YifQ"
+        }
+      ]
     }
   ],
   "verification": {
     "by": "openwiki/0.9.0",
-    "at": "2026-11-20T07:39:11.002Z"
+    "at": "2026-12-26T05:45:29.862Z"
   }
 }

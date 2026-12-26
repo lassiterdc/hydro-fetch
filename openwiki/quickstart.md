@@ -1,11 +1,11 @@
 ---
 type: guide
 title: Quickstart and task routing
-description: Install and import the implemented Hydro Fetch package, distinguish it from legacy hydrologic scripts, and find dataset, integration, and operational documentation.
-tags: [quickstart, installation, navigation, legacy]
+description: Install Hydro Fetch, find the product and equivalence tooling, and distinguish those APIs from the legacy hydrologic workflows.
+tags: [quickstart, installation, navigation, products, legacy]
 verified:
   - by: openwiki/0.9.0
-    at: 2026-11-20T07:39:11.002Z
+    at: 2026-12-26T05:45:29.862Z
 sources:
   - id: openwiki-source-e66fd2a8108f9006728c7231
     resource: repo://_old_code_to_refactor/hpc/__directories.sh
@@ -29,14 +29,18 @@ sources:
     resource: repo://README.md
   - id: openwiki-source-8afb032ee298bf179ecece39
     resource: repo://src/hydro_fetch/__init__.py
-generated: { by: "omp", at: "2026-11-20T07:39:11.002Z" }
+  - id: openwiki-source-5d4b309b850b64f5d71bec1a
+    resource: repo://src/hydro_fetch/equivalence/__init__.py
+  - id: openwiki-source-2e674159b17d0309113e2e99
+    resource: repo://src/hydro_fetch/product/emit.py
+generated: { by: "omp", at: "2026-12-26T05:45:29.862Z" }
 ---
 
 # Quickstart and task routing
 
 ## What works as a package today
 
-The installable source package exposes `hydro_fetch.hello(name)` and `hydro_fetch.__version__`, currently `0.1.0`. Its source directory contains only `__init__.py`; `pyproject.toml` declares no CLI entrypoint. There is no implemented package-level MRMS, AORC, water-level, or orchestration API. The project's hydrologic description is broader than this public implementation.
+The top-level `hydro_fetch` module exposes `hello(name)` and `__version__` (`0.1.0`). The installable package also contains `hydro_fetch.product` for artifact identity, validation, emission, and provenance, and `hydro_fetch.equivalence` for recording and comparing legacy behavior. The project declares no CLI entrypoint; these tools do not provide an end-to-end MRMS, AORC, or water-level pipeline.
 
 The hydrologic processing corpus lives under `_old_code_to_refactor/`. Those research scripts require external datasets, project-specific geographic inputs, adapted filesystem paths, and sometimes cluster modules and scheduler allocations. Installing the package does not make them portable or automatically runnable.
 
@@ -59,11 +63,11 @@ print(hydro_fetch.hello("world"))  # Hello, world!
 print(hydro_fetch.__version__)     # 0.1.0
 ```
 
-These examples exercise only the implemented import/greeting surface; they do not fetch data. The README also advertises `pip install hydro-fetch`, but a source checkout and a published artifact are not interchangeable evidence of current behavior. No installation or external download was executed while generating this page.
+These examples exercise the top-level import and greeting; they do not fetch data. The README also advertises `pip install hydro-fetch`, but a source checkout and a published artifact are not interchangeable evidence of current behavior.
 
 ## Scientific environment versus implementation
 
-`environment.yaml` creates the `hydro_fetch` environment with Python 3.11, scientific/geospatial libraries, GRIB/NetCDF/Zarr support, S3 access, development tools, Snakemake, Typer, and a SLURM executor plugin; its pip section installs the checkout editable. It can be created with:
+`environment.yaml` creates the `hydro_fetch` environment with Python 3.11, scientific/geospatial libraries, GRIB/NetCDF/Zarr support, S3 access, development tools, Snakemake, Typer, and a SLURM executor plugin. It installs the checkout editable with the `[test]` extra:
 
 ```bash
 conda env create -f environment.yaml
@@ -77,6 +81,10 @@ Those dependencies do not establish a working workflow or CLI. The legacy HPC wr
 | Task | Start here |
 | --- | --- |
 | Understand package versus research-code ownership and downstream consumers | [System scope and data flow](architecture/scope-and-data-flow.md) |
+| Write a retrieved or derived artifact with identity and provenance | [Artifact identity, emission, and provenance](products/artifact-identity-and-provenance.md) |
+| Register a dataset or method, extend the profile, or declare reuse rules | [Product profile, method options, and reuse declarations](products/profile-and-method-options.md) |
+| Locate frozen legacy ranges, stored text, or migration rulings | [Legacy corpus records](development/legacy-corpus-records.md) |
+| Compare replacement behavior with legacy behavior or interpret a failure | [Legacy equivalence tests](development/equivalence-testing.md) |
 | Acquire historical/operational MRMS or full-tree versus AOI-clipped AORC | [Precipitation acquisition](workflows/precipitation-acquisition.md) |
 | Turn daily MRMS GRIB inputs into standardized daily Zarr stores | [Building daily MRMS products](workflows/mrms-daily-preprocessing.md) |
 | Normalize cadence, align reference data, apply correction and fill missing rainfall | [Temporal normalization and reference-based correction](workflows/temporal-normalization-and-bias-correction.md) |

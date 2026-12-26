@@ -1,11 +1,11 @@
 ---
 type: architecture
 title: System scope and hydrologic data flow
-description: Distinguishes the small published package from the legacy precipitation and coastal-water-level workflows and their downstream SWMM and weather-generation consumers.
+description: Distinguishes legacy hydrologic workflows and their downstream consumers from the installable product and migration infrastructure.
 tags: [architecture, hydrology, legacy, data-flow]
 verified:
   - by: openwiki/0.9.0
-    at: 2026-11-20T07:39:11.002Z
+    at: 2026-12-26T05:45:29.862Z
 sources:
   - id: openwiki-source-be2bb014ab8f008d5bce1a23
     resource: repo://_old_code_to_refactor/from_multidriver_swg/_a_dwnld_and_process_water-level-data.py
@@ -25,14 +25,24 @@ sources:
     resource: repo://pyproject.toml
   - id: openwiki-source-8afb032ee298bf179ecece39
     resource: repo://src/hydro_fetch/__init__.py
-generated: { by: "omp", at: "2026-11-20T07:39:11.002Z" }
+  - id: openwiki-source-58817e6c0ff9c86c20715d10
+    resource: repo://src/hydro_fetch/equivalence/corpus_record.py
+  - id: openwiki-source-f01f5fad616bf50d7302413d
+    resource: repo://src/hydro_fetch/product/__init__.py
+  - id: openwiki-source-2e674159b17d0309113e2e99
+    resource: repo://src/hydro_fetch/product/emit.py
+generated: { by: "omp", at: "2026-12-26T05:45:29.862Z" }
 ---
 
 # System scope and hydrologic data flow
 
-## Two implementation surfaces
+## Legacy workflows and installable infrastructure
 
-The installable `hydro-fetch` package is not the hydrologic pipeline: `src/hydro_fetch/__init__.py` exposes a version and greeting function. The executable scientific work lives under `_old_code_to_refactor/`, including cluster scripts and scripts absorbed from `multidriver-swg`. Packaging metadata describes hydrologic retrieval but does not expose a pipeline CLI. Treat the legacy files as research implementations to inspect and configure, not as a supported package API.
+The top-level `hydro_fetch` module exposes a version and greeting. The installable package also contains product infrastructure, but does not expose a pipeline CLI. Executable acquisition and preprocessing workflows described below live under `_old_code_to_refactor/`, including cluster scripts and scripts absorbed from `multidriver-swg`. Treat them as research implementations to inspect and configure, not as a supported package API.
+
+The product writer `hydro_fetch.product.emit` validates and writes an artifact with a provenance sidecar using explicit inputs: artifact, origin, run context and parent records. It does not read configuration or logs. The legacy flows below do not write through this API.
+
+The equivalence tooling records the legacy corpus as source line ranges in a manifest. This is migration and verification infrastructure, not a runtime stage in precipitation or water-level processing.
 
 ## Producer and consumer boundaries
 
@@ -85,3 +95,5 @@ The gage-area extractor overwrites its rainfall and QAQC Zarr outputs; the AORC 
 - [Temporal normalization and bias correction](../workflows/temporal-normalization-and-bias-correction.md): upstream MRMS processing.
 - [Watershed and SWMM rainfall](../integrations/watershed-and-swmm-rainfall.md): spatial mapping and consumer formats.
 - [Coastal water levels](../workflows/coastal-water-levels.md): CO-OPS products and characterization.
+- [Legacy corpus records](../development/legacy-corpus-records.md): source ranges and migration evidence.
+- [Artifact identity and provenance](../products/artifact-identity-and-provenance.md): product writer and records.

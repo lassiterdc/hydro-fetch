@@ -1,10 +1,10 @@
 {
   "schemaVersion": 1,
-  "pageVersion": "sha256:2a4d3ffe88b2e7085614db5dfacea2a2528912c7d30cf0fd18043f4e2b7bb1f9",
+  "pageVersion": "sha256:a5308f87c34f99e6fe2d5f4a3e8b61a3a628dd49ad8bb83fd59d954955496ab1",
   "claims": [
     {
       "id": "claim_d25d5bcdd19f454bba3dd9219104917f",
-      "statement": "Current hydro_fetch uses Python 3.11 with scientific dependencies and editable installation, unlike historical analysis Python 3.8.13 and processing Python 3.10.5 exports; the wrapper instead assumes modules and a Python 3.11 search path.",
+      "statement": "The current hydro_fetch Conda environment uses Python 3.11 and installs the package editable with its pytest, rocrate and pyld test extra; historical analysis and processing exports pin Python 3.8.13 and 3.10.5 respectively, while the legacy wrapper loads cluster modules and names a Python 3.11 search path.",
       "evidence": [
         {
           "resource": "repo://_old_code_to_refactor/hpc/__env-mrms_analysis.yml#L136-L136",
@@ -20,7 +20,11 @@
         },
         {
           "resource": "repo://environment.yaml#L7-L56",
-          "version": "repo-lines-v1:sha256:aab0f240de442f7f822d234495390a96ba63b403a04e00a390ef2cfec4c674b3:eyJzZWxlY3RlZExpbmVDb3VudCI6NTAsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjUyYjk1N2ZkOGJlOWQ3NjBhYWJlODVmNTgzZWJjMDUwYTc4NjIzY2FkOWU0OTJhYjVjOWIwMjYyNTM2NWUyMjciLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6Ijg4MDA1MzQyMDMyNzE2NWYzMzEwNmYwNWJkMWI5ZDM4MzQzOTRhMGVmYWIyODk5OTZiYzcwMjJhZWQzOTU3MTQiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjZkZjA2ZTliODA3YTUzMGVmYTljNzE4NGFlYzQ1YWE3MjI5NDk2MWRkZDZiMWUwOWJmZjgxYThlYmY2ZDhjZTUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjowLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUifQ"
+          "version": "repo-lines-v1:sha256:79214d131ae3808deeaffda872397b11e6e12881310d8f5dfd53309ce6d7faa7:eyJzZWxlY3RlZExpbmVDb3VudCI6NTAsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjUyYjk1N2ZkOGJlOWQ3NjBhYWJlODVmNTgzZWJjMDUwYTc4NjIzY2FkOWU0OTJhYjVjOWIwMjYyNTM2NWUyMjciLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6Ijg4MDA1MzQyMDMyNzE2NWYzMzEwNmYwNWJkMWI5ZDM4MzQzOTRhMGVmYWIyODk5OTZiYzcwMjJhZWQzOTU3MTQiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjZkZjA2ZTliODA3YTUzMGVmYTljNzE4NGFlYzQ1YWE3MjI5NDk2MWRkZDZiMWUwOWJmZjgxYThlYmY2ZDhjZTUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjowLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUifQ"
+        },
+        {
+          "resource": "repo://pyproject.toml#L36-L40",
+          "version": "repo-lines-v1:sha256:73210ceef866cfe8db833abeb93b52c72e24780fa05749caf81d74a2f3a7475e:eyJzZWxlY3RlZExpbmVDb3VudCI6NSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiZGJhMjg3NjExZTAwYWQyNDVjNGJkNDQ2MjI5ZDc4ZjMwMmViYTBhY2U5NWU3YzY2YzU0YTQzMjFjZTg2MzZhYSIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiZjk0MTZlMDlmNzhiYTMxNmMwMzI1NjgyMTNiODU1ZWU3NTZlNDE1NjVkOTE4ZjA5NTE5YzgxZmQ2MjBmNDA2MCIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiMTUxYTdmZTA4Yjk4MmZjNmI0NzUyMDc4NzM2Nzc5ZWNlZWM0NWIxNTcwMWJhZDU0OGUwZTdmZjQxMmNkMGU0ZiIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiYmI4NTBkMDkxYWU4MjgxODRhZDRiMDJhOWI2N2Q3YzU0YjQ4YThkYjdlMTU5YWE3MDVkOTdiYzIzMDYwYWQ1NCJ9"
         }
       ]
     },
@@ -117,6 +121,6 @@
   ],
   "verification": {
     "by": "openwiki/0.9.0",
-    "at": "2026-11-20T07:39:11.002Z"
+    "at": "2026-12-26T05:45:29.862Z"
   }
 }
