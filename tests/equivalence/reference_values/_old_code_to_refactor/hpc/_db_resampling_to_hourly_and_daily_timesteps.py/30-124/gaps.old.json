@@ -1,0 +1,18 @@
+{
+  "archive": "npz-bytes:1:d9209e1bf6997c8f92a6c7d2f1238cffd35d88f4ee4af18319121e4e0cd731da",
+  "digests": {
+    "case": "4bd884f167effe833fa5db769671e0e337f676b35b1f32c47c6408a7ab08a375",
+    "environment": "8903ba53172b92073369af4339cb5921c4442377798341aa0fc6edff0ca5bc0c",
+    "picker": "2755dcdafc042761194ca73e4b229705d8fb38c1118b46ac17abe3cad061616a",
+    "prepare": "d97bdb461013f8210a61f3b416a1ef2fb437a2514b2ed9e9cc5be6c53796b989",
+    "texts": "d04930604e686bc858b58d92c8b6a9e85bdb8aa58071b7e375f825520c279940"
+  },
+  "error": null,
+  "identity": {
+    "lock_digest": "921277680fdc4e57c9e36679fd331bc519a4665147fb9ec0cb4c0c86a73c8dd4",
+    "machine": "x86_64",
+    "python_version": "3.11.15",
+    "settings_digest": "206f7066111a41b74449ed8c13ae2b873900fc491ceb7d07ae347f30863859f2"
+  },
+  "source": "_old_code_to_refactor/hpc/_db_resampling_to_hourly_and_daily_timesteps.py:30-124"
+}

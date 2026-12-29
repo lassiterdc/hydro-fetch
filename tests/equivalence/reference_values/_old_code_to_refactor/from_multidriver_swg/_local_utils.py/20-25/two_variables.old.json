@@ -1,0 +1,18 @@
+{
+  "archive": "npz-bytes:1:590efa822126a69f9c4b4a595df6f459b31d2c70cd2111cdb021b329e2924e27",
+  "digests": {
+    "case": "1f1cc5a7ffdbb0cbfbb9481a8e96618759d51276cd40c01216e3049d4ec1b8de",
+    "environment": "8903ba53172b92073369af4339cb5921c4442377798341aa0fc6edff0ca5bc0c",
+    "picker": "d0cf9dcd6364eb1df826e9b01226c5aa495c6b8f5ba78b0593d64c30be63c41c",
+    "prepare": "32a6182f24e3a81f00f8ee4290629565276a03ef9d80bd90dbad9299403ec303",
+    "texts": "1ff49d8765310361e5b1e45f221f4a6a45d4480f936729c3f8030e2320e700fc"
+  },
+  "error": null,
+  "identity": {
+    "lock_digest": "921277680fdc4e57c9e36679fd331bc519a4665147fb9ec0cb4c0c86a73c8dd4",
+    "machine": "x86_64",
+    "python_version": "3.11.15",
+    "settings_digest": "206f7066111a41b74449ed8c13ae2b873900fc491ceb7d07ae347f30863859f2"
+  },
+  "source": "_old_code_to_refactor/from_multidriver_swg/_local_utils.py:20-25"
+}

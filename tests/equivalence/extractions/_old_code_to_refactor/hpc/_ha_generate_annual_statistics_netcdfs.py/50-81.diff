@@ -1,0 +1,16 @@
+--- stored
++++ adapted
+@@ -1,10 +1,10 @@
+ #%% resample to year
+ # https://pandas.pydata.org/pandas-docs/stable/user_guide/timeseries.html#time-date-components
+-ds_yearly = ds_allyrs.resample(time='Y').mean(skipna=True) 
++ds_yearly = ds_allyrs.resample(time='YE').mean(skipna=True) 
+ 
+-dtime = pd.DatetimeIndex(ds_yearly.time.values, freq='Y').year
++dtime = pd.DatetimeIndex(ds_yearly.time.values, freq='YE').year
+ 
+-ds_yearly['time'] = dtime
++ds_yearly['time'] = dtime.astype("int64")
+ 
+ ds_yearly.rainrate.attrs["long_name"] = "Average Yearly Precipitation"
+ ds_yearly.rainrate.attrs["short_name"] = "avg_yearly_precip"

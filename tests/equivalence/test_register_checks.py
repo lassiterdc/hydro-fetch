@@ -89,3 +89,37 @@ def test_a_byte_order_mark_does_not_hide_strings(root):
     write(root, {FILE: f'legacy_file = "{A}"\n'})
     assert not any("commented-out" in line for line in rc.check(root).findings)
     assert not any("commented-out" in line for line in rc.check(root).findings)
+
+
+def test_same_as_must_name_a_scope_in_row_and_only_sits_on_a_discard_row(tmp_path):
+    b = f"{LEGACY}/b.py"
+    kept = f"{b}:1-1"
+    root = make_repo(tmp_path, {A: "x = 1\n# y = f(x)\n", b: "z = 2\n"})
+    kept_row = (
+        f'legacy_file = "{b}"\n[[item]]\nlines = [1, 1]\n'
+        f'digest = "{label(RULE, cut_range(root, b, 1, 1))}"\n'
+        'verdict = "scope-in"\nreason = "keeps"\nobvious = "it is a value"\n'
+    )
+    write(
+        root,
+        {
+            "tests/equivalence/register/systems.toml": '[[system]]\nname = "reduction"\n',
+            f"tests/equivalence/register/{b}.toml": kept_row,
+        },
+    )
+
+    def findings(**changes):
+        write(root, {FILE: f'legacy_file = "{A}"\n' + _row(root, **changes)})
+        result = rc.check(root, only=f"{LEGACY}/a.py")
+        return " | ".join(result.findings) if isinstance(result, cr.Findings) else "clean"
+
+    copy = {"verdict": '"discard"', "reason": '"identical"', "same_as": f'"{kept}"'}
+    assert findings(**copy) == "clean"
+    assert "only for a discard row" in findings(verdict='"scope-in"', same_as=f'"{kept}"')
+    assert "same_as is empty" in findings(**{**copy, "same_as": '""'})
+    assert "names no register row" in findings(**{**copy, "same_as": '"nowhere:1-1"'})
+    write(
+        root,
+        {f"tests/equivalence/register/{b}.toml": kept_row.replace('verdict = "scope-in"', 'verdict = "discard"')},
+    )
+    assert "is not scope-in" in findings(**copy)

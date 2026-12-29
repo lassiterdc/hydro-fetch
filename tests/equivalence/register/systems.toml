@@ -1,63 +1,79 @@
 [[system]]
 name = "acquisition"
 sentence = "Getting source data."
+complete = false
 
 [[system]]
 name = "normalization"
 sentence = "Bringing source data to the canonical form."
+complete = false
 
 [[system]]
 name = "resampling"
 sentence = "Changing the time step or grid."
+complete = false
 
 [[system]]
 name = "correction"
 sentence = "Correcting one product by another."
+complete = false
 
 [[system]]
 name = "reduction"
 sentence = "Reducing gridded data to areas or points."
+complete = false
 
 [[system]]
 name = "query"
 sentence = "Finding what a store holds."
+complete = false
 
 [[system]]
 name = "product"
 sentence = "Product identity, containers and records."
+complete = false
 
 [[system]]
 name = "orchestration"
 sentence = "Running the processing steps."
+complete = false
 
 [[system]]
 name = "delivery"
 sentence = "Handing products to their users."
+complete = false
 
 [[system]]
 name = "estate"
 sentence = "Projects, locations and external data."
+complete = true
 
 [[system]]
 name = "equivalence"
 sentence = "Showing the new code computes what the old code did."
+complete = false
 
 [[system]]
 name = "approach-comparison"
 sentence = "Comparing alternative methods."
+complete = false
 
 [[system]]
 name = "fitness"
 sentence = "Judging whether a product is fit for a use."
+complete = false
 
 [[system]]
 name = "documentation-and-examples"
 sentence = "Documentation and worked examples."
+complete = false
 
 [[system]]
 name = "packaging-and-release"
 sentence = "Packaging, environments and releases."
+complete = false
 
 [[system]]
 name = "test-result-legibility"
 sentence = "Making test outcomes readable."
+complete = false

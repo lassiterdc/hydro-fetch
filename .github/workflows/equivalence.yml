@@ -16,3 +16,28 @@ jobs:
       - run: python -m pytest tests/equivalence -q
         env:
           PYTHONPATH: src
+
+  corpus:
+    name: Equivalence corpus
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.13"
+      - run: python -m pip install uv
+      - name: Run the corpus in the locked environment
+        run: PYTHONPATH=src python -m hydro_fetch.equivalence.environment run -- -m pytest tests/equivalence/corpus -q
+
+  release-check:
+    name: Equivalence release check
+    if: github.event_name == 'push' && github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.13"
+      - run: python -m pip install uv
+      - name: Run the release check
+        run: PYTHONPATH=src python -m hydro_fetch.equivalence.environment run -- -m hydro_fetch.equivalence.release_check

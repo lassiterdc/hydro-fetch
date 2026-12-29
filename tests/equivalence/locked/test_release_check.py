@@ -1,0 +1,483 @@
+"""Tests of the release check (DR-17): inventory, evidence, planning fields and tagged checks."""
+
+from __future__ import annotations
+
+import os
+import platform
+from pathlib import Path
+from typing import Any
+
+import pytest
+import yaml
+
+from hydro_fetch.equivalence import corpus_record as cr
+from hydro_fetch.equivalence import environment as env
+from hydro_fetch.equivalence import extraction_store as es
+from hydro_fetch.equivalence import lift_runner as lr
+from hydro_fetch.equivalence import red_on_arrival as red
+from hydro_fetch.equivalence import reference_values as rv
+from hydro_fetch.equivalence import register
+from hydro_fetch.equivalence import release_check as rc
+from hydro_fetch.equivalence.range_cutter import RULE, cut_range, label
+
+from .._support import LEGACY, make_repo, write
+
+ROOT = Path(__file__).resolve().parents[3]
+SOURCE = "y = x + 1\n"
+ADAPTED = "y = x + 1\nz = x + 2\n"
+FAILED = 'raise RuntimeError("old fails")\n'
+A = f"{LEGACY}/fitness_item.py"
+B = f"{LEGACY}/normalization_item.py"
+
+
+def _lock_text(python: str) -> str:
+    return f"# python: {python}\n# machine: {platform.machine()}\nnumpy==2.0.0\n"
+
+
+def _fake_environment(tmp_path: Path, monkeypatch: pytest.MonkeyPatch) -> None:
+    folder = tmp_path / "environment"
+    folder.mkdir(exist_ok=True)
+    test_lock = folder / "lock.txt"
+    old_lock = folder / "old-lock.txt"
+    test_lock.write_text(_lock_text(platform.python_version()), encoding="utf-8")
+    old_lock.write_text(_lock_text(platform.python_version()), encoding="utf-8")
+    settings = folder / "settings.toml"
+    settings.write_text(env.SETTINGS_PATH.read_text(encoding="utf-8"), encoding="utf-8")
+    monkeypatch.setattr(env, "LOCK_PATHS", {"test": test_lock, "old": old_lock})
+    monkeypatch.setattr(env, "SETTINGS_PATH", settings)
+    monkeypatch.setattr(env, "compare", lambda *args, **kwargs: [])
+    monkeypatch.setenv(env.ENVIRONMENT_VARIABLE, "test")
+
+
+def _systems(complete: dict[str, bool]) -> str:
+    blocks = []
+    for name, value in complete.items():
+        flag = "true" if value else "false"
+        blocks.append(f'[[system]]\nname = "{name}"\nsentence = "For the test."\ncomplete = {flag}\n')
+    return "\n".join(blocks)
+
+
+def _row(system: str, key: str) -> str:
+    path, _, span = key.rpartition(":")
+    first, last = (int(part) for part in span.split("-"))
+    return (
+        f'legacy_file = "{path}"\n\n'
+        "[[item]]\n"
+        f"lines = [{first}, {last}]\n"
+        'digest = "digest"\n'
+        'verdict = "scope-in"\n'
+        'reason = "adds"\n'
+        f'system = "{system}"\n'
+        'gate = {date = "2026-01-01", quote = "agreed"}\n'
+    )
+
+
+def _module_text(
+    key: str,
+    path: str,
+    first: int,
+    last: int,
+    digest: str,
+    *,
+    adapted: bool,
+    cases: tuple[str, ...],
+    case_arg: str | None,
+) -> str:
+    definitions = ", ".join(f'"{name}": Case(values=values, build=build)' for name in cases)
+    chosen = "" if case_arg is None else f"    case={case_arg!r},\n"
+    return "\n".join(
+        [
+            "from hydro_fetch.equivalence.capability_census import RejectedArms",
+            "from hydro_fetch.equivalence.decorator import Evidence, equivalence",
+            "from hydro_fetch.equivalence.lift_runner import Case, lift",
+            "",
+            "",
+            "def values():",
+            '    return {"x": 1.0}',
+            "",
+            "",
+            "def build(values, folder):",
+            '    return {"x": values["x"]}',
+            "",
+            "",
+            f'@lift("{key}", adapted={adapted!r}, cases={{{definitions}}})',
+            "def prepare(loaded):",
+            '    return {"x": loaded["x"]}, {}',
+            "",
+            "",
+            "def picker(namespace):",
+            '    outputs = {"y": float(namespace["y"])}',
+            '    if "z" in namespace:',
+            '        outputs["z"] = float(namespace["z"])',
+            "    return outputs",
+            "",
+            "",
+            "test_item = equivalence(",
+            f'    Evidence(path="{path}", start_line={first}, end_line={last}, segment_digest="{digest}",',
+            '             extraction_method="lifted", operation_class="elementwise",',
+            '             rejected_arms=RejectedArms("add"),',
+            "             reference_value=None, known_limits=()),",
+            "    declaration=prepare,",
+            '    new=lambda inputs: {"y": float(inputs["x"]) + 1.0},',
+            f"{chosen})(picker)",
+            "",
+        ]
+    )
+
+
+def _repository(
+    tmp_path: Path,
+    monkeypatch: pytest.MonkeyPatch,
+    complete: dict[str, bool],
+    items: list[dict[str, Any]],
+) -> tuple[Path, dict[str, str]]:
+    _fake_environment(tmp_path, monkeypatch)
+    root = make_repo(tmp_path / "repo", {item["path"]: item["source"] for item in items})
+    files = {
+        "tests/equivalence/register/systems.toml": _systems(complete),
+        "tests/equivalence/rulings.toml": "",
+    }
+    keys: dict[str, str] = {}
+    for item in items:
+        source = item["source"]
+        last = len(source.splitlines())
+        key = f"{item['path']}:1-{last}"
+        keys[item["path"]] = key
+        files[f"tests/equivalence/register/{item['path']}.toml"] = _row(item["system"], key)
+    write(root, files)
+    if items:
+        cr.write_manifest(root)
+        es.write(root, list(keys.values()))
+        for item in items:
+            key = keys[item["path"]]
+            if item.get("adapted_text") is not None:
+                old_text = es.text_path(root, cr.parse_key(key)).read_text(encoding="utf-8")
+                new_text = str(item["adapted_text"])
+                es.text_path(root, cr.parse_key(key), ".adapted.txt").write_text(new_text, encoding="utf-8")
+                es.text_path(root, cr.parse_key(key), ".diff").write_text(
+                    lr.adapted_diff(old_text, new_text), encoding="utf-8"
+                )
+            _write_module(root, item, key)
+        for item in items:
+            if item.get("capture", True):
+                _capture(root, item, keys[item["path"]])
+    return root, keys
+
+
+def _write_module(root: Path, item: dict[str, Any], key: str) -> None:
+    path = item["path"]
+    first, last = 1, len(item["source"].splitlines())
+    digest = label(RULE, cut_range(root, path, first, last))
+    text = _module_text(
+        key,
+        path,
+        first,
+        last,
+        digest,
+        adapted=item.get("adapted_text") is not None,
+        cases=tuple(item.get("cases", ("default",))),
+        case_arg=item.get("case_arg"),
+    )
+    target = root / cr.RECORDS / "corpus" / f"{item['system']}.py"
+    target.parent.mkdir(parents=True, exist_ok=True)
+    target.write_text(text, encoding="utf-8")
+
+
+def _capture(root: Path, item: dict[str, Any], key: str) -> None:
+    module = rv.load_module_file(root / cr.RECORDS / "corpus" / f"{item['system']}.py", prefix="_rc_capture")
+    declaration = module.prepare
+    picker = module.picker
+    cases = item.get("cases", ("default",))
+    previous = os.environ.get(env.ENVIRONMENT_VARIABLE)
+    try:
+        for side in rv.SIDES:
+            os.environ[env.ENVIRONMENT_VARIABLE] = "old" if side == "old" else "test"
+            for case in cases:
+                if side == "old":
+                    rv.capture_old(root, declaration, picker, case=case)
+                else:
+                    rv.capture_today(root, declaration, picker, case=case)
+    finally:
+        if previous is None:
+            os.environ.pop(env.ENVIRONMENT_VARIABLE, None)
+        else:
+            os.environ[env.ENVIRONMENT_VARIABLE] = previous
+
+
+def _report(systems: list[str], counts: dict[str, dict[str, int]] | None = None) -> red.RunReport:
+    report = red.RunReport.empty(systems)
+    for system, outcomes in (counts or {}).items():
+        for outcome, number in outcomes.items():
+            for _ in range(number):
+                report.record(system, outcome)
+    return report
+
+
+def _decision(root: Path, report: red.RunReport, **options: Any) -> rc.Decision:
+    return rc.decide(root, report, **options)
+
+
+def test_a_clean_released_system_passes(tmp_path, monkeypatch):
+    root, _ = _repository(
+        tmp_path,
+        monkeypatch,
+        {"fitness": True, "normalization": False},
+        [{"system": "fitness", "path": A, "source": SOURCE}],
+    )
+    decision = _decision(root, _report(["fitness", "normalization"], {"fitness": {"passed": 1}}))
+    assert decision.passes, decision.stops
+    assert any(line.startswith("fitness (released)") for line in decision.reports)
+
+
+def test_problems_in_an_unreleased_system_are_printed_and_do_not_stop(tmp_path, monkeypatch):
+    root, _ = _repository(
+        tmp_path,
+        monkeypatch,
+        {"fitness": True, "normalization": False},
+        [
+            {"system": "fitness", "path": A, "source": SOURCE},
+            {"system": "normalization", "path": B, "source": SOURCE, "capture": False},
+        ],
+    )
+    report = _report(["fitness", "normalization"], {"fitness": {"passed": 1}, "normalization": {"waiting": 1}})
+    decision = _decision(root, report)
+    assert decision.passes, decision.stops
+    assert any(line.startswith("normalization (not released)") and "waiting=1" in line for line in decision.reports)
+    assert any("stored value" in line and line.startswith("normalization:") for line in decision.reports)
+
+
+@pytest.mark.parametrize("outcome", ["waiting", "skipped", "failed", "VOID"])
+def test_a_not_green_outcome_stops_a_released_system(tmp_path, monkeypatch, outcome):
+    root, _ = _repository(
+        tmp_path,
+        monkeypatch,
+        {"fitness": True},
+        [{"system": "fitness", "path": A, "source": SOURCE}],
+    )
+    decision = _decision(root, _report(["fitness"], {"fitness": {outcome: 1}}))
+    assert not decision.passes
+    assert any(outcome in stop for stop in decision.stops), decision.stops
+
+
+def test_a_missing_test_stops_a_released_system(tmp_path, monkeypatch):
+    root, _ = _repository(
+        tmp_path,
+        monkeypatch,
+        {"fitness": True},
+        [{"system": "fitness", "path": A, "source": SOURCE}],
+    )
+    decision = _decision(root, _report(["fitness"]))
+    assert not decision.passes
+    assert any("did not run" in stop for stop in decision.stops), decision.stops
+
+
+def test_a_missing_case_test_stops_a_released_system(tmp_path, monkeypatch):
+    root, _ = _repository(
+        tmp_path,
+        monkeypatch,
+        {"fitness": True},
+        [{"system": "fitness", "path": A, "source": SOURCE, "cases": ("a", "b")}],
+    )
+    decision = _decision(root, _report(["fitness"], {"fitness": {"passed": 1}}))
+    assert not decision.passes
+    assert any("case b" in stop for stop in decision.stops), decision.stops
+
+
+def test_a_missing_stored_value_stops_a_released_system(tmp_path, monkeypatch):
+    root, _ = _repository(
+        tmp_path,
+        monkeypatch,
+        {"fitness": True},
+        [{"system": "fitness", "path": A, "source": SOURCE, "capture": False}],
+    )
+    decision = _decision(root, _report(["fitness"], {"fitness": {"passed": 1}}))
+    assert not decision.passes
+    assert any("stored value" in stop and "missing" in stop for stop in decision.stops), decision.stops
+
+
+def test_a_damaged_stored_value_stops_a_released_system(tmp_path, monkeypatch):
+    root, keys = _repository(
+        tmp_path,
+        monkeypatch,
+        {"fitness": True},
+        [{"system": "fitness", "path": A, "source": SOURCE}],
+    )
+    archive = rv.archive_path(root, keys[A], "default", "today")
+    archive.write_bytes(b"damaged")
+    decision = _decision(root, _report(["fitness"], {"fitness": {"passed": 1}}))
+    assert not decision.passes
+    assert any("stored value" in stop and "damaged" in stop for stop in decision.stops), decision.stops
+
+
+def test_an_outdated_stored_value_stops_a_released_system(tmp_path, monkeypatch):
+    root, _ = _repository(
+        tmp_path,
+        monkeypatch,
+        {"fitness": True},
+        [{"system": "fitness", "path": A, "source": SOURCE}],
+    )
+    module = root / cr.RECORDS / "corpus" / "fitness.py"
+    module.write_text(
+        module.read_text(encoding="utf-8").replace(
+            'outputs = {"y": float(namespace["y"])}', 'outputs = {"y": float(namespace["y"]) + 0.0}'
+        ),
+        encoding="utf-8",
+    )
+    decision = _decision(root, _report(["fitness"], {"fitness": {"passed": 1}}))
+    assert not decision.passes
+    assert any("outdated" in stop for stop in decision.stops), decision.stops
+
+
+def test_a_difference_without_a_ruling_stops_and_a_renewal_ruling_allows_it(tmp_path, monkeypatch):
+    root, keys = _repository(
+        tmp_path,
+        monkeypatch,
+        {"fitness": True},
+        [{"system": "fitness", "path": A, "source": SOURCE, "adapted_text": ADAPTED}],
+    )
+    report = _report(["fitness"], {"fitness": {"passed": 1}})
+    decision = _decision(root, report)
+    assert not decision.passes
+    assert any("differ without a ruling" in stop for stop in decision.stops), decision.stops
+    (root / cr.RECORDS / "rulings.toml").write_text(
+        "[[ruling]]\n"
+        'kind = "renewal"\n'
+        f'item = "{keys[A]}"\n'
+        'output = "z"\n'
+        'cases = ["default"]\n'
+        'decision = "corrected"\n'
+        "date = 2026-12-28\n"
+        'words = "the corrected text adds z"\n',
+        encoding="utf-8",
+    )
+    decision = _decision(root, report)
+    assert decision.passes, decision.stops
+
+
+def test_an_unverified_old_text_without_a_ruling_stops_and_a_ruling_allows_it(tmp_path, monkeypatch):
+    root, keys = _repository(
+        tmp_path,
+        monkeypatch,
+        {"fitness": True},
+        [{"system": "fitness", "path": A, "source": FAILED, "adapted_text": ADAPTED}],
+    )
+    report = _report(["fitness"], {"fitness": {"passed": 1}})
+    decision = _decision(root, report)
+    assert not decision.passes
+    assert any("never ran" in stop for stop in decision.stops), decision.stops
+    (root / cr.RECORDS / "rulings.toml").write_text(
+        "[[ruling]]\n"
+        'kind = "unverified"\n'
+        f'item = "{keys[A]}"\n'
+        'output = "y"\n'
+        'cases = ["default"]\n'
+        'decision = "accepted"\n'
+        "date = 2026-12-28\n"
+        'words = "the old text needs the adapted copy"\n',
+        encoding="utf-8",
+    )
+    decision = _decision(root, report)
+    assert decision.passes, decision.stops
+
+
+def test_a_wrong_environment_always_stops(tmp_path, monkeypatch):
+    root, _ = _repository(tmp_path, monkeypatch, {"fitness": False}, [])
+    report = red.RunReport.empty(["fitness"])
+    report.record_environment_void(["python version: expected 3.13.5, found 3.14.0"])
+    decision = _decision(root, report)
+    assert not decision.passes
+    assert any("wrong environment" in stop for stop in decision.stops), decision.stops
+
+
+def test_planning_complete_requires_a_plan_and_all_complete(tmp_path):
+    planning = tmp_path / "system_designs"
+    assert not rc.planning_complete(planning, "fitness")
+    folder = planning / "fitness" / "records"
+    folder.mkdir(parents=True)
+    record = folder / "plan-a.yaml"
+    record.write_text("completed: true\n", encoding="utf-8")
+    assert rc.planning_complete(planning, "fitness")
+    second = folder / "plan-b.yaml"
+    second.write_text("completed: false\n", encoding="utf-8")
+    assert not rc.planning_complete(planning, "fitness")
+    second.write_text("completed: maybe\n", encoding="utf-8")
+    with pytest.raises(ValueError, match="completed"):
+        rc.planning_complete(planning, "fitness")
+
+
+def test_the_planning_command_compares_and_writes(tmp_path, monkeypatch):
+    root, _ = _repository(tmp_path, monkeypatch, {"fitness": False, "normalization": False}, [])
+    planning = tmp_path / "system_designs"
+    record = planning / "fitness" / "records" / "plan-a.yaml"
+    record.parent.mkdir(parents=True)
+    record.write_text("completed: true\n", encoding="utf-8")
+    (planning / "normalization" / "records").mkdir(parents=True)
+    assert rc.main(["--root", str(root), "--planning", str(planning)]) == 1
+    assert {s.name: s.complete for s in register.system_records(root)} == {
+        "fitness": False,
+        "normalization": False,
+    }
+    assert rc.main(["--root", str(root), "--planning", str(planning), "--write"]) == 0
+    assert {s.name: s.complete for s in register.system_records(root)} == {
+        "fitness": True,
+        "normalization": False,
+    }
+    assert rc.main(["--root", str(root), "--planning", str(planning)]) == 0
+
+
+def test_the_tag_check_requires_history_and_no_user_documentation(tmp_path, monkeypatch):
+    root, _ = _repository(tmp_path, monkeypatch, {"fitness": True, "normalization": False}, [])
+    report = _report(["fitness", "normalization"], {"fitness": {"passed": 1}})
+    (root / "HISTORY.md").write_text(
+        "# Changelog\n\n## v1.0.0\n\n- normalization is a system under development.\n",
+        encoding="utf-8",
+    )
+    docs = root / "docs"
+    docs.mkdir()
+    (docs / "usage.md").write_text("# Usage\n\nThe acquisition system downloads data.\n", encoding="utf-8")
+    decision = _decision(root, report, tag="v1.0.0")
+    assert decision.passes, decision.stops
+    (root / "HISTORY.md").write_text("# Changelog\n\n## v1.0.0\n\n- nothing to report.\n", encoding="utf-8")
+    decision = _decision(root, report, tag="v1.0.0")
+    assert not decision.passes
+    assert any("does not name unreleased system normalization" in stop for stop in decision.stops), decision.stops
+    (root / "HISTORY.md").write_text(
+        "# Changelog\n\n## v1.0.0\n\n- normalization.\n",
+        encoding="utf-8",
+    )
+    (docs / "usage.md").write_text("# Usage\n\nThe normalization system is documented here.\n", encoding="utf-8")
+    decision = _decision(root, report, tag="v1.0.0")
+    assert not decision.passes
+    assert any("user documentation describes unreleased system normalization" in stop for stop in decision.stops)
+
+
+def test_the_main_command_reads_the_report_not_an_exit_code(tmp_path, monkeypatch):
+    root, _ = _repository(
+        tmp_path,
+        monkeypatch,
+        {"fitness": True},
+        [{"system": "fitness", "path": A, "source": SOURCE}],
+    )
+
+    def good(root_path: Path) -> None:
+        _report(["fitness"], {"fitness": {"passed": 1}}).write(red.report_path(root_path))
+
+    def bad(root_path: Path) -> None:
+        _report(["fitness"], {"fitness": {"waiting": 1}}).write(red.report_path(root_path))
+
+    monkeypatch.setattr(rc, "run_corpus", good)
+    assert rc.main(["--root", str(root)]) == 0
+    monkeypatch.setattr(rc, "run_corpus", bad)
+    assert rc.main(["--root", str(root)]) == 1
+
+
+def test_both_publishing_jobs_need_the_equivalence_check():
+    workflow = yaml.safe_load((ROOT / ".github/workflows/publish.yml").read_text(encoding="utf-8"))
+    jobs = workflow["jobs"]
+    for name in ("publish-to-testpypi", "publish-to-pypi"):
+        assert "equivalence" in jobs[name]["needs"], jobs[name]["needs"]
+    assert "equivalence" in jobs
+    equivalence = yaml.safe_load((ROOT / ".github/workflows/equivalence.yml").read_text(encoding="utf-8"))
+    assert "tests" in equivalence["jobs"]
+    assert "corpus" in equivalence["jobs"]
+    assert "release-check" in equivalence["jobs"]

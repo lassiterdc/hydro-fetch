@@ -1,0 +1,11 @@
+--- stored
++++ adapted
+@@ -8,7 +8,7 @@
+         s_tstep = stats.mode(v_time_diff, axis=0, keepdims=True) # time step scalar
+     except:
+         s_tstep = stats.mode(v_time_diff, axis=0) 
+-    s_tstep = pd.Timedelta(int(s_tstep[0]), 'm')
++    s_tstep = pd.Timedelta(int(np.ravel(s_tstep[0])[0]), 'm')
+     s_tstep_previous = s_tstep
+     # check that timestep is standard 2 minutes or 5 minutes; if not, assign it one
+     ds_comb.warnings["standard_timestep"] = "True"

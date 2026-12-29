@@ -1,0 +1,18 @@
+{
+  "archive": "npz-bytes:1:cec56ce25296f30796cbc9d089eabccc9264429f4a0053bdd3ceabba1934d939",
+  "digests": {
+    "case": "6ae8bf314be7d0b6db4b59d3df83f9b12cc68c69ad3c81d4d32a634fe38b28b0",
+    "environment": "8903ba53172b92073369af4339cb5921c4442377798341aa0fc6edff0ca5bc0c",
+    "picker": "02a7ab61e602e5f9dbe6e59e97ed93757fd04ce8292e3e74d8e292545a9feb42",
+    "prepare": "b4a4328eeadc6fdae9383d0e59fa01a599aba60ee414af70bd3247a523493310",
+    "texts": "9a442048238aa424a6bfb9865bdec6b1324a34afbf3e37f61144c62cd8123c95"
+  },
+  "error": null,
+  "identity": {
+    "lock_digest": "921277680fdc4e57c9e36679fd331bc519a4665147fb9ec0cb4c0c86a73c8dd4",
+    "machine": "x86_64",
+    "python_version": "3.11.15",
+    "settings_digest": "206f7066111a41b74449ed8c13ae2b873900fc491ceb7d07ae347f30863859f2"
+  },
+  "source": "_old_code_to_refactor/local/a2_create_mrms_vs_gage_csv.py:54-82"
+}

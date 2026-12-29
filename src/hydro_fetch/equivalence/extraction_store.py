@@ -7,6 +7,7 @@ import re
 from collections.abc import Iterable
 from pathlib import Path
 
+from hydro_fetch.equivalence import register
 from hydro_fetch.equivalence.corpus_record import (
     RECORDS,
     Check,
@@ -49,13 +50,31 @@ def stored_keys(root: Path) -> list[str]:
     )
 
 
-@promotable("equivalence")
-def write(root: Path, keys: Iterable[str]) -> None:
-    """Store the text of each key and drop the stored text of every other key.
+def _scope_in_items(root: Path) -> set[Item]:
+    found: set[Item] = set()
+    for legacy_path, file in register.register_files(root).items():
+        for row in register.read_file(file, legacy_path):
+            if row.get("verdict") == "scope-in":
+                found.add(row.item)
+    return found
 
-    Adapted copies and their diffs are written by a person and are never removed.
+
+def _supporting_items(root: Path) -> set[Item]:
+    from hydro_fetch.equivalence import citation_join
+
+    return {parse_key(key) for key in citation_join.supporting(root)}
+
+
+@promotable("equivalence")
+def write(root: Path, keys: Iterable[str] = ()) -> None:
+    """Store the text of each key, every scope-in row and every supporting range; drop the rest.
+
+    A discarded range that a lift still names as supporting stays stored. Adapted copies and their
+    diffs are written by a person and are never removed.
     """
     wanted = {parse_key(key) for key in keys}
+    wanted |= _scope_in_items(root)
+    wanted |= _supporting_items(root)
     for key in stored_keys(root):
         if parse_key(key) not in wanted:
             text_path(root, parse_key(key)).unlink()

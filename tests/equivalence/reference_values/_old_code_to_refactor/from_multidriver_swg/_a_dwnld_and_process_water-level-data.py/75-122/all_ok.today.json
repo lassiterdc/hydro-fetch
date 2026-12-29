@@ -1,0 +1,18 @@
+{
+  "archive": "npz-bytes:1:91cf973aa54d05f11e7ee3cc7010eb2db77766a4013c1522160ff80611f158df",
+  "digests": {
+    "case": "76bc4e59f7edf79223263579eccdb5c0f9997008c0f59a10a91ea0c9aa05a02d",
+    "environment": "914ee35528dabf17ab2cd29cd84091a78173468444c173bb99befaf192e49a85",
+    "picker": "e4d4021e3ba4a6d056fbd428a474ec8853627d21459905277b6b967d9bdf40eb",
+    "prepare": "74ccc76b0ec0f9272e3af4aa66fa70166abd80bd54ec75538739d3c28a2a8198",
+    "texts": "5c1418294bef42b1f6b633d38bd8ac63f3f59d8cba6c3dfb7755ceae52b3e65e"
+  },
+  "error": null,
+  "identity": {
+    "lock_digest": "f4434df0d8ff5bd1a829456ea7cc5e4c8d968976c4a9bd5a372987b0fb9ee151",
+    "machine": "x86_64",
+    "python_version": "3.13.5",
+    "settings_digest": "206f7066111a41b74449ed8c13ae2b873900fc491ceb7d07ae347f30863859f2"
+  },
+  "source": "_old_code_to_refactor/from_multidriver_swg/_a_dwnld_and_process_water-level-data.py:75-122"
+}

@@ -1,0 +1,17 @@
+--- stored
++++ adapted
+@@ -1,7 +1,7 @@
+ #%% analyze event totals
+ # loading and preprocessing data
+-df_gage_and_mrms = pd.read_csv(f_csv_mrms_and_gage_events, parse_dates=["time"], infer_datetime_format=True, index_col=0)
+-df_gage_and_stageiv = pd.read_csv(f_csv_stageiv_and_gage_events, parse_dates=["time"], infer_datetime_format=True, index_col=0)
++df_gage_and_mrms = pd.read_csv(f_csv_mrms_and_gage_events, parse_dates=["time"], index_col=0)
++df_gage_and_stageiv = pd.read_csv(f_csv_stageiv_and_gage_events, parse_dates=["time"], index_col=0)
+ 
+ # rename precip columns
+ df_gage_and_mrms.rename(columns = dict(precip_in = "mrms_precip_in"), inplace=True)
+@@ -33,4 +33,3 @@
+ event_ids = top_mrms.index.values
+ # event_mrms_ranks = np.arange(1, n_largest+1)
+ gage_ids = np.unique(event_totals.index.get_level_values(1).values)
+-

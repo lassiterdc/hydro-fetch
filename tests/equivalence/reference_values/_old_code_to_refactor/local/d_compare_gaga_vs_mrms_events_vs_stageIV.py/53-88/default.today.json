@@ -1,0 +1,18 @@
+{
+  "archive": "npz-bytes:1:6a0bdd0edfd33b37d423f597c67fe5c02fae49636877e62a04a5071ab2fc6343",
+  "digests": {
+    "case": "b2481540cadb7038350c915798993dbf58a1b5383c18628117465d706e7afa12",
+    "environment": "914ee35528dabf17ab2cd29cd84091a78173468444c173bb99befaf192e49a85",
+    "picker": "62f51a08229b097a109cb7267de7f50283dad6f8a2874a43fec792c7440cd380",
+    "prepare": "e2e7488a683102622ccbaab529312778fa458afe4ee3fe9657888e9e7befbd13",
+    "texts": "ee6467440c1bdfb411109bb24c12f6638bdcf6b59e0ebd6784bf5668d7628a92"
+  },
+  "error": null,
+  "identity": {
+    "lock_digest": "f4434df0d8ff5bd1a829456ea7cc5e4c8d968976c4a9bd5a372987b0fb9ee151",
+    "machine": "x86_64",
+    "python_version": "3.13.5",
+    "settings_digest": "206f7066111a41b74449ed8c13ae2b873900fc491ceb7d07ae347f30863859f2"
+  },
+  "source": "_old_code_to_refactor/local/d_compare_gaga_vs_mrms_events_vs_stageIV.py:53-88"
+}

@@ -1,0 +1,18 @@
+{
+  "archive": null,
+  "digests": {
+    "case": "2e86e2d8e09094c0ca12cd91fede8dc72e784d5ee4c57aac6ed9937335adcebe",
+    "environment": "8903ba53172b92073369af4339cb5921c4442377798341aa0fc6edff0ca5bc0c",
+    "picker": "662be0d09bb7379bc125754413a2fd85796e071cce41b70517fe808385dcddaa",
+    "prepare": "e10ab4c249b8bf3750242fcba854c74767026b7bfa04475e7c76910749c9a042",
+    "texts": "67b0a8f64d94e8a410fb14b81e8bdc37c7b8739cc0035404c89adf5925310471"
+  },
+  "error": "NameError: name 'h5netcdf' is not defined",
+  "identity": {
+    "lock_digest": "921277680fdc4e57c9e36679fd331bc519a4665147fb9ec0cb4c0c86a73c8dd4",
+    "machine": "x86_64",
+    "python_version": "3.11.15",
+    "settings_digest": "206f7066111a41b74449ed8c13ae2b873900fc491ceb7d07ae347f30863859f2"
+  },
+  "source": "_old_code_to_refactor/hpc/_da3b_qaqc_preprocessing.py:38-70"
+}

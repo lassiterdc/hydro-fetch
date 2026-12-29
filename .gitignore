@@ -207,6 +207,9 @@ __marimo__/
 # Scratch directory (temporary working files)
 .scratch/
 
+# Equivalence environments built from the locks under tests/equivalence/environment/
+.equivalence/
+
 # Local tool configuration (kept out of version control)
 /.claude/
 

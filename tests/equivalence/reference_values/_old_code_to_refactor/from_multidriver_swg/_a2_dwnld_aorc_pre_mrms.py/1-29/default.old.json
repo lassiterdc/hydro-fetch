@@ -1,0 +1,18 @@
+{
+  "archive": "npz-bytes:1:60e9251004d95a627ba147b441b8e0860b66494745733aaaba744fbbb49a4ab7",
+  "digests": {
+    "case": "8107f5b8a267a0c448232e8d502a6c782606c2ac51db1a451f14c07606b1970a",
+    "environment": "8903ba53172b92073369af4339cb5921c4442377798341aa0fc6edff0ca5bc0c",
+    "picker": "581f7358ad443914b8e45fd9a8a0c3035e5b280b668af2c6494169ed630d09f4",
+    "prepare": "3cd7cdac5d8b064116de7d65b22a15a89e0ee386a5d48146cbf9033b49f2ca12",
+    "texts": "9c384c3caf0cb06a74679be972fb9ae23043c610ae7c1eabb1edf08c90ef8c4f"
+  },
+  "error": null,
+  "identity": {
+    "lock_digest": "921277680fdc4e57c9e36679fd331bc519a4665147fb9ec0cb4c0c86a73c8dd4",
+    "machine": "x86_64",
+    "python_version": "3.11.15",
+    "settings_digest": "206f7066111a41b74449ed8c13ae2b873900fc491ceb7d07ae347f30863859f2"
+  },
+  "source": "_old_code_to_refactor/from_multidriver_swg/_a2_dwnld_aorc_pre_mrms.py:1-29"
+}

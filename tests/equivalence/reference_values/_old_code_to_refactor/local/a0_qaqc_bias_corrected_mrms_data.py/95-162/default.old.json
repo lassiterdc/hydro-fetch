@@ -1,0 +1,18 @@
+{
+  "archive": "npz-bytes:1:e333a1863ba5a9293690a1ad59e1108686e5f390122b145553c00f4622aa319d",
+  "digests": {
+    "case": "f46fa8ff1eb8b12fb29eab00aabf2a48bfaed2d0c6a14080c42bbca7b657e1df",
+    "environment": "8903ba53172b92073369af4339cb5921c4442377798341aa0fc6edff0ca5bc0c",
+    "picker": "106f034c304318a76f3a5dddabd1f21c585c39af599ce1c17f64eef7999def01",
+    "prepare": "913b5ecd18c3e66358d9ddadd123a0a43d9e62448d418003d44c3b8d39ff4e92",
+    "texts": "3b427b15874c0cabf45f98a27ce5b38f9b8a678daa990e3b8815999eef58c273"
+  },
+  "error": null,
+  "identity": {
+    "lock_digest": "921277680fdc4e57c9e36679fd331bc519a4665147fb9ec0cb4c0c86a73c8dd4",
+    "machine": "x86_64",
+    "python_version": "3.11.15",
+    "settings_digest": "206f7066111a41b74449ed8c13ae2b873900fc491ceb7d07ae347f30863859f2"
+  },
+  "source": "_old_code_to_refactor/local/a0_qaqc_bias_corrected_mrms_data.py:95-162"
+}

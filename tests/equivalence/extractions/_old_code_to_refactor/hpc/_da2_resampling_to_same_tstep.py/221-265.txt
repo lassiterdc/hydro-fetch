@@ -1,0 +1,45 @@
+def estimate_chunk_memory(ds, input_chunk_sizes=None):
+    """
+    Estimate memory requirements for each chunk of an Xarray dataset.
+
+    Parameters:
+    -----------
+    ds : xr.Dataset or xr.DataArray
+        The Xarray dataset or data array.
+    chunk_sizes : dict, optional
+        A dictionary specifying the chunk sizes for each dimension (e.g., {'time': 100, 'latitude': 500}).
+        If None, it uses the current chunk sizes in the dataset.
+
+    Returns:
+    --------
+    float
+        The estimated memory usage per chunk in megabytes (MB).
+    """
+    import numpy as np
+    #
+    # Use existing chunk sizes if none are provided
+    if input_chunk_sizes is None:
+        chunk_sizes = {dim: int(ds.chunks.get(dim, (len(ds[dim]),))[0]) for dim in ds.dims}
+    else:
+        chunk_sizes = input_chunk_sizes.copy()
+        # assume full chunking on all other datasets
+        keys_to_skip = chunk_sizes.keys()
+        for dim in ds.dims:
+            if dim not in keys_to_skip:
+                chunk_sizes[dim] = int(len(ds[dim]))
+    #
+    # Estimate the total number of elements in one chunk
+    total_elements = np.prod(list(chunk_sizes.values()))
+    #
+    # Get the dtype of the dataset (assuming homogeneous dtype across variables)
+    dtype = ds.dtype if isinstance(ds, xr.DataArray) else next(iter(ds.data_vars.values())).dtype
+    #
+    # Calculate the size of each element in bytes
+    element_size = np.dtype(dtype).itemsize
+    # Estimate the total memory for one chunk (in bytes)
+    total_bytes = total_elements * element_size
+    # Convert to megabytes (MB) for convenience
+    total_mb = total_bytes / (1024 ** 2)
+    # print(f"Estimated memory per chunk: {total_mb:.2f} MB")
+    return total_mb, chunk_sizes
+

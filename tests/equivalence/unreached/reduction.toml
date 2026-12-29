@@ -1,0 +1,31 @@
+# Unexecuted legacy lines of the reduction system, each with its reason.
+
+[[line]]
+path = "_old_code_to_refactor/hpc/_i_extract_mrms_at_gages.py"
+line = 65
+reason = "the duplicate-coordinate check catches a read error; every case builds a readable Zarr store, so no read raises"
+
+[[line]]
+path = "_old_code_to_refactor/hpc/_i_extract_mrms_at_gages.py"
+line = 67
+reason = "the duplicate-coordinate check catches a read error; every case builds a readable Zarr store, so no read raises"
+
+[[line]]
+path = "_old_code_to_refactor/local/d_compare_gaga_vs_mrms_events_vs_stageIV.py"
+line = 160
+reason = "the adapted copy parses the modern 'min' frequency suffix; the locked pandas reports 'h' and '15min', never a 'T'-suffixed frequency, so the 'T' branch does not run here"
+
+[[line]]
+path = "_old_code_to_refactor/local/d_compare_gaga_vs_mrms_events_vs_stageIV.py"
+line = 161
+reason = "the exception handler catches a frequency whose text cannot be split; every declared case has an inferred frequency of 'h' or '15min', so no split raises"
+
+[[line]]
+path = "_old_code_to_refactor/local/d_compare_gaga_vs_mrms_events_vs_stageIV.py"
+line = 162
+reason = "the exception handler body runs only when splitting the inferred frequency raises; every declared case has an inferred frequency of 'h' or '15min', so nothing raises"
+
+[[line]]
+path = "_old_code_to_refactor/hpc/_i_extract_mrms_at_gages.py"
+line = 22
+reason = "the supported import block sets final_output_type to 'zarr', so the non-zarr engine branch never runs"

@@ -19,9 +19,9 @@ commented = [{lines = [86, 86], treatment = "dropped"}]
 [[item]]
 lines = [89, 94]
 digest = "lines-inclusive:1:3803ee1daa98904368be853fcf7b0beab7ba33a7b0bd17db8f2d33f04dce70a3"
-verdict = "scope-in"
-reason = "Same 2012 to 2014 mask as in b. Becomes project configuration, not a fixed value in code."
-system = "fitness"
+verdict = "discard"
+reason = "The code is identical to _old_code_to_refactor/local/b_generate_visualizations_of_gaga_vs_mrms_events.py:37-41."
+same_as = "_old_code_to_refactor/local/b_generate_visualizations_of_gaga_vs_mrms_events.py:37-41"
 gate = {date = "2026-12-23", quote = "though these should probably be more of a 'project-specific' config"}
 
 [[item]]

@@ -72,7 +72,7 @@ lines = [652, 691]
 digest = "lines-inclusive:1:df2ad3dbb923bee21b215a58ca52a0b0997bc703605bf44f45b6448187fedd9b"
 verdict = "scope-in"
 reason = "Writes the daily compressed Zarr; commented NetCDF export is dead."
-system = "delivery"
+system = "product"
 obvious = "Writes the daily compressed Zarr; commented NetCDF export is dead."
 commented = [{lines = [678, 681], treatment = "dropped"}, {lines = [686, 689], treatment = "dropped"}, {lines = [691, 691], treatment = "dropped"}]
 

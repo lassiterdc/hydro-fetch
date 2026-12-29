@@ -18,9 +18,9 @@ gate = {date = "2026-12-23", quote = "q7 agreed"}
 [[item]]
 lines = [65, 81]
 digest = "lines-inclusive:1:850dbbcb89f54149cec35dce81bcd0c988769daa938fad4b23a3f9e266ef9a35"
-verdict = "scope-in"
-reason = "Repeat of the duplicate-coordinate check."
-system = "fitness"
+verdict = "discard"
+reason = "The code is identical to _old_code_to_refactor/hpc/_da2_resampling_to_same_tstep.py:140-155."
+same_as = "_old_code_to_refactor/hpc/_da2_resampling_to_same_tstep.py:140-155"
 gate = {date = "2026-12-23", quote = "q9 agreed"}
 commented = [{lines = [74, 74], treatment = "dropped"}, {lines = [78, 78], treatment = "dropped"}]
 

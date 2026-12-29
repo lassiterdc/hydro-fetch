@@ -1,0 +1,462 @@
+# Unexecuted legacy lines of the correction system, each with its reason.
+
+[[line]]
+path = "_old_code_to_refactor/hpc/_da2_resampling_to_same_tstep.py"
+line = 249
+reason = 'estimate_chunk_memory is always called with only a dataset; no case passes chunk sizes'
+
+[[line]]
+path = "_old_code_to_refactor/hpc/_da2_resampling_to_same_tstep.py"
+line = 276
+reason = 'the hourly resample cannot fail; every case builds a dataset with a valid datetime time axis'
+
+[[line]]
+path = "_old_code_to_refactor/hpc/_da2_resampling_to_same_tstep.py"
+line = 277
+reason = 'the hourly resample cannot fail; every case builds a dataset with a valid datetime time axis'
+
+[[line]]
+path = "_old_code_to_refactor/hpc/_da2_resampling_to_same_tstep.py"
+line = 278
+reason = 'the hourly resample cannot fail; every case builds a dataset with a valid datetime time axis'
+
+[[line]]
+path = "_old_code_to_refactor/hpc/_da2_resampling_to_same_tstep.py"
+line = 279
+reason = 'the hourly resample cannot fail; every case builds a dataset with a valid datetime time axis'
+
+[[line]]
+path = "_old_code_to_refactor/hpc/_da2_resampling_to_same_tstep.py"
+line = 280
+reason = 'the hourly resample cannot fail; every case builds a dataset with a valid datetime time axis'
+
+[[line]]
+path = "_old_code_to_refactor/hpc/_da2_resampling_to_same_tstep.py"
+line = 281
+reason = 'the hourly resample cannot fail; every case builds a dataset with a valid datetime time axis'
+
+[[line]]
+path = "_old_code_to_refactor/hpc/_da2_resampling_to_same_tstep.py"
+line = 282
+reason = 'the hourly resample cannot fail; every case builds a dataset with a valid datetime time axis'
+
+[[line]]
+path = "_old_code_to_refactor/hpc/_da2_resampling_to_same_tstep.py"
+line = 439
+reason = 'every case has a positive reference total, so the zero-reference branch is not taken'
+
+[[line]]
+path = "_old_code_to_refactor/hpc/_da2_resampling_to_same_tstep.py"
+line = 580
+reason = 'no case dataset carries a dict-valued attribute; zarr attributes are scalar'
+
+[[line]]
+path = "_old_code_to_refactor/hpc/_da2_resampling_to_same_tstep.py"
+line = 581
+reason = 'no case dataset carries a dict-valued attribute; zarr attributes are scalar'
+
+[[line]]
+path = "_old_code_to_refactor/hpc/_da2_resampling_to_same_tstep.py"
+line = 582
+reason = 'no case dataset carries a dict-valued attribute; zarr attributes are scalar'
+
+[[line]]
+path = "_old_code_to_refactor/hpc/_da2_resampling_to_same_tstep.py"
+line = 584
+reason = 'no case dataset carries a warnings attribute'
+
+[[line]]
+path = "_old_code_to_refactor/hpc/_da2_resampling_to_same_tstep.py"
+line = 585
+reason = 'no case dataset carries a warnings attribute'
+
+[[line]]
+path = "_old_code_to_refactor/hpc/_da2_resampling_to_same_tstep.py"
+line = 586
+reason = 'no case dataset carries a warnings attribute'
+
+[[line]]
+path = "_old_code_to_refactor/hpc/_da2_resampling_to_same_tstep.py"
+line = 587
+reason = 'no case dataset carries a warnings attribute'
+
+[[line]]
+path = "_old_code_to_refactor/hpc/_da2_resampling_to_same_tstep.py"
+line = 588
+reason = 'no case dataset carries a warnings attribute'
+
+[[line]]
+path = "_old_code_to_refactor/hpc/_da2_resampling_to_same_tstep.py"
+line = 595
+reason = 'no case supplies a transposition-domain shapefile, so gdf_transdomain is None'
+
+[[line]]
+path = "_old_code_to_refactor/hpc/_da2_resampling_to_same_tstep.py"
+line = 605
+reason = 'every case declares its grid cell coordinates at the cell centre'
+
+[[line]]
+path = "_old_code_to_refactor/hpc/_da2_resampling_to_same_tstep.py"
+line = 606
+reason = 'every case declares its grid cell coordinates at the cell centre'
+
+[[line]]
+path = "_old_code_to_refactor/hpc/_da2_resampling_to_same_tstep.py"
+line = 607
+reason = 'every case declares its grid cell coordinates at the cell centre'
+
+[[line]]
+path = "_old_code_to_refactor/hpc/_da2_resampling_to_same_tstep.py"
+line = 619
+reason = 'every case supplies data already at the target timestep of 2 minutes'
+
+[[line]]
+path = "_old_code_to_refactor/hpc/_da2_resampling_to_same_tstep.py"
+line = 622
+reason = 'every case supplies data already at the target timestep of 2 minutes'
+
+[[line]]
+path = "_old_code_to_refactor/hpc/_da2_resampling_to_same_tstep.py"
+line = 623
+reason = 'every case supplies data already at the target timestep of 2 minutes'
+
+[[line]]
+path = "_old_code_to_refactor/hpc/_da2_resampling_to_same_tstep.py"
+line = 624
+reason = 'every case supplies data already at the target timestep of 2 minutes'
+
+[[line]]
+path = "_old_code_to_refactor/hpc/_da2_resampling_to_same_tstep.py"
+line = 625
+reason = 'every case supplies data already at the target timestep of 2 minutes'
+
+[[line]]
+path = "_old_code_to_refactor/hpc/_da2_resampling_to_same_tstep.py"
+line = 626
+reason = 'every case supplies data already at the target timestep of 2 minutes'
+
+[[line]]
+path = "_old_code_to_refactor/hpc/_da2_resampling_to_same_tstep.py"
+line = 627
+reason = 'every case supplies data already at the target timestep of 2 minutes'
+
+[[line]]
+path = "_old_code_to_refactor/hpc/_da2_resampling_to_same_tstep.py"
+line = 642
+reason = 'the temporary raw MRMS zarr store is writable and reloads'
+
+[[line]]
+path = "_old_code_to_refactor/hpc/_da2_resampling_to_same_tstep.py"
+line = 643
+reason = 'the temporary raw MRMS zarr store is writable and reloads'
+
+[[line]]
+path = "_old_code_to_refactor/hpc/_da2_resampling_to_same_tstep.py"
+line = 644
+reason = 'the temporary raw MRMS zarr store is writable and reloads'
+
+[[line]]
+path = "_old_code_to_refactor/hpc/_da2_resampling_to_same_tstep.py"
+line = 645
+reason = 'the temporary raw MRMS zarr store is writable and reloads'
+
+[[line]]
+path = "_old_code_to_refactor/hpc/_da2_resampling_to_same_tstep.py"
+line = 646
+reason = 'the temporary raw MRMS zarr store is writable and reloads'
+
+[[line]]
+path = "_old_code_to_refactor/hpc/_da2_resampling_to_same_tstep.py"
+line = 647
+reason = 'the temporary raw MRMS zarr store is writable and reloads'
+
+[[line]]
+path = "_old_code_to_refactor/hpc/_da2_resampling_to_same_tstep.py"
+line = 655
+reason = 'every case uses the aorc reference, not stageiv'
+
+[[line]]
+path = "_old_code_to_refactor/hpc/_da2_resampling_to_same_tstep.py"
+line = 656
+reason = 'every case uses the aorc reference, not stageiv'
+
+[[line]]
+path = "_old_code_to_refactor/hpc/_da2_resampling_to_same_tstep.py"
+line = 657
+reason = 'every case uses the aorc reference, not stageiv'
+
+[[line]]
+path = "_old_code_to_refactor/hpc/_da2_resampling_to_same_tstep.py"
+line = 659
+reason = 'every case uses the aorc reference, not stageiv'
+
+[[line]]
+path = "_old_code_to_refactor/hpc/_da2_resampling_to_same_tstep.py"
+line = 662
+reason = 'every case uses the aorc reference, not stageiv'
+
+[[line]]
+path = "_old_code_to_refactor/hpc/_da2_resampling_to_same_tstep.py"
+line = 663
+reason = 'every case uses the aorc reference, not stageiv'
+
+[[line]]
+path = "_old_code_to_refactor/hpc/_da2_resampling_to_same_tstep.py"
+line = 664
+reason = 'every case uses the aorc reference, not stageiv'
+
+[[line]]
+path = "_old_code_to_refactor/hpc/_da2_resampling_to_same_tstep.py"
+line = 665
+reason = 'every case uses the aorc reference, not stageiv'
+
+[[line]]
+path = "_old_code_to_refactor/hpc/_da2_resampling_to_same_tstep.py"
+line = 666
+reason = 'every case uses the aorc reference, not stageiv'
+
+[[line]]
+path = "_old_code_to_refactor/hpc/_da2_resampling_to_same_tstep.py"
+line = 667
+reason = 'every case uses the aorc reference, not stageiv'
+
+[[line]]
+path = "_old_code_to_refactor/hpc/_da2_resampling_to_same_tstep.py"
+line = 668
+reason = 'every case uses the aorc reference, not stageiv'
+
+[[line]]
+path = "_old_code_to_refactor/hpc/_da2_resampling_to_same_tstep.py"
+line = 673
+reason = 'the case builds one aorc reference file for the year, so the year folder is not empty'
+
+[[line]]
+path = "_old_code_to_refactor/hpc/_da2_resampling_to_same_tstep.py"
+line = 685
+reason = 'the case aorc reference declares units kg/m^2'
+
+[[line]]
+path = "_old_code_to_refactor/hpc/_da2_resampling_to_same_tstep.py"
+line = 689
+reason = 'the case aorc reference file loads without error'
+
+[[line]]
+path = "_old_code_to_refactor/hpc/_da2_resampling_to_same_tstep.py"
+line = 690
+reason = 'the case aorc reference file loads without error'
+
+[[line]]
+path = "_old_code_to_refactor/hpc/_da2_resampling_to_same_tstep.py"
+line = 691
+reason = 'the case aorc reference file loads without error'
+
+[[line]]
+path = "_old_code_to_refactor/hpc/_da2_resampling_to_same_tstep.py"
+line = 692
+reason = 'the case aorc reference file loads without error'
+
+[[line]]
+path = "_old_code_to_refactor/hpc/_da2_resampling_to_same_tstep.py"
+line = 693
+reason = 'the case aorc reference file loads without error'
+
+[[line]]
+path = "_old_code_to_refactor/hpc/_da2_resampling_to_same_tstep.py"
+line = 694
+reason = 'the case aorc reference file loads without error'
+
+[[line]]
+path = "_old_code_to_refactor/hpc/_da2_resampling_to_same_tstep.py"
+line = 695
+reason = 'the case aorc reference file loads without error'
+
+[[line]]
+path = "_old_code_to_refactor/hpc/_da2_resampling_to_same_tstep.py"
+line = 704
+reason = 'no case supplies a transposition-domain shapefile, so gdf_transdomain is None'
+
+[[line]]
+path = "_old_code_to_refactor/hpc/_da2_resampling_to_same_tstep.py"
+line = 761
+reason = 'every case has an available aorc reference, so the no-bias-correction branch is not taken'
+
+[[line]]
+path = "_old_code_to_refactor/hpc/_da2_resampling_to_same_tstep.py"
+line = 782
+reason = 'every case has an available aorc reference, so the corrected export branch is taken'
+
+[[line]]
+path = "_old_code_to_refactor/hpc/_da2_resampling_to_same_tstep.py"
+line = 783
+reason = 'every case has an available aorc reference, so the corrected export branch is taken'
+
+[[line]]
+path = "_old_code_to_refactor/hpc/_da2_resampling_to_same_tstep.py"
+line = 784
+reason = 'every case has an available aorc reference, so the corrected export branch is taken'
+
+[[line]]
+path = "_old_code_to_refactor/hpc/_da2_resampling_to_same_tstep.py"
+line = 785
+reason = 'every case has an available aorc reference, so the corrected export branch is taken'
+
+[[line]]
+path = "_old_code_to_refactor/hpc/_da2_resampling_to_same_tstep.py"
+line = 811
+reason = 'the final zarr export cannot fail in the writable case folder'
+
+[[line]]
+path = "_old_code_to_refactor/hpc/_da2_resampling_to_same_tstep.py"
+line = 812
+reason = 'the final zarr export cannot fail in the writable case folder'
+
+[[line]]
+path = "_old_code_to_refactor/hpc/_da2_resampling_to_same_tstep.py"
+line = 813
+reason = 'the final zarr export cannot fail in the writable case folder'
+
+[[line]]
+path = "_old_code_to_refactor/hpc/_da2_resampling_to_same_tstep.py"
+line = 814
+reason = 'the final zarr export cannot fail in the writable case folder'
+
+[[line]]
+path = "_old_code_to_refactor/hpc/_da2_resampling_to_same_tstep.py"
+line = 815
+reason = 'the final zarr export cannot fail in the writable case folder'
+
+[[line]]
+path = "_old_code_to_refactor/hpc/_da2_resampling_to_same_tstep.py"
+line = 816
+reason = 'the final zarr export cannot fail in the writable case folder'
+
+[[line]]
+path = "_old_code_to_refactor/hpc/_da2_resampling_to_same_tstep.py"
+line = 817
+reason = 'the final zarr export cannot fail in the writable case folder'
+
+[[line]]
+path = "_old_code_to_refactor/hpc/_da2_resampling_to_same_tstep.py"
+line = 820
+reason = 'every case sets final_output_type to zarr and write_ncs_to_scratch_folder to false'
+
+[[line]]
+path = "_old_code_to_refactor/hpc/_da2_resampling_to_same_tstep.py"
+line = 822
+reason = 'every case sets final_output_type to zarr and write_ncs_to_scratch_folder to false'
+
+[[line]]
+path = "_old_code_to_refactor/hpc/_da2_resampling_to_same_tstep.py"
+line = 823
+reason = 'every case sets final_output_type to zarr and write_ncs_to_scratch_folder to false'
+
+[[line]]
+path = "_old_code_to_refactor/hpc/_da2_resampling_to_same_tstep.py"
+line = 825
+reason = 'every case sets final_output_type to zarr and write_ncs_to_scratch_folder to false'
+
+[[line]]
+path = "_old_code_to_refactor/hpc/_da2_resampling_to_same_tstep.py"
+line = 826
+reason = 'every case sets final_output_type to zarr and write_ncs_to_scratch_folder to false'
+
+[[line]]
+path = "_old_code_to_refactor/hpc/_da2_resampling_to_same_tstep.py"
+line = 828
+reason = 'every case sets final_output_type to zarr and write_ncs_to_scratch_folder to false'
+
+[[line]]
+path = "_old_code_to_refactor/hpc/_da2_resampling_to_same_tstep.py"
+line = 829
+reason = 'every case sets final_output_type to zarr and write_ncs_to_scratch_folder to false'
+
+[[line]]
+path = "_old_code_to_refactor/hpc/_da2_resampling_to_same_tstep.py"
+line = 830
+reason = 'every case sets final_output_type to zarr and write_ncs_to_scratch_folder to false'
+
+[[line]]
+path = "_old_code_to_refactor/hpc/_da2_resampling_to_same_tstep.py"
+line = 831
+reason = 'every case sets final_output_type to zarr and write_ncs_to_scratch_folder to false'
+
+[[line]]
+path = "_old_code_to_refactor/hpc/_da2_resampling_to_same_tstep.py"
+line = 832
+reason = 'every case sets final_output_type to zarr and write_ncs_to_scratch_folder to false'
+
+[[line]]
+path = "_old_code_to_refactor/hpc/_da2_resampling_to_same_tstep.py"
+line = 833
+reason = 'every case sets final_output_type to zarr and write_ncs_to_scratch_folder to false'
+
+[[line]]
+path = "_old_code_to_refactor/hpc/_da2_resampling_to_same_tstep.py"
+line = 834
+reason = 'every case sets final_output_type to zarr and write_ncs_to_scratch_folder to false'
+
+[[line]]
+path = "_old_code_to_refactor/hpc/_da2_resampling_to_same_tstep.py"
+line = 835
+reason = 'every case sets final_output_type to zarr and write_ncs_to_scratch_folder to false'
+
+[[line]]
+path = "_old_code_to_refactor/hpc/_da2_resampling_to_same_tstep.py"
+line = 836
+reason = 'every case sets final_output_type to zarr and write_ncs_to_scratch_folder to false'
+
+[[line]]
+path = "_old_code_to_refactor/hpc/_da2_resampling_to_same_tstep.py"
+line = 837
+reason = 'every case sets final_output_type to zarr and write_ncs_to_scratch_folder to false'
+
+[[line]]
+path = "_old_code_to_refactor/hpc/_da2_resampling_to_same_tstep.py"
+line = 838
+reason = 'every case sets final_output_type to zarr and write_ncs_to_scratch_folder to false'
+
+[[line]]
+path = "_old_code_to_refactor/hpc/_da2_resampling_to_same_tstep.py"
+line = 839
+reason = 'the netcdf export branch is not selected in any case'
+
+[[line]]
+path = "_old_code_to_refactor/hpc/_da2_resampling_to_same_tstep.py"
+line = 840
+reason = 'the netcdf export branch is not selected in any case'
+
+[[line]]
+path = "_old_code_to_refactor/hpc/_da2_resampling_to_same_tstep.py"
+line = 841
+reason = 'the netcdf export branch is not selected in any case'
+
+[[line]]
+path = "_old_code_to_refactor/hpc/_da2_resampling_to_same_tstep.py"
+line = 847
+reason = 'removing every temporary scratch path succeeds in the writable case folder'
+
+[[line]]
+path = "_old_code_to_refactor/hpc/_da2_resampling_to_same_tstep.py"
+line = 848
+reason = 'removing every temporary scratch path succeeds in the writable case folder'
+
+[[line]]
+path = "_old_code_to_refactor/hpc/_da2_resampling_to_same_tstep.py"
+line = 849
+reason = 'removing every temporary scratch path succeeds in the writable case folder'
+
+[[line]]
+path = "_old_code_to_refactor/hpc/_da2_resampling_to_same_tstep.py"
+line = 850
+reason = 'removing every temporary scratch path succeeds in the writable case folder'
+
+[[line]]
+path = "_old_code_to_refactor/hpc/_da2_resampling_to_same_tstep.py"
+line = 851
+reason = 'removing every temporary scratch path succeeds in the writable case folder'
+
+[[line]]
+path = "_old_code_to_refactor/hpc/_da2_resampling_to_same_tstep.py"
+line = 852
+reason = 'removing every temporary scratch path succeeds in the writable case folder'
+

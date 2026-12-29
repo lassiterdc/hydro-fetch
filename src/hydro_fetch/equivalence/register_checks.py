@@ -75,7 +75,7 @@ def _commented_findings(item: Item, row: register.Row, lines: list[str], detecte
     return findings
 
 
-def _row_findings(root: Path, row: register.Row, known_systems: set[str]) -> list[str]:
+def _row_findings(root: Path, row: register.Row, known_systems: set[str], verdicts: dict[str, str]) -> list[str]:
     item = row.item
     findings = []
     if row.get("digest") != label(RULE, cut_range(root, item.path, item.first, item.last)):
@@ -87,6 +87,17 @@ def _row_findings(root: Path, row: register.Row, known_systems: set[str]) -> lis
         findings.append("empty reason")
     if verdict == "scope-in" and row.get("system") not in known_systems:
         findings.append(f"unknown system {row.get('system')!r}")
+    if "same_as" in row.values:
+        if verdict != "discard":
+            findings.append("same_as is only for a discard row")
+        same_as = row.values.get("same_as")
+        same_as = same_as.strip() if isinstance(same_as, str) else ""
+        if not same_as:
+            findings.append("same_as is empty")
+        elif same_as not in verdicts:
+            findings.append(f"same_as names no register row: {same_as}")
+        elif verdicts[same_as] != "scope-in":
+            findings.append(f"same_as names a row that is not scope-in: {same_as}")
     gate = row.values.get("gate", {})
     approved = all(str(gate.get(name, "")).strip() for name in ("date", "quote"))
     if verdict == "scope-out":
@@ -114,6 +125,19 @@ def _selected(path: str, only: str | None) -> bool:
     return only is None or path == only or path.startswith(only.rstrip("/") + "/")
 
 
+def _all_verdicts(root: Path) -> dict[str, str]:
+    """Item key to verdict for every readable register row, for checking ``same_as`` targets."""
+    found: dict[str, str] = {}
+    for legacy_path, file in register.register_files(root).items():
+        try:
+            rows = register.read_file(file, legacy_path)
+        except CorpusError:
+            continue
+        for row in rows:
+            found[row.item.key] = str(row.get("verdict") or "")
+    return found
+
+
 @promotable("equivalence")
 def check(root: Path, only: str | None = None, enumeration: Iterable[Item] | None = None) -> Result:
     enumeration = list(items(root) if enumeration is None else enumeration)
@@ -127,6 +151,7 @@ def check(root: Path, only: str | None = None, enumeration: Iterable[Item] | Non
         return Findings((f"{only}: no legacy file",))
     files = register.register_files(root)
     known_systems = register.systems(root)
+    verdicts = _all_verdicts(root)
     findings = [
         f"{path}: its register file names no item" for path in files if _selected(path, only) and path not in by_path
     ]
@@ -150,7 +175,7 @@ def check(root: Path, only: str | None = None, enumeration: Iterable[Item] | Non
                 findings.append(f"{row.item.key}: the row names no item")
                 continue
             counts[row.item] += 1
-            findings.extend(_row_findings(root, row, known_systems))
+            findings.extend(_row_findings(root, row, known_systems, verdicts))
             findings.extend(_commented_findings(row.item, row, lines, detected))
             open_rows += _is_open(row)
         findings.extend(

@@ -1,0 +1,20 @@
+--- stored
++++ adapted
+@@ -13,7 +13,7 @@
+     d_encoding = {}
+     for da_name in ds_out.data_vars:
+         d_encoding[da_name] = {"zlib":True}
+-    ds_out.to_netcdf(f_out, encoding=d_encoding, engine = "h5netcdf")
++    ds_out.to_netcdf(f_out, encoding=d_encoding, engine = "netcdf4")
+     time_elapsed_min = round((time.time() - bm_time_intermediate) / 60, 2)
+     print("{} minutes to write {}".format(time_elapsed_min, f_out))
+     if write_zarr_first:
+@@ -24,7 +24,7 @@
+         ds_out = xr.open_dataset(f_out)
+         ds_out_to_st4 = spatial_resampling(ds_out, xds_target, "latitude", "longitude", missingfillval = 0)
+         f_out_resampled = f_out.split(".nc")[0] + "_st4_res.nc"
+-        ds_out_to_st4.to_netcdf(f_out_resampled, encoding=d_encoding, engine = "h5netcdf")
++        ds_out_to_st4.to_netcdf(f_out_resampled, encoding=d_encoding, engine = "netcdf4")
+         time_elapsed_min = round((time.time() - bm_time_intermediate) / 60, 2)
+         print("{} additional minutes to export netcdf coarsened to stage iv resolution: {}".format(time_elapsed_min, f_out_resampled))
+     time_elapsed_min = round((time.time() - bm_time_intermediate1) / 60, 2)

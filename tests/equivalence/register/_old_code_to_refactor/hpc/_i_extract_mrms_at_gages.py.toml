@@ -33,9 +33,9 @@ commented = [{lines = [49, 49], treatment = "dropped"}]
 [[item]]
 lines = [53, 68]
 digest = "lines-inclusive:1:6539fefb3d3af0d6da17be161ee53a1c8b39e5cc514999de424fae8c7c92c4ff"
-verdict = "scope-in"
-reason = "Flags duplicate latitude or longitude coordinates. May only work around a defect in old files."
-system = "normalization"
+verdict = "discard"
+reason = "The code is identical to _old_code_to_refactor/hpc/_da2_resampling_to_same_tstep.py:140-155."
+same_as = "_old_code_to_refactor/hpc/_da2_resampling_to_same_tstep.py:140-155"
 gate = {date = "2026-12-23", quote = "q9 agreed"}
 commented = [{lines = [62, 62], treatment = "dropped"}, {lines = [66, 66], treatment = "dropped"}]
 

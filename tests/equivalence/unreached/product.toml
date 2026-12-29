@@ -1,0 +1,31 @@
+# Unexecuted legacy lines of the product system, each with its reason.
+
+[[line]]
+path = "_old_code_to_refactor/hpc/_da_cmbn_to_dly_ncs_frmtd_for_RainyDay.py"
+line = 671
+reason = 'show_progress_bar is false in every case; the progress-bar branch is not measured'
+
+[[line]]
+path = "_old_code_to_refactor/hpc/_da_cmbn_to_dly_ncs_frmtd_for_RainyDay.py"
+line = 672
+reason = 'show_progress_bar is false in every case; the progress-bar branch is not measured'
+
+[[line]]
+path = "_old_code_to_refactor/hpc/_dc_combining_daily_totals_in_annual_netcdfs.py"
+line = 26
+reason = 'the branch exits for a missing-date marker; the declared case passes a real date'
+
+[[line]]
+path = "_old_code_to_refactor/hpc/_dc_combining_daily_totals_in_annual_netcdfs.py"
+line = 41
+reason = 'the files open without error in every case; the except branch is not taken'
+
+[[line]]
+path = "_old_code_to_refactor/hpc/_dc_combining_daily_totals_in_annual_netcdfs.py"
+line = 42
+reason = 'the files open without error in every case; the except branch is not taken'
+
+[[line]]
+path = "_old_code_to_refactor/hpc/_dc_combining_daily_totals_in_annual_netcdfs.py"
+line = 48
+reason = 'the files open without error in every case; the except branch is not taken'

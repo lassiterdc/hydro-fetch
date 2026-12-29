@@ -1,0 +1,18 @@
+{
+  "archive": null,
+  "digests": {
+    "case": "22aceee7bc27abcddcbcd536bdae7176fe750a751fdeebf1af87e9a5a2febadd",
+    "environment": "8903ba53172b92073369af4339cb5921c4442377798341aa0fc6edff0ca5bc0c",
+    "picker": "1ac36631b763d174890bd2be4c9c2046a188bd119704d1f36cf9f6da6a3e6ca7",
+    "prepare": "b463c0517bab0f874dc51d98c398b8f4cfef9ea77bf8a4c0430a3fe586ab16c1",
+    "texts": "54cd62a1e47e575c8aa9fa0fd80654190c6c64f5845d57c6e63329f8d30e1cad"
+  },
+  "error": "AttributeError: module 'geopandas' has no attribute 'sjoin_nearest'",
+  "identity": {
+    "lock_digest": "921277680fdc4e57c9e36679fd331bc519a4665147fb9ec0cb4c0c86a73c8dd4",
+    "machine": "x86_64",
+    "python_version": "3.11.15",
+    "settings_digest": "206f7066111a41b74449ed8c13ae2b873900fc491ceb7d07ae347f30863859f2"
+  },
+  "source": "_old_code_to_refactor/from_multidriver_swg/_b_gen_wshed-precip-tseries-from-mrms.py:182-207"
+}

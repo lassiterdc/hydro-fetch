@@ -1,0 +1,18 @@
+{
+  "archive": "npz-bytes:1:fcf2653551815eb031584f90b7b569748ee01715d24416573f31cdc2578b376a",
+  "digests": {
+    "case": "49b574d633c28286c4b3f7a2c22c0d23e877c899e045fef210643cb7ff54ac8a",
+    "environment": "8903ba53172b92073369af4339cb5921c4442377798341aa0fc6edff0ca5bc0c",
+    "picker": "19e5f6f00483de981bed139638f4f543c2f214d4485e90d5485e3f8397f5d120",
+    "prepare": "74b5c55042e4027a25875a99646de9289ddfed09c12db07b492a316789772cad",
+    "texts": "e70033edfb109d67b991fc040d5c6c3453cd176b839b792e47919a5c830dce58"
+  },
+  "error": null,
+  "identity": {
+    "lock_digest": "921277680fdc4e57c9e36679fd331bc519a4665147fb9ec0cb4c0c86a73c8dd4",
+    "machine": "x86_64",
+    "python_version": "3.11.15",
+    "settings_digest": "206f7066111a41b74449ed8c13ae2b873900fc491ceb7d07ae347f30863859f2"
+  },
+  "source": "_old_code_to_refactor/local/b_generate_visualizations_of_gaga_vs_mrms_events.py:37-41"
+}

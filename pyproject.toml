@@ -48,4 +48,8 @@ ignore = ["E501"]
 
 [tool.pytest.ini_options]
 testpaths = ["tests"]
-norecursedirs = [".git", "build", "dist", "*.egg-info"]
+# corpus and locked need the locked environment; run them through
+# `python -m hydro_fetch.equivalence.environment run -- -m pytest PATH`.
+norecursedirs = [".git", "build", "dist", "*.egg-info", "corpus", "locked"]
+# Corpus modules carry no test_ prefix and are collected through this pattern.
+python_files = ["test_*.py", "*_test.py", "corpus/*.py"]

@@ -10,6 +10,7 @@ Nothing writes into that folder.
 | `extractions/{legacy path}/record.json` | the two digests of each stored text | `extraction_store.write` |
 | `extractions/.../{first}-{last}.adapted.txt` and `.diff` | a changed copy a lift runs, and the change | a person |
 | `register/{legacy path}.toml` | one verdict per item | a person |
+| `register/systems.toml` | the fixed list of 16 systems and whether each is complete | a person, through `release_check --planning DIR --write` |
 
 An item is one line range of a legacy file. Python files are divided at `# %%` cell markers and around
 each top-level function or class; any other file is one item.
@@ -18,4 +19,35 @@ Check the register for one file or folder:
 
 ```bash
 PYTHONPATH=src python -m hydro_fetch.equivalence.register_checks --only _old_code_to_refactor/local/
+```
+
+## Decide a release
+
+A system in `register/systems.toml` is complete (`complete = true`) when it has at least one plan and
+all its plans are complete. Those systems are the released ones. The planning records are not in the
+package, so a person preparing a release compares the field with them first, and `--write` updates it.
+`DIR` is the directory holding one subfolder per system, each with its `records` folder:
+
+```bash
+PYTHONPATH=src python -m hydro_fetch.equivalence.release_check --planning DIR --write
+```
+
+The release check itself runs the corpus in the locked test environment and reads
+`.equivalence/report.json`, never pytest's exit code:
+
+```bash
+PYTHONPATH=src python -m hydro_fetch.equivalence.release_check
+```
+
+For each released system it requires every scope-in row and all its declared cases to be covered by
+green tests, and it stops on a waiting, skipped, failed or missing test, a VOID, a missing, outdated
+or damaged stored value, an old-against-today difference without a ruling, and an old text that never
+ran and has no ruling. Problems in another system are printed with its waiting and evidence counts
+and do not stop the release. A wrong environment always stops it.
+
+With `--tag TAG`, `HISTORY.md` must name every unreleased system under that version's heading and
+user documentation (`docs/` and `README.md`) must not describe one:
+
+```bash
+PYTHONPATH=src python -m hydro_fetch.equivalence.release_check --tag v0.1.0
 ```

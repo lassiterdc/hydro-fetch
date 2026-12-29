@@ -1,0 +1,231 @@
+from pathlib import Path
+
+#%% Loading and formatting data
+bm_time = time.time()
+# load datasets and check to ensure that the latitude and longitude grids line up
+## specify dictionary of warnings
+dic_warnings = {"grid_is_unchanged_between_timesteps":"True",
+                "standard_timestep":"True",
+                "data_complete_ie_no_missing_timesteps":"True",
+                "data_conforms_to_standard_grid_dimensions":"True",
+                "notes_on_missing_values":"""Raw .grib2 data from the Iowa State Mesonet from 2015 onward uses -1 to 
+flag missing values and -3 to flag 'fillvalues' which are areas outside of the radar domain. Based on analyzing
+a small subset of raw data from the MRMS Reanalysis Dataset and then netcdfs dervied from quantized PNGs from the
+Iowa State Mesonet, it appears that missing and fillvalues are assigned a value of 'nan'. Just to be safe,
+the script for generating daily netcdfs from these data assigns a value of 'nan' to all negative values,
+meaning a 'nan' can represent either missing data OR fillvalues."""}
+
+lst_problems = []
+lst_ds = []
+# i = -1
+
+
+# to define chunks
+# tsteps = 720 # assuming 2 minute time intervals which will generate smaller chunks
+# total_size_MB = tsteps * num_lats * num_lons * size_of_float32 * MB_per_bit
+# target_chunks_size_MB = int(chnk_sz.split("MB")[0])
+# num_chunks = total_size_MB / target_chunks_size_MB
+# chnks_per_dim = np.sqrt(num_chunks)
+# chnk_lat = int(round(num_lats / chnks_per_dim))
+# chnk_lon = int(round(num_lons / chnks_per_dim))
+# chnk_time = int(round(tsteps / num_chunks))
+for i, f in enumerate(files):
+    # break
+    # open dataset
+    if ".grib2" in f:
+        if i == 0: # do everything for the grib file in a single iteration of the loop
+            path = Path(f)
+            fldr_parent = path.parent.absolute()
+            year = extract_file_timestep(f).date().year
+            if year < 2012:
+                origin = "nssl_preciprate_reanalysis_dataset_20010101_to_20111231"
+                tsteps = 288 # num of 5 minute timesteps in 24h
+            else:
+                origin = "iowa_state_mesonet_preciprate_dataset_20150101_to_present"
+                tsteps = 720 # num of 2 minute timesteps in 24h
+            # create temporary grib combining all the files for a single day
+            # delete temporary grib file if it already exists
+            # output_file = f'{fldr_out_tmp_grib}{in_date}.grib2'
+            # try:
+            #     os.remove(output_file)
+            # except:
+            #     # file doesn't exist
+            #     pass
+            # concatenate grib files
+            # try:
+            #     # Ensure the directory exists
+            #     os.makedirs(os.path.dirname(output_file), exist_ok=True)
+            #     # concatenate grib files
+            #     # for f in files:
+            #     #     with open(output_file, "ab") as myfile, open(f, "rb") as file2:
+            #     #         myfile.write(file2.read())
+            # except:
+            #     sys.exit("Script failed when attempting to concatenat grib files. The number of files on this day was {}. The first file was {} and the last was {}.".format(len(files), files[0], files[-1]))
+            # open concatenated grip file and remove unnecessary variables and coordinates
+            #%% work
+            bm_time2 = time.time()
+            lst_valid_files = []
+            for file in files:
+                try:
+                    # Open the GRIB file using cfgrib to create the index
+                    ## silence warnings
+                    original_stderr = sys.stderr
+                    sys.stderr = open(os.devnull, 'w')
+                    ds_temp = cfgrib.open_file(file)
+                    del ds_temp
+                    gc.collect()
+                    lst_valid_files.append(file)
+                except EOFError:
+                    # restore original error outputs
+                    print(f"Encountered EOF error when trying to open {file}. Attempting to redownload...")
+                    sys.stderr = original_stderr
+                    # try re-downloading the file
+                    year = in_date[0:4]
+                    month = in_date[4:6]
+                    day = in_date[6:8]
+                    url = f"https://mtarchive.geol.iastate.edu/{year}/{month}/{day}/mrms/ncep/PrecipRate/{file.split('/')[-1]}.gz"
+                    f_downloaded, http_message = urllib.request.urlretrieve(url, f"{file}.gz")
+                    # check that the file is a valid gz file; if so, unzip it and open it
+                    with open(f_downloaded, 'rb') as f:
+                        file_header = f.read(2)  # Read the first two bytes
+                    if file_header == b'\x1f\x8b':
+                        with gzip.open(f_downloaded, 'rb') as f_in:
+                            with open(file, 'wb') as f_out:
+                                shutil.copyfileobj(f_in, f_out)
+                                ds_temp = cfgrib.open_file(file)
+                                del ds_temp
+                                gc.collect()
+                                lst_valid_files.append(file)
+                                print("Successfully re-downloaded and unzipped file.")
+                    else:
+                        with open(f_downloaded, 'rb') as f:
+                            file_header = f.read(100)  # Read the first two bytes
+                        print(f"Downloaded file was not a valid .gz file. Header of downloaded file: {file_header}")
+                        os.remove(f_downloaded)
+                        os.remove(file)
+                except Exception as e:
+                    sys.stderr = original_stderr
+                    print(f"Failed to create index file for {file}: {e}")
+                finally:
+                    sys.stderr = original_stderr
+            print(f"after time {(time.time() - bm_time2)/60:.2f} min, created idx files for grib data")
+            # make sure files all have the same lat and lon coords
+            #%% end work
+            try:
+                # open all files ensuring the same latitude and longitude coordinates in each one
+                lst_ds = []
+                n_lats_reindexed = 0
+                n_lons_reindexed = 0
+                for f_idx, file_temp in enumerate(lst_valid_files):
+                    ds = xr.open_dataset(file_temp, engine="cfgrib", chunks={"time":"auto", "longitude":'auto', "latitude":'auto'})
+                    ds = ds.sortby(["latitude", "longitude"])
+                    lat = ds.latitude.values
+                    lon = ds.longitude.values
+                    if (~(lat == v_lats_most_recent.values)).sum() > 0:
+                        if len(lat) != len(v_lats_most_recent.values):
+                            sys.exit("When updating mismatching coordinates, discovered missing spatial coordinates.")
+                        ds["latitude"] = v_lats_most_recent.values
+                        n_lats_reindexed += 1
+                        # print(f"updating latitude for {file_temp}")
+                    if (~(lon == v_lons_most_recent.values)).sum() > 0:
+                        if len(lon) != len(v_lons_most_recent.values):
+                            sys.exit("When updating mismatching coordinates, discovered missing spatial coordinates.")
+                        ds["longitude"] = v_lons_most_recent.values
+                        # print(f"updating longitude for {file_temp}")
+                        n_lons_reindexed += 1
+                    lst_ds.append(ds)
+                if n_lats_reindexed + n_lons_reindexed > 0:
+                    print(f"Out of {len(lst_valid_files)} total files, assigned most recent coordinates {n_lats_reindexed} latitudes and {n_lons_reindexed} longitudes")
+                    
+                ds_comb = xr.combine_nested(lst_ds, concat_dim = "time").chunk({"time":"auto", "longitude":'auto', "latitude":'auto'})
+
+                # bm_time = time.time()
+                # ds_comb = xr.open_mfdataset(lst_valid_files, engine="cfgrib", combine = "nested",
+                #                             concat_dim="time",
+                #                             parallel = True,
+                #                             chunks={"time":"auto", "longitude":'auto', "latitude":'auto'})
+                # print(f"after time {(time.time() - bm_time)/60:.2f} min, opened grib files as single netcdf")
+                # ds_comb = xr.open_dataset(output_file, engine="cfgrib", chunks={"time":"auto", "longitude":'auto', "latitude":'auto'},
+                #                     backend_kwargs={'indexpath': ''})
+                try:
+                    ds_comb = ds_comb.drop_vars("surface")
+                except:
+                    pass
+                try:
+                    del ds_comb.coords['heightAboveSea']
+                except:
+                    pass
+                try:
+                    del ds_comb.coords['valid_time']
+                except:
+                    pass
+                try:
+                    del ds_comb.coords['step']
+                except:
+                    pass
+            except:
+                sys.exit("Failed to create dataset of grib files for date {}".format(in_date))
+            # rename rainfall variable for RainyDay
+            ds_comb = ds_comb.rename({"unknown":"rainrate"})
+            # change datatypes from float64 to float 32 to save memory
+            ds_comb["longitude"] = ds_comb["longitude"].astype(np.float32)
+            ds_comb["latitude"] = ds_comb["latitude"].astype(np.float32)
+            # define attributes
+            ds_comb.attrs['rainrate_units'] = "mm_per_hour"
+            ds_comb.attrs['time_units'] = "proceeding"
+            ds_comb.attrs['time_zone'] = "UTC"
+            ds_comb.attrs['longitude_units'] = "degrees_east"
+            ds_comb.attrs['latitude_units'] = "degrees_north"
+            ds_comb.attrs['gridcell_feature_represented_by_coordinate'] = "center"
+            ds_comb.attrs['data_source'] = {"origin":origin,
+                                "units_information":"https://www.nssl.noaa.gov/projects/mrms/operational/tables.php",
+                                "download_page_for_data_from_2001-2011_reanalysis_dataset":"https://edc.occ-data.org/nexrad/mosaic/",
+                                "download_page_example_for_data_from_2015_to_present":"https://mtarchive.geol.iastate.edu/2020/09/09/mrms/ncep/PrecipRate/",
+                                "note":"""Products at the Iowa State Environmental Mesonet were based on MRMS
+            version 10.5-11.5 from 10/2014-9/2020 and version 12-12.1 
+            from 10/2020 to present according to Jian Zhang, the first 
+            author on the NSSL reanalysis dataset. They are working on 
+            a reanalysis dataset from 2012-present which should be ready 
+            in 2022 or 2023."""}
+            ds_comb.attrs['warnings'] = dic_warnings
+        else:
+            continue
+    else: # this section deals with the quantized netcdfs that actually turned out to be garbage data
+        sys.exit("Assuming this is a quantized netcdf, these turned out to be gargage data so not using.")
+        # try:
+        #     ds = xr.open_dataset(f, chunks={"longitude":'auto', "latitude":'auto'})
+        # except:
+        #     continue
+        # # define attributes
+        # ds.attrs['rainrate_units'] = "mm"
+        # ds.attrs['time_units'] = "proceeding"
+        # ds.attrs['time_zone'] = "UTC"
+        # ds.attrs['longitude_units'] = "degrees_west"
+        # ds.attrs['latitude_units'] = "degrees_north"
+        # ds.attrs['gridcell_feature_represented_by_coordinate'] = "lower_left"
+        # ds.attrs['data_source'] = {"origin":"iowa_state_mesonet_quantized_pngs_to_netcdfs_dataset_20130801_to_20141231",
+        #                       "units_information":"https://mesonet.agron.iastate.edu/GIS/rasters.php?rid=3",
+        #                       "example_download_link":"https://mesonet.agron.iastate.edu/cgi-bin/request/raster2netcdf.py?dstr=201410250000&prod=mrms_a2m"}
+        # # standardize dimensions
+        # tstamp = extract_file_timestep(f)
+        # ds.coords["time"] = tstamp
+        # ds = ds.expand_dims({"time":1})
+        # ds = ds.rename({"lon":"longitude", "lat":"latitude", "mrms_a2m":"rainrate"})
+        # ds["rainrate"] = ds["rainrate"].astype(np.float32)
+        # ds = ds.chunk(chunks={"longitude":'auto', "latitude":'auto', "time":1})   
+        # # extract lat and long for first dataset to compare with all the others
+        # if i == 0:       
+        #     # extract latitude and longitude coordinates
+        #     longitude_first_tstep = ds["longitude"].values
+        #     latitude_first_tstep = ds["latitude"].values
+        # # check to make sure the longitude and latitude values are unchanged
+        # else:
+        #     long_dif = np.unique(longitude_first_tstep - ds["longitude"].values)
+        #     lat_dif = np.unique(latitude_first_tstep - ds["latitude"].values)
+        #     if len(long_dif) > 1 or len(lat_dif) > 1:
+        #         dic_warnings["grid_is_unchanged_between_timesteps"] = False
+        #     if len(ds["longitude"].values) != 7000 or len(ds["latitude"].values) != 3500:
+        #         dic_warnings["data_conforms_to_standard_grid_dimensions"] = False
+        # ds.attrs['warnings'] = dic_warnings
+        # lst_ds.append(ds)
+        # ds_comb = xr.concat(lst_ds, dim="time") 

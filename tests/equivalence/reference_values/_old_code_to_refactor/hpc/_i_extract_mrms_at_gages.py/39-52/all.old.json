@@ -1,0 +1,18 @@
+{
+  "archive": null,
+  "digests": {
+    "case": "e6fb2747b7b9042b5bc68de59432d3800283e55defdca4f3a5205d9a117f1346",
+    "environment": "8903ba53172b92073369af4339cb5921c4442377798341aa0fc6edff0ca5bc0c",
+    "picker": "f4a93a5d05b42304626546b9d0777928831837d05300d9587565627b4c55c0f6",
+    "prepare": "9e2c5f6051a5fd44df2025231f254bd5ddb3ab81233fb0573d8f45a5d5438d88",
+    "texts": "96e6fd558bb4b928b5cf89f6924571177fe73862614c59df25031611f7eaf764"
+  },
+  "error": "AttributeError: module 'fiona' has no attribute 'path'",
+  "identity": {
+    "lock_digest": "921277680fdc4e57c9e36679fd331bc519a4665147fb9ec0cb4c0c86a73c8dd4",
+    "machine": "x86_64",
+    "python_version": "3.11.15",
+    "settings_digest": "206f7066111a41b74449ed8c13ae2b873900fc491ceb7d07ae347f30863859f2"
+  },
+  "source": "_old_code_to_refactor/hpc/_i_extract_mrms_at_gages.py:39-52"
+}

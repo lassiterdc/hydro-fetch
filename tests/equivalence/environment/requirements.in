@@ -1,0 +1,31 @@
+# Packages of the locked environment that runs the equivalence tests.
+#
+# Resolved into lock.txt by uv for Linux x86-64 and one exact Python 3.13 patch
+# version. No package here puts a version limit on pyproject.toml: this lock
+# serves the equivalence tests only.
+
+numpy
+pandas
+xarray
+dask
+zarr
+scipy
+netcdf4
+rasterio
+geopandas
+cfgrib
+eccodes
+rioxarray
+flox
+bottleneck
+numbagg
+noaa-coops
+pytest
+pyyaml
+shapely
+matplotlib
+cartopy
+tqdm
+s3fs
+pytz
+geodatasets

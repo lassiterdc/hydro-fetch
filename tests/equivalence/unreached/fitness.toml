@@ -1,0 +1,126 @@
+# Unexecuted legacy lines of the fitness system, each with its reason.
+
+[[line]]
+path = "_old_code_to_refactor/from_multidriver_swg/_a_dwnld_and_process_water-level-data.py"
+line = 379
+reason = 'the combined-tests branch succeeds on the first candidate year and breaks before the daily-maximum branch'
+
+[[line]]
+path = "_old_code_to_refactor/from_multidriver_swg/_a_dwnld_and_process_water-level-data.py"
+line = 380
+reason = 'the combined-tests branch succeeds on the first candidate year and breaks before the daily-maximum branch'
+
+[[line]]
+path = "_old_code_to_refactor/from_multidriver_swg/_a_dwnld_and_process_water-level-data.py"
+line = 381
+reason = 'the combined-tests branch succeeds on the first candidate year and breaks before the daily-maximum branch'
+
+[[line]]
+path = "_old_code_to_refactor/from_multidriver_swg/_a_dwnld_and_process_water-level-data.py"
+line = 382
+reason = 'the combined-tests branch succeeds on the first candidate year and breaks before the daily-maximum branch'
+
+[[line]]
+path = "_old_code_to_refactor/from_multidriver_swg/_a_dwnld_and_process_water-level-data.py"
+line = 383
+reason = 'the combined-tests branch succeeds on the first candidate year and breaks before the daily-maximum branch'
+
+[[line]]
+path = "_old_code_to_refactor/from_multidriver_swg/_a_dwnld_and_process_water-level-data.py"
+line = 384
+reason = 'the combined-tests branch succeeds on the first candidate year and breaks before the daily-maximum branch'
+
+[[line]]
+path = "_old_code_to_refactor/from_multidriver_swg/_c_gen_ncei_hrly_and_daily_data.py"
+line = 81
+reason = 'cutoff_date is None in the only case, so the cutoff branch is not taken'
+
+[[line]]
+path = "_old_code_to_refactor/hpc/_da3_qaqc_resampling.py"
+line = 141
+reason = 'the pre-existing scratch daily file matches no daily output, so no day is skipped'
+
+[[line]]
+path = "_old_code_to_refactor/hpc/_da3_qaqc_resampling.py"
+line = 150
+reason = 'every data variable on a processed day lacks a time coordinate, so none is excluded'
+
+[[line]]
+path = "_old_code_to_refactor/hpc/_da3_qaqc_resampling.py"
+line = 168
+reason = 'the processed month produces at least one daily scratch file, so the empty-month branch is not reached'
+
+[[line]]
+path = "_old_code_to_refactor/hpc/_da3_qaqc_resampling.py"
+line = 169
+reason = 'the processed month produces at least one daily scratch file, so the empty-month branch is not reached'
+
+[[line]]
+path = "_old_code_to_refactor/hpc/_da3_qaqc_resampling.py"
+line = 208
+reason = 'monthly outputs are always present, so the no-data branch is not reached'
+
+[[line]]
+path = "_old_code_to_refactor/hpc/_da3_qaqc_resampling.py"
+line = 209
+reason = 'monthly outputs are always present, so the no-data branch is not reached'
+
+[[line]]
+path = "_old_code_to_refactor/hpc/_da3_qaqc_resampling.py"
+line = 242
+reason = 'the monthly scratch directory is removed successfully, so the rmtree exception handler is not reached'
+
+[[line]]
+path = "_old_code_to_refactor/hpc/_da3_qaqc_resampling.py"
+line = 243
+reason = 'the monthly scratch directory is removed successfully, so the rmtree exception handler is not reached'
+
+[[line]]
+path = "_old_code_to_refactor/local/a0_qaqc_bias_corrected_mrms_data.py"
+line = 113
+reason = 'logcount defaults to True in the only case, so the non-log hexbin branch is not taken'
+
+[[line]]
+path = "_old_code_to_refactor/local/a0_qaqc_bias_corrected_mrms_data.py"
+line = 114
+reason = 'logcount defaults to True in the only case, so the non-log hexbin branch is not taken'
+
+[[line]]
+path = "_old_code_to_refactor/local/a0_qaqc_bias_corrected_mrms_data.py"
+line = 183
+reason = 'both totals are positive in the only case, so the empty-condition print is not taken'
+
+[[line]]
+path = "_old_code_to_refactor/local/a0_qaqc_bias_corrected_mrms_data.py"
+line = 203
+reason = 'both totals are positive in the only case, so the empty-condition print is not taken'
+
+[[line]]
+path = "_old_code_to_refactor/local/b_generate_visualizations_of_gaga_vs_mrms_events.py"
+line = 207
+reason = 'each gage output folder does not exist yet, so os.mkdir succeeds and does not continue'
+
+[[line]]
+path = "_old_code_to_refactor/local/b_generate_visualizations_of_gaga_vs_mrms_events.py"
+line = 208
+reason = 'each gage output folder does not exist yet, so os.mkdir succeeds and does not continue'
+
+[[line]]
+path = "_old_code_to_refactor/local/d_compare_gaga_vs_mrms_events_vs_stageIV.py"
+line = 418
+reason = 'quant is None in the only case, so the quantile bin branch is not taken'
+
+[[line]]
+path = "_old_code_to_refactor/local/d_compare_gaga_vs_mrms_events_vs_stageIV.py"
+line = 419
+reason = 'quant is None in the only case, so the quantile bin branch is not taken'
+
+[[line]]
+path = "_old_code_to_refactor/local/d_compare_gaga_vs_mrms_events_vs_stageIV.py"
+line = 420
+reason = 'quant is None in the only case, so the quantile bin branch is not taken'
+
+[[line]]
+path = "_old_code_to_refactor/local/d_compare_gaga_vs_mrms_events_vs_stageIV.py"
+line = 421
+reason = 'quant is None in the only case, so the quantile bin branch is not taken'

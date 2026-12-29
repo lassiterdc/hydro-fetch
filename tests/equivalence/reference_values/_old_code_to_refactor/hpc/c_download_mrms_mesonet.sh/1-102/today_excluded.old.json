@@ -1,0 +1,18 @@
+{
+  "archive": "npz-bytes:1:255c0d0b1b04d3df8b31fd1d4c265819c1c874fe3a2e80eaa842e856843b8e54",
+  "digests": {
+    "case": "86b475799f21523cf13ad5e48b2f3980febe9bbcc570027d257226cab8c018aa",
+    "environment": "8903ba53172b92073369af4339cb5921c4442377798341aa0fc6edff0ca5bc0c",
+    "picker": "99dcaec427dc243b245d0732499312f7729c839e34bdaf3d8d900c7fedad8d21",
+    "prepare": "9497d94b8debc23ca5a48ad4a1cb970db86fc3d31665e52ae78acfc2d6391727",
+    "texts": "28f19d16571faf7fdb620fafb7a061b30323d163410ef171a9877f8a4eec6b1c"
+  },
+  "error": null,
+  "identity": {
+    "lock_digest": "921277680fdc4e57c9e36679fd331bc519a4665147fb9ec0cb4c0c86a73c8dd4",
+    "machine": "x86_64",
+    "python_version": "3.11.15",
+    "settings_digest": "206f7066111a41b74449ed8c13ae2b873900fc491ceb7d07ae347f30863859f2"
+  },
+  "source": "_old_code_to_refactor/hpc/c_download_mrms_mesonet.sh:1-102"
+}

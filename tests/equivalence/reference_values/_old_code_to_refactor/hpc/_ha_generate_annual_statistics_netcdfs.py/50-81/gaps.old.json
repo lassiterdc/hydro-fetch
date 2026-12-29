@@ -1,0 +1,18 @@
+{
+  "archive": "npz-bytes:1:3f45cf430cfe6cc5959fdf83b5981eec6e4e880194050668aeb50db0f8d8074e",
+  "digests": {
+    "case": "845a591292932b75fa1109aff1fbcd03439ed3381e89a5506e431c93cfc8cb5e",
+    "environment": "8903ba53172b92073369af4339cb5921c4442377798341aa0fc6edff0ca5bc0c",
+    "picker": "256a700c9df1e3df729dccad4900c7660adf47a04d7f66cf4ef839784dbde8eb",
+    "prepare": "35a6421bae802ee06c4b06503b06501000eae93e481469e13dfe1355504a219b",
+    "texts": "e0e7f2d51b00338259871125fd612bd8e82b2b1a68e5300eb9d23adfb3f22215"
+  },
+  "error": null,
+  "identity": {
+    "lock_digest": "921277680fdc4e57c9e36679fd331bc519a4665147fb9ec0cb4c0c86a73c8dd4",
+    "machine": "x86_64",
+    "python_version": "3.11.15",
+    "settings_digest": "206f7066111a41b74449ed8c13ae2b873900fc491ceb7d07ae347f30863859f2"
+  },
+  "source": "_old_code_to_refactor/hpc/_ha_generate_annual_statistics_netcdfs.py:50-81"
+}

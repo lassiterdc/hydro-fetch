@@ -1,0 +1,18 @@
+{
+  "archive": null,
+  "digests": {
+    "case": "04e7d83a2a619db5e4b4ab189a7b71bf1b5bb5b644e30c88d9e1ee6202bff342",
+    "environment": "8903ba53172b92073369af4339cb5921c4442377798341aa0fc6edff0ca5bc0c",
+    "picker": "0549475ccbe3ce8a1e62dfc257f47277d07014d1b00b76308e33030217ccbe15",
+    "prepare": "7cb2fc09b88e0fd5237c554b6c8717c76568519522c358f38607438be7fbcda5",
+    "texts": "1e68073fe5f178835a9a4ffcf30999c7124e816f2ee8f8b3313a0d1f2b1f2d6a"
+  },
+  "error": "ValueError: \n0.5 \\le \\mu_{MRMS} \\le 0.75 \\ (\\alpha=95 \\%) \n    ^\nUnknown symbol: \\le, found '\\'  (at char 4), (line:1, col:5)",
+  "identity": {
+    "lock_digest": "921277680fdc4e57c9e36679fd331bc519a4665147fb9ec0cb4c0c86a73c8dd4",
+    "machine": "x86_64",
+    "python_version": "3.11.15",
+    "settings_digest": "206f7066111a41b74449ed8c13ae2b873900fc491ceb7d07ae347f30863859f2"
+  },
+  "source": "_old_code_to_refactor/local/d_compare_gaga_vs_mrms_events_vs_stageIV.py:405-449"
+}

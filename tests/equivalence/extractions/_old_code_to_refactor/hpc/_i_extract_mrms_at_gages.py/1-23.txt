@@ -1,0 +1,23 @@
+#%% import libraries
+import shutil
+import pandas as pd
+import sys
+from glob import glob
+import xarray as xr
+import time
+from __utils import *
+import os
+from tqdm import tqdm
+import geopandas as gpd
+import rioxarray as rxr
+import dask
+
+start_time = time.time()
+
+final_output_type = "zarr"
+
+if final_output_type == "zarr":
+    engine = "zarr"
+else:
+    engine = "h5netcdf"
+

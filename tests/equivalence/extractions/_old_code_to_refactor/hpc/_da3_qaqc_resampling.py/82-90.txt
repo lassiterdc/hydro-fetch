@@ -1,0 +1,9 @@
+def return_monthly_files_for_year(year):
+    lst_files = glob(fldr_scratch_zarr + "da3_qaqc_{}*.zarr".format(year))
+    lst_monthly_outputs = []
+    for f in lst_files:
+        if "-" in f.split(str(year))[-1]:
+            continue
+        lst_monthly_outputs.append(f)
+    return lst_monthly_outputs
+

@@ -1,0 +1,18 @@
+{
+  "archive": "npz-bytes:1:e7e7f9b76f118615ec048f6bb17a068bcac278d4f2ffe5cbf42cbe6892afa587",
+  "digests": {
+    "case": "bf9dba031dec13f1c110500feb969c1ce89df92ff8990ce82e4907374e8f5f2d",
+    "environment": "8903ba53172b92073369af4339cb5921c4442377798341aa0fc6edff0ca5bc0c",
+    "picker": "0cd30616c7caac500e92a9bdf18fbf09ddf6810730284ebea268efae73838c15",
+    "prepare": "84975590c7318d804d779e3559fb9eb0986e549da24bea357a9bfffbc61e6e68",
+    "texts": "0dde905103d164f2965f519fe94b27a2ba5a514494d39368a8301052db2443be"
+  },
+  "error": null,
+  "identity": {
+    "lock_digest": "921277680fdc4e57c9e36679fd331bc519a4665147fb9ec0cb4c0c86a73c8dd4",
+    "machine": "x86_64",
+    "python_version": "3.11.15",
+    "settings_digest": "206f7066111a41b74449ed8c13ae2b873900fc491ceb7d07ae347f30863859f2"
+  },
+  "source": "_old_code_to_refactor/from_multidriver_swg/_c_gen_ncei_hrly_and_daily_data.py:51-100"
+}

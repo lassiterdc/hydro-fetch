@@ -35,10 +35,11 @@ obvious = "Keep correction bounds 0.01-20, quantiles, grid corners, removed meta
 [[item]]
 lines = [70, 77]
 digest = "lines-inclusive:1:a56711e5b54b29b7ca5ee0c587a114cfb2a0500718d4dc2e07e16ce41aa45d11"
-verdict = "scope-in"
-reason = "Zarr compression settings used for every output."
-system = "delivery"
-obvious = "Zarr compression settings used for every output."
+verdict = "discard"
+reason = "The code is identical to _old_code_to_refactor/from_multidriver_swg/_local_utils.py:20-25."
+same_as = "_old_code_to_refactor/from_multidriver_swg/_local_utils.py:20-25"
+system = "product"
+obvious = "The code is identical to _old_code_to_refactor/from_multidriver_swg/_local_utils.py:20-25."
 
 [[item]]
 lines = [78, 93]
