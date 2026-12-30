@@ -1055,9 +1055,17 @@ def clear_unit(claim: Claim, archive: str, unit: str, names: Iterable[str]) -> P
     require(claim)
     root = claim.root
     folder = root / "runs" / claim.run / "incoming" / check_name(archive, "archive") / check_name(unit, "unit")
-    recorded = {
-        item.path for entry in history(root, archive) if isinstance(entry, RetrievalRecord) for item in entry.files
-    }
+    recorded: set[str] = set()
+    archives = root / "records"
+    if archives.is_dir():
+        for archive_dir in sorted(archives.iterdir()):
+            if archive_dir.is_dir():
+                recorded.update(
+                    item.path
+                    for entry in history(root, archive_dir.name)
+                    if isinstance(entry, RetrievalRecord)
+                    for item in entry.files
+                )
     with contextlib.suppress(FileNotFoundError):
         for path in sorted(folder.rglob("*"), key=lambda found: len(found.parts), reverse=True):
             if path.relative_to(root).as_posix() in recorded:
