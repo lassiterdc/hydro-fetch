@@ -5,7 +5,7 @@ description: Follows normalized MRMS and AORC grids into gage-area stores, neare
 tags: [mrms, aorc, gis, swmm, rainfall]
 verified:
   - by: openwiki/0.9.0
-    at: 2026-11-20T07:39:11.002Z
+    at: 2026-12-30T05:28:50.428Z
 sources:
   - id: openwiki-source-828e147ffd4218bc88d6e77d
     resource: repo://_old_code_to_refactor/from_multidriver_swg/_b_gen_wshed-precip-tseries-from-mrms.py
@@ -19,7 +19,11 @@ sources:
     resource: repo://_old_code_to_refactor/hpc/i_extract_mrms_data_at_gages.sh
   - id: openwiki-source-cd5c6f59ac6b5e2aae5e4f8c
     resource: repo://_old_code_to_refactor/local/a2_create_mrms_vs_gage_csv.py
-generated: { by: "omp", at: "2026-11-20T07:39:11.002Z" }
+  - id: openwiki-source-642add6b4a8bd8436dd0bc71
+    resource: repo://docs/usage.md
+  - id: openwiki-source-914226a9eab443e01dbd49e9
+    resource: repo://src/hydro_fetch/delivery/swmm_series.py
+generated: { by: "omp", at: "2026-12-30T05:28:50.428Z" }
 ---
 
 # Gage extraction and SWMM rainfall inputs
@@ -60,6 +64,10 @@ The subcatchment mapping CSV uses the selected-row index as `raingage_id`; do no
 The active export divides rainfall values by 25.4, converting mm/hr to in/hr. It writes one `.dat` file per column with two semicolon-comment header lines, followed by tab-separated date (`MM/DD/YYYY`), time and precipitation value, without a station column or column header. Only positive values remain. This describes the actual export, not the different station/year/month/day layout quoted in the script comment.
 
 The export selects **all** columns as gage IDs, including `rain_mean` and potentially boolean `bias_corrected`. It therefore writes a mean-as-gage file and can convert status flags into spurious rainfall. A downstream reader must distinguish grid-cell columns from metadata rather than infer that every `.dat` corresponds to a valid gage. This defect is recorded in the absorption README as well as visible in the code.
+
+## Modern SWMM delivery is water-level only
+
+The package's `swmm_time_series` delivery form is not a replacement for this rainfall formatter. It accepts `use="water_level"` only and rejects products whose recorded vertical datum is missing or differs from the model datum. Use [Model product delivery](model-product-delivery.md) for that workflow; a `.dat` extension does not make these two outputs interchangeable.
 
 ## Separate gage-event comparison
 

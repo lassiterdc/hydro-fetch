@@ -1,14 +1,16 @@
 ---
 type: testing workflow
 title: Legacy equivalence tests and failure attribution
-description: Explains how direct imports and lifts supply legacy reference values, how comparison evidence is checked, and how disagreements are attributed.
+description: Explains how cited legacy lifts, locked reference values, comparison licences and defect rulings determine equivalence-test outcomes.
 tags: [equivalence, testing, legacy, migration]
 verified:
   - by: openwiki/0.9.0
-    at: 2026-12-26T05:45:29.862Z
+    at: 2026-12-30T05:28:50.428Z
 sources:
   - id: openwiki-source-a9f7ffa53f7068fa5590b65e
     resource: repo://.github/workflows/equivalence.yml
+  - id: openwiki-source-05ccef8d4cf1698187f20464
+    resource: repo://pyproject.toml
   - id: openwiki-source-4c00fb0b7b4c9c6fb9cbc027
     resource: repo://src/hydro_fetch/equivalence/capability_census.py
   - id: openwiki-source-28ba354aa244fee7ded9f75b
@@ -17,20 +19,21 @@ sources:
     resource: repo://src/hydro_fetch/equivalence/failure_report.py
   - id: openwiki-source-7d9e350eb93cb45b8656185a
     resource: repo://src/hydro_fetch/equivalence/lift_runner.py
-generated: { by: "omp", at: "2026-12-26T05:45:29.862Z" }
+  - id: openwiki-source-1abb400f748ec4b01f16e91a
+    resource: repo://src/hydro_fetch/equivalence/reference_values.py
+generated: { by: "omp", at: "2026-12-30T05:28:50.428Z" }
 ---
 
 # Legacy equivalence tests and failure attribution
 
-An equivalence test compares a replacement with one cited legacy item. The test body supplies an `OldSide`, a callable for the new side, and a reshape function; the decorator applies the supplied comparator to the reshaped values. A pass establishes agreement for that citation and those inputs, not for the entire historical workflow.
+An equivalence test compares a replacement with one cited legacy item. A lift declaration prepares and runs the old text; the decorated test picks named outputs from the resulting namespace. The new callable returns named outputs from a fresh build of the same case. Agreement is evidence for that citation and those inputs, not for the entire historical workflow.
 
 ## Establish the old result
 
-- **Direct import:** `old_side` calls the supplied function with loaded inputs. Use this when the legacy code can be imported and called directly.
 - **Lift:** `run_lift` obtains declared names and a result extractor, then runs the stored supporting ranges followed by the target range in one namespace. Before executing any range, it checks for missing names and unused declarations. A lift executes trusted legacy code in process; the name check is not isolation.
-- **Adapted lift:** The runner accepts an adapted copy only when its stored diff matches the difference from the original stored text. Selecting adapted mode requires at least one adapted copy among the selected ranges. Star imports are refused in the text that will execute, so the adapted text must resolve them explicitly.
+- **Adapted lift:** The runner accepts an adapted copy only when its stored unified diff matches the difference from the original. Declaring adapted mode requires at least one adapted copy among the selected ranges. A star import in executable text requires its module to be supplied as a stand-in. Stand-ins apply during execution and output picking and are restored before the new side runs.
 
-Both old-side paths return the result, a loader, and a digest of the declaration's parsed source. The comparison wrapper copies the old result and reloads the inputs for the new side. Built inputs call their factories again; disk inputs are checked against their declared digest before each load. Factories and loaders must actually return fresh values to avoid sharing mutable state.
+The lift returns the outputs, a case builder and five digests: texts, preparation, picker, case and environment. The wrapper deep-copies the old outputs and rebuilds inputs in a separate temporary directory. Each build receives a fresh copy of the plain case values.
 
 ## Check the citation and competing versions
 
@@ -40,12 +43,14 @@ At decoration time, the cited item and the declared alternative keys must be pre
 
 ## Interpret a failure
 
-Before comparing outputs, the wrapper refuses stored references whose declaration digest no longer matches. For a characterized stored reference, the classifier gives a mismatch after environment movement `ENVIRONMENT-DRIFT`, and one in the same environment `ORACLE-UNSTABLE`. A same-environment independent reference that disagrees then yields `LIFT-WRONG`. Those outcomes take precedence over agreement with the new result.
+Only a usable `today` reference can make the live old result `ORACLE-UNSTABLE`; missing, stale or damaged references do not stop the live comparison. A failed hand-worked check yields `LIFT-WRONG`. Both checks happen before the wrapper invokes the new implementation.
 
-If the reference checks do not decide the case, agreement passes; missing new code or an unexplained mismatch yields `NEW-WRONG`. A mismatch against behavior already ruled wrong yields `OLD-WRONG` if the replacement does not owe that behavior, or `OLD-WRONG-PRESERVED` if it still does. Evidence, old-side, or comparator failures can instead void the comparison.
+The wrapper resolves each output's licence before comparison; an undeclared licence defaults to exact comparison. An output that is missing or differs without a ruling yields `NEW-WRONG`. A `kept` defect requires exact agreement and otherwise yields `OLD-WRONG-PRESERVED`; a `corrected` defect must satisfy the declared right value, and an accepted difference is recorded as `OLD-WRONG` without failing the test. Evidence, old-side, or comparator failures can instead void the comparison.
 
 ## CI boundary
 
-The checked-in equivalence workflow runs `python -m pytest tests/equivalence -q` with `PYTHONPATH=src` on Python 3.11–3.13. This checkout has register and extraction data at that location but no equivalence test modules. The workflow definition is not evidence of passing coverage.
+The push and pull-request matrix uses `uv run --frozen --extra test` on Python 3.11–3.13. Default pytest collection excludes `corpus` and `locked`. A separate Python 3.13 job runs the corpus using `PYTHONPATH=src python -m hydro_fetch.equivalence.environment run -- -m pytest tests/equivalence/corpus -q`; a push to `main` additionally runs the release check through the environment wrapper.
+
+The Git tree contains corpus modules and locked tests, but those files are absent from the current working tree. The workflow shows configured checks, not passing coverage.
 
 See [Legacy corpus records](legacy-corpus-records.md) for manifest and register ownership, and [Verification and release](verification-and-release.md) for the other build and validation paths.

@@ -5,7 +5,7 @@ description: Explains cluster-specific SLURM launchers, competing path systems, 
 tags: [operations, hpc, slurm, storage, legacy]
 verified:
   - by: openwiki/0.9.0
-    at: 2026-12-26T05:45:29.862Z
+    at: 2026-12-30T05:28:50.428Z
 sources:
   - id: openwiki-source-44430ab12e80984d026cc27f
     resource: repo://_old_code_to_refactor/from_multidriver_swg/_paths.py
@@ -33,14 +33,16 @@ sources:
     resource: repo://environment.yaml
   - id: openwiki-source-05ccef8d4cf1698187f20464
     resource: repo://pyproject.toml
-generated: { by: "omp", at: "2026-12-26T05:45:29.862Z" }
+  - id: openwiki-source-fb74be8ef3d312ff1555014b
+    resource: repo://src/hydro_fetch/acquisition/claim_check.py
+generated: { by: "omp", at: "2026-12-30T05:28:50.428Z" }
 ---
 
 # Legacy execution environments and data lifecycle
 
 ## Environment boundaries
 
-The current root `environment.yaml` defines `hydro_fetch` on Python 3.11 with scientific, geospatial and developer tools. It installs the package editable with the `test` extra (`-e .[test]`), which adds pytest, rocrate and pyld through package metadata. The environment also includes Snakemake and a SLURM executor plugin; those dependencies do not establish an implemented Snakemake workflow.
+The current root `environment.yaml` defines `hydro_fetch` on Python 3.11 with scientific, geospatial and developer tools. It installs the package editable with the `test` extra (`-e .[test]`), which adds pytest, rocrate, pyld and swmm-toolkit through package metadata. The environment also includes Snakemake and a SLURM executor plugin; those dependencies do not establish an implemented Snakemake workflow.
 
 Historical cluster exports are different environments: `__env-mrms_analysis.yml` pins Python 3.8.13 and `__env-mrms_processing.yml` pins Python 3.10.5, including platform-specific build strings. Do not equate them with the current environment. The resampling wrapper loads `gcc openmpi eccodes miniforge`, activates `mrms_processing`, and manually sets executable/library/Python search paths, including a Python 3.11 site-packages path. That mismatch with the historical processing export requires attention before execution. The wrapper also constructs `LD_LIBRARY_PATH` and `PYTHONPATH` using the current `PATH`, not their respective previous values.
 
@@ -79,6 +81,10 @@ Do not treat these legacy launchers as safe copy-paste quickstart commands:
 - `g_mrms_delete_raw_data.sh` recursively deletes entire raw NSSL or Mesonet roots by array index, not just validated processed dates. Its completion echo does not verify downstream completeness or backups.
 
 Before any operational run, resolve the actual site paths, inspect expected date coverage and retained performance evidence, and separate temporary data from irreplaceable raw inputs. These scripts contain no transactional handoff tying raw deletion to verified downstream products.
+
+## Check a shared filesystem before using a raw store
+
+The package's raw-store claim probe is separate from the legacy SLURM wrappers. On each of two machines, run `python -m hydro_fetch.acquisition.claim_check run DIR --rank R --starts N` with the same shared probe directory and start count, using ranks `0` and `1`. Then run `python -m hydro_fetch.acquisition.claim_check summary DIR` on one machine. Each start races for a fresh store and leaves the winning claim open. A `supported` result requires one winner per start across the two hosts and at least one observed loss at the hard-link operation. Read the printed verdict: both `supported` and `not supported` exit with status 0. See [Source files and the raw store](../workflows/source-files-and-raw-store.md) for the acquisition workflow.
 
 ## Related pages
 

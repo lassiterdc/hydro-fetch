@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "pageVersion": "sha256:82670585349a23ce0695a65dc1619c3a42b3e7f8ca3aaaa49d0c16bde6665616",
+  "pageVersion": "sha256:4eeead6c8b22b88baf010ff15a488cd444a5646766366ab6f75534f4390e0582",
   "claims": [
     {
       "id": "claim_77dafb80fb684658957d4153e12f325f",
@@ -147,10 +147,56 @@
           "version": "repo-lines-v1:sha256:99f354afb302a7bcd1bd311bb92da71d04648d927a9f8e6426170e7cf89d88cf:eyJzZWxlY3RlZExpbmVDb3VudCI6MTksImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImY2OWExMzk3NWMyNTZlYzgzMjBlMjAxNjA4M2M5NmRmNjM3Y2EzZDM1YmViZGUyMzE0YmVlM2E0NzExYjU2Y2EiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImViNDA5ZjE2OGIxMTkxMGViODc1ZDFlODY4OTJiOTY0ZWUzY2JjMGMyZGY1NWE0NGEwNGMwMjFiYTlhNzUzOTMiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjhhMjk5M2NiMDAyMTBkYTZmMWRkYzJjZDdlNWUzM2I4MGYxYmY1ZTRhZjE1YjEzMDc2NDExMGRiMjY0ZjY2YWQiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjcwY2UzZjI0YWI0N2MyZjVhOWQzMzdmMzc3ZWQ4NTczZmE1NjU4NDA3NjQwMmYxYWYwNTRhM2RlZDYxOTQ2MmYifQ"
         }
       ]
+    },
+    {
+      "id": "claim_5c1e8c44fe384c72ad401b2fb6d92f99",
+      "statement": "The raw store keeps numbered records apart from the downloaded files, while product emission builds artifact provenance from a supplied Retrieval or parent artifacts rather than reading the raw-store journal as a sidecar.",
+      "evidence": [
+        {
+          "resource": "repo://src/hydro_fetch/acquisition/records.py#L1-L12",
+          "version": "repo-lines-v1:sha256:320537522a4f7eb6337eaacc8b55e5be4e8a5601d0e59540caecec8154e8660d:eyJzZWxlY3RlZExpbmVDb3VudCI6MTIsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImIxNTI0YWU4NDc4ODg3OTY5ZTNhYmRkYzcxYWE1NDQxODliYmRkZjA4ZGEyMDMzMjAzNjY4NzJmMDhkYzUyMzkiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImU5MmVlYTU1M2E2ZTUxY2FlNDQ1NGFjOTFkYTM3ODI1OTFkZjNlZGJkYTBkZDg1YmFlZTY2YTIyNzgxYjE5YjIiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjowLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjYwNTkzNmUwZmNhYzkzYTJjN2EyOWE5YzhkYjFmOTA2MzBjZTM2NTk3MmNhZThmM2RkMGE5NjA4OGIwNmViM2QifQ"
+        },
+        {
+          "resource": "repo://src/hydro_fetch/product/emit.py#L260-L285",
+          "version": "repo-lines-v1:sha256:68e3b26dd3eb8e552c16afb74fdb947611c5e9a7d579e9d5528db2b76d8b9cb8:eyJzZWxlY3RlZExpbmVDb3VudCI6MjYsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjJmYjZlMzZhOGM0MTYxMDg1NjhkMWRhZGU1MDRmOTNlOWY3NDliZDMzYmQzNDU3YzIzNjZmY2Y3YjJjOWZkYWIiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjViMjc2NDgxZTZkZDI0NzA0OTUxYjJiYWEyMWYxMTgxNzhiZmFjZjI0MmU0ZjA0ZTFhZGQwYzNkNjkyNWE4NzgiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6Ijc4NWJiYjYxNTRiZGY4MzZiODgyOTlkZWExZjI0M2U0NjZmYmEwMjFjYWFhMTFhYWNlNmE0YmM4MDgzYzI4MDYiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjZkM2NhNmVjYmRkY2M0NTI0Yjk0M2NhODVkZjQ4ODQzNGNiZTlmOGQxYzE0NTMwYzExOWZiMjAzOGQxNzc3YzEifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_67bb72702c20464f8ca6003034dd505b",
+      "statement": "Delivery opens a container and emits a derived artifact through the shared staging and publication path, with the input product as parent and applicable consumer transformations recorded as method steps.",
+      "evidence": [
+        {
+          "resource": "repo://src/hydro_fetch/delivery/deliver.py#L70-L135",
+          "version": "repo-lines-v1:sha256:52cf806ef0ac27be5e8f0dea433e98a23852ba830a1c743478449c59bc7e5c7c:eyJzZWxlY3RlZExpbmVDb3VudCI6NjYsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjhlY2JiYzRiNDU5NTJkYjUzNDg1NWRjMWM0ZTkyOTFkN2UzMjRkN2JmMzQ3NTQwNTJmYjE1Mzc5ZTcyYzE0OWIiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImIwN2MxNTQwMjg1MjFmMWVmODUxOGJhNTY4MTgzOWE5MzllOGNkZmY1MGZkZjkwOTBlMDVjMzM3YTU2OWQ5MmYiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjNlOGNlMGY3NTNiYzVkZjNhZTYwMzE0ZDc4NDk3MWE5OTExZGNhMWI0M2UzNjM3YzliY2E3OTdlZGIzZmY2YjIiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjJkZTJiMDgzYzE0YzA4ZWU4YWJmNmFjYTQ2ZjNmYmU5NTQzMjM0OTAxNzg3NzZjNTAyMGNjZWQ4OGZkZDhiODQifQ"
+        },
+        {
+          "resource": "repo://src/hydro_fetch/product/emit.py#L279-L295",
+          "version": "repo-lines-v1:sha256:8eb64f839dce82d121a58a448333f9dc2b0c4c5c31fdd5e2656d66f5838429fb:eyJzZWxlY3RlZExpbmVDb3VudCI6MTcsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6Ijk0NzY0NjFlNDRkNzYxMDViNGZiOWQzNmViZjY0NTZhNjYyYWEzY2RmY2U3MjkzYmM4ODk4ZmMwZTJlZmU3OWEiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjhlMjFkM2M3ZDA0NjM4MzE1ZGNjNGEzOGRjODQ0NTAzYWVjN2EwYmJmNTFlNzAyYmE5NjBjMzc0MTNiMDg2NjAiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjUzYzdhZjNkZjZiZTE4OGQ2ODJkMjg3NTIwZjkzNzA4MWEyNGM2MDc3YTExNWEwODU3MTc4YWZmNGYwNjY5NjgiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjoxLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImFhY2JjMjU0NDU0OWNmOTY4OGUzZjIwNjhhNmFjY2Y3YWEzMmMzOGQ2YjFkMDRhYTY1Y2IzM2ZiMTU2ZTE1N2IifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_0697eed42a794a97983c1b4c7955defe",
+      "statement": "SWMM delivery embeds record fields in comments, while CSV, JSON and shapefile are sidecar-only provenance channels; delivery readers are not used by the container opener for product inputs.",
+      "evidence": [
+        {
+          "resource": "repo://src/hydro_fetch/delivery/swmm_series.py#L91-L115",
+          "version": "repo-lines-v1:sha256:b9cca454443e0fd38a04d213aa8818d1eb1c3de5cfa429c0bd1129754d322ec1:eyJzZWxlY3RlZExpbmVDb3VudCI6MjUsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImQ1Mjk3NzljZWMzMjUwNTU2ODk5ZTMzMTRlZTlmYzYyMDU3MzNiZThiODFjODA5ZDM5OTNjYzA1NWQ2ZTMzMzgiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6Ijk4NWJiZGVmMTllNjYwMTk1M2Y5N2UwOTI3NWEzY2Y5NGMxNDQ0MWQ1Nzg5MzZkN2JlM2U3MGRhNDkyMDJlMjMiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjI5YTc1MTUxOWQyZTYwYmQ4ZjdjZmFmMDFlZTEwMzUyMjgzOGE1YzEzYWVhMjY3ZjA1MWY4MjUzZmNmMDc2N2EiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjA4MTBkMDA3MzE0MjJlYzlmZTY5OTc4ZDEzYzZhY2VlYTM1ZThmMzlmM2IzMzM1MTk4ZDQ1OTY0ZmYxZjVjZjQifQ"
+        },
+        {
+          "resource": "repo://src/hydro_fetch/product/container.py#L139-L150",
+          "version": "repo-lines-v1:sha256:9f9ef0e2515214e36b7c81079e6e3eaa3588bd8fe94e9dda6ebd6e49a6b0d131:eyJzZWxlY3RlZExpbmVDb3VudCI6MTIsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjI1ZGE3YTVjNTkwMmM0NDVkZjVmOTM2MGNjM2U4YWE5ZDQwMGJkZWMzYTJmYWYxN2RmODU3MDI4MzAyMmQyMzMiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjFhYWQ0NDIzZTFmYmFlMGVlZDE3MGFkMTUzZDBmZDU3ZGE4ZjhlOTEwMTU2Y2YyNjUzYWZmNDA3ZDMzNzFkNGYiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjcwYTNiOTAzMDcwZDZhYWFmZWY3YmI3MjQxYjk3NWE2OWFmMTJlNTY5NWE3MjRhYWMyYjUzZmQ1NzU0MWZkZmYiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImYxMThhMjgyNzA1NTQxN2UxODZkMzg3MWQ0ZWQzZDZjYmRlNWM3MjVmNTZmMzcwMDNjNzcwYjI1MWIwYTFlNTUifQ"
+        },
+        {
+          "resource": "repo://src/hydro_fetch/product/profile.yaml#L152-L176",
+          "version": "repo-lines-v1:sha256:15e788b0f32af4918223b574301bcfee9473e1771fd580508df0f8041c127d2d:eyJzZWxlY3RlZExpbmVDb3VudCI6MjUsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjUxMzg2YjY3YzlkMTgyMzk2ZGUwNGRjN2E2MTg5ZTc3NTUyOGI1MTVkZDc1ZWZmM2UyNjczMmQ2NjAzNTFkYzIiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjYzNGRiZTRlNzZhNzVmYjEwZDcxNTJkMjQ3M2RiNGU5MDgzY2U0NGM5MmY2NWYxOTIzOGQwZTUwOGI5YTZkNzkiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjljODIzZGI3NWNjODhiNGRmMTMwNTlmZjQzYWI1OGEyZjg2YjI4ODdiMDdmMGFmYjUzZDc1ZmU2NjhkODZmNzYiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjowLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUifQ"
+        }
+      ]
     }
   ],
   "verification": {
     "by": "openwiki/0.9.0",
-    "at": "2026-12-26T05:45:29.862Z"
+    "at": "2026-12-30T05:28:50.428Z"
   }
 }

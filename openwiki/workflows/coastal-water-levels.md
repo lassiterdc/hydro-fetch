@@ -1,11 +1,11 @@
 ---
 type: workflow
 title: Coastal water levels, tides, and surge characterization
-description: Describes the hard-coded Sewells Point CO-OPS downloader, partial-product handling, UTC surge products, SWMM export and hourly-versus-six-minute characterization, separating retained event selection.
+description: Describes the historical Sewells Point CO-OPS downloader, partial records, UTC surge products and characterization, and distinguishes legacy SWMM export from delivery of a canonical water-level product.
 tags: [coastal, water-level, tides, surge, noaa, qaqc]
 verified:
   - by: openwiki/0.9.0
-    at: 2026-11-20T07:39:11.002Z
+    at: 2026-12-30T05:28:50.428Z
 sources:
   - id: openwiki-source-be2bb014ab8f008d5bce1a23
     resource: repo://_old_code_to_refactor/from_multidriver_swg/_a_dwnld_and_process_water-level-data.py
@@ -13,7 +13,15 @@ sources:
     resource: repo://_old_code_to_refactor/from_multidriver_swg/_paths.py
   - id: openwiki-source-5b2014db34bf61e6cec33af3
     resource: repo://_old_code_to_refactor/from_multidriver_swg/README.md
-generated: { by: "omp", at: "2026-11-20T07:39:11.002Z" }
+  - id: openwiki-source-642add6b4a8bd8436dd0bc71
+    resource: repo://docs/usage.md
+  - id: openwiki-source-93e6971d9eb68b6074840b4d
+    resource: repo://src/hydro_fetch/delivery/deliver.py
+  - id: openwiki-source-914226a9eab443e01dbd49e9
+    resource: repo://src/hydro_fetch/delivery/swmm_series.py
+  - id: openwiki-source-87a038027795c9171eee9772
+    resource: repo://src/hydro_fetch/product/profile.yaml
+generated: { by: "omp", at: "2026-12-30T05:28:50.428Z" }
 ---
 
 # Coastal water levels, tides, and surge characterization
@@ -57,6 +65,10 @@ Both combined indexes are localized to fixed `EST`, converted to UTC and then ma
 The SWMM export rereads the full-resolution CSV, selects `waterlevel_ft`, formats `MM/DD/YYYY` plus time, writes two semicolon-comment lines and appends tab-separated date/time/value rows with no index or header. Unlike rainfall export, it does not filter to positive values.
 
 The shapefile call uses `points_from_xy(df.lat, df.lng)`, reversing longitude/x and latitude/y. No CRS is assigned in that construction. The file must not be treated as a validated station location simply because its attributes are correct.
+
+## Deliver an existing water-level product to SWMM
+
+Use [`deliver`](../integrations/model-product-delivery.md) with `swmm_time_series` when you already have a canonical netCDF or Zarr water-level product. It reads that product, not the legacy CSV or `.dat`, and does not download CO-OPS observations or compute surge. Supply the model's vertical datum; it must match the product's recorded datum. The delivery writes one `.dat` per variable and feature plus a provenance sidecar, leaving the source product unchanged.
 
 ## Characterization is exploratory QAQC
 

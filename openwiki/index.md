@@ -4,7 +4,7 @@ okf_version: "0.2"
 
 # Files
 
-- [Quickstart and task routing](quickstart.md) - Install Hydro Fetch, find the product and equivalence tooling, and distinguish those APIs from the legacy hydrologic workflows.
+- [Quickstart and task routing](quickstart.md) - Install Hydro Fetch, choose acquisition, product, and delivery APIs or legacy workflows, and find the locked development checks.
 
 # Directories
 

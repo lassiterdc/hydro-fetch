@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "pageVersion": "sha256:5610a2a1c1540212969758dab93b4a184fae7872c73b2741fc41cd7ad1f1246a",
+  "pageVersion": "sha256:00d745d40e2428521018c63dc926ceaa21c7d5934e715320ea967c7675181bf5",
   "claims": [
     {
       "id": "claim_83334226410c450f9c4a89fc9df33e7c",
@@ -99,10 +99,42 @@
           "version": "repo-lines-v1:sha256:be10b7d293f76801f06e67d21fd6e6824fc9ed9e3b72638d076579a8fd7061c0:eyJzZWxlY3RlZExpbmVDb3VudCI6MiwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiM2FkZTM3MDgzZjhlODE0MDUwY2E3ZDMwMzUwN2Q3MWU3YWQzYTQyY2U0ZDIwM2U1Njc2MzI0MWY3OWI4M2M2YyIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiMGQ5MDgwMDM1ZDRhNDljOTNlN2M2M2RmMTljYmYxNTI2NGIwZjYxNDI3NjJmYTRhYzA1MWRkMWI4NGM3NTZmZCIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiMzY5YTVjNjdjODViOGI5YmMxNDZmZmRhN2IxMjc4NTJiYTdkMzg1M2M4ODgzMGI0YTNiMWRhODNmODVmNDgwNiIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiZTczNzE0Mzk2NWRjNjlmNTAyNDZhZWZkNjI2ZDk4NjU1NTg2Zjg2YzA5ZTRhZTRhMTY2MDNmYmU4NGI2NDQ1NiJ9"
         }
       ]
+    },
+    {
+      "id": "claim_f119a95c943541d6bd91d02cf47910e0",
+      "statement": "The installable acquisition API lists and fetches individual files from S3, HTTP, and local sources; legacy MRMS archive handling and the provider-specific AORC output layouts remain separate workflows.",
+      "evidence": [
+        {
+          "resource": "repo://_old_code_to_refactor/from_multidriver_swg/_a2_dwnld_aorc_pre_mrms.py#L50-L75",
+          "version": "repo-lines-v1:sha256:a2fa76f3a41e49d13e77a2d0cc6af8f9c041c37a9d84adcdfcfc1cdb940b0cc0:eyJzZWxlY3RlZExpbmVDb3VudCI6MjYsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjdiZmJkNGJiNzk5MTAyNzZiNGY5ZmJmYzRiZDE5MTJiZWNiMzhkZWY5NTNlMDQzYzRlM2VjYjk2Y2EwZWY2MzkiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjhmYjIwNzc4MzlkNGNhYWM1YzIyZjM4ZWU5NWM5YmVmOTRjYjIyNDQ2ODMzZTk4MTE1MWI5MTViZDJlMDM1MmYiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjZlNGJkNGRjMzczZjgwNWY2N2E2ODE1ZDQ4ZDAxYzI1OTE5NjQ0MTcwMjIzMTBiOGQ0NDU2YmMxMWNmNjY4MTYiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjRiNzAwN2M5YzgyMmY2Y2MxZTFlOTAwYzhiNmVhZWIwZWViODc0ZGJkYWVkZGQ4NjExYzUzMzgxZDMyMjAzNmYifQ"
+        },
+        {
+          "resource": "repo://_old_code_to_refactor/hpc/aa_download_mrms_nssl.sh#L22-L34",
+          "version": "repo-lines-v1:sha256:1573a48b130c9e611c47e4a298bae6cd78f807b4fdafd2160bed65cff22c29a9:eyJzZWxlY3RlZExpbmVDb3VudCI6MTMsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjIyZjRkZDZlODU0NDQ1NzNhMzViNmYyYTAxMjg4Mzg0MDI0Y2U3NTk5ZDgzNmMwODg5ZjY1ZjVkZDZhMTk1ZTAiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImE4ZTcwMjIwNTY2MDdiZWUwNTRhOGU3NGJiMDE5OWEwNGU1MDdmOWQ3M2U1YjBlMDliYjVkZGZiOWRlYmEwNjciLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImQwNjNlYjFjNzNkYzgxY2M1ZmY0ODI4ZjA3ZGFhOWY1YjIzOTY1ZjVmNWY1NWNlZWQ5Mjc1YzA2MTJjZjU1NDYiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjoyLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjkwYTU1Njk4MjExNGI2Yjc2OGE0ZGJlYTI4YjU2YTRhYWQ4NTBiMzc0MDkzODQwNDg3ZTRiZjk5OGM4YzFmMTcifQ"
+        },
+        {
+          "resource": "repo://_old_code_to_refactor/hpc/d_download_AORC.sh#L41-L56",
+          "version": "repo-lines-v1:sha256:71951c97f01a03344e50fa6012ea12b559638811c995a8d58a61bc5f94fcf930:eyJzZWxlY3RlZExpbmVDb3VudCI6MTYsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjNjM2I4MjllZTY2N2VjZGRjMmYyMTkzMGNlZmFkMTI4MmIwOGY3ZjJjNTNiYWE1YzMyMGIyYzdlNGMyYzIzYzYiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjE1NDFmOGIwNjRjZjkzNTRkOWFkZjhjNzJjOTdiMGMwY2E0YzA5NmI0OGM0MGI4YjZiODVlZTFiY2MzYTRlNmQiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjRhZjU0YWM1ODY3MDU2MWMzZjllMjRhMTIzODk2OWRkYTljMDdiZWI3OTYwNDkzNzRhMjNjYmYwYjgwYTFjZTgiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjZhMWEwZmE0ODBmMjQzNGUzZWUzMjEyNWVjYzA1YzVlOTY3NzIyODU2OTAyZWY0YTUwMzcxNDA0ZGQ5ZGFjZTcifQ"
+        },
+        {
+          "resource": "repo://src/hydro_fetch/acquisition/transfer.py#L1-L10",
+          "version": "repo-lines-v1:sha256:c97df4bcbd85eb253c48e147894c5895f3a8e7410d766d772913f0c36c99388a:eyJzZWxlY3RlZExpbmVDb3VudCI6MTAsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjUzYTA1ZTVkOWUzMzI4NDQyNTU1MDkwMzIzNWQ5OTc0OWExMDVkN2FjN2ZhOTA5MTNiZGQ2ZDFiNWI3NGU0NTEiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6Ijk0YjI3NmY1M2JiZWVmY2FiODM5NTE0M2FhNWMzMGU0ZmJlYmMyYTk5NGY0ZTAyYzdlZWFhOTgyYWQ2MWZmZjgiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjowLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjFhYWY3NjM3Y2I2ZTdlNWRiODVkNjM0Mjc0NjAxNGRmMDQxY2NkNTU4YTkyMGIyOWViNmFjNzE5ZDdiYWY1YzIifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_f836541bf1e94c129a2865f50f812121",
+      "statement": "For a recorded input, `open_input` resolves the store, delegates opening to a caller-supplied reader, and cuts to a rectangle in grid coordinates when one is supplied.",
+      "evidence": [
+        {
+          "resource": "repo://src/hydro_fetch/acquisition/input.py#L1-L14",
+          "version": "repo-lines-v1:sha256:e8ee7b0009ff5360752f64dac9a1e1311f23fcada1eab859ec6d8d5b48e2bcf7:eyJzZWxlY3RlZExpbmVDb3VudCI6MTQsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjNkYmQ3MjIwYzNiM2FiODkyZTc2MDlmMjk5MzQyZmViNGExYjE2YTAxZmE0MTdkZWUzMzUxN2ZmZGE4MzEwYWEiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjExZjg3NjE0MmUwMDFhZTMyODVmZGRkZDMwMWRkNzllNWI1NTM5YzQzNzAzOGVmMDk3MTQ4YjFlZGUzMTlhNzUiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjowLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjFhYWY3NjM3Y2I2ZTdlNWRiODVkNjM0Mjc0NjAxNGRmMDQxY2NkNTU4YTkyMGIyOWViNmFjNzE5ZDdiYWY1YzIifQ"
+        }
+      ]
     }
   ],
   "verification": {
     "by": "openwiki/0.9.0",
-    "at": "2026-11-20T07:39:11.002Z"
+    "at": "2026-12-30T05:28:50.428Z"
   }
 }

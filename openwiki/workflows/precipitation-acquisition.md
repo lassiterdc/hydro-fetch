@@ -5,7 +5,7 @@ description: Provider-specific legacy precipitation retrieval paths, their activ
 tags: [precipitation, mrms, aorc, acquisition, legacy]
 verified:
   - by: openwiki/0.9.0
-    at: 2026-11-20T07:39:11.002Z
+    at: 2026-12-30T05:28:50.428Z
 sources:
   - id: openwiki-source-8c9825890d580fe47036da2d
     resource: repo://_old_code_to_refactor/from_multidriver_swg/_a2_dwnld_aorc_pre_mrms.py
@@ -25,7 +25,11 @@ sources:
     resource: repo://_old_code_to_refactor/hpc/c_download_mrms_mesonet.sh
   - id: openwiki-source-ac728d16e9feea37bb9b4dad
     resource: repo://_old_code_to_refactor/hpc/d_download_AORC.sh
-generated: { by: "omp", at: "2026-11-20T07:39:11.002Z" }
+  - id: openwiki-source-6f3c3d24b9af0b446f8b20c5
+    resource: repo://src/hydro_fetch/acquisition/input.py
+  - id: openwiki-source-64eebaff0987414de4ff480d
+    resource: repo://src/hydro_fetch/acquisition/transfer.py
+generated: { by: "omp", at: "2026-12-30T05:28:50.428Z" }
 ---
 
 # Acquiring MRMS and AORC precipitation
@@ -33,6 +37,8 @@ generated: { by: "omp", at: "2026-11-20T07:39:11.002Z" }
 ## Choose the acquisition path
 
 These scripts are legacy workflows, not a unified downloader API. HPC shell scripts share `__directories.sh` and `__utils.sh`; the absorbed multidriver script uses `_paths.py` and `_local_utils.py`. They produce different artifacts and do not provide a common integrity or retry contract.
+
+For a new Python workflow fetching known source files, use `hydro_fetch.acquisition.transfer`: its S3, HTTP, and local sources expose file listings, and `fetch_files` retrieves the listed files. To reopen a recorded input, `hydro_fetch.acquisition.input.open_input` takes a caller-supplied reader and can cut the dataset to a rectangle in grid coordinates. Use the legacy routes below for their provider-specific dates, archive handling, and AORC output layouts; the file API is not a drop-in replacement for those workflows.
 
 | Path | Active selection | Local artifact |
 | --- | --- | --- |

@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "pageVersion": "sha256:b18c56de6eacb057a9a12f6eb48b4fc6f3f892ef364821e4b01568d44aa0ff9b",
+  "pageVersion": "sha256:a95438e2da56bac26a6be99170a0509f04ba24b22706752cb5abf823241f45e1",
   "claims": [
     {
       "id": "claim_8e89f8be26a74811aadebcc51ccab960",
@@ -44,11 +44,11 @@
     },
     {
       "id": "claim_571d5125707941c6a8bc1e14af4f0b1f",
-      "statement": "The shipped registry has no decisions or datasets; non-supported states document unavailable selections rather than providing runnable implementations.",
+      "statement": "The shipped registry declares five delivery decisions for inner and end gaps, units, clock and name shortening, but no datasets; non-supported states document unavailable selections rather than providing runnable implementations.",
       "evidence": [
         {
-          "resource": "repo://src/hydro_fetch/product/options.py#L231-L262",
-          "version": "repo-lines-v1:sha256:15c0a2345d4ca14d8c0e9c63b2eaa2747686adc1832e5186e6c33c2377d6ab6d:eyJzZWxlY3RlZExpbmVDb3VudCI6MzIsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImNmYTQyZDdlODMxYjhkNTU5MjhiZmUxZjMzYmFiMGU2Y2M2YzU1Mzc2MTQ5MTgxNGIyY2RhZWU4ZWEwNjNjZjIiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjFlNWJiYjMzZmViZGY1NDE4YjRhMjA4Nzg3YjE0OTgwNTdkNmNmZmQxZTQzMWFhOWYzYjMwYWQ1NDU5OWVmMGMiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjRhNzMzZjE1YWNkOWI2YzkwOTIzMTljZmU2NzdhMGVlZTVkNzRmZDcwZWY1YjJjOTYwOTRjMGQ2ZjU4OTM1YjAiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjhjYzRhN2QxY2M3OTZhYmEzZTQ2NzIzMzI3ZjUxN2U5ZjgxMTk4MmQyNTBmMDcwMjk4NmU0YjU3NjRhZDk1ODkifQ"
+          "resource": "repo://src/hydro_fetch/product/options.py#L231-L252",
+          "version": "repo-lines-v1:sha256:52728b680ac097c71676bedbcc6cfb159797aaa109491c24a10d164f4c15d19a:eyJzZWxlY3RlZExpbmVDb3VudCI6MjIsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImNmYTQyZDdlODMxYjhkNTU5MjhiZmUxZjMzYmFiMGU2Y2M2YzU1Mzc2MTQ5MTgxNGIyY2RhZWU4ZWEwNjNjZjIiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjZiMzdkYzlkODlhMzU3ZDhlZWM5ZjcxM2VmNmI1ODM4NGFmNjljNGZkZWNjMTAzMWI1MjJmODJkZmU1NWI3MzciLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjRhNzMzZjE1YWNkOWI2YzkwOTIzMTljZmU2NzdhMGVlZTVkNzRmZDcwZWY1YjJjOTYwOTRjMGQ2ZjU4OTM1YjAiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjUwMmMwMGEzOTJjNTEyN2UxNDIwZDIzZTgyYzgwYzFkNThiN2Q3ZTFjMjBmODZmN2U2MGVkZDFmNTMwNGI2MjYifQ"
         },
         {
           "resource": "repo://src/hydro_fetch/product/options.py#L342-L355",
@@ -59,8 +59,8 @@
           "version": "repo-lines-v1:sha256:1cc1328f3596bd7a1f99b4130bbd7a4b69ee5749096da14335583f50f2ef6718:eyJzZWxlY3RlZExpbmVDb3VudCI6MjAsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjY4YzE2NGNjMThkY2RkNzM4ZWM1ZDYwY2QwYjZmMWMxZjQ2YTBiY2IxNDliYWUyYjE2ZmZhNzQyNmVmZmM2MmIiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6Ijk5MjBmZDZhYzBiYzQxN2Q0NzFhMWI3NmE4Y2NjM2U3MDkwNGNmNTIzMzc4OGE5MjllZTg3Yjk3ZDRhM2I1MzQiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjIxN2E5YTU2NzcwMDg4MjUyNmMwZjc1ZTYxOWVkNTVlYjVhODkzMjMzOWE5NWNiNjllZmM3ZTAwM2U2ZTY5MjUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImVlYjEwOTM5ODkwZTMyZmM0ZDcxMzQ1ZjAwNWQ2MTE2NzI4YmNkNjQ5OTI4ZjI3NWY2MDA5NjE5NjIyMGQzYmMifQ"
         },
         {
-          "resource": "repo://src/hydro_fetch/product/options.yaml#L28-L38",
-          "version": "repo-lines-v1:sha256:837da5bce13b42eba6f7ea176ba4ee1d496a101d445ae6aa58f8446d10523bd3:eyJzZWxlY3RlZExpbmVDb3VudCI6MTEsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQ4OTliZWI1OTMxNGI2NjA2NjMzYTYwMjk3NzlkNDEwY2Q2MmNmMmM4NGJhY2Y5OTcwNjk1MjY2NmNjMWY5YjkiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjZiYTI2MzFiYzQ0NTM1YTEwZjE1MDZkNDQ4OWFhZGUzZGJiZjdlZjFjMTRkZGYwYmZkODZiYTg5YTI0ZjM4NGUiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjY5ZmU1YWIxNmJiMTkyMmE3MDY5YmFhZTQyY2QzNDJlMDlmMzZlOTI1Njg2ZGJkZjJhYzQwZWNiZmI3Y2I0ZTUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjowLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUifQ"
+          "resource": "repo://src/hydro_fetch/product/options.yaml#L37-L103",
+          "version": "repo-lines-v1:sha256:e83151b08d3a70f20d17f5936cbc8559b63c276edacb739d1d42d58554d24679:eyJzZWxlY3RlZExpbmVDb3VudCI6NjcsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImE3MThhMDI3YjRiZjUwNjM2NGVlN2E3MjE5ODg1MDk5MDkyMGMyOThjMjcwZjg1YWQ2NDk5N2IyYmQ4ZTk5ZjYiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjZiYTI2MzFiYzQ0NTM1YTEwZjE1MDZkNDQ4OWFhZGUzZGJiZjdlZjFjMTRkZGYwYmZkODZiYTg5YTI0ZjM4NGUiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImRhNTU2NWE2ODE3NjdkNTJjMGQ2OTQ5YTcwMGUwOWRiYjA1MDY0YTM4N2MyOTA4ODI2MjRiM2FiZTdkMTk4YzMiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjowLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUifQ"
         }
       ]
     },
@@ -133,10 +133,28 @@
           "version": "repo-lines-v1:sha256:277e5d4fd751ef8aab402e1d5eb136301aa2458b2ff3188fd193050c2688940b:eyJzZWxlY3RlZExpbmVDb3VudCI6MTgsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImRjMDRiYTQ0ZmZlZTk1ZmM4NjZiMWY4YzMwNTgyY2I5MTY0Njc0ZjFkMjIwMTc0MmE0NGVhOGU2MzI3N2NiYzQiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjM4ZTg3Nzg1MTlkZTdlMjFjZWFiYzViMjI2ZjMwMDM2NzA3YTNjMDk2ODg4MGE5MjA5MTk0NjVlZDA4MjQ1MzQiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjBiZmEzY2Y2MWIwOGIyMDE2NDc4NzUyZmNhZDU1OWY4Y2Y0MDM5OWJhYTE2MTlhMjM2MjJmMThhMmM2YjE3NmMiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImI0YmNkMjQzZjY2ZTA5NzNjZTE2ZDc3ZjM3ZTk0MTM3Y2FiZDlhMmE2MDVlMDM4MTQwYmExMDMwNDkyNjM1MjAifQ"
         }
       ]
+    },
+    {
+      "id": "claim_3133639b59e84be4a885d5fd021cbfa3",
+      "statement": "The profile assigns SWMM time series to a comment channel and CSV, JSON and shapefile to sidecar-only channels; delivery forms extend the profile's format mapping with a matching FORMS entry in the writer module that declares consumer-specific constraints.",
+      "evidence": [
+        {
+          "resource": "repo://src/hydro_fetch/delivery/deliver.py#L208-L219",
+          "version": "repo-lines-v1:sha256:ef908a4c33560e056d225f5c5ddbf18a59ecdaf411c21c11f1e9a215df68adc9:eyJzZWxlY3RlZExpbmVDb3VudCI6MTIsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjRlNTU0NDE3NGM1ZjZlMWU3NWUxYTZjYjAzYTRmNTllMWY3MWIxYzI5NGU1YTY4MDE4OThkNWNhYzU5YWM1ODkiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjhiZWMzZTJmMDRlZmUyNzcyYjI5OGYxMGM3NzMyMDkwODRlOGU0MGZlMWM3Mjg1ZjFhZWZiZWQxYTZkNGJmM2YiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjgyZjQ1ZjA5MDc2MDQ5OTBmYTUxM2Q1ZmU5YWU5ODNmZWU5ZTgyZDY4ODc5ZDVmN2VmNzdjNTI5ZTJkM2JkMWMiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImJiNGE2NzRjNmI2Y2NmNTBkOThlYzM4YWEyMTVkNWJmYjZlMmVlMTdkZmE2ZTIzMWE0MzE2YjI3MGYzMjkyZDMifQ"
+        },
+        {
+          "resource": "repo://src/hydro_fetch/delivery/form.py#L16-L35",
+          "version": "repo-lines-v1:sha256:ba4918e7c7d52f98daedb02c1beff97802193e91f94ca51cf1a0a787c7f96ab2:eyJzZWxlY3RlZExpbmVDb3VudCI6MjAsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImY2OWExMzk3NWMyNTZlYzgzMjBlMjAxNjA4M2M5NmRmNjM3Y2EzZDM1YmViZGUyMzE0YmVlM2E0NzExYjU2Y2EiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjU2MjZmZjVmMGJiNWMzZjAyOTI3MzNmOTQ0YmI5YjA2ZDk5NjA3NzJmM2ExMzQyYjQ4NDU3NGM4NmVjNDQwNmYiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjkwODk4OGZiYzI2YTY5ODNiYjdjN2E0N2E5MDg1ZGIyODU0MmRkMDA3ZDAyYTBiYjlkOWM4MTBkODg4Mjc2YzUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjowLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUifQ"
+        },
+        {
+          "resource": "repo://src/hydro_fetch/product/profile.yaml#L161-L176",
+          "version": "repo-lines-v1:sha256:f8c21fc1118d758e075a58b3541667933f123f6816f0fc9f3381bf3300aea6b9:eyJzZWxlY3RlZExpbmVDb3VudCI6MTYsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6Ijc4MzM4MjRlNTkyNWU1ZmI1OGQxYWM1ZDI0Y2U1ZmViOTRjMmU2ZWU5MWYyNmNjZGVmMTY2NDQ1ZDY5ZTgzNWYiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjYzNGRiZTRlNzZhNzVmYjEwZDcxNTJkMjQ3M2RiNGU5MDgzY2U0NGM5MmY2NWYxOTIzOGQwZTUwOGI5YTZkNzkiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjhjNjRjOGM0OTg1ZDExYjc1M2MxMDZkN2IzYjA5MzVjYjJiMDUxZjQ0M2RjMTc4Y2U2MzlkNGFmYWNjZTgzMzQiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjowLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUifQ"
+        }
+      ]
     }
   ],
   "verification": {
     "by": "openwiki/0.9.0",
-    "at": "2026-12-26T05:45:29.862Z"
+    "at": "2026-12-30T05:28:50.428Z"
   }
 }

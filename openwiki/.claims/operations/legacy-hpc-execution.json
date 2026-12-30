@@ -1,10 +1,10 @@
 {
   "schemaVersion": 1,
-  "pageVersion": "sha256:a5308f87c34f99e6fe2d5f4a3e8b61a3a628dd49ad8bb83fd59d954955496ab1",
+  "pageVersion": "sha256:f3e34fcc94ac4b96c36e3f460060f4ec71dc64d4d911f1676ee62d65880ae4ec",
   "claims": [
     {
       "id": "claim_d25d5bcdd19f454bba3dd9219104917f",
-      "statement": "The current hydro_fetch Conda environment uses Python 3.11 and installs the package editable with its pytest, rocrate and pyld test extra; historical analysis and processing exports pin Python 3.8.13 and 3.10.5 respectively, while the legacy wrapper loads cluster modules and names a Python 3.11 search path.",
+      "statement": "The current hydro_fetch Conda environment uses Python 3.11 and installs the package editable with its pytest, rocrate, pyld and swmm-toolkit test extra; historical analysis and processing exports pin Python 3.8.13 and 3.10.5 respectively, while the legacy wrapper loads cluster modules and names a Python 3.11 search path.",
       "evidence": [
         {
           "resource": "repo://_old_code_to_refactor/hpc/__env-mrms_analysis.yml#L136-L136",
@@ -19,12 +19,16 @@
           "version": "repo-lines-v1:sha256:3c9e5cef74a8896651f5d99ed4408fdaa3c192d9ca92a79c0bff2677e42ea677:eyJzZWxlY3RlZExpbmVDb3VudCI6MTQsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImZiYzExZTIwMDRiNWRmZDg1Y2QxZDI3NTFkOTM4ODRjOGE3OTk0Mjk2NDRkNWZmYWY4MzE0ZDdkNGM1YzMxMjQiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjFhYzAxY2RmMWY0NDJkOGI1OTUwZjQ0ZDUxNzM5ODFkN2M3NjNjZDZhNDRmZjljN2U5YmU3MGM2YzM4M2MzMTEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImI4YTYzODRmZDhiZjgyZmIzNmM5YTZhODg4OGI2Mjc1MjU4YTM4OTczMzYxNWJlZWI4NGU3NzYxNjllY2UwNTEiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImU4MTVmOWRlMjc2OTc5ZmY3YTg4MjQ5Yjc2YzQ3NTRhZWI2MDMzYzYxOTQ1YjU3MDBlOWZlYjBiNGUyMGQ3ZDUifQ"
         },
         {
-          "resource": "repo://environment.yaml#L7-L56",
-          "version": "repo-lines-v1:sha256:79214d131ae3808deeaffda872397b11e6e12881310d8f5dfd53309ce6d7faa7:eyJzZWxlY3RlZExpbmVDb3VudCI6NTAsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjUyYjk1N2ZkOGJlOWQ3NjBhYWJlODVmNTgzZWJjMDUwYTc4NjIzY2FkOWU0OTJhYjVjOWIwMjYyNTM2NWUyMjciLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6Ijg4MDA1MzQyMDMyNzE2NWYzMzEwNmYwNWJkMWI5ZDM4MzQzOTRhMGVmYWIyODk5OTZiYzcwMjJhZWQzOTU3MTQiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjZkZjA2ZTliODA3YTUzMGVmYTljNzE4NGFlYzQ1YWE3MjI5NDk2MWRkZDZiMWUwOWJmZjgxYThlYmY2ZDhjZTUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjowLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUifQ"
+          "resource": "repo://environment.yaml#L55-L58",
+          "version": "repo-lines-v1:sha256:aebe5051d2f1cd671fa6d948b6a941a1d5cd7f9f77ba0f828c2c08a27072d37e:eyJzZWxlY3RlZExpbmVDb3VudCI6NCwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiODY1NTZlZjk4MzgyNjA2YmM3NmJkOWQ0YjI3M2IyY2I0ZjVhN2YwMTNhZWZmMTc5MmFhOTEyODBhY2NmMzRlNSIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiODgwMDUzNDIwMzI3MTY1ZjMzMTA2ZjA1YmQxYjlkMzgzNDM5NGEwZWZhYjI4OTk5NmJjNzAyMmFlZDM5NTcxNCIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiMTEyM2Q4OGI1ODhhZmNkZmI1NzUxZmQ5ZWNjNjk0NWI5YTY0MTExMDMwNWE4NGU4MzllYzhlYTY5ODYyNTcyMSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjAsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiZTNiMGM0NDI5OGZjMWMxNDlhZmJmNGM4OTk2ZmI5MjQyN2FlNDFlNDY0OWI5MzRjYTQ5NTk5MWI3ODUyYjg1NSJ9"
         },
         {
-          "resource": "repo://pyproject.toml#L36-L40",
-          "version": "repo-lines-v1:sha256:73210ceef866cfe8db833abeb93b52c72e24780fa05749caf81d74a2f3a7475e:eyJzZWxlY3RlZExpbmVDb3VudCI6NSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiZGJhMjg3NjExZTAwYWQyNDVjNGJkNDQ2MjI5ZDc4ZjMwMmViYTBhY2U5NWU3YzY2YzU0YTQzMjFjZTg2MzZhYSIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiZjk0MTZlMDlmNzhiYTMxNmMwMzI1NjgyMTNiODU1ZWU3NTZlNDE1NjVkOTE4ZjA5NTE5YzgxZmQ2MjBmNDA2MCIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiMTUxYTdmZTA4Yjk4MmZjNmI0NzUyMDc4NzM2Nzc5ZWNlZWM0NWIxNTcwMWJhZDU0OGUwZTdmZjQxMmNkMGU0ZiIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiYmI4NTBkMDkxYWU4MjgxODRhZDRiMDJhOWI2N2Q3YzU0YjQ4YThkYjdlMTU5YWE3MDVkOTdiYzIzMDYwYWQ1NCJ9"
+          "resource": "repo://environment.yaml#L7-L13",
+          "version": "repo-lines-v1:sha256:fb1a28bcbadc86b4c5e30937af03bbb413b718088a66388afb6b5106131c572b:eyJzZWxlY3RlZExpbmVDb3VudCI6NywiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiNTJiOTU3ZmQ4YmU5ZDc2MGFhYmU4NWY1ODNlYmMwNTBhNzg2MjNjYWQ5ZTQ5MmFiNWM5YjAyNjI1MzY1ZTIyNyIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiMzM5NmVjNjNiNGUyOTY1Zjc4MDc2NGYyNzA2ZmI4NTVjZjkzMWQyNzA4MGE5YjgxNWVlYWJiOWM3M2Y2NTQ4YyIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiNmRmMDZlOWI4MDdhNTMwZWZhOWM3MTg0YWVjNDVhYTcyMjk0OTYxZGRkNmIxZTA5YmZmODFhOGViZjZkOGNlNSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiNGE4NTY5MzhjZGM3Y2U4NzBiNDIwY2VlZjgwOGJkZmI3YzRiYzc4M2Q0YjQ1MWNhY2VjNzE2ZjVkNmExMDY5YSJ9"
+        },
+        {
+          "resource": "repo://pyproject.toml#L43-L48",
+          "version": "repo-lines-v1:sha256:4830b2c506454d5e46f64d6e95d2929b9dbf4146a84bef2d1793d951a90171eb:eyJzZWxlY3RlZExpbmVDb3VudCI6NiwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiZGJhMjg3NjExZTAwYWQyNDVjNGJkNDQ2MjI5ZDc4ZjMwMmViYTBhY2U5NWU3YzY2YzU0YTQzMjFjZTg2MzZhYSIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiZjk0MTZlMDlmNzhiYTMxNmMwMzI1NjgyMTNiODU1ZWU3NTZlNDE1NjVkOTE4ZjA5NTE5YzgxZmQ2MjBmNDA2MCIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiMTUxYTdmZTA4Yjk4MmZjNmI0NzUyMDc4NzM2Nzc5ZWNlZWM0NWIxNTcwMWJhZDU0OGUwZTdmZjQxMmNkMGU0ZiIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiYmI4NTBkMDkxYWU4MjgxODRhZDRiMDJhOWI2N2Q3YzU0YjQ4YThkYjdlMTU5YWE3MDVkOTdiYzIzMDYwYWQ1NCJ9"
         }
       ]
     },
@@ -117,10 +121,24 @@
           "version": "repo-lines-v1:sha256:ee6a0af52b208adbc49f6a56b564add28436a55b17233e09c635760aeb625188:eyJzZWxlY3RlZExpbmVDb3VudCI6MTcsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjI0MzUxNjlkMmY2NjIxN2VlNTEyMjc4YWQ5NGEyNzk0YTYwOTc5MmQ0YmRmNGU0MDg5ZmYzMDk1OTA5NTFjNTYiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjM3NjlkMjM3Y2Q0MjBiOWQzOGI5ODFhMGE0ZjY3NzAxOTBhNGE4M2RjYTFmZTU2YzRmNWJhMWUyY2JjMGVmNzYiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6Ijg0YTM0YTVkNGYzNmFmMDdkOTljNDMwYjQzZmMyZTUzMzg2OGVkNzkyYmQ2Mzk5MDJjZTI0NjMwZjI1OWI2ZTMiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjFlYWMxNDgyYzQyNTZkZGRhOGEyMTYwODE5MmRkZjg4NTc2OGViOTg0OTY2ODgwNTY2NjMwZGU1MDRhODAwZTYifQ"
         }
       ]
+    },
+    {
+      "id": "claim_3b92d15078734290b985402909ebc1a0",
+      "statement": "The two-machine raw-store claim probe reports supported only when distinct hosts produce one winner per start and observe at least one loss at the hard-link operation; supported and not supported both exit zero, so consumers must read the printed verdict.",
+      "evidence": [
+        {
+          "resource": "repo://src/hydro_fetch/acquisition/claim_check.py#L1-L21",
+          "version": "repo-lines-v1:sha256:cb314f3689f6871e4cd364ffee01e7aa9fd3ad8abc0a7a5d272f825e6235d91c:eyJzZWxlY3RlZExpbmVDb3VudCI6MjEsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjU3MWY1Mzg5OTg2MzY5N2M1ZjNiZDllOGRkZjY0YzU2ZDdmNGNjNTBkYzE3MDgzOWRmMjRlZjcwODc4ZGVjYWYiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjM1Y2UyNWNiM2Y1MTcxYzQ5YWRjYWM4NWY5NDExMzk1N2Q4MGRmMmExOTdlNGFmNWM3NGJlYjU0ODJiYjMzZWQiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjowLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjFhYWY3NjM3Y2I2ZTdlNWRiODVkNjM0Mjc0NjAxNGRmMDQxY2NkNTU4YTkyMGIyOWViNmFjNzE5ZDdiYWY1YzIifQ"
+        },
+        {
+          "resource": "repo://src/hydro_fetch/acquisition/claim_check.py#L145-L161",
+          "version": "repo-lines-v1:sha256:e80f3700f2112df971a539126fce1ca3a1aed0bad89a4a17d73f047d951fe9fb:eyJzZWxlY3RlZExpbmVDb3VudCI6MTcsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImE2ZjU5MDAzYTllMzg4ODljNmFiZjY4NTQ3Y2FiNzQ3NTA5ZmI2N2ZkY2JlOTE1NjljNzQ3NjVlMDBkNmJlMTkiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjU3NTVlZTdiYjgyNGM0MTJjZTBmYzE5ZTY5MDQxY2E1YjZkODEyZjJiNjkwMGQyNDI5MDExZDUxZmY4ZjA1ZmMiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjQ3NTE1NzZhMjc3NDdlYWMxZWZlYWU4MzNmMTA5YzE4Y2M3NjRjYjNhNDZiMzc3NDE2OTAyNmQ3NjE1YmJiMTUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6Ijc3MTI3YzI5ZTg1ZGExMjU3N2M3ODJkNjJmZTgxOWYyOGFlMWUyYTZmNWU0OTExMjIyNjIwZTZkN2ZiYmE0OTMifQ"
+        }
+      ]
     }
   ],
   "verification": {
     "by": "openwiki/0.9.0",
-    "at": "2026-12-26T05:45:29.862Z"
+    "at": "2026-12-30T05:28:50.428Z"
   }
 }

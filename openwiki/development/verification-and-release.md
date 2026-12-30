@@ -5,7 +5,7 @@ description: Configured verification for package development, legacy equivalence
 tags: [development, verification, documentation, release]
 verified:
   - by: openwiki/0.9.0
-    at: 2026-12-26T05:45:29.862Z
+    at: 2026-12-30T05:28:50.428Z
 sources:
   - id: openwiki-source-a9f7ffa53f7068fa5590b65e
     resource: repo://.github/workflows/equivalence.yml
@@ -23,8 +23,6 @@ sources:
     resource: repo://.readthedocs.yaml
   - id: openwiki-source-98b4fef5bee3b5a0d880f16b
     resource: repo://docs/api.md
-  - id: openwiki-source-642add6b4a8bd8436dd0bc71
-    resource: repo://docs/usage.md
   - id: openwiki-source-790678b0228405d401f13444
     resource: repo://environment.yaml
   - id: openwiki-source-757f2a5291d89612677f740d
@@ -39,22 +37,33 @@ sources:
     resource: repo://scripts/check_planning_references.py
   - id: openwiki-source-bb09a76cd68531380aeea585
     resource: repo://scripts/check_profile_diff.py
-generated: { by: "omp", at: "2026-12-26T05:45:29.862Z" }
+  - id: openwiki-source-2511457a38d3d5d988e25411
+    resource: repo://src/hydro_fetch/equivalence/environment.py
+  - id: openwiki-source-ee09e1ca5155eb150e2bec82
+    resource: repo://src/hydro_fetch/equivalence/release_check.py
+  - id: openwiki-source-2aee0d3ec729fdf1999ccc89
+    resource: repo://THIRD_PARTY_NOTICES.md
+generated: { by: "omp", at: "2026-12-30T05:28:50.428Z" }
 ---
 
 # Development checks, documentation, and release
 
 ## Verification surfaces and current gaps
 
-`pyproject.toml` selects `tests` for pytest. Git `HEAD` includes product and equivalence test modules and the reference-scanner self-test, but those modules are absent from this working tree; test data directories remain. The documented test paths and CI configuration are not evidence of passing coverage in this checkout.
+Run `uv run --locked --extra test pytest` from the repository root. `--locked` refuses a mismatch between `pyproject.toml` and `uv.lock`; after an intentional dependency change, run `uv lock` and commit the result. Default pytest collection targets `tests` but excludes the equivalence `corpus` and `locked` directories.
+
+Read the run record's `pass`, `fail` or `VOID` verdict, not just pytest's counts: an interrupted run can show no failed tests. The record identifies the code and tests, and a `hydro_fetch` import from outside the checkout makes the run `VOID`. Use `--purpose TEXT` to state the claim the run supports and `--junitxml=PATH` to include the same facts in the XML test suite.
+
+Git `HEAD` includes the run-record plugin, product and equivalence test modules, and the reference-scanner self-test. These are absent from this working tree. The documented paths and configured jobs do not establish passing coverage.
 
 | Check | Configured execution |
 | --- | --- |
 | Planning-reference guard | On pushes and pull requests, runs `tests/test_planning_references.py` before the scanner under Python 3.12. The self-test path is absent here. |
-| Legacy equivalence | On pushes and pull requests, installs pytest and runs `python -m pytest tests/equivalence -q` with `PYTHONPATH=src` on 3.11, 3.12 and 3.13. The test modules are absent here. |
+| Equivalence matrix | Pushes and pull requests run `uv run --frozen --extra test --python VERSION pytest tests/equivalence -q` on Python 3.11–3.13. |
+| Locked equivalence corpus | A separate Python 3.13 job runs `PYTHONPATH=src python -m hydro_fetch.equivalence.environment run -- -m pytest tests/equivalence/corpus -q`. The environment wrapper uses the separate equivalence lock and calculation settings, not the project `uv.lock`. Pushes to `main` also run the release check. |
 | Product profile gate | On pull requests, fetches history and uses Python 3.12 with PyYAML to compare `profile.yaml` to the pull request base SHA. It checks field classifications, rejects version decreases, and requires a minor or higher bump for added entries and a major bump for changed or removed entries. Without a base profile it checks field classifications only. Run `python scripts/check_profile_diff.py --base main` to compare locally against `main`. |
 
-The Conda environment supplies Python 3.11, Ruff, pytest, coverage, scientific and geospatial libraries, cloud access and data-format support, plus an editable `.[test]` install. Snakemake and its SLURM plugin are dependencies, not proof of implemented orchestration. Package metadata requires Python >=3.11 and setuptools >=77, and declares version 0.1.0. Runtime dependencies are NumPy, xarray, Zarr, netCDF4, PyYAML and Shapely. Optional groups are `docs` for MkDocs and `test` for pytest, rocrate and pyld; neither extra substitutes for the Conda research environment.
+The Conda research environment supplies Python 3.11, scientific and geospatial libraries, cloud access and developer tools, plus an editable `.[test]` install. Snakemake and its SLURM plugin are dependencies, not proof of implemented orchestration. Package metadata separately declares Python >=3.11, setuptools >=77, a smaller runtime dependency list, a `docs` extra for MkDocs and a `test` extra for pytest, rocrate, pyld and swmm-toolkit.
 
 Ruff hooks use revision `v0.9.0`, apply fixes and formatting, and exclude `_old_code_to_refactor/`. The configured lint selection covers errors, warnings, imports, naming, modern Python, bugbear, comprehensions and simplifications, with line length 120 and E501 ignored. These hooks do not establish scientific equivalence of legacy processing.
 
@@ -76,13 +85,15 @@ OpenWiki is a separate repository-memory publication under `openwiki/`, not an e
 
 A push of a tag matching `v*` starts the release workflow:
 
-1. Build a wheel and source distribution using `python -m build`; upload `dist/` as a workflow artifact.
-2. Publish that artifact to TestPyPI in the `testpypi` environment.
-3. Only after both build and TestPyPI succeed, publish the same artifact to PyPI in the `pypi` environment.
+1. Build a wheel and source distribution using `python -m build`; upload `dist/` as a workflow artifact. A separate job runs the locked equivalence release check with `--tag` set to the tag name.
+2. Publish the artifact to TestPyPI in the `testpypi` environment only after the build and equivalence jobs pass.
+3. Publish the same artifact to PyPI in the `pypi` environment only after build, equivalence and TestPyPI pass.
 
-Both publication jobs request `id-token: write` and use the PyPA publishing action. The README requires one-time trusted-publisher setup on **both** package indexes. Environment approvals and index-side publisher configuration are external prerequisites; the YAML alone cannot demonstrate that they exist. The release workflow contains no test job or installation check between build and publication.
+The release check reruns the corpus and reads its report and JUnit evidence rather than using pytest's exit code as the release verdict. It stops on a wrong environment or missing or invalid evidence for released systems. With `--tag`, unreleased systems must be named in the tagged version's `HISTORY.md` section and not described in `README.md` or `docs/`.
 
-Current tracked metadata and the README declare AGPL-3.0-or-later, including the legacy corpus. The README separately records that the already published `v0.1.0` distribution predates relicensing and carries PolyForm Noncommercial 1.0.0 metadata that cannot be changed after publication. Do not use current source licensing to describe that historical artifact's metadata.
+Both publication jobs request `id-token: write` and use the PyPA publishing action. The README requires one-time trusted-publisher setup on **both** package indexes. Environment approvals and index-side publisher configuration are external prerequisites; the YAML alone cannot demonstrate that they exist.
+
+Current package metadata declares AGPL-3.0-or-later. The README identifies four absorbed scripts under MIT and separately records that the already published `v0.1.0` distribution predates relicensing and carries immutable PolyForm Noncommercial 1.0.0 metadata.
 
 ## Related pages
 

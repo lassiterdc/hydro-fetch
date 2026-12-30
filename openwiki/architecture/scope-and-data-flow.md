@@ -1,11 +1,11 @@
 ---
 type: architecture
 title: System scope and hydrologic data flow
-description: Distinguishes legacy hydrologic workflows and their downstream consumers from the installable product and migration infrastructure.
+description: Maps the installable acquisition, product and delivery APIs and distinguishes them from the historical hydrologic scripts and their consumers.
 tags: [architecture, hydrology, legacy, data-flow]
 verified:
   - by: openwiki/0.9.0
-    at: 2026-12-26T05:45:29.862Z
+    at: 2026-12-30T05:28:50.428Z
 sources:
   - id: openwiki-source-be2bb014ab8f008d5bce1a23
     resource: repo://_old_code_to_refactor/from_multidriver_swg/_a_dwnld_and_process_water-level-data.py
@@ -25,22 +25,37 @@ sources:
     resource: repo://pyproject.toml
   - id: openwiki-source-8afb032ee298bf179ecece39
     resource: repo://src/hydro_fetch/__init__.py
+  - id: openwiki-source-6f3c3d24b9af0b446f8b20c5
+    resource: repo://src/hydro_fetch/acquisition/input.py
+  - id: openwiki-source-f2391ed19aa5b23d95612bc6
+    resource: repo://src/hydro_fetch/acquisition/records.py
+  - id: openwiki-source-64eebaff0987414de4ff480d
+    resource: repo://src/hydro_fetch/acquisition/transfer.py
+  - id: openwiki-source-93e6971d9eb68b6074840b4d
+    resource: repo://src/hydro_fetch/delivery/deliver.py
   - id: openwiki-source-58817e6c0ff9c86c20715d10
     resource: repo://src/hydro_fetch/equivalence/corpus_record.py
-  - id: openwiki-source-f01f5fad616bf50d7302413d
-    resource: repo://src/hydro_fetch/product/__init__.py
   - id: openwiki-source-2e674159b17d0309113e2e99
     resource: repo://src/hydro_fetch/product/emit.py
-generated: { by: "omp", at: "2026-12-26T05:45:29.862Z" }
+generated: { by: "omp", at: "2026-12-30T05:28:50.428Z" }
 ---
 
 # System scope and hydrologic data flow
 
 ## Legacy workflows and installable infrastructure
 
-The top-level `hydro_fetch` module exposes a version and greeting. The installable package also contains product infrastructure, but does not expose a pipeline CLI. Executable acquisition and preprocessing workflows described below live under `_old_code_to_refactor/`, including cluster scripts and scripts absorbed from `multidriver-swg`. Treat them as research implementations to inspect and configure, not as a supported package API.
+The top-level `hydro_fetch` module exposes a version and greeting. The installable package also contains composable acquisition, product and delivery APIs, not a pipeline CLI. The historical provider-specific workflows described below live under `_old_code_to_refactor/`, including cluster scripts and scripts absorbed from `multidriver-swg`. Treat those scripts as research implementations to inspect and configure, not as a supported package API.
+
+## Installable data boundaries
+
+- **Source to raw store.** The transfer API lists and fetches files from S3, the web and local disk. The raw store keeps numbered retrieval records separately from the bytes they describe. `open_input` resolves either a retrieval record or a product in a named store, delegates decoding to the caller's reader and optionally cuts gridded data to a rectangle.
+- **Processing to product.** The caller owns scientific processing and passes its result to the product writer. The raw-store retrieval record and the product provenance sidecar are distinct contracts.
 
 The product writer `hydro_fetch.product.emit` validates and writes an artifact with a provenance sidecar using explicit inputs: artifact, origin, run context and parent records. It does not read configuration or logs. The legacy flows below do not write through this API.
+
+- **Product to consumer.** `deliver` opens a canonical product, applies the requested form's unit and clock settings and any applicable missing-reading treatment, then writes the result through `emit` with the canonical product as its parent.
+
+## Migration evidence
 
 The equivalence tooling records the legacy corpus as source line ranges in a manifest. This is migration and verification infrastructure, not a runtime stage in precipitation or water-level processing.
 
@@ -97,3 +112,5 @@ The gage-area extractor overwrites its rainfall and QAQC Zarr outputs; the AORC 
 - [Coastal water levels](../workflows/coastal-water-levels.md): CO-OPS products and characterization.
 - [Legacy corpus records](../development/legacy-corpus-records.md): source ranges and migration evidence.
 - [Artifact identity and provenance](../products/artifact-identity-and-provenance.md): product writer and records.
+- [Source files and raw store](../workflows/source-files-and-raw-store.md): transfer, retrieval records and input selection.
+- [Model product delivery](../integrations/model-product-delivery.md): canonical product to consumer format.

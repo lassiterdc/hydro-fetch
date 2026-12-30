@@ -5,12 +5,16 @@ description: How the product profile and option registry govern artifact declara
 tags: [products, profile, options, reuse, compatibility]
 verified:
   - by: openwiki/0.9.0
-    at: 2026-12-26T05:45:29.862Z
+    at: 2026-12-30T05:28:50.428Z
 sources:
   - id: openwiki-source-6585d02eb468a6ac8f4ac95d
     resource: repo://.github/workflows/profile-gate.yml
   - id: openwiki-source-bb09a76cd68531380aeea585
     resource: repo://scripts/check_profile_diff.py
+  - id: openwiki-source-93e6971d9eb68b6074840b4d
+    resource: repo://src/hydro_fetch/delivery/deliver.py
+  - id: openwiki-source-13b99d839b3ac4673cd31672
+    resource: repo://src/hydro_fetch/delivery/form.py
   - id: openwiki-source-2e674159b17d0309113e2e99
     resource: repo://src/hydro_fetch/product/emit.py
   - id: openwiki-source-c5867926be93ef1255c3d26e
@@ -27,7 +31,7 @@ sources:
     resource: repo://src/hydro_fetch/product/relation.py
   - id: openwiki-source-6b07817d7ac51b780b83a166
     resource: repo://src/hydro_fetch/product/schema.py
-generated: { by: "omp", at: "2026-12-26T05:45:29.862Z" }
+generated: { by: "omp", at: "2026-12-30T05:28:50.428Z" }
 ---
 
 # Product profile, method options, and reuse declarations
@@ -36,11 +40,13 @@ generated: { by: "omp", at: "2026-12-26T05:45:29.862Z" }
 
 [`profile.yaml`](../../src/hydro_fetch/product/profile.yaml) declares fields, axis roles, classes, and formats. A field's group identifies its role in the record; its determinism controls where it can be recorded; its subsumption declares whether reuse compares it by equality, containment, or not at all. A class references declared axes and extension fields and assigns a required, optional, or not-applicable status to every physical field. For example, both shipped classes require units, timestep, timezone, and CRS; datum is optional for `time_series` and not applicable to `grid`. The shipped format entries bind netCDF and Zarr to container readers and writers. `load_profile` validates and caches the declaration per path; emission uses it to select the writer and check the output's declarations.
 
+Delivery adds a comment channel for SWMM time series and sidecar-only channels for CSV, JSON and shapefile. Adding a [delivery form](../integrations/model-product-delivery.md) with an existing channel requires a profile format entry and a writer module with a matching `FORMS` entry. `deliver` looks up that declaration in the writer module rather than maintaining a second list of formats. The declaration supplies form-specific settings, checks, gap and clock constraints, and any name-length limit.
+
 New classes and axis roles can use the existing field and extent vocabularies without changing the loaders. An axis declares its reuse relation separately from its extent kind: `valid_time` and `forecast_reference_time` are both intervals, but the former declares containment and the latter exact comparison. The containment helper compares closed bounds for intervals, set inclusion for labels, and geometry coverage in the same CRS for areas. Adding a new extent kind or format channel class takes code, not just YAML.
 
 ## The registry decides what can be selected
 
-[`options.yaml`](../../src/hydro_fetch/product/options.yaml) currently ships with empty `decisions` and `datasets` maps. Its commented examples describe the schema, not selectable providers or methods. `enabled_future`, `blocked`, and `ruled_out` can document unavailable choices; only `supported` entries can be resolved. Declaring a supported option names an implementation and its temporal and spatial window dependence. Declaring a dataset describes its quantities, classes, axes, and how the data arose; it does not implement retrieval.
+[`options.yaml`](../../src/hydro_fetch/product/options.yaml) ships five delivery decisions: treatment of missing readings inside and at the ends of a series, unit conversion, clock conversion, and name shortening. The `datasets` map is still empty, so no dataset can be selected from the stock registry. `enabled_future`, `blocked`, and `ruled_out` document unavailable choices; only `supported` entries can be resolved. Declaring a supported option names an implementation and its temporal and spatial window dependence. Declaring a dataset describes its quantities, classes, axes, and how the data arose; it does not implement retrieval.
 
 `resolve` accepts an explicit option or uses the decision's named default when permitted. It normalizes settings to their declared types, fills in settled defaults, and refuses missing contested settings and unknown keys. Contested values or ranges are declarations; resolution checks the supplied type, not membership in that list or range. It warns on known issues and returns a `MethodStep`, not a result of running the method. The caller imports the implementation separately and supplies the step's inputs and produced variables. `resolve_source` requires explicitly named, supported datasets that provide the quantity and removes repeats in selection order. `emit` separately rejects unsupported new steps or retrieved sources; it does not run either resolver for the caller.
 
