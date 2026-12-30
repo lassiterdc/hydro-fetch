@@ -30,6 +30,7 @@ from hydro_fetch.acquisition.records import (
     SourceChanged,
     StateChange,
     UnitPublished,
+    clear_unit,
     compare,
     current_state,
     current_states,
@@ -41,6 +42,7 @@ from hydro_fetch.acquisition.records import (
     remove_run_files,
     withdraw,
 )
+from hydro_fetch.failures import RetrievalError
 
 REPO_SRC = Path(records.__file__).resolve().parents[2]
 
@@ -754,3 +756,76 @@ def test_a_child_stopped_at_each_file_operation_leaves_no_partial_record_and_the
     assert len(history(root, "mrms")) == 1
     for item in record.files:
         assert (root / item.path).read_bytes() in (b"alpha", b"bravo")
+
+
+def test_source_changed_is_a_retrieval_error_that_halts_the_run():
+    error = SourceChanged("d" * 64, "changes/list.json")
+    assert isinstance(error, RetrievalError)
+    assert error.exit_status == 2
+    assert error.halts is True
+
+
+def test_clear_unit_removes_whole_unfinished_and_moved_files_without_a_record(tmp_path):
+    root = tmp_path / "store"
+    claim = claim_store(root, "run-1")
+    folder = clear_unit(claim, "mrms", "u1", ["a.grib2", "b.grib2"])
+    (folder / "a.grib2").write_bytes(b"whole")
+    (folder / "0123456789abcdef.part").write_bytes(b"half")
+    (folder / "sub").mkdir()
+    (folder / "sub" / "b.grib2").write_bytes(b"nested")
+    placed = root / "runs" / "run-1" / "files"
+    placed.mkdir(parents=True)
+    moved = placed / f"{sha(b'whole')}-a.grib2"
+    moved.write_bytes(b"whole")
+    other = placed / f"{sha(b'else')}-other.grib2"
+    other.write_bytes(b"else")
+    again = clear_unit(claim, "mrms", "u1", ["a.grib2", "b.grib2"])
+    assert again == folder
+    assert folder.is_dir()
+    assert list(folder.iterdir()) == []
+    assert not moved.exists()
+    assert other.read_bytes() == b"else"
+
+
+def test_clear_unit_keeps_a_file_a_record_names(tmp_path):
+    root = tmp_path / "store"
+    claim = claim_store(root, "run-1")
+    item = place(root, "run-1", "a.grib2", b"alpha", path="runs/run-1/incoming/mrms/u1/a.grib2")
+    published = publish_unit(claim, "mrms", "u1", [item], job="j1", keep=False)
+    recorded = root / published.files[0].path
+    assert recorded.parent == root / "runs" / "run-1" / "files"
+    stray = recorded.parent / f"{sha(b'beta')}-a.grib2"
+    stray.write_bytes(b"beta")
+    clear_unit(claim, "mrms", "u1", ["a.grib2"])
+    assert recorded.read_bytes() == b"alpha"
+    assert not stray.exists()
+
+    folder = clear_unit(claim, "mrms", "u2", ["kept.grib2"])
+    inside = folder / "kept.grib2"
+    inside.write_bytes(b"kept")
+    kept = RetrievalRecord(
+        archive="mrms",
+        unit="u2",
+        claim=claim.number,
+        run="run-1",
+        job="j1",
+        kept=True,
+        previous=None,
+        files=(
+            RetrievedFile(
+                name="kept.grib2",
+                address="https://example.invalid/kept.grib2",
+                retrieved_at="2026-12-29T20:00:00Z",
+                length=4,
+                sha256=sha(b"kept"),
+                mark=None,
+                days=(),
+                area="conus",
+                path="runs/run-1/incoming/mrms/u2/kept.grib2",
+            ),
+        ),
+    )
+    records.append(root, "mrms", kept, 2)
+    clear_unit(claim, "mrms", "u2", ["kept.grib2"])
+    assert [path.name for path in folder.iterdir()] == ["kept.grib2"]
+    assert inside.read_bytes() == b"kept"
