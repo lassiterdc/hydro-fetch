@@ -3,7 +3,10 @@
 from __future__ import annotations
 
 import json
+import os
 import platform
+import subprocess
+import sys
 from pathlib import Path
 
 import numpy as np
@@ -203,7 +206,7 @@ def test_an_old_record_stays_valid_under_another_test_lock(tmp_path, monkeypatch
     assert any("outdated" in problem and "lock digest" in problem for problem in state.problems)
 
 
-def test_today_record_must_match_all_five_digests(tmp_path, monkeypatch):
+def test_today_record_must_match_its_text_declaration_and_case_digests(tmp_path, monkeypatch):
     _fake_environment(tmp_path, monkeypatch)
     monkeypatch.setenv(env.ENVIRONMENT_VARIABLE, "test")
     root, whole = _repo(tmp_path, "y = 1\n")
@@ -228,9 +231,47 @@ def test_today_record_must_match_all_five_digests(tmp_path, monkeypatch):
     changed_case = _declaration(whole, cases={"default": lr.Case(_values_one, _empty_build)})
     assert "case digest" in problems(prepare=changed_case)
 
+
+def test_a_today_record_survives_only_a_changed_sys_version(tmp_path, monkeypatch):
+    _fake_environment(tmp_path, monkeypatch)
+    monkeypatch.setenv(env.ENVIRONMENT_VARIABLE, "test")
+    root, whole = _repo(tmp_path, "y = 1\n")
+    declaration = _declaration(whole)
+    rv.capture_today(root, declaration, _pick_y)
+
     with monkeypatch.context() as patch:
-        patch.setattr(lr, "environment_digest", lambda: "0" * 64)
-        assert "environment digest" in problems()
+        patch.setattr(sys, "version", sys.version + " another build")
+        state = rv.status(root, declaration, _pick_y, "default", "today")
+    assert state.valid and state.problems == ()
+
+
+def test_each_environment_fact_changed_alone_is_named(tmp_path, monkeypatch):
+    test_lock, _, settings = _fake_environment(tmp_path, monkeypatch)
+    monkeypatch.setenv(env.ENVIRONMENT_VARIABLE, "test")
+    root, whole = _repo(tmp_path, "y = 1\n")
+    declaration = _declaration(whole)
+    rv.capture_today(root, declaration, _pick_y)
+
+    def problems() -> tuple[str, ...]:
+        return rv.status(root, declaration, _pick_y, "default", "today").problems
+
+    lock_text = test_lock.read_text(encoding="utf-8")
+    test_lock.write_text(lock_text + "# note\n", encoding="utf-8")
+    assert problems() == ("outdated: lock digest changed",)
+    test_lock.write_text(lock_text, encoding="utf-8")
+    assert problems() == ()
+
+    with monkeypatch.context() as patch:
+        patch.setattr(env.platform, "python_version", lambda: "3.14.1")
+        assert problems() == ("outdated: python version changed",)
+
+    with monkeypatch.context() as patch:
+        patch.setattr(env.platform, "machine", lambda: "aarch64")
+        assert problems() == ("outdated: machine type changed",)
+
+    settings_text = settings.read_text(encoding="utf-8")
+    settings.write_text(settings_text + "\n# note\n", encoding="utf-8")
+    assert problems() == ("outdated: settings digest changed",)
 
 
 def test_check_names_missing_outdated_and_damaged_records(tmp_path, monkeypatch):
@@ -367,3 +408,255 @@ def test_load_reads_a_value_and_refuses_damaged_records(tmp_path, monkeypatch):
     json_file.write_text(json.dumps(record), encoding="utf-8")
     with pytest.raises(rv.ReferenceValueError, match="lacks fields: digests"):
         rv.load(root, whole, "default", "today")
+
+
+def _write_corpus_module(path: Path, entries: list[tuple[str, str, str]], case: str = "only") -> None:
+    """Write a corpus module declaring one lift per entry: (item key, name, picker body)."""
+    blocks = [
+        "from hydro_fetch.equivalence import lift_runner as lr",
+        "from hydro_fetch.equivalence import reference_values as rv",
+        "",
+    ]
+    expected: list[str] = []
+    for index, (key, _name, picker) in enumerate(entries):
+        blocks += [
+            f"def values_{index}():",
+            '    return {"n": 1}',
+            "",
+            f"def build_{index}(values, folder):",
+            '    return {"n": values["n"]}',
+            "",
+            f'@lr.lift("{key}", cases={{{case!r}: lr.Case(values_{index}, build_{index})}})',
+            f"def prepare_{index}(loaded):",
+            '    return {"n": loaded["n"]}, {}',
+            "",
+            f"def picker_{index}(namespace):",
+            f"    return {picker}",
+            "",
+        ]
+        expected.append(f'    rv.Expected(prepare_{index}, picker_{index}, "{case}", "old"),')
+        expected.append(f'    rv.Expected(prepare_{index}, picker_{index}, "{case}", "today"),')
+    blocks.append("EXPECTED = [")
+    blocks += expected
+    blocks.append("]")
+    path.parent.mkdir(parents=True, exist_ok=True)
+    path.write_text("\n".join(blocks) + "\n", encoding="utf-8")
+
+
+def _commit(root: Path, message: str) -> None:
+    subprocess.run(["git", "-C", str(root), "add", "-A"], check=True)
+    subprocess.run(
+        [
+            "git",
+            "-C",
+            str(root),
+            "-c",
+            "user.email=test@example.com",
+            "-c",
+            "user.name=Test",
+            "commit",
+            "-q",
+            "-m",
+            message,
+        ],
+        check=True,
+    )
+
+
+def _capture_side(root: Path, module_path: Path, side: str) -> None:
+    module = rv.load_module_file(module_path, prefix="_rv_capture")
+    previous = os.environ.get(env.ENVIRONMENT_VARIABLE)
+    os.environ[env.ENVIRONMENT_VARIABLE] = "old" if side == "old" else "test"
+    try:
+        for target in module.EXPECTED:
+            if target.side == side:
+                rv.capture(root, target.declaration, target.picker, target.case, side)
+    finally:
+        if previous is None:
+            os.environ.pop(env.ENVIRONMENT_VARIABLE, None)
+        else:
+            os.environ[env.ENVIRONMENT_VARIABLE] = previous
+
+
+def _recapture_repo(
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch, names: tuple[str, ...] = ("a",)
+) -> tuple[Path, Path, list[str]]:
+    _fake_environment(tmp_path, monkeypatch)
+    root = make_repo(tmp_path / "repo", {f"{LEGACY}/{name}.py": "y = n\n" for name in names})
+    keys = [f"{LEGACY}/{name}.py:1-1" for name in names]
+    es.write(root, keys)
+    module_path = root / "tests/equivalence/corpus/sample.py"
+    _write_corpus_module(
+        module_path, [(key, name, '{"y": namespace["y"]}') for key, name in zip(keys, names, strict=True)]
+    )
+    for side in ("old", "today"):
+        _capture_side(root, module_path, side)
+    _commit(root, "first")
+    return root, module_path, keys
+
+
+def test_environment_differences_names_each_side_and_fact_once(tmp_path, monkeypatch):
+    test_lock, old_lock, settings = _fake_environment(tmp_path, monkeypatch)
+    root = make_repo(tmp_path / "repo", {f"{LEGACY}/a.py": "y = n\n"})
+    key = f"{LEGACY}/a.py:1-1"
+    es.write(root, [key])
+    module_path = root / "tests/equivalence/corpus/sample.py"
+    _write_corpus_module(module_path, [(key, "a", '{"y": namespace["y"]}')])
+    _capture_side(root, module_path, "old")
+    _capture_side(root, module_path, "today")
+
+    assert rv.environment_differences(root) == []
+
+    test_lock.write_text(test_lock.read_text(encoding="utf-8") + "# note\n", encoding="utf-8")
+    assert [mismatch.fact for mismatch in rv.environment_differences(root)] == [
+        "lock digest on the today side (1 records)"
+    ]
+    old_lock.write_text(old_lock.read_text(encoding="utf-8") + "# note\n", encoding="utf-8")
+    settings.write_text(settings.read_text(encoding="utf-8") + "\n# note\n", encoding="utf-8")
+    assert {mismatch.fact for mismatch in rv.environment_differences(root)} == {
+        "lock digest on the today side (1 records)",
+        "settings digest on the today side (1 records)",
+        "lock digest on the old side (1 records)",
+        "settings digest on the old side (1 records)",
+    }
+
+
+def test_environment_differences_leaves_an_unreadable_record_to_the_damage_check(tmp_path, monkeypatch):
+    _fake_environment(tmp_path, monkeypatch)
+    root = make_repo(tmp_path / "repo", {f"{LEGACY}/a.py": "y = 1\n"})
+    json_file = rv.record_path(root, f"{LEGACY}/a.py:1-1", "default", "today")
+    json_file.parent.mkdir(parents=True)
+    json_file.write_text("{not json", encoding="utf-8")
+
+    assert rv.environment_differences(root) == []
+
+
+def test_recapture_reports_the_counts_and_writes_nothing_when_clean(tmp_path, monkeypatch, capsys):
+    root, module_path, keys = _recapture_repo(tmp_path, monkeypatch)
+    monkeypatch.setenv(env.ENVIRONMENT_VARIABLE, "test")
+    before = rv.record_path(root, keys[0], "only", "today").read_bytes()
+
+    outcome = rv.recapture(root, "today", against="HEAD", modules=[module_path])
+    assert outcome.ok and outcome.values == 1 and outcome.failed == 0 and outcome.left_out == 0
+    assert rv.record_path(root, keys[0], "only", "today").read_bytes() == before
+
+    code = rv.main(["recapture", "--side", "today", "--root", str(root), "--module", str(module_path)])
+    assert code == 0
+    assert "compared 1 values and 0 failed texts" in capsys.readouterr().out
+
+
+def test_recapture_writes_a_new_output_only_after_it_is_listed(tmp_path, monkeypatch):
+    root, module_path, keys = _recapture_repo(tmp_path, monkeypatch)
+    monkeypatch.setenv(env.ENVIRONMENT_VARIABLE, "test")
+    _write_corpus_module(module_path, [(keys[0], "a", '{"y": namespace["y"], "z": 1}')])
+
+    blocked = rv.recapture(root, "today", against="HEAD", modules=[module_path], write=True)
+    assert not blocked.ok
+    assert any("only/z" in problem for problem in blocked.problems)
+    stored = rv.load(root, keys[0], "only", "today")
+    assert stored.outputs is not None and "z" not in stored.outputs
+
+    changes = tmp_path / "changes.toml"
+    changes.write_text(f'[[row]]\nitem = "{keys[0]}"\nresult = "adds z"\nadded = ["only/z"]\n', encoding="utf-8")
+    written = rv.recapture(root, "today", against="HEAD", changes=[changes], modules=[module_path], write=True)
+    assert written.ok, written.problems
+    stored = rv.load(root, keys[0], "only", "today")
+    assert stored.outputs is not None and "z" in stored.outputs
+
+
+def test_recapture_refuses_a_changed_value(tmp_path, monkeypatch):
+    root, module_path, keys = _recapture_repo(tmp_path, monkeypatch)
+    monkeypatch.setenv(env.ENVIRONMENT_VARIABLE, "test")
+    _write_corpus_module(module_path, [(keys[0], "a", '{"y": namespace["y"] + 1}')])
+
+    outcome = rv.recapture(root, "today", against="HEAD", modules=[module_path])
+    assert not outcome.ok
+    assert any("only/y" in problem and "differs from HEAD" in problem for problem in outcome.problems)
+
+
+def test_recapture_requires_a_moved_output_to_equal_its_old_place(tmp_path, monkeypatch):
+    root, module_path, keys = _recapture_repo(tmp_path, monkeypatch)
+    monkeypatch.setenv(env.ENVIRONMENT_VARIABLE, "test")
+    changes = tmp_path / "changes.toml"
+    changes.write_text(
+        f'[[row]]\nitem = "{keys[0]}"\nresult = "renames the case"\nmoved = ["renamed/y"]\n', encoding="utf-8"
+    )
+
+    _write_corpus_module(module_path, [(keys[0], "a", '{"y": namespace["y"] + 10}')], case="renamed")
+    blocked = rv.recapture(root, "today", against="HEAD", changes=[changes], modules=[module_path], write=True)
+    assert not blocked.ok
+    assert any("differs from its old place" in problem for problem in blocked.problems)
+    assert rv.record_path(root, keys[0], "only", "today").exists()
+
+    _write_corpus_module(module_path, [(keys[0], "a", '{"y": namespace["y"]}')], case="renamed")
+    written = rv.recapture(root, "today", against="HEAD", changes=[changes], modules=[module_path], write=True)
+    assert written.ok, written.problems
+    assert not rv.record_path(root, keys[0], "only", "today").exists()
+    assert not rv.archive_path(root, keys[0], "only", "today").exists()
+    assert rv.record_path(root, keys[0], "renamed", "today").is_file()
+
+
+def test_recapture_with_listed_runs_only_the_named_items(tmp_path, monkeypatch):
+    root, module_path, keys = _recapture_repo(tmp_path, monkeypatch, names=("a", "b"))
+    monkeypatch.setenv(env.ENVIRONMENT_VARIABLE, "test")
+    changes = tmp_path / "list.toml"
+    changes.write_text(f'[[row]]\nitem = "{keys[0]}"\nresult = "nothing changed"\n', encoding="utf-8")
+
+    outcome = rv.recapture(root, "today", changes=[changes], listed=True, modules=[module_path])
+    assert outcome.ok and outcome.left_out == 1 and outcome.values == 1
+
+
+def test_recapture_refuses_an_item_named_by_two_files(tmp_path, monkeypatch):
+    root, module_path, keys = _recapture_repo(tmp_path, monkeypatch)
+    monkeypatch.setenv(env.ENVIRONMENT_VARIABLE, "test")
+    first = tmp_path / "one.toml"
+    second = tmp_path / "two.toml"
+    for path in (first, second):
+        path.write_text(f'[[row]]\nitem = "{keys[0]}"\nresult = "nothing changed"\n', encoding="utf-8")
+
+    outcome = rv.recapture(root, "today", changes=[first, second], modules=[module_path])
+    assert not outcome.ok
+    assert any("named by more than one row" in problem for problem in outcome.problems)
+    code = rv.main(
+        [
+            "recapture",
+            "--side",
+            "today",
+            "--root",
+            str(root),
+            "--module",
+            str(module_path),
+            "--changes",
+            str(first),
+            "--changes",
+            str(second),
+        ]
+    )
+    assert code == 1
+
+
+def test_recapture_compares_a_failed_text_with_the_same_words(tmp_path, monkeypatch):
+    _fake_environment(tmp_path, monkeypatch)
+    root = make_repo(tmp_path / "repo", {f"{LEGACY}/a.py": "y = n / 0\n"})
+    key = f"{LEGACY}/a.py:1-1"
+    es.write(root, [key])
+    module_path = root / "tests/equivalence/corpus/sample.py"
+    _write_corpus_module(module_path, [(key, "a", '{"y": namespace["y"]}')])
+    _capture_side(root, module_path, "old")
+    _commit(root, "first")
+    monkeypatch.setenv(env.ENVIRONMENT_VARIABLE, "old")
+
+    clean = rv.recapture(root, "old", against="HEAD", modules=[module_path])
+    assert clean.ok, clean.problems
+    assert clean.values == 0 and clean.failed == 1
+
+    text_file = es.text_path(root, parse_key(key))
+    text_file.write_text("y = n\n", encoding="utf-8")
+    ran = rv.recapture(root, "old", against="HEAD", modules=[module_path])
+    assert not ran.ok
+    assert any("failed at HEAD and runs now" in problem for problem in ran.problems)
+
+    text_file.write_text("y = n + 'x'\n", encoding="utf-8")
+    changed = rv.recapture(root, "old", against="HEAD", modules=[module_path])
+    assert not changed.ok
+    assert any("failed with a different error" in problem for problem in changed.problems)

@@ -4,6 +4,8 @@ from __future__ import annotations
 
 import os
 import platform
+import subprocess
+import sys
 from pathlib import Path
 from typing import Any
 
@@ -423,6 +425,96 @@ def test_the_planning_command_compares_and_writes(tmp_path, monkeypatch):
         "normalization": False,
     }
     assert rc.main(["--root", str(root), "--planning", str(planning)]) == 0
+
+
+def test_the_planning_command_names_both_kinds_of_list_difference(tmp_path, monkeypatch, capsys):
+    root, _ = _repository(tmp_path, monkeypatch, {"fitness": False, "normalization": False}, [])
+    planning = tmp_path / "system_designs"
+    (planning / "fitness" / "records").mkdir(parents=True)
+    (planning / "normalization").mkdir(parents=True)
+    (planning / "estate" / "records").mkdir(parents=True)
+
+    assert rc.main(["--root", str(root), "--planning", str(planning)]) == 1
+    error = capsys.readouterr().err
+    assert f"planning directory {planning} has no records folder for system(s): normalization" in error
+    assert "estate" in error and "systems.toml" in error
+
+    (planning / "normalization" / "records").mkdir()
+    (planning / "estate" / "records").rmdir()
+    (planning / "estate").rmdir()
+    assert rc.main(["--root", str(root), "--planning", str(planning)]) == 0
+
+
+def test_the_outcome_list_names_each_outcome_its_reason_file_and_a_digest(tmp_path):
+    script = ROOT / "scripts" / "list_test_outcomes.py"
+    report = tmp_path / "report.xml"
+    report.write_text(
+        '<?xml version="1.0"?>'
+        '<testsuites><testsuite name="pytest" tests="6">'
+        '<testcase classname="tests.equivalence.test_one" name="test_passed" />'
+        '<testcase classname="tests.equivalence.test_one" name="test_failed"><failure message="boom" /></testcase>'
+        '<testcase classname="tests.equivalence.test_one" name="test_error"><error message="setup" /></testcase>'
+        '<testcase classname="tests.equivalence.test_one" name="test_skipped">'
+        '<skipped type="pytest.skip" message="why skipped" /></testcase>'
+        '<testcase classname="tests.equivalence.test_one" name="test_xfailed">'
+        '<skipped type="pytest.xfail" message="why xfail" /></testcase>'
+        '<testcase classname="tests.equivalence.test_one" name="test_xpassed">'
+        '<failure message="[XPASS(strict)] why xpass" /></testcase>'
+        "</testsuite></testsuites>",
+        encoding="utf-8",
+    )
+    completed = subprocess.run([sys.executable, str(script), str(report)], capture_output=True, text=True, check=False)
+    assert completed.returncode == 0, completed.stderr
+    lines = completed.stdout.splitlines()
+    assert lines[:-1] == [
+        "error tests/equivalence/test_one.py::test_error",
+        "failed tests/equivalence/test_one.py::test_failed",
+        "passed tests/equivalence/test_one.py::test_passed",
+        "skipped tests/equivalence/test_one.py::test_skipped - why skipped",
+        "xfailed tests/equivalence/test_one.py::test_xfailed",
+        "xpassed tests/equivalence/test_one.py::test_xpassed",
+    ]
+    assert lines[-1].startswith("6 tests digest ")
+    digest = lines[-1].rsplit(" ", 1)[1]
+    assert len(digest) == 64 and set(digest) <= set("0123456789abcdef")
+
+    missing = subprocess.run(
+        [sys.executable, str(script), str(tmp_path / "absent.xml")], capture_output=True, text=True, check=False
+    )
+    assert missing.returncode == 1
+    empty = tmp_path / "empty.xml"
+    empty.write_text("<testsuites><testsuite tests='0' /></testsuites>", encoding="utf-8")
+    assert (
+        subprocess.run(
+            [sys.executable, str(script), str(empty)], capture_output=True, text=True, check=False
+        ).returncode
+        == 1
+    )
+
+
+def test_the_outcome_list_can_print_the_facts_and_one_github_notice(tmp_path):
+    script = ROOT / "scripts" / "list_test_outcomes.py"
+    report = tmp_path / "report.xml"
+    report.write_text(
+        '<?xml version="1.0"?><testsuites><testsuite tests="1">'
+        '<testcase classname="tests.equivalence.test_one" name="test_passed" />'
+        "</testsuite></testsuites>",
+        encoding="utf-8",
+    )
+    env = {**os.environ, "PYTHONPATH": str(ROOT / "src")}
+    completed = subprocess.run(
+        [sys.executable, str(script), "--facts", "--github", str(report)],
+        capture_output=True,
+        text=True,
+        check=False,
+        env=env,
+    )
+    assert completed.returncode == 0, completed.stderr
+    notice = completed.stdout.splitlines()[-1]
+    assert notice.startswith("::notice::")
+    for fact in ("lock_digest=", "python_version=", "machine=", "settings_digest="):
+        assert fact in notice
+    assert "1 tests" in notice and "digest " in notice
 
 
 def test_the_tag_check_requires_history_and_no_user_documentation(tmp_path, monkeypatch):

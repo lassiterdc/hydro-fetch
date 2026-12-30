@@ -3,7 +3,9 @@
 from __future__ import annotations
 
 import contextlib
+import json
 import os
+import platform
 import subprocess
 import sys
 from collections.abc import Mapping
@@ -94,6 +96,7 @@ def _write_corpus(root: Path, name: str, source: str) -> None:
 PLUGIN = """\
 import os
 from contextlib import contextmanager
+from pathlib import Path
 
 from hydro_fetch.equivalence import environment
 from hydro_fetch.equivalence import reference_values
@@ -122,6 +125,11 @@ if os.environ.get("HYDRO_EQUIVALENCE_TEST_ENV", "ok") == "mismatch":
     ]
 else:
     environment.compare = lambda *args, **kwargs: []
+
+if os.environ.get("HYDRO_EQUIVALENCE_TEST_STORED", "ok") == "void":
+    folder = Path(os.environ["HYDRO_EQUIVALENCE_TEST_ROOT"]) / "tests" / "equivalence" / "environment"
+    environment.LOCK_PATHS = {"test": folder / "lock.txt", "old": folder / "old-lock.txt"}
+    environment.SETTINGS_PATH = folder / "settings.toml"
 
 _settings = _broken if os.environ.get("HYDRO_EQUIVALENCE_TEST_SETTINGS", "ok") == "broken" else _healthy
 red.calculation_settings = _settings
@@ -572,6 +580,53 @@ def test_a_wrong_environment_gives_one_void_item(tmp_path):
 
     report = red.RunReport.read(red.report_path(root))
     assert report.environment == {"mismatches": ["package numpy: expected 2.5.5, found 9.9.9"], "VOID": 1}
+    assert report.systems["fitness"] == dict.fromkeys(red.COUNT_FIELDS, 0)
+
+
+def test_stored_values_from_another_lock_give_one_void_item(tmp_path, monkeypatch):
+    root, keys = _base_repo(tmp_path)
+    folder = root / "tests/equivalence/environment"
+    folder.mkdir(parents=True, exist_ok=True)
+    (folder / "lock.txt").write_text("# python: 3.13.5\n# machine: x86_64\nnumpy==2.0.0\n", encoding="utf-8")
+    (folder / "old-lock.txt").write_text("# python: 3.11.15\n# machine: x86_64\nnumpy==1.0.0\n", encoding="utf-8")
+    (folder / "settings.toml").write_text(
+        (ROOT / "tests/equivalence/environment/settings.toml").read_text(encoding="utf-8"), encoding="utf-8"
+    )
+    record = reference_values.record_path(root, keys[f"{LEGACY}/a.py"], "default", "today")
+    record.parent.mkdir(parents=True, exist_ok=True)
+    record.write_text(
+        json.dumps(
+            {
+                "archive": None,
+                "digests": dict.fromkeys(reference_values.DIGEST_FIELDS, "0" * 64),
+                "error": "RuntimeError: boom",
+                "identity": {
+                    "lock_digest": "0" * 64,
+                    "python_version": platform.python_version(),
+                    "machine": platform.machine(),
+                    "settings_digest": "0" * 64,
+                },
+                "source": keys[f"{LEGACY}/a.py"],
+            }
+        ),
+        encoding="utf-8",
+    )
+    _write_corpus(
+        root,
+        "sample",
+        "def test_one():\n    raise AssertionError('should not run')\n",
+    )
+    monkeypatch.setenv("HYDRO_EQUIVALENCE_TEST_STORED", "void")
+    monkeypatch.setenv("HYDRO_EQUIVALENCE_TEST_ROOT", str(root))
+    done = _run_pytest(root, "tests/equivalence/corpus/sample.py")
+    assert done.returncode != 0
+    assert "1 failed" in done.stdout
+    assert "VOID" in done.stdout
+    assert "lock digest on the today side (1 records)" in done.stdout
+    assert "should not run" not in done.stdout
+
+    report = red.RunReport.read(red.report_path(root))
+    assert report.environment["VOID"] == 1
     assert report.systems["fitness"] == dict.fromkeys(red.COUNT_FIELDS, 0)
 
 

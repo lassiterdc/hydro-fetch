@@ -23,6 +23,7 @@ from __future__ import annotations
 import argparse
 import contextlib
 import importlib.util
+import io
 import json
 import multiprocessing
 import os
@@ -32,7 +33,9 @@ import re
 import shutil
 import subprocess
 import sys
+import tarfile
 import tempfile
+import tomllib
 from collections.abc import Callable, Iterable, Iterator, Mapping, Sequence
 from dataclasses import asdict, dataclass, replace
 from pathlib import Path
@@ -237,19 +240,15 @@ def _clean_error(error: Exception) -> str:
     return message
 
 
-def capture(
+def _two_runs(
     root: Path,
     declaration: Declaration,
     picker: Callable[[Mapping[str, Any]], Mapping[str, Any]],
-    case: str | None,
+    case_name: str,
     side: str,
-    *,
-    runner: Callable[..., lift_runner.OldSide] = lift_runner.run_lift,
-) -> Stored:
-    """Run one case twice in two processes and store the result only when the two runs agree."""
-    _check_side(side)
-    _require_environment(side)
-    case_name, _ = lift_runner._choose_case(declaration, case)
+    runner: Callable[..., lift_runner.OldSide],
+) -> tuple[str, Any, Digests | None]:
+    """Run one case twice in two processes; return its agreed value or its failed-text error."""
     unedited = side == "old"
     first = _one_process(root, declaration, picker, case_name, side, unedited, runner)
     second = _one_process(root, declaration, picker, case_name, side, unedited, runner)
@@ -265,8 +264,7 @@ def capture(
                 )
             if side == "today":
                 raise ReferenceValueError(f"{declaration.item} {case_name}.today: the text failed: {failed[0][1]}")
-            digests = _current_digests(root, declaration, picker, case_name, "old")
-            return _store_unverified(root, declaration.item, case_name, digests, failed[0][1])
+            return ("failed", failed[0][1], None)
         good = first if first[0] == "ok" else second
         raise ReferenceValueError(
             f"{declaration.item} {case_name}.{side}: one run failed ({failed[0][1]}) and one succeeded"
@@ -280,7 +278,28 @@ def capture(
     if differences:
         detail = ", ".join(f"{name} ({kind})" for name, kind in sorted(differences.items()))
         raise ReferenceValueError(f"{declaration.item} {case_name}.{side}: the two runs differ: {detail}")
-    return _store(root, declaration.item, case_name, side, first_digests, first_outputs)
+    return ("value", first_outputs, first_digests)
+
+
+def capture(
+    root: Path,
+    declaration: Declaration,
+    picker: Callable[[Mapping[str, Any]], Mapping[str, Any]],
+    case: str | None,
+    side: str,
+    *,
+    runner: Callable[..., lift_runner.OldSide] = lift_runner.run_lift,
+) -> Stored:
+    """Run one case twice in two processes and store the result only when the two runs agree."""
+    _check_side(side)
+    _require_environment(side)
+    case_name, _ = lift_runner._choose_case(declaration, case)
+    kind, payload, digests = _two_runs(root, declaration, picker, case_name, side, runner)
+    if kind == "failed":
+        current = _current_digests(root, declaration, picker, case_name, "old")
+        return _store_unverified(root, declaration.item, case_name, current, payload)
+    assert digests is not None
+    return _store(root, declaration.item, case_name, side, digests, payload)
 
 
 def _child(
@@ -374,8 +393,9 @@ def _identity(side: str) -> Identity:
     return environment.identity("old" if side == "old" else "test")
 
 
-def _old_identity() -> Identity:
-    lock = environment.read_lock(environment.lock_path("old"))
+def _file_identity(side: str) -> Identity:
+    """The identity the current lock and settings files give the named side."""
+    lock = environment.read_lock(environment.lock_path(_environment_name(side)))
     settings = environment.read_settings()
     return Identity(
         lock_digest=lock.digest,
@@ -383,6 +403,47 @@ def _old_identity() -> Identity:
         machine=lock.machine,
         settings_digest=settings.digest,
     )
+
+
+def _expected_identity(side: str) -> Identity:
+    """The current facts the stored records of one side must match."""
+    if side == "old":
+        return _file_identity("old")
+    return environment.identity("test")
+
+
+def environment_differences(root: Path) -> list[environment.Mismatch]:
+    """One Mismatch for each side and identity fact the stored records disagree with on the current files.
+
+    A record that cannot be read is left to the check that reports damage.
+    """
+    by_side: dict[str, list[Stored]] = {}
+    for item, case, side in _stored_records(root):
+        try:
+            record = load(root, item, case, side)
+        except ReferenceValueError:
+            continue
+        by_side.setdefault(side, []).append(record)
+    found: list[environment.Mismatch] = []
+    for side in SIDES:
+        records = by_side.get(side, [])
+        if not records:
+            continue
+        expected = _expected_identity(side)
+        for field in IDENTITY_FIELDS:
+            differing = [record for record in records if getattr(record.identity, field) != getattr(expected, field)]
+            if not differing:
+                continue
+            label = _IDENTITY_LABELS[field]
+            values = sorted({getattr(record.identity, field) for record in differing})
+            found.append(
+                environment.Mismatch(
+                    f"{label} on the {side} side ({len(differing)} records)",
+                    getattr(expected, field),
+                    ", ".join(values),
+                )
+            )
+    return found
 
 
 def _atomic_write(path: Path, data: bytes) -> None:
@@ -394,10 +455,6 @@ def _atomic_write(path: Path, data: bytes) -> None:
     except BaseException:
         temporary.unlink(missing_ok=True)
         raise
-
-
-def _write_json(path: Path, payload: Mapping[str, Any]) -> None:
-    _atomic_write(path, (json.dumps(payload, indent=2, sort_keys=True) + "\n").encode("utf-8"))
 
 
 def _store(
@@ -412,14 +469,10 @@ def _store(
     data = value_codec.encode(outputs)
     npz_file = archive_path(root, item, case, side)
     _atomic_write(npz_file, data)
-    payload = {
-        "archive": value_codec.label(data),
-        "digests": asdict(digests),
-        "error": None,
-        "identity": _identity(side).as_dict(),
-        "source": item.key,
-    }
-    _write_json(record_path(root, item, case, side), payload)
+    _atomic_write(
+        record_path(root, item, case, side),
+        _record_bytes(item_key, digests, value_codec.label(data), None, _identity(side)),
+    )
     return load(root, item, case, side)
 
 
@@ -427,14 +480,10 @@ def _store_unverified(root: Path, item_key: str, case: str, digests: Digests, er
     item = _item(item_key)
     npz_file = archive_path(root, item, case, "old")
     npz_file.unlink(missing_ok=True)
-    payload = {
-        "archive": None,
-        "digests": asdict(digests),
-        "error": error,
-        "identity": _identity("old").as_dict(),
-        "source": item.key,
-    }
-    _write_json(record_path(root, item, case, "old"), payload)
+    _atomic_write(
+        record_path(root, item, case, "old"),
+        _record_bytes(item_key, digests, None, error, _identity("old")),
+    )
     return load(root, item, case, "old")
 
 
@@ -564,12 +613,12 @@ def _problems(
     except Exception as error:
         problems.append(f"outdated: the current text and declaration cannot be read: {type(error).__name__}: {error}")
     else:
-        fields = DIGEST_FIELDS if side == "today" else ("texts", "prepare", "picker", "case")
+        fields = ("texts", "prepare", "picker", "case")
         changed = [name for name in fields if getattr(record.digests, name) != getattr(expected_digests, name)]
         if changed:
             problems.append(f"outdated: {', '.join(changed)} digest changed")
     try:
-        expected_identity = _old_identity() if side == "old" else environment.identity("test")
+        expected_identity = _expected_identity(side)
     except (OSError, ValueError) as error:
         problems.append(f"outdated: the environment files cannot be read: {error}")
     else:
@@ -951,6 +1000,365 @@ def _discover_targets(root: Path, modules: Sequence[Path]) -> list[Expected]:
     return found
 
 
+@dataclass(frozen=True)
+class Recapture:
+    """What one recapture compared, and what stopped it from writing."""
+
+    side: str
+    against: str
+    values: int
+    failed: int
+    left_out: int
+    problems: tuple[str, ...]
+
+    @property
+    def ok(self) -> bool:
+        """True when every difference is explained and the records may be written."""
+        return not self.problems
+
+
+@dataclass(frozen=True)
+class _ReadingRow:
+    """The changes one reading list names for one item."""
+
+    item: str
+    added: frozenset[tuple[str, str]]
+    removed: frozenset[tuple[str, str]]
+    moved: frozenset[tuple[str, str]]
+
+
+def _case_output(name: str) -> tuple[str, str]:
+    case, slash, output = name.partition("/")
+    if not case:
+        raise ReferenceValueError(f"changes name {name!r} must name a case and an output as case/output")
+    if not slash:
+        return case, "*"
+    if not output:
+        raise ReferenceValueError(f"changes name {name!r} must name a case and an output as case/output")
+    return case, output
+
+
+def _read_changes(paths: Sequence[Path]) -> tuple[dict[str, _ReadingRow], list[str]]:
+    """Read the ``[[row]]`` entries of the named TOML files and name an item met twice."""
+    rows: dict[str, _ReadingRow] = {}
+    owner: dict[str, Path] = {}
+    problems: list[str] = []
+    for path in paths:
+        try:
+            data = tomllib.loads(Path(path).read_text(encoding="utf-8"))
+        except (OSError, tomllib.TOMLDecodeError) as error:
+            raise ReferenceValueError(f"{path}: cannot be read as a changes file: {error}") from error
+        entries = data.get("row", [])
+        if not isinstance(entries, list):
+            raise ReferenceValueError(f"{path}: a changes file must hold [[row]] entries")
+        for entry in entries:
+            if not isinstance(entry, dict) or not isinstance(entry.get("item"), str) or not entry["item"]:
+                raise ReferenceValueError(f"{path}: every [[row]] must name an item")
+            item = str(entry["item"])
+            if item in owner:
+                where = str(path) if owner[item] == Path(path) else f"{owner[item]} and {path}"
+                problems.append(f"{item}: named by more than one row ({where})")
+                continue
+            owner[item] = Path(path)
+            lists: dict[str, frozenset[tuple[str, str]]] = {}
+            for name in ("added", "removed", "moved"):
+                values = entry.get(name, [])
+                if not isinstance(values, list) or not all(isinstance(value, str) and value for value in values):
+                    raise ReferenceValueError(f"{path}: {item} {name} must be a list of case/output names")
+                lists[name] = frozenset(_case_output(value) for value in values)
+            rows[item] = _ReadingRow(item, lists["added"], lists["removed"], lists["moved"])
+    return rows, problems
+
+
+def _archive_records(root: Path, ref: str, folder: Path) -> None:
+    """Extract the stored reference values of commit ``ref`` into ``folder``."""
+    verify = subprocess.run(
+        ["git", "-C", str(root), "rev-parse", "--verify", "--quiet", f"{ref}^{{commit}}"],
+        capture_output=True,
+        text=True,
+        check=False,
+    )
+    if verify.returncode != 0:
+        raise ReferenceValueError(f"{ref!r} is not a commit of {root}")
+    present = subprocess.run(
+        ["git", "-C", str(root), "cat-file", "-e", f"{ref}:{RECORDS_DIR}"],
+        capture_output=True,
+        text=True,
+        check=False,
+    )
+    if present.returncode != 0:
+        return
+    archived = subprocess.run(
+        ["git", "-C", str(root), "archive", "--format=tar", ref, "--", RECORDS_DIR],
+        capture_output=True,
+        check=False,
+    )
+    if archived.returncode != 0:
+        raise ReferenceValueError(
+            f"git archive {ref} failed: {archived.stderr.decode('utf-8', errors='replace').strip()}"
+        )
+    with tarfile.open(fileobj=io.BytesIO(archived.stdout), mode="r:") as archive:
+        archive.extractall(folder, filter="data")
+
+
+def _records_at(root: Path, side: str) -> dict[str, dict[str, Stored]]:
+    """The stored records of one side in the extracted comparison tree, by item and case."""
+    found: dict[str, dict[str, Stored]] = {}
+    for item, case, recorded_side in _stored_records(root):
+        if recorded_side != side:
+            continue
+        try:
+            record = load(root, item, case, side)
+        except ReferenceValueError as error:
+            raise ReferenceValueError(
+                f"{item} {case}.{side} at the comparison commit cannot be read: {error}"
+            ) from error
+        found.setdefault(item, {})[case] = record
+    return found
+
+
+def _listed(entries: Iterable[tuple[str, str]], pair: tuple[str, str]) -> bool:
+    return pair in entries or (pair[0], "*") in entries
+
+
+def _identical_value(left: Any, right: Any) -> bool:
+    return compare_old({"value": left}, {"value": right}).get("value") == IDENTICAL
+
+
+def _record_bytes(
+    item: str,
+    digests: Digests,
+    archive: str | None,
+    error: str | None,
+    identity: Identity,
+) -> bytes:
+    payload = {
+        "archive": archive,
+        "digests": asdict(digests),
+        "error": error,
+        "identity": identity.as_dict(),
+        "source": _item(item).key,
+    }
+    return (json.dumps(payload, indent=2, sort_keys=True) + "\n").encode("utf-8")
+
+
+def _item_problems(
+    item: str,
+    against: str,
+    ref_cases: Mapping[str, Stored],
+    current: Mapping[str, tuple[str, Any]],
+    row: _ReadingRow | None,
+) -> list[str]:
+    """Name every unexplained difference between the records at ``against`` and the runs now."""
+    added = row.added if row is not None else frozenset()
+    removed = row.removed if row is not None else frozenset()
+    moved = row.moved if row is not None else frozenset()
+    problems: list[str] = []
+    ref_outputs: dict[tuple[str, str], Any] = {}
+    cur_outputs: dict[tuple[str, str], Any] = {}
+    for case, record in ref_cases.items():
+        if record.outputs is not None:
+            for name, value in record.outputs.items():
+                ref_outputs[(case, str(name))] = value
+    for case, (kind, outputs) in current.items():
+        if kind == "value":
+            for name, value in outputs.items():
+                cur_outputs[(case, str(name))] = value
+    for case in sorted(set(ref_cases) | set(current), key=str):
+        record = ref_cases.get(case)
+        found = current.get(case)
+        if record is None:
+            assert found is not None
+            kind, payload = found
+            if kind == "failed" and not _listed(added, (case, "*")):
+                problems.append(f"{item} {case}: a new failed case is not named in a changes file")
+            elif kind == "value" and not payload and not _listed(added, (case, "*")):
+                problems.append(f"{item} {case}: a new case with no output is not named in a changes file")
+            continue
+        if found is None:
+            if record.outputs is None:
+                if not _listed(removed, (case, "*")):
+                    problems.append(f"{item} {case}: a failed text that is gone is not named in a changes file")
+            elif not record.outputs and not _listed(removed, (case, "*")):
+                problems.append(f"{item} {case}: a case with no output that is gone is not named in a changes file")
+            continue
+        kind, payload = found
+        if kind == "error":
+            continue
+        if record.outputs is None:
+            if kind == "failed":
+                if payload != record.error:
+                    problems.append(
+                        f"{item} {case}: the text failed with a different error ({payload!r}, before {record.error!r})"
+                    )
+            else:
+                problems.append(f"{item} {case}: the text failed at {against} and runs now")
+        elif kind == "failed":
+            problems.append(f"{item} {case}: the text ran at {against} and now fails: {payload}")
+        else:
+            for name in sorted(set(record.outputs) & set(payload), key=str):
+                if not _identical_value(record.outputs[name], payload[name]):
+                    problems.append(f"{item} {case}/{name}: differs from {against}")
+    gone = set(ref_outputs) - set(cur_outputs)
+    new = set(cur_outputs) - set(ref_outputs)
+    explained_new = {pair for pair in new if _listed(added, pair)}
+    explained_gone = {pair for pair in gone if _listed(removed, pair)}
+    consumed_gone: set[tuple[str, str]] = set()
+    consumed_new: set[tuple[str, str]] = set()
+    # A moved old place is handled before a moved new place, so a move whose old
+    # and new names are both listed pairs those two places and nothing else.
+    listed_old = {place for place in moved if place in ref_outputs and place not in cur_outputs}
+    order = sorted(moved, key=lambda pair: (0 if pair in listed_old else 1, pair))
+    for pair in order:
+        case, output = pair
+        if pair in cur_outputs and output != "*":
+            if pair in consumed_new:
+                continue
+            old_places = [place for place in sorted(gone) if place[1] == output and place not in consumed_gone]
+            if not old_places:
+                old_places = [
+                    other
+                    for other in sorted(moved)
+                    if other in ref_outputs and other not in cur_outputs and other not in consumed_gone
+                ]
+            if not old_places:
+                problems.append(f"{item} {case}/{output}: a moved output has no old place at {against}")
+                continue
+            matches = [place for place in old_places if _identical_value(cur_outputs[pair], ref_outputs[place])]
+            if not matches:
+                problems.append(f"{item} {case}/{output}: a moved output differs from its old place")
+                continue
+            explained_new.add(pair)
+            explained_gone.add(matches[0])
+            consumed_new.add(pair)
+            consumed_gone.add(matches[0])
+        elif pair in ref_outputs and pair not in cur_outputs:
+            if pair in consumed_gone:
+                continue
+            named_new = [
+                other
+                for other in sorted(moved)
+                if other in cur_outputs and other not in ref_outputs and other not in consumed_new
+            ]
+            new_places = named_new + [
+                place
+                for place in sorted(new)
+                if place[1] == output and place not in consumed_new and place not in named_new
+            ]
+            if not new_places:
+                continue
+            matches = [place for place in new_places if _identical_value(cur_outputs[place], ref_outputs[pair])]
+            if not matches:
+                problems.append(f"{item} {case}/{output}: a moved output differs from its new place")
+                continue
+            explained_gone.add(pair)
+            explained_new.add(matches[0])
+            consumed_gone.add(pair)
+            consumed_new.add(matches[0])
+    for pair in sorted(new - explained_new):
+        problems.append(f"{item} {pair[0]}/{pair[1]}: a new output is not named in a changes file")
+    for pair in sorted(gone - explained_gone):
+        problems.append(f"{item} {pair[0]}/{pair[1]}: a gone output is not named in a changes file")
+    return problems
+
+
+def recapture(
+    root: Path,
+    side: str,
+    *,
+    against: str = "HEAD",
+    changes: Sequence[str | Path] = (),
+    listed: bool = False,
+    write: bool = False,
+    modules: Sequence[Path] = (),
+) -> Recapture:
+    """Make the stored values of one side again and compare them with the records of a commit.
+
+    Every declared case is run twice, as ``capture`` does. A difference is explained by the
+    ``--changes`` files; anything else is a problem and nothing is written. With ``write`` and no
+    problem the records are replaced together at the end and a case that is gone is removed.
+    """
+    _check_side(side)
+    root = Path(root)
+    _require_environment(side)
+    rows, problems = _read_changes([Path(path) for path in changes])
+    problems = list(problems)
+    targets = [target for target in _discover_targets(root, list(modules)) if target.side == side]
+    by_item: dict[str, list[Expected]] = {}
+    for target in targets:
+        by_item.setdefault(target.declaration.item, []).append(target)
+    if listed:
+        chosen = {item: entries for item, entries in by_item.items() if item in rows}
+        left_out = len(by_item) - len(chosen)
+    else:
+        chosen = dict(by_item)
+        left_out = 0
+    values = 0
+    failed = 0
+    staged: dict[Path, bytes] = {}
+    dropped: set[Path] = set()
+    with tempfile.TemporaryDirectory(prefix="hydro_fetch_recapture_") as folder:
+        ref_root = Path(folder)
+        _archive_records(root, against, ref_root)
+        at_ref = _records_at(ref_root, side)
+        named_at_ref = set(at_ref) & set(rows)
+        items = sorted(set(chosen) | (named_at_ref if listed else set(at_ref)))
+        for item in sorted(set(rows) - set(by_item) - set(at_ref)):
+            problems.append(
+                f"{item}: named by a changes file, but no module declares it and no record at {against} holds it"
+            )
+        for item in items:
+            current: dict[str, tuple[str, Any]] = {}
+            for target in chosen.get(item, []):
+                case = target.case
+                try:
+                    kind, payload, digests = _two_runs(
+                        root,
+                        target.declaration,
+                        target.picker,
+                        case,
+                        side,
+                        target.runner or lift_runner.run_lift,
+                    )
+                except ReferenceValueError as error:
+                    problems.append(str(error))
+                    current[case] = ("error", str(error))
+                    continue
+                if kind == "failed":
+                    failed += 1
+                    current[case] = ("failed", payload)
+                    if write:
+                        record_digests = _current_digests(root, target.declaration, target.picker, case, "old")
+                        staged[record_path(root, item, case, side)] = _record_bytes(
+                            item, record_digests, None, payload, _identity(side)
+                        )
+                        dropped.add(archive_path(root, item, case, side))
+                else:
+                    values += 1
+                    assert digests is not None
+                    current[case] = ("value", payload)
+                    if write:
+                        data = value_codec.encode(payload)
+                        staged[archive_path(root, item, case, side)] = data
+                        staged[record_path(root, item, case, side)] = _record_bytes(
+                            item, digests, value_codec.label(data), None, _identity(side)
+                        )
+            ref_cases = at_ref.get(item, {})
+            problems.extend(_item_problems(item, against, ref_cases, current, rows.get(item)))
+            if write:
+                for case in ref_cases:
+                    if case in current:
+                        continue
+                    dropped.add(record_path(root, item, case, side))
+                    dropped.add(archive_path(root, item, case, side))
+        if not problems and write:
+            for path, data in staged.items():
+                _atomic_write(path, data)
+            for path in dropped:
+                path.unlink(missing_ok=True)
+    return Recapture(side, against, values, failed, left_out, tuple(problems))
+
+
 def _build_renewal_environment(lock: environment.Lock, folder: Path) -> Path:
     """Build a temporary test environment from the new lock file and return its Python."""
     uv = shutil.which("uv")
@@ -1000,25 +1408,33 @@ def _renew_in_new_environment(root: Path, lock_file: Path, modules: Sequence[Pat
         return subprocess.run(command, env=environ, check=False).returncode
 
 
-def main(argv: Sequence[str] | None = None) -> int:
-    parser = argparse.ArgumentParser(
-        prog="python -m hydro_fetch.equivalence.reference_values",
-        description="Stored reference values: renew the lock together with every value and tolerance.",
-    )
-    commands = parser.add_subparsers(dest="command", required=True)
-    renew_parser = commands.add_parser("renew", help="renew the lock, the stored values and the tolerances")
-    renew_parser.add_argument("--lock", required=True, help="the new lock file")
-    renew_parser.add_argument("--root", default=".", help="the repository root")
-    renew_parser.add_argument(
-        "--module",
-        action="append",
-        default=[],
-        help=(
-            "a corpus module that declares Expected targets, narrowing the targets to its items; "
-            "by default every corpus module is imported. Every stored value must still be run"
-        ),
-    )
-    parsed = parser.parse_args(argv)
+def _recapture_main(parsed: argparse.Namespace) -> int:
+    root = Path(parsed.root).resolve()
+    try:
+        outcome = recapture(
+            root,
+            parsed.side,
+            against=parsed.against,
+            changes=[Path(path).resolve() for path in parsed.changes],
+            listed=parsed.listed,
+            write=parsed.write,
+            modules=[Path(path).resolve() for path in parsed.module],
+        )
+    except (ReferenceValueError, ValueError, OSError, ImportError, AttributeError, lift_runner.LiftError) as error:
+        print(f"error: {error}", file=sys.stderr)
+        return 1
+    if parsed.listed:
+        print(f"left out {outcome.left_out} items")
+    for line in outcome.problems:
+        print(line)
+    print(f"compared {outcome.values} values and {outcome.failed} failed texts")
+    if outcome.problems:
+        print(f"{len(outcome.problems)} problem(s); nothing written")
+        return 1
+    return 0
+
+
+def _renew_main(parsed: argparse.Namespace) -> int:
     root = Path(parsed.root).resolve()
     try:
         lock_file = Path(parsed.lock).resolve()
@@ -1045,6 +1461,55 @@ def main(argv: Sequence[str] | None = None) -> int:
         return 0
     print(f"nothing replaced; {len(outcome.open)} item(s) are open")
     return 1
+
+
+def main(argv: Sequence[str] | None = None) -> int:
+    parser = argparse.ArgumentParser(
+        prog="python -m hydro_fetch.equivalence.reference_values",
+        description="Stored reference values: make them again, compare them, and renew the lock.",
+    )
+    commands = parser.add_subparsers(dest="command", required=True)
+    renew_parser = commands.add_parser("renew", help="renew the lock, the stored values and the tolerances")
+    renew_parser.add_argument("--lock", required=True, help="the new lock file")
+    renew_parser.add_argument("--root", default=".", help="the repository root")
+    renew_parser.add_argument(
+        "--module",
+        action="append",
+        default=[],
+        help=(
+            "a corpus module that declares Expected targets, narrowing the targets to its items; "
+            "by default every corpus module is imported. Every stored value must still be run"
+        ),
+    )
+    recapture_parser = commands.add_parser("recapture", help="make stored values again and compare them with REF")
+    recapture_parser.add_argument("--side", required=True, choices=SIDES, help="the side to run")
+    recapture_parser.add_argument(
+        "--against", default="HEAD", metavar="REF", help="the commit whose records to compare"
+    )
+    recapture_parser.add_argument(
+        "--changes",
+        action="append",
+        default=[],
+        metavar="FILE",
+        help="a TOML list of [[row]] entries that explains changed outputs and cases; repeatable",
+    )
+    recapture_parser.add_argument(
+        "--listed", action="store_true", help="run only the items the changes files name and say how many were left out"
+    )
+    recapture_parser.add_argument(
+        "--write", action="store_true", help="replace the records together at the end when nothing is unexplained"
+    )
+    recapture_parser.add_argument("--root", default=".", help="the repository root")
+    recapture_parser.add_argument(
+        "--module",
+        action="append",
+        default=[],
+        help="a corpus module that declares Expected targets, narrowing the targets to its items",
+    )
+    parsed = parser.parse_args(argv)
+    if parsed.command == "recapture":
+        return _recapture_main(parsed)
+    return _renew_main(parsed)
 
 
 if __name__ == "__main__":

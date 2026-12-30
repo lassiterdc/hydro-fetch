@@ -2,17 +2,17 @@
   "archive": "npz-bytes:1:837c04971feb38a91eb13352c11fd18b98d3e00aa5a12c493d2e2a4ead5c0b39",
   "digests": {
     "case": "f762bad630ff5b8a09e11e1e898ac2eb49e969fc2a67c265b2740bbc936d27c6",
-    "environment": "914ee35528dabf17ab2cd29cd84091a78173468444c173bb99befaf192e49a85",
+    "environment": "f45429f2cb95e1dceb017ad375029f08c86e55431ad793506b5192a9b4820508",
     "picker": "aa5f1c1da94439c03808642ffe95f60c4d96db134aa4f751fb09df1c4d5713a1",
     "prepare": "35514f65e84c7d57167f8eaa7379369b83bc6b035fa6d78029ea39473b470c6b",
     "texts": "ceefd11aea4f7c25e5b0c5a7dff1bb2969d1f27a2776d30cbff12ba1e7b371f1"
   },
   "error": null,
   "identity": {
-    "lock_digest": "f4434df0d8ff5bd1a829456ea7cc5e4c8d968976c4a9bd5a372987b0fb9ee151",
+    "lock_digest": "037b739e6c529c9a6c2e5cca6de658c5de977f427f39c34204bf93a657858632",
     "machine": "x86_64",
     "python_version": "3.13.5",
-    "settings_digest": "206f7066111a41b74449ed8c13ae2b873900fc491ceb7d07ae347f30863859f2"
+    "settings_digest": "2b9345ad40ccaef01f6757efd93c2776f27677f1ec3dfcc8d6bbd5455438be33"
   },
   "source": "_old_code_to_refactor/from_multidriver_swg/_b_gen_wshed-precip-tseries-from-mrms.py:336-346"
 }

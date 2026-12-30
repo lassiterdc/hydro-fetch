@@ -5,6 +5,7 @@ from __future__ import annotations
 import hashlib
 import json
 import os
+import sys
 from pathlib import Path
 
 import pytest
@@ -41,7 +42,7 @@ def test_committed_files_load():
     test_lock = env.read_lock(env.lock_path("test"))
     assert test_lock.python == "3.13.5"
     assert test_lock.machine == "x86_64"
-    assert {"numpy", "xarray", "dask", "pytest"} <= set(test_lock.pins)
+    assert {"numpy", "xarray", "dask", "pytest", "tzdata"} <= set(test_lock.pins)
     assert env.lock_path("test").read_text().count("--hash=sha256:") >= len(test_lock.pins)
 
     old_lock = env.read_lock(env.lock_path("old"))
@@ -49,12 +50,14 @@ def test_committed_files_load():
     assert old_lock.machine == "x86_64"
     assert old_lock.pins["xarray"] == "2022.9.0"
     assert old_lock.pins["numpy"] == "1.23.5"
+    assert old_lock.pins["tzdata"] == test_lock.pins["tzdata"]
     assert env.lock_path("old").read_text().count("--hash=sha256:") >= len(old_lock.pins)
 
     settings = env.read_settings()
     assert settings.calculation["dask"]["scheduler"] == "synchronous"
     assert settings.calculation["xarray"] == {"use_flox": True, "use_bottleneck": True, "use_numbagg": True}
     assert settings.process["TZ"] == "UTC"
+    assert settings.process["PYTHONTZPATH"] == ""
 
 
 def test_read_lock_normalizes_names_and_refuses_missing_facts(tmp_path: Path):
@@ -80,9 +83,24 @@ def test_read_settings_refuses_an_incomplete_file(fake):
     with pytest.raises(env.DefinitionError):
         env.read_settings()
 
+    settings_file.write_text(original.replace('PYTHONTZPATH = ""\n', ""))
+    with pytest.raises(env.DefinitionError):
+        env.read_settings()
+
     settings_file.write_text(original.replace('OMP_NUM_THREADS = "1"', "OMP_NUM_THREADS = 1"))
     with pytest.raises(env.DefinitionError):
         env.read_settings()
+
+
+def test_metadata_bundled_in_setuptools_vendor_is_left_out(tmp_path: Path, monkeypatch: pytest.MonkeyPatch):
+    """setuptools puts its vendored distributions on the search path; they are not packages of the lock."""
+    vendor = tmp_path / "setuptools" / "_vendor"
+    info = vendor / "vendored_probe-1.0.dist-info"
+    info.mkdir(parents=True)
+    (info / "METADATA").write_text("Metadata-Version: 2.1\nName: vendored-probe\nVersion: 1.0\n")
+    monkeypatch.setattr(sys, "path", [str(vendor), *sys.path])
+
+    assert "vendored-probe" not in env.installed_packages()
 
 
 def test_changed_packages_are_named(fake):

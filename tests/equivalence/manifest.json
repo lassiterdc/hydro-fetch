@@ -1106,7 +1106,7 @@
       "kind": "python",
       "lines": 134,
       "parses": true,
-      "sha256": "71c916795a930f4d4d751c22135420557c79a5e4858999d85dfa1a1860f36386"
+      "sha256": "6397b76fa9a73f38c75d89a6b33cfdab482a863c25f37d32cde3fed63e7fd4fc"
     },
     "_old_code_to_refactor/local/_hb_generate_annual_statistics_plots.py": {
       "items": [
@@ -1174,7 +1174,7 @@
       "kind": "python",
       "lines": 212,
       "parses": true,
-      "sha256": "8d180858cfbd4150510f00dfae377ed91995468066ac21a905887d2cbd37fdd7"
+      "sha256": "bb67f624ef3cd92fc0e65363714df1e6d6d38c3712c218ed3a0a2173b94a4839"
     },
     "_old_code_to_refactor/local/a1_created_daily_and_monthly_local_mrms_netcdfs.py": {
       "items": [
@@ -1322,7 +1322,7 @@
       "kind": "python",
       "lines": 264,
       "parses": true,
-      "sha256": "74cb5dcb4e7e63c6794f3d7808e30f9a50ad07b2f0ac3ce0dddc5a0ba33684cf"
+      "sha256": "abd9e8a5831686dffaae41457675d771cec9d94d896feef0fc3e830926bdcc97"
     },
     "_old_code_to_refactor/local/c_download_nexrad_metadata.py": {
       "items": [
@@ -1414,6 +1414,6 @@
     "name": "cells-and-definitions",
     "version": 1
   },
-  "set_digest": "bb29dbf60e63b8503b5f999eb99747d1512b8fd75b4c8793f66e19783b8dedb7",
+  "set_digest": "df7a810464f0c4b82ed03ee59eb6cc8a0cf4f6e4458454209a4561b7c8d3814c",
   "unparseable": 0
 }

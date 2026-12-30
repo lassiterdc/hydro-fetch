@@ -19,7 +19,6 @@ import importlib
 import importlib.util
 import inspect
 import os
-import platform
 import subprocess
 import sys
 import tempfile
@@ -34,6 +33,7 @@ from typing import Any
 import numpy as np
 
 from hydro_fetch.equivalence.corpus_record import Item, parse_key
+from hydro_fetch.equivalence.environment import identity
 from hydro_fetch.equivalence.extraction_store import text_path
 from hydro_fetch.markers import promotable
 
@@ -212,8 +212,8 @@ def declaration_digest(function: Callable[..., Any]) -> str:
 
 @promotable("equivalence")
 def environment_digest() -> str:
-    """Digest of the interpreter and machine this process runs on."""
-    facts = {"machine": platform.machine(), "python": sys.version}
+    """Digest of the four facts that identify the environment this process runs in."""
+    facts = identity().as_dict()
     return hashlib.sha256(_plain_canonical(facts).encode()).hexdigest()
 
 

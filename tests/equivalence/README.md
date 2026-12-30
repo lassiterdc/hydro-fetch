@@ -1,7 +1,9 @@
 # Equivalence records
 
 Tests here show that the new code computes what the files under `_old_code_to_refactor/` computed.
-Nothing writes into that folder.
+Nothing writes into that folder, with one exception: the 15 lines of three files that held a path on
+drive `D:` (`local/__filepaths.py`, `local/a0_qaqc_bias_corrected_mrms_data.py` and
+`local/b_generate_visualizations_of_gaga_vs_mrms_events.py`) were changed once to paths below `data/`.
 
 | Path | Holds | Written by |
 |---|---|---|

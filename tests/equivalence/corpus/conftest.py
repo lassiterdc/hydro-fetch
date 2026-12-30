@@ -182,7 +182,7 @@ def pytest_collection_modifyitems(session: pytest.Session, config: pytest.Config
     run_report = red.RunReport.empty(sorted(known))
     _STATE["report"] = run_report
     try:
-        mismatches = environment.compare(environment.current_name())
+        mismatches = environment.compare(environment.current_name()) + reference_values.environment_differences(ROOT)
     except Exception as error:
         cause = f"the environment cannot be compared: {type(error).__name__}: {error}"
         run_report.record_environment_void([cause])
@@ -220,7 +220,6 @@ def pytest_collection_modifyitems(session: pytest.Session, config: pytest.Config
         _replace(items, selected, [_error_item(session, "register-error", error)])
         return
     _STATE["item_systems"] = item_systems
-    _install_registration_reader()
     needed: dict[str, list[tuple[pytest.Item, str]]] = {}
     unattributed: list[tuple[pytest.Item, str]] = []
     for item in selected:
@@ -273,6 +272,19 @@ def pytest_collection_modifyitems(session: pytest.Session, config: pytest.Config
                 _STATE["waiting"].add(item.nodeid)
             else:
                 _STATE["retrofit"][item.nodeid] = found.retrofit
+
+
+def pytest_runtest_setup(item: pytest.Item) -> None:
+    """Read registration through the table only while a corpus test runs."""
+    if _is_corpus(item):
+        _install_registration_reader()
+    else:
+        _restore_registration_reader()
+
+
+def pytest_runtest_teardown(item: pytest.Item) -> None:
+    if _is_corpus(item):
+        _restore_registration_reader()
 
 
 @pytest.fixture(autouse=True)

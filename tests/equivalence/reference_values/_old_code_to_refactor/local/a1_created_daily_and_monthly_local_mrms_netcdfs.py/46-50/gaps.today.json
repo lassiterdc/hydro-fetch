@@ -2,17 +2,17 @@
   "archive": "npz-bytes:1:d2646638e61b3758f1a060e8b55b9bcd5329ca237e9e8914ec051a9094e5c848",
   "digests": {
     "case": "a9187834d3c3fb1988f95217c65d3cccbd3b1c9d06a5e69881e364bc602c9502",
-    "environment": "914ee35528dabf17ab2cd29cd84091a78173468444c173bb99befaf192e49a85",
+    "environment": "f45429f2cb95e1dceb017ad375029f08c86e55431ad793506b5192a9b4820508",
     "picker": "193b734267d586b2d2f0ad3be3c4c88d6f9203a839aeeb7f7a73c4d9b2dc04e4",
     "prepare": "ca881354875fd0fffc04bca45cbd53fc74eefba86707ea2ab228af7e198e70ad",
     "texts": "503f03aa4e916bd07facdb9afde6e4712862e463c3e86c2d50c0a82458ec94a8"
   },
   "error": null,
   "identity": {
-    "lock_digest": "f4434df0d8ff5bd1a829456ea7cc5e4c8d968976c4a9bd5a372987b0fb9ee151",
+    "lock_digest": "037b739e6c529c9a6c2e5cca6de658c5de977f427f39c34204bf93a657858632",
     "machine": "x86_64",
     "python_version": "3.13.5",
-    "settings_digest": "206f7066111a41b74449ed8c13ae2b873900fc491ceb7d07ae347f30863859f2"
+    "settings_digest": "2b9345ad40ccaef01f6757efd93c2776f27677f1ec3dfcc8d6bbd5455438be33"
   },
   "source": "_old_code_to_refactor/local/a1_created_daily_and_monthly_local_mrms_netcdfs.py:46-50"
 }

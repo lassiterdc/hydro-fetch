@@ -1,0 +1,18 @@
+name: divergence ledger
+
+on:
+  workflow_dispatch:
+
+jobs:
+  divergence-ledger:
+    name: divergence-ledger
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.13"
+      - name: Check the divergence ledger
+        run: python3 src/hydro_fetch/equivalence/ledger_check.py

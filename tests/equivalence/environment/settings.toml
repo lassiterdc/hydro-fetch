@@ -32,6 +32,8 @@ BLOSC_NTHREADS = "1"
 GDAL_NUM_THREADS = "1"
 # Time zone.
 TZ = "UTC"
+# Python takes time zones from the tzdata package of the lock, never from the machine.
+PYTHONTZPATH = ""
 # Deterministic string hashing.
 PYTHONHASHSEED = "0"
 # Highest CPU instruction set: AVX2 (x86-64-v3). OpenBLAS uses its Haswell

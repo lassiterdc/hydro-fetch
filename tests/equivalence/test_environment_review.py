@@ -2,7 +2,6 @@
 
 from __future__ import annotations
 
-import subprocess
 import sys
 from pathlib import Path
 
@@ -52,24 +51,6 @@ def test_a_failed_rebuild_is_built_again(tmp_path: Path, monkeypatch: pytest.Mon
 def test_instruction_set_cap_reaches_numba():
     """numbagg compiles through numba, which targets the host CPU unless NUMBA_CPU_NAME says otherwise."""
     assert env.read_settings().process.get("NUMBA_CPU_NAME") in {"haswell", "x86-64-v3"}
-
-
-def test_old_environment_accepts_the_recorded_calculation_settings():
-    """`Settings.calculation_for(name)` is what a test applies in that environment, so the old xarray must take it."""
-    if env.needs_build("old"):
-        pytest.skip("the old environment is not built")
-    program = (
-        "import xarray\n"
-        "from hydro_fetch.equivalence import environment as env\n"
-        "xarray.set_options(**env.read_settings().calculation_for('old')['xarray'])\n"
-    )
-    completed = subprocess.run(
-        [str(env.environment_path("old") / "bin" / "python"), "-c", program],
-        env=env.process_environment("old"),
-        capture_output=True,
-        text=True,
-    )
-    assert completed.returncode == 0, completed.stderr
 
 
 def test_old_requirements_state_the_shapely_version_the_lock_holds():

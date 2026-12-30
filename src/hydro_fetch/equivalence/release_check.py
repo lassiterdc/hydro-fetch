@@ -485,12 +485,25 @@ def planning_main(root: Path, planning: Path, *, write: bool) -> int:
         if not planning.is_dir():
             print(f"error: planning directory {planning} does not exist", file=sys.stderr)
             return 1
+        listed = {system.name for system in systems}
         missing = [system.name for system in systems if not (planning / system.name / "records").is_dir()]
+        extra = sorted(
+            path.name
+            for path in planning.iterdir()
+            if path.is_dir() and (path / "records").is_dir() and path.name not in listed
+        )
         if missing:
             print(
                 f"error: planning directory {planning} has no records folder for system(s): {', '.join(missing)}",
                 file=sys.stderr,
             )
+        if extra:
+            print(
+                f"error: planning directory {planning} has a records folder for system(s) not listed "
+                f"in systems.toml: {', '.join(extra)}",
+                file=sys.stderr,
+            )
+        if missing or extra:
             return 1
         wanted = {system.name: planning_complete(planning, system.name) for system in systems}
     except (CorpusError, ValueError, OSError) as error:

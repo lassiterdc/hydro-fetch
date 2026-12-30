@@ -2,17 +2,17 @@
   "archive": "npz-bytes:1:6bffa5da0b0d9856ab461c9e3a5c3e60285cbc79fecb7f684dd487323d05a683",
   "digests": {
     "case": "1ddcd142a6038d87688245ce27831daa2f5f6d46649c46b9e3dfbba30479ae52",
-    "environment": "914ee35528dabf17ab2cd29cd84091a78173468444c173bb99befaf192e49a85",
+    "environment": "f45429f2cb95e1dceb017ad375029f08c86e55431ad793506b5192a9b4820508",
     "picker": "a68b6735c4369bf0ff6475c7b73a410ebf2475d0b792adc69d35eaafd53450cd",
     "prepare": "ff744482f0430145029291860d8afaebe49a96bc836c03a0299e2b627637704b",
     "texts": "2cdf2d8168fd9f6486c946758d4d490fd305721254fc6f3fe66c2869fb453dd4"
   },
   "error": null,
   "identity": {
-    "lock_digest": "f4434df0d8ff5bd1a829456ea7cc5e4c8d968976c4a9bd5a372987b0fb9ee151",
+    "lock_digest": "037b739e6c529c9a6c2e5cca6de658c5de977f427f39c34204bf93a657858632",
     "machine": "x86_64",
     "python_version": "3.13.5",
-    "settings_digest": "206f7066111a41b74449ed8c13ae2b873900fc491ceb7d07ae347f30863859f2"
+    "settings_digest": "2b9345ad40ccaef01f6757efd93c2776f27677f1ec3dfcc8d6bbd5455438be33"
   },
   "source": "_old_code_to_refactor/local/b_generate_visualizations_of_gaga_vs_mrms_events.py:42-55"
 }

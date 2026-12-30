@@ -2,17 +2,17 @@
   "archive": "npz-bytes:1:a68e228886d5c0477a3dfd36f30ff94565a1dcd2ce9c0cfd53d2cbdf1d35aeb7",
   "digests": {
     "case": "1545a8dae4430322fac7ac704b821d7e65b10e6a6e2998247cc5cc55d9f5531e",
-    "environment": "8903ba53172b92073369af4339cb5921c4442377798341aa0fc6edff0ca5bc0c",
+    "environment": "8c99fcb689ed74b7ea9f90d72dbf223fbe3aef0ee09d7095d85489eb3ff1cb3f",
     "picker": "8a6fad079840fb26096a67511a39dd6564b3c718ebca87bdaf612b9f61017d98",
     "prepare": "d6009e4233ae125c9da75487e863d027836a100f26119d147de8ac604b0400fc",
     "texts": "324ebd29bd6e58d3ad6124331a9c75c320b4a005ab94cb6cce1e8223ce772d30"
   },
   "error": null,
   "identity": {
-    "lock_digest": "921277680fdc4e57c9e36679fd331bc519a4665147fb9ec0cb4c0c86a73c8dd4",
+    "lock_digest": "456b7007c66066c8b7c81fa549bff153f7f1df799e80c902b8dc18941a129e99",
     "machine": "x86_64",
     "python_version": "3.11.15",
-    "settings_digest": "206f7066111a41b74449ed8c13ae2b873900fc491ceb7d07ae347f30863859f2"
+    "settings_digest": "2b9345ad40ccaef01f6757efd93c2776f27677f1ec3dfcc8d6bbd5455438be33"
   },
   "source": "_old_code_to_refactor/local/a2_create_mrms_vs_gage_csv.py:35-40"
 }
