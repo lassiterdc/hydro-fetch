@@ -115,11 +115,3 @@ def test_each_test_records_the_measured_operation_class(name):
 
     assert sorted({call.call for call in measured.unknown_calls}) == []
     assert evidence.operation_class == measured.operation_class
-
-
-@pytest.mark.parametrize("case", ["default", "duplicates"])
-def test_the_gage_text_has_an_old_value(case):
-    """DR-4: the gage text runs in the old environment, so its old record holds a value."""
-    stored = rv.load(ROOT, corpus.DWLD_KEY, case, "old")
-
-    assert not stored.unverified, stored

@@ -60,3 +60,18 @@ path = "_old_code_to_refactor/hpc/_db_resampling_to_hourly_and_daily_timesteps.p
 line = 119
 reason = 'writing the daily NetCDF file cannot fail here; each case writes to a writable temporary folder'
 
+[[line]]
+path = "_old_code_to_refactor/local/d_compare_gaga_vs_mrms_events_vs_stageIV.py"
+line = 160
+reason = "the adapted copy parses the modern 'min' frequency suffix; the locked pandas reports 'h' and '15min', never a 'T'-suffixed frequency, so the 'T' branch does not run here"
+
+[[line]]
+path = "_old_code_to_refactor/local/d_compare_gaga_vs_mrms_events_vs_stageIV.py"
+line = 161
+reason = "the exception handler catches a frequency whose text cannot be split; every declared case has an inferred frequency of 'h' or '15min', so no split raises"
+
+[[line]]
+path = "_old_code_to_refactor/local/d_compare_gaga_vs_mrms_events_vs_stageIV.py"
+line = 162
+reason = "the exception handler body runs only when splitting the inferred frequency raises; every declared case has an inferred frequency of 'h' or '15min', so nothing raises"
+

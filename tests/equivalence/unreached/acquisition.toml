@@ -29,3 +29,18 @@ reason = "the outer except body prints the year's download failure, which no cas
 path = "_old_code_to_refactor/from_multidriver_swg/_a_dwnld_and_process_water-level-data.py"
 line = 195
 reason = "the outer except body prints the exception, which no case reaches"
+
+[[line]]
+path = "_old_code_to_refactor/hpc/_i_extract_mrms_at_gages.py"
+line = 22
+reason = "the supported import block sets final_output_type to 'zarr', so the non-zarr engine branch never runs"
+
+[[line]]
+path = "_old_code_to_refactor/hpc/_i_extract_mrms_at_gages.py"
+line = 65
+reason = "the duplicate-coordinate check catches a read error; every case builds a readable Zarr store, so no read raises"
+
+[[line]]
+path = "_old_code_to_refactor/hpc/_i_extract_mrms_at_gages.py"
+line = 67
+reason = "the duplicate-coordinate check catches a read error; every case builds a readable Zarr store, so no read raises"

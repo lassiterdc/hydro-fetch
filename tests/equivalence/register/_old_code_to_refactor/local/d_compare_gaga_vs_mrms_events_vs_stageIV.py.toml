@@ -37,7 +37,7 @@ lines = [151, 168]
 digest = "lines-inclusive:1:a41c7c9d512468994996c2a8913a08cf6fdc4f511d6bdb6894a5ae100a0ac946"
 verdict = "scope-in"
 reason = "Event depth factor from step count and inferred frequency; fails if frequency is not inferred."
-system = "reduction"
+system = "resampling"
 gate = {date = "2026-12-23", quote = "q10 agreed"}
 commented = [{lines = [153, 153], treatment = "dropped"}, {lines = [165, 165], treatment = "dropped"}]
 

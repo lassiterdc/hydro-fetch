@@ -81,9 +81,16 @@ def test_pandas_finds_est_and_names_its_package():
     assert pandas_zone_source() == expected
 
 
+CORPUS_MODULES = ("normalization.py", "shared.py")
+
+
 def _tide_gage_targets(side: str):
-    module = reference_values.load_module_file(CORPUS / "normalization.py", prefix="_time_zones_corpus")
-    targets = [target for target in module.EXPECTED if target.declaration.item == TIDE_GAGE and target.side == side]
+    targets = []
+    for name in CORPUS_MODULES:
+        module = reference_values.load_module_file(CORPUS / name, prefix=f"_time_zones_corpus_{name}")
+        targets += [
+            target for target in module.EXPECTED if target.declaration.item == TIDE_GAGE and target.side == side
+        ]
     assert targets, f"the corpus declares no tide gage target for the {side} side"
     return targets
 
@@ -122,10 +129,14 @@ sys.path.insert(0, str(root))
 from hydro_fetch.equivalence import lift_runner, reference_values
 
 item = sys.argv[1]
-module = reference_values.load_module_file(
-    root / "tests" / "equivalence" / "corpus" / "normalization.py", prefix="_time_zones_hidden"
-)
-targets = [target for target in module.EXPECTED if target.declaration.item == item and target.side == "today"]
+targets = [
+    target
+    for name in ("normalization.py", "shared.py")
+    for target in reference_values.load_module_file(
+        root / "tests" / "equivalence" / "corpus" / name, prefix=f"_time_zones_hidden_{name}"
+    ).EXPECTED
+    if target.declaration.item == item and target.side == "today"
+]
 if not targets:
     print("no tide gage target")
     raise SystemExit(2)

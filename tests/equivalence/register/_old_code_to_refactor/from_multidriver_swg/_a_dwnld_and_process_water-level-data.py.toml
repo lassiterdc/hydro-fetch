@@ -37,9 +37,10 @@ commented = [{lines = [131, 132], treatment = "dropped"}, {lines = [134, 134], t
 lines = [207, 273]
 digest = "lines-inclusive:1:669d42cb6e24d4204a982fc9e425fa7ed853ff8d16e67b286f9c35fb552cf7af"
 verdict = "scope-in"
-reason = "Deduplicate, surge = level minus prediction, EST to UTC; also csv, metadata, shapefile and SWMM export."
+reason = "Deduplicate water-level, tide and hourly series and convert EST to UTC; the surge and the exports are parts."
 system = "normalization"
-obvious = "Deduplicate, surge = level minus prediction, EST to UTC; also csv, metadata, shapefile and SWMM export."
+obvious = "Deduplicate water-level, tide and hourly series and convert EST to UTC."
+parts = [{lines = [220, 223], system = "correction", holds = "surge from level and tide"}, {lines = [231, 234], system = "correction", holds = "hourly surge from hourly height and tide"}, {lines = [246, 272], system = "delivery", holds = "metadata, csv, shapefile and SWMM exports"}]
 commented = [{lines = [221, 221], treatment = "dropped"}, {lines = [232, 232], treatment = "dropped"}]
 
 [[item]]

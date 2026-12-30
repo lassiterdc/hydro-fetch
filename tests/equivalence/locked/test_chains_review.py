@@ -117,6 +117,8 @@ def test_a_release_of_one_system_does_not_count_a_chain_that_names_unreleased_sy
     own = sum(1 for t in tests if t.item in scope and not t.test.startswith("test_chain_"))
     report = red.RunReport.empty([r.name for r in records])
     report.systems[released]["passed"] = own  # every item test passed; only the chain is waiting
+    passed = {(t.source.removesuffix(".py"), t.test): "passed" for t in tests if t.system == released}
+    monkeypatch.setattr(release_check, "_junit_outcomes", lambda root: (passed, None))
 
     stops = release_check.decide(ROOT, report).stops
 
