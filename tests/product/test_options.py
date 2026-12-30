@@ -149,9 +149,16 @@ def test_source_refusals(registry, quantity, datasets, value):
     assert (refused.value.decision, refused.value.value) == (quantity, value)
 
 
-def test_shipped_registry_loads_with_no_entry():
+def test_shipped_registry_loads_with_five_decisions():
     shipped = load_registry()
-    assert (dict(shipped.decisions), dict(shipped.datasets)) == ({}, {})
+    assert set(shipped.decisions) == {
+        "delivery_missing_inside",
+        "delivery_missing_ends",
+        "delivery_units",
+        "delivery_clock",
+        "delivery_names",
+    }
+    assert dict(shipped.datasets) == {}
 
 
 @pytest.mark.parametrize(

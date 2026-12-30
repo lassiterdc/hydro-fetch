@@ -106,7 +106,7 @@ def test_chain_is_marked_incomplete_for_a_parent_without_a_record(tmp_path):
         ({}, request(steps=[MethodStep("estimator", "quantile", produces=("rain",))])),
         ({}, request("radar")),
         ({"product_class": "trajectory"}, request()),
-        ({"format": "csv"}, request()),
+        ({"format": "geojson"}, request()),
         ({"physical": {**PHYSICAL, "colour": "red"}}, request()),
         ({"physical": {"units": "mm"}}, request()),
     ],

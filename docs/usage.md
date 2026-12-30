@@ -11,10 +11,66 @@ result = hydro_fetch.hello("world")
 print(result)  # Hello, world!
 ```
 
+## Delivering a product
+
+`hydro_fetch.delivery.deliver` renders one canonical product in the form a consumer's model reads:
+
+```python
+from hydro_fetch.delivery.deliver import deliver
+
+deliver(
+    "sewells_point.nc",
+    "swmm_time_series",
+    "out/sewells_point",
+    {
+        "units": "ft",
+        "clock": "-05:00",
+        "run_period": ["2024-01-01 00:00", "2024-01-08 00:00"],
+        "use": "water_level",
+        "vertical_datum": "NAVD88",
+        "missing_inside": "interpolate",
+        "missing_ends": "hold",
+    },
+    run_context=run,
+)
+```
+
+The call writes the directory `out/sewells_point` with one `.dat` file for each variable and
+feature, and the sidecar `out/sewells_point.provenance.json` that records the source product, each
+change made for the consumer with its settings, and the run period in UTC in the clock step. A
+treatment appears only where it changed something, so the raw request is not copied into the record.
+The source product is not changed.
+
+`units` and `clock` are required in every form and have no default: they are the consumer model's,
+not the product's. `clock` is a zone name such as `America/New_York` or `UTC`, or an offset such as
+`-05:00`. A form whose rows carry no UTC offset accepts only a clock that keeps one offset over the
+delivery and the run period; a clock whose offset changes, including one that changes and returns
+between two stamps, is refused. `run_period` is two times on that clock without an offset, as the
+model reads them; the record holds them in UTC.
+
+A form states which request keys it requires. For `swmm_time_series` the request also gives `use`
+(`water_level` only) and `vertical_datum` (the model's datum, which must equal the datum recorded on
+the product; a product on another datum or with none is refused). A form whose reader supplies
+values of its own, as SWMM does, also requires `run_period` and accepts the two treatments
+`missing_inside` (`interpolate` or `dry`) and `missing_ends` (`hold` or `dry`). `dry` is refused for
+a water level, where zero is a real elevation. A gap or a product shorter than the run is refused
+until a treatment covers it, and the record then lists the affected times in UTC as pairs. A
+reading that is still missing stops the delivery and names the variable, the feature, the times and
+the key to set. A form that can show a missing reading, such as CSV, needs neither a run period nor
+a treatment.
+
+Any key left out or unknown is refused, and so is a format that is not a delivery form (a container
+format such as `netcdf` reads products; it does not deliver them). `DeliveryError` names the
+refusal and nothing is left on disk.
+
+SWMM has no marker for a missing value and raises a level below the outfall's invert to the invert
+without a message. Each delivered `.dat` file therefore states the lowest value in it, and the
+model's outfall invert must not lie above that value.
+
 ## Extending Hydro Fetch
 
-Product classes, axis roles, datasets and methodological options are entries in two data files under
-`src/hydro_fetch/product/`. Adding one changes no existing code:
+Product classes, axis roles, datasets, delivery forms and methodological options are entries in two
+data files under `src/hydro_fetch/product/`. Adding one changes no existing code:
 
 | To add | Edit | Also write |
 | --- | --- | --- |
@@ -22,6 +78,7 @@ Product classes, axis roles, datasets and methodological options are entries in 
 | a dataset | `options.yaml` | nothing |
 | a product class | `profile.yaml` | nothing |
 | an axis role | `profile.yaml` | nothing |
+| a delivery form | `profile.yaml` | one module that writes it |
 
 `tests/product/test_add_without_edit.py` proves this in a copy of the package: it makes each kind of
 addition, then writes an artifact, reads it back and describes it.

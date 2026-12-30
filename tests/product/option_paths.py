@@ -11,7 +11,7 @@ from __future__ import annotations
 from collections.abc import Callable, Mapping
 from dataclasses import dataclass
 from types import MappingProxyType
-from typing import TYPE_CHECKING
+from typing import TYPE_CHECKING, Any
 
 if TYPE_CHECKING:
     import xarray as xr
@@ -33,5 +33,39 @@ class OptionPath:
     run: Callable[[str], tuple[xr.Dataset, MethodStep]]
 
 
-# Decision name -> its public path. No decision is registered yet.
-PATHS: Mapping[str, OptionPath] = MappingProxyType({})
+CHANGE_DECISIONS = (
+    "delivery_missing_inside",
+    "delivery_missing_ends",
+    "delivery_units",
+    "delivery_clock",
+    "delivery_names",
+)
+
+
+def _series() -> Any:
+    import numpy as np
+    import xarray as xr
+
+    times = np.array(["2026-01-01T00:00", "2026-01-01T01:00"], dtype="datetime64[ns]")
+    values = np.array([[1.0, 2.0], [3.0, 4.0]], dtype="float64")
+    return xr.Dataset(
+        {"stage": (("time", "feature"), values, {"units": "mm"})},
+        coords={"time": times, "feature": ["a", "b"]},
+    )
+
+
+def _run_change(decision: str) -> Callable[[str], tuple[Any, Any]]:
+    def run(selection: str) -> tuple[Any, Any]:
+        from hydro_fetch.delivery.changes import apply
+
+        return apply(_series(), decision, selection)
+
+    return run
+
+
+MODULE_SOURCE = "def option(data):\n    return data * 2, {}\n"
+
+# Decision name -> its public path.
+PATHS: Mapping[str, OptionPath] = MappingProxyType(
+    {decision: OptionPath(MODULE_SOURCE, _run_change(decision)) for decision in CHANGE_DECISIONS}
+)

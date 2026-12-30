@@ -1,4 +1,4 @@
-version: "1.0"
+version: "1.1"
 
 fields:
   conforms_to:
@@ -158,3 +158,19 @@ formats:
     channel_class: container
     writer: hydro_fetch.product.container:write_zarr
     reader: hydro_fetch.product.container:read_zarr
+  swmm_time_series:
+    channel_class: comment
+    writer: hydro_fetch.delivery.swmm_series:write
+    reader: hydro_fetch.delivery.swmm_series:read
+  csv:
+    channel_class: sidecar_only
+    writer: hydro_fetch.delivery.tables:write_csv
+    reader: hydro_fetch.delivery.tables:read_csv
+  json:
+    channel_class: sidecar_only
+    writer: hydro_fetch.delivery.tables:write_json
+    reader: hydro_fetch.delivery.tables:read_json
+  shapefile:
+    channel_class: sidecar_only
+    writer: hydro_fetch.delivery.shapes:write_shapefile
+    reader: hydro_fetch.delivery.shapes:read_shapefile

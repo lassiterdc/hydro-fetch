@@ -39,8 +39,11 @@ def _raised_text(tmp_path: Path, name: str, mutate) -> str:
 
 def test_shipped_profile_loads_and_is_cached():
     profile = load_profile()
-    assert profile.version == "1.0"
+    assert profile.version == "1.1"
     assert set(profile.classes) == {"grid", "time_series"}
+    assert profile.formats["swmm_time_series"].channel_class == "comment"
+    assert profile.formats["swmm_time_series"].writer == "hydro_fetch.delivery.swmm_series:write"
+    assert profile.formats["swmm_time_series"].reader == "hydro_fetch.delivery.swmm_series:read"
     assert set(profile.classes["time_series"].extension_fields) == {"feature_id", "feature_authority"}
     assert profile.fields["units"].group == "physical"
     assert set(profile.fields_in("volatile")) == {

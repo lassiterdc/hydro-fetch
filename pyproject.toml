@@ -25,6 +25,9 @@ dependencies = [
     "netcdf4",
     "pyyaml",
     "shapely",
+    "pandas",
+    "pint",
+    "geopandas",
     "boto3",
     "urllib3",
     "tenacity",
@@ -41,6 +44,7 @@ test = [
     "pytest",
     "rocrate",
     "pyld",
+    "swmm-toolkit",
 ]
 
 [tool.ruff]
