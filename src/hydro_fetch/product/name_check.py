@@ -10,8 +10,9 @@ Then on one machine:
 
 For each start the two ranks wait for each other and do two tests. First, both ask for the
 same name at the same moment: one must get it and the other must wait for it. Second, one
-rank starts a holder on its machine and kills it, and the other rank asks for the name: it
-must get it. Each rank writes its host and the outcome of every start to
+rank starts a holder on its machine, the other rank asks for the name while the holder is
+alive, and the holder is then killed: the asker must wait and then get the name. Each rank
+writes its host and the outcome of every start to
 ``result-{rank}.json``.
 
 ``summary`` reads the two result files, prints both hosts and the counts, and prints
@@ -142,7 +143,6 @@ def _killed_start(base: Path, sync: Path, index: int, rank: int) -> str:
         time.sleep(_KILL_MARGIN)
         child.kill()
         child.wait(timeout=_KILL_WAIT)
-        _signal(sync / f"{index:05d}.killed.dead")
         _wait_for(sync / f"{index:05d}.killed.asker-done")
         return "holder"
     _wait_for(sync / f"{index:05d}.killed.held")

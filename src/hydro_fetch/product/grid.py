@@ -18,12 +18,21 @@ from hydro_fetch.failures import ConfigurationError, Problem
 __all__ = ["Grid"]
 
 
+def _is_edge(value: Any) -> bool:
+    if not isinstance(value, Real) or isinstance(value, bool):
+        return False
+    try:
+        return math.isfinite(value)
+    except OverflowError:  # an integer too large for a float
+        return False
+
+
 def _is_edge_pair(value: Any) -> bool:
     return (
         isinstance(value, Sequence)
         and not isinstance(value, str | bytes)
         and len(value) == 2
-        and all(isinstance(edge, Real) and not isinstance(edge, bool) and math.isfinite(edge) for edge in value)
+        and all(_is_edge(edge) for edge in value)
     )
 
 
