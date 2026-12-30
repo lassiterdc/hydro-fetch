@@ -1,0 +1,18 @@
+{
+  "archive": "npz-bytes:1:6b0d32d58188233f54d07dd5de5dbf952435adf41e987db8b06248533685f0c8",
+  "digests": {
+    "case": "15c60bea7d3f2cdfc384482c4475106c0759f3dd29ad3a9318d5cb73b749007d",
+    "environment": "f45429f2cb95e1dceb017ad375029f08c86e55431ad793506b5192a9b4820508",
+    "picker": "80d646dfeda8f1e7360d89f467c32dad11ccd25122ef076ffa5db2522b25a0fd",
+    "prepare": "ca881354875fd0fffc04bca45cbd53fc74eefba86707ea2ab228af7e198e70ad",
+    "texts": "503f03aa4e916bd07facdb9afde6e4712862e463c3e86c2d50c0a82458ec94a8"
+  },
+  "error": null,
+  "identity": {
+    "lock_digest": "037b739e6c529c9a6c2e5cca6de658c5de977f427f39c34204bf93a657858632",
+    "machine": "x86_64",
+    "python_version": "3.13.5",
+    "settings_digest": "2b9345ad40ccaef01f6757efd93c2776f27677f1ec3dfcc8d6bbd5455438be33"
+  },
+  "source": "_old_code_to_refactor/local/a1_created_daily_and_monthly_local_mrms_netcdfs.py:46-50"
+}

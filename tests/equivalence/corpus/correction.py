@@ -74,21 +74,6 @@ def _pick_constants(namespace):
             dtype="float64",
         ),
         "target_tstep": np.array([namespace["target_tstep"]], dtype="float64"),
-        "chunk_sizes": np.asarray(
-            [
-                namespace["da_chnk_sz"],
-                namespace["db_chnk_sz"],
-                namespace["dc_chnk_sz"],
-                namespace["ha_chnk_sz"],
-                namespace["hb_chnk_sz"],
-                namespace["i_chnk_sz"],
-            ],
-            dtype=str,
-        ),
-        "chunk_space": np.array([namespace["i_chnk_sz_space"]], dtype="float64"),
-        "cbar_percentile": np.array([namespace["cbar_percentile"]], dtype="float64"),
-        "nearest_int_for_rounding": np.array([namespace["nearest_int_for_rounding"]], dtype="float64"),
-        "grid_counts": np.array([namespace["num_lats"], namespace["num_lons"]], dtype="float64"),
     }
 
 

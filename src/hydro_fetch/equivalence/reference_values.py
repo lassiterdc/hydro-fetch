@@ -1488,10 +1488,11 @@ def main(argv: Sequence[str] | None = None) -> int:
     )
     recapture_parser.add_argument(
         "--changes",
-        action="append",
+        action="extend",
+        nargs="+",
         default=[],
         metavar="FILE",
-        help="a TOML list of [[row]] entries that explains changed outputs and cases; repeatable",
+        help="TOML lists of [[row]] entries that explain changed outputs and cases; repeatable",
     )
     recapture_parser.add_argument(
         "--listed", action="store_true", help="run only the items the changes files name and say how many were left out"

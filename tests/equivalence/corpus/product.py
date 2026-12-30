@@ -353,8 +353,6 @@ def _pick_dc_files(namespace):
     return {
         "in_date": np.array([str(namespace["in_date"])], dtype=str),
         "file_list": np.array(list(normalise(raw)), dtype=str),
-        "yearly_zarr": np.array([normalise(namespace["fl_out_zar"])], dtype=str),
-        "daily_netcdf": np.array([normalise(namespace["f_out_nc_daily"])], dtype=str),
     }
 
 

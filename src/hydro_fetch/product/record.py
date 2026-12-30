@@ -41,6 +41,8 @@ __all__ = [
     "deterministic_record",
     "retrievals_from_selection",
     "source_files",
+    "volatile_place",
+    "with_volatile",
 ]
 
 ROCRATE_CONTEXT = "https://w3id.org/ro/crate/1.2/context"
@@ -293,12 +295,12 @@ class Record:
     """A built record.
 
     `fields` holds the canonical JSON text of every deterministic field, as the artifact stores it.
-    `document` is the in-band graph. `volatile` maps an entity to its volatile properties.
+    `document` is the in-band graph. `volatile` holds the values of volatile fields.
     """
 
     fields: Mapping[str, str]
     document: Mapping[str, Any]
-    volatile: Mapping[str, Mapping[str, Any]] = field(default_factory=dict)
+    volatile: Mapping[str, Any] = field(default_factory=dict)
 
     def in_band(self) -> str:
         """Return the serialized record that is embedded in the artifact."""
@@ -306,17 +308,32 @@ class Record:
 
     def sidecar(self) -> str:
         """Return the serialized record of the sidecar, volatile facts included."""
-        context, terms = self.document["@context"]
-        own = {
-            name: VOLATILE_PREFIX + name
-            for added in self.volatile.values()
-            for name in added
-            if name not in {term for _, term in VOLATILE_TERMS.values()}
-        }
-        if own:
-            terms = {**terms, VOLATILE_PREFIX.rstrip(":"): TERMS_URI + "volatile/", **own}
-        graph = [{**entity, **self.volatile.get(entity["@id"], {})} for entity in self.document["@graph"]]
-        return canonical_json({"@context": [context, terms], "@graph": graph})
+        return canonical_json(with_volatile(self.document, self.volatile))
+
+
+def volatile_place(name: str) -> tuple[str, str]:
+    """Return the entity and the term under which a record states the volatile field `name`."""
+    return VOLATILE_TERMS.get(name, (ACTION_ID, name))
+
+
+def with_volatile(document: Mapping[str, Any], volatile: Mapping[str, Any]) -> dict[str, Any]:
+    """Return `document` with the values of the volatile fields in its graph and terms.
+
+    `document` is the in-band form of a record or a sidecar that already holds some of these
+    facts, and `volatile` maps a field name to its value.
+    """
+    context, terms = document["@context"]
+    added: dict[str, dict[str, Any]] = {}
+    own: dict[str, str] = {}
+    for name, value in volatile.items():
+        entity_id, term = volatile_place(name)
+        added.setdefault(entity_id, {})[term] = value
+        if name not in VOLATILE_TERMS:
+            own[name] = VOLATILE_PREFIX + name
+    if own:
+        terms = {**terms, VOLATILE_PREFIX.rstrip(":"): TERMS_URI + "volatile/", **own}
+    graph = [{**entity, **added.get(entity["@id"], {})} for entity in document["@graph"]]
+    return {"@context": [context, terms], "@graph": graph}
 
 
 def _digest_id(prefix: str, content: Any) -> str:
@@ -542,19 +559,8 @@ def build_record(
         {"@id": DESCRIPTOR_ID, "@type": "CreativeWork", "about": _ref(ROOT_ID), "conformsTo": _ref(ROCRATE_SPEC)},
     )
 
-    added = _volatile_entities(volatile)
-
     document = {"@context": [ROCRATE_CONTEXT, terms], "@graph": [graph[key] for key in sorted(graph)]}
-    return Record(fields=values, document=document, volatile=added)
-
-
-def _volatile_entities(volatile: Mapping[str, Any]) -> dict[str, dict[str, Any]]:
-    """Return the volatile properties of one run, keyed by the entity that carries them."""
-    added: dict[str, dict[str, Any]] = {}
-    for name, value in volatile.items():
-        entity_id, term = VOLATILE_TERMS.get(name, (ACTION_ID, name))
-        added.setdefault(entity_id, {})[term] = value
-    return added
+    return Record(fields=values, document=document, volatile=volatile)
 
 
 @dataclass(frozen=True)
@@ -697,6 +703,5 @@ def build_result_record(
         {"@id": DESCRIPTOR_ID, "@type": "CreativeWork", "about": _ref(ROOT_ID), "conformsTo": _ref(ROCRATE_SPEC)},
     )
 
-    added = _volatile_entities(volatile)
     document = {"@context": [ROCRATE_CONTEXT, terms], "@graph": [graph[key] for key in sorted(graph)]}
-    return Record(fields=values, document=document, volatile=added)
+    return Record(fields=values, document=document, volatile=volatile)

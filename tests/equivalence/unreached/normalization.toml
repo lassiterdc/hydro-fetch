@@ -1,11 +1,6 @@
 # Reasons for legacy lines of the normalization system that no declared case reaches.
 
 [[line]]
-path = "_old_code_to_refactor/local/a2_create_mrms_vs_gage_csv.py"
-line = 50
-reason = "the branch refuses non-UTC gage times by calling sys.exit; a case whose legacy text exits is a failed run, so the UTC check is exercised on UTC times only"
-
-[[line]]
 path = "_old_code_to_refactor/hpc/_da_cmbn_to_dly_ncs_frmtd_for_RainyDay.py"
 line = 141
 reason = "the branch prints that no files exist for a day; no case runs with an empty file list"

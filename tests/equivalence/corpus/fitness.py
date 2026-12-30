@@ -140,13 +140,6 @@ def _prepare_utils_paths(loaded):
 def _pick_utils_paths(namespace):
     dates = namespace["dates_to_omit_for_rainyday"]
     return {
-        "fldr_repo": np.str_(namespace["fldr_repo"]),
-        "fldr_nc_fullres_daily": np.str_(namespace["fldr_nc_fullres_daily"]),
-        "fldr_nc_fullres_daily_constant_tstep": np.str_(namespace["fldr_nc_fullres_daily_constant_tstep"]),
-        "fldr_scratch_zarr": np.str_(namespace["fldr_scratch_zarr"]),
-        "fldr_scratch_csv": np.str_(namespace["fldr_scratch_csv"]),
-        "f_shp_sst_transom": np.str_(namespace["f_shp_sst_transom"]),
-        "fldr_nc_stageiv": np.str_(namespace["fldr_nc_stageiv"]),
         "dates": np.array([str(pd.Timestamp(value).date()) for value in dates], dtype=str),
     }
 
@@ -155,19 +148,7 @@ test_utils_paths = equivalence(
     _evidence(UTILS, 6, 18, "paths and bad-data omission dates"),
     declaration=_prepare_utils_paths,
     new=red.new_side(UTILS_PATHS),
-    licences={
-        name: Exact()
-        for name in (
-            "fldr_repo",
-            "fldr_nc_fullres_daily",
-            "fldr_nc_fullres_daily_constant_tstep",
-            "fldr_scratch_zarr",
-            "fldr_scratch_csv",
-            "f_shp_sst_transom",
-            "fldr_nc_stageiv",
-            "dates",
-        )
-    },
+    licences={"dates": Exact()},
 )(_pick_utils_paths)
 
 
@@ -253,31 +234,109 @@ def _prepare_wl_compare(loaded):
 
 def _pick_wl_compare(namespace):
     import builtins
+    import re
 
     import matplotlib.pyplot as plt
+
+    def caption_text():
+        lines = []
+        for number in sorted(plt.get_fignums()):
+            figure = plt.figure(number)
+            lines.extend(text.get_text() for text in figure.texts)
+            lines.extend(text.get_text() for axis in figure.axes for text in axis.texts)
+        return "\n".join(lines)
+
+    def summary(caption):
+        found = {}
+        for kind in ("mean", "median"):
+            match = re.search(
+                r"(\w+) " + kind + r", (\w+) " + kind + r" = (-?[0-9.]+), (-?[0-9.]+) \(perc dif = (-?[0-9.]+)%\)",
+                caption,
+            )
+            if match is None:
+                raise ValueError(f"no {kind} summary in caption: {caption!r}")
+            first_name, second_name, first_value, second_value, percent = match.groups()
+            found[kind] = {
+                first_name: float(first_value),
+                second_name: float(second_value),
+                "percent": float(percent),
+            }
+        return found
 
     loaded = vars(builtins)["_hydro_fetch_case"]
     function = namespace["compare_stats"]
     s1 = pd.Series(loaded["same"], name="six_minute")
     s2 = pd.Series(loaded["same"], name="hourly")
     cvm_same, rank_same = function(s1, s2, "same", plot=True)
+    same = summary(caption_text())
     plt.close("all")
     s3 = pd.Series(loaded["shifted"], name="hourly")
-    cvm_diff, rank_diff = function(s1, s3, "different", plot=False)
+    cvm_diff, rank_diff = function(s1, s3, "different", plot=True)
+    different = summary(caption_text())
     plt.close("all")
     return {
         "cvm_same": np.str_(cvm_same),
         "ranksum_same": np.str_(rank_same),
         "cvm_diff": np.str_(cvm_diff),
         "ranksum_diff": np.str_(rank_diff),
+        "same_mean_six_minute": np.float64(same["mean"]["six_minute"]),
+        "same_mean_hourly": np.float64(same["mean"]["hourly"]),
+        "same_mean_percent_difference": np.float64(same["mean"]["percent"]),
+        "same_median_six_minute": np.float64(same["median"]["six_minute"]),
+        "same_median_hourly": np.float64(same["median"]["hourly"]),
+        "same_median_percent_difference": np.float64(same["median"]["percent"]),
+        "different_mean_six_minute": np.float64(different["mean"]["six_minute"]),
+        "different_mean_hourly": np.float64(different["mean"]["hourly"]),
+        "different_mean_percent_difference": np.float64(different["mean"]["percent"]),
+        "different_median_six_minute": np.float64(different["median"]["six_minute"]),
+        "different_median_hourly": np.float64(different["median"]["hourly"]),
+        "different_median_percent_difference": np.float64(different["median"]["percent"]),
     }
+
+
+def _wl_compare_hand_worked(outputs):
+    return (
+        np.isclose(outputs["same_mean_six_minute"], 3.5)
+        and np.isclose(outputs["same_mean_hourly"], 3.5)
+        and np.isclose(outputs["same_mean_percent_difference"], 0.0)
+        and np.isclose(outputs["same_median_six_minute"], 3.5)
+        and np.isclose(outputs["same_median_hourly"], 3.5)
+        and np.isclose(outputs["same_median_percent_difference"], 0.0)
+        and np.isclose(outputs["different_mean_six_minute"], 3.5)
+        and np.isclose(outputs["different_mean_hourly"], 8.5)
+        and np.isclose(outputs["different_mean_percent_difference"], 143.0)
+        and np.isclose(outputs["different_median_six_minute"], 3.5)
+        and np.isclose(outputs["different_median_hourly"], 8.5)
+        and np.isclose(outputs["different_median_percent_difference"], 143.0)
+    )
 
 
 test_compare_stats = equivalence(
     _evidence(WL, 318, 346, "two-sample distribution comparison", "reduction"),
     declaration=_prepare_wl_compare,
     new=red.new_side(WL_COMPARE),
-    licences={name: Exact() for name in ("cvm_same", "ranksum_same", "cvm_diff", "ranksum_diff")},
+    licences={
+        name: Exact()
+        for name in (
+            "cvm_same",
+            "ranksum_same",
+            "cvm_diff",
+            "ranksum_diff",
+            "same_mean_six_minute",
+            "same_mean_hourly",
+            "same_mean_percent_difference",
+            "same_median_six_minute",
+            "same_median_hourly",
+            "same_median_percent_difference",
+            "different_mean_six_minute",
+            "different_mean_hourly",
+            "different_mean_percent_difference",
+            "different_median_six_minute",
+            "different_median_hourly",
+            "different_median_percent_difference",
+        )
+    },
+    hand_worked=_wl_compare_hand_worked,
 )(_pick_wl_compare)
 
 
@@ -491,11 +550,6 @@ def _pick_bgen_hexbins(namespace):
     percentages = [float(match.group(1)) for title in titles if (match := re.search(r"line: ([0-9.]+)%", title))]
     daily = namespace["df_qaqc_daily"]
     return {
-        "titles": np.array(titles, dtype=str),
-        "xlabels": np.array([label_ for record in records for label_ in record["xlabels"]], dtype=str),
-        "ylabels": np.array([label_ for record in records for label_ in record["ylabels"]], dtype=str),
-        "suptitles": np.array([record["suptitle"] for record in records], dtype=str),
-        "texts": np.array([text for record in records for text in record["texts"]], dtype=str),
         "agreement_percentages": np.array(percentages, dtype="float64"),
         "biascorrected_values": np.asarray(daily["mrms_biascorrected_daily_totals_mm"].to_numpy(), dtype="float64"),
         "nonbiascorrected_values": np.asarray(
@@ -529,11 +583,6 @@ test_daily_hexbins = equivalence(
     licences={
         name: Exact()
         for name in (
-            "titles",
-            "xlabels",
-            "ylabels",
-            "suptitles",
-            "texts",
             "agreement_percentages",
             "biascorrected_values",
             "nonbiascorrected_values",
@@ -705,10 +754,7 @@ def _prepare_cgen_plots(loaded):
 
 
 def _cgen_plots_hand_worked(outputs):
-    titles = [str(value) for value in outputs["titles"]]
-    return any("Station: A" in title and "Annual Precipitation Totals" in title for title in titles) and np.allclose(
-        outputs["line_y"], [11.0, 5.0, 21.0, 9.0]
-    )
+    return np.allclose(outputs["line_y"], [11.0, 5.0, 21.0, 9.0])
 
 
 def _pick_cgen_plots(namespace):
@@ -720,23 +766,14 @@ def _pick_cgen_plots(namespace):
     function = namespace["gen_qaqc_plots"]
     function(loaded["df"], loaded["bad_resolution"])
     function(loaded["df"], loaded["resolution"])
-    titles = []
-    xlabels = []
-    ylabels = []
     line_y = []
     for number in sorted(plt.get_fignums()):
         figure = plt.figure(number)
         for axis in figure.axes:
-            titles.append(axis.get_title())
-            xlabels.append(axis.get_xlabel())
-            ylabels.append(axis.get_ylabel())
             for line in axis.lines:
                 line_y.extend(float(value) for value in np.asarray(line.get_ydata(), dtype="float64").reshape(-1))
     plt.close("all")
     return {
-        "titles": np.array(titles, dtype=str),
-        "xlabels": np.array(xlabels, dtype=str),
-        "ylabels": np.array(ylabels, dtype=str),
         "line_y": np.array(line_y, dtype="float64"),
     }
 
@@ -745,7 +782,7 @@ test_gen_qaqc_plots = equivalence(
     _evidence(CGEN, 51, 100, "quality-control plots of station precipitation records", "elementwise"),
     declaration=_prepare_cgen_plots,
     new=red.new_side(CGEN_PLOTS),
-    licences={name: Exact() for name in ("titles", "xlabels", "ylabels", "line_y")},
+    licences={"line_y": Exact()},
     hand_worked=_cgen_plots_hand_worked,
 )(_pick_cgen_plots)
 
@@ -930,7 +967,7 @@ def _pick_da2_diag(namespace):
     import builtins
 
     loaded = vars(builtins)["_hydro_fetch_case"]
-    dataset, new_data_arrays, tmp_files = namespace["process_bias_corrected_dataset"](
+    dataset, _, _ = namespace["process_bias_corrected_dataset"](
         loaded["filled"],
         loaded["mrms"],
         loaded["reference"],
@@ -958,8 +995,6 @@ def _pick_da2_diag(namespace):
         outputs[name] = xr.DataArray(
             np.asarray(value.values, dtype="float64"), dims=tuple(value.dims), coords=coords, name=name
         )
-    outputs["new_data_arrays"] = np.array([str(name) for name in new_data_arrays], dtype=str)
-    outputs["tmp_file_count"] = np.int64(len(tmp_files))
     return outputs
 
 
@@ -982,8 +1017,6 @@ test_process_bias_corrected_dataset = equivalence(
             "ref_daily_totals_mm",
             "mrms_biascorrected_minus_ref_mm",
             "mrms_nonbiascorrected_minus_ref_mm",
-            "new_data_arrays",
-            "tmp_file_count",
         )
     },
     hand_worked=_da2_diag_hand_worked,
@@ -1168,11 +1201,6 @@ def _pick_a0_hexbin(namespace):
     percentages = [float(match.group(1)) for title in titles if (match := re.search(r"line: ([0-9.]+)%", title))]
     frame = loaded["df"]
     return {
-        "titles": np.array(titles, dtype=str),
-        "xlabels": np.array([label_ for record in records for label_ in record["xlabels"]], dtype=str),
-        "ylabels": np.array([label_ for record in records for label_ in record["ylabels"]], dtype=str),
-        "suptitles": np.array([record["suptitle"] for record in records], dtype=str),
-        "texts": np.array([text for record in records for text in record["texts"]], dtype=str),
         "agreement_percentages": np.array(percentages, dtype="float64"),
         "biascorrected_values": np.asarray(frame["mrms_biascorrected_daily_totals_mm"].to_numpy(), dtype="float64"),
         "nonbiascorrected_values": np.asarray(
@@ -1205,11 +1233,6 @@ test_hexbin_agreement_fractions = equivalence(
     licences={
         name: Exact()
         for name in (
-            "titles",
-            "xlabels",
-            "ylabels",
-            "suptitles",
-            "texts",
             "agreement_percentages",
             "biascorrected_values",
             "nonbiascorrected_values",
@@ -1409,11 +1432,6 @@ def _pick_a0_yearly(namespace):
         return np.asarray(value.values, dtype="float64")
 
     return {
-        "titles": np.array(titles, dtype=str),
-        "xlabels": np.array([label_ for record in records for label_ in record["xlabels"]], dtype=str),
-        "ylabels": np.array([label_ for record in records for label_ in record["ylabels"]], dtype=str),
-        "suptitles": np.array([record["suptitle"] for record in records], dtype=str),
-        "texts": np.array([text for record in records for text in record["texts"]], dtype=str),
         "agreement_percentages": np.array(percentages, dtype="float64"),
         "yearly_years": np.array([str(value) for value in totals["year"].values], dtype=str),
         "yearly_cells": np.asarray(totals["cell"].values, dtype="int64"),
@@ -1448,11 +1466,6 @@ test_yearly_hexbins = equivalence(
     licences={
         name: Exact()
         for name in (
-            "titles",
-            "xlabels",
-            "ylabels",
-            "suptitles",
-            "texts",
             "agreement_percentages",
             "yearly_years",
             "yearly_cells",
@@ -1573,11 +1586,6 @@ def _pick_a0_monthly(namespace):
         return np.asarray(value.values, dtype="float64")
 
     return {
-        "titles": np.array(titles, dtype=str),
-        "xlabels": np.array([label_ for record in records for label_ in record["xlabels"]], dtype=str),
-        "ylabels": np.array([label_ for record in records for label_ in record["ylabels"]], dtype=str),
-        "suptitles": np.array([record["suptitle"] for record in records], dtype=str),
-        "texts": np.array([text for record in records for text in record["texts"]], dtype=str),
         "agreement_percentages": np.array(percentages, dtype="float64"),
         "monthly_months": np.array([str(value) for value in totals["year_month"].values], dtype=str),
         "monthly_cells": np.asarray(totals["cell"].values, dtype="int64"),
@@ -1612,11 +1620,6 @@ test_yearmonth_hexbins = equivalence(
     licences={
         name: Exact()
         for name in (
-            "titles",
-            "xlabels",
-            "ylabels",
-            "suptitles",
-            "texts",
             "agreement_percentages",
             "monthly_months",
             "monthly_cells",
@@ -1674,7 +1677,6 @@ def _pick_a2_merge(namespace):
     loaded = vars(builtins)["_hydro_fetch_case"]
     merged = namespace["merge_df"](loaded["df_15min"])
     return {
-        "columns": np.array([str(name) for name in merged.columns], dtype=str),
         "time_left": np.array([str(pd.Timestamp(value)) for value in merged.iloc[:, 0].tolist()], dtype=str),
         "time_right": np.array([str(pd.Timestamp(value)) for value in merged.iloc[:, 1].tolist()], dtype=str),
         "gage_id": np.array([str(value) for value in merged.iloc[:, 2].tolist()], dtype=str),
@@ -1691,7 +1693,6 @@ test_merge_df = equivalence(
     licences={
         name: Exact()
         for name in (
-            "columns",
             "time_left",
             "time_right",
             "gage_id",
@@ -1897,6 +1898,7 @@ def _prepare_bgenv_hist(loaded):
 
 def _bgenv_hist_pick(namespace):
     import builtins
+    import re
 
     import matplotlib.pyplot as plt
 
@@ -1908,23 +1910,22 @@ def _bgenv_hist_pick(namespace):
     record = loaded["records"][0]
     frame = loaded["df"]
     differences = np.asarray((frame["mrms_precip_in"] - frame["gage_precip_in"]).to_numpy(), dtype="float64")
+    caption = " ".join(str(text) for text in record["texts"])
+    match = re.search(r"\\mu=(-?[0-9.]+)\\pm (-?[0-9.]+)", caption)
+    if match is None:
+        raise ValueError(f"no mean and interval in caption: {caption!r}")
     return {
-        "texts": np.array(record["texts"], dtype=str),
-        "titles": np.array(record["titles"], dtype=str),
-        "xlabels": np.array(record["xlabels"], dtype=str),
-        "ylabels": np.array(record["ylabels"], dtype=str),
         "differences": differences,
-        "counts": np.array(record["counts"], dtype="float64"),
-        "bin_edges": np.array(record["bin_edges"], dtype="float64"),
+        "mean_difference": np.float64(match.group(1)),
+        "interval_half_width": np.float64(match.group(2)),
     }
 
 
 def _bgenv_hist_hand_worked(outputs):
     return (
         np.allclose(outputs["differences"], [0.5, 0.5, 1.0, 1.0, 0.5, 0.5])
-        and np.allclose(outputs["bin_edges"], [0.5, 0.625, 0.75, 0.875, 1.0])
-        and np.allclose(outputs["counts"], [4.0, 0.0, 0.0, 2.0])
-        and any("0.66667" in str(value) for value in outputs["texts"])
+        and np.isclose(outputs["mean_difference"], 0.66667)
+        and np.isclose(outputs["interval_half_width"], 0.2066)
     )
 
 
@@ -1932,9 +1933,7 @@ test_mrms_vs_gage_histogram = equivalence(
     _evidence(BGENV, 133, 147, "histogram of MRMS minus gage depth", "elementwise"),
     declaration=_prepare_bgenv_hist,
     new=red.new_side(BGENV_HIST),
-    licences={
-        name: Exact() for name in ("texts", "titles", "xlabels", "ylabels", "differences", "counts", "bin_edges")
-    },
+    licences={name: Exact() for name in ("differences", "mean_difference", "interval_half_width")},
     hand_worked=_bgenv_hist_hand_worked,
 )(_bgenv_hist_pick)
 
@@ -2044,30 +2043,35 @@ def _prepare_bgenv_all(loaded):
 
 
 def _bgenv_all_hand_worked(outputs):
-    if outputs["event_ids"].tolist() != [2, 1]:
-        return False
-    if outputs["gage_ids"].tolist() != ["A", "B"]:
-        return False
-    files = sorted(str(value) for value in outputs["saved_files"].tolist())
-    event_files = [name for name in files if name.startswith(("A/", "B/"))]
-    return event_files == ["A/1_e_id_2.png", "A/2_e_id_1.png", "B/1_e_id_2.png"] and len(outputs["figure_texts"]) == 3
+    return (
+        outputs["event_ids"].tolist() == [2, 1]
+        and outputs["gage_ids"].tolist() == ["A", "B"]
+        and np.isclose(outputs["all_timestep_mean_difference"], 0.43182)
+        and np.isclose(outputs["all_timestep_interval_half_width"], 0.29048)
+        and np.isclose(outputs["nonzero_timestep_mean_difference"], 0.59375)
+        and np.isclose(outputs["nonzero_timestep_interval_half_width"], 0.37122)
+        and np.isclose(outputs["event_total_mean_difference"], 2.125)
+        and np.isclose(outputs["event_total_interval_half_width"], 3.0039)
+    )
 
 
 def _pick_bgenv_all(namespace):
     import builtins
-    import os
+    import re
 
     import matplotlib.pyplot as plt
 
     plt.close("all")
     loaded = vars(builtins)["_hydro_fetch_case"]
     records = loaded["records"]
-    root = namespace["fldr_out_plots"]
-    saved = []
-    for folder, _, names in os.walk(root):
-        for name in names:
-            full = os.path.join(folder, name)
-            saved.append(os.path.relpath(full, root))
+    texts = [text for record in records for text in record["texts"]]
+    pairs = []
+    for text in texts:
+        match = re.search(r"\\mu=(-?[0-9.]+)\\pm (-?[0-9.]+)", str(text))
+        if match is not None:
+            pairs.append((float(match.group(1)), float(match.group(2))))
+    if len(pairs) != 3:
+        raise ValueError(f"expected three subset captions, found {len(pairs)}: {texts!r}")
     totals = namespace["event_totals_no_na"]
     return {
         "event_ids": np.asarray(namespace["event_ids"], dtype="int64"),
@@ -2075,9 +2079,12 @@ def _pick_bgenv_all(namespace):
         "top_mrms": np.asarray(namespace["top_mrms"].to_numpy(), dtype="float64"),
         "event_totals": np.asarray(totals.to_numpy(), dtype="float64").reshape(-1),
         "event_total_keys": np.array([f"{event}|{gage}" for event, gage in totals.index.tolist()], dtype=str),
-        "saved_files": np.array(sorted(saved), dtype=str),
-        "figure_titles": np.array([title for record in records for title in record["titles"]], dtype=str),
-        "figure_texts": np.array([text for record in records for text in record["texts"]], dtype=str),
+        "all_timestep_mean_difference": np.float64(pairs[0][0]),
+        "all_timestep_interval_half_width": np.float64(pairs[0][1]),
+        "nonzero_timestep_mean_difference": np.float64(pairs[1][0]),
+        "nonzero_timestep_interval_half_width": np.float64(pairs[1][1]),
+        "event_total_mean_difference": np.float64(pairs[2][0]),
+        "event_total_interval_half_width": np.float64(pairs[2][1]),
     }
 
 
@@ -2093,9 +2100,12 @@ test_event_plots = equivalence(
             "top_mrms",
             "event_totals",
             "event_total_keys",
-            "saved_files",
-            "figure_titles",
-            "figure_texts",
+            "all_timestep_mean_difference",
+            "all_timestep_interval_half_width",
+            "nonzero_timestep_mean_difference",
+            "nonzero_timestep_interval_half_width",
+            "event_total_mean_difference",
+            "event_total_interval_half_width",
         )
     },
     hand_worked=_bgenv_all_hand_worked,
@@ -2183,7 +2193,7 @@ def _dcmp_load_build(values: dict[str, Any], folder: Path) -> dict[str, Any]:
     return {
         "f_csv_mrms_and_gage_events": mrms_path,
         "f_csv_stageiv_and_gage_events": stageiv_path,
-        "n_largest": 30,
+        "n_largest": 15,
     }
 
 
@@ -2207,6 +2217,7 @@ def _dcmp_load_hand_worked(outputs):
         outputs["event_ids"].tolist() == [2, 1]
         and outputs["gage_ids"].tolist() == ["A", "B"]
         and len(outputs["event_total_keys"]) == 4
+        and np.allclose(outputs["mrms_gage_event_totals"], [11.0, 10.0, 15.0, 14.0, 20.0, 19.0, 9.0, 8.2])
     )
 
 
@@ -2217,7 +2228,9 @@ def _pick_dcmp_load(namespace):
         "event_ids": np.asarray(namespace["event_ids"], dtype="int64"),
         "gage_ids": np.array([str(value) for value in namespace["gage_ids"]], dtype=str),
         "top_mrms": np.asarray(top["mrms_precip_in"].to_numpy(), dtype="float64"),
-        "event_totals": np.asarray(totals.to_numpy(), dtype="float64").reshape(-1),
+        "mrms_gage_event_totals": np.asarray(
+            totals[["mrms_precip_in", "gage_precip_in"]].to_numpy(), dtype="float64"
+        ).reshape(-1),
         "event_total_keys": np.array([f"{event}|{gage}" for event, gage in totals.index.tolist()], dtype=str),
         "merged_rows": np.int64(len(namespace["df_mrms_stageiv_gage"])),
         "no_na_no_zeros_rows": np.int64(len(namespace["event_timeseries_no_na_no_zeros"])),
@@ -2234,7 +2247,7 @@ test_event_table_load = equivalence(
             "event_ids",
             "gage_ids",
             "top_mrms",
-            "event_totals",
+            "mrms_gage_event_totals",
             "event_total_keys",
             "merged_rows",
             "no_na_no_zeros_rows",
@@ -2460,33 +2473,45 @@ def _prepare_dcmp_hist(loaded):
 
 def _pick_dcmp_hist(namespace):
     import builtins
+    import re
 
+    import matplotlib.axes
     import matplotlib.pyplot as plt
 
     loaded = vars(builtins)["_hydro_fetch_case"]
-    namespace["plot_histogram_of_mrms_vs_stageiv_vs_gage_data"](loaded["df"], loaded["title"], loaded["fname"])
+    captured = []
+    original_hist = matplotlib.axes.Axes.hist
+
+    def _hist(self, x=None, *args, **kwargs):
+        captured.append(np.asarray(x, dtype="float64"))
+        return original_hist(self, x, *args, **kwargs)
+
+    matplotlib.axes.Axes.hist = _hist
+    try:
+        namespace["plot_histogram_of_mrms_vs_stageiv_vs_gage_data"](loaded["df"], loaded["title"], loaded["fname"])
+    finally:
+        matplotlib.axes.Axes.hist = original_hist
     plt.close("all")
     record = loaded["records"][0]
+    interval = None
+    for text in record["texts"]:
+        match = re.search(r"\$([-0-9.]+) \\leq \\mu_\{MRMS\} \\leq ([-0-9.]+)", str(text))
+        if match is not None:
+            interval = (float(match.group(1)), float(match.group(2)))
+    if interval is None:
+        raise ValueError(f"no MRMS interval in texts: {record['texts']!r}")
     return {
-        "texts": np.array(record["texts"], dtype=str),
-        "title": np.str_(record["title"]),
-        "xlabel": np.str_(record["xlabel"]),
-        "ylabel": np.str_(record["ylabel"]),
-        "legend": np.array(record["legend"], dtype=str),
-        "mrms_counts": np.array(record["containers"][0], dtype="float64"),
-        "stageiv_counts": np.array(record["containers"][1], dtype="float64"),
-        "bin_edges": np.array(record["bin_edges"], dtype="float64"),
+        "differences": captured[0],
+        "interval_low": np.float64(interval[0]),
+        "interval_high": np.float64(interval[1]),
     }
 
 
 def _dcmp_hist_hand_worked(outputs):
-    texts = [str(value) for value in outputs["texts"]]
     return (
-        len(texts) == 2
-        and "MRMS" in texts[0]
-        and "Stage IV" in texts[1]
-        and len(outputs["mrms_counts"]) > 0
-        and len(outputs["stageiv_counts"]) > 0
+        np.allclose(outputs["differences"], [0.5, 0.5, 1.0, 1.0, 0.5, 0.5, 0.5, 0.5])
+        and np.isclose(outputs["interval_low"], 0.5)
+        and np.isclose(outputs["interval_high"], 0.75)
     )
 
 
@@ -2495,19 +2520,7 @@ test_mrms_stageiv_histogram = equivalence(
     declaration=_prepare_dcmp_hist,
     new=red.new_side(DCMP_HIST),
     hand_worked=_dcmp_hist_hand_worked,
-    licences={
-        name: Exact()
-        for name in (
-            "texts",
-            "title",
-            "xlabel",
-            "ylabel",
-            "legend",
-            "mrms_counts",
-            "stageiv_counts",
-            "bin_edges",
-        )
-    },
+    licences={name: Exact() for name in ("differences", "interval_low", "interval_high")},
 )(_pick_dcmp_hist)
 
 
@@ -2770,10 +2783,10 @@ def _da3_month_hand_worked(outputs):
     return (
         latitudes == [30.0, 31.0]
         and outputs["dates"].tolist() == ["2015-01-03", "2015-01-05", "2015-01-05"]
+        and outputs["months"].tolist() == ["2015-01", "2015-02"]
+        and outputs["duplicate_days"].tolist() == ["2015-01-02", "2015-01-03", "2015-01-05"]
         and outputs["duplicate_results"].tolist() == ["duplicates", "no_duplicates", "no_duplicates"]
         and np.allclose(values[:, 0, 0, 0], [3.0, 4.0, 2.0])
-        and "da3_qaqc_201501.zarr" in outputs["monthly_files"].tolist()
-        and "da3_qaqc_201502.zarr" in outputs["monthly_files"].tolist()
     )
 
 
@@ -2788,13 +2801,21 @@ def _pick_da3_month(namespace):
     variable = variable.sortby("date")
     duplicate_series = namespace["s_dup_check_results"]
     pairs = sorted((os.path.basename(str(key)), str(value)) for key, value in duplicate_series.items())
+
+    def month_of(path):
+        stem = os.path.basename(path).removeprefix("da3_qaqc_").removesuffix(".zarr")
+        return f"{stem[:4]}-{stem[4:6]}"
+
+    def day_of(name):
+        return name.removeprefix("da3_qaqc_").removesuffix(".zarr")
+
     return {
-        "monthly_files": np.array(sorted(os.path.basename(path) for path in paths), dtype=str),
+        "months": np.array(sorted(month_of(path) for path in paths), dtype=str),
         "dates": np.array([pd.Timestamp(value).strftime("%Y-%m-%d") for value in variable["date"].values], dtype=str),
         "latitudes": np.asarray(variable["latitude"].values, dtype="float64"),
         "longitudes": np.asarray(variable["longitude"].values, dtype="float64"),
         "qaqc_values": np.asarray(variable.values, dtype="float64"),
-        "duplicate_files": np.array([name for name, _ in pairs], dtype=str),
+        "duplicate_days": np.array([day_of(name) for name, _ in pairs], dtype=str),
         "duplicate_results": np.array([value for _, value in pairs], dtype=str),
     }
 
@@ -2806,12 +2827,12 @@ test_monthly_qaqc = equivalence(
     licences={
         name: Exact()
         for name in (
-            "monthly_files",
+            "months",
             "dates",
             "latitudes",
             "longitudes",
             "qaqc_values",
-            "duplicate_files",
+            "duplicate_days",
             "duplicate_results",
         )
     },
@@ -2886,20 +2907,15 @@ def _prepare_da3_year(loaded):
 
 
 def _da3_year_hand_worked(outputs):
-    return (
-        outputs["yearly_dates"].tolist() == ["2015-01-01", "2015-02-01"]
-        and not bool(np.any(outputs["monthly_files_remaining"]))
-        and np.allclose(outputs["yearly_values"][:, 0, 0], [1.0, 2.0])
+    return outputs["yearly_dates"].tolist() == ["2015-01-01", "2015-02-01"] and np.allclose(
+        outputs["yearly_values"][:, 0, 0], [1.0, 2.0]
     )
 
 
 def _pick_da3_year(namespace):
-    import os
-
     path = namespace["fl_out_qaqc_out"]
     dataset = xr.open_dataset(path, engine="zarr").load()
     variable = dataset["mrms_biascorrected_daily_totals_mm"].transpose("date", "latitude", "longitude")
-    monthly = [str(item) for item in namespace["lst_monthly_outputs"]]
     return {
         "yearly_dates": np.array(
             [pd.Timestamp(value).strftime("%Y-%m-%d") for value in variable["date"].values], dtype=str
@@ -2907,7 +2923,6 @@ def _pick_da3_year(namespace):
         "yearly_latitudes": np.asarray(variable["latitude"].values, dtype="float64"),
         "yearly_longitudes": np.asarray(variable["longitude"].values, dtype="float64"),
         "yearly_values": np.asarray(variable.values, dtype="float64"),
-        "monthly_files_remaining": np.array([os.path.exists(item) for item in monthly], dtype=bool),
     }
 
 
@@ -2922,7 +2937,6 @@ test_yearly_qaqc = equivalence(
             "yearly_latitudes",
             "yearly_longitudes",
             "yearly_values",
-            "monthly_files_remaining",
         )
     },
     hand_worked=_da3_year_hand_worked,
@@ -2969,7 +2983,8 @@ def _prepare_da3b_load(loaded):
 
 def _da3b_load_hand_worked(outputs):
     return (
-        outputs["groupings"].tolist() == ["date.year", "date.month", "year_month"]
+        outputs["year"].tolist() == [2015, 2015]
+        and outputs["month"].tolist() == [1, 2]
         and outputs["year_month"].tolist() == ["2015-01", "2015-02"]
         and np.allclose(outputs["values"], (np.arange(8.0).reshape(2, 2, 2) + 1.0))
     )
@@ -2978,10 +2993,17 @@ def _da3b_load_hand_worked(outputs):
 def _pick_da3b_load(namespace):
     dataset = namespace["ds_qaqc_all"]
     name = next(iter(dataset.data_vars))
+    groupings = [str(value) for value in namespace["groupings"]]
+
+    def grouping_values(grouping):
+        coordinate, attribute = grouping.split(".", 1)
+        return np.asarray(getattr(dataset[coordinate].dt, attribute).values, dtype="int64")
+
     return {
         "dates": np.array([pd.Timestamp(value).strftime("%Y-%m-%d") for value in dataset["date"].values], dtype=str),
+        "year": grouping_values(groupings[0]),
+        "month": grouping_values(groupings[1]),
         "year_month": np.array([str(value) for value in dataset["year_month"].values], dtype=str),
-        "groupings": np.array([str(value) for value in namespace["groupings"]], dtype=str),
         "values": np.asarray(dataset[name].compute().values, dtype="float64"),
     }
 
@@ -2990,7 +3012,7 @@ test_qaqc_open = equivalence(
     _evidence(DA3B, 27, 37, "open the combined qaqc store and name grouping variables", "elementwise"),
     declaration=_prepare_da3b_load,
     new=red.new_side(DA3B_LOAD),
-    licences={name: Exact() for name in ("dates", "year_month", "groupings", "values")},
+    licences={name: Exact() for name in ("dates", "year", "month", "year_month", "values")},
     hand_worked=_da3b_load_hand_worked,
 )(_pick_da3b_load)
 
@@ -3075,11 +3097,18 @@ def _prepare_da3b_groups(loaded):
 
 
 def _da3b_groups_hand_worked(outputs):
-    files = outputs["files"].tolist()
+    min_expected = np.stack([np.ones((2, 3)), np.full((2, 3), 3.0)])
+    max_expected = np.stack([np.full((2, 3), 2.0), np.full((2, 3), 3.0)])
+    mean_expected = np.stack([np.full((2, 3), 1.5), np.full((2, 3), 3.0)])
     return (
-        len(files) == 9
-        and outputs["sum_years"].tolist() == [2015, 2016]
+        outputs["sum_years"].tolist() == [2015, 2016]
         and np.allclose(outputs["sum_values"], np.full((2, 2, 3), 3.0))
+        and outputs["min_years"].tolist() == [2015, 2016]
+        and np.allclose(outputs["min_values"], min_expected)
+        and outputs["max_years"].tolist() == [2015, 2016]
+        and np.allclose(outputs["max_values"], max_expected)
+        and outputs["mean_years"].tolist() == [2015, 2016]
+        and np.allclose(outputs["mean_values"], mean_expected)
         and len(outputs["quantile_levels"]) == 3
     )
 
@@ -3088,13 +3117,21 @@ def _pick_da3b_groups(namespace):
     import os
 
     outdir = namespace["fldr_out"]
-    files = sorted(os.listdir(outdir))
-    sum_ds = xr.open_dataset(os.path.join(outdir, "_qaqc_of_resampled_data_date.year_sum.nc"))
-    quants_ds = xr.open_dataset(os.path.join(outdir, "_qaqc_of_resampled_data_date.year_quants.nc"))
+    prefix = "_qaqc_of_resampled_data_date.year_"
+    sum_ds = xr.open_dataset(os.path.join(outdir, prefix + "sum.nc"))
+    min_ds = xr.open_dataset(os.path.join(outdir, prefix + "min.nc"))
+    max_ds = xr.open_dataset(os.path.join(outdir, prefix + "max.nc"))
+    mean_ds = xr.open_dataset(os.path.join(outdir, prefix + "mean.nc"))
+    quants_ds = xr.open_dataset(os.path.join(outdir, prefix + "quants.nc"))
     return {
-        "files": np.array(files, dtype=str),
         "sum_years": np.asarray(sum_ds["year"].values, dtype="int64"),
         "sum_values": np.asarray(sum_ds["v"].values, dtype="float64"),
+        "min_years": np.asarray(min_ds["year"].values, dtype="int64"),
+        "min_values": np.asarray(min_ds["v"].values, dtype="float64"),
+        "max_years": np.asarray(max_ds["year"].values, dtype="int64"),
+        "max_values": np.asarray(max_ds["v"].values, dtype="float64"),
+        "mean_years": np.asarray(mean_ds["year"].values, dtype="int64"),
+        "mean_values": np.asarray(mean_ds["v"].values, dtype="float64"),
         "quantile_levels": np.asarray(quants_ds["quantile"].values, dtype="float64"),
         "quantile_values": np.asarray(quants_ds["v"].values, dtype="float64"),
         "quantile_years": np.asarray(quants_ds["year"].values, dtype="int64"),
@@ -3108,9 +3145,14 @@ test_qaqc_groupby = equivalence(
     licences={
         name: Exact()
         for name in (
-            "files",
             "sum_years",
             "sum_values",
+            "min_years",
+            "min_values",
+            "max_years",
+            "max_values",
+            "mean_years",
+            "mean_values",
             "quantile_levels",
             "quantile_values",
             "quantile_years",

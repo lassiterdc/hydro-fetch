@@ -120,9 +120,6 @@ def _pick_da2_skip_present(namespace):
     remaining = sorted(Path(item).name for item in Path(namespace["fldr_scratch_zarr"]).iterdir())
     return {
         "prev_yr": namespace["prev_yr"],
-        "out_zarr_name": np.str_(Path(namespace["fl_out_zarr"]).name),
-        "out_csv_name": np.str_(Path(namespace["fl_out_csv"]).name),
-        "out_csv_qaqc_name": np.str_(Path(namespace["fl_out_csv_qaqc"]).name),
         "matched": np.str_("\n".join(matched)),
         "remaining": np.str_("\n".join(remaining)),
         "input_exists": bool(Path(namespace["fl_in_zarr"]).exists()),
@@ -135,9 +132,6 @@ def _pick_da2_skip_missing(namespace):
     remaining = sorted(Path(item).name for item in Path(namespace["fldr_scratch_zarr"]).iterdir())
     return {
         "prev_yr": namespace["prev_yr"],
-        "out_zarr_name": np.str_(Path(namespace["fl_out_zarr"]).name),
-        "out_csv_name": np.str_(Path(namespace["fl_out_csv"]).name),
-        "out_csv_qaqc_name": np.str_(Path(namespace["fl_out_csv_qaqc"]).name),
         "matched": np.str_("\n".join(matched)),
         "remaining": np.str_("\n".join(remaining)),
         "input_exists": bool(Path(namespace["fl_in_zarr"]).exists()),
@@ -155,9 +149,6 @@ _decl_da2_skip_missing = lift(
 )(_da2_skip_prepare)
 _DA2_SKIP_OUTPUTS = (
     "prev_yr",
-    "out_zarr_name",
-    "out_csv_name",
-    "out_csv_qaqc_name",
     "matched",
     "remaining",
     "input_exists",
@@ -168,9 +159,6 @@ _DA2_SKIP_OUTPUTS = (
 def _da2_skip_expected(*, stale: str, remaining: str, input_exists: bool, exit_calls: str):
     return {
         "prev_yr": 2023,
-        "out_zarr_name": np.str_("20240115.zarr"),
-        "out_csv_name": np.str_("da2_resampling_20240115.csv"),
-        "out_csv_qaqc_name": np.str_("qaqc_of_daily_fullres_data_20240115.csv"),
         "matched": np.str_(stale),
         "remaining": np.str_(remaining),
         "input_exists": input_exists,
@@ -766,7 +754,6 @@ def _pick_cmbn_already(namespace):
     return {
         "date_already_processed": bool(namespace["date_already_processed"]),
         "processed_list": np.str_(";".join(namespace["lst_f_dates_processed"])),
-        "out_zarr_name": np.str_(Path(namespace["fl_out_zarr"]).name),
         "exited": bool(namespace["sys"].calls),
         "process_date": bool(namespace.get("process_date", False)),
     }
@@ -776,7 +763,6 @@ def _pick_cmbn_reprocess(namespace):
     return {
         "date_already_processed": bool(namespace["date_already_processed"]),
         "processed_list": np.str_(";".join(namespace["lst_f_dates_processed"])),
-        "out_zarr_name": np.str_(Path(namespace["fl_out_zarr"]).name),
         "exited": bool(namespace["sys"].calls),
         "process_date": bool(namespace.get("process_date", False)),
     }
@@ -786,7 +772,6 @@ def _pick_cmbn_overwrite_subset(namespace):
     return {
         "date_already_processed": bool(namespace["date_already_processed"]),
         "processed_list": np.str_(";".join(namespace["lst_f_dates_processed"])),
-        "out_zarr_name": np.str_(Path(namespace["fl_out_zarr"]).name),
         "exited": bool(namespace["sys"].calls),
         "process_date": bool(namespace.get("process_date", False)),
     }
@@ -807,17 +792,15 @@ _decl_cmbn_overwrite_subset = lift(
 _CMBN_OUTPUTS = (
     "date_already_processed",
     "processed_list",
-    "out_zarr_name",
     "exited",
     "process_date",
 )
 
 
-def _cmbn_expected(*, already: bool, processed: str, out_name: str, exited: bool, process_date: bool):
+def _cmbn_expected(*, already: bool, processed: str, exited: bool, process_date: bool):
     return {
         "date_already_processed": already,
         "processed_list": np.str_(processed),
-        "out_zarr_name": np.str_(out_name),
         "exited": exited,
         "process_date": process_date,
     }
@@ -832,7 +815,6 @@ test_cmbn_already = equivalence(
     hand_worked=_cmbn_expected(
         already=True,
         processed="20230115;20240115",
-        out_name="20230115.zarr",
         exited=True,
         process_date=False,
     ),
@@ -846,7 +828,6 @@ test_cmbn_reprocess = equivalence(
     hand_worked=_cmbn_expected(
         already=False,
         processed="20230115",
-        out_name="20240115.zarr",
         exited=False,
         process_date=False,
     ),
@@ -860,7 +841,6 @@ test_cmbn_overwrite_subset = equivalence(
     hand_worked=_cmbn_expected(
         already=True,
         processed="20230115",
-        out_name="20230115_subset.nc",
         exited=False,
         process_date=True,
     ),

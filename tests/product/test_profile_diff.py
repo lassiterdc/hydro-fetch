@@ -68,7 +68,7 @@ def test_correct_minor_addition_passes(tmp_path):
     old = _document()
     _, profile, base = _repo_with_profile(tmp_path, old)
     new = copy.deepcopy(old)
-    new["version"] = "3.1"
+    new["version"] = "3.2"
     new["fields"]["wind_speed"] = {
         "group": "core",
         "determinism": "deterministic",
@@ -84,7 +84,7 @@ def test_added_field_without_classification_is_refused(tmp_path, missing):
     old = _document()
     _, profile, base = _repo_with_profile(tmp_path, old)
     new = copy.deepcopy(old)
-    new["version"] = "3.1"
+    new["version"] = "3.2"
     new["fields"]["wind_speed"] = {"group": "core", "determinism": "deterministic", "subsumption": "exact"}
     del new["fields"]["wind_speed"][missing]
     _write(profile, new)
@@ -97,7 +97,7 @@ def test_changed_entry_without_major_increase_is_refused(tmp_path):
     old = _document()
     _, profile, base = _repo_with_profile(tmp_path, old)
     new = copy.deepcopy(old)
-    new["version"] = "3.1"
+    new["version"] = "3.2"
     new["classes"]["grid"]["physical"]["datum"] = "optional"
     _write(profile, new)
     code, message = _run(profile, base)
@@ -109,7 +109,7 @@ def test_removed_entry_without_major_increase_is_refused(tmp_path):
     old = _document()
     _, profile, base = _repo_with_profile(tmp_path, old)
     new = copy.deepcopy(old)
-    new["version"] = "3.1"
+    new["version"] = "3.2"
     del new["fields"]["config_identity"]
     _write(profile, new)
     code, message = _run(profile, base)
@@ -205,7 +205,7 @@ def _profile_2_0() -> dict:
     """Return the shipped profile as the 2.0 profile before the fields of 3.0."""
     old = copy.deepcopy(_document())
     old["version"] = "2.0"
-    for name in ("value_versions", "source_files", "lost_days", "product_class"):
+    for name in ("value_versions", "source_files", "lost_days", "product_class", "run_id"):
         del old["fields"][name]
     for name in ("code_identity", "config_identity"):
         old["fields"][name]["subsumption"] = "exact"
@@ -230,7 +230,7 @@ def test_cli_entry_point_returns_the_gate_code(tmp_path):
     old = _document()
     _, profile, base = _repo_with_profile(tmp_path, old)
     new = copy.deepcopy(old)
-    new["version"] = "3.1"
+    new["version"] = "3.2"
     new["fields"]["wind_speed"] = {"group": "core", "determinism": "deterministic", "subsumption": "exact"}
     _write(profile, new)
     completed = subprocess.run(
@@ -294,7 +294,7 @@ def test_a_result_form_field_needs_its_classifications_and_a_minor_increase(tmp_
     _, paths, base = _repo_with_forms(tmp_path, {relative: old})
     path = paths[relative]
     new = copy.deepcopy(old)
-    new["version"] = "1.1"
+    new["version"] = "1.2"
     new["fields"]["extra"] = {"group": "core", "subsumption": "exact"}
     _write(path, new)
     code, message = _run_gate(["--result", str(path), "--base", base])
@@ -306,7 +306,7 @@ def test_a_result_form_field_needs_its_classifications_and_a_minor_increase(tmp_
     code, message = _run_gate(["--result", str(path), "--base", base])
     assert code == 0, message
 
-    new["version"] = "1.0"
+    new["version"] = "1.1"
     _write(path, new)
     code, message = _run_gate(["--result", str(path), "--base", base])
     assert code == 1
@@ -352,7 +352,7 @@ def test_the_result_form_is_a_file_of_its_own_and_leaves_the_profile_alone():
     assert RESULT_PATH != PROFILE_PATH
     result_form = _result_document()
     profile = _document()
-    assert result_form["version"] == "1.0"
+    assert result_form["version"] == "1.1"
     assert check_profile_diff.classification_errors(result_form) == []
     assert check_profile_diff.classification_errors(profile) == []
     for name in ("products", "methods", "periods", "left_out_periods", "limits"):
