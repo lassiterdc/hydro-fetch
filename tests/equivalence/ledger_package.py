@@ -62,8 +62,16 @@ REGISTRY = """decisions:
     options:
       current:
         state: supported
+        gives: product
+        value_version: "1"
         implementation: smallpkg.methods:current_a
         window_dependence: {{temporal: independent, spatial: independent}}
+        margins:
+          input: {{cells: 0, days_before: 0, days_after: 0}}
+        result_grid: {{input: input}}
+        kinds:
+          - accepts: {{input: {{kind: amount, time: period}}}}
+            gives: {{kind: amount, time: period}}
         settings:
           scale:
             type: float
@@ -75,8 +83,16 @@ REGISTRY = """decisions:
             ground: the current side only
       legacy_a:
         state: supported
+        gives: product
+        value_version: "1"
         implementation: smallpkg.methods:legacy_a
         window_dependence: {{temporal: independent, spatial: independent}}
+        margins:
+          input: {{cells: 0, days_before: 0, days_after: 0}}
+        result_grid: {{input: input}}
+        kinds:
+          - accepts: {{input: {{kind: amount, time: period}}}}
+            gives: {{kind: amount, time: period}}
         known_issues: [differs from the old code]
         settings:
           scale:
@@ -102,8 +118,16 @@ REGISTRY = """decisions:
     options:
       current:
         state: supported
+        gives: product
+        value_version: "1"
         implementation: smallpkg.methods:current_b
         window_dependence: {{temporal: independent, spatial: independent}}
+        margins:
+          input: {{cells: 0, days_before: 0, days_after: 0}}
+        result_grid: {{input: input}}
+        kinds:
+          - accepts: {{input: {{kind: amount, time: period}}}}
+            gives: {{kind: amount, time: period}}
         settings:
           span:
             type: int
@@ -111,8 +135,16 @@ REGISTRY = """decisions:
             ground: one step
       legacy_b:
         state: supported
+        gives: product
+        value_version: "1"
         implementation: smallpkg.methods:legacy_b
         window_dependence: {{temporal: independent, spatial: independent}}
+        margins:
+          input: {{cells: 0, days_before: 0, days_after: 0}}
+        result_grid: {{input: input}}
+        kinds:
+          - accepts: {{input: {{kind: amount, time: period}}}}
+            gives: {{kind: amount, time: period}}
         known_issues: [sorts differently with a tie]
         settings:
           span:
@@ -135,16 +167,32 @@ REGISTRY = """decisions:
     options:
       current:
         state: supported
+        gives: product
+        value_version: "1"
         implementation: smallpkg.methods:current_c
         window_dependence: {{temporal: independent, spatial: independent}}
+        margins:
+          input: {{cells: 0, days_before: 0, days_after: 0}}
+        result_grid: {{input: input}}
+        kinds:
+          - accepts: {{input: {{kind: amount, time: period}}}}
+            gives: {{kind: amount, time: period}}
   choose_plain:
     owner: small
     policy: selection_required
     options:
       fixed:
         state: supported
+        gives: product
+        value_version: "1"
         implementation: smallpkg.methods:plain_step
         window_dependence: {{temporal: independent, spatial: independent}}
+        margins:
+          input: {{cells: 0, days_before: 0, days_after: 0}}
+        result_grid: {{input: input}}
+        kinds:
+          - accepts: {{input: {{kind: amount, time: period}}}}
+            gives: {{kind: amount, time: period}}
 datasets:
   gauges:
     state: supported
@@ -153,6 +201,11 @@ datasets:
     classes: [grid]
     axes: [valid_time]
     arose: observed
+    version: "1"
+    first_day: 2020-01-01
+    grid: {{crs: "EPSG:4326", x: [0, 1], y: [0, 1], nx: 1, ny: 1}}
+shared: {shared}
+units: {{rate: mm/h, amount: mm, level: m}}
 """
 
 WORKFLOW = """name: divergence ledger
@@ -270,6 +323,13 @@ def _toml_string(value: str) -> str:
     return json.dumps(value, ensure_ascii=False)
 
 
+def _shared_block() -> str:
+    """Return the shared value version of the real registry, so the running libraries are held."""
+    shared = load_registry().shared
+    libraries = {name: list(versions) for name, versions in shared.libraries.items()}
+    return json.dumps({"value_version": shared.value_version, "libraries": libraries})
+
+
 def _ledger_text(root: Path) -> str:
     digests = {}
     for location in (
@@ -351,7 +411,7 @@ def build(root: Path, *, pairs: bool = True, rows: bool = True) -> Package:
     ledger_path = root / LEDGER_RELATIVE
     ledger_path.write_text(ledger_text, encoding="utf-8")
     version = divergence_ledger.version_of(ledger_text.encode("utf-8"))
-    (root / "options.yaml").write_text(REGISTRY.format(version=version), encoding="utf-8")
+    (root / "options.yaml").write_text(REGISTRY.format(version=version, shared=_shared_block()), encoding="utf-8")
     generated = method_pairs.pairs_text(method_pairs.scan_pairs(root)) if pairs else "[]\n"
     (root / PAIRS_RELATIVE).write_text(generated, encoding="utf-8")
     (root / ".github/workflows").mkdir(parents=True, exist_ok=True)

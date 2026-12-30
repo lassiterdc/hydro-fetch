@@ -28,8 +28,25 @@ from .ledger_package import Package
 
 ROOT = Path(__file__).resolve().parents[2]
 SPAN = {"valid_time": ["2026-01-01T00:00Z", "2026-02-01T00:00Z"]}
-PHYSICAL = {"units": "mm", "timestep": "PT1H", "timezone": "UTC", "crs": "EPSG:4326"}
-RETRIEVAL = Retrieval("https://example.org/unit.grib", "2026-02-02T00:00:00Z", 10, "0" * 64)
+PHYSICAL = {
+    "units": "mm",
+    "timestep": "PT1H",
+    "timezone": "UTC",
+    "crs": "EPSG:4326",
+    "time_stamp_position": "interval_start",
+    "quantity_kind": "amount",
+}
+RETRIEVAL = Retrieval(
+    "https://example.org/unit.grib",
+    "2026-02-02T00:00:00Z",
+    10,
+    "0" * 64,
+    "gauges",
+    "unit.grib",
+    ("2026-01-01", "2026-01-31"),
+    "crs=EPSG:4326; x=0..1; y=0..1",
+    None,
+)
 
 
 @pytest.fixture
@@ -52,7 +69,7 @@ def _steps(package: Package) -> list[MethodStep]:
 def _emit_product(path: Path, steps, statement) -> Path:
     data = xr.Dataset({"rain": ("x", np.full(3, 1.0, dtype="float32"))})
     artifact = Artifact(data, path, "grid", "netcdf", SPAN, SPAN, ["rain"], physical=PHYSICAL)
-    origin = FromRequest(SourceEntry("gauges", "1", "observed"), RETRIEVAL, steps)
+    origin = FromRequest(SourceEntry("gauges", "1", "observed"), [RETRIEVAL], steps, lost_days={})
     return emit(artifact, origin=origin, run_context=RunContext("abc123", cast(str, statement)))
 
 
