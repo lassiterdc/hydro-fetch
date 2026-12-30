@@ -24,6 +24,16 @@ Full documentation at [ReadTheDocs](https://hydro-fetch.readthedocs.io/).
 
 See [CONTRIBUTING.md](CONTRIBUTING.md) for setup and contribution guidelines.
 
+### Running the tests
+
+```bash
+uv run --locked --extra test pytest
+```
+
+Each run ends with a record: the code it tested, the tests it ranged over, and one of three verdicts — `pass`, `fail` or `VOID`. `VOID` means the run loaded `hydro_fetch` from another file than this checkout. The verdict counts, not the numbers of pytest's own report, which show no failure for an interrupted run. `--junitxml=PATH` writes the same facts into the report's test suite, and `--purpose TEXT` states the claim the run is to support.
+
+`--locked` refuses to run when `pyproject.toml` and `uv.lock` disagree. After a change to the dependencies, run `uv lock` and commit the result.
+
 ## License
 
 Licensed under the [GNU Affero General Public License v3.0 or later](LICENSE).

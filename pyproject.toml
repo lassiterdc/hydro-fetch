@@ -51,6 +51,10 @@ select = ["E", "F", "W", "I", "N", "UP", "B", "C4", "SIM"]
 ignore = ["E501"]
 
 [tool.pytest.ini_options]
+# No cache folder in the checkout. `-o addopts=` brings it, and `--lf`, back for one run.
+addopts = "-p no:cacheprovider"
+# The folder of a passed test goes at once; tests/conftest.py removes the rest when the run ends.
+tmp_path_retention_policy = "failed"
 testpaths = ["tests"]
 # corpus and locked need the locked environment; run them through
 # `python -m hydro_fetch.equivalence.environment run -- -m pytest PATH`.
