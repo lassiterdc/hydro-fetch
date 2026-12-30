@@ -76,6 +76,18 @@ def _values_regridding():
     }
 
 
+def _values_regridding_outside():
+    """A target that reaches past the source, whose missing value stands at the fill threshold."""
+    return {
+        "source_latitude": np.array([30.25, 30.75, 31.25], dtype="float64"),
+        "source_longitude": np.array([260.25, 260.75, 261.25], dtype="float64"),
+        "source": np.array([[1.0, 2.0, 3.0], [4.0, 5.0, 6.0], [7.0, 8.0, 9.0]], dtype="float64"),
+        "target_latitude": np.array([30.5, 31.5, 32.5], dtype="float64"),
+        "target_longitude": np.array([260.5, 261.5, 262.5], dtype="float64"),
+        "nodata": float(np.float32(3.4028235e38)),
+    }
+
+
 def _build_regridding(values: dict[str, Any], folder: Path) -> dict[str, Any]:
     import xarray as xr
 
@@ -83,8 +95,15 @@ def _build_regridding(values: dict[str, Any], folder: Path) -> dict[str, Any]:
         {"rainrate": (("latitude", "longitude"), values["source"])},
         coords={"latitude": values["source_latitude"], "longitude": values["source_longitude"]},
     )
+    if values.get("nodata") is not None:
+        source["rainrate"].attrs["_FillValue"] = np.float32(values["nodata"])
     target = xr.Dataset(
-        {"rainrate": (("latitude", "longitude"), np.zeros((2, 2), dtype="float64"))},
+        {
+            "rainrate": (
+                ("latitude", "longitude"),
+                np.zeros((len(values["target_latitude"]), len(values["target_longitude"])), dtype="float64"),
+            )
+        },
         coords={"latitude": values["target_latitude"], "longitude": values["target_longitude"]},
     )
     return {"source": source, "target": target}
@@ -93,7 +112,10 @@ def _build_regridding(values: dict[str, Any], folder: Path) -> dict[str, Any]:
 @lift(
     REGIDDING,
     adapted=True,
-    cases={"gaps": Case(values=_values_regridding, build=_build_regridding)},
+    cases={
+        "gaps": Case(values=_values_regridding, build=_build_regridding),
+        "outside": Case(values=_values_regridding_outside, build=_build_regridding),
+    },
 )
 def _prepare_regridding(loaded):
     return {}, {"builtins._hydro_fetch_case": loaded}
@@ -105,6 +127,15 @@ def _hand_worked_regridding(outputs):
     expected = np.array([[3.5, np.nan], [11.5, 13.5]], dtype="float64")
     got = np.asarray(outputs["regridded"].values)
     return got.shape == expected.shape and np.allclose(got, expected, equal_nan=True)
+
+
+def _hand_worked_regridding_outside(outputs):
+    """The cells outside the source take the fill value 0; the cells inside keep their average."""
+    import numpy as np
+
+    expected = np.array([[3.0, 4.5, 0.0], [7.5, 9.0, 0.0], [0.0, 0.0, 0.0]], dtype="float64")
+    got = np.asarray(outputs["regridded"].values)
+    return got.shape == expected.shape and np.allclose(got, expected)
 
 
 def _pick_regridding(namespace):
@@ -123,6 +154,16 @@ test_regridding = equivalence(
     new=red.new_side(REGIDDING),
     licences={},
     hand_worked=_hand_worked_regridding,
+    case="gaps",
+)(_pick_regridding)
+
+test_regridding_outside = equivalence(
+    _evidence(UTILS, 105, 134, "area-average regridding", "resampling"),
+    declaration=_prepare_regridding,
+    new=red.new_side(REGIDDING),
+    licences={},
+    hand_worked=_hand_worked_regridding_outside,
+    case="outside",
 )(_pick_regridding)
 
 
@@ -436,12 +477,25 @@ def _build_a1_month(values: dict[str, Any], folder: Path) -> dict[str, Any]:
     return {"ds": dataset}
 
 
+def _a1_month_february_values():
+    def values():
+        stamps = [
+            (pd.Timestamp("2015-02-01 00:00") + pd.Timedelta(hours=hour)).strftime("%Y-%m-%dT%H:%M:%S")
+            for hour in range(672)
+        ]
+        rates = np.array([1.0 + 0.001 * hour for hour in np.arange(1.0, 673.0)], dtype="float64")
+        return {"times": stamps, "rates": rates}
+
+    return values
+
+
 @lift(
     A1_MONTH,
     adapted=True,
     cases={
         "complete": Case(values=_a1_month_values(False), build=_build_a1_month),
         "gaps": Case(values=_a1_month_values(True), build=_build_a1_month),
+        "february": Case(values=_a1_month_february_values(), build=_build_a1_month),
     },
 )
 def _prepare_a1_month(loaded):
@@ -462,6 +516,15 @@ def _hand_worked_a1_month_gaps(outputs):
     rates = np.array([1.0 + 0.001 * hour for hour in np.arange(1.0, 745.0)])
     rates[::7] = np.nan
     expected = np.array([np.nanmean(rates) * 31.0 * 24.0])
+    return bool(np.allclose(np.asarray(outputs["monthly_total"].values), expected, rtol=1e-12))
+
+
+def _hand_worked_a1_month_february(outputs):
+    """February 2015 holds 28 days, so the mean rate is multiplied by 28 * 24."""
+    import numpy as np
+
+    rates = np.array([1.0 + 0.001 * hour for hour in np.arange(1.0, 673.0)])
+    expected = np.array([rates.mean() * 28.0 * 24.0])
     return bool(np.allclose(np.asarray(outputs["monthly_total"].values), expected, rtol=1e-12))
 
 
@@ -513,6 +576,15 @@ test_a1_month_gaps = equivalence(
     hand_worked=_hand_worked_a1_month_gaps,
     case="gaps",
 )(_pick_a1_month_gaps)
+
+test_a1_month_february = equivalence(
+    _evidence(A1, 46, 50, "monthly depth total", "elementwise"),
+    declaration=_prepare_a1_month,
+    new=red.new_side(A1_MONTH),
+    licences={},
+    hand_worked=_hand_worked_a1_month_february,
+    case="february",
+)(_pick_a1_month_complete)
 
 
 # ---- R5: daily total from daily mean hourly rate ----
@@ -810,6 +882,7 @@ test_convert_15min = equivalence(
 
 EXPECTED: list[Expected] = (
     [Expected(_prepare_regridding, _pick_regridding, "gaps", side) for side in ("old", "today")]
+    + [Expected(_prepare_regridding, _pick_regridding, "outside", side) for side in ("old", "today")]
     + [
         Expected(_prepare_db, pick, case, side)
         for case, pick in (("complete", _pick_db_complete), ("gaps", _pick_db_gaps))
@@ -822,7 +895,11 @@ EXPECTED: list[Expected] = (
     ]
     + [
         Expected(_prepare_a1_month, pick, case, side)
-        for case, pick in (("complete", _pick_a1_month_complete), ("gaps", _pick_a1_month_gaps))
+        for case, pick in (
+            ("complete", _pick_a1_month_complete),
+            ("gaps", _pick_a1_month_gaps),
+            ("february", _pick_a1_month_complete),
+        )
         for side in ("old", "today")
     ]
     + [

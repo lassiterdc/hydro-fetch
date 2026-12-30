@@ -96,6 +96,30 @@ def _mutated_root(folder: Path, key: str, old: str, new: str) -> Path:
             "ds_subset_yearmonthly_totals.isel(year_month = 0)",
             id="F18-every-month-plot-draws-the-first-month",
         ),
+        pytest.param(
+            fitness._prepare_bgenv_hist,
+            fitness._bgenv_hist_pick,
+            fitness.BGENV_HIST,
+            "mean_dif = np.mean(dif)",
+            "mean_dif = np.mean(dif) + 1.0",
+            id="F22-wrong-mean-difference",
+        ),
+        pytest.param(
+            fitness._prepare_bgenv_hist,
+            fitness._bgenv_hist_pick,
+            fitness.BGENV_HIST,
+            "st.norm.interval(confidence=0.95, loc=mean_dif, scale=st.sem(dif))",
+            "st.norm.interval(confidence=0.5, loc=mean_dif, scale=st.sem(dif))",
+            id="F22-wrong-interval",
+        ),
+        pytest.param(
+            fitness._prepare_da3b_groups,
+            fitness._pick_da3b_groups,
+            fitness.DA3B_GROUPS,
+            '.groupby(group_var).min(dim = "date"',
+            '.groupby(group_var).max(dim = "date"',
+            id="F32-wrong-smallest-value-by-year",
+        ),
     ],
 )
 def test_an_error_in_the_named_calculation_changes_the_compared_outputs(tmp_path, declaration, picker, key, old, new):

@@ -58,7 +58,7 @@ commented = [{lines = [120, 120], treatment = "dropped"}, {lines = [130, 130], t
 lines = [224, 289]
 digest = "lines-inclusive:1:64d6f8225024d35a9858248a3ea46c6f5cd9ece3c1336a5eef2bb6224c153dee"
 verdict = "scope-in"
-reason = "Writes yearly diagnostics and cleans scratch; commented reference-resolution export is dead."
+reason = "Writes yearly diagnostics; commented reference-resolution export is dead. The deletion of the monthly scratch files is dropped."
 system = "fitness"
 gate = {date = "2026-12-23", quote = "q2 agreed"}
 commented = [{lines = [236, 236], treatment = "dropped"}, {lines = [252, 258], treatment = "dropped"}, {lines = [260, 264], treatment = "dropped"}, {lines = [266, 269], treatment = "dropped"}, {lines = [271, 287], treatment = "dropped"}]

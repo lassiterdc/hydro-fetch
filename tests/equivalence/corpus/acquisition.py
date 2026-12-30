@@ -1222,7 +1222,11 @@ def _c_build(values, folder):
 def _pick_c_before(namespace):
     folder = namespace["folder"]
     raw = folder / "repo" / "data" / "raw_data" / "raw_data" / "mrms_grib_mesonet"
-    files = sorted(p.relative_to(raw).as_posix() for p in raw.rglob("*") if p.is_file()) if raw.is_dir() else []
+    hours = []
+    if raw.is_dir():
+        for path in sorted(raw.glob("*.grib2")):
+            stamp = path.stem.removeprefix("MRMS_PrecipRate_")
+            hours.append(datetime.datetime.strptime(stamp, "%Y%m%d-%H%M%S").strftime("%Y-%m-%dT%H:%M"))
     log = folder / "_stand_ins" / "requests.jsonl"
     requests = (
         [json.loads(line) for line in log.read_text(encoding="utf-8").splitlines() if line.strip()]
@@ -1239,7 +1243,7 @@ def _pick_c_before(namespace):
             downloaded.append(line.split("'")[1])
     return {
         "addresses": np.str_("\n".join(addresses)),
-        "files": np.str_("\n".join(files)),
+        "data_hours": np.str_("\n".join(hours)),
         "skipped": np.str_("\n".join(skipped)),
         "downloaded": np.str_("\n".join(downloaded)),
     }
@@ -1248,7 +1252,11 @@ def _pick_c_before(namespace):
 def _pick_c_processed(namespace):
     folder = namespace["folder"]
     raw = folder / "repo" / "data" / "raw_data" / "raw_data" / "mrms_grib_mesonet"
-    files = sorted(p.relative_to(raw).as_posix() for p in raw.rglob("*") if p.is_file()) if raw.is_dir() else []
+    hours = []
+    if raw.is_dir():
+        for path in sorted(raw.glob("*.grib2")):
+            stamp = path.stem.removeprefix("MRMS_PrecipRate_")
+            hours.append(datetime.datetime.strptime(stamp, "%Y%m%d-%H%M%S").strftime("%Y-%m-%dT%H:%M"))
     log = folder / "_stand_ins" / "requests.jsonl"
     requests = (
         [json.loads(line) for line in log.read_text(encoding="utf-8").splitlines() if line.strip()]
@@ -1265,7 +1273,7 @@ def _pick_c_processed(namespace):
             downloaded.append(line.split("'")[1])
     return {
         "addresses": np.str_("\n".join(addresses)),
-        "files": np.str_("\n".join(files)),
+        "data_hours": np.str_("\n".join(hours)),
         "skipped": np.str_("\n".join(skipped)),
         "downloaded": np.str_("\n".join(downloaded)),
     }
@@ -1291,7 +1299,7 @@ _decl_c_today = lift(
     supporting=(_UTILS,),
     cases={"today_excluded": Case(values=_c_today_values, build=_c_build)},
 )(_prepare_shell_task)
-_C_OUTPUTS = ("addresses", "files", "skipped", "downloaded")
+_C_OUTPUTS = ("addresses", "data_hours", "skipped", "downloaded")
 
 test_c_download_before = _script_test(
     _pick_c_before,
@@ -1302,7 +1310,7 @@ test_c_download_before = _script_test(
     licences=dict.fromkeys(_C_OUTPUTS, Exact()),
     hand_worked={
         "addresses": np.str_(""),
-        "files": np.str_(""),
+        "data_hours": np.str_(""),
         "skipped": np.str_(""),
         "downloaded": np.str_(""),
     },
@@ -1320,13 +1328,7 @@ test_c_download_processed = _script_test(
             "https://mtarchive.geol.iastate.edu/2024/10/01/mrms/ncep/PrecipRate/"
             "MRMS_PrecipRate_20241001-010000.grib2.gz"
         ),
-        "files": np.str_(
-            "MRMS_PrecipRate_20241001-000000.grib2\n"
-            "MRMS_PrecipRate_20241001-010000.grib2\n"
-            "directory_listing_20241001.html\n"
-            "file_list_20241001.txt\n"
-            "sorted_file_list_20241001.txt"
-        ),
+        "data_hours": np.str_("2024-10-01T00:00\n2024-10-01T01:00"),
         "skipped": np.str_("MRMS_PrecipRate_20241001-000000.grib2.gz"),
         "downloaded": np.str_("MRMS_PrecipRate_20241001-010000.grib2.gz"),
     },
@@ -1346,13 +1348,7 @@ test_c_download_first_day = _script_test(
             "https://mtarchive.geol.iastate.edu/2024/09/27/mrms/ncep/PrecipRate/"
             "MRMS_PrecipRate_20240927-010000.grib2.gz"
         ),
-        "files": np.str_(
-            "MRMS_PrecipRate_20240927-000000.grib2\n"
-            "MRMS_PrecipRate_20240927-010000.grib2\n"
-            "directory_listing_20240927.html\n"
-            "file_list_20240927.txt\n"
-            "sorted_file_list_20240927.txt"
-        ),
+        "data_hours": np.str_("2024-09-27T00:00\n2024-09-27T01:00"),
         "skipped": np.str_(""),
         "downloaded": np.str_("MRMS_PrecipRate_20240927-000000.grib2.gz\nMRMS_PrecipRate_20240927-010000.grib2.gz"),
     },
@@ -1366,7 +1362,7 @@ test_c_download_today = _script_test(
     licences=dict.fromkeys(_C_OUTPUTS, Exact()),
     hand_worked={
         "addresses": np.str_(""),
-        "files": np.str_(""),
+        "data_hours": np.str_(""),
         "skipped": np.str_(""),
         "downloaded": np.str_(""),
     },

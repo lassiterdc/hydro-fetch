@@ -71,13 +71,22 @@ def _r1_values_two():
 
 def _r1_values_shared():
     return {
-        "latitude": np.array([30.0, 31.0], dtype="float64"),
+        "latitude": np.array([30.0, 50.0], dtype="float64"),
         "longitude": np.array([260.0, 261.0], dtype="float64"),
         "sub_bounds": np.array(
-            [[259.9, 29.9, 260.1, 30.1], [259.6, 29.6, 259.8, 29.8]],
+            [[259.95, 39.97, 260.05, 40.07], [259.85, 39.97, 259.95, 40.07]],
             dtype="float64",
         ),
         "sub_names": ["A", "B"],
+    }
+
+
+def _r1_values_projection_gap():
+    return {
+        "latitude": np.array([30.0, 50.0], dtype="float64"),
+        "longitude": np.array([260.0], dtype="float64"),
+        "sub_bounds": np.array([[259.95, 39.97, 260.05, 40.07]], dtype="float64"),
+        "sub_names": ["A"],
     }
 
 
@@ -105,6 +114,7 @@ def _r1_build(values, folder):
     cases={
         "two_subs": Case(values=_r1_values_two, build=_r1_build),
         "shared_cell": Case(values=_r1_values_shared, build=_r1_build),
+        "projection_gap": Case(values=_r1_values_projection_gap, build=_r1_build),
     },
 )
 def _prepare_nearest_cells(loaded):
@@ -162,6 +172,17 @@ def _hand_nearest_shared(outputs):
     return bool(np.array_equal(unique, expected_unique) and np.array_equal(per_sub, expected_all))
 
 
+def _hand_nearest_projection_gap(outputs):
+    import numpy as np
+
+    # Measured in EPSG:2284 the southern cell (260, 30) is nearest; measured in degrees
+    # the northern cell (260, 50) would be, so this asks for the projected measure.
+    unique = np.asarray(outputs["unique_cells"], dtype="float64")
+    per_sub = np.asarray(outputs["cells_per_sub"], dtype="float64")
+    expected = np.array([[260.0, 30.0]], dtype="float64")
+    return bool(np.array_equal(unique, expected) and np.array_equal(per_sub, expected))
+
+
 test_nearest_cells_two_subs = equivalence(
     _evidence(B, 182, 207, "nearest grid cell to subcatchment centroids", "reduction"),
     declaration=_prepare_nearest_cells,
@@ -179,6 +200,15 @@ test_nearest_cells_shared_cell = equivalence(
     licences={},
     hand_worked=_hand_nearest_shared,
 )(_pick_nearest_cells_shared)
+
+test_nearest_cells_projection_gap = equivalence(
+    _evidence(B, 182, 207, "nearest grid cell to subcatchment centroids", "reduction"),
+    declaration=_prepare_nearest_cells,
+    new=red.new_side(NEAREST_CELLS),
+    case="projection_gap",
+    licences={},
+    hand_worked=_hand_nearest_projection_gap,
+)(_pick_nearest_cells)
 
 
 # ---- R2: nearest AORC cell to each MRMS cell ----
@@ -784,7 +814,11 @@ test_mrms_csv = equivalence(
 
 EXPECTED: list[rv.Expected] = [
     rv.Expected(_prepare_nearest_cells, pick, case, side)
-    for case, pick in (("two_subs", _pick_nearest_cells), ("shared_cell", _pick_nearest_cells_shared))
+    for case, pick in (
+        ("two_subs", _pick_nearest_cells),
+        ("shared_cell", _pick_nearest_cells_shared),
+        ("projection_gap", _pick_nearest_cells),
+    )
     for side in ("old", "today")
 ]
 EXPECTED += [

@@ -91,7 +91,10 @@ def a2_assign_pick(namespace):
             )
         }
     result = namespace["assign_tz"](built["df"])
-    return {"time": result.time.values.astype("datetime64[s]")}
+    return {
+        "time": result.time.values.astype("datetime64[s]"),
+        "timezone": np.str_(str(result.time.dt.tz)),
+    }
 
 
 test_a2_assign_tz = equivalence(
@@ -102,7 +105,8 @@ test_a2_assign_tz = equivalence(
     hand_worked={
         "time": lambda value: (
             list(value.astype("datetime64[s]").astype(str)) == ["2020-01-01T00:00:00", "2020-03-08T07:15:00"]
-        )
+        ),
+        "timezone": lambda value: str(value) == "UTC",
     },
 )(a2_assign_pick)
 
@@ -140,6 +144,8 @@ def a2_apply_pick(namespace):
     return {
         "mrms_time": namespace["df_mrms_long"].time.values.astype("datetime64[s]"),
         "ref_time": namespace["df_ref_long"].time.values.astype("datetime64[s]"),
+        "mrms_timezone": np.str_(str(namespace["df_mrms_long"].time.dt.tz)),
+        "ref_timezone": np.str_(str(namespace["df_ref_long"].time.dt.tz)),
     }
 
 
@@ -153,6 +159,8 @@ test_a2_apply_tz_to_to_both_tables = equivalence(
             list(value.astype("datetime64[s]").astype(str)) == ["2020-01-01T00:00:00", "2020-01-01T00:05:00"]
         ),
         "ref_time": lambda value: list(value.astype("datetime64[s]").astype(str)) == ["2020-01-02T12:00:00"],
+        "mrms_timezone": lambda value: str(value) == "UTC",
+        "ref_timezone": lambda value: str(value) == "UTC",
     },
 )(a2_apply_pick)
 
@@ -167,6 +175,15 @@ def _a2_events_values():
     return {
         "gage_ids": np.array(["GAGE1", "GAGE2"], dtype=str),
         "event_time": np.array(["2020-01-01T00:00:00+00:00", "2020-01-01T00:05:00+00:00"], dtype=str),
+        "event_id": np.array([10, 11], dtype="i8"),
+        "rainfall": np.array([[0.1, 0.2], [0.3, 0.4]], dtype="f8"),
+    }
+
+
+def _a2_events_non_utc_values():
+    return {
+        "gage_ids": np.array(["GAGE1", "GAGE2"], dtype=str),
+        "event_time": np.array(["2020-01-01T00:00:00", "2020-01-01T00:05:00"], dtype=str),
         "event_id": np.array([10, 11], dtype="i8"),
         "rainfall": np.array([[0.1, 0.2], [0.3, 0.4]], dtype="f8"),
     }
@@ -189,18 +206,34 @@ def _a2_events_build(values, folder):
     }
 
 
-@lift(A2_EVENTS_KEY, cases={"default": Case(values=_a2_events_values, build=_a2_events_build)}, adapted=True)
+@lift(
+    A2_EVENTS_KEY,
+    cases={
+        "default": Case(values=_a2_events_values, build=_a2_events_build),
+        "non_utc": Case(values=_a2_events_non_utc_values, build=_a2_events_build),
+    },
+    adapted=True,
+)
 def a2_events_prepare(loaded):
+    calls = []
+
+    def exit_call(code=None):
+        calls.append(code)
+
     return {
         "pd": pd,
         "pytz": pytz,
-        "sys": sys,
+        "sys": types.SimpleNamespace(exit=exit_call, calls=calls),
         "fl_events": loaded["fl_events"],
         "df_mrms_long": loaded["df_mrms_long"],
     }, {}
 
 
 def a2_events_pick(namespace):
+    calls = namespace["sys"].calls
+    messages = list(dict.fromkeys(str(code) for code in calls))
+    if messages:
+        return {"exit_calls": np.str_("|".join(messages))}
     long = namespace["df_events_long"]
     return {
         "gage_ids": np.asarray(namespace["gage_ids"], dtype=str),
@@ -208,6 +241,7 @@ def a2_events_pick(namespace):
         "event_id": long["event_id"].to_numpy().astype("i8"),
         "gage_id": long["gage_id"].to_numpy(dtype=str),
         "gage_rainfall": long["gage_rainfall"].to_numpy().astype("f8"),
+        "exit_calls": np.str_(""),
     }
 
 
@@ -225,6 +259,19 @@ test_a2_load_gage_events = equivalence(
         "event_id": lambda value: list(value) == [10, 11, 10, 11],
         "gage_id": lambda value: list(value) == ["GAGE1", "GAGE1", "GAGE2", "GAGE2"],
         "gage_rainfall": lambda value: list(value) == [0.1, 0.3, 0.2, 0.4],
+        "exit_calls": lambda value: str(value) == "",
+    },
+)(a2_events_pick)
+
+test_a2_load_gage_events_non_utc = equivalence(
+    _evidence(A2, 44, 53, "load gage events and reshape to long form"),
+    declaration=a2_events_prepare,
+    new=red.new_side(A2_EVENTS_KEY),
+    case="non_utc",
+    hand_worked={
+        "exit_calls": lambda value: (
+            str(value) == "The timezone of the gage data is either non-UTC or unassigned. Exiting script..."
+        )
     },
 )(a2_events_pick)
 
@@ -431,15 +478,24 @@ def ncei_pick(namespace):
     daily = namespace["df_daily"]
     hourly = namespace["df_hrlyprcp"]
     return {
+        "daily_columns": np.asarray([str(name) for name in daily.columns], dtype=str),
         "daily_station": daily["STATION"].to_numpy(dtype=str),
+        "daily_name": daily["NAME"].to_numpy(dtype=str),
+        "daily_latitude": daily["LATITUDE"].to_numpy().astype("f8"),
+        "daily_longitude": daily["LONGITUDE"].to_numpy().astype("f8"),
         "daily_prcp": daily["PRCP"].to_numpy().astype("f8"),
         "daily_date": daily["DATE"].to_numpy().astype("datetime64[s]"),
+        "hourly_columns": np.asarray([str(name) for name in hourly.columns], dtype=str),
         "hourly_station": hourly["STATION"].to_numpy(dtype=str),
         "hourly_name": hourly["NAME"].to_numpy(dtype=str),
+        "hourly_latitude": hourly["LATITUDE"].to_numpy().astype("f8"),
+        "hourly_longitude": hourly["LONGITUDE"].to_numpy().astype("f8"),
         "hourly_prcp": hourly["PRCP"].to_numpy().astype("f8"),
         "hourly_date": hourly["DATE"].to_numpy().astype("datetime64[s]"),
     }
 
+
+_NCEI_COLUMNS = ["STATION", "NAME", "LATITUDE", "LONGITUDE", "DATE", "PRCP"]
 
 test_ncei_select_and_filter = equivalence(
     _evidence(NCEI, 101, 107, "select columns, rename and filter stations by record length", "reduction"),
@@ -447,10 +503,17 @@ test_ncei_select_and_filter = equivalence(
     new=red.new_side(NCEI_KEY),
     case="default",
     hand_worked={
+        "daily_columns": lambda value: list(value) == _NCEI_COLUMNS,
         "daily_station": lambda value: list(value) == ["A", "A", "B", "B"],
+        "daily_name": lambda value: list(value) == ["Alpha", "Alpha", "Beta", "Beta"],
+        "daily_latitude": lambda value: list(value) == [40.0, 40.0, 41.0, 41.0],
+        "daily_longitude": lambda value: list(value) == [-75.0, -75.0, -76.0, -76.0],
         "daily_prcp": lambda value: list(value) == [1.0, 2.0, 3.0, 4.0],
+        "hourly_columns": lambda value: list(value) == _NCEI_COLUMNS,
         "hourly_station": lambda value: list(value) == ["A", "A", "B", "B"],
         "hourly_name": lambda value: list(value) == ["Alpha", "Alpha", "Beta", "Beta"],
+        "hourly_latitude": lambda value: list(value) == [40.0, 40.0, 41.0, 41.0],
+        "hourly_longitude": lambda value: list(value) == [-75.0, -75.0, -76.0, -76.0],
         "hourly_prcp": lambda value: list(value) == [0.5, 0.6, 0.7, 0.8],
     },
 )(ncei_pick)
@@ -858,22 +921,36 @@ def _cmbn_files_quantized_subset_values():
         "idx_names": np.array([], dtype=str),
         "use_quantized": True,
         "subset": True,
-        "subset_size": 2,
+        "subset_size": 3,
         "reference_latitude": np.array([35.0, 36.0], dtype="f4"),
         "reference_longitude": np.array([-80.0, -79.0], dtype="f4"),
     }
 
 
 def _cmbn_files_build(values, folder):
-    for name in (*values["mesonet_names"], *values["nssl_names"], *values["quantized_names"], *values["idx_names"]):
+    created = [
+        *values["mesonet_names"],
+        *values["nssl_names"],
+        *values["quantized_names"],
+        *values["idx_names"],
+    ]
+    for name in created:
         (folder / str(name)).write_bytes(b"")
-    reference = xr.Dataset(
-        {"rain": (("latitude", "longitude"), np.ones((2, 2), dtype="f8"))},
-        coords={
-            "latitude": np.asarray(values["reference_latitude"]),
-            "longitude": np.asarray(values["reference_longitude"]),
-        },
-    )
+    mesonet = sorted(str(name) for name in values["mesonet_names"])
+    newest = mesonet[-1] if mesonet else ""
+    reference_latitude = np.asarray(values["reference_latitude"], dtype="f8")
+    reference_longitude = np.asarray(values["reference_longitude"], dtype="f8")
+    datasets = {}
+    for name in created:
+        # Each file carries its own grid; the newest mesonet file carries the reference grid.
+        if str(name) == newest:
+            latitude, longitude = reference_latitude, reference_longitude
+        else:
+            latitude, longitude = reference_latitude - 1.0, reference_longitude - 1.0
+        datasets[str(name)] = xr.Dataset(
+            {"rain": (("latitude", "longitude"), np.ones((2, 2), dtype="f8"))},
+            coords={"latitude": latitude, "longitude": longitude},
+        )
     return {
         "names": {
             "fldr_mesonet_grib": str(folder / "mesonet_*.grib2"),
@@ -885,7 +962,7 @@ def _cmbn_files_build(values, folder):
             "subset_size": int(values["subset_size"]),
             "in_date": "20200101",
         },
-        "reference_dataset": reference,
+        "datasets": datasets,
     }
 
 
@@ -899,34 +976,36 @@ def _cmbn_files_build(values, folder):
 )
 def cmbn_files_prepare(loaded):
     def open_dataset(path, **kwargs):
-        return loaded["reference_dataset"]
+        return loaded["datasets"][Path(path).name]
 
     names = {"glob": glob, "xr": xr, "np": np, "os": os, "sys": sys, **loaded["names"]}
     return names, {"xarray.open_dataset": open_dataset}
 
 
-def cmbn_files_pick_standard(namespace):
-    folder = Path(namespace["f_most_recent_grib"]).parent
-    entries = sorted(path.name for path in folder.iterdir())
+def _cmbn_files_pick(namespace):
+    datasets = []
+    days = []
+    for path in namespace["files"]:
+        stem = Path(path).name.split(".")[0]
+        dataset, _, stamp = stem.partition("_")
+        if "-" in stamp:
+            day = np.datetime64(
+                f"{stamp[0:4]}-{stamp[4:6]}-{stamp[6:8]}T{stamp[9:11]}:{stamp[11:13]}:{stamp[13:15]}", "s"
+            )
+        else:
+            day = np.datetime64(f"{stamp[0:4]}-{stamp[4:6]}-{stamp[6:8]}T{stamp[8:10]}:{stamp[10:12]}", "s")
+        datasets.append(dataset)
+        days.append(day)
     return {
-        "files": np.array([Path(path).name for path in namespace["files"]], dtype=str),
-        "directory_entries": np.array(entries, dtype=str),
-        "deleted_index_files": np.array(bool(namespace["deleted_files"]), dtype=bool),
+        "datasets": np.asarray(datasets, dtype=str),
+        "days": np.asarray(days, dtype="datetime64[s]"),
         "reference_latitude": namespace["v_lats_most_recent"].to_numpy().astype("f4"),
         "reference_longitude": namespace["v_lons_most_recent"].to_numpy().astype("f4"),
     }
 
 
-def cmbn_files_pick_quantized_subset(namespace):
-    folder = Path(namespace["f_most_recent_grib"]).parent
-    entries = sorted(path.name for path in folder.iterdir())
-    return {
-        "files": np.array([Path(path).name for path in namespace["files"]], dtype=str),
-        "directory_entries": np.array(entries, dtype=str),
-        "deleted_index_files": np.array(bool(namespace["deleted_files"]), dtype=bool),
-        "reference_latitude": namespace["v_lats_most_recent"].to_numpy().astype("f4"),
-        "reference_longitude": namespace["v_lons_most_recent"].to_numpy().astype("f4"),
-    }
+cmbn_files_pick_standard = _cmbn_files_pick
+cmbn_files_pick_quantized_subset = _cmbn_files_pick
 
 
 test_cmbn_select_files_standard = equivalence(
@@ -935,15 +1014,11 @@ test_cmbn_select_files_standard = equivalence(
     new=red.new_side(CMBN_FILES_KEY),
     case="standard",
     hand_worked={
-        "files": lambda value: (
-            list(value)
-            == ["mesonet_20200101-000000.grib2", "mesonet_20200101-000200.grib2", "nssl_20200101-000000.grib2"]
+        "datasets": lambda value: list(value) == ["mesonet", "mesonet", "nssl"],
+        "days": lambda value: (
+            [str(item) for item in np.asarray(value).astype("datetime64[s]")]
+            == ["2020-01-01T00:00:00", "2020-01-01T00:02:00", "2020-01-01T00:00:00"]
         ),
-        "directory_entries": lambda value: (
-            list(value)
-            == ["mesonet_20200101-000000.grib2", "mesonet_20200101-000200.grib2", "nssl_20200101-000000.grib2"]
-        ),
-        "deleted_index_files": lambda value: bool(value) is True,
         "reference_latitude": lambda value: list(value) == [35.0, 36.0],
         "reference_longitude": lambda value: list(value) == [-80.0, -79.0],
     },
@@ -955,16 +1030,11 @@ test_cmbn_select_files_quantized_subset = equivalence(
     new=red.new_side(CMBN_FILES_KEY),
     case="quantized_subset",
     hand_worked={
-        "files": lambda value: list(value) == ["mesonet_20200101-000000.grib2", "nssl_20200101-000000.grib2"],
-        "directory_entries": lambda value: (
-            list(value)
-            == [
-                "mesonet_20200101-000000.grib2",
-                "nssl_20200101-000000.grib2",
-                "quant_20200101-000000.nc",
-            ]
+        "datasets": lambda value: list(value) == ["mesonet", "nssl", "quant"],
+        "days": lambda value: (
+            [str(item) for item in np.asarray(value).astype("datetime64[s]")]
+            == ["2020-01-01T00:00:00", "2020-01-01T00:00:00", "2020-01-01T00:00:00"]
         ),
-        "deleted_index_files": lambda value: bool(value) is False,
         "reference_latitude": lambda value: list(value) == [35.0, 36.0],
         "reference_longitude": lambda value: list(value) == [-80.0, -79.0],
     },
@@ -1411,7 +1481,33 @@ def cmbn_process_prepare(loaded):
     return names, {"builtins.__equivalence_case_inputs__": loaded}
 
 
-def cmbn_process_pick_standard(namespace):
+def _cmbn_process_pick(namespace):
+    # The rule outcomes kept: the time-step, gap, unit, grid and bad-value rules. The
+    # RainyDay corner shift (coordinates moved to the upper left) and the RainyDay output
+    # format (descriptive attributes and coordinate metadata) are dropped.
+    rule_attrs = (
+        "time_step_min",
+        "time_step_original_min",
+        "standard_timestep",
+        "data_complete_ie_no_missing_timesteps",
+        "missing_timesteps_filled_with_NA_values",
+        "time_units",
+        "rainrate_units",
+        "longitude_units",
+        "coordinates_adjusted_to_conform_to_modern_grid",
+        "previous_latitude_values_on_grid_centers",
+        "previous_longitude_values_on_grid_centers",
+        "mean_latitude_shift_in_translation_to_modern_grid (most recent minus previous, so positive means the most recent grid was more north)",
+        "mean_longitude_shift_in_translation_to_modern_grid (most recent minus previous, so positive means the most recent grid was more east)",
+        "problems",
+    )
+
+    def cell_centers(values, sign):
+        coordinates = np.asarray(values, dtype="float64")
+        spacing = np.abs(np.diff(coordinates))
+        spacing = np.append(spacing, spacing[-1])
+        return np.round(coordinates + sign * spacing / 2.0, 9)
+
     built = getattr(__import__("builtins"), "__equivalence_case_inputs__", None)
     if built is None:
         raise RuntimeError("the declared case inputs are not installed")
@@ -1419,92 +1515,207 @@ def cmbn_process_pick_standard(namespace):
         built["ds_comb"], built["v_lats_most_recent"], built["v_lons_most_recent"], built["lst_problems"]
     )
     time_values = np.asarray(result["time"].values).astype("datetime64[s]")
-    result = result.drop_vars("time")
-    return {
-        "ds_comb": result.compute(),
-        "time": time_values,
-        "problems": np.array([str(built["lst_problems"])], dtype=str),
-    }
-
-
-def cmbn_process_pick_convert(namespace):
-    built = getattr(__import__("builtins"), "__equivalence_case_inputs__", None)
-    if built is None:
-        raise RuntimeError("the declared case inputs are not installed")
-    result = namespace["process_for_rainyday"](
-        built["ds_comb"], built["v_lats_most_recent"], built["v_lons_most_recent"], built["lst_problems"]
+    rainrate = np.asarray(result["rainrate"].values, dtype="float64")
+    latitude = cell_centers(result["latitude"].values, -1.0)
+    longitude = cell_centers(result["longitude"].values, 1.0)
+    attrs = {name: result.attrs[name] for name in rule_attrs if name in result.attrs}
+    processed = xr.Dataset(
+        {"rainrate": (("time", "latitude", "longitude"), rainrate)},
+        coords={"latitude": latitude, "longitude": longitude},
+        attrs=attrs,
     )
-    time_values = np.asarray(result["time"].values).astype("datetime64[s]")
-    result = result.drop_vars("time")
     return {
-        "ds_comb": result.compute(),
+        "processed": processed,
         "time": time_values,
         "problems": np.array([str(built["lst_problems"])], dtype=str),
     }
 
 
-def cmbn_process_pick_nonstandard(namespace):
-    built = getattr(__import__("builtins"), "__equivalence_case_inputs__", None)
-    if built is None:
-        raise RuntimeError("the declared case inputs are not installed")
-    result = namespace["process_for_rainyday"](
-        built["ds_comb"], built["v_lats_most_recent"], built["v_lons_most_recent"], built["lst_problems"]
+cmbn_process_pick_standard = _cmbn_process_pick
+cmbn_process_pick_convert = _cmbn_process_pick
+cmbn_process_pick_nonstandard = _cmbn_process_pick
+cmbn_process_pick_even_gap = _cmbn_process_pick
+cmbn_process_pick_fifteen_minutes = _cmbn_process_pick
+cmbn_process_pick_unrecognized = _cmbn_process_pick
+
+
+def _hand_cmbn_process_standard(outputs):
+    processed = outputs["processed"]
+    attrs = processed.attrs
+    rain = np.asarray(processed["rainrate"].values)
+    return bool(
+        set(attrs)
+        == {
+            "time_step_min",
+            "time_step_original_min",
+            "standard_timestep",
+            "data_complete_ie_no_missing_timesteps",
+            "time_units",
+            "rainrate_units",
+            "longitude_units",
+            "coordinates_adjusted_to_conform_to_modern_grid",
+            "problems",
+        }
+        and str(attrs["time_step_min"]) == "0 days 00:02:00"
+        and str(attrs["time_step_original_min"]) == "0 days 00:02:00"
+        and str(attrs["standard_timestep"]) == "True"
+        and str(attrs["data_complete_ie_no_missing_timesteps"]) == "True"
+        and str(attrs["time_units"]) == "proceeding"
+        and str(attrs["rainrate_units"]) == "mm_per_hour"
+        and str(attrs["longitude_units"]) == "degrees_east"
+        and str(attrs["coordinates_adjusted_to_conform_to_modern_grid"]) == "False"
+        and str(attrs["problems"]) == "none detected"
+        and np.allclose(processed["latitude"].values, [20.005, 20.015])
+        and np.allclose(processed["longitude"].values, [230.005, 230.015])
+        and rain.shape == (720, 2, 2)
+        and bool(np.isnan(rain[0, 0, 0]))
+        and bool(np.isnan(rain[1, 0, 0]))
+        and float(rain[2, 0, 0]) == 8.0
+        and outputs["time"].shape == (720,)
+        and str(outputs["problems"][0]) == "[]"
     )
-    time_values = np.asarray(result["time"].values).astype("datetime64[s]")
-    result = result.drop_vars("time")
-    return {
-        "ds_comb": result.compute(),
-        "time": time_values,
-        "problems": np.array([str(built["lst_problems"])], dtype=str),
-    }
 
 
-def cmbn_process_pick_even_gap(namespace):
-    built = getattr(__import__("builtins"), "__equivalence_case_inputs__", None)
-    if built is None:
-        raise RuntimeError("the declared case inputs are not installed")
-    result = namespace["process_for_rainyday"](
-        built["ds_comb"], built["v_lats_most_recent"], built["v_lons_most_recent"], built["lst_problems"]
+def _hand_cmbn_process_convert(outputs):
+    processed = outputs["processed"]
+    attrs = processed.attrs
+    rain = np.asarray(processed["rainrate"].values)
+    return bool(
+        str(attrs["time_step_min"]) == "0 days 00:05:00"
+        and str(attrs["time_step_original_min"]) == "0 days 00:05:00"
+        and str(attrs["standard_timestep"]) == "True"
+        and str(attrs["data_complete_ie_no_missing_timesteps"]) == "False"
+        and str(attrs["time_units"]) == "proceeding"
+        and str(attrs["rainrate_units"]) == "mm_per_hour"
+        and str(attrs["longitude_units"]) == "degrees_east"
+        and str(attrs["coordinates_adjusted_to_conform_to_modern_grid"]) == "True"
+        and str(attrs["problems"]) != "none detected"
+        and "gridcell_feature_represented_by_coordinate" not in attrs
+        and "data_source" not in attrs
+        and np.allclose(processed["latitude"].values, [21.0, 22.0])
+        and np.allclose(processed["longitude"].values, [231.0, 232.0])
+        and rain.shape == (288, 2, 2)
+        and np.allclose(rain[-1], [[12.0, 24.0], [36.0, 48.0]])
+        and bool(np.all(np.isnan(rain[:-1])))
+        and np.allclose(attrs["previous_latitude_values_on_grid_centers"], [20.005, 20.015])
+        and np.allclose(attrs["previous_longitude_values_on_grid_centers"], [230.01, 230.02])
+        and abs(
+            float(
+                attrs[
+                    "mean_latitude_shift_in_translation_to_modern_grid (most recent minus previous, so positive means the most recent grid was more north)"
+                ]
+            )
+            - 1.49
+        )
+        < 1e-9
+        and abs(
+            float(
+                attrs[
+                    "mean_longitude_shift_in_translation_to_modern_grid (most recent minus previous, so positive means the most recent grid was more east)"
+                ]
+            )
+            - 1.485
+        )
+        < 1e-9
+        and len(attrs["missing_timesteps_filled_with_NA_values"]) == 287
+        and outputs["time"].shape == (288,)
+        and outputs["time"][0] == np.datetime64("2019-12-31T00:00:00", "s")
     )
-    time_values = np.asarray(result["time"].values).astype("datetime64[s]")
-    result = result.drop_vars("time")
-    return {
-        "ds_comb": result.compute(),
-        "time": time_values,
-        "problems": np.array([str(built["lst_problems"])], dtype=str),
-    }
 
 
-def cmbn_process_pick_fifteen_minutes(namespace):
-    built = getattr(__import__("builtins"), "__equivalence_case_inputs__", None)
-    if built is None:
-        raise RuntimeError("the declared case inputs are not installed")
-    result = namespace["process_for_rainyday"](
-        built["ds_comb"], built["v_lats_most_recent"], built["v_lons_most_recent"], built["lst_problems"]
+def _hand_cmbn_process_nonstandard(outputs):
+    processed = outputs["processed"]
+    attrs = processed.attrs
+    rain = np.asarray(processed["rainrate"].values)
+    return bool(
+        str(attrs["time_step_min"]) == "0 days 00:07:00"
+        and str(attrs["time_step_original_min"]) == "0 days 00:07:00"
+        and str(attrs["standard_timestep"]) == "False"
+        and str(attrs["data_complete_ie_no_missing_timesteps"]) == "False"
+        and str(attrs["time_units"]) == "proceeding"
+        and str(attrs["rainrate_units"]) == "mm_per_hour"
+        and str(attrs["longitude_units"]) == "degrees_east"
+        and str(attrs["coordinates_adjusted_to_conform_to_modern_grid"]) == "False"
+        and str(attrs["problems"]) != "none detected"
+        and np.allclose(processed["latitude"].values, [20.0, 20.01])
+        and np.allclose(processed["longitude"].values, [230.005, 400.0])
+        and rain.shape == (206, 2, 2)
+        and np.allclose(rain[0], [[0.0, 1.0], [2.0, 3.0]])
+        and np.allclose(rain[5], [[20.0, 21.0], [22.0, 23.0]])
+        and bool(np.all(np.isnan(rain[6:])))
+        and len(attrs["missing_timesteps_filled_with_NA_values"]) == 200
+        and outputs["time"].shape == (206,)
     )
-    time_values = np.asarray(result["time"].values).astype("datetime64[s]")
-    result = result.drop_vars("time")
-    return {
-        "ds_comb": result.compute(),
-        "time": time_values,
-        "problems": np.array([str(built["lst_problems"])], dtype=str),
-    }
 
 
-def cmbn_process_pick_unrecognized(namespace):
-    built = getattr(__import__("builtins"), "__equivalence_case_inputs__", None)
-    if built is None:
-        raise RuntimeError("the declared case inputs are not installed")
-    result = namespace["process_for_rainyday"](
-        built["ds_comb"], built["v_lats_most_recent"], built["v_lons_most_recent"], built["lst_problems"]
+def _hand_cmbn_process_even_gap(outputs):
+    processed = outputs["processed"]
+    attrs = processed.attrs
+    rain = np.asarray(processed["rainrate"].values)
+    return bool(
+        str(attrs["time_step_min"]) == "0 days 00:02:00"
+        and str(attrs["time_step_original_min"]) == "0 days 00:04:00"
+        and str(attrs["standard_timestep"]) == "True"
+        and str(attrs["data_complete_ie_no_missing_timesteps"]) == "False"
+        and str(attrs["problems"]) == "none detected"
+        and np.allclose(processed["latitude"].values, [20.0, 20.01])
+        and np.allclose(processed["longitude"].values, [230.005, 230.015])
+        and rain.shape == (720, 2, 2)
+        and np.allclose(rain[0], [[0.0, 1.0], [2.0, 3.0]])
+        and np.allclose(rain[2], [[4.0, 5.0], [6.0, 7.0]])
+        and np.allclose(rain[6], [[8.0, 9.0], [10.0, 11.0]])
+        and np.allclose(rain[8], [[12.0, 13.0], [14.0, 15.0]])
+        and bool(np.all(np.isnan(rain[1])))
+        and len(attrs["missing_timesteps_filled_with_NA_values"]) == 716
+        and outputs["time"].shape == (720,)
     )
-    time_values = np.asarray(result["time"].values).astype("datetime64[s]")
-    result = result.drop_vars("time")
-    return {
-        "ds_comb": result.compute(),
-        "time": time_values,
-        "problems": np.array([str(built["lst_problems"])], dtype=str),
-    }
+
+
+def _hand_cmbn_process_fifteen_minutes(outputs):
+    processed = outputs["processed"]
+    attrs = processed.attrs
+    rain = np.asarray(processed["rainrate"].values)
+    return bool(
+        str(attrs["time_step_min"]) == "0 days 00:05:00"
+        and str(attrs["time_step_original_min"]) == "0 days 00:15:00"
+        and str(attrs["standard_timestep"]) == "True"
+        and str(attrs["data_complete_ie_no_missing_timesteps"]) == "False"
+        and str(attrs["problems"]) == "none detected"
+        and np.allclose(processed["latitude"].values, [20.0, 20.01])
+        and np.allclose(processed["longitude"].values, [230.005, 230.015])
+        and rain.shape == (288, 2, 2)
+        and np.allclose(rain[0], [[0.0, 1.0], [2.0, 3.0]])
+        and np.allclose(rain[3], [[4.0, 5.0], [6.0, 7.0]])
+        and np.allclose(rain[6], [[8.0, 9.0], [10.0, 11.0]])
+        and np.allclose(rain[9], [[12.0, 13.0], [14.0, 15.0]])
+        and bool(np.all(np.isnan(rain[1])))
+        and len(attrs["missing_timesteps_filled_with_NA_values"]) == 284
+        and outputs["time"].shape == (288,)
+    )
+
+
+def _hand_cmbn_process_unrecognized(outputs):
+    processed = outputs["processed"]
+    attrs = processed.attrs
+    rain = np.asarray(processed["rainrate"].values)
+    return bool(
+        str(attrs["time_step_min"]) == "0 days 00:02:00"
+        and str(attrs["time_step_original_min"]) == "0 days 00:02:00"
+        and str(attrs["standard_timestep"]) == "True"
+        and str(attrs["data_complete_ie_no_missing_timesteps"]) == "False"
+        and str(attrs["time_units"]) == "unstated"
+        and str(attrs["rainrate_units"]) == "unstated"
+        and str(attrs["longitude_units"]) == "unstated"
+        and str(attrs["problems"]) != "none detected"
+        and np.allclose(processed["latitude"].values, [20.005, 20.015])
+        and np.allclose(processed["longitude"].values, [230.005, 230.015])
+        and rain.shape == (720, 2, 2)
+        and np.allclose(rain[0], [[0.0, 1.0], [2.0, 3.0]])
+        and np.allclose(rain[1], [[4.0, 5.0], [6.0, 7.0]])
+        and bool(np.all(np.isnan(rain[2])))
+        and len(attrs["missing_timesteps_filled_with_NA_values"]) == 718
+        and outputs["time"].shape == (720,)
+    )
 
 
 test_cmbn_process_standard = equivalence(
@@ -1512,15 +1723,7 @@ test_cmbn_process_standard = equivalence(
     declaration=cmbn_process_prepare,
     new=red.new_side(CMBN_PROCESS_KEY),
     case="standard",
-    hand_worked={
-        "ds_comb": lambda value: (
-            value.attrs.get("time_step_min") == "0 days 00:02:00"
-            and value.attrs.get("gridcell_feature_represented_by_coordinate") == "upper_left"
-            and np.isnan(value["rainrate"].values[0, 0, 0])
-            and np.isnan(value["rainrate"].values[1, 0, 0])
-            and value.attrs.get("problems") == "none detected"
-        ),
-    },
+    hand_worked=_hand_cmbn_process_standard,
 )(cmbn_process_pick_standard)
 
 test_cmbn_process_convert = equivalence(
@@ -1528,15 +1731,7 @@ test_cmbn_process_convert = equivalence(
     declaration=cmbn_process_prepare,
     new=red.new_side(CMBN_PROCESS_KEY),
     case="convert",
-    hand_worked={
-        "ds_comb": lambda value: (
-            value.attrs.get("rainrate_units") == "mm_per_hour"
-            and value.attrs.get("longitude_units") == "degrees_east"
-            and value.attrs.get("standard_timestep") == "True"
-            and value.attrs.get("data_complete_ie_no_missing_timesteps") == "False"
-            and value.attrs.get("coordinates_adjusted_to_conform_to_modern_grid") == "True"
-        ),
-    },
+    hand_worked=_hand_cmbn_process_convert,
 )(cmbn_process_pick_convert)
 
 test_cmbn_process_nonstandard = equivalence(
@@ -1544,7 +1739,7 @@ test_cmbn_process_nonstandard = equivalence(
     declaration=cmbn_process_prepare,
     new=red.new_side(CMBN_PROCESS_KEY),
     case="nonstandard",
-    hand_worked={"ds_comb": lambda value: value["rainrate"].dims == ("time", "latitude", "longitude")},
+    hand_worked=_hand_cmbn_process_nonstandard,
 )(cmbn_process_pick_nonstandard)
 
 test_cmbn_process_even_gap = equivalence(
@@ -1552,13 +1747,7 @@ test_cmbn_process_even_gap = equivalence(
     declaration=cmbn_process_prepare,
     new=red.new_side(CMBN_PROCESS_KEY),
     case="even_gap",
-    hand_worked={
-        "ds_comb": lambda value: (
-            value.attrs.get("time_step_min") == "0 days 00:02:00"
-            and value.attrs.get("standard_timestep") == "True"
-            and value.attrs.get("data_complete_ie_no_missing_timesteps") == "False"
-        )
-    },
+    hand_worked=_hand_cmbn_process_even_gap,
 )(cmbn_process_pick_even_gap)
 
 test_cmbn_process_fifteen_minutes = equivalence(
@@ -1566,12 +1755,7 @@ test_cmbn_process_fifteen_minutes = equivalence(
     declaration=cmbn_process_prepare,
     new=red.new_side(CMBN_PROCESS_KEY),
     case="fifteen_minutes",
-    hand_worked={
-        "ds_comb": lambda value: (
-            value.attrs.get("time_step_min") == "0 days 00:05:00"
-            and value.attrs.get("data_complete_ie_no_missing_timesteps") == "False"
-        )
-    },
+    hand_worked=_hand_cmbn_process_fifteen_minutes,
 )(cmbn_process_pick_fifteen_minutes)
 
 test_cmbn_process_unrecognized = equivalence(
@@ -1579,12 +1763,7 @@ test_cmbn_process_unrecognized = equivalence(
     declaration=cmbn_process_prepare,
     new=red.new_side(CMBN_PROCESS_KEY),
     case="unrecognized",
-    hand_worked={
-        "ds_comb": lambda value: (
-            value.attrs.get("problems") != "none detected"
-            and value.attrs.get("gridcell_feature_represented_by_coordinate") == "upper_left"
-        )
-    },
+    hand_worked=_hand_cmbn_process_unrecognized,
 )(cmbn_process_pick_unrecognized)
 
 
@@ -1599,6 +1778,8 @@ EXPECTED = [
     rv.Expected(a2_apply_prepare, a2_apply_pick, "default", "today"),
     rv.Expected(a2_events_prepare, a2_events_pick, "default", "old"),
     rv.Expected(a2_events_prepare, a2_events_pick, "default", "today"),
+    rv.Expected(a2_events_prepare, a2_events_pick, "non_utc", "old"),
+    rv.Expected(a2_events_prepare, a2_events_pick, "non_utc", "today"),
     rv.Expected(a1_prepare, a1_pick_present, "present", "old"),
     rv.Expected(a1_prepare, a1_pick_present, "present", "today"),
     rv.Expected(a1_prepare, a1_pick_absent, "absent", "old"),
