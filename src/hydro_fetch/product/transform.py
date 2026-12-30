@@ -32,6 +32,10 @@ CORE_RULES = {
     "chain_complete": Disposition.UPDATE,
     "code_identity": Disposition.UPDATE,
     "config_identity": Disposition.UPDATE,
+    "value_versions": Disposition.UPDATE,
+    "source_files": Disposition.UPDATE,
+    "lost_days": Disposition.UPDATE,
+    "product_class": Disposition.UPDATE,
 }
 
 
@@ -73,6 +77,9 @@ def identity_map(
             )
             if not applies:
                 out[name] = Disposition.SUPERSEDE
+            elif not declared.carried or name in stated:
+                # A field the profile forbids carrying is never taken from a parent.
+                out[name] = Disposition.UPDATE
             else:
-                out[name] = Disposition.UPDATE if name in stated else Disposition.CARRY
+                out[name] = Disposition.CARRY
     return out

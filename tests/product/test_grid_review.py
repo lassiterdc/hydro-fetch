@@ -28,10 +28,24 @@ def test_a_dataset_without_a_quantity_is_refused_with_its_entry(tmp_path):
     path = tmp_path / "options.yaml"
     path.write_text(
         "decisions: {}\ndatasets:\n"
-        "  z: {state: supported, quantities: {}, classes: [grid], axes: [valid_time], arose: observed}\n",
+        "  z: {state: supported, quantities: {}, classes: [grid], axes: [valid_time], arose: observed,\n"
+        "      version: '1', first_day: '2024-01-01', grid: {crs: EPSG:4326, x: [0, 1], y: [0, 1], nx: 1, ny: 1}}\n"
+        "shared:\n"
+        "  value_version: '1'\n"
+        "  libraries:\n"
+        "    numpy: ['1']\n"
+        "    xarray: ['1']\n"
+        "    zarr: ['1']\n"
+        "    netcdf4: ['1']\n"
+        "    shapely: ['1']\n"
+        "    rioxarray: ['1']\n"
+        "    pandas: ['1']\n"
+        "    pint: ['1']\n"
+        "    geopandas: ['1']\n"
+        "units: {rate: mm/h, amount: mm, level: m}\n",
         encoding="utf-8",
     )
-    with pytest.raises(RegistryError, match="datasets.z"):
+    with pytest.raises(RegistryError, match="datasets.z.*quantities"):
         load_registry(path)
 
 

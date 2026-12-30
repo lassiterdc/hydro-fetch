@@ -1,4 +1,4 @@
-version: "1.1"
+version: "3.0"
 
 fields:
   conforms_to:
@@ -28,15 +28,41 @@ fields:
   code_identity:
     group: core
     determinism: deterministic
-    subsumption: exact
+    subsumption: not_compared
   config_identity:
     group: core
     determinism: deterministic
+    subsumption: not_compared
+  value_versions:
+    group: core
+    determinism: deterministic
     subsumption: exact
+  source_files:
+    group: core
+    determinism: deterministic
+    subsumption: contains
+  lost_days:
+    group: core
+    determinism: deterministic
+    subsumption: exact
+  product_class:
+    group: core
+    determinism: deterministic
+    subsumption: not_compared
   units:
     group: physical
     determinism: deterministic
     subsumption: exact
+  quantity_kind:
+    group: physical
+    determinism: deterministic
+    subsumption: exact
+    carried: false
+    values:
+      - rate
+      - amount
+      - level
+      - none
   timestep:
     group: physical
     determinism: deterministic
@@ -53,6 +79,14 @@ fields:
     group: physical
     determinism: deterministic
     subsumption: exact
+  time_stamp_position:
+    group: physical
+    determinism: deterministic
+    subsumption: exact
+    values:
+      - interval_start
+      - interval_end
+      - instantaneous
   feature_id:
     group: extension
     determinism: deterministic
@@ -130,10 +164,12 @@ classes:
     extension_fields: []
     physical:
       units: required
+      quantity_kind: required
       timestep: required
       timezone: required
       crs: required
       datum: not_applicable
+      time_stamp_position: required
   time_series:
     geometry: points
     axes:
@@ -144,10 +180,12 @@ classes:
       - feature_authority
     physical:
       units: required
+      quantity_kind: required
       timestep: required
       timezone: required
       crs: required
       datum: optional
+      time_stamp_position: required
 
 formats:
   netcdf:

@@ -95,6 +95,7 @@ def test_deliver_writes_the_swmm_directory_and_record(tmp_path):
     assert field(target, "timezone") == "+00:00"
     assert field(target, "units") == "m"
     assert field(target, "timestep") == "PT1H"
+    assert field(target, "time_stamp_position") == "instantaneous"
     assert field(target, "crs") == "EPSG:4326"
     assert field(target, "feature_id") == ["A"]
     back = swmm_series.read(target)
@@ -259,7 +260,13 @@ def test_a_product_shorter_than_the_run_is_refused_without_a_treatment_and_deliv
 
 
 def test_a_series_without_any_reading_is_refused(tmp_path):
-    source = products.source(tmp_path / "source.nc", {"water": [np.nan, np.nan, np.nan]})
+    # A product must hold a valid value in each variable, so one feature's series can be empty
+    # while another feature of the same product is valid.
+    source = products.source(
+        tmp_path / "source.nc",
+        features=("A", "B"),
+        rows={"water": [[1.0, np.nan], [2.0, np.nan], [3.0, np.nan]]},
+    )
     target = tmp_path / "out"
     with pytest.raises(DeliveryError) as caught:
         deliver(
@@ -270,7 +277,7 @@ def test_a_series_without_any_reading_is_refused(tmp_path):
             run_context=products.RUN,
         )
     message = str(caught.value)
-    assert "water" in message and "A" in message and "reading" in message
+    assert "water" in message and "B" in message and "reading" in message
     assert "2024-01-01T00:00:00Z" in message and "2024-01-01T02:00:00Z" in message
     assert not target.exists()
 
@@ -288,9 +295,17 @@ def test_a_stamp_off_the_time_step_is_refused(tmp_path):
     assert not target.exists()
 
 
-@pytest.mark.parametrize("timestep", ["P1M", "P1Y"])
-def test_a_timestep_without_a_fixed_length_is_refused(tmp_path, timestep):
-    source = products.source(tmp_path / "source.nc", timestep=timestep)
+@pytest.mark.parametrize(
+    ("timestep", "times"),
+    [
+        ("P1M", pd.date_range("2024-01-01", periods=3, freq="MS")),
+        ("P1Y", pd.date_range("2020-01-01", periods=3, freq="YS")),
+    ],
+)
+def test_a_timestep_without_a_fixed_length_is_refused(tmp_path, timestep, times):
+    source = products.source(
+        tmp_path / "source.nc", times=times, timestep=timestep, time_stamp_position="interval_start"
+    )
     target = tmp_path / "out"
     with pytest.raises(DeliveryError, match="timestep"):
         deliver(source, "swmm_time_series", target, settings(), run_context=products.RUN)

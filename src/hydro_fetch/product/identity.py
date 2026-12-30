@@ -24,7 +24,7 @@ from shapely.ops import unary_union
 
 from hydro_fetch.markers import promotable
 from hydro_fetch.product.canonical import canonical_bytes, canonical_json
-from hydro_fetch.product.container import FIELD_PREFIX, open_artifact
+from hydro_fetch.product.container import FIELD_PREFIX, RESULT_MARK, open_artifact
 from hydro_fetch.product.profile import Profile, extent_contains, load_profile
 
 __all__ = [
@@ -99,7 +99,11 @@ class SourceEntry:
 
 @dataclass(frozen=True)
 class MethodStep:
-    """One methodological choice: the option, its settings, its inputs by role and what it produces."""
+    """One methodological choice: the option, its settings, its inputs by role and what it produces.
+
+    `uses` maps a variable the step makes to the input variable it reads in each role. It is not
+    recorded and is no part of the step's key, so no identity changes.
+    """
 
     decision: str
     option: str
@@ -107,11 +111,20 @@ class MethodStep:
     inputs: Mapping[str, tuple[str, ...]] = field(default_factory=dict)
     produces: tuple[str, ...] = ()
     final: Final | None = None
+    uses: Mapping[str, Mapping[str, str]] = field(default_factory=dict)
 
     def __post_init__(self) -> None:
         object.__setattr__(self, "settings", _plain(dict(self.settings)))
         object.__setattr__(self, "inputs", {role: _names(keys) for role, keys in self.inputs.items()})
         object.__setattr__(self, "produces", _names(self.produces))
+        object.__setattr__(
+            self,
+            "uses",
+            {
+                str(name): {str(role): str(source) for role, source in roles.items()}
+                for name, roles in self.uses.items()
+            },
+        )
 
     def content(self) -> dict[str, Any]:
         """Return the keyed content of the entry: `produces` and the final mark are not part of it."""
@@ -620,8 +633,13 @@ def history(
 
 
 def reconstruct_identity(path: str | Path, *, profile: Profile | None = None) -> Identity:
-    """Return the identity stored in the artifact at `path`, reading nothing else."""
+    """Return the identity stored in the artifact at `path`, reading nothing else.
+
+    A result has no identity and is refused for the same reason a result is refused as an input.
+    """
     with open_artifact(path, profile=profile) as data:
+        if RESULT_MARK in data.variables:
+            raise IdentityError(f"{path}: it is a result, which has no identity")
         try:
             source_list, step_list = (data[FIELD_PREFIX + name].values.item() for name in (SOURCE_LIST, STEP_LIST))
         except KeyError as exc:

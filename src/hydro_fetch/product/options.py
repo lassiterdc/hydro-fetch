@@ -9,30 +9,55 @@ from __future__ import annotations
 import math
 import warnings
 from collections.abc import Callable, Mapping, Sequence
-from dataclasses import dataclass
+from dataclasses import dataclass, field
+from datetime import UTC, date, datetime, timedelta
 from functools import cache
-from importlib import import_module
+from importlib import import_module, metadata
 from numbers import Integral, Real
 from pathlib import Path
 from types import MappingProxyType
 from typing import Any
 
 import yaml
+from shapely.geometry import shape as geojson_shape
 
+from hydro_fetch.failures import ConfigurationError
 from hydro_fetch.markers import promotable
+from hydro_fetch.product.grid import Grid
 from hydro_fetch.product.identity import MethodStep
 from hydro_fetch.product.profile import IMPORT_PATH_PATTERN, RELATIONS
 
 __all__ = [
+    "CLOSING_FILES",
+    "DATUM_NONE",
+    "GIVES",
+    "GIVES_PRODUCT",
+    "GIVES_RESULT",
+    "KINDS",
+    "LIBRARIES",
+    "ROLE_COUNTS",
+    "TIMES",
+    "VERTICAL_DATUM",
+    "WHOLE_PERIODS",
     "Dataset",
     "Decision",
+    "Kind",
+    "KindRow",
     "KnownIssueWarning",
+    "Margin",
     "Option",
     "OptionRefused",
     "Quantity",
     "Registry",
     "RegistryError",
+    "ResultGrid",
     "Setting",
+    "Shared",
+    "ValueVersionWarning",
+    "check_products",
+    "current_value_versions",
+    "days_read",
+    "follow_kind",
     "implementation",
     "known_issue_report",
     "load_registry",
@@ -55,6 +80,23 @@ DEPENDENCE_ARMS = ("temporal", "spatial")
 KINDS = ("rate", "amount", "level")
 TIMES = ("instant", "period")
 CLOSING_FILES = ("same_day", "next_day")
+WHOLE_PERIODS = ("P1M", "P1Y")
+RESULT_GRID = ("none", "unknown")
+GRID_KEYS = ("crs", "x", "y", "nx", "ny")
+GIVES = ("product", "result")
+GIVES_PRODUCT = "product"
+GIVES_RESULT = "result"
+# How many products a role of a result option takes.
+ROLE_COUNTS = ("one", "at_most_one", "one_or_more", "any_number")
+VERTICAL_DATUM = ("accepted", "refused")
+# The value of a role's `accepts` that is matched against no kind, and the datum `none`.
+ANY_ROLE = "any"
+DATUM_NONE = "none"
+# The numerical libraries whose versions the shared value version holds for.
+LIBRARIES = ("numpy", "xarray", "zarr", "netcdf4", "shapely", "rioxarray", "pandas", "pint", "geopandas")
+# The role entry that applies to the single input of a step that names no role itself.
+INPUT_ROLE = "input"
+SOURCE_ROLE = "source"
 
 
 class RegistryError(ValueError):
@@ -74,8 +116,13 @@ class KnownIssueWarning(UserWarning):
     """The selected option has a known issue."""
 
 
+class ValueVersionWarning(UserWarning):
+    """A running numerical library version is not held by the shared value version."""
+
+
 # Show the warning on every resolve, not once per call site; a caller's own filters still win.
 warnings.simplefilter("always", KnownIssueWarning, append=True)
+warnings.simplefilter("always", ValueVersionWarning, append=True)
 
 
 @dataclass(frozen=True)
@@ -96,8 +143,63 @@ class Setting:
 
 
 @dataclass(frozen=True)
+class Kind:
+    """The kind of a quantity, whether its values are at an instant or over a period, and whether
+    they carry a vertical datum."""
+
+    kind: str
+    time: str
+    datum: bool = False
+
+
+@dataclass(frozen=True)
+class Margin:
+    """How much an option reads around a result for one input role.
+
+    `cells` is a whole number or the name of an integer setting of the option. Exactly one of the
+    two numbers of days and `whole_period` is stated; each may be the name of a setting.
+    """
+
+    cells: int | str
+    days_before: int | str | None = None
+    days_after: int | str | None = None
+    whole_period: str | None = None
+
+
+@dataclass(frozen=True)
+class ResultGrid:
+    """The grid an option's result keeps.
+
+    `kind` is ``input`` (the grid of the input in `role`), ``grid`` (the grid written out),
+    ``none`` (a result on no grid) or ``unknown`` (not known before retrieval).
+    """
+
+    kind: str
+    role: str | None = None
+    grid: Grid | None = None
+
+
+@dataclass(frozen=True)
+class KindRow:
+    """One combination of input facts an option accepts, and the facts it gives for them.
+
+    A row of an option for a product gives a kind, and every role states one. A row of an option
+    for a result gives none, and a role may state `any`, held here as None.
+    """
+
+    accepts: Mapping[str, Kind | None]
+    gives: Kind | None = None
+
+
+@dataclass(frozen=True)
 class Option:
-    """One option of a decision; only a supported option can be selected."""
+    """One option of a decision; only a supported option can be selected.
+
+    A supported option states whether it gives a `product` or a `result` and the value version of
+    its values. A product option states its margins, result grid and kinds, and the input role its
+    level takes its datum from when a row gives a level. A result option states its roles, its
+    rows of kinds and whether a vertical datum is accepted.
+    """
 
     state: str
     implementation: str | None
@@ -105,6 +207,14 @@ class Option:
     settings: Mapping[str, Setting]
     known_issues: tuple[str, ...]
     note: str | None = None
+    gives: str | None = None
+    value_version: str | None = None
+    margins: Mapping[str, Margin] = field(default_factory=lambda: MappingProxyType({}))
+    result_grid: ResultGrid | None = None
+    kinds: tuple[KindRow, ...] = ()
+    roles: Mapping[str, str] = field(default_factory=lambda: MappingProxyType({}))
+    vertical_datum: str | None = None
+    datum_from: str | None = None
 
 
 @dataclass(frozen=True)
@@ -120,7 +230,11 @@ class Decision:
 
 @dataclass(frozen=True)
 class Quantity:
-    """The facts of one quantity; a dataset that is not supported may leave them out."""
+    """The facts of one quantity; a dataset that is not supported may leave them out.
+
+    `closing_file` is stated only for a quantity over a period: the source file that holds the last
+    period of a UTC day.
+    """
 
     kind: str | None = None
     time: str | None = None
@@ -129,7 +243,12 @@ class Quantity:
 
 @dataclass(frozen=True)
 class Dataset:
-    """One dataset: its quantities and their facts, its shape, how its data arose and its state."""
+    """One dataset: the quantities it can supply, its shape, how its data arose and its state.
+
+    A supported dataset states its archive `version`, its `first_day`, its `grid` (None for a
+    dataset of stations) and its `full_domain`, which the loader makes from the grid when the
+    dataset states one. Its `quantities` maps each quantity to its facts.
+    """
 
     state: str
     quantities: Mapping[str, Quantity]
@@ -138,14 +257,31 @@ class Dataset:
     arose: str
     library: str | None = None
     note: str | None = None
+    version: str | None = None
+    first_day: date | None = None
+    grid: Grid | None = None
+    full_domain: Mapping[str, Any] | None = None
+
+
+@dataclass(frozen=True)
+class Shared:
+    """The value version of the code all products share and the versions it holds for.
+
+    `libraries` maps each numerical library to the versions that hold the label.
+    """
+
+    value_version: str
+    libraries: Mapping[str, tuple[str, ...]]
 
 
 @dataclass(frozen=True)
 class Registry:
-    """The validated registry of decisions and datasets."""
+    """The validated registry of decisions, datasets, shared value versions and units."""
 
     decisions: Mapping[str, Decision]
     datasets: Mapping[str, Dataset]
+    shared: Shared
+    units: Mapping[str, str]
 
 
 # Loading.
@@ -182,6 +318,20 @@ def _texts(value: Any, label: str, entry: str) -> tuple[str, ...]:
     if not isinstance(value, list) or not value:
         raise RegistryError(f"{entry}: {label} must be a non-empty list")
     return tuple(_text(item, label, entry) for item in value)
+
+
+def _day(value: Any, label: str, entry: str) -> date:
+    """Return a date from an unquoted date or a quoted ISO date text."""
+    if isinstance(value, datetime):
+        raise RegistryError(f"{entry}: {label} {value!r} is not a date")
+    if isinstance(value, date):
+        return value
+    if isinstance(value, str):
+        try:
+            return date.fromisoformat(value)
+        except ValueError as exc:
+            raise RegistryError(f"{entry}: {label} {value!r} is not a date") from exc
+    raise RegistryError(f"{entry}: {label} {value!r} is not a date")
 
 
 def _convert(value: Any, type_name: str) -> Any:
@@ -241,6 +391,158 @@ def _parse_setting(raw: Any, entry: str) -> Setting:
     return Setting(type=type_name, contested=True, bounds=converted, relation=relation)
 
 
+def _parse_quantity(raw: Any, supported: bool, entry: str) -> Quantity:
+    names = {"kind": KINDS, "time": TIMES, "closing_file": CLOSING_FILES}
+    body = _mapping({} if raw is None and not supported else raw, entry)
+    _keys(body, ("kind", "time") if supported else (), tuple(names), entry)
+    facts = Quantity(**{name: _member(value, names[name], name, entry) for name, value in body.items()})
+    if facts.kind == "amount" and facts.time == "instant":
+        raise RegistryError(f"{entry}: an amount falls in a period and cannot be at an instant")
+    if facts.time == "instant" and facts.closing_file:
+        raise RegistryError(f"{entry}: closing_file is stated only for a quantity over a period")
+    if supported and facts.time == "period" and not facts.closing_file:
+        raise RegistryError(f"{entry}: missing closing_file")
+    return facts
+
+
+def _parse_kind_fact(raw: Any, entry: str) -> Kind:
+    body = _mapping(raw, entry)
+    _keys(body, ("kind", "time"), (), entry)
+    facts = _parse_quantity(body, False, entry)
+    return Kind(facts.kind, facts.time)
+
+
+def _parse_kinds(raw: Any, roles: set[str], entry: str) -> tuple[KindRow, ...]:
+    if not isinstance(raw, list) or not raw:
+        raise RegistryError(f"{entry}: kinds must be a non-empty list of rows")
+    rows: list[KindRow] = []
+    seen: dict[tuple[tuple[str, str, str], ...], int] = {}
+    for position, item in enumerate(raw):
+        row_entry = f"{entry}.kinds[{position}]"
+        body = _mapping(item, row_entry)
+        _keys(body, ("accepts", "gives"), (), row_entry)
+        accepts_raw = _mapping(body["accepts"], f"{row_entry}.accepts")
+        if set(accepts_raw) != roles:
+            raise RegistryError(f"{row_entry}: accepts must name the roles margins lists: {sorted(roles)}")
+        accepts = {role: _parse_kind_fact(value, f"{row_entry}.accepts.{role}") for role, value in accepts_raw.items()}
+        gives = _parse_kind_fact(body["gives"], f"{row_entry}.gives")
+        signature = tuple(sorted((role, fact.kind, fact.time) for role, fact in accepts.items()))
+        if signature in seen:
+            raise RegistryError(f"{row_entry}: accepts the same facts as row {seen[signature]}")
+        seen[signature] = position
+        rows.append(KindRow(MappingProxyType(accepts), gives))
+    return tuple(rows)
+
+
+def _parse_roles(raw: Any, entry: str) -> Mapping[str, str]:
+    body = _mapping(raw, f"{entry}.roles")
+    if not body:
+        raise RegistryError(f"{entry}.roles: must give at least one role")
+    return MappingProxyType(
+        {
+            role: _member(value, ROLE_COUNTS, "number of products", f"{entry}.roles.{role}")
+            for role, value in body.items()
+        }
+    )
+
+
+def _parse_result_kinds(raw: Any, roles: set[str], entry: str) -> tuple[KindRow, ...]:
+    if not isinstance(raw, list) or not raw:
+        raise RegistryError(f"{entry}: kinds must be a non-empty list of rows")
+    rows: list[KindRow] = []
+    seen: dict[tuple[tuple[str, tuple[str, ...]], ...], int] = {}
+    for position, item in enumerate(raw):
+        row_entry = f"{entry}.kinds[{position}]"
+        body = _mapping(item, row_entry)
+        _keys(body, ("accepts",), (), row_entry)
+        accepts_raw = _mapping(body["accepts"], f"{row_entry}.accepts")
+        if set(accepts_raw) != roles:
+            raise RegistryError(f"{row_entry}: accepts must name the roles roles lists: {sorted(roles)}")
+        accepts: dict[str, Kind | None] = {}
+        for role, value in accepts_raw.items():
+            if value == ANY_ROLE:
+                accepts[role] = None
+            else:
+                accepts[role] = _parse_kind_fact(value, f"{row_entry}.accepts.{role}")
+        signature = tuple(
+            sorted((role, ("any",) if fact is None else (fact.kind, fact.time)) for role, fact in accepts.items())
+        )
+        if signature in seen:
+            raise RegistryError(f"{row_entry}: accepts the same facts as row {seen[signature]}")
+        seen[signature] = position
+        rows.append(KindRow(MappingProxyType(accepts)))
+    return tuple(rows)
+
+
+def _parse_margin_number(value: Any, settings: Mapping[str, Setting], label: str, entry: str) -> int | str:
+    if isinstance(value, bool):
+        raise RegistryError(f"{entry}.{label}: {value!r} is not a whole number of zero or more")
+    if isinstance(value, Integral):
+        if value < 0:
+            raise RegistryError(f"{entry}.{label}: {value!r} is negative")
+        return int(value)
+    if isinstance(value, str):
+        setting = settings.get(value)
+        if setting is None:
+            raise RegistryError(f"{entry}.{label}: {value!r} names no declared setting")
+        if setting.type != "int":
+            raise RegistryError(f"{entry}.{label}: setting {value!r} is not an integer setting")
+        if not setting.contested and isinstance(setting.default, Real) and setting.default < 0:
+            raise RegistryError(f"{entry}.{label}: setting {value!r} has a negative default")
+        return value
+    raise RegistryError(f"{entry}.{label}: {value!r} is not a whole number of zero or more")
+
+
+def _parse_whole_period(value: Any, settings: Mapping[str, Setting], entry: str) -> str:
+    if not isinstance(value, str) or not value:
+        raise RegistryError(f"{entry}.whole_period: {value!r} is not a whole period")
+    if value in WHOLE_PERIODS:
+        return value
+    setting = settings.get(value)
+    if setting is None:
+        raise RegistryError(f"{entry}.whole_period: {value!r} names no declared setting")
+    if setting.type != "str":
+        raise RegistryError(f"{entry}.whole_period: setting {value!r} is not a text setting")
+    return value
+
+
+def _parse_margin(raw: Any, settings: Mapping[str, Setting], entry: str) -> Margin:
+    body = _mapping(raw, entry)
+    if "whole_period" in body:
+        _keys(body, ("cells", "whole_period"), (), entry)
+        cells = _parse_margin_number(body["cells"], settings, "cells", entry)
+        period = _parse_whole_period(body["whole_period"], settings, entry)
+        return Margin(cells=cells, whole_period=period)
+    _keys(body, ("cells", "days_before", "days_after"), (), entry)
+    cells = _parse_margin_number(body["cells"], settings, "cells", entry)
+    before = _parse_margin_number(body["days_before"], settings, "days_before", entry)
+    after = _parse_margin_number(body["days_after"], settings, "days_after", entry)
+    return Margin(cells=cells, days_before=before, days_after=after)
+
+
+def _parse_margins(raw: Any, settings: Mapping[str, Setting], entry: str) -> Mapping[str, Margin]:
+    body = _mapping(raw, entry)
+    if not body:
+        raise RegistryError(f"{entry}: must give a margin for at least one role")
+    return MappingProxyType({role: _parse_margin(value, settings, f"{entry}.{role}") for role, value in body.items()})
+
+
+def _parse_result_grid(raw: Any, roles: set[str], entry: str) -> ResultGrid:
+    if isinstance(raw, str):
+        if raw in RESULT_GRID:
+            return ResultGrid(raw)
+        raise RegistryError(f"{entry}: unknown result grid {raw!r}; expected input, grid, none or unknown")
+    body = _mapping(raw, entry)
+    if set(body) == {"input"}:
+        role = _text(body["input"], "role", entry)
+        if role not in roles:
+            raise RegistryError(f"{entry}: role {role!r} is not a role that margins lists")
+        return ResultGrid("input", role=role)
+    if set(body) == {"grid"}:
+        return ResultGrid("grid", grid=_parse_grid(body["grid"], f"{entry}.grid"))
+    raise RegistryError(f"{entry}: result grid must be {{input: role}}, {{grid: ...}}, none or unknown")
+
+
 def _parse_option(raw: Any, entry: str) -> Option:
     body = _mapping(raw, entry)
     state = _member(body.get("state"), STATES, "state", entry)
@@ -255,24 +557,117 @@ def _parse_option(raw: Any, entry: str) -> Option:
             known_issues=(),
             note=_text(body[note], note, entry) if note else None,
         )
-    _keys(body, ("state", "implementation", "window_dependence"), ("settings", "known_issues"), entry)
+    if "gives" not in body:
+        raise RegistryError(f"{entry}: missing gives")
+    gives = _member(body["gives"], GIVES, "gives", entry)
+    if gives == GIVES_RESULT:
+        return _parse_result_option(body, entry, state, gives)
+    return _parse_product_option(body, entry, state, gives)
+
+
+def _parse_settings(body: Mapping[str, Any], entry: str) -> Mapping[str, Setting]:
+    return MappingProxyType(
+        {
+            name: _parse_setting(value, f"{entry}.settings.{name}")
+            for name, value in _mapping(body.get("settings", {}), f"{entry}.settings").items()
+        }
+    )
+
+
+def _parse_product_option(body: Mapping[str, Any], entry: str, state: str, gives: str) -> Option:
+    _keys(
+        body,
+        (
+            "state",
+            "gives",
+            "implementation",
+            "value_version",
+            "window_dependence",
+            "margins",
+            "result_grid",
+            "kinds",
+        ),
+        ("settings", "known_issues", "datum_from"),
+        entry,
+    )
     path = _text(body["implementation"], "implementation", entry)
     if not IMPORT_PATH_PATTERN.match(path):
         raise RegistryError(f"{entry}: implementation {path!r} is not module:attribute")
+    value_version = _text(body["value_version"], "value_version", entry)
     dependence = _mapping(body["window_dependence"], f"{entry}.window_dependence")
     _keys(dependence, DEPENDENCE_ARMS, (), f"{entry}.window_dependence")
     for arm, value in dependence.items():
         _member(value, DEPENDENCE, f"{arm} dependence", f"{entry}.window_dependence")
-    settings = _mapping(body.get("settings", {}), f"{entry}.settings")
+    settings = _parse_settings(body, entry)
+    margins = _parse_margins(body["margins"], settings, f"{entry}.margins")
+    roles = set(margins)
+    result_grid = _parse_result_grid(body["result_grid"], roles, f"{entry}.result_grid")
+    kinds = _parse_kinds(body["kinds"], roles, entry)
+    datum_from = _parse_datum_from(body, entry, roles, kinds)
     issues = body.get("known_issues", [])
     return Option(
         state=state,
         implementation=path,
         window_dependence=MappingProxyType(dict(dependence)),
-        settings=MappingProxyType(
-            {name: _parse_setting(value, f"{entry}.settings.{name}") for name, value in settings.items()}
-        ),
+        settings=settings,
         known_issues=_texts(issues, "known_issues", entry) if issues != [] else (),
+        gives=gives,
+        value_version=value_version,
+        margins=margins,
+        result_grid=result_grid,
+        kinds=kinds,
+        datum_from=datum_from,
+    )
+
+
+def _parse_datum_from(body: Mapping[str, Any], entry: str, roles: set[str], kinds: Sequence[KindRow]) -> str | None:
+    gives_level = any(row.gives is not None and row.gives.kind == "level" for row in kinds)
+    if not gives_level:
+        if "datum_from" in body:
+            raise RegistryError(f"{entry}: datum_from is stated on an option that gives no level")
+        return None
+    if "datum_from" not in body:
+        raise RegistryError(f"{entry}: missing datum_from")
+    datum_from = _text(body["datum_from"], "datum_from", entry)
+    if datum_from != DATUM_NONE and datum_from not in roles:
+        raise RegistryError(f"{entry}.datum_from: {datum_from!r} is not a role the option takes")
+    return datum_from
+
+
+def _parse_result_option(body: Mapping[str, Any], entry: str, state: str, gives: str) -> Option:
+    _keys(
+        body,
+        ("state", "gives", "implementation", "value_version", "roles", "kinds"),
+        ("settings", "known_issues", "vertical_datum"),
+        entry,
+    )
+    path = _text(body["implementation"], "implementation", entry)
+    if not IMPORT_PATH_PATTERN.match(path):
+        raise RegistryError(f"{entry}: implementation {path!r} is not module:attribute")
+    value_version = _text(body["value_version"], "value_version", entry)
+    roles = _parse_roles(body["roles"], entry)
+    kinds = _parse_result_kinds(body["kinds"], set(roles), entry)
+    checked = {role for role in roles if not all(row.accepts[role] is None for row in kinds)}
+    if "vertical_datum" in body:
+        if not checked:
+            raise RegistryError(f"{entry}: vertical_datum is refused when every role states any")
+        vertical_datum = _member(body["vertical_datum"], VERTICAL_DATUM, "vertical_datum", entry)
+    elif checked:
+        raise RegistryError(f"{entry}: missing vertical_datum")
+    else:
+        vertical_datum = None
+    issues = body.get("known_issues", [])
+    return Option(
+        state=state,
+        implementation=path,
+        window_dependence=MappingProxyType({}),
+        settings=_parse_settings(body, entry),
+        known_issues=_texts(issues, "known_issues", entry) if issues != [] else (),
+        gives=gives,
+        value_version=value_version,
+        kinds=kinds,
+        roles=roles,
+        vertical_datum=vertical_datum,
     )
 
 
@@ -302,34 +697,77 @@ def _parse_decision(raw: Any, entry: str) -> Decision:
     )
 
 
-def _parse_quantity(raw: Any, supported: bool, entry: str) -> Quantity:
-    names = {"kind": KINDS, "time": TIMES, "closing_file": CLOSING_FILES}
-    body = _mapping({} if raw is None and not supported else raw, entry)
-    _keys(body, ("kind", "time") if supported else (), tuple(names), entry)
-    facts = Quantity(**{name: _member(value, names[name], name, entry) for name, value in body.items()})
-    if facts.kind == "amount" and facts.time == "instant":
-        raise RegistryError(f"{entry}: an amount falls in a period and cannot be at an instant")
-    if facts.time == "instant" and facts.closing_file:
-        raise RegistryError(f"{entry}: closing_file is stated only for a quantity over a period")
-    if supported and facts.time == "period" and not facts.closing_file:
-        raise RegistryError(f"{entry}: missing closing_file")
-    return facts
+def _parse_grid(raw: Any, entry: str) -> Grid:
+    if not isinstance(raw, Mapping):
+        raise RegistryError(f"{entry}: expected a mapping with the keys crs, x, y, nx and ny")
+    missing = [key for key in GRID_KEYS if key not in raw]
+    if missing:
+        raise RegistryError(f"{entry}: missing {', '.join(missing)}")
+    extra = sorted(key for key in raw if key not in GRID_KEYS)
+    if extra:
+        raise RegistryError(f"{entry}: unknown key(s) {', '.join(extra)}")
+    try:
+        return Grid(raw["crs"], raw["x"], raw["y"], raw["nx"], raw["ny"])
+    except ConfigurationError as exc:
+        raise RegistryError(f"{entry}: {exc}") from exc
+
+
+def _parse_dataset_grid(raw: Any, entry: str) -> Grid | None:
+    if isinstance(raw, str):
+        if raw == "none":
+            return None
+        raise RegistryError(f"{entry}: unknown grid {raw!r}; give a grid or none")
+    return _parse_grid(raw, entry)
+
+
+def _parse_area(raw: Any, entry: str) -> Mapping[str, Any]:
+    body = _mapping(raw, entry)
+    _keys(body, ("crs", "geometry"), (), entry)
+    crs = _text(body["crs"], "crs", entry)
+    geometry = body["geometry"]
+    if not isinstance(geometry, Mapping):
+        raise RegistryError(f"{entry}: geometry must be a GeoJSON mapping")
+    try:
+        geojson_shape(dict(geometry))
+    except Exception as exc:  # shapely raises several error types for malformed geometry
+        raise RegistryError(f"{entry}: geometry cannot be read: {exc}") from exc
+    return {"crs": crs, "geometry": dict(geometry)}
 
 
 def _parse_dataset(raw: Any, entry: str) -> Dataset:
     body = _mapping(raw, entry)
     state = _member(body.get("state"), STATES, "state", entry)
     note = STATE_NOTES.get(state)
+    supported = state == SUPPORTED
+    facts = ("version", "first_day", "grid")
     required = ("state", "quantities", "classes", "axes", "arose", *((note,) if note else ()))
-    _keys(body, required, ("library",), entry)
-    quantities = _mapping(body["quantities"], f"{entry}.quantities")
+    if supported:
+        _keys(body, (*required, *facts), ("library", "full_domain"), entry)
+    else:
+        _keys(body, required, ("library", *facts, "full_domain"), entry)
+    quantities = body["quantities"]
+    if not supported and isinstance(quantities, list):
+        quantities = dict.fromkeys(_texts(quantities, "quantities", entry))  # names with no facts
+    quantities = _mapping(quantities, f"{entry}.quantities")
     if not quantities:
         raise RegistryError(f"{entry}: quantities must not be empty")
+    version = _text(body["version"], "version", entry) if "version" in body else None
+    first_day = _day(body["first_day"], "first_day", entry) if "first_day" in body else None
+    grid = _parse_dataset_grid(body["grid"], f"{entry}.grid") if "grid" in body else None
+    if supported and grid is None and "full_domain" not in body:
+        raise RegistryError(f"{entry}: a dataset without a grid must state full_domain")
+    if supported and grid is not None and "full_domain" in body:
+        raise RegistryError(f"{entry}: a dataset with a grid must not state full_domain")
+    domain: Mapping[str, Any] | None = None
+    if "full_domain" in body:
+        domain = _parse_area(body["full_domain"], f"{entry}.full_domain")
+    elif grid is not None:
+        domain = grid.area()
     return Dataset(
         state=state,
         quantities=MappingProxyType(
             {
-                name: _parse_quantity(value, state == SUPPORTED, f"{entry}.quantities.{name}")
+                name: _parse_quantity(value, supported, f"{entry}.quantities.{name}")
                 for name, value in quantities.items()
             }
         ),
@@ -338,7 +776,32 @@ def _parse_dataset(raw: Any, entry: str) -> Dataset:
         arose=_text(body["arose"], "arose", entry),
         library=_text(body["library"], "library", entry) if "library" in body else None,
         note=_text(body[note], note, entry) if note else None,
+        version=version,
+        first_day=first_day,
+        grid=grid,
+        full_domain=domain,
     )
+
+
+def _parse_shared(raw: Any, entry: str) -> Shared:
+    body = _mapping(raw, entry)
+    _keys(body, ("value_version", "libraries"), (), entry)
+    value_version = _text(body["value_version"], "value_version", entry)
+    libraries_raw = _mapping(body["libraries"], f"{entry}.libraries")
+    missing = [name for name in LIBRARIES if name not in libraries_raw]
+    if missing:
+        raise RegistryError(f"{entry}.libraries: missing {', '.join(missing)}")
+    extra = sorted(name for name in libraries_raw if name not in LIBRARIES)
+    if extra:
+        raise RegistryError(f"{entry}.libraries: unknown library(ies) {', '.join(extra)}")
+    libraries = {name: _texts(libraries_raw[name], name, f"{entry}.libraries") for name in LIBRARIES}
+    return Shared(value_version, MappingProxyType(libraries))
+
+
+def _parse_units(raw: Any, entry: str) -> Mapping[str, str]:
+    body = _mapping(raw, entry)
+    _keys(body, KINDS, (), entry)
+    return MappingProxyType({kind: _text(body[kind], kind, entry) for kind in KINDS})
 
 
 @cache
@@ -349,7 +812,7 @@ def _load_cached(path_text: str) -> Registry:
     except (OSError, UnicodeDecodeError, yaml.YAMLError) as exc:
         raise RegistryError(f"registry {path}: cannot read: {exc}") from exc
     body = _mapping(raw, "registry")
-    _keys(body, ("decisions", "datasets"), (), "registry")
+    _keys(body, ("decisions", "datasets", "shared", "units"), (), "registry")
     return Registry(
         decisions=MappingProxyType(
             {
@@ -363,6 +826,8 @@ def _load_cached(path_text: str) -> Registry:
                 for name, value in _mapping(body["datasets"], "datasets").items()
             }
         ),
+        shared=_parse_shared(body["shared"], "registry.shared"),
+        units=_parse_units(body["units"], "registry.units"),
     )
 
 
@@ -412,6 +877,32 @@ def _resolve_settings(decision: str, declared: Mapping[str, Setting], received: 
     return out
 
 
+def _margin_setting_names(option: Option) -> set[str]:
+    """Return the names of the settings that a margin of `option` names."""
+    names: set[str] = set()
+    for margin in option.margins.values():
+        for value in (margin.cells, margin.days_before, margin.days_after):
+            if isinstance(value, str):
+                names.add(value)
+        if isinstance(margin.whole_period, str) and margin.whole_period not in WHOLE_PERIODS:
+            names.add(margin.whole_period)
+    return names
+
+
+def _refuse_negative_margins(decision: str, name: str, option: Option, settings: Mapping[str, Any]) -> None:
+    for setting in sorted(_margin_setting_names(option)):
+        declared = option.settings.get(setting)
+        value = settings.get(setting)
+        if declared is None or declared.type not in ("int", "float") or isinstance(value, bool):
+            continue
+        if isinstance(value, Real) and value < 0:
+            raise OptionRefused(
+                decision,
+                value,
+                f"option {name!r}: setting {setting!r} named by a margin is negative",
+            )
+
+
 @promotable("shared.option_resolver")
 def resolve(
     decision: str,
@@ -425,7 +916,9 @@ def resolve(
     The step names no inputs and no produced variables; the code that runs it adds them.
     """
     name, option = _supported_option(registry or load_registry(), decision, selection)
-    step = MethodStep(decision, name, _resolve_settings(decision, option.settings, settings))
+    resolved = _resolve_settings(decision, option.settings, settings)
+    _refuse_negative_margins(decision, name, option, resolved)
+    step = MethodStep(decision, name, resolved)
     for issue in option.known_issues:
         warnings.warn(f"{decision}={name}: {issue}", KnownIssueWarning, stacklevel=2)
     return step
@@ -439,6 +932,346 @@ def implementation(step: MethodStep, *, registry: Registry | None = None) -> Cal
         return getattr(import_module(module), attribute)
     except (ImportError, AttributeError) as exc:
         raise RegistryError(f"{step.decision}={step.option}: cannot import {option.implementation}: {exc}") from exc
+
+
+def _as_kind(value: Any, decision: str, received: Any) -> Kind:
+    if isinstance(value, Kind):
+        return value
+    if isinstance(value, Quantity):
+        value = {"kind": value.kind, "time": value.time}
+    if (
+        isinstance(value, Mapping)
+        and "kind" in value
+        and "time" in value
+        and value["kind"] in KINDS
+        and value["time"] in TIMES
+    ):
+        datum = value.get("datum", False)
+        if not isinstance(datum, bool):
+            raise OptionRefused(decision, received, "whether a product has a datum is given as true or false")
+        return Kind(value["kind"], value["time"], datum)
+    raise OptionRefused(decision, received, "an input must give a kind and instant or period")
+
+
+def _accepts_kind(accept: Kind | None, fact: Kind) -> bool:
+    """Whether a row's entry for a role accepts the kind and instant or period of `fact`."""
+    return accept is not None and (accept.kind, accept.time) == (fact.kind, fact.time)
+
+
+def _fact_text(fact: Kind) -> str:
+    return f"{fact.kind} at {fact.time}" + (" with a datum" if fact.datum else "")
+
+
+def _input_facts(decision: str, inputs: Any) -> dict[str, list[Kind]]:
+    """Return the facts of each input role, accepting a fact or a list of facts for a role."""
+    if not isinstance(inputs, Mapping):
+        raise OptionRefused(decision, inputs, "inputs must be a mapping by role")
+    out: dict[str, list[Kind]] = {}
+    for role, value in inputs.items():
+        if not isinstance(role, str) or not role:
+            raise OptionRefused(decision, inputs, "input roles must be names")
+        values = list(value) if isinstance(value, list | tuple) else [value]
+        if not values:
+            raise OptionRefused(decision, inputs, f"no input in role {role!r}")
+        out[role] = [_as_kind(item, decision, inputs) for item in values]
+    return out
+
+
+def follow_kind(
+    decision: str,
+    option: str | None,
+    inputs: Mapping[str, Any],
+    *,
+    registry: Registry | None = None,
+) -> Kind:
+    """Return the kind, instant or period and whether there is a datum that an option gives for
+    its inputs, or refuse.
+
+    `inputs` maps each input role of the option to a fact or a list of facts, each a `Kind`, a
+    `Quantity` or a mapping with `kind` and `time` and, for a level that carries one, `datum`. A
+    level keeps the datum of the input role its entry's `datum_from` names, and has none when that
+    is `none` or the result is not a level. The entry for `input` applies to the role `source` of
+    a single input that names no role itself.
+    """
+    registry = registry or load_registry()
+    name, entry = _supported_option(registry, decision, option)
+    if entry.gives != GIVES_PRODUCT:
+        raise OptionRefused(decision, option, f"option {name!r} gives a result and states no kind")
+    facts = _input_facts(decision, inputs)
+    roles = set(entry.margins)
+    mapped: dict[str, list[Kind]] = {}
+    for role, values in facts.items():
+        if role == SOURCE_ROLE and role not in roles and INPUT_ROLE in roles:
+            role = INPUT_ROLE
+        mapped.setdefault(role, []).extend(values)
+    if set(mapped) != roles:
+        raise OptionRefused(
+            decision,
+            facts,
+            f"option {name!r} takes roles {sorted(roles)} and received {sorted(mapped)}",
+        )
+    matched: list[KindRow] = []
+    for role, values in mapped.items():
+        distinct = set(values)
+        if len(distinct) > 1:
+            raise OptionRefused(
+                decision,
+                values,
+                f"option {name!r}: inputs in role {role!r} do not agree",
+            )
+        mapped[role] = list(distinct)
+    normalized = {role: values[0] for role, values in mapped.items()}
+    for row in entry.kinds:
+        if all(_accepts_kind(row.accepts[role], normalized[role]) for role in roles):
+            matched.append(row)
+    if len(matched) == 1 and matched[0].gives is not None:
+        gives = matched[0].gives
+        datum = False
+        if gives.kind == "level" and entry.datum_from not in (None, DATUM_NONE):
+            datum = normalized[entry.datum_from].datum
+        return Kind(gives.kind, gives.time, datum)
+    description = ", ".join(f"{role}: {_fact_text(fact)}" for role, fact in sorted(normalized.items()))
+    raise OptionRefused(
+        decision,
+        normalized,
+        f"option {name!r} accepts no row for {description}",
+    )
+
+
+def _role_fits(count: str, number: int) -> bool:
+    """Whether `number` products fit the number of products a role takes."""
+    if count == "one":
+        return number == 1
+    if count == "at_most_one":
+        return number <= 1
+    if count == "one_or_more":
+        return number >= 1
+    return True
+
+
+def check_products(
+    decision: str,
+    option: str | None,
+    products: Mapping[str, Any],
+    *,
+    registry: Registry | None = None,
+) -> bool:
+    """Return True when the given products fit a result option, or raise OptionRefused.
+
+    `products` maps each role to the products given in it, each a fact of its kind, instant or
+    period and whether it carries a datum, as plain data: a `Kind` or a mapping with `kind`,
+    `time` and `datum`. A role left out or given no product holds none. The message of a refusal
+    names the option, the role, and the number of products or what the role received.
+    """
+    registry = registry or load_registry()
+    name, entry = _supported_option(registry, decision, option)
+    if entry.gives != GIVES_RESULT:
+        raise OptionRefused(decision, option, f"option {name!r} gives a product, not a result")
+    if not isinstance(products, Mapping):
+        raise OptionRefused(decision, products, "products must be a mapping by role")
+    role_facts: dict[str, list[Kind]] = {}
+    for role, value in products.items():
+        if role not in entry.roles:
+            raise OptionRefused(
+                decision,
+                role,
+                f"option {name!r} takes no role {role!r}; its roles are {sorted(entry.roles)}",
+            )
+        values = list(value) if isinstance(value, list | tuple) else [value]
+        role_facts[role] = [_as_kind(item, decision, products) for item in values]
+    for role, count in entry.roles.items():
+        number = len(role_facts.get(role, []))
+        if not _role_fits(count, number):
+            raise OptionRefused(
+                decision,
+                number,
+                f"option {name!r} role {role!r} takes {count} product(s) and received {number}",
+            )
+    rows: list[KindRow] = []
+    for row in entry.kinds:
+        fits = True
+        for role in entry.roles:
+            facts = role_facts.get(role, [])
+            accept = row.accepts[role]
+            if not facts or accept is None:
+                continue
+            if not all(_accepts_kind(accept, fact) for fact in facts):
+                fits = False
+                break
+        if fits:
+            rows.append(row)
+    if not rows:
+        description = ", ".join(
+            f"{role}: {', '.join(_fact_text(fact) for fact in facts)}"
+            for role, facts in sorted(role_facts.items())
+            if facts
+        )
+        raise OptionRefused(
+            decision,
+            role_facts,
+            f"option {name!r} accepts no row for {description or 'no products'}",
+        )
+    if entry.vertical_datum == "refused":
+        checked = {role for role in entry.roles if not all(row.accepts[role] is None for row in entry.kinds)}
+        for role in sorted(checked):
+            for fact in role_facts.get(role, []):
+                if fact.datum:
+                    raise OptionRefused(
+                        decision,
+                        fact,
+                        f"option {name!r} refuses a product with a vertical datum in role {role!r}",
+                    )
+    return True
+
+
+def _as_day(value: Any, decision: Any) -> date:
+    """Return the UTC day of a date, a timestamp or an ISO text; a timestamp with no offset keeps its own day."""
+    if isinstance(value, str):
+        try:
+            value = date.fromisoformat(value) if len(value) == 10 else datetime.fromisoformat(value)
+        except ValueError as exc:
+            raise RegistryError(f"decision {decision!r}: {value!r} is not a day") from exc
+    if isinstance(value, datetime):
+        return (value.astimezone(UTC) if value.utcoffset() is not None else value).date()
+    if isinstance(value, date):
+        return value
+    raise RegistryError(f"decision {decision!r}: {value!r} is not a day")
+
+
+def _margin_setting(option: Option, step: MethodStep, name: str) -> Any:
+    if name in step.settings:
+        return step.settings[name]
+    declared = option.settings.get(name)
+    if declared is not None and not declared.contested:
+        return declared.default
+    raise OptionRefused(
+        step.decision,
+        name,
+        f"option {step.option!r}: margin setting {name!r} has no value",
+    )
+
+
+def _margin_days(value: Any, option: Option, step: MethodStep) -> int:
+    if isinstance(value, bool):
+        raise RegistryError(f"{step.decision}={step.option}: margin number {value!r} is not a whole number")
+    if isinstance(value, Integral):
+        if value < 0:
+            raise RegistryError(f"{step.decision}={step.option}: margin number {value!r} is negative")
+        return int(value)
+    if isinstance(value, str):
+        resolved = _margin_setting(option, step, value)
+        try:
+            number = _convert(resolved, "int")
+        except ValueError as exc:
+            raise RegistryError(f"{step.decision}={step.option}: setting {value!r} is {exc}") from exc
+        if number < 0:
+            raise RegistryError(f"{step.decision}={step.option}: setting {value!r} is negative")
+        return number
+    raise RegistryError(f"{step.decision}={step.option}: margin number {value!r} is not a whole number")
+
+
+def _margin_period(margin: Margin, option: Option, step: MethodStep) -> str | None:
+    value = margin.whole_period
+    if value is None:
+        return None
+    if value in WHOLE_PERIODS:
+        return value
+    resolved = _margin_setting(option, step, value)
+    if not isinstance(resolved, str):
+        raise RegistryError(f"{step.decision}={step.option}: setting {value!r} is not a text setting")
+    return resolved
+
+
+def _widen(margin: Margin, option: Option, step: MethodStep, first: date, last: date) -> tuple[date, date]:
+    period = _margin_period(margin, option, step)
+    if period is not None:
+        if period == "P1M":
+            start = first.replace(day=1)
+            year, month = (last.year + 1, 1) if last.month == 12 else (last.year, last.month + 1)
+            end = date(year, month, 1) - timedelta(days=1)
+            return start, end
+        if period == "P1Y":
+            return date(first.year, 1, 1), date(last.year, 12, 31)
+        return first, last
+    before = _margin_days(margin.days_before, option, step)
+    after = _margin_days(margin.days_after, option, step)
+    return first - timedelta(days=before), last + timedelta(days=after)
+
+
+def days_read(
+    steps: Sequence[MethodStep],
+    days: Sequence[Any],
+    *,
+    registry: Registry | None = None,
+) -> tuple[date, date]:
+    """Return the span of days that `steps` read for the span `days`, widening from last to first.
+
+    `days` is the first and last day of the span, each a date, a timestamp or an ISO text.
+    """
+    registry = registry or load_registry()
+    try:
+        first_raw, last_raw = days
+    except (TypeError, ValueError) as exc:
+        raise RegistryError(f"days must be a first and a last day, got {days!r}") from exc
+    first = _as_day(first_raw, days)
+    last = _as_day(last_raw, days)
+    if last < first:
+        raise RegistryError(f"days {days!r} end before they start")
+    for step in reversed(list(steps)):
+        _, option = _supported_option(registry, step.decision, step.option)
+        widened_first, widened_last = first, last
+        for margin in option.margins.values():
+            start, end = _widen(margin, option, step, first, last)
+            widened_first = min(widened_first, start)
+            widened_last = max(widened_last, end)
+        first, last = widened_first, widened_last
+    return first, last
+
+
+def _shared_label(shared: Shared) -> str | None:
+    """Return the shared value version, or None with a warning when a library version is not held."""
+    unlisted: list[str] = []
+    for name in LIBRARIES:
+        try:
+            running = metadata.version(name)
+        except metadata.PackageNotFoundError:
+            continue
+        if running not in shared.libraries[name]:
+            unlisted.append(f"{name} {running}")
+    if unlisted:
+        warnings.warn(
+            f"the shared value version {shared.value_version!r} holds no version of {', '.join(unlisted)}; "
+            "the shared label is recorded as missing",
+            ValueVersionWarning,
+            stacklevel=3,
+        )
+        return None
+    return shared.value_version
+
+
+def current_value_versions(
+    steps: Sequence[MethodStep],
+    *,
+    registry: Registry | None = None,
+) -> dict[str, Any]:
+    """Return the `value_versions` that a product made now with `steps` would record.
+
+    The label of each option used is named by its decision and its option, and the shared label
+    stands beside it. A shared label is None with a `ValueVersionWarning` when a running numerical
+    library version is not one that the shared entry holds.
+    """
+    registry = registry or load_registry()
+    labels: dict[tuple[str, str], str | None] = {}
+    for step in steps:
+        _, entry = _supported_option(registry, step.decision, step.option)
+        labels[(step.decision, step.option)] = entry.value_version
+    return {
+        "options": [
+            {"decision": decision, "option": option, "labels": [label]}
+            for (decision, option), label in sorted(labels.items())
+        ],
+        "shared": {"labels": [_shared_label(registry.shared)]},
+    }
 
 
 def resolve_source(

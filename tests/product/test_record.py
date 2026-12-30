@@ -26,13 +26,27 @@ FIELDS = {
         "retrieved_span": {"valid_time": ["2020-01-01", "2020-01-02"]},
         "code_identity": "abc123",
         "config_identity": "def456",
+        "value_versions": {"options": [], "shared": {"labels": ["1"]}},
+        "source_files": [],
+        "lost_days": [],
+        "product_class": "grid",
         "units": "mm",
     }.items()
 }
 VOLATILE = {
     name: f"volatile-{name}-value" for name, field in load_profile().fields.items() if field.determinism == "volatile"
 }
-RETRIEVAL = Retrieval("https://example.org/unit.grib", "2020-01-05T00:00:00Z", 10, "0" * 64)
+RETRIEVAL = Retrieval(
+    "https://example.org/unit.grib",
+    "2020-01-05T00:00:00Z",
+    10,
+    "0" * 64,
+    "gauges",
+    "unit.grib",
+    ("2020-01-01", "2020-01-01"),
+    "coverage of the gauges",
+    "mark-1",
+)
 
 
 def _record(name="a.nc", inputs=(RETRIEVAL,), volatile=VOLATILE):

@@ -23,8 +23,16 @@ decisions:
     options:
       ratio:
         state: supported
+        gives: product
+        value_version: "1"
         implementation: json:dumps
         window_dependence: {temporal: independent, spatial: independent}
+        margins:
+          input: {cells: 0, days_before: 1, days_after: 1}
+        result_grid: {input: input}
+        kinds:
+          - accepts: {input: {kind: amount, time: period}}
+            gives: {kind: amount, time: period}
         known_issues: [unstable near zero]
         settings:
           upper:
@@ -44,8 +52,17 @@ decisions:
     options:
       missing:
         state: supported
+        gives: product
+        value_version: "1"
         implementation: json:loads
         window_dependence: {temporal: independent, spatial: independent}
+        datum_from: input
+        margins:
+          input: {cells: 0, days_before: 0, days_after: 0}
+        result_grid: none
+        kinds:
+          - accepts: {input: {kind: level, time: instant}}
+            gives: {kind: level, time: instant}
       zero:
         state: ruled_out
         reason: missing would read as zero
@@ -58,6 +75,12 @@ datasets:
     classes: [time_series]
     axes: [valid_time, horizontal]
     arose: observed
+    version: "1"
+    first_day: "2024-01-01"
+    grid: none
+    full_domain:
+      crs: EPSG:4326
+      geometry: {type: Polygon, coordinates: [[[-85, 30], [-84, 30], [-84, 31], [-85, 31], [-85, 30]]]}
   radar:
     state: supported
     quantities:
@@ -65,12 +88,31 @@ datasets:
     classes: [grid]
     axes: [valid_time, horizontal]
     arose: observed
+    version: "12"
+    first_day: 2014-01-01
+    grid: {crs: EPSG:4326, x: [-130, -60], y: [20, 55], nx: 8401, ny: 4201}
   model:
     state: enabled_future
     quantities: {rain: }
     classes: [grid]
     axes: [valid_time, horizontal]
     arose: forecast
+shared:
+  value_version: "1"
+  libraries:
+    numpy: ["2.0"]
+    xarray: ["2026.9.0"]
+    zarr: ["3.1.6"]
+    netcdf4: ["1.7.6"]
+    shapely: ["2.2.0"]
+    rioxarray: ["0.19.0"]
+    pandas: ["3.1.2"]
+    pint: ["0.25.3"]
+    geopandas: ["1.2.1"]
+units:
+  rate: mm/h
+  amount: mm
+  level: m
 """
 
 
@@ -163,6 +205,8 @@ def test_shipped_registry_loads_with_five_decisions():
         "delivery_names",
     }
     assert dict(shipped.datasets) == {}
+    assert shipped.units == {"rate": "mm/h", "amount": "mm", "level": "m"}
+    assert shipped.shared.value_version == "1"
 
 
 @pytest.mark.parametrize(
@@ -219,7 +263,12 @@ def test_a_supported_quantity_with_bad_facts_is_refused_with_its_entry(tmp_path,
     path = tmp_path / "options.yaml"
     path.write_text(
         "decisions: {}\ndatasets:\n"
-        f"  z: {{state: supported, quantities: {quantities}, classes: [grid], axes: [valid_time], arose: observed}}\n",
+        f"  z: {{state: supported, quantities: {quantities}, classes: [grid], axes: [valid_time], arose: observed,\n"
+        '      version: "1", first_day: "2024-01-01", grid: {crs: EPSG:4326, x: [0, 1], y: [0, 1], nx: 1, ny: 1}}\n'
+        "shared: {value_version: '1', libraries: {numpy: ['2.0'], xarray: ['2026.9.0'], zarr: ['3.1.6'],\n"
+        "  netcdf4: ['1.7.6'], shapely: ['2.2.0'], rioxarray: ['0.19.0'], pandas: ['3.1.2'], pint: ['0.25.3'],\n"
+        "  geopandas: ['1.2.1']}}\n"
+        "units: {rate: mm/h, amount: mm, level: m}\n",
         encoding="utf-8",
     )
     with pytest.raises(RegistryError) as refused:

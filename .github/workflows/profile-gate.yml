@@ -1,7 +1,7 @@
-# Profile change gate. On every pull request, compare the versioned profile with the base
-# revision: the gate refuses a field added without its classifications, an entry changed or
-# removed without a MAJOR version increase, an addition without a MINOR increase, and a version
-# that goes down. It needs only Python and PyYAML.
+# Form change gate. On every pull request, compare the versioned product profile and the
+# versioned form of a result with the base revision: the gate refuses a field added without its
+# classifications, an entry changed or removed without a MAJOR version increase, an addition
+# without a MINOR increase, and a version that goes down. It needs only Python and PyYAML.
 name: Profile gate
 
 on:

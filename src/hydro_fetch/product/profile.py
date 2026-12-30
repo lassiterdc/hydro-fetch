@@ -56,12 +56,17 @@ class ProfileError(ValueError):
 
 @dataclass(frozen=True)
 class Field:
-    """One record field with its group and its two classifications."""
+    """One record field with its group and its two classifications.
+
+    A field with `carried` false is never taken from a parent, so a new artifact must state it.
+    """
 
     name: str
     group: str
     determinism: str
     subsumption: str
+    values: tuple[str, ...] = ()
+    carried: bool = True
 
 
 @dataclass(frozen=True)
@@ -124,11 +129,14 @@ def _require_mapping(value: Any, entry: str) -> Mapping[str, Any]:
     return value
 
 
-def _require_keys(mapping: Mapping[str, Any], expected: tuple[str, ...], entry: str) -> None:
+def _require_keys(
+    mapping: Mapping[str, Any], expected: tuple[str, ...], entry: str, optional: tuple[str, ...] = ()
+) -> None:
     missing = [key for key in expected if key not in mapping]
     if missing:
         raise ProfileError(f"{entry}: missing {', '.join(missing)}")
-    extra = sorted(str(key) for key in mapping if key not in expected)
+    allowed = expected + optional
+    extra = sorted(str(key) for key in mapping if key not in allowed)
     if extra:
         raise ProfileError(f"{entry}: unknown key(s) {', '.join(extra)}")
 
@@ -158,12 +166,22 @@ def _parse_fields(raw: Any) -> Mapping[str, Field]:
     for name, value in mapping.items():
         entry = f"fields.{name}"
         body = _require_mapping(value, entry)
-        _require_keys(body, ("group", "determinism", "subsumption"), entry)
+        _require_keys(body, ("group", "determinism", "subsumption"), entry, optional=("values", "carried"))
+        values: tuple[str, ...] = ()
+        if "values" in body:
+            values = _parse_name_list(body["values"], "values", entry)
+            if not values:
+                raise ProfileError(f"{entry}: values must name at least one value")
+        carried = body.get("carried", True)
+        if not isinstance(carried, bool):
+            raise ProfileError(f"{entry}: carried must be true or false")
         out[name] = Field(
             name=name,
             group=_require_member(body["group"], GROUPS, "group", entry),
             determinism=_require_member(body["determinism"], DETERMINISM, "determinism", entry),
             subsumption=_require_member(body["subsumption"], SUBSUMPTION, "subsumption", entry),
+            values=values,
+            carried=carried,
         )
     return MappingProxyType(out)
 

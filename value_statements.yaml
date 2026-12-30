@@ -1,0 +1,145 @@
+# Statements of the values this package computes.
+#
+# One log for the shared code under `shared`, and one log for each supported option under
+# `options`, keyed `<decision>.<option>`. An entry holds the digest of the owner's inputs, the
+# label of the values, whether the change gives `new` values or the `same` values as the entry
+# before it, and the reason. A log is only added to; an option that is removed keeps its log
+# and ends with an entry `removed`.
+#
+# `not_numerical` lists runtime dependencies that compute no stored value. `computes_no_value`
+# lists paths of the package that compute no stored value, each with its reason; an option or
+# `emit.py` that imports one is refused. `computed_imports` names, for an option whose code
+# imports by a name computed at run time, the modules that import reaches.
+#
+# Write an entry with `python scripts/check_value_versions.py --restate OWNER --change
+# new|same|removed --reason TEXT` so nobody types a digest.
+not_numerical:
+- pyyaml
+- pydantic
+- pyproj
+- boto3
+- urllib3
+- tenacity
+computes_no_value:
+- path: src/hydro_fetch/delivery/deliver.py
+  reason: writer of delivery files; no request reuses a delivery file
+- path: src/hydro_fetch/delivery/form.py
+  reason: declarations of delivery forms; no request reuses a delivery file
+- path: src/hydro_fetch/delivery/header.py
+  reason: reader and writer of delivery headers; no request reuses a delivery file
+- path: src/hydro_fetch/delivery/shapes.py
+  reason: reader and writer of shapefiles; no request reuses a delivery file
+- path: src/hydro_fetch/delivery/swmm_series.py
+  reason: reader and writer of SWMM time series; no request reuses a delivery file
+- path: src/hydro_fetch/delivery/tables.py
+  reason: reader and writer of CSV and JSON tables; no request reuses a delivery file
+- path: src/hydro_fetch/equivalence
+  reason: equivalence harness compares and registers corpus records; it computes no stored value
+- path: src/hydro_fetch/acquisition/claim.py
+  reason: holds and checks the name of a store; it computes no stored value
+- path: src/hydro_fetch/acquisition/claim_check.py
+  reason: runs the store claim test; it computes no stored value
+- path: src/hydro_fetch/acquisition/records.py
+  reason: writes and reads retrieval records; it computes no stored value
+- path: src/hydro_fetch/acquisition/transfer.py
+  reason: transfers source files without changing their values
+- path: src/hydro_fetch/product/name_check.py
+  reason: runs the name holding test from two machines; it computes no stored value
+computed_imports: {}
+shared:
+- digest: 363644487a1b10cb758193835fe5cc43ed516145274f2e89c7683fcaf5c13b49
+  label: '1'
+  change: new
+  reason: first recorded state of the package
+- digest: 1e863375b8d0a2bfd74a3d7bd321872784fbd62ce3a14968ab36549c74a30e3d
+  label: '1'
+  change: same
+  reason: records state the lost days, the source files, the value versions and the class; computed values
+    are unchanged
+- digest: 4c6ee3946b8ad30ce550c2518044c76a2c3b9df27edbd2f5a44159b8a60fa4ac
+  label: '1'
+  change: same
+  reason: style of the shared code's isinstance checks and a comment; computed values are unchanged
+- digest: da9da8ac553355fcc8d0067298eec8df4fd4c25d8af53e711b37a7c80f33fb9c
+  label: '1'
+  change: same
+  reason: 'merged run branch: quantity kinds are checked on the same write as the lost days, source files,
+    value versions and class; computed values are unchanged'
+- digest: 22db1d1e93a3043f3e21500d1ed03f677a759207bded4ff37dbea27d874f80b3
+  label: '1'
+  change: same
+  reason: names hold the write through a lock of the operating system and the origin is built from retrieval
+    records; computed values are unchanged
+- digest: b4915f701110b33bf71d49882fc52b785ef964c973738c5857b007d12990e80e
+  label: '1'
+  change: same
+  reason: writes and reads a result, its mark and the store entry of a file; computed values are unchanged
+- digest: 6d9f58cdbc755ecec511a908bb94e70df409c65e4683e2db6a946045bf745b19
+  label: '1'
+  change: same
+  reason: keeps every distinct record of a product's files and refuses a result that names no product;
+    computed values are unchanged
+options:
+  delivery_clock.zone:
+  - digest: f97f34807f393e26b946900193ead95a8d7ebe2ee7d7ff2d45be545f13d5c43b
+    label: '1'
+    change: new
+    reason: first recorded state of the package
+  - digest: 37b40e03a1415b335e500c58b7ce4b0bd991345c303dfa0af2192b665bec2997
+    label: '1'
+    change: same
+    reason: a delivery step states which input variable each output reads; computed values are unchanged
+  delivery_missing_ends.dry:
+  - digest: 97e19fe23e5c5163c13eb7c8ad137ab93173a37795a2a4578ce275e11916acc0
+    label: '1'
+    change: new
+    reason: first recorded state of the package
+  - digest: b7ace4daf1282a4d55d37fef4c4c15cd3ef1fa580c378d1987c697f912fc6d5d
+    label: '1'
+    change: same
+    reason: a delivery step states which input variable each output reads; computed values are unchanged
+  delivery_missing_ends.hold:
+  - digest: 6967c420dc84861626ab9241eefd7019c89c8706ebad838b1fd13c868c0e4a3b
+    label: '1'
+    change: new
+    reason: first recorded state of the package
+  - digest: 56871d2e43cfc1f71abe4c8624bc2685be5cb4bf040d50c9fae4e9de611e4c90
+    label: '1'
+    change: same
+    reason: a delivery step states which input variable each output reads; computed values are unchanged
+  delivery_missing_inside.dry:
+  - digest: a775bf483bb5f078d215c49cfcb8d3cab086a6d0660c4d570c2c259b7446b7cc
+    label: '1'
+    change: new
+    reason: first recorded state of the package
+  - digest: d0e6dbacab2d8c8c69a200c6266913cb7927df003590b2cba1eb2b4ffb4dee00
+    label: '1'
+    change: same
+    reason: a delivery step states which input variable each output reads; computed values are unchanged
+  delivery_missing_inside.interpolate:
+  - digest: 0d3fc8b3cd955e37ee68e962b4d080dcfff7aa052b80dae584ecfe307dc67b31
+    label: '1'
+    change: new
+    reason: first recorded state of the package
+  - digest: 18ed3516611bd664c4bf6713a121d99be5a664f085afe541b642b8d346847537
+    label: '1'
+    change: same
+    reason: a delivery step states which input variable each output reads; computed values are unchanged
+  delivery_names.shorten:
+  - digest: 242eafc85cbcc158352eb2d71ffcadb5463d1e0737b6536c55e9b4fb679ae17e
+    label: '1'
+    change: new
+    reason: first recorded state of the package
+  - digest: 1b0e2dedced944ea7cb8aec38f6104a3ba1f2eea1c730b01c8a348fc5fb5490f
+    label: '1'
+    change: same
+    reason: a delivery step states which input variable each output reads; computed values are unchanged
+  delivery_units.linear:
+  - digest: a6ba1bf1ec9ff3f097b0d9c5b670461dccdebb9cfaf0cd5f6fd59e9cdb2089b2
+    label: '1'
+    change: new
+    reason: first recorded state of the package
+  - digest: b32cc1e284958552d5e4f2b420744471f6b8c48d1c3ca17d5ae98281f03f6baa
+    label: '1'
+    change: same
+    reason: a delivery step states which input variable each output reads; computed values are unchanged

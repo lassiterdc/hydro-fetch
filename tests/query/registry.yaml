@@ -6,7 +6,15 @@ decisions:
     options:
       ratio:
         state: supported
+        gives: product
+        value_version: "1"
         implementation: json:dumps
+        margins:
+          input: {cells: 0, days_before: 0, days_after: 0}
+        result_grid: {input: input}
+        kinds:
+          - accepts: {input: {kind: amount, time: period}}
+            gives: {kind: amount, time: period}
         window_dependence: {temporal: independent, spatial: independent}
         known_issues: [unstable near zero]
         settings:
@@ -27,7 +35,15 @@ decisions:
     options:
       missing:
         state: supported
+        gives: product
+        value_version: "1"
         implementation: json:loads
+        margins:
+          input: {cells: 0, days_before: 0, days_after: 0}
+        result_grid: {input: input}
+        kinds:
+          - accepts: {input: {kind: amount, time: period}}
+            gives: {kind: amount, time: period}
         window_dependence: {temporal: independent, spatial: independent}
       zero:
         state: ruled_out
@@ -41,6 +57,9 @@ datasets:
     classes: [time_series]
     axes: [valid_time, horizontal]
     arose: observed
+    version: "1"
+    first_day: "2024-01-01"
+    grid: {crs: EPSG:4326, x: [-130, -60], y: [20, 55], nx: 7000, ny: 3500}
   radar:
     state: supported
     quantities:
@@ -49,9 +68,28 @@ datasets:
     classes: [time_series, grid]
     axes: [valid_time, horizontal]
     arose: observed
+    version: "1"
+    first_day: "2024-01-01"
+    grid: {crs: EPSG:4326, x: [-130, -60], y: [20, 55], nx: 7000, ny: 3500}
   forecast:
     state: enabled_future
     quantities: {rain: }
     classes: [grid]
     axes: [valid_time, horizontal]
     arose: forecast
+    version: "1"
+    first_day: "2024-01-01"
+    grid: {crs: EPSG:4326, x: [-130, -60], y: [20, 55], nx: 7000, ny: 3500}
+shared:
+  value_version: "1"
+  libraries:
+    numpy: ["1"]
+    xarray: ["1"]
+    zarr: ["1"]
+    netcdf4: ["1"]
+    shapely: ["1"]
+    rioxarray: ["1"]
+    pandas: ["1"]
+    pint: ["1"]
+    geopandas: ["1"]
+units: {rate: mm/h, amount: mm, level: m}
