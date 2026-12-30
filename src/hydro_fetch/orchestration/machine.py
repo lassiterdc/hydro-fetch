@@ -11,7 +11,7 @@ from pathlib import Path
 from typing import Annotated, Any, Literal, get_args
 
 import yaml
-from pydantic import BaseModel, BeforeValidator, ConfigDict, Field, ValidationError, model_validator
+from pydantic import BaseModel, BeforeValidator, ConfigDict, Field, ValidationError, field_validator, model_validator
 
 from hydro_fetch.failures import ConfigurationError, Problem
 from hydro_fetch.orchestration.work import Work, megabytes, requests_of
@@ -59,6 +59,13 @@ Image = Annotated[str, BeforeValidator(_image)]
 
 class _Part(BaseModel):
     model_config = ConfigDict(extra="forbid", frozen=True)
+
+    @field_validator("*", mode="before")
+    @classmethod
+    def _stated(cls, value: Any) -> Any:
+        if value is None:
+            raise ValueError("must have a value or be left out")
+        return value
 
 
 class Share(_Part):
@@ -194,14 +201,16 @@ def write_profile(settings: Settings, mode: Mode, work: Work) -> str:
     if missing:
         raise ConfigurationError(missing)
     if isinstance(chosen, Local):
-        cores, most = chosen.cores, chosen.memory
+        cores, shared = chosen.cores, chosen.memory
+        most = shared
     elif isinstance(chosen, LargeJob):
         assert step is not None
         # The main process stands in the job as well: it keeps one core and its share of the memory.
-        cores, most = chosen.cores - 1, min(chosen.memory - chosen.main_process.memory, step.memory)
+        cores, shared = chosen.cores - 1, chosen.memory - chosen.main_process.memory
+        most = min(shared, step.memory)
     else:
         assert step is not None
-        cores, most = None, step.memory
+        cores, shared, most = None, None, step.memory
     asked: dict[str, int] = {}
     problems = []
     if run.requests_per_source is not None:
@@ -239,7 +248,8 @@ def write_profile(settings: Settings, mode: Mode, work: Work) -> str:
         }
     else:
         profile["cores"] = cores
-        limits["mem_mb"] = most
+        assert shared is not None
+        limits["mem_mb"] = shared
     if limits:
         profile["resources"] = [f"{name}={number}" for name, number in limits.items()]
     return yaml.safe_dump(profile, sort_keys=True)

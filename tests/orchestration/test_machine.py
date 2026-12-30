@@ -216,6 +216,32 @@ def test_every_problem_stands_in_one_refusal(tmp_path: Path) -> None:
     assert len(problems) == 2
 
 
+@pytest.mark.parametrize(
+    ("settings", "mode", "fragment"),
+    [
+        ({**DESKTOP, "raw_limit": None}, "local", "run.raw_limit"),
+        ({**DESKTOP, "requests_per_source": None}, "local", "run.requests_per_source"),
+        (
+            {
+                **CLUSTER,
+                "modes": {
+                    **CLUSTER["modes"],
+                    "batch_job": {**CLUSTER["modes"]["batch_job"], "simultaneous_jobs": None},
+                },
+            },
+            "batch_job",
+            "run.modes.batch_job.simultaneous_jobs",
+        ),
+    ],
+)
+def test_a_limit_written_without_a_value_is_refused_with_its_place(
+    tmp_path: Path, settings: Any, mode: machine.Mode, fragment: str
+) -> None:
+    path = machine_file(tmp_path, settings, SLURM)
+    problems = refused(lambda: machine.read_settings(path, mode, ["src"]))
+    assert f"{path}: {fragment}" in [problem.where for problem in problems]
+
+
 def test_the_local_profile_holds_cores_memory_and_requests(tmp_path: Path) -> None:
     settings = {**DESKTOP, "requests_per_source": {"default": 4, "src": 2}}
     given = work(unit("u1", requests=2), unit("u2", source="other", requests=1), tasks=(task("t1"),))
@@ -263,7 +289,8 @@ def test_the_step_memory_caps_a_step_in_a_cluster_mode(tmp_path: Path) -> None:
     path = machine_file(tmp_path, settings, SLURM)
     chosen = machine.read_settings(path, "1_job_many_srun_tasks", ["src"])
     accepted = machine.write_profile(chosen, "1_job_many_srun_tasks", work(unit(memory=2_000_000)))
-    assert "mem_mb=2" in yaml.safe_load(accepted)["resources"]
+    # The steps share the whole job less the main process, and the step memory caps one step alone.
+    assert yaml.safe_load(accepted)["resources"] == ["mem_mb=8000"]
     problems = refused(lambda: machine.write_profile(chosen, "1_job_many_srun_tasks", work(unit(memory=2_001_000))))
     assert [problem.where for problem in problems] == ["units.u1.memory"]
 
