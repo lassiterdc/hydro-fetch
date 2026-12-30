@@ -21,7 +21,7 @@ from typing import Any
 import pytest
 import yaml
 
-from tests.product.option_paths import PATHS, OptionPath
+from tests.product.option_paths import PATHS, OptionPath, ResultPath
 
 REPO = Path(__file__).resolve().parents[2]
 PACKAGE = REPO / "src" / "hydro_fetch"
@@ -36,7 +36,14 @@ TIMES = ["2026-01-01T00:00Z", "2026-02-01T00:00Z"]
 SQUARE = {"type": "Polygon", "coordinates": [[[0, 0], [1, 0], [1, 1], [0, 1], [0, 0]]]}
 AREA = {"crs": "EPSG:4326", "geometry": SQUARE}
 SPAN = {"valid_time": TIMES, "horizontal": AREA}
-PHYSICAL = {"units": "mm", "timestep": "PT1H", "timezone": "UTC", "crs": "EPSG:4326"}
+PHYSICAL = {
+    "units": "mm",
+    "quantity_kind": "amount",
+    "timestep": "PT1H",
+    "timezone": "UTC",
+    "crs": "EPSG:4326",
+    "time_stamp_position": "interval_start",
+}
 
 
 def _rain(extent: dict[str, Any]) -> Any:
@@ -83,6 +90,11 @@ def _child(spec: dict[str, Any]) -> None:
         data, steps = _rain(extent), []
     else:
         path = TEST_PATH if decision == TEST_DECISION else PATHS[decision]
+        if isinstance(path, ResultPath):
+            fits, step = path.run(selection)
+            assert fits is True, (decision, selection)
+            assert (step.decision, step.option) == (decision, selection), step
+            return
         data, step = path.run(selection)
         assert (step.decision, step.option) == (decision, selection), step
         steps = [step]
@@ -100,8 +112,19 @@ def _child(spec: dict[str, Any]) -> None:
         extension=spec["extension"],
     )
     source = SourceEntry(dataset, "1", load_registry().datasets[dataset].arose)
-    retrieval = Retrieval("https://example.org/unit", "2026-02-02T00:00:00Z", 10, "0" * 64)
-    written = emit(artifact, origin=FromRequest(source, retrieval, steps), run_context=RunContext("code", "config"))
+    retrieval = Retrieval(
+        "https://example.org/unit",
+        "2026-02-02T00:00:00Z",
+        10,
+        "0" * 64,
+        dataset,
+        "unit.grib",
+        ("2026-01-01", "2026-02-01"),
+        "coverage of the test dataset",
+        "mark-1",
+    )
+    origin = FromRequest(source, [retrieval], steps, {})
+    written = emit(artifact, origin=origin, run_context=RunContext("code", "config"))
 
     with open_artifact(written) as stored:
         for name in variables:
@@ -135,18 +158,34 @@ def _edit_yaml(path: Path, change: Callable[[dict[str, Any]], None]) -> None:
 def _dataset_entry() -> dict[str, Any]:
     return {
         "state": "supported",
-        "quantities": {QUANTITY: {"kind": "rate", "time": "period", "closing_file": "same_day"}},
+        "quantities": {
+            QUANTITY: {"kind": "amount", "time": "period", "closing_file": "same_day"},
+            "stage": {"kind": "amount", "time": "period", "closing_file": "same_day"},
+        },
         "classes": ["grid"],
         "axes": ["valid_time", "horizontal"],
         "arose": "observed",
+        "version": "1",
+        "first_day": "2026-01-01",
+        "grid": {"crs": "EPSG:4326", "x": [0, 1], "y": [0, 1], "nx": 2, "ny": 2},
     }
 
 
 def _option_entry(module: str) -> dict[str, Any]:
     return {
         "state": "supported",
+        "gives": "product",
+        "value_version": "1",
         "implementation": f"hydro_fetch.{module}:option",
         "window_dependence": {"temporal": "independent", "spatial": "independent"},
+        "margins": {"input": {"cells": 0, "days_before": 0, "days_after": 0}},
+        "result_grid": {"input": "input"},
+        "kinds": [
+            {
+                "accepts": {"input": {"kind": "amount", "time": "period"}},
+                "gives": {"kind": "amount", "time": "period"},
+            }
+        ],
     }
 
 
@@ -261,12 +300,33 @@ def _add_class(root: Path, name: str) -> None:
     )
 
 
-def _add_option(root: Path, decision: str, path: OptionPath) -> None:
+def _result_entry(package: Path, decision: str, module: str) -> dict[str, Any]:
+    """Return a result option entry made from the decision's first supported option."""
+    document = yaml.safe_load((package / OPTIONS).read_text(encoding="utf-8"))
+    options = document["decisions"][decision]["options"]
+    first = next(entry for entry in options.values() if entry["state"] == "supported")
+    entry: dict[str, Any] = {
+        "state": "supported",
+        "gives": "result",
+        "value_version": "1",
+        "implementation": f"hydro_fetch.{module}:option",
+        "roles": dict(first["roles"]),
+        "kinds": [dict(row) for row in first["kinds"]],
+    }
+    if "vertical_datum" in first:
+        entry["vertical_datum"] = first["vertical_datum"]
+    if "settings" in first:
+        entry["settings"] = dict(first["settings"])
+    return entry
+
+
+def _add_option(root: Path, decision: str, path: OptionPath | ResultPath) -> None:
     """Add a made-up option to `decision`: one registry entry and one new module."""
 
     def add(package: Path) -> None:
         (package / NEW_MODULE).write_text(path.module_source, encoding="utf-8")
-        entry = _option_entry(Path(NEW_MODULE).stem)
+        module = Path(NEW_MODULE).stem
+        entry = _result_entry(package, decision, module) if isinstance(path, ResultPath) else _option_entry(module)
         _edit_yaml(package / OPTIONS, lambda doc: doc["decisions"][decision]["options"].update(made_up=entry))
 
     _add_without_edit(root, add, {OPTIONS, NEW_MODULE}, decision=decision, selection="made_up")

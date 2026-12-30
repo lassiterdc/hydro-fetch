@@ -19,8 +19,16 @@ decisions:
     options:
       ratio:
         state: supported
+        gives: product
+        value_version: "1"
         implementation: json:dumps
         window_dependence: {temporal: independent, spatial: independent}
+        margins:
+          input: {cells: 0, days_before: 0, days_after: 0}
+        result_grid: {input: input}
+        kinds:
+          - accepts: {input: {kind: amount, time: period}}
+            gives: {kind: amount, time: period}
         settings:
           upper:
             type: float
@@ -32,8 +40,16 @@ decisions:
             relation: not_compared
       quantile:
         state: supported
+        gives: product
+        value_version: "1"
         implementation: json:dumps
         window_dependence: {temporal: dependent, spatial: independent}
+        margins:
+          input: {cells: 0, days_before: 0, days_after: 0}
+        result_grid: {input: input}
+        kinds:
+          - accepts: {input: {kind: amount, time: period}}
+            gives: {kind: amount, time: period}
       additive:
         state: enabled_future
   reducer:
@@ -42,9 +58,33 @@ decisions:
     options:
       mean:
         state: supported
+        gives: product
+        value_version: "1"
         implementation: json:dumps
         window_dependence: {temporal: independent, spatial: dependent}
+        margins:
+          input: {cells: 0, days_before: 0, days_after: 0}
+        result_grid: {input: input}
+        kinds:
+          - accepts: {input: {kind: amount, time: period}}
+            gives: {kind: rate, time: period}
 datasets: {}
+shared:
+  value_version: "1"
+  libraries:
+    numpy: ["2.0"]
+    xarray: ["2026.9.0"]
+    zarr: ["3.1.6"]
+    netcdf4: ["1.7.6"]
+    shapely: ["2.2.0"]
+    rioxarray: ["0.19.0"]
+    pandas: ["3.1.2"]
+    pint: ["0.25.3"]
+    geopandas: ["1.2.1"]
+units:
+  rate: mm/h
+  amount: mm
+  level: m
 """
 
 EXTENT = {
@@ -210,6 +250,22 @@ def test_a_setting_without_a_stated_relation_is_exact(registry):
 def test_step_without_a_supported_option_is_refused(registry, ratio, decision, option):
     with pytest.raises(OptionRefused):
         declare_relation([replace(ratio, decision=decision, option=option)], registry=registry)
+
+
+def test_the_declaration_states_the_scopes_and_the_rule_of_a_listed_days_file(registry):
+    declared = declare_relation(registry=registry)
+    assert declared.fields["lost_days"] == "exact"
+    assert declared.fields["value_versions"] == "exact"
+    assert declared.fields["source_files"] == "contains"
+    assert declared.fields["product_class"] == "not_compared"
+    assert declared.fields["code_identity"] == "not_compared"
+    assert declared.fields["config_identity"] == "not_compared"
+    assert declared.scopes == {
+        "lost_days": "requested_days",
+        "value_versions": "used_options_and_shared",
+        "source_files": "needed_files",
+    }
+    assert declared.lost_day_files == {"interval_start": None, "interval_end": -1, "instantaneous": None}
 
 
 def test_store_description_is_not_authoritative_and_ignores_record_order(ratio):

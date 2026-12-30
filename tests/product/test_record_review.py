@@ -19,9 +19,30 @@ def test_a_bare_parent_with_time_units_xarray_cannot_decode_is_read_as_incomplet
 
 @pytest.mark.parametrize("fmt", ["NETCDF4_CLASSIC", "NETCDF3_64BIT"])
 def test_the_in_band_record_is_read_from_a_classic_netcdf_conversion(tmp_path, fmt):
-    names = ("source_list", "step_list", "requested_span", "retrieved_span", "code_identity", "config_identity")
+    names = (
+        "source_list",
+        "step_list",
+        "requested_span",
+        "retrieved_span",
+        "code_identity",
+        "config_identity",
+        "value_versions",
+        "source_files",
+        "lost_days",
+        "product_class",
+    )
     fields = {name: canonical_json(name) for name in names}
-    retrieval = Retrieval("https://example.org/unit", "2020-01-05T00:00:00Z", 10, "0" * 64)
+    retrieval = Retrieval(
+        "https://example.org/unit",
+        "2020-01-05T00:00:00Z",
+        10,
+        "0" * 64,
+        "gauges",
+        "unit.grib",
+        ("2020-01-01", "2020-01-01"),
+        "coverage of the gauges",
+        "mark-1",
+    )
     record = build_record("a.nc", fields=fields, inputs=(retrieval,))
     native, converted = tmp_path / "a.nc", tmp_path / "converted.nc"
     data = xr.Dataset({"rain": ("t", np.arange(3.0))})

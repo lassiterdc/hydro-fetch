@@ -31,8 +31,16 @@ decisions:
     options:
       ratio:
         state: supported
+        gives: product
+        value_version: "1"
         implementation: "m:f"
         window_dependence: {temporal: independent, spatial: independent}
+        margins:
+          input: {cells: 0, days_before: 0, days_after: 0}
+        result_grid: {input: input}
+        kinds:
+          - accepts: {input: {kind: rate, time: period}}
+            gives: {kind: rate, time: period}
       quantile: {state: enabled_future}
 datasets:
   gauges:
@@ -42,11 +50,47 @@ datasets:
     classes: [grid]
     axes: [valid_time]
     arose: observed
+    version: "1"
+    first_day: "2026-01-01"
+    grid: {crs: EPSG:4326, x: [0, 1], y: [0, 1], nx: 2, ny: 2}
+shared:
+  value_version: "1"
+  libraries:
+    numpy: ["2.0"]
+    xarray: ["2026.9.0"]
+    zarr: ["3.1.6"]
+    netcdf4: ["1.7.6"]
+    shapely: ["2.2.0"]
+    rioxarray: ["0.19.0"]
+    pandas: ["3.1.2"]
+    pint: ["0.25.3"]
+    geopandas: ["1.2.1"]
+units:
+  rate: mm/h
+  amount: mm
+  level: m
 """
 SPAN = {"valid_time": ["2026-01-01T00:00Z", "2026-02-01T00:00Z"]}
 RUN = RunContext("abc123", "def456", {"host": "node-1"})
-RETRIEVAL = Retrieval("https://example.org/unit.grib", "2026-02-02T00:00:00Z", 10, "0" * 64)
-PHYSICAL = {"units": "mm", "timestep": "PT1H", "timezone": "UTC", "crs": "EPSG:4326"}
+RETRIEVAL = Retrieval(
+    "https://example.org/unit.grib",
+    "2026-02-02T00:00:00Z",
+    10,
+    "0" * 64,
+    "gauges",
+    "unit.grib",
+    ("2026-01-01", "2026-01-01"),
+    "coverage of the gauges",
+    "mark-1",
+)
+PHYSICAL = {
+    "units": "mm/h",
+    "quantity_kind": "rate",
+    "timestep": "PT1H",
+    "timezone": "UTC",
+    "crs": "EPSG:4326",
+    "time_stamp_position": "interval_start",
+}
 STEP = MethodStep("estimator", "ratio", produces=("rain",))
 
 
@@ -63,7 +107,7 @@ def artifact(path, format="netcdf", product_class="grid", physical=PHYSICAL, val
 
 
 def request(dataset="gauges", steps=()):
-    return FromRequest(SourceEntry(dataset, "1", "observed"), RETRIEVAL, steps)
+    return FromRequest(SourceEntry(dataset, "1", "observed"), [RETRIEVAL], steps, {})
 
 
 def graph(path):
@@ -75,14 +119,14 @@ def graph(path):
 def test_chain_reaches_the_retrieval_from_the_last_artifact_alone(tmp_path, format):
     first = emit(artifact(tmp_path / "a", format), origin=request(), run_context=RUN)
     second = emit(
-        artifact(tmp_path / "b", format, value=2.0, physical={}),
-        origin=FromParents([ParentArtifact(first)], [STEP]),
+        artifact(tmp_path / "b", format, value=2.0, physical={"quantity_kind": "rate"}),
+        origin=FromParents([ParentArtifact(first)], [STEP], {}),
         run_context=RUN,
     )
     digests = {path.name: payload_digest(path) for path in (first, second)}
     third = emit(
-        artifact(tmp_path / "c", format, value=3.0, physical={}),
-        origin=FromParents([ParentArtifact(second)]),
+        artifact(tmp_path / "c", format, value=3.0, physical={"quantity_kind": "rate"}),
+        origin=FromParents([ParentArtifact(second)], lost_days={}),
         run_context=RUN,
     )
     for path in (first, second):
@@ -92,7 +136,7 @@ def test_chain_reaches_the_retrieval_from_the_last_artifact_alone(tmp_path, form
     assert [e["url"] for e in entities.values() if "url" in e] == [RETRIEVAL.uri]
     assert {e["name"]: e["sha256"] for i, e in entities.items() if i.startswith("#input-")} == digests
     assert json.loads(entities[ROOT_ID]["chain_complete"]) is True
-    assert json.loads(entities[ROOT_ID]["units"]) == "mm"
+    assert json.loads(entities[ROOT_ID]["units"]) == "mm/h"
     identity = reconstruct_identity(third)
     assert [s.dataset for s in identity.sources] == ["gauges"]
     assert [s.option for s in identity.steps] == ["ratio"]
@@ -102,7 +146,7 @@ def test_chain_reaches_the_retrieval_from_the_last_artifact_alone(tmp_path, form
 def test_chain_is_marked_incomplete_for_a_parent_without_a_record(tmp_path):
     orphan = tmp_path / "orphan.nc"
     xr.Dataset({"rain": ("x", np.ones(3))}).to_netcdf(orphan)
-    out = emit(artifact(tmp_path / "out.nc"), origin=FromParents([ParentArtifact(orphan)], [STEP]), run_context=RUN)
+    out = emit(artifact(tmp_path / "out.nc"), origin=FromParents([ParentArtifact(orphan)], [STEP], {}), run_context=RUN)
     assert json.loads(graph(out)[ROOT_ID]["chain_complete"]) is False
 
 
@@ -121,6 +165,13 @@ def test_chain_is_marked_incomplete_for_a_parent_without_a_record(tmp_path):
 def test_refusal_leaves_no_file(tmp_path, changes, origin):
     with pytest.raises(EmitError):
         emit(artifact(tmp_path / "a.nc", **changes), origin=origin, run_context=RUN)
+    assert list(tmp_path.iterdir()) == []
+
+
+def test_refuses_a_source_of_another_version_and_leaves_no_file(tmp_path):
+    origin = FromRequest(SourceEntry("gauges", "2", "observed"), [RETRIEVAL], lost_days={})
+    with pytest.raises(EmitError, match="version"):
+        emit(artifact(tmp_path / "a.nc"), origin=origin, run_context=RUN)
     assert list(tmp_path.iterdir()) == []
 
 
@@ -144,4 +195,6 @@ def test_atomic_failure_between_the_renames_leaves_a_sidecar_and_no_artifact(tmp
     monkeypatch.setattr(os, "replace", fail_on_artifact)
     with pytest.raises(OSError, match="interrupted"):
         emit(artifact(tmp_path / "a", format), origin=request(), run_context=RUN)
-    assert [p.name for p in tmp_path.iterdir()] == ["a" + SIDECAR_SUFFIX]
+    visible = [p.name for p in tmp_path.iterdir() if not p.name.startswith(".")]
+    assert visible == ["a" + SIDECAR_SUFFIX]
+    assert not (tmp_path / ".hydro-fetch" / "a" / "new").exists()

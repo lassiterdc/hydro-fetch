@@ -18,6 +18,10 @@ FIELDS = {
         "retrieved_span",
         "code_identity",
         "config_identity",
+        "value_versions",
+        "source_files",
+        "lost_days",
+        "product_class",
     )
 }
 DATA = xr.Dataset({"rain": ("t", np.arange(3.0))})
@@ -34,7 +38,17 @@ def _emit(path, inputs, writer=write_netcdf, sidecar=True, embed=True):
     return record
 
 
-RETRIEVAL = Retrieval("https://example.org/unit", "2020-01-05T00:00:00Z", 10, "0" * 64)
+RETRIEVAL = Retrieval(
+    "https://example.org/unit",
+    "2020-01-05T00:00:00Z",
+    10,
+    "0" * 64,
+    "gauges",
+    "unit.grib",
+    ("2020-01-01", "2020-01-01"),
+    "coverage of the gauges",
+    "mark-1",
+)
 
 
 @pytest.mark.parametrize(("name", "writer"), [("a.nc", write_netcdf), ("a.zarr", write_zarr)])
@@ -85,7 +99,7 @@ def test_an_incomplete_parent_leaves_the_child_incomplete(tmp_path):
     assert child.fields["chain_complete"] == "false"
 
 
-@pytest.mark.parametrize(("version", "readable"), [("1.7", True), ("2.0", False), ("", False)])
+@pytest.mark.parametrize(("version", "readable"), [("3.7", True), ("2.0", False), ("4.0", False), ("", False)])
 def test_only_a_record_of_the_same_major_version_is_read(tmp_path, version, readable):
     path = tmp_path / "a.nc"
     _emit(path, (RETRIEVAL,))
@@ -98,8 +112,9 @@ def test_only_a_record_of_the_same_major_version_is_read(tmp_path, version, read
     if readable:
         assert read_parent(path).chain_complete
     else:
-        with pytest.raises(ProjectionError):
+        with pytest.raises(ProjectionError) as refused:
             read_parent(path)
+        assert version in str(refused.value) and "3.0" in str(refused.value)
 
 
 def test_a_corrupt_sidecar_is_refused_rather_than_skipped(tmp_path):

@@ -43,9 +43,40 @@ jobs:
       - name: Run the release check on the tag
         run: PYTHONPATH=src python -m hydro_fetch.equivalence.environment run -- -m hydro_fetch.equivalence.release_check --tag "${{ github.ref_name }}"
 
+  value-versions:
+    name: Value version check
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+          fetch-depth: 0
+      - name: Set up Python
+        uses: actions/setup-python@v6
+        with:
+          python-version: "3.12"
+      - name: Install PyYAML
+        run: python -m pip install pyyaml
+      - name: Resolve the last earlier version tag
+        id: accepted
+        env:
+          REF_NAME: ${{ github.ref_name }}
+        run: |
+          base="$(git describe --tags --abbrev=0 --match 'v*' --exclude "$REF_NAME" "${REF_NAME}^" 2>/dev/null || true)"
+          echo "base=$base" >> "$GITHUB_OUTPUT"
+      - name: Value version check
+        env:
+          BASE: ${{ steps.accepted.outputs.base }}
+        run: |
+          if [ -n "$BASE" ]; then
+            python scripts/check_value_versions.py --base "$BASE"
+          else
+            python scripts/check_value_versions.py
+          fi
+
   publish-to-testpypi:
     name: Publish to TestPyPI
-    needs: [build, equivalence]
+    needs: [build, equivalence, value-versions]
     runs-on: ubuntu-latest
     environment:
       name: testpypi
@@ -65,7 +96,7 @@ jobs:
 
   publish-to-pypi:
     name: Publish to PyPI
-    needs: [build, publish-to-testpypi, equivalence]
+    needs: [build, publish-to-testpypi, equivalence, value-versions]
     runs-on: ubuntu-latest
     environment:
       name: pypi

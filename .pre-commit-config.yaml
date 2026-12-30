@@ -22,3 +22,15 @@ repos:
         language: system
         pass_filenames: false
         always_run: true
+
+  # The divergence ledger check. It rests while no pair exists: manual only until the first
+  # pair lands, then the change that adds the first pair makes it run on every commit.
+  - repo: local
+    hooks:
+      - id: divergence-ledger
+        name: divergence ledger
+        entry: python3 src/hydro_fetch/equivalence/ledger_check.py
+        language: system
+        pass_filenames: false
+        always_run: true
+        stages: [manual]

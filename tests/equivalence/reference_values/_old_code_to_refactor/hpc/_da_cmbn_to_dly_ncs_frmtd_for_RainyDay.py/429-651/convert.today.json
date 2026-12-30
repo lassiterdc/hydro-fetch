@@ -2,17 +2,17 @@
   "archive": "npz-bytes:1:b441c7b875e3fd7cd4d9ee57a73c9d21c4ec528599246b6b294a59699beb4f4b",
   "digests": {
     "case": "28da527d6aa118248aece197e8abbb915fa90e93f5c2143425c3d73aca6ef1bd",
-    "environment": "914ee35528dabf17ab2cd29cd84091a78173468444c173bb99befaf192e49a85",
+    "environment": "f45429f2cb95e1dceb017ad375029f08c86e55431ad793506b5192a9b4820508",
     "picker": "430b5bbf8f3db32c94fb17e5a6252bd954725bc1b583c1ca509024efada78fb1",
     "prepare": "82570ac2c6284c7ef6958756db9d2537717caa10ffb4994a4d006f3bc7f263bb",
     "texts": "75398ce5acf5456c68ff379b65afd9b1c89304824587ce716dc7831f2ef30246"
   },
   "error": null,
   "identity": {
-    "lock_digest": "f4434df0d8ff5bd1a829456ea7cc5e4c8d968976c4a9bd5a372987b0fb9ee151",
+    "lock_digest": "037b739e6c529c9a6c2e5cca6de658c5de977f427f39c34204bf93a657858632",
     "machine": "x86_64",
     "python_version": "3.13.5",
-    "settings_digest": "206f7066111a41b74449ed8c13ae2b873900fc491ceb7d07ae347f30863859f2"
+    "settings_digest": "2b9345ad40ccaef01f6757efd93c2776f27677f1ec3dfcc8d6bbd5455438be33"
   },
   "source": "_old_code_to_refactor/hpc/_da_cmbn_to_dly_ncs_frmtd_for_RainyDay.py:429-651"
 }

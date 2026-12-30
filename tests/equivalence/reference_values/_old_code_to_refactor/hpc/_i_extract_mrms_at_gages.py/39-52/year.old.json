@@ -2,17 +2,17 @@
   "archive": null,
   "digests": {
     "case": "5742972676005bd3a6fa462dc662d4b76b7f9d5a77b8c0af120470f84bc19b22",
-    "environment": "8903ba53172b92073369af4339cb5921c4442377798341aa0fc6edff0ca5bc0c",
-    "picker": "fdb25d5440466d35f0d99baf6bbc7417f1d937415424245818c94301da489ba5",
-    "prepare": "9e2c5f6051a5fd44df2025231f254bd5ddb3ab81233fb0573d8f45a5d5438d88",
+    "environment": "8c99fcb689ed74b7ea9f90d72dbf223fbe3aef0ee09d7095d85489eb3ff1cb3f",
+    "picker": "c5270e91a1956b24227feb888816b0dd1e9e499127dd5cbd587b93aefdcf1dc3",
+    "prepare": "1ddfbcbd9c97104d504a2a40ee7763681ee654d32f5a53e1f44b3e81b15e4427",
     "texts": "96e6fd558bb4b928b5cf89f6924571177fe73862614c59df25031611f7eaf764"
   },
   "error": "AttributeError: module 'fiona' has no attribute 'path'",
   "identity": {
-    "lock_digest": "921277680fdc4e57c9e36679fd331bc519a4665147fb9ec0cb4c0c86a73c8dd4",
+    "lock_digest": "456b7007c66066c8b7c81fa549bff153f7f1df799e80c902b8dc18941a129e99",
     "machine": "x86_64",
     "python_version": "3.11.15",
-    "settings_digest": "206f7066111a41b74449ed8c13ae2b873900fc491ceb7d07ae347f30863859f2"
+    "settings_digest": "2b9345ad40ccaef01f6757efd93c2776f27677f1ec3dfcc8d6bbd5455438be33"
   },
   "source": "_old_code_to_refactor/hpc/_i_extract_mrms_at_gages.py:39-52"
 }

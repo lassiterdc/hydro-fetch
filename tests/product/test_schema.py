@@ -9,7 +9,13 @@ import xarray as xr
 from hydro_fetch.product.container import read_netcdf, read_zarr, write_netcdf, write_zarr
 from hydro_fetch.product.schema import SchemaError, declare
 
-FACTS = {"timestep": "PT2M", "timezone": "UTC", "crs": "EPSG:4326"}
+FACTS = {
+    "quantity_kind": "amount",
+    "timestep": "PT2M",
+    "timezone": "UTC",
+    "crs": "EPSG:4326",
+    "time_stamp_position": "instantaneous",
+}
 FORMATS = [(write_netcdf, read_netcdf, "a.nc"), (write_zarr, read_zarr, "a.zarr")]
 
 
@@ -17,7 +23,7 @@ def dataset():
     return xr.Dataset({"rain": ("t", np.array([0.0, np.nan, 2.0]), {"units": "mm"})})
 
 
-@pytest.mark.parametrize("missing", ["timestep", "timezone", "crs"])
+@pytest.mark.parametrize("missing", ["timestep", "timezone", "crs", "time_stamp_position"])
 def test_a_missing_required_fact_is_refused(missing):
     facts = {key: value for key, value in FACTS.items() if key != missing}
     with pytest.raises(SchemaError, match=missing):

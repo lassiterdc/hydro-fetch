@@ -59,6 +59,9 @@ def _module(root: Path, function: str, key: str, **options: object) -> None:
     hand_worked = options.get("hand_worked")
     hand_argument = "" if hand_worked is None else f", hand_worked={hand_worked}"
     system = str(options.get("system", "fitness"))
+    declared_lines = options.get("lines")
+    lines_argument = "" if declared_lines is None else f", lines={declared_lines!r}"
+    case_name = str(options.get("case_name", "default"))
     lines = [
         "import numpy as np",
         "",
@@ -75,8 +78,8 @@ def _module(root: Path, function: str, key: str, **options: object) -> None:
         '    return {"x": values["x"]}',
         "",
         "",
-        f'@lift("{key}", supporting={supporting!r}, adapted={adapted!r}, cases='
-        f'{{"default": Case(values={function}_values, build={function}_build)}})',
+        f'@lift("{key}", supporting={supporting!r}, adapted={adapted!r}{lines_argument}, cases='
+        f'{{"{case_name}": Case(values={function}_values, build={function}_build)}})',
         f"def {function}_prepare(loaded):",
         '    return {"x": loaded["x"]}, {}',
         "",
@@ -276,6 +279,63 @@ def test_the_command_reports_a_finding_and_a_clean_join(tmp_path, monkeypatch, c
     _module(root, "test_b", KEY_B)
     assert cj.main(["--system", "fitness"]) == 1
     assert "not exactly one scope-in row" in capsys.readouterr().out
+
+
+PARTS_SOURCE = "y = x + 1\nz = x + 2\na = y + z\nb = a + 1\nc = b + 1\n"
+
+
+def _parts_repo(tmp_path: Path) -> tuple[Path, str]:
+    key = f"{A}:1-5"
+    parts = '[{lines = [2, 3], system = "correction", holds = "c"}, {lines = [4, 5], system = "delivery", holds = "d"}]'
+    rows = {A: [_row(key, system='"normalization"', parts=parts)]}
+    root = _repo(tmp_path, rows=rows, files={A: PARTS_SOURCE})
+    systems = "".join(
+        f'[[system]]\nname = "{name}"\nsentence = "For the test."\n\n'
+        for name in ("normalization", "correction", "delivery")
+    )
+    write(root, {"tests/equivalence/register/systems.toml": systems})
+    return root, key
+
+
+def test_a_row_with_parts_asks_for_each_part_and_the_kept_lines(tmp_path):
+    root, key = _parts_repo(tmp_path)
+    _module(root, "test_kept", key)
+    found = _findings(root)
+    assert f"{key}: no comparison of lines 2-3 for correction" in found
+    assert f"{key}: no comparison of lines 4-5 for delivery" in found
+    assert "kept lines" not in found
+    _module(root, "test_correction", key, lines=((2, 3),), case_name="default_correction")
+    _module(root, "test_delivery", key, lines=((4, 5),), case_name="default_delivery")
+    assert isinstance(cj.check(root), cr.Clean)
+
+
+def test_a_test_belongs_to_the_system_owning_its_lines_whatever_module_it_is_in(tmp_path):
+    root, key = _parts_repo(tmp_path)
+    _module(root, "test_kept", key)
+    _module(root, "test_correction", key, lines=((2, 3),), case_name="default_correction")
+    _module(root, "test_delivery", key, lines=((4, 5),), case_name="default_delivery")
+    assert isinstance(cj.check(root, system="correction"), cr.Clean)
+    assert isinstance(cj.check(root, system="delivery"), cr.Clean)
+    assert isinstance(cj.check(root, system="normalization"), cr.Clean)
+
+
+def test_a_declaration_whose_lines_span_systems_is_reported(tmp_path):
+    root, key = _parts_repo(tmp_path)
+    _module(root, "test_kept", key)
+    _module(root, "test_correction", key, lines=((2, 3),), case_name="default_correction")
+    _module(root, "test_delivery", key, lines=((4, 5),), case_name="default_delivery")
+    _module(root, "test_span", key, lines=((1, 2),), case_name="default_span")
+    found = _findings(root)
+    assert "of " + key + " do not belong to one system" in found
+
+
+def test_a_case_name_used_twice_with_different_lines_is_reported(tmp_path):
+    root, key = _parts_repo(tmp_path)
+    _module(root, "test_kept", key)
+    _module(root, "test_correction", key, lines=((2, 3),))
+    _module(root, "test_delivery", key, lines=((4, 5),), case_name="default_delivery")
+    found = _findings(root)
+    assert "case name 'default' of " + key + " is used twice with different lines" in found
 
 
 def test_the_committed_register_and_stored_texts_are_clean():

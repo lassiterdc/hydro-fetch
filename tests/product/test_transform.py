@@ -33,3 +33,13 @@ def test_physical_and_extension_fields_follow_the_class():
 def test_undeclared_class_or_field_is_refused(arguments):
     with pytest.raises(TransformError):
         identity_map(*arguments)
+
+
+def test_a_field_the_profile_does_not_carry_is_always_updated():
+    assert load_profile().fields["quantity_kind"].carried is False
+    assert identity_map("grid")["quantity_kind"] is Disposition.UPDATE
+    profile = load_profile()
+    field = Field("unfetched", "extension", "deterministic", "exact", carried=False)
+    grid = replace(profile.classes["grid"], extension_fields=("unfetched",))
+    patched = replace(profile, fields={**profile.fields, "unfetched": field}, classes={**profile.classes, "grid": grid})
+    assert identity_map("grid", profile=patched)["unfetched"] is Disposition.UPDATE

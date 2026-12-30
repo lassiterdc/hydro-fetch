@@ -2,17 +2,17 @@
   "archive": "npz-bytes:1:590efa822126a69f9c4b4a595df6f459b31d2c70cd2111cdb021b329e2924e27",
   "digests": {
     "case": "1f1cc5a7ffdbb0cbfbb9481a8e96618759d51276cd40c01216e3049d4ec1b8de",
-    "environment": "914ee35528dabf17ab2cd29cd84091a78173468444c173bb99befaf192e49a85",
+    "environment": "f45429f2cb95e1dceb017ad375029f08c86e55431ad793506b5192a9b4820508",
     "picker": "d0cf9dcd6364eb1df826e9b01226c5aa495c6b8f5ba78b0593d64c30be63c41c",
     "prepare": "32a6182f24e3a81f00f8ee4290629565276a03ef9d80bd90dbad9299403ec303",
     "texts": "97516f7cbe6445533fbb90353a5ead496533ff6f638afe530d43078ce2185db6"
   },
   "error": null,
   "identity": {
-    "lock_digest": "f4434df0d8ff5bd1a829456ea7cc5e4c8d968976c4a9bd5a372987b0fb9ee151",
+    "lock_digest": "037b739e6c529c9a6c2e5cca6de658c5de977f427f39c34204bf93a657858632",
     "machine": "x86_64",
     "python_version": "3.13.5",
-    "settings_digest": "206f7066111a41b74449ed8c13ae2b873900fc491ceb7d07ae347f30863859f2"
+    "settings_digest": "2b9345ad40ccaef01f6757efd93c2776f27677f1ec3dfcc8d6bbd5455438be33"
   },
   "source": "_old_code_to_refactor/from_multidriver_swg/_local_utils.py:20-25"
 }

@@ -43,6 +43,35 @@ def test_a_complete_register_is_clean(root):
     assert isinstance(check(root, _row(root)), cr.Clean)
 
 
+def _part(lines, system="reduction", holds="value"):
+    return f'{{lines = {lines}, system = "{system}", holds = "{holds}"}}'
+
+
+def test_a_row_with_valid_parts_is_clean(root):
+    parts = f"[{_part('[1, 1]')}]"
+    assert isinstance(check(root, _row(root, parts=parts)), cr.Clean)
+
+
+@pytest.mark.parametrize(
+    ("parts", "word"),
+    [
+        (f"[{_part('[3, 3]')}]", "outside"),
+        (f"[{_part('[1, 1]')}, {_part('[1, 2]')}]", "overlap"),
+        (f"[{_part('[1, 1]', system='nowhere')}]", "unknown system"),
+    ],
+)
+def test_faulty_parts_are_refused(root, parts, word):
+    found = " | ".join(check(root, _row(root, parts=parts)).findings)
+    assert "part" in found and word in found
+
+
+def test_parts_in_a_row_that_is_not_scope_in_are_refused(root):
+    parts = f"[{_part('[1, 1]')}]"
+    row = _row(root, verdict='"discard"', reason='"identical"', system=None, parts=parts)
+    found = " | ".join(check(root, row).findings)
+    assert "parts" in found and "scope-in" in found
+
+
 @pytest.mark.parametrize(
     ("changes", "word"),
     [

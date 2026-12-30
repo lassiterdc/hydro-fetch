@@ -2,17 +2,17 @@
   "archive": "npz-bytes:1:824440c1cd088252279d3905f04df9876fb98dc73b2cba28a9bf84dc9e1e08e6",
   "digests": {
     "case": "36ab0efff482a3b253384a71cec3870b9e4398f92b6c65313d9c03c7598bcb35",
-    "environment": "8903ba53172b92073369af4339cb5921c4442377798341aa0fc6edff0ca5bc0c",
+    "environment": "8c99fcb689ed74b7ea9f90d72dbf223fbe3aef0ee09d7095d85489eb3ff1cb3f",
     "picker": "dabd83e3178525f7c467ed500639d4a11cec84f60a0267797a8be64afe8ca3ee",
     "prepare": "35a6421bae802ee06c4b06503b06501000eae93e481469e13dfe1355504a219b",
     "texts": "e0e7f2d51b00338259871125fd612bd8e82b2b1a68e5300eb9d23adfb3f22215"
   },
   "error": null,
   "identity": {
-    "lock_digest": "921277680fdc4e57c9e36679fd331bc519a4665147fb9ec0cb4c0c86a73c8dd4",
+    "lock_digest": "456b7007c66066c8b7c81fa549bff153f7f1df799e80c902b8dc18941a129e99",
     "machine": "x86_64",
     "python_version": "3.11.15",
-    "settings_digest": "206f7066111a41b74449ed8c13ae2b873900fc491ceb7d07ae347f30863859f2"
+    "settings_digest": "2b9345ad40ccaef01f6757efd93c2776f27677f1ec3dfcc8d6bbd5455438be33"
   },
   "source": "_old_code_to_refactor/hpc/_ha_generate_annual_statistics_netcdfs.py:50-81"
 }

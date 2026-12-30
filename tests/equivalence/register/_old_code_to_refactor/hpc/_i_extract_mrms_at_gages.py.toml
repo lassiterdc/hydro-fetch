@@ -25,9 +25,10 @@ obvious = "Command-line parsing; year defaults to all."
 lines = [39, 52]
 digest = "lines-inclusive:1:a699285978a54add7068466231de9d416e84fd2a1a8e0924a687441c143913e1"
 verdict = "scope-in"
-reason = "Keep area from gauges buffered 2500 units, and exclusion of QAQC files. Drop timing."
-system = "reduction"
-obvious = "Keep area from gauges buffered 2500 units, and exclusion of QAQC files. Drop timing."
+reason = "Keep the MRMS file listing by year or for all, excluding QAQC files; the buffered gage bounds are a part. Drop timing."
+system = "acquisition"
+obvious = "Keep the MRMS file listing by year or for all, excluding QAQC files. Drop timing."
+parts = [{lines = [50, 51], system = "query", holds = "bounds of the gage shapefile buffered 2500 units"}]
 commented = [{lines = [49, 49], treatment = "dropped"}]
 
 [[item]]
@@ -43,7 +44,8 @@ commented = [{lines = [62, 62], treatment = "dropped"}, {lines = [66, 66], treat
 lines = [69, 145]
 digest = "lines-inclusive:1:003b395a4262054024c28adfd6c26fdbee5e57586cf59d81c51694f6c9903b9d"
 verdict = "scope-in"
-reason = "Keep coordinate repair, clipping, NaN fill for missing QAQC variables, rain/QAQC split and concatenation. Drop chunking and timing."
-system = "reduction"
-obvious = "Keep coordinate repair, clipping, NaN fill for missing QAQC variables, rain/QAQC split and concatenation. Drop chunking and timing."
+reason = "Keep the duplicate check, the reference coordinates and the coordinate repair; the cut, the QAQC fill and store and the rain store are parts. Drop chunking and timing."
+system = "normalization"
+obvious = "Keep the duplicate check, the reference coordinates and the coordinate repair. Drop chunking and timing."
+parts = [{lines = [98, 99], system = "acquisition", holds = "cut each dataset to the buffered gage box"}, {lines = [101, 117], system = "fitness", holds = "fill missing QAQC variables and split rain and QAQC variables"}, {lines = [120, 136], system = "product", holds = "concatenate and store the rain variables compressed"}, {lines = [138, 142], system = "fitness", holds = "concatenate and store the QAQC variables compressed"}]
 commented = [{lines = [89, 89], treatment = "dropped"}, {lines = [118, 118], treatment = "dropped"}, {lines = [126, 126], treatment = "dropped"}, {lines = [128, 128], treatment = "dropped"}]

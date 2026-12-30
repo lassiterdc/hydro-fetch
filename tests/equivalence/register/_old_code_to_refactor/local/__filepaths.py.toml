@@ -2,7 +2,7 @@ legacy_file = "_old_code_to_refactor/local/__filepaths.py"
 
 [[item]]
 lines = [1, 87]
-digest = "lines-inclusive:1:e429aa371187e551bdac7cf7720b16dbbd92e525c2f6f43a2a4abaeb4f73337f"
+digest = "lines-inclusive:1:6a649181a30be193483c0e32156c274bddbdb50445bd33cf56b8817263d340db"
 verdict = "discard"
 reason = "Hard-coded paths, chunk sizes, plot settings and constants; no computation."
 obvious = "Hard-coded paths, chunk sizes, plot settings and constants; no computation."

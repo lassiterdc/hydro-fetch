@@ -2,17 +2,17 @@
   "archive": "npz-bytes:1:4fed7508d2a15adbcf4db56be905c7df17a17a76ae2bc4f934c8b96f3ab7c864",
   "digests": {
     "case": "5a94b17e1753b3d69e6b20a83e15f64f0b2dec8ea44acd613d1b7f882b7e93b3",
-    "environment": "914ee35528dabf17ab2cd29cd84091a78173468444c173bb99befaf192e49a85",
+    "environment": "f45429f2cb95e1dceb017ad375029f08c86e55431ad793506b5192a9b4820508",
     "picker": "3e1c1a2104a93a5dbb0bca46bcc66e4e35afb69c705ea83383e05a2997133494",
     "prepare": "6fbf4397053be25deb1f78dc911346edf4246f40339db7ab75861e11149a2200",
     "texts": "46d798d212b6d5b7c8b40501591bc224ed602cd74750a39440d3e63e54912034"
   },
   "error": null,
   "identity": {
-    "lock_digest": "f4434df0d8ff5bd1a829456ea7cc5e4c8d968976c4a9bd5a372987b0fb9ee151",
+    "lock_digest": "037b739e6c529c9a6c2e5cca6de658c5de977f427f39c34204bf93a657858632",
     "machine": "x86_64",
     "python_version": "3.13.5",
-    "settings_digest": "206f7066111a41b74449ed8c13ae2b873900fc491ceb7d07ae347f30863859f2"
+    "settings_digest": "2b9345ad40ccaef01f6757efd93c2776f27677f1ec3dfcc8d6bbd5455438be33"
   },
   "source": "_old_code_to_refactor/hpc/__utils.py:135-152"
 }

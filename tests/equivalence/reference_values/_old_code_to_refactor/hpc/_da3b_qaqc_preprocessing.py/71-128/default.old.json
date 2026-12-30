@@ -2,17 +2,17 @@
   "archive": null,
   "digests": {
     "case": "9178bc475be36a91a04fd28d30b138387a5f0287be704fe21606bdf3d5e5c94e",
-    "environment": "8903ba53172b92073369af4339cb5921c4442377798341aa0fc6edff0ca5bc0c",
+    "environment": "8c99fcb689ed74b7ea9f90d72dbf223fbe3aef0ee09d7095d85489eb3ff1cb3f",
     "picker": "52f02d98d2adaa4d6276efae5649951241eff2c1d10af81cda20dff6c2cee11c",
     "prepare": "9e4899e8d7a640b1674fe21ee5137cd895fed1d02421b631131ef9961bccb938",
     "texts": "8567b87ebc4c3c4fd6db455475d00561bc2f5b32a1b15d1f5530b07dc6e129ee"
   },
   "error": "ValueError: unrecognized engine h5netcdf must be one of: ['netcdf4', 'scipy', 'cfgrib', 'rasterio', 'store', 'zarr']",
   "identity": {
-    "lock_digest": "921277680fdc4e57c9e36679fd331bc519a4665147fb9ec0cb4c0c86a73c8dd4",
+    "lock_digest": "456b7007c66066c8b7c81fa549bff153f7f1df799e80c902b8dc18941a129e99",
     "machine": "x86_64",
     "python_version": "3.11.15",
-    "settings_digest": "206f7066111a41b74449ed8c13ae2b873900fc491ceb7d07ae347f30863859f2"
+    "settings_digest": "2b9345ad40ccaef01f6757efd93c2776f27677f1ec3dfcc8d6bbd5455438be33"
   },
   "source": "_old_code_to_refactor/hpc/_da3b_qaqc_preprocessing.py:71-128"
 }

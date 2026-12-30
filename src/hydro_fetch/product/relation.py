@@ -6,21 +6,29 @@ request: the code that queries a store compares the two against the declared val
 
 from __future__ import annotations
 
+import json
 from collections.abc import Iterable, Mapping, Sequence
 from dataclasses import dataclass, field
+from pathlib import Path
 from types import MappingProxyType
 from typing import Any
 
+from hydro_fetch.product.container import FIELD_PREFIX
 from hydro_fetch.product.identity import Identity, MethodStep
+from hydro_fetch.product.names import SIDECAR_SUFFIX
 from hydro_fetch.product.options import (
     DEPENDENCE,
     DEPENDENCE_ARMS,
+    GIVES_PRODUCT,
     SUPPORTED,
     OptionRefused,
     Registry,
     load_registry,
 )
 from hydro_fetch.product.profile import AxisRole, Profile, load_profile
+from hydro_fetch.product.projection import ProjectionError, open_file
+from hydro_fetch.product.record import ROOT_ID
+from hydro_fetch.product.result import is_result_record
 
 __all__ = [
     "CLASS_EXCEPTIONS",
@@ -29,11 +37,35 @@ __all__ = [
     "StoreRecord",
     "declare_relation",
     "describe_store",
+    "read_store_entry",
+    "stored_files",
 ]
 
 # A stored product class satisfies only a request for the same class, apart from the
 # (stored class, requested class) pairs listed here.
 CLASS_EXCEPTIONS: frozenset[tuple[str, str]] = frozenset()
+
+# The part of a field that a comparison reads when it is not the whole field: the days the
+# requested periods need, the options used and the shared code, or the files a request needs.
+SCOPES: Mapping[str, str] = MappingProxyType(
+    {
+        "lost_days": "requested_days",
+        "value_versions": "used_options_and_shared",
+        "source_files": "needed_files",
+    }
+)
+
+# The day, relative to a listed day, whose period the file of that listed day still holds: a
+# stamp that ends an interval at 00:00 closes the last period of the day before, so the file of
+# a listed day holds the last period of the day before it, and is needed when that day is not
+# listed.
+LOST_DAY_FILES: Mapping[str, int | None] = MappingProxyType(
+    {
+        "interval_start": None,
+        "interval_end": -1,
+        "instantaneous": None,
+    }
+)
 
 
 @dataclass(frozen=True)
@@ -44,7 +76,9 @@ class RelationDeclaration:
     relation and extent kind. `settings` gives the relation of each registered setting, keyed by
     (decision, option, setting). `window_dependence` gives, for each arm, whether values depend
     on the window processed, and `arm_axes` names the axis roles each arm speaks of: where an
-    arm is dependent, a stored extent on those axes satisfies only an equal one.
+    arm is dependent, a stored extent on those axes satisfies only an equal one. `scopes` gives,
+    for a field compared over part of itself, the part that is compared, and `lost_day_files`
+    gives for each time stamp position the day whose period the file of a listed day still holds.
     """
 
     fields: Mapping[str, str]
@@ -53,6 +87,8 @@ class RelationDeclaration:
     class_exceptions: frozenset[tuple[str, str]]
     window_dependence: Mapping[str, str]
     arm_axes: Mapping[str, tuple[str, ...]]
+    scopes: Mapping[str, str]
+    lost_day_files: Mapping[str, int | None]
 
 
 def _arm_axes(profile: Profile) -> Mapping[str, tuple[str, ...]]:
@@ -74,6 +110,10 @@ def _window_dependence(steps: Iterable[MethodStep], registry: Registry) -> Mappi
         option = None if decision is None else decision.options.get(step.option)
         if option is None or option.state != SUPPORTED:
             raise OptionRefused(step.decision, step.option, "no supported option declares its window dependence")
+        if option.gives != GIVES_PRODUCT:
+            raise OptionRefused(
+                step.decision, step.option, f"option {step.option!r} gives a result and is not a step of a product"
+            )
         for arm, value in option.window_dependence.items():
             strongest[arm] = max(strongest[arm], value, key=DEPENDENCE.index)
     return MappingProxyType(strongest)
@@ -105,6 +145,8 @@ def declare_relation(
         class_exceptions=CLASS_EXCEPTIONS,
         window_dependence=_window_dependence(steps, registry),
         arm_axes=_arm_axes(profile),
+        scopes=SCOPES,
+        lost_day_files=LOST_DAY_FILES,
     )
 
 
@@ -134,3 +176,68 @@ class StoreDescription:
 def describe_store(records: Iterable[StoreRecord]) -> StoreDescription:
     """Return the non-authoritative description of the store holding `records`."""
     return StoreDescription(tuple(sorted(records, key=lambda record: record.path)))
+
+
+def _root(document: Mapping[str, Any]) -> Mapping[str, Any]:
+    return next((entity for entity in document["@graph"] if entity.get("@id") == ROOT_ID), {})
+
+
+def read_store_entry(path: str | Path) -> StoreRecord | None:
+    """Return the store entry of the finished product at `path`, and none for a result.
+
+    The entry holds the product's path, class, variables, extent and identity, read from the
+    product and its record. A file that is a result is left out of a store description.
+    """
+    with open_file(path) as opened:
+        if opened.sort == "result":
+            return None
+        if opened.record is None:
+            raise ProjectionError(f"{path}: carries no record to describe")
+        root = _root(opened.record)
+        try:
+            product_class = json.loads(root["product_class"])
+            extent = json.loads(root["retrieved_span"])
+            identity = Identity.from_fields(root["source_list"], root["step_list"])
+        except (KeyError, TypeError, ValueError, AttributeError) as exc:
+            raise ProjectionError(f"{path}: its record does not describe a product: {exc}") from exc
+        variables = tuple(
+            sorted(str(name) for name in opened.values.data_vars if not str(name).startswith(FIELD_PREFIX))
+        )
+    return StoreRecord(
+        path=str(path),
+        product_class=product_class,
+        variables=variables,
+        extent=extent,
+        identity=identity,
+    )
+
+
+def _sidecar_is_result(path: Path) -> bool:
+    """Whether the record beside `path` states that the file is a result."""
+    try:
+        document = json.loads((path.parent / (path.name + SIDECAR_SUFFIX)).read_text(encoding="utf-8"))
+    except (OSError, ValueError):
+        return False
+    return is_result_record(document)
+
+
+def stored_files(folder: str | Path) -> list[Path]:
+    """Return the finished products of `folder`, in name order.
+
+    A product is finished when its record stands beside it. Names beginning with a dot are
+    passed over, so a temporary name and a product kept aside under ``.hydro-fetch`` are never
+    found. A result is left out: it is no product of a store.
+    """
+    base = Path(folder)
+    try:
+        entries = sorted(base.iterdir(), key=lambda entry: entry.name)
+    except FileNotFoundError:
+        return []
+    finished: list[Path] = []
+    for entry in entries:
+        name = entry.name
+        if name.startswith(".") or name.endswith(SIDECAR_SUFFIX):
+            continue
+        if entry.with_name(name + SIDECAR_SUFFIX).exists() and not _sidecar_is_result(entry):
+            finished.append(entry)
+    return finished

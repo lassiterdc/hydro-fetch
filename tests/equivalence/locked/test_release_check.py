@@ -4,6 +4,8 @@ from __future__ import annotations
 
 import os
 import platform
+import subprocess
+import sys
 from pathlib import Path
 from typing import Any
 
@@ -425,6 +427,96 @@ def test_the_planning_command_compares_and_writes(tmp_path, monkeypatch):
     assert rc.main(["--root", str(root), "--planning", str(planning)]) == 0
 
 
+def test_the_planning_command_names_both_kinds_of_list_difference(tmp_path, monkeypatch, capsys):
+    root, _ = _repository(tmp_path, monkeypatch, {"fitness": False, "normalization": False}, [])
+    planning = tmp_path / "system_designs"
+    (planning / "fitness" / "records").mkdir(parents=True)
+    (planning / "normalization").mkdir(parents=True)
+    (planning / "estate" / "records").mkdir(parents=True)
+
+    assert rc.main(["--root", str(root), "--planning", str(planning)]) == 1
+    error = capsys.readouterr().err
+    assert f"planning directory {planning} has no records folder for system(s): normalization" in error
+    assert "estate" in error and "systems.toml" in error
+
+    (planning / "normalization" / "records").mkdir()
+    (planning / "estate" / "records").rmdir()
+    (planning / "estate").rmdir()
+    assert rc.main(["--root", str(root), "--planning", str(planning)]) == 0
+
+
+def test_the_outcome_list_names_each_outcome_its_reason_file_and_a_digest(tmp_path):
+    script = ROOT / "scripts" / "list_test_outcomes.py"
+    report = tmp_path / "report.xml"
+    report.write_text(
+        '<?xml version="1.0"?>'
+        '<testsuites><testsuite name="pytest" tests="6">'
+        '<testcase classname="tests.equivalence.test_one" name="test_passed" />'
+        '<testcase classname="tests.equivalence.test_one" name="test_failed"><failure message="boom" /></testcase>'
+        '<testcase classname="tests.equivalence.test_one" name="test_error"><error message="setup" /></testcase>'
+        '<testcase classname="tests.equivalence.test_one" name="test_skipped">'
+        '<skipped type="pytest.skip" message="why skipped" /></testcase>'
+        '<testcase classname="tests.equivalence.test_one" name="test_xfailed">'
+        '<skipped type="pytest.xfail" message="why xfail" /></testcase>'
+        '<testcase classname="tests.equivalence.test_one" name="test_xpassed">'
+        '<failure message="[XPASS(strict)] why xpass" /></testcase>'
+        "</testsuite></testsuites>",
+        encoding="utf-8",
+    )
+    completed = subprocess.run([sys.executable, str(script), str(report)], capture_output=True, text=True, check=False)
+    assert completed.returncode == 0, completed.stderr
+    lines = completed.stdout.splitlines()
+    assert lines[:-1] == [
+        "error tests/equivalence/test_one.py::test_error",
+        "failed tests/equivalence/test_one.py::test_failed",
+        "passed tests/equivalence/test_one.py::test_passed",
+        "skipped tests/equivalence/test_one.py::test_skipped - why skipped",
+        "xfailed tests/equivalence/test_one.py::test_xfailed",
+        "xpassed tests/equivalence/test_one.py::test_xpassed",
+    ]
+    assert lines[-1].startswith("6 tests digest ")
+    digest = lines[-1].rsplit(" ", 1)[1]
+    assert len(digest) == 64 and set(digest) <= set("0123456789abcdef")
+
+    missing = subprocess.run(
+        [sys.executable, str(script), str(tmp_path / "absent.xml")], capture_output=True, text=True, check=False
+    )
+    assert missing.returncode == 1
+    empty = tmp_path / "empty.xml"
+    empty.write_text("<testsuites><testsuite tests='0' /></testsuites>", encoding="utf-8")
+    assert (
+        subprocess.run(
+            [sys.executable, str(script), str(empty)], capture_output=True, text=True, check=False
+        ).returncode
+        == 1
+    )
+
+
+def test_the_outcome_list_can_print_the_facts_and_one_github_notice(tmp_path):
+    script = ROOT / "scripts" / "list_test_outcomes.py"
+    report = tmp_path / "report.xml"
+    report.write_text(
+        '<?xml version="1.0"?><testsuites><testsuite tests="1">'
+        '<testcase classname="tests.equivalence.test_one" name="test_passed" />'
+        "</testsuite></testsuites>",
+        encoding="utf-8",
+    )
+    env = {**os.environ, "PYTHONPATH": str(ROOT / "src")}
+    completed = subprocess.run(
+        [sys.executable, str(script), "--facts", "--github", str(report)],
+        capture_output=True,
+        text=True,
+        check=False,
+        env=env,
+    )
+    assert completed.returncode == 0, completed.stderr
+    notice = completed.stdout.splitlines()[-1]
+    assert notice.startswith("::notice::")
+    for fact in ("lock_digest=", "python_version=", "machine=", "settings_digest="):
+        assert fact in notice
+    assert "1 tests" in notice and "digest " in notice
+
+
 def test_the_tag_check_requires_history_and_no_user_documentation(tmp_path, monkeypatch):
     root, _ = _repository(tmp_path, monkeypatch, {"fitness": True, "normalization": False}, [])
     report = _report(["fitness", "normalization"], {"fitness": {"passed": 1}})
@@ -469,6 +561,150 @@ def test_the_main_command_reads_the_report_not_an_exit_code(tmp_path, monkeypatc
     assert rc.main(["--root", str(root)]) == 0
     monkeypatch.setattr(rc, "run_corpus", bad)
     assert rc.main(["--root", str(root)]) == 1
+
+
+PARTS_PATH = f"{LEGACY}/shared.py"
+PARTS_SOURCE = "y = x + 1\na = y + 1\nb = a + 1\nc = b + 1\nd = c + 1\ne = d + 1\nf = e + 1\ng = f + 1\n"
+
+
+def _parts_module_text(first: int, last: int, digest: str, comparisons: list[dict[str, Any]]) -> str:
+    blocks = [
+        "from hydro_fetch.equivalence.capability_census import RejectedArms",
+        "from hydro_fetch.equivalence.decorator import Evidence, equivalence",
+        "from hydro_fetch.equivalence.lift_runner import Case, lift",
+        "",
+        "",
+        "def values():",
+        '    return {"x": 1.0}',
+        "",
+        "",
+        "def build(values, folder):",
+        '    return {"x": values["x"]}',
+    ]
+    for comparison in comparisons:
+        name = comparison["name"]
+        lines = comparison.get("lines")
+        lines_argument = "" if lines is None else f", lines={lines!r}"
+        case = comparison["case"]
+        blocks.extend(
+            [
+                "",
+                f'@lift("{PARTS_PATH}:{first}-{last}"{lines_argument}, cases={{"{case}": '
+                "Case(values=values, build=build)})",
+                f"def prepare_{name}(loaded):",
+                '    return {"x": loaded["x"]}, {}',
+                "",
+                "",
+                f"def picker_{name}(namespace):",
+                '    return {"y": float(namespace["y"])}',
+                "",
+                "",
+                f"test_{name} = equivalence(",
+                f'    Evidence(path="{PARTS_PATH}", start_line={first}, end_line={last}, segment_digest="{digest}",',
+                '             extraction_method="lifted", operation_class="elementwise",',
+                '             rejected_arms=RejectedArms("add"), reference_value=None, known_limits=()),',
+                f"    declaration=prepare_{name},",
+                '    new=lambda inputs: {"y": float(inputs["x"]) + 1.0},',
+                f'    case="{case}",',
+                f")(picker_{name})",
+            ]
+        )
+    return "\n".join(blocks) + "\n"
+
+
+def _parts_capture(root: Path, comparisons: list[dict[str, Any]]) -> None:
+    module = rv.load_module_file(root / cr.RECORDS / "corpus" / "parts.py", prefix="_parts_capture")
+    previous = os.environ.get(env.ENVIRONMENT_VARIABLE)
+    try:
+        for comparison in comparisons:
+            name = comparison["name"]
+            declaration = getattr(module, f"prepare_{name}")
+            picker = getattr(module, f"picker_{name}")
+            for side in rv.SIDES:
+                os.environ[env.ENVIRONMENT_VARIABLE] = "old" if side == "old" else "test"
+                if side == "old":
+                    rv.capture_old(root, declaration, picker, case=comparison["case"])
+                else:
+                    rv.capture_today(root, declaration, picker, case=comparison["case"])
+    finally:
+        if previous is None:
+            os.environ.pop(env.ENVIRONMENT_VARIABLE, None)
+        else:
+            os.environ[env.ENVIRONMENT_VARIABLE] = previous
+
+
+def _parts_repository(
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch, *, correction_complete: bool
+) -> tuple[Path, str]:
+    tmp_path.mkdir(parents=True, exist_ok=True)
+    _fake_environment(tmp_path, monkeypatch)
+    root = make_repo(tmp_path / "repo", {PARTS_PATH: PARTS_SOURCE})
+    systems = _systems({"normalization": False, "correction": correction_complete, "delivery": False})
+    key = f"{PARTS_PATH}:1-8"
+    row = (
+        f'legacy_file = "{PARTS_PATH}"\n\n[[item]]\nlines = [1, 8]\ndigest = "digest"\n'
+        'verdict = "scope-in"\nreason = "adds"\nsystem = "normalization"\n'
+        'gate = {date = "2026-01-01", quote = "agreed"}\n'
+        "parts = [\n"
+        '  {lines = [2, 3], system = "correction", holds = "first"},\n'
+        '  {lines = [4, 5], system = "correction", holds = "second"},\n'
+        '  {lines = [6, 7], system = "delivery", holds = "export"},\n'
+        "]\n"
+    )
+    write(
+        root,
+        {
+            "tests/equivalence/register/systems.toml": systems,
+            "tests/equivalence/rulings.toml": "",
+            f"tests/equivalence/register/{PARTS_PATH}.toml": row,
+        },
+    )
+    cr.write_manifest(root)
+    es.write(root, [key])
+    digest = label(RULE, cut_range(root, PARTS_PATH, 1, 8))
+    comparisons = [
+        {"name": "kept", "lines": None, "case": "default"},
+        {"name": "corr_a", "lines": ((2, 3),), "case": "default_correction_a"},
+    ]
+    target = root / cr.RECORDS / "corpus" / "parts.py"
+    target.parent.mkdir(parents=True, exist_ok=True)
+    target.write_text(_parts_module_text(1, 8, digest, comparisons), encoding="utf-8")
+    _parts_capture(root, comparisons)
+    junit = rc.junit_path(root)
+    junit.parent.mkdir(parents=True, exist_ok=True)
+    junit.write_text(
+        '<?xml version="1.0" encoding="utf-8"?><testsuites><testsuite name="pytest" tests="2">'
+        '<testcase classname="tests.equivalence.corpus.parts" name="test_kept" />'
+        '<testcase classname="tests.equivalence.corpus.parts" name="test_corr_a" />'
+        "</testsuite></testsuites>",
+        encoding="utf-8",
+    )
+    return root, key
+
+
+def test_a_part_gap_stops_a_released_system_and_is_printed_for_an_unreleased_one(tmp_path, monkeypatch):
+    root, key = _parts_repository(tmp_path, monkeypatch, correction_complete=True)
+    report = _report(
+        ["normalization", "correction", "delivery"],
+        {"normalization": {"passed": 1}, "correction": {"passed": 1}},
+    )
+    decision = _decision(root, report)
+    assert not decision.passes
+    correction_stops = [stop for stop in decision.stops if stop.startswith("correction:")]
+    assert len(correction_stops) == 1, decision.stops
+    assert key in correction_stops[0] and "lines 4-5" in correction_stops[0] and "no comparison" in correction_stops[0]
+    assert not any("2-3" in stop for stop in decision.stops)
+
+    root2, _ = _parts_repository(tmp_path / "unreleased", monkeypatch, correction_complete=False)
+    report2 = _report(
+        ["normalization", "correction", "delivery"],
+        {"normalization": {"passed": 1}, "correction": {"passed": 1}},
+    )
+    decision2 = _decision(root2, report2)
+    assert decision2.passes, decision2.stops
+    assert any(
+        line.startswith("correction:") and "lines 4-5" in line and "no comparison" in line for line in decision2.reports
+    )
 
 
 def test_both_publishing_jobs_need_the_equivalence_check():

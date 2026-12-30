@@ -60,6 +60,7 @@ THREAD_VARIABLES = (
 REQUIRED_PROCESS = (
     *THREAD_VARIABLES,
     "TZ",
+    "PYTHONTZPATH",
     "PYTHONHASHSEED",
     "NPY_DISABLE_CPU_FEATURES",
     "OPENBLAS_CORETYPE",
@@ -73,7 +74,8 @@ _READ_INSTALLED = (
     "for distribution in importlib.metadata.distributions():\n"
     "    name = distribution.metadata['Name']\n"
     "    metadata = pathlib.Path(distribution.locate_file('')).resolve()\n"
-    "    if name is not None and not metadata.is_relative_to(source):\n"
+    "    bundled = metadata.parts[-2:] == ('setuptools', '_vendor')\n"
+    "    if name is not None and not bundled and not metadata.is_relative_to(source):\n"
     "        found.setdefault(name, distribution.version)\n"
     "print(json.dumps(found))\n"
 )
@@ -289,7 +291,8 @@ def installed_packages() -> dict[str, str]:
     packages: dict[str, str] = {}
     for distribution in importlib.metadata.distributions():
         name = distribution.metadata["Name"]
-        if name is not None and not _in_project_source(distribution, source):
+        bundled = Path(str(distribution.locate_file(""))).parts[-2:] == ("setuptools", "_vendor")
+        if name is not None and not bundled and not _in_project_source(distribution, source):
             packages.setdefault(canonical_name(name), distribution.version)
     return packages
 

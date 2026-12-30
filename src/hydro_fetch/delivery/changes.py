@@ -63,10 +63,15 @@ def apply(
     """
     step = resolve(decision, selection, settings)
     changed, facts = implementation(step)(data, **step.settings)
+    produces = tuple(map(str, changed.data_vars))
+    columns = facts.get("columns") if isinstance(facts, Mapping) else None
+    # A step that gives a variable a new name states which input variable each one reads.
+    uses = {name: {"input": str(columns.get(name, name))} for name in produces} if isinstance(columns, Mapping) else {}
     return changed, replace(
         step,
         settings={**step.settings, **facts},
-        produces=tuple(map(str, changed.data_vars)),
+        produces=produces,
+        uses=uses,
     )
 
 

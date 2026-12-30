@@ -20,8 +20,9 @@ commented = [{lines = [7, 7], treatment = "dropped"}]
 lines = [19, 34]
 digest = "lines-inclusive:1:77bbd5590c30f7f4af03f901016254d7602b1c8248fbaa86a9e421b440726fb9"
 verdict = "scope-in"
-reason = "Keep 2013-2014 exclusion from mean annual rainfall and quantized-data-off choice; drop plot sizes. Becomes project configuration, not a fixed value in code."
-system = "reduction"
+reason = "Keep 2013-2014 exclusion from mean annual rainfall and quantized-data-off choice; the gage id attribute name is a part. Drop plot sizes. Becomes project configuration, not a fixed value in code."
+system = "fitness"
+parts = [{lines = [26, 27], system = "query", holds = "gage id attribute name in the shapefile"}]
 gate = {date = "2026-12-23", quote = "though these should probably be more of a 'project-specific' config"}
 
 [[item]]

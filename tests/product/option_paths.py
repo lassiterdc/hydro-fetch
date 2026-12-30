@@ -3,7 +3,8 @@
 A decision listed in ``src/hydro_fetch/product/options.yaml`` needs one entry in ``PATHS``; the test
 fails for a decision that has none. The test adds a made-up option to the decision in a copy of the
 package and selects it through this path, so the code between the selection and the option is the
-package's own.
+package's own. A decision whose options give a result takes a ``ResultPath``, which reaches the
+result option through ``check_products`` rather than by emitting a product.
 """
 
 from __future__ import annotations
@@ -31,6 +32,20 @@ class OptionPath:
 
     module_source: str
     run: Callable[[str], tuple[xr.Dataset, MethodStep]]
+
+
+@dataclass(frozen=True)
+class ResultPath:
+    """How the test adds an option that gives a result to one decision and runs it.
+
+    `module_source` is the text of a new module whose function `option` implements the decision's
+    interface. `run` calls the owning system's public function with the option named `selection`,
+    checks plain product facts against it and returns whether they fit, with the step that
+    function reports. Nothing is emitted, so `run` is called in the process that imports the copy.
+    """
+
+    module_source: str
+    run: Callable[[str], tuple[bool, MethodStep]]
 
 
 CHANGE_DECISIONS = (
@@ -66,6 +81,6 @@ def _run_change(decision: str) -> Callable[[str], tuple[Any, Any]]:
 MODULE_SOURCE = "def option(data):\n    return data * 2, {}\n"
 
 # Decision name -> its public path.
-PATHS: Mapping[str, OptionPath] = MappingProxyType(
+PATHS: Mapping[str, OptionPath | ResultPath] = MappingProxyType(
     {decision: OptionPath(MODULE_SOURCE, _run_change(decision)) for decision in CHANGE_DECISIONS}
 )

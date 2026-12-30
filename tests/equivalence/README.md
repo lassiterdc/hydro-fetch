@@ -1,7 +1,9 @@
 # Equivalence records
 
 Tests here show that the new code computes what the files under `_old_code_to_refactor/` computed.
-Nothing writes into that folder.
+Nothing writes into that folder, with one exception: the 15 lines of three files that held a path on
+drive `D:` (`local/__filepaths.py`, `local/a0_qaqc_bias_corrected_mrms_data.py` and
+`local/b_generate_visualizations_of_gaga_vs_mrms_events.py`) were changed once to paths below `data/`.
 
 | Path | Holds | Written by |
 |---|---|---|
@@ -14,6 +16,22 @@ Nothing writes into that folder.
 
 An item is one line range of a legacy file. Python files are divided at `# %%` cell markers and around
 each top-level function or class; any other file is one item.
+
+A `scope-in` row can name parts of the item that another system adopts, each by its line range, its
+system and what it holds:
+
+```toml
+parts = [{lines = [220, 223], system = "correction", holds = "surge from level and tide"}]
+```
+
+`register.owners(row)` is the one function that says which system answers for which lines: each part,
+and the lines no part names with the system of the row. A comparison states its lines in its lift
+declaration with `@lift(..., lines=((220, 223),))`; empty means the lines the row keeps for itself, and
+all lines of one declaration must belong to one system. Each table entry in
+`tests/equivalence/new_code/{system}.py` names the same lines with `@entry(item, lines=...)` and stands
+in the table of the system that owns them. A part's case name is the old case name and a word for the
+part, such as `default_surge`, because stored values are kept by item, case and side. An unreached line
+needs its reason in `tests/equivalence/unreached/{system}.toml` of the system that owns the line.
 
 Check the register for one file or folder:
 

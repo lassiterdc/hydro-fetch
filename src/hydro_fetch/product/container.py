@@ -25,6 +25,7 @@ __all__ = [
     "DIGEST_SCOPE",
     "FIELD_PREFIX",
     "RECORD_NAME",
+    "RESULT_MARK",
     "ContainerError",
     "open_artifact",
     "payload_digest",
@@ -36,6 +37,7 @@ __all__ = [
 
 FIELD_PREFIX = "hf_"
 RECORD_NAME = FIELD_PREFIX + "record"
+RESULT_MARK = FIELD_PREFIX + "result"
 DIGEST_SCOPE = "payload-logical"
 BLOCK_BYTES = 8 * 1024 * 1024
 
@@ -101,6 +103,27 @@ def write_netcdf(
         raise ContainerError(path, f"cannot write netCDF: {exc}") from exc
 
 
+def _as_string(value: np.ndarray) -> np.ndarray:
+    """Return a fixed-width text array as objects of text, which zarr v3 stores as `string`."""
+    if value.dtype.kind == "U":
+        return value.astype(object)
+    decoded = np.array([item.decode("utf-8") for item in value.reshape(-1).tolist()], dtype=object)
+    return decoded.reshape(value.shape)
+
+
+def _zarr_text(data: xr.Dataset) -> xr.Dataset:
+    """Return a copy of `data` whose fixed-width text variables are stored as zarr `string`."""
+    out = data.copy(deep=False)
+    for name in list(out.variables):
+        variable = out.variables[name]
+        if variable.dtype.kind not in "US":
+            continue
+        text = xr.Variable(variable.dims, _as_string(np.asarray(variable.values)), attrs=dict(variable.attrs))
+        text.encoding = {key: value for key, value in variable.encoding.items() if key not in ("dtype", "_FillValue")}
+        out[name] = text
+    return out
+
+
 def write_zarr(
     data: xr.Dataset,
     path: str | Path,
@@ -109,10 +132,14 @@ def write_zarr(
     record: str,
     compression: Mapping[str, Any] | None = None,
 ) -> None:
-    """Write `data` as a new zarr v3 store with the serialized `fields` and `record`."""
+    """Write `data` as a new zarr v3 store with the serialized `fields` and `record`.
+
+    Text held in a fixed-width numpy array is written as the zarr v3 `string` type.
+    """
     path = Path(path)
     try:
         out = _prepare(data, path, fields, record, COMPRESSION["zarr"] if compression is None else compression)
+        out = _zarr_text(out)
         out.to_zarr(path, mode="w-", zarr_format=3, consolidated=False)
     except ContainerError:
         raise

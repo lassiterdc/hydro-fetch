@@ -32,7 +32,7 @@ def test_a_reused_function_name_does_not_drop_an_entry(tmp_path):
         table = red.read_table(root, "fitness")
     except red.TableError:
         return
-    assert set(table.entries) == {KEY_A, KEY_B}
+    assert set(table.entries) == {(KEY_A, ()), (KEY_B, ())}
 
 
 def test_stacked_entries_do_not_drop_one(tmp_path):
@@ -42,7 +42,7 @@ def test_stacked_entries_do_not_drop_one(tmp_path):
         table = red.read_table(root, "fitness")
     except red.TableError:
         return
-    assert set(table.entries) == {KEY_A, KEY_B}
+    assert set(table.entries) == {(KEY_A, ()), (KEY_B, ())}
 
 
 def test_a_quoted_key_in_a_table_comment_still_waits(tmp_path):

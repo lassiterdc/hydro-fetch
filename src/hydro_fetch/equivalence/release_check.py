@@ -55,6 +55,7 @@ class DeclaredTest:
     case: str
     system: str | None
     chain_systems: tuple[str, ...] | None = None
+    owners: tuple[register.Owner, ...] = ()
 
 
 @dataclass(frozen=True)
@@ -87,6 +88,12 @@ class _Row:
     key: str
     verdict: str
     system: str | None
+    row: register.Row | None = None
+    owners: tuple[register.Owner, ...] = ()
+
+    @property
+    def parts(self) -> bool:
+        return self.row is not None and bool(self.row.values.get("parts"))
 
 
 def planning_complete(planning: Path, system: str) -> bool:
@@ -132,7 +139,7 @@ def _corpus_files(root: Path) -> list[Path]:
 def _declared_tests(
     root: Path,
     known: set[str],
-    row_system: Mapping[str, str],
+    row_system: Mapping[str, str | register.Row | None],
 ) -> tuple[list[DeclaredTest], list[str]]:
     found: list[DeclaredTest] = []
     errors: list[str] = []
@@ -165,14 +172,28 @@ def _declared_tests(
                 continue
             selected = local.get("case")
             case = selected if isinstance(selected, str) and selected in declaration.cases else cases[0]
-            system = row_system.get(evidence.key) or _module_system(relative, known)
+            mapped = row_system.get(evidence.key)
+            owners: tuple[register.Owner, ...] = ()
+            system: str | None = None
+            if isinstance(mapped, register.Row):
+                resolved = register.owner_of(mapped, declaration.lines)
+                if resolved is not None and resolved.system is not None:
+                    system = resolved.system
+                    if mapped.get("verdict") == "scope-in":
+                        owners = register.covered_units(mapped, declaration.lines) or ()
+            elif isinstance(mapped, str) and mapped:
+                system = mapped
+            if system is None:
+                system = _module_system(relative, known)
             chain_systems: tuple[str, ...] | None = None
             if name.startswith("test_chain_"):
                 chain = chains_table.get(name.removeprefix("test_chain_"))
                 named = chain.get("systems") if isinstance(chain, dict) else None
                 if isinstance(named, list | tuple) and named and all(isinstance(entry, str) for entry in named):
                     chain_systems = tuple(named)
-            found.append(DeclaredTest(evidence.key, name, relative, declaration, picker, case, system, chain_systems))
+            found.append(
+                DeclaredTest(evidence.key, name, relative, declaration, picker, case, system, chain_systems, owners)
+            )
     return found, errors
 
 
@@ -181,13 +202,63 @@ def _rows(root: Path) -> list[_Row]:
     for legacy_path, file in register.register_files(root).items():
         for row in register.read_file(file, legacy_path):
             system = row.get("system")
-            found.append(_Row(row.item.key, str(row.get("verdict") or ""), str(system) if system else None))
+            found.append(
+                _Row(
+                    row.item.key,
+                    str(row.get("verdict") or ""),
+                    str(system) if system else None,
+                    row,
+                    tuple(register.owners(row)),
+                )
+            )
     return found
 
 
 def _counts(report: RunReport, system: str) -> dict[str, int]:
     counts = report.systems.get(system, {})
     return {name: int(counts.get(name, 0)) for name in _COUNTS}
+
+
+def _test_outcome(outcomes: Mapping[tuple[str, str], str] | None, test: DeclaredTest) -> str | None:
+    if outcomes is None:
+        return None
+    module = test.source.removesuffix(".py")
+    matched = [
+        outcome
+        for (classname, name), outcome in outcomes.items()
+        if name == test.test
+        and (classname == module or module.endswith("/" + classname) or classname.endswith("/" + module))
+    ]
+    if not matched:
+        return None
+    if all(outcome == "passed" for outcome in matched):
+        return "passed"
+    return next(outcome for outcome in matched if outcome != "passed")
+
+
+def _part_gaps(
+    tests: Iterable[DeclaredTest],
+    units: Iterable[tuple[_Row, register.Owner]],
+    outcomes: Mapping[tuple[str, str], str] | None,
+) -> list[str]:
+    problems: list[str] = []
+    listed = list(tests)
+    for row, owner in units:
+        where = f"{row.key} lines {register.lines_text(owner.lines)}"
+        matching = [test for test in listed if test.item == row.key and owner in test.owners]
+        if not matching:
+            problems.append(f"{where}: no comparison")
+            continue
+        covered = {test.case for test in matching}
+        declared = {case for test in matching for case in test.declaration.cases}
+        for case in sorted(declared - covered):
+            problems.append(f"{where}: case {case} has no test")
+        for test in matching:
+            outcome = _test_outcome(outcomes, test)
+            if outcome != "passed":
+                detail = outcome if outcome is not None else "did not run"
+                problems.append(f"{where}: {test.source}::{test.test} {detail}")
+    return problems
 
 
 def _chosen_cases(tests: Iterable[DeclaredTest]) -> dict[tuple[str, str], DeclaredTest]:
@@ -272,7 +343,7 @@ def junit_path(root: Path) -> Path:
     return report_path(Path(root)).with_name("junit.xml")
 
 
-def _junit_ran(root: Path) -> tuple[set[tuple[str, str]] | None, str | None]:
+def _junit_outcomes(root: Path) -> tuple[dict[tuple[str, str], str] | None, str | None]:
     path = junit_path(root)
     if not path.is_file():
         return None, None
@@ -280,11 +351,29 @@ def _junit_ran(root: Path) -> tuple[set[tuple[str, str]] | None, str | None]:
         tree = ElementTree.parse(path)
     except (OSError, ElementTree.ParseError) as error:
         return None, f"{path}: cannot be read: {error}"
-    ran: set[tuple[str, str]] = set()
+    found: dict[tuple[str, str], str] = {}
     for case in tree.getroot().iter("testcase"):
         classname = str(case.get("classname") or "").replace(".", "/").strip("/")
-        ran.add((classname, str(case.get("name") or "")))
-    return ran, None
+        key = (classname, str(case.get("name") or ""))
+        if case.find("failure") is not None or case.find("error") is not None:
+            outcome = "failed"
+        else:
+            skipped = case.find("skipped")
+            if skipped is None:
+                outcome = "passed"
+            elif "xfail" in str(skipped.get("type") or ""):
+                outcome = "xfailed"
+            else:
+                outcome = "skipped"
+        previous = found.get(key)
+        if previous is None or previous == "passed":
+            found[key] = outcome
+    return found, None
+
+
+def _junit_ran(root: Path) -> tuple[set[tuple[str, str]] | None, str | None]:
+    outcomes, error = _junit_outcomes(root)
+    return (None if outcomes is None else set(outcomes)), error
 
 
 def _test_ran(ran: set[tuple[str, str]], test: DeclaredTest) -> bool:
@@ -430,17 +519,18 @@ def decide(root: Path, report: RunReport, *, tag: str | None = None) -> Decision
     except (CorpusError, OSError) as error:
         stops.append(f"register: {error}")
         rows = []
-    row_system: dict[str, str] = {}
+    row_map: dict[str, register.Row] = {}
     for row in rows:
-        if row.system is not None and row.key not in row_system:
-            row_system[row.key] = row.system
+        if row.row is not None and row.key not in row_map:
+            row_map[row.key] = row.row
     known = {system.name for system in systems}
     released = {system.name for system in systems if system.complete}
-    tests, discovery_errors = _declared_tests(root, known, row_system)
+    tests, discovery_errors = _declared_tests(root, known, row_map)
     stops.extend(discovery_errors)
-    ran, junit_error = _junit_ran(root)
+    outcomes_by_test, junit_error = _junit_outcomes(root)
     if junit_error is not None:
         stops.append(f"test report: {junit_error}")
+    ran = None if outcomes_by_test is None else set(outcomes_by_test)
     rules, ruling_error = _read_rules(root)
     if ruling_error is not None:
         stops.append(f"rulings: {ruling_error}")
@@ -456,15 +546,26 @@ def decide(root: Path, report: RunReport, *, tag: str | None = None) -> Decision
         outcome = SystemOutcome(system.name, system.complete, counts, stored, evidence)
         outcomes.append(outcome)
         reports.append(_summary(outcome))
+        plain_rows = [row for row in rows if row.verdict == "scope-in" and row.system == system.name and not row.parts]
+        part_units = [
+            (row, owner)
+            for row in rows
+            if row.verdict == "scope-in" and row.parts
+            for owner in row.owners
+            if owner.system == system.name
+        ]
+        gaps = _part_gaps(selected, part_units, outcomes_by_test)
         if system.complete:
-            scope_rows = [row for row in rows if row.verdict == "scope-in" and row.system == system.name]
-            for problem in _inventory_problems(selected, scope_rows, counts, ran):
+            for problem in _inventory_problems(selected, plain_rows, counts, ran):
+                stops.append(f"{system.name}: {problem}")
+            for problem in gaps:
                 stops.append(f"{system.name}: {problem}")
             for problem in evidence:
                 stops.append(f"{system.name}: {problem}")
         else:
             unreleased.append(system.name)
             reports.extend(f"{system.name}: {problem}" for problem in evidence)
+            reports.extend(f"{system.name}: {problem}" for problem in gaps)
     if tag is not None and unreleased:
         stops.extend(_history_problems(root, tag, unreleased))
         stops.extend(_docs_problems(root, unreleased))
@@ -485,12 +586,25 @@ def planning_main(root: Path, planning: Path, *, write: bool) -> int:
         if not planning.is_dir():
             print(f"error: planning directory {planning} does not exist", file=sys.stderr)
             return 1
+        listed = {system.name for system in systems}
         missing = [system.name for system in systems if not (planning / system.name / "records").is_dir()]
+        extra = sorted(
+            path.name
+            for path in planning.iterdir()
+            if path.is_dir() and (path / "records").is_dir() and path.name not in listed
+        )
         if missing:
             print(
                 f"error: planning directory {planning} has no records folder for system(s): {', '.join(missing)}",
                 file=sys.stderr,
             )
+        if extra:
+            print(
+                f"error: planning directory {planning} has a records folder for system(s) not listed "
+                f"in systems.toml: {', '.join(extra)}",
+                file=sys.stderr,
+            )
+        if missing or extra:
             return 1
         wanted = {system.name: planning_complete(planning, system.name) for system in systems}
     except (CorpusError, ValueError, OSError) as error:

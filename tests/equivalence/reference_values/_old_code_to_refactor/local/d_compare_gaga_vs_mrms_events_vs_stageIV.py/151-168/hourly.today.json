@@ -1,18 +1,18 @@
 {
-  "archive": "npz-bytes:1:a442d471b28c01bfcb13ac4d3b066ef4627575a3f192b52fe8582581086891d6",
+  "archive": "npz-bytes:1:2acd593936c0c89f627b5df052071e2c45bd34b819dfc49f1b0d2092985ae3cf",
   "digests": {
     "case": "829c0e7bb45dd093139d6c8c0a6efc0be033b499a0dc56f2cd52bc128a438175",
-    "environment": "914ee35528dabf17ab2cd29cd84091a78173468444c173bb99befaf192e49a85",
-    "picker": "0c0585c6982de8a0e06c3bc37ce9e15c84a63790c5bda929727f5c848cd8e330",
-    "prepare": "100175c3a2d6a658641df8d42254ec7fc2fbd9299c893833c910527bc313dda8",
+    "environment": "f45429f2cb95e1dceb017ad375029f08c86e55431ad793506b5192a9b4820508",
+    "picker": "268ff192096b378d6ccb4eddb503b30b4826b724d5c209f4cb31e3885bc259f4",
+    "prepare": "59b722733b09a34a027832ea008534d2c047ad817905de24753688667dc3f665",
     "texts": "0209e7910773a5d3b656b5425288d5aea9762c0dc5eccb01f285e6d610619b28"
   },
   "error": null,
   "identity": {
-    "lock_digest": "f4434df0d8ff5bd1a829456ea7cc5e4c8d968976c4a9bd5a372987b0fb9ee151",
+    "lock_digest": "037b739e6c529c9a6c2e5cca6de658c5de977f427f39c34204bf93a657858632",
     "machine": "x86_64",
     "python_version": "3.13.5",
-    "settings_digest": "206f7066111a41b74449ed8c13ae2b873900fc491ceb7d07ae347f30863859f2"
+    "settings_digest": "2b9345ad40ccaef01f6757efd93c2776f27677f1ec3dfcc8d6bbd5455438be33"
   },
   "source": "_old_code_to_refactor/local/d_compare_gaga_vs_mrms_events_vs_stageIV.py:151-168"
 }

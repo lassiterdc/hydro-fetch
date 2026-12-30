@@ -2,6 +2,9 @@
 
 from __future__ import annotations
 
+import json
+import warnings
+
 import numpy as np
 import pytest
 import xarray as xr
@@ -109,3 +112,20 @@ def test_failures_carry_the_path(tmp_path, kind):
     with pytest.raises(ContainerError) as absent:
         payload_digest(missing)
     assert absent.value.path == missing
+
+
+def test_fixed_width_text_is_stored_in_zarr_as_string(tmp_path):
+    data = xr.Dataset(
+        {"name": ("x", np.array(["aa", "bb"], dtype="<U2"))},
+        coords={"x": [0, 1]},
+    )
+    path = tmp_path / "text.zarr"
+    with warnings.catch_warnings(record=True) as caught:
+        warnings.simplefilter("always")
+        write_zarr(data, path, fields={"source_list": '"[]"'}, record="{}")
+    text = " ".join(str(item.message) for item in caught)
+    assert "FixedLengthUTF32" not in text and "does not have a Zarr V3" not in text
+    meta = json.loads((path / "name" / "zarr.json").read_text(encoding="utf-8"))
+    assert meta["data_type"] == "string"
+    with open_artifact(path) as back:
+        assert list(back["name"].values) == ["aa", "bb"]

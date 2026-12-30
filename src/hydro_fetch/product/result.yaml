@@ -1,0 +1,106 @@
+# The form of a result: the facts every result states, with a version number of its own.
+# A result is no product and has no identity: it states no source list, no step list and no span.
+# Its own version number leaves the version of products, and every product store, alone.
+version: "1.0"
+
+fields:
+  conforms_to:
+    group: core
+    determinism: deterministic
+    subsumption: exact
+  chain_complete:
+    group: core
+    determinism: deterministic
+    subsumption: exact
+  code_identity:
+    group: core
+    determinism: deterministic
+    subsumption: not_compared
+  config_identity:
+    group: core
+    determinism: deterministic
+    subsumption: not_compared
+  value_versions:
+    group: core
+    determinism: deterministic
+    subsumption: exact
+  products:
+    group: core
+    determinism: deterministic
+    subsumption: contains
+  methods:
+    group: core
+    determinism: deterministic
+    subsumption: exact
+  periods:
+    group: core
+    determinism: deterministic
+    subsumption: contains
+  left_out_periods:
+    group: core
+    determinism: deterministic
+    subsumption: contains
+  limits:
+    group: core
+    determinism: deterministic
+    subsumption: exact
+  units:
+    group: physical
+    determinism: deterministic
+    subsumption: exact
+  timestep:
+    group: physical
+    determinism: deterministic
+    subsumption: exact
+  timezone:
+    group: physical
+    determinism: deterministic
+    subsumption: exact
+  crs:
+    group: physical
+    determinism: deterministic
+    subsumption: exact
+  datum:
+    group: physical
+    determinism: deterministic
+    subsumption: exact
+  time_stamp_position:
+    group: physical
+    determinism: deterministic
+    subsumption: exact
+    values:
+      - interval_start
+      - interval_end
+      - instantaneous
+  run_start:
+    group: volatile
+    determinism: volatile
+    subsumption: not_compared
+  run_end:
+    group: volatile
+    determinism: volatile
+    subsumption: not_compared
+  run_duration:
+    group: volatile
+    determinism: volatile
+    subsumption: not_compared
+  host:
+    group: volatile
+    determinism: volatile
+    subsumption: not_compared
+  scheduler_job_id:
+    group: volatile
+    determinism: volatile
+    subsumption: not_compared
+  published:
+    group: volatile
+    determinism: volatile
+    subsumption: not_compared
+  modified:
+    group: volatile
+    determinism: volatile
+    subsumption: not_compared
+  acting_agent:
+    group: volatile
+    determinism: volatile
+    subsumption: not_compared

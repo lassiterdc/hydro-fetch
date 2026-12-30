@@ -25,10 +25,11 @@ import xarray as xr
 from hydro_fetch.delivery.changes import FEATURE, TIME, DeliveryError, apply, spans
 from hydro_fetch.delivery.form import Form
 from hydro_fetch.product.container import FIELD_PREFIX, RECORD_NAME, ContainerError, open_artifact
-from hydro_fetch.product.emit import Artifact, EmitError, FromParents, ParentArtifact, emit
+from hydro_fetch.product.emit import Artifact, EmitError, FromParents, ParentArtifact, emit, span_days
 from hydro_fetch.product.identity import MethodStep
 from hydro_fetch.product.options import OptionRefused
 from hydro_fetch.product.profile import load_profile
+from hydro_fetch.product.record import RecordError, day_of
 
 __all__ = ["DeliveryError", "deliver", "load"]
 
@@ -114,7 +115,11 @@ def deliver(
         steps=steps,
     )
     try:
-        return emit(artifact, origin=FromParents([ParentArtifact(Path(product))], steps), run_context=run_context)
+        return emit(
+            artifact,
+            origin=FromParents([ParentArtifact(Path(product))], steps, _lost_days_in_span(fields)),
+            run_context=run_context,
+        )
     except EmitError as exc:
         raise DeliveryError(str(exc)) from exc
 
@@ -203,6 +208,50 @@ def load(product: str | Path) -> tuple[xr.Dataset, dict[str, Any]]:
         transposed.attrs = {"units": unit}
         data[str(name)] = transposed
     return data, fields
+
+
+def _one_fact(value: Any) -> Any:
+    """Return the one value of a fact stated per variable, or None when it is mixed."""
+    if isinstance(value, Mapping):
+        values = set(value.values())
+        return next(iter(values)) if len(values) == 1 else None
+    return value
+
+
+def _lost_days_in_span(fields: Mapping[str, Any]) -> dict[str, list[str]]:
+    """Return the lost days the product's record states that lie in its own retrieved span.
+
+    A day outside the span was read for the product and not for the delivery, and the check of
+    the delivery write would refuse it.
+    """
+    raw = fields.get("lost_days")
+    if raw is None:
+        return {}
+    if not isinstance(raw, list):
+        raise DeliveryError("lost_days: the product's record states no list of lost days")
+    span = fields.get("retrieved_span")
+    if not isinstance(span, Mapping):
+        raise DeliveryError("the product's record states no readable retrieved span")
+    days = span_days(
+        span,
+        position=_one_fact(fields.get("time_stamp_position")),
+        timestep=_one_fact(fields.get("timestep")),
+    )
+    stated: dict[str, list[str]] = {}
+    for entry in raw:
+        if not isinstance(entry, Mapping) or "dataset" not in entry or "day" not in entry:
+            raise DeliveryError(f"lost_days: {entry!r} names no dataset and day")
+        dataset, text = entry["dataset"], entry["day"]
+        if not isinstance(dataset, str) or not dataset:
+            raise DeliveryError(f"lost_days: {dataset!r} is not a dataset name")
+        try:
+            day = day_of(text, f"lost_days: {dataset}")
+        except RecordError as exc:
+            raise DeliveryError(str(exc)) from exc
+        if days is None or not (days[0] <= day <= days[1]):
+            continue
+        stated.setdefault(dataset, []).append(day.isoformat())
+    return stated
 
 
 def _form_spec(form: Any) -> Form:
@@ -446,8 +495,15 @@ def _artifact(
 
     source_units = fields.get("units")
     units_fact: Any = dict.fromkeys(names, units) if isinstance(source_units, Mapping) else units
-    physical: dict[str, Any] = {"units": units_fact, "timezone": record_timezone}
-    for name in ("timestep", "crs"):
+    source_kinds = fields.get("quantity_kind")
+    if source_kinds is None:
+        raise DeliveryError("quantity_kind: the product's record states none")
+    physical: dict[str, Any] = {
+        "units": units_fact,
+        "quantity_kind": per_variable(source_kinds),
+        "timezone": record_timezone,
+    }
+    for name in ("timestep", "time_stamp_position", "crs"):
         if fields.get(name) is None:
             raise DeliveryError(f"{name}: the product's record states none")
         physical[name] = per_variable(fields[name])

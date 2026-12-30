@@ -46,7 +46,7 @@ complete = false
 [[system]]
 name = "estate"
 sentence = "Projects, locations and external data."
-complete = true
+complete = false
 
 [[system]]
 name = "equivalence"

@@ -2,17 +2,17 @@
   "archive": "npz-bytes:1:8ece122e59eb9da6f4adb234cda2ad56604b634690dc5d0c7557d0414cb32ae2",
   "digests": {
     "case": "f07fc5f8e6a84cbabf88046adf9568174720b7b989307075fb1910eaf33cce9a",
-    "environment": "914ee35528dabf17ab2cd29cd84091a78173468444c173bb99befaf192e49a85",
+    "environment": "f45429f2cb95e1dceb017ad375029f08c86e55431ad793506b5192a9b4820508",
     "picker": "8f7f00bc87c8658bd686aac7f7a979b74617ce1b10122963a44af758eda6bd84",
     "prepare": "d356b71b84a087fb431e8949202ce8a66c56a40c89d45b398fa27506f89525c7",
     "texts": "e3e15e76d0da5cc9d022634eb3a1fdb6aaca9375e75bc4b12a01c1a536851dc8"
   },
   "error": null,
   "identity": {
-    "lock_digest": "f4434df0d8ff5bd1a829456ea7cc5e4c8d968976c4a9bd5a372987b0fb9ee151",
+    "lock_digest": "037b739e6c529c9a6c2e5cca6de658c5de977f427f39c34204bf93a657858632",
     "machine": "x86_64",
     "python_version": "3.13.5",
-    "settings_digest": "206f7066111a41b74449ed8c13ae2b873900fc491ceb7d07ae347f30863859f2"
+    "settings_digest": "2b9345ad40ccaef01f6757efd93c2776f27677f1ec3dfcc8d6bbd5455438be33"
   },
   "source": "_old_code_to_refactor/hpc/_da3_qaqc_resampling.py:105-223"
 }

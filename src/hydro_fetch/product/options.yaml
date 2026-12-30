@@ -10,11 +10,33 @@
 #     options:
 #       <option>:
 #         state: supported                # supported | enabled_future | blocked | ruled_out
+#         gives: product                  # supported only: product | result
 #         implementation: <module>:<function>                       # supported only
-#         window_dependence: {temporal: independent, spatial: dependent}  # supported only
+#         value_version: "1"              # supported only: the label of the values the option gives
+#         window_dependence: {temporal: independent, spatial: dependent}  # supported only, product
 #         known_issues: [<text>]          # supported only, optional
 #         interface_change: <text>        # blocked only
 #         reason: <text>                  # ruled_out only
+#         margins:                        # supported only, one entry for each input role
+#           <role>:
+#             cells: 0                    # whole cells of that input's grid read around the result
+#             days_before: 0              # and whole UTC days read before and after
+#             days_after: 0
+#           <role>:
+#             cells: 0
+#             whole_period: P1M           # in place of the two numbers of days: P1M, P1Y, or the name
+#                                         # of a text setting of the option
+#         # A number of cells or of days may be the name of an integer setting of the option.
+#         result_grid:                    # supported only
+#           input: <role>                 # the grid of the input in that role
+#           grid: {crs: <name>, x: [<low>, <high>], y: [<low>, <high>], nx: <count>, ny: <count>}
+#           # the grid written out; or `none` for a result on no grid, or `unknown` when the grid of
+#           # the result cannot be told before retrieval
+#         kinds:                          # supported only, product
+#           - accepts:                    # one row for each combination of the input roles
+#               <role>: {kind: rate, time: period}   # kind: rate | amount | level; time: instant | period
+#             gives: {kind: amount, time: period}
+#         datum_from: input               # a role or none; required when a row gives a level
 #         settings:                       # supported only, optional
 #           <contested setting>:
 #             type: float                 # float | int | str | bool
@@ -25,21 +47,74 @@
 #             default: 1
 #             ground: <why this one value>
 #
+# A supported option states `margins`, `result_grid` and `kinds`; an option that is not supported
+# has none of them. The input roles are those of the step that runs the option. For the single
+# input of a step applied at retrieval that names no role itself, the entry for `input` applies to
+# the role `source`. A role that a step names itself stays distinct.
+#
+# An option for a result states neither margins, a result grid nor a window dependence. It states
+# its roles instead of margins, rows of kinds without a result, and whether a product with a
+# vertical datum is accepted:
+#
+#         gives: result                   # supported only
+#         roles:                          # supported only, result: how many products each role takes
+#           <role>: one                   # one | at_most_one | one_or_more | any_number
+#         kinds:                          # supported only, result: rows of kinds, accepts only
+#           - accepts:
+#               <role>: any               # any, or {kind: rate, time: period}
+#         vertical_datum: refused         # accepted | refused; left out when every role states any
+#
+# shared:                                 # the code all products share and the library versions it holds
+#   value_version: "1"                    # the label of the shared code
+#   libraries:                            # for each numerical library, the versions that hold the label
+#     numpy: ["2.4.6", "2.5.5"]
+#     xarray: ["2026.9.0", "2026.12.0"]
+#     zarr: ["3.1.6", "3.5.0"]
+#     netcdf4: ["1.7.5", "1.7.6"]
+#     shapely: ["2.2.0"]
+#     rioxarray: ["0.19.0", "0.23.0", "0.25.3"]
+#     pandas: ["3.1.2"]
+#     pint: ["0.25.3", "0.26.2"]
+#     geopandas: ["1.2.1"]
+#
+# units:                                  # one unit for each kind of quantity
+#   rate: mm/h
+#   amount: mm
+#   level: m
+#
+# The units above hold for a product to be made from registered datasets. A finished product is
+# read for its unit, whatever its kind.
+#
 # datasets:
 #   <dataset>:
 #     state: supported                    # same states, with interface_change or reason as above
 #     quantities:                         # mapping from each quantity to its facts
 #       <quantity>:
 #         kind: amount                    # rate | amount | level
-#         time: period                    # instant | period
-#         closing_file: next_day          # same_day | next_day; for a period only
+#         time: period                    # instant | period; an amount is never at an instant
+#         closing_file: next_day          # for a period only: same_day | next_day, the source file
+#                                         # that holds the last period of a UTC day
 #     classes: [<product class>]
 #     axes: [<axis role>]
 #     arose: <how the data arose>
+#     version: <text>                     # the version of the archive
+#     first_day: 2024-01-01               # its first UTC day, quoted or not
+#     grid:                               # the outer edges and numbers of cells, in the coordinates
+#       crs: <name>                       # its products are written in
+#       x: [<low edge>, <high edge>]
+#       y: [<low edge>, <high edge>]
+#       nx: <number of cells>
+#       ny: <number of cells>
+#     # or `grid: none` for a dataset of stations, which must then state its full domain:
+#     full_domain:                        # an area in the form the profile uses
+#       crs: <name>
+#       geometry: {type: Polygon, coordinates: [...]}
 #     library: <library to wrap>          # optional
+#     # A dataset with a grid states no full_domain: the loader makes it from the outer edges.
 #
-# A supported dataset states `kind` and `time` for every quantity, and `closing_file` for a quantity
-# over a period. A dataset that is not supported may leave the facts out.
+# A supported dataset states `version`, `first_day` and `grid`, and `kind` and `time` for every
+# quantity, with `closing_file` for a quantity over a period. A dataset that is not supported may
+# leave these facts out, and may give `quantities` as a list of names.
 
 decisions:
   delivery_missing_inside:
@@ -48,32 +123,117 @@ decisions:
     options:
       interpolate:
         state: supported
+        gives: product
+        value_version: "1"
         implementation: hydro_fetch.delivery.changes:interpolate
         window_dependence: {temporal: dependent, spatial: independent}
+        datum_from: input
+        margins:
+          input: {cells: 0, days_before: 0, days_after: 0}
+        result_grid: {input: input}
+        kinds:
+          - accepts: {input: {kind: rate, time: instant}}
+            gives: {kind: rate, time: instant}
+          - accepts: {input: {kind: rate, time: period}}
+            gives: {kind: rate, time: period}
+          - accepts: {input: {kind: amount, time: period}}
+            gives: {kind: amount, time: period}
+          - accepts: {input: {kind: level, time: instant}}
+            gives: {kind: level, time: instant}
+          - accepts: {input: {kind: level, time: period}}
+            gives: {kind: level, time: period}
       dry:
         state: supported
+        gives: product
+        value_version: "1"
         implementation: hydro_fetch.delivery.changes:dry_inside
         window_dependence: {temporal: dependent, spatial: independent}
+        datum_from: input
+        margins:
+          input: {cells: 0, days_before: 0, days_after: 0}
+        result_grid: {input: input}
+        kinds:
+          - accepts: {input: {kind: rate, time: instant}}
+            gives: {kind: rate, time: instant}
+          - accepts: {input: {kind: rate, time: period}}
+            gives: {kind: rate, time: period}
+          - accepts: {input: {kind: amount, time: period}}
+            gives: {kind: amount, time: period}
+          - accepts: {input: {kind: level, time: instant}}
+            gives: {kind: level, time: instant}
+          - accepts: {input: {kind: level, time: period}}
+            gives: {kind: level, time: period}
   delivery_missing_ends:
     owner: delivery
     policy: selection_required
     options:
       hold:
         state: supported
+        gives: product
+        value_version: "1"
         implementation: hydro_fetch.delivery.changes:hold
         window_dependence: {temporal: dependent, spatial: independent}
+        datum_from: input
+        margins:
+          input: {cells: 0, days_before: 0, days_after: 0}
+        result_grid: {input: input}
+        kinds:
+          - accepts: {input: {kind: rate, time: instant}}
+            gives: {kind: rate, time: instant}
+          - accepts: {input: {kind: rate, time: period}}
+            gives: {kind: rate, time: period}
+          - accepts: {input: {kind: amount, time: period}}
+            gives: {kind: amount, time: period}
+          - accepts: {input: {kind: level, time: instant}}
+            gives: {kind: level, time: instant}
+          - accepts: {input: {kind: level, time: period}}
+            gives: {kind: level, time: period}
       dry:
         state: supported
+        gives: product
+        value_version: "1"
         implementation: hydro_fetch.delivery.changes:dry_ends
         window_dependence: {temporal: dependent, spatial: independent}
+        datum_from: input
+        margins:
+          input: {cells: 0, days_before: 0, days_after: 0}
+        result_grid: {input: input}
+        kinds:
+          - accepts: {input: {kind: rate, time: instant}}
+            gives: {kind: rate, time: instant}
+          - accepts: {input: {kind: rate, time: period}}
+            gives: {kind: rate, time: period}
+          - accepts: {input: {kind: amount, time: period}}
+            gives: {kind: amount, time: period}
+          - accepts: {input: {kind: level, time: instant}}
+            gives: {kind: level, time: instant}
+          - accepts: {input: {kind: level, time: period}}
+            gives: {kind: level, time: period}
   delivery_units:
     owner: delivery
     policy: selection_required
     options:
       linear:
         state: supported
+        gives: product
+        value_version: "1"
         implementation: hydro_fetch.delivery.changes:linear
         window_dependence: {temporal: independent, spatial: independent}
+        datum_from: input
+        margins:
+          input: {cells: 0, days_before: 0, days_after: 0}
+        result_grid: {input: input}
+        kinds:
+          - accepts: {input: {kind: rate, time: instant}}
+            gives: {kind: rate, time: instant}
+          - accepts: {input: {kind: rate, time: period}}
+            gives: {kind: rate, time: period}
+          - accepts: {input: {kind: amount, time: period}}
+            gives: {kind: amount, time: period}
+          - accepts: {input: {kind: level, time: instant}}
+            gives: {kind: level, time: instant}
+          - accepts: {input: {kind: level, time: period}}
+            gives: {kind: level, time: period}
         settings:
           target:
             type: str
@@ -84,8 +244,25 @@ decisions:
     options:
       zone:
         state: supported
+        gives: product
+        value_version: "1"
         implementation: hydro_fetch.delivery.changes:clock_zone
         window_dependence: {temporal: independent, spatial: independent}
+        datum_from: input
+        margins:
+          input: {cells: 0, days_before: 0, days_after: 0}
+        result_grid: {input: input}
+        kinds:
+          - accepts: {input: {kind: rate, time: instant}}
+            gives: {kind: rate, time: instant}
+          - accepts: {input: {kind: rate, time: period}}
+            gives: {kind: rate, time: period}
+          - accepts: {input: {kind: amount, time: period}}
+            gives: {kind: amount, time: period}
+          - accepts: {input: {kind: level, time: instant}}
+            gives: {kind: level, time: instant}
+          - accepts: {input: {kind: level, time: period}}
+            gives: {kind: level, time: period}
         settings:
           clock:
             type: str
@@ -96,8 +273,25 @@ decisions:
     options:
       shorten:
         state: supported
+        gives: product
+        value_version: "1"
         implementation: hydro_fetch.delivery.changes:shorten
         window_dependence: {temporal: independent, spatial: independent}
+        datum_from: input
+        margins:
+          input: {cells: 0, days_before: 0, days_after: 0}
+        result_grid: {input: input}
+        kinds:
+          - accepts: {input: {kind: rate, time: instant}}
+            gives: {kind: rate, time: instant}
+          - accepts: {input: {kind: rate, time: period}}
+            gives: {kind: rate, time: period}
+          - accepts: {input: {kind: amount, time: period}}
+            gives: {kind: amount, time: period}
+          - accepts: {input: {kind: level, time: instant}}
+            gives: {kind: level, time: instant}
+          - accepts: {input: {kind: level, time: period}}
+            gives: {kind: level, time: period}
         settings:
           length:
             type: int
@@ -107,4 +301,23 @@ decisions:
             type: str
             default: _t
             ground: the column with this ending holds the exact value as text
+
+shared:
+  value_version: "1"
+  libraries:
+    numpy: ["2.4.6", "2.5.5"]
+    xarray: ["2026.9.0", "2026.12.0"]
+    zarr: ["3.1.6", "3.5.0"]
+    netcdf4: ["1.7.5", "1.7.6"]
+    shapely: ["2.2.0"]
+    rioxarray: ["0.19.0", "0.23.0", "0.25.3"]
+    pandas: ["3.1.2"]
+    pint: ["0.25.3", "0.26.2"]
+    geopandas: ["1.2.1"]
+
+units:
+  rate: mm/h
+  amount: mm
+  level: m
+
 datasets: {}

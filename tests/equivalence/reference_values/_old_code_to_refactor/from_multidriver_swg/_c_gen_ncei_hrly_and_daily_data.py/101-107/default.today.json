@@ -2,17 +2,17 @@
   "archive": "npz-bytes:1:1411031d9467fb105756821bf04f10dba0d2e307b78ccdffcb47e1d2c2d5a4cf",
   "digests": {
     "case": "02716a83ff30ad51a83efe00a5a6326ba9c56e20bf1e2c3d0d9601ec5faea405",
-    "environment": "914ee35528dabf17ab2cd29cd84091a78173468444c173bb99befaf192e49a85",
+    "environment": "f45429f2cb95e1dceb017ad375029f08c86e55431ad793506b5192a9b4820508",
     "picker": "d75ce0ff786b406caca91a959efba18a457ccbeaf4cc9516d4d427d4cdb8fd56",
     "prepare": "1850a36bc49243c3eb8a0555d77545d0b2b9277271bdeb2540f7784b0fdb974c",
     "texts": "359944b38fe47234a0e90d1b8e4d7974667c28fef9e5a86b43ad4a2adc53802a"
   },
   "error": null,
   "identity": {
-    "lock_digest": "f4434df0d8ff5bd1a829456ea7cc5e4c8d968976c4a9bd5a372987b0fb9ee151",
+    "lock_digest": "037b739e6c529c9a6c2e5cca6de658c5de977f427f39c34204bf93a657858632",
     "machine": "x86_64",
     "python_version": "3.13.5",
-    "settings_digest": "206f7066111a41b74449ed8c13ae2b873900fc491ceb7d07ae347f30863859f2"
+    "settings_digest": "2b9345ad40ccaef01f6757efd93c2776f27677f1ec3dfcc8d6bbd5455438be33"
   },
   "source": "_old_code_to_refactor/from_multidriver_swg/_c_gen_ncei_hrly_and_daily_data.py:101-107"
 }

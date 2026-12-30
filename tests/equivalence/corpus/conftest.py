@@ -126,12 +126,16 @@ def _chain_name_of_test(name: str) -> str | None:
     return name.removeprefix("test_chain_") if name.startswith("test_chain_") else None
 
 
-def _install_registration_reader() -> None:
+def _install_registration_reader(lines: tuple[tuple[int, int], ...] = ()) -> None:
     """Make the equivalence decorator read registration through the table, not table text."""
     from hydro_fetch.equivalence import licence
 
     _STATE["registration_reader"] = licence.new_code_registered
-    licence.new_code_registered = red.registered
+
+    def registered(root: Path, item: str) -> bool:
+        return red.registered(root, item, lines=lines)
+
+    licence.new_code_registered = registered
 
 
 def _restore_registration_reader() -> None:
@@ -154,6 +158,7 @@ def _reset() -> None:
             "waiting": set(),
             "observed": {},
             "item_systems": {},
+            "lines": {},
         }
     )
     report.clear_accepted_corrections()
@@ -182,7 +187,7 @@ def pytest_collection_modifyitems(session: pytest.Session, config: pytest.Config
     run_report = red.RunReport.empty(sorted(known))
     _STATE["report"] = run_report
     try:
-        mismatches = environment.compare(environment.current_name())
+        mismatches = environment.compare(environment.current_name()) + reference_values.environment_differences(ROOT)
     except Exception as error:
         cause = f"the environment cannot be compared: {type(error).__name__}: {error}"
         run_report.record_environment_void([cause])
@@ -216,23 +221,28 @@ def pytest_collection_modifyitems(session: pytest.Session, config: pytest.Config
     complete = {record.name for record in register.system_records(ROOT) if record.complete}
     try:
         item_systems = red.systems_by_item(ROOT)
+        rows = red.item_rows(ROOT)
     except Exception as error:
         _replace(items, selected, [_error_item(session, "register-error", error)])
         return
     _STATE["item_systems"] = item_systems
-    _install_registration_reader()
-    needed: dict[str, list[tuple[pytest.Item, str]]] = {}
+    needed: dict[str, list[tuple[pytest.Item, str, tuple[tuple[int, int], ...]]]] = {}
     unattributed: list[tuple[pytest.Item, str]] = []
     for item in selected:
-        key = red.item_of(getattr(item, "obj", None))
+        obj = getattr(item, "obj", None)
+        key = red.item_of(obj)
         if key is None:
             stem = Path(str(getattr(item, "path", ""))).stem
             _STATE["systems"][item.nodeid] = (stem,) if stem in known else ()
             continue
-        system = item_systems.get(key)
-        if system is None:
+        lines = red.lines_of(obj) or ()
+        row = rows.get(key)
+        owner = register.owner_of(row, lines) if row is not None else None
+        if row is None or owner is None or not owner.system:
             unattributed.append((item, key))
             continue
+        system = owner.system
+        _STATE["lines"][item.nodeid] = lines
         chain_name = _chain_name_of_test(item.name)
         chain = chain_systems.get(chain_name) if chain_name is not None else None
         if chain is None:
@@ -240,7 +250,7 @@ def pytest_collection_modifyitems(session: pytest.Session, config: pytest.Config
         else:
             _STATE["waiting"].add(item.nodeid)
             _STATE["systems"][item.nodeid] = (system,) if set(chain) <= complete else ()
-        needed.setdefault(system, []).append((item, key))
+        needed.setdefault(system, []).append((item, key, lines))
     replacements: list[tuple[list[pytest.Item], CorpusErrorItem]] = []
     if unattributed:
         keys = ", ".join(sorted({key for _, key in unattributed}))
@@ -259,20 +269,33 @@ def pytest_collection_modifyitems(session: pytest.Session, config: pytest.Config
             table_errors[system] = error
     for system, error in table_errors.items():
         item = _error_item(session, f"table-error-{system}", error, system=system)
-        replacements.append(([entry for entry, _ in needed.get(system, [])], item))
+        replacements.append(([entry for entry, _, _ in needed.get(system, [])], item))
     for removed, replacement in replacements:
         _replace(items, removed, [replacement])
     for system, pairs in needed.items():
         table = readings.get(system)
         if table is None:
             continue
-        for item, key in pairs:
-            found = table.entries.get(key)
+        for item, key, lines in pairs:
+            found = table.get(key, lines)
             if found is None:
-                item.add_marker(red.waiting_mark(key))
+                item.add_marker(red.waiting_mark(key, lines))
                 _STATE["waiting"].add(item.nodeid)
             else:
                 _STATE["retrofit"][item.nodeid] = found.retrofit
+
+
+def pytest_runtest_setup(item: pytest.Item) -> None:
+    """Read registration through the table only while a corpus test runs."""
+    if _is_corpus(item):
+        _install_registration_reader(_STATE.get("lines", {}).get(item.nodeid, ()))
+    else:
+        _restore_registration_reader()
+
+
+def pytest_runtest_teardown(item: pytest.Item) -> None:
+    if _is_corpus(item):
+        _restore_registration_reader()
 
 
 @pytest.fixture(autouse=True)

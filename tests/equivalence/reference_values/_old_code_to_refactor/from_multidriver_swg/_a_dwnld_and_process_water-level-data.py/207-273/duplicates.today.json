@@ -1,18 +1,18 @@
 {
-  "archive": "npz-bytes:1:5dcfe8e48f00aa6eeca8e863250176c9ac5dbb3cd0c9cd6eddc16fbed38d66e7",
+  "archive": "npz-bytes:1:42139dc49d35fef50556ab966bd42090a8d1ea4a2628df80804ce2f1d41f93e0",
   "digests": {
     "case": "d7e0e15ef755775aeb67db3007bc093dfd331a9df9788bd54bfc6e3d96553e39",
-    "environment": "914ee35528dabf17ab2cd29cd84091a78173468444c173bb99befaf192e49a85",
-    "picker": "6204d5d050a274a8e9e98c2423ba79bed8579ab83588fa9d4db0300740d4be1a",
+    "environment": "f45429f2cb95e1dceb017ad375029f08c86e55431ad793506b5192a9b4820508",
+    "picker": "35ccf50bfadd56f3224b5b424213b59ef890e43ed95fb7cfda49247b24bdf68a",
     "prepare": "d50931749a05464a32101f9ae1c38e4732367f5dd8b56f668b44cc4aeb4a571a",
     "texts": "f538fd3d804583eb9bc3d8164fd58a0088ab5e027650c391678f9133cf643ca6"
   },
   "error": null,
   "identity": {
-    "lock_digest": "f4434df0d8ff5bd1a829456ea7cc5e4c8d968976c4a9bd5a372987b0fb9ee151",
+    "lock_digest": "037b739e6c529c9a6c2e5cca6de658c5de977f427f39c34204bf93a657858632",
     "machine": "x86_64",
     "python_version": "3.13.5",
-    "settings_digest": "206f7066111a41b74449ed8c13ae2b873900fc491ceb7d07ae347f30863859f2"
+    "settings_digest": "2b9345ad40ccaef01f6757efd93c2776f27677f1ec3dfcc8d6bbd5455438be33"
   },
   "source": "_old_code_to_refactor/from_multidriver_swg/_a_dwnld_and_process_water-level-data.py:207-273"
 }

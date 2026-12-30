@@ -1,9 +1,11 @@
 #!/usr/bin/env python3
-"""Gate the versioned product profile: classify every field and refuse a careless change.
+"""Gate the versioned forms: classify every field and refuse a careless change.
 
-Compares ``src/hydro_fetch/product/profile.yaml`` with the version at ``--base``. Exit 0 means
-clean, 1 means the change is refused, 2 means a file cannot be read. With no earlier file at the
-base revision it checks the field classification only.
+Compares the product profile ``src/hydro_fetch/product/profile.yaml`` and the result form
+``src/hydro_fetch/product/result.yaml`` with their versions at ``--base``. Exit 0 means clean, 1
+means the change is refused, 2 means a file cannot be read. With no earlier file at the base
+revision it checks the field classification only. ``--profile`` and ``--result`` select the files
+to check; with neither, both shipped files are checked.
 """
 
 from __future__ import annotations
@@ -19,11 +21,13 @@ import yaml
 
 ROOT = Path(__file__).resolve().parent.parent
 PROFILE_RELATIVE = Path("src/hydro_fetch/product/profile.yaml")
+RESULT_RELATIVE = Path("src/hydro_fetch/product/result.yaml")
 
 VERSION_PATTERN = re.compile(r"^(\d+)\.(\d+)$")
 DETERMINISM = ("deterministic", "volatile")
 SUBSUMPTION = ("exact", "contains", "not_compared")
 PART_NAMES = ("fields", "axis_roles", "classes", "formats")
+RESULT_PART_NAMES = ("fields",)
 
 
 class UnreadableError(Exception):
@@ -120,7 +124,7 @@ def _part_mapping(document: dict[str, Any], part: str, label: str) -> dict[str, 
     return value
 
 
-def compare(old: dict[str, Any], new: dict[str, Any]) -> list[str]:
+def compare(old: dict[str, Any], new: dict[str, Any], parts: tuple[str, ...] = PART_NAMES) -> list[str]:
     """Return the refusal messages for changing `old` into `new`."""
     errors = classification_errors(new)
     old_version = _parse_version(old, "base profile")
@@ -129,7 +133,7 @@ def compare(old: dict[str, Any], new: dict[str, Any]) -> list[str]:
         errors.append(f"version: {new.get('version')} goes down from {old.get('version')}")
     major = new_version[0] > old_version[0]
     minor = major or (new_version[0] == old_version[0] and new_version[1] > old_version[1])
-    for part in PART_NAMES:
+    for part in parts:
         before = _part_mapping(old, part, "base profile")
         after = _part_mapping(new, part, "profile")
         for name in before:
@@ -144,17 +148,33 @@ def compare(old: dict[str, Any], new: dict[str, Any]) -> list[str]:
     return errors
 
 
+def _check(path: Path, base: str | None, parts: tuple[str, ...]) -> list[str]:
+    current = read_profile(path)
+    earlier = read_base_profile(path, base) if base else None
+    return classification_errors(current) if earlier is None else compare(earlier, current, parts)
+
+
 def main(argv: list[str] | None = None) -> int:
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--base", help="git revision holding the earlier profile")
-    parser.add_argument("--profile", default=str(ROOT / PROFILE_RELATIVE), help="path to the current profile")
+    parser.add_argument("--base", help="git revision holding the earlier forms")
+    parser.add_argument("--profile", help="path to the current profile")
+    parser.add_argument("--result", help="path to the current result form")
     args = parser.parse_args(argv)
 
-    path = Path(args.profile)
+    targets: list[tuple[Path, tuple[str, ...]]] = []
+    if args.profile is not None:
+        targets.append((Path(args.profile), PART_NAMES))
+    if args.result is not None:
+        targets.append((Path(args.result), RESULT_PART_NAMES))
+    if not targets:
+        targets = [
+            (ROOT / PROFILE_RELATIVE, PART_NAMES),
+            (ROOT / RESULT_RELATIVE, RESULT_PART_NAMES),
+        ]
+    errors: list[str] = []
     try:
-        current = read_profile(path)
-        base = read_base_profile(path, args.base) if args.base else None
-        errors = classification_errors(current) if base is None else compare(base, current)
+        for path, parts in targets:
+            errors.extend(_check(path, args.base, parts))
     except UnreadableError as exc:
         print(f"profile gate: {exc}", file=sys.stderr)
         return 2

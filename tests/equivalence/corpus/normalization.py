@@ -14,7 +14,6 @@ import gzip
 import json
 import os
 import shutil
-import struct
 import sys
 import time
 import types
@@ -23,7 +22,6 @@ from glob import glob
 from pathlib import Path
 
 import cfgrib
-import geopandas as gp
 import numpy as np
 import pandas as pd
 import pytz
@@ -46,7 +44,6 @@ A2 = f"{LEGACY}/local/a2_create_mrms_vs_gage_csv.py"
 A1 = f"{LEGACY}/local/a1_created_daily_and_monthly_local_mrms_netcdfs.py"
 NCEI = f"{LEGACY}/from_multidriver_swg/_c_gen_ncei_hrly_and_daily_data.py"
 WSHED = f"{LEGACY}/from_multidriver_swg/_b_gen_wshed-precip-tseries-from-mrms.py"
-DWLD = f"{LEGACY}/from_multidriver_swg/_a_dwnld_and_process_water-level-data.py"
 UTILS = f"{LEGACY}/hpc/__utils.py"
 CMBN = f"{LEGACY}/hpc/_da_cmbn_to_dly_ncs_frmtd_for_RainyDay.py"
 
@@ -649,211 +646,6 @@ test_wshed_apply_signed = equivalence(
         "aorc_longitude": lambda value: list(value) == [-170.0, -10.0, 10.0],
     },
 )(wshed_apply_pick_signed)
-
-# ---------------------------------------------------------------------------
-# _a_dwnld_and_process_water-level-data.py:207-273 -- water level, surge, csv, map, SWMM (defect b)
-# ---------------------------------------------------------------------------
-
-DWLD_KEY = f"{DWLD}:207-273"
-
-
-def _dwld_default_values():
-    return {
-        "wl_time": np.array(["2020-01-01T00:00", "2020-01-01T00:06"], dtype="datetime64[s]"),
-        "wl_value": np.array([3.0, 3.5], dtype="f8"),
-        "tide_time": np.array(["2020-01-01T00:00", "2020-01-01T00:06"], dtype="datetime64[s]"),
-        "tide_value": np.array([1.0, 1.5], dtype="f8"),
-        "hourly_time": np.array(["2020-01-01T00:00"], dtype="datetime64[s]"),
-        "hourly_value": np.array([2.0], dtype="f8"),
-        "metadata_name": "Sewells Point",
-        "metadata_lat": 36.9467,
-        "metadata_lng": -76.3308,
-    }
-
-
-def _dwld_duplicates_values():
-    return {
-        "wl_time": np.array(
-            ["2020-01-01T00:00", "2020-01-01T00:00", "2020-01-01T00:06", "2020-01-01T00:12"],
-            dtype="datetime64[s]",
-        ),
-        "wl_value": np.array([3.0, 9.0, np.nan, 5.0], dtype="f8"),
-        "tide_time": np.array(
-            ["2020-01-01T00:00", "2020-01-01T00:00", "2020-01-01T00:06", "2020-01-01T00:12"],
-            dtype="datetime64[s]",
-        ),
-        "tide_value": np.array([1.0, 7.0, 2.0, 1.0], dtype="f8"),
-        "hourly_time": np.array(["2020-01-01T00:12", "2020-01-01T01:00"], dtype="datetime64[s]"),
-        "hourly_value": np.array([4.0, 6.0], dtype="f8"),
-        "metadata_name": "Sewells Point",
-        "metadata_lat": 36.9467,
-        "metadata_lng": -76.3308,
-    }
-
-
-def _dwld_build(values, folder):
-    def frame(times, numbers, column):
-        return pd.DataFrame({column: np.asarray(numbers, dtype="f8")}, index=pd.DatetimeIndex(times))
-
-    station = types.SimpleNamespace(
-        metadata={
-            "name": str(values["metadata_name"]),
-            "lat": float(values["metadata_lat"]),
-            "lng": float(values["metadata_lng"]),
-        }
-    )
-    return {
-        "lst_dfs_wl": [frame(values["wl_time"], values["wl_value"], "v")],
-        "lst_dfs_tide_pred": [frame(values["tide_time"], values["tide_value"], "v")],
-        "lst_dfs_hourly_height": [frame(values["hourly_time"], values["hourly_value"], "v")],
-        "sta": station,
-        "f_out_a_meta": str(folder / "metadata.json"),
-        "f_water_level_storm_surge": str(folder / "water_level.csv"),
-        "f_water_level_storm_surge_hrly": str(folder / "water_level_hrly.csv"),
-        "f_out_a_shp": str(folder / "gage.shp"),
-        "f_out_swmm_waterlevel": str(folder / "water_level.dat"),
-    }
-
-
-@lift(
-    DWLD_KEY,
-    cases={
-        "default": Case(values=_dwld_default_values, build=_dwld_build),
-        "duplicates": Case(values=_dwld_duplicates_values, build=_dwld_build),
-    },
-)
-def dwld_prepare(loaded):
-    return {
-        "pd": pd,
-        "json": json,
-        "gp": gp,
-        "lst_dfs_wl": loaded["lst_dfs_wl"],
-        "lst_dfs_tide_pred": loaded["lst_dfs_tide_pred"],
-        "lst_dfs_hourly_height": loaded["lst_dfs_hourly_height"],
-        "sta": loaded["sta"],
-        "f_out_a_meta": loaded["f_out_a_meta"],
-        "f_water_level_storm_surge": loaded["f_water_level_storm_surge"],
-        "f_water_level_storm_surge_hrly": loaded["f_water_level_storm_surge_hrly"],
-        "f_out_a_shp": loaded["f_out_a_shp"],
-        "f_out_swmm_waterlevel": loaded["f_out_swmm_waterlevel"],
-    }, {}
-
-
-def dwld_pick_default(namespace):
-    surge = pd.read_csv(namespace["f_water_level_storm_surge"], parse_dates=["date_time"])
-    hourly = pd.read_csv(namespace["f_water_level_storm_surge_hrly"], parse_dates=["date_time"])
-    meta = json.loads(Path(namespace["f_out_a_meta"]).read_text(encoding="utf-8"))
-    shp = Path(namespace["f_out_a_shp"]).read_bytes()
-    point = struct.unpack_from("<2d", shp, 112)
-    lines = Path(namespace["f_out_swmm_waterlevel"]).read_text(encoding="utf-8").splitlines()
-    return {
-        "surge_time": surge["date_time"].to_numpy().astype("datetime64[s]"),
-        "surge_waterlevel": surge["waterlevel_ft"].to_numpy().astype("f8"),
-        "surge_tide": surge["tide_ft"].to_numpy().astype("f8"),
-        "surge_ft": surge["surge_ft"].to_numpy().astype("f8"),
-        "hourly_time": hourly["date_time"].to_numpy().astype("datetime64[s]"),
-        "hourly_waterlevel": hourly["waterlevel_ft_hrly"].to_numpy().astype("f8"),
-        "hourly_tide": hourly["tide_ft"].to_numpy().astype("f8"),
-        "hourly_surge_ft": hourly["surge_ft_hrly"].to_numpy().astype("f8"),
-        "gage_point_coordinates": np.array([point[0], point[1]], dtype="f8"),
-        "metadata_name": np.array([meta["name"]], dtype=str),
-        "metadata_lat": np.array(meta["lat"], dtype="f8"),
-        "metadata_lng": np.array(meta["lng"], dtype="f8"),
-        "swmm_lines": np.array(lines, dtype=str),
-    }
-
-
-def dwld_pick_duplicates(namespace):
-    surge = pd.read_csv(namespace["f_water_level_storm_surge"], parse_dates=["date_time"])
-    hourly = pd.read_csv(namespace["f_water_level_storm_surge_hrly"], parse_dates=["date_time"])
-    meta = json.loads(Path(namespace["f_out_a_meta"]).read_text(encoding="utf-8"))
-    shp = Path(namespace["f_out_a_shp"]).read_bytes()
-    point = struct.unpack_from("<2d", shp, 112)
-    lines = Path(namespace["f_out_swmm_waterlevel"]).read_text(encoding="utf-8").splitlines()
-    return {
-        "surge_time": surge["date_time"].to_numpy().astype("datetime64[s]"),
-        "surge_waterlevel": surge["waterlevel_ft"].to_numpy().astype("f8"),
-        "surge_tide": surge["tide_ft"].to_numpy().astype("f8"),
-        "surge_ft": surge["surge_ft"].to_numpy().astype("f8"),
-        "hourly_time": hourly["date_time"].to_numpy().astype("datetime64[s]"),
-        "hourly_waterlevel": hourly["waterlevel_ft_hrly"].to_numpy().astype("f8"),
-        "hourly_tide": hourly["tide_ft"].to_numpy().astype("f8"),
-        "hourly_surge_ft": hourly["surge_ft_hrly"].to_numpy().astype("f8"),
-        "gage_point_coordinates": np.array([point[0], point[1]], dtype="f8"),
-        "metadata_name": np.array([meta["name"]], dtype=str),
-        "metadata_lat": np.array(meta["lat"], dtype="f8"),
-        "metadata_lng": np.array(meta["lng"], dtype="f8"),
-        "swmm_lines": np.array(lines, dtype=str),
-    }
-
-
-_hand_dwld_default = {
-    "surge_time": lambda value: (
-        list(value.astype("datetime64[s]").astype(str)) == ["2020-01-01T05:00:00", "2020-01-01T05:06:00"]
-    ),
-    "surge_waterlevel": lambda value: list(value) == [3.0, 3.5],
-    "surge_tide": lambda value: list(value) == [1.0, 1.5],
-    "surge_ft": lambda value: list(value) == [2.0, 2.0],
-    "hourly_time": lambda value: list(value.astype("datetime64[s]").astype(str)) == ["2020-01-01T05:00:00"],
-    "hourly_waterlevel": lambda value: list(value) == [2.0],
-    "hourly_tide": lambda value: list(value) == [1.0],
-    "hourly_surge_ft": lambda value: list(value) == [1.0],
-    "metadata_name": lambda value: list(value) == ["Sewells Point"],
-    "metadata_lat": lambda value: float(value) == 36.9467,
-    "metadata_lng": lambda value: float(value) == -76.3308,
-    "swmm_lines": lambda value: (
-        list(value)
-        == [
-            ";;Sewells Point Water Level Data",
-            ";;Water Level (ft)",
-            "01/01/2020\t05:00:00\t3.0",
-            "01/01/2020\t05:06:00\t3.5",
-        ]
-    ),
-}
-
-_hand_dwld_duplicates = {
-    "surge_time": lambda value: (
-        list(value.astype("datetime64[s]").astype(str)) == ["2020-01-01T05:00:00", "2020-01-01T05:12:00"]
-    ),
-    "surge_waterlevel": lambda value: list(value) == [3.0, 5.0],
-    "surge_tide": lambda value: list(value) == [1.0, 1.0],
-    "surge_ft": lambda value: list(value) == [2.0, 4.0],
-    "hourly_time": lambda value: list(value.astype("datetime64[s]").astype(str)) == ["2020-01-01T05:12:00"],
-    "hourly_waterlevel": lambda value: list(value) == [4.0],
-    "hourly_tide": lambda value: list(value) == [1.0],
-    "hourly_surge_ft": lambda value: list(value) == [3.0],
-    "metadata_name": lambda value: list(value) == ["Sewells Point"],
-    "metadata_lat": lambda value: float(value) == 36.9467,
-    "metadata_lng": lambda value: float(value) == -76.3308,
-    "swmm_lines": lambda value: (
-        list(value)
-        == [
-            ";;Sewells Point Water Level Data",
-            ";;Water Level (ft)",
-            "01/01/2020\t05:00:00\t3.0",
-            "01/01/2020\t05:12:00\t5.0",
-        ]
-    ),
-}
-
-test_dwld_water_level_default = equivalence(
-    _evidence(DWLD, 207, 273, "build water-level dataset, csv, map and SWMM export"),
-    declaration=dwld_prepare,
-    new=red.new_side(DWLD_KEY),
-    case="default",
-    hand_worked=_hand_dwld_default,
-    right={"gage_point_coordinates": np.array([-76.3308, 36.9467], dtype="f8")},
-)(dwld_pick_default)
-
-test_dwld_water_level_duplicates = equivalence(
-    _evidence(DWLD, 207, 273, "build water-level dataset, csv, map and SWMM export"),
-    declaration=dwld_prepare,
-    new=red.new_side(DWLD_KEY),
-    case="duplicates",
-    hand_worked=_hand_dwld_duplicates,
-    right={"gage_point_coordinates": np.array([-76.3308, 36.9467], dtype="f8")},
-)(dwld_pick_duplicates)
 
 # ---------------------------------------------------------------------------
 # hpc/__utils.py:135-152 -- remove_vars
@@ -1821,10 +1613,6 @@ EXPECTED = [
     rv.Expected(wshed_apply_prepare, wshed_apply_pick_unsigned, "unsigned", "today"),
     rv.Expected(wshed_apply_prepare, wshed_apply_pick_signed, "signed", "old"),
     rv.Expected(wshed_apply_prepare, wshed_apply_pick_signed, "signed", "today"),
-    rv.Expected(dwld_prepare, dwld_pick_default, "default", "old"),
-    rv.Expected(dwld_prepare, dwld_pick_default, "default", "today"),
-    rv.Expected(dwld_prepare, dwld_pick_duplicates, "duplicates", "old"),
-    rv.Expected(dwld_prepare, dwld_pick_duplicates, "duplicates", "today"),
     rv.Expected(utils_remove_prepare, utils_remove_pick_present, "present", "old"),
     rv.Expected(utils_remove_prepare, utils_remove_pick_present, "present", "today"),
     rv.Expected(utils_remove_prepare, utils_remove_pick_absent, "absent", "old"),
