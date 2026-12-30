@@ -3,7 +3,7 @@
 `emit` reads no configuration and no log. What it records comes from the artifact, its origin,
 the run context and the records its parents carry. The artifact and its sidecar are written under
 temporary names beside the target, and the sidecar is renamed first, so an artifact that exists
-has its sidecar.
+has its sidecar. `stamp_run_end` later adds the end of a run to the sidecars that run wrote.
 """
 
 from __future__ import annotations
@@ -66,6 +66,8 @@ from hydro_fetch.product.record import (
     deterministic_record,
     retrievals_from_selection,
     source_files,
+    volatile_place,
+    with_volatile,
 )
 from hydro_fetch.product.result import (
     RESULT_MARK_VALUE,
@@ -94,6 +96,7 @@ __all__ = [
     "emit",
     "origin_from_records",
     "span_days",
+    "stamp_run_end",
 ]
 
 SOURCE_ROLE = "source"
@@ -1045,3 +1048,104 @@ def emit(
         return _write_under(artifact, path, held_name, record, writer)
     with hold_name(path, "emit", replace=False) as held:
         return _write_under(artifact, path, held, record, writer)
+
+
+def _time_with_offset(value: Any) -> datetime | None:
+    """Return the ISO 8601 time of `value` when it states an offset, or None."""
+    if not isinstance(value, str):
+        return None
+    try:
+        stamp = datetime.fromisoformat(value)
+    except ValueError:
+        return None
+    return None if stamp.utcoffset() is None else stamp
+
+
+def _ended_sidecar(path: Path, facts: Mapping[str, str]) -> str | None:
+    """Return the sidecar text of `path` with the end of its run added, or None when it holds both facts.
+
+    `facts` holds `run_id`, `run_end` and `run_duration`. A refusal raises `EmitError` with the
+    reason and without the path.
+    """
+    if not path.exists():
+        raise EmitError("the file is missing")
+    try:
+        document = json.loads(path.with_name(path.name + SIDECAR_SUFFIX).read_text(encoding="utf-8"))
+        entities = {entity["@id"]: entity for entity in document["@graph"]}
+        recorded = {}
+        for name in ("run_start", *facts):
+            entity_id, term = volatile_place(name)
+            entity = entities.get(entity_id, {})
+            if term in entity:
+                recorded[name] = entity[term]
+    except (OSError, ValueError, TypeError, KeyError) as exc:
+        raise EmitError(f"its sidecar cannot be read: {exc}") from exc
+    if "run_id" not in recorded:
+        raise EmitError("its sidecar records no run_id")
+    for name, value in facts.items():
+        if name in recorded and recorded[name] != value:
+            raise EmitError(f"its sidecar records {name} {recorded[name]!r}, not {value!r}")
+    if "run_start" in recorded:
+        start = _time_with_offset(recorded["run_start"])
+        if start is None:
+            raise EmitError(f"its run_start {recorded['run_start']!r} is not a time with an offset")
+        if datetime.fromisoformat(facts["run_end"]) < start:
+            raise EmitError(f"run_end {facts['run_end']!r} lies before its run_start {recorded['run_start']!r}")
+    missing = {name: value for name, value in facts.items() if name not in recorded}
+    if not missing:
+        return None
+    try:
+        return canonical_json(with_volatile(document, missing))
+    except (ValueError, TypeError, KeyError) as exc:
+        raise EmitError(f"its sidecar cannot be read: {exc}") from exc
+
+
+def stamp_run_end(paths: Iterable[str | Path], *, run_id: str, run_end: str, run_duration: str) -> tuple[Path, ...]:
+    """Write the end and the duration of a run into the sidecars of the files that run wrote.
+
+    `paths` names products, deliveries or results. A sidecar is stamped only when it records
+    `run_id`. `run_end` is an ISO 8601 time with an offset that does not come before the recorded
+    start of the run; end and duration are stored as given. The return value names the files whose
+    sidecar changed, so a second call returns none and a call after a kill completes the rest.
+
+    Every sidecar is checked first, and one refusal raises `EmitError` and changes nothing. A file
+    that another run replaces during the call is left as it is, the others are stamped, and the
+    `EmitError` raised at the end names it. No artifact is opened or written.
+    """
+    facts = {"run_id": run_id, "run_end": run_end, "run_duration": run_duration}
+    for name, value in facts.items():
+        if not isinstance(value, str) or not value:
+            raise EmitError(f"{name}: must be a non-empty text, not {value!r}")
+    if _time_with_offset(run_end) is None:
+        raise EmitError(f"run_end: {run_end!r} is not an ISO 8601 time with an offset")
+
+    pending: list[Path] = []
+    refused: list[str] = []
+    for path in map(Path, paths):
+        try:
+            if _ended_sidecar(path, facts) is not None:
+                pending.append(path)
+        except EmitError as exc:
+            refused.append(f"{path}: {exc}")
+    if refused:
+        raise EmitError("no sidecar is changed: " + "; ".join(refused))
+
+    stamped: list[Path] = []
+    for path in pending:
+        with hold_name(path, run_id) as held:
+            try:
+                text = _ended_sidecar(path, facts)
+            except EmitError as exc:
+                refused.append(f"{path}: {exc}")
+                continue
+            if text is None:
+                continue
+            sidecar_name = path.name + SIDECAR_SUFFIX
+            held.new_dir.mkdir()
+            staged = held.new_dir / sidecar_name
+            staged.write_text(text, encoding="utf-8")
+            os.replace(staged, path.with_name(sidecar_name))
+            stamped.append(path)
+    if refused:
+        raise EmitError("not stamped, while the other files are: " + "; ".join(refused))
+    return tuple(stamped)

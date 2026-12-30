@@ -1,4 +1,4 @@
-version: "3.0"
+version: "3.1"
 
 fields:
   conforms_to:
@@ -95,6 +95,10 @@ fields:
     group: extension
     determinism: deterministic
     subsumption: exact
+  run_id:
+    group: volatile
+    determinism: volatile
+    subsumption: not_compared
   run_start:
     group: volatile
     determinism: volatile

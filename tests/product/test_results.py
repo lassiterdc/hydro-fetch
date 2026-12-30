@@ -566,7 +566,7 @@ def test_facts_of_a_run_stand_beside_the_result_and_neither_from_its_products(tm
 def test_a_result_states_the_version_of_its_own_form(tmp_path):
     path = write_result(tmp_path, "r.nc")
     form = load_result_form()
-    assert form.version == "1.0"
+    assert form.version == "1.1"
     assert RESULT_PATH.name == "result.yaml"
     with open_file(path) as opened:
         root = next(entity for entity in opened.record["@graph"] if entity["@id"] == ROOT_ID)
@@ -600,7 +600,7 @@ def test_a_later_minor_result_form_version_is_read_and_a_later_major_is_refused(
     with pytest.raises((ProjectionError, ResultError)) as refused:
         open_file(path)
     message = str(refused.value)
-    assert "2.0" in message and "1.0" in message
+    assert "2.0" in message and "1.1" in message
 
 
 def test_a_product_is_not_written_from_products_and_a_result_is_not_opened_as_a_product(tmp_path):

@@ -1,7 +1,7 @@
 # The form of a result: the facts every result states, with a version number of its own.
 # A result is no product and has no identity: it states no source list, no step list and no span.
 # Its own version number leaves the version of products, and every product store, alone.
-version: "1.0"
+version: "1.1"
 
 fields:
   conforms_to:
@@ -72,6 +72,10 @@ fields:
       - interval_start
       - interval_end
       - instantaneous
+  run_id:
+    group: volatile
+    determinism: volatile
+    subsumption: not_compared
   run_start:
     group: volatile
     determinism: volatile

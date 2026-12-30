@@ -84,6 +84,11 @@ shared:
   change: same
   reason: an outer grid edge too large for a float is refused as a configuration error; computed values
     are unchanged
+- digest: 6703bda1869349715331be604f1ea8a15d967e0b6cee0cd8139c19b74b3bcae6
+  label: '1'
+  change: same
+  reason: records and forms gain a run identifier and a run end can be added to a sidecar; computed values
+    are unchanged
 options:
   delivery_clock.zone:
   - digest: f97f34807f393e26b946900193ead95a8d7ebe2ee7d7ff2d45be545f13d5c43b
