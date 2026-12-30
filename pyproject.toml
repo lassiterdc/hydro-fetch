@@ -25,6 +25,10 @@ dependencies = [
     "netcdf4",
     "pyyaml",
     "shapely",
+    "boto3",
+    "urllib3",
+    "tenacity",
+    "rioxarray",
 ]
 
 [project.optional-dependencies]

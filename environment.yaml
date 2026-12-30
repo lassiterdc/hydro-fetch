@@ -38,6 +38,8 @@ dependencies:
   # cloud / remote access
   - fsspec
   - s3fs
+  - boto3
+  - urllib3
   # configuration
   - pydantic>=2
   - pyyaml
