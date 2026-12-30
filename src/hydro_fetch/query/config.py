@@ -126,6 +126,14 @@ class Agency(StrEnum):
     noaa_coops = "noaa_coops"
 
 
+def _form_errors(raw: Any, handler: Callable[[Any], Any]) -> tuple[list[Any], Any]:
+    """Run the form checks and return their errors beside the value, so a later check can add its own."""
+    try:
+        return [], handler(raw)
+    except ValidationError as exc:
+        return list(exc.errors()), None
+
+
 class _Model(BaseModel):
     model_config = ConfigDict(extra="forbid")
 
@@ -189,12 +197,21 @@ class Step(_Model):
         description="Further inputs of the step: each role mapped to the label of an entry.",
     )
 
-    @model_validator(mode="after")
-    def _check_choice(self, info: ValidationInfo) -> Self:
+    @model_validator(mode="wrap")
+    @classmethod
+    def _check_choice(cls, raw: Any, handler: Callable[[Any], Any], info: ValidationInfo) -> Any:
+        errors, value = _form_errors(raw, handler)
         registry = _registry_of(info)
-        if registry is not None:
-            entries.resolve_step(self.decision, self.option, self.settings, registry=registry)
-        return self
+        if registry is not None and isinstance(raw, Mapping):
+            decision, option, settings = raw.get("decision"), raw.get("option"), raw.get("settings", {})
+            if isinstance(decision, str) and isinstance(option, str | None) and isinstance(settings, Mapping):
+                try:
+                    entries.resolve_step(decision, option, settings, registry=registry)
+                except ValueError as exc:
+                    errors.append(_problem((), str(exc), raw))
+        if errors:
+            raise ValidationError.from_exception_data(cls.__name__, errors)
+        return value
 
 
 class ProductEntry(_Model):
@@ -226,7 +243,11 @@ class ProductEntry(_Model):
             return value
         registry = _registry_of(info)
         quantity = info.data.get("quantity")
-        if registry is None or quantity is None:
+        if registry is None:
+            return value
+        if quantity is None:
+            for name in value:
+                entries.check_dataset(name, registry=registry)
             return value
         entries.resolve_datasets(quantity, value, registry=registry)
         return value
@@ -434,13 +455,19 @@ class Limits(_Model):
     lower: Number | None = Field(default=None, description="Lower bound of the result.")
     upper: Number | None = Field(default=None, description="Upper bound of the result.")
 
-    @model_validator(mode="after")
-    def _check_bounds(self) -> Self:
-        if self.lower is None and self.upper is None:
-            raise ValueError("a limit has a lower bound, an upper bound or both")
-        if self.lower is not None and self.upper is not None and self.lower > self.upper:
-            raise ValueError(f"lower bound {self.lower} lies above upper bound {self.upper}")
-        return self
+    @model_validator(mode="wrap")
+    @classmethod
+    def _check_bounds(cls, raw: Any, handler: Callable[[Any], Any]) -> Any:
+        errors, value = _form_errors(raw, handler)
+        if isinstance(raw, Mapping):
+            lower, upper = raw.get("lower"), raw.get("upper")
+            if lower is None and upper is None:
+                errors.append(_problem((), "a limit has a lower bound, an upper bound or both", raw))
+            if isinstance(lower, int | float) and isinstance(upper, int | float) and lower > upper:
+                errors.append(_problem((), f"lower bound {lower} lies above upper bound {upper}", raw))
+        if errors:
+            raise ValidationError.from_exception_data(cls.__name__, errors)
+        return value
 
 
 class ResultOption(_Model):

@@ -802,3 +802,17 @@ def test_the_t2_exceptions_are_measured_and_every_row_has_an_example():
     declared = {example["name"] for example in EXAMPLES if example["expect"] == "refused-t2"}
     assert exceptions == declared
     assert rows == {f"X{number}" for number in range(1, 11)}
+
+
+def test_a_second_fault_of_one_object_does_not_hide_the_first():
+    data = _project(
+        wanted_results=[_group(options=[{"option": "sum", "limits": {"lower": 2, "upper": 1, "mystery": 1}}])]
+    )
+    data["products"]["rain"]["steps"] = [{"decision": "estimator", "option": "median", "mystery": 1}]
+    data["products"]["bare"] = _entry(datasets=["made_up"])
+    del data["products"]["bare"]["quantity"]
+
+    text = str(_refused(data))
+
+    for needle in ("lies above upper bound", "median", "made_up", "mystery"):
+        assert needle in text
