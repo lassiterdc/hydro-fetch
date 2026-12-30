@@ -5,6 +5,7 @@ from __future__ import annotations
 import math
 from typing import Any
 
+import geopandas as gpd
 import numpy as np
 import pytest
 import shapely
@@ -14,7 +15,7 @@ from shapely.geometry.base import BaseGeometry
 from hydro_fetch.failures import ConfigurationError
 from hydro_fetch.product.grid import Grid
 from hydro_fetch.query.extent import FILL_THRESHOLD, Extent, resolve_extent
-from hydro_fetch.query.region import Location, Region, region_on
+from hydro_fetch.query.region import Location, Region, location_from, region_on
 
 _AUTHOR_GRID_X = (-130.0, -70.0)
 _AUTHOR_GRID_Y = (20.0, 40.0)
@@ -183,3 +184,14 @@ def test_a_polygon_with_a_degree_buffer_is_a_rectangle_with_fill_1():
     assert fill == 1.0
     assert choice is Extent.rectangle
     assert geometry == region.geometry
+
+
+def test_a_degree_buffer_has_fill_one_on_a_degree_grid_alone():
+    triangle = gpd.GeoDataFrame(geometry=[Polygon([(-100, 30), (-70, 30), (-100, 48)])], crs="EPSG:4326")
+    location = location_from(triangle, "polygon", "0" * 64)
+    buffer = {"distance": 0.1, "unit": "degrees"}
+    degrees = Grid("EPSG:4326", x=(-130.0, -60.0), y=(20.0, 55.0), nx=700, ny=350)
+    projected = Grid("EPSG:5070", x=(-2500000.0, 2500000.0), y=(200000.0, 3400000.0), nx=500, ny=320)
+
+    assert resolve_extent(None, region_on(location, buffer, degrees), degrees).fill == 1.0
+    assert resolve_extent(None, region_on(location, buffer, projected), projected).fill < 1.0

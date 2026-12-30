@@ -11,6 +11,7 @@ from typing import NamedTuple
 
 import numpy as np
 import shapely
+from pyproj import CRS
 from shapely.geometry import box
 from shapely.geometry.base import BaseGeometry
 
@@ -82,9 +83,10 @@ def _stated(stated: Extent | str | None) -> Extent | None:
 def _fill(region: Region, grid: Grid) -> float:
     """The share of the grid cells of the rectangle that the region touches.
 
-    A buffer in degrees grows the four bounds into a rectangle already, so it has no cells to miss.
+    On a grid in degrees, a buffer in degrees grows the four bounds into a rectangle already, so it has no
+    cells to miss. A projected grid bends that box, so its cells are counted.
     """
-    if region.buffer is not None and region.buffer.unit == "degrees":
+    if region.buffer is not None and region.buffer.unit == "degrees" and CRS(grid.crs).is_geographic:
         return 1.0
     geometry = region.geometry
     cell_x = (grid.x[1] - grid.x[0]) / grid.nx
