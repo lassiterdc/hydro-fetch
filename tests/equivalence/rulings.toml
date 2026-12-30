@@ -97,3 +97,39 @@ cases = ["qaqc_present"]
 decision = "corrected"
 date = 2026-12-27
 words = "agreed on all"
+
+[[ruling]]
+kind = "defect"
+item = "_old_code_to_refactor/hpc/_da2_resampling_to_same_tstep.py:208-214"
+output = "bounds"
+cases = ["two_shapes"]
+decision = "corrected"
+date = 2026-12-29
+words = "agreed on all"
+
+[[ruling]]
+kind = "defect"
+item = "_old_code_to_refactor/hpc/_da2_resampling_to_same_tstep.py:208-214"
+output = "clipped"
+cases = ["two_shapes"]
+decision = "corrected"
+date = 2026-12-29
+words = "agreed on all"
+
+[[ruling]]
+kind = "defect"
+item = "_old_code_to_refactor/hpc/_da2_resampling_to_same_tstep.py:208-214"
+output = "bounds"
+cases = ["east_longitudes"]
+decision = "corrected"
+date = 2026-12-29
+words = "agreed on all"
+
+[[ruling]]
+kind = "defect"
+item = "_old_code_to_refactor/hpc/_da2_resampling_to_same_tstep.py:208-214"
+output = "clipped"
+cases = ["east_longitudes"]
+decision = "corrected"
+date = 2026-12-29
+words = "agreed on all"

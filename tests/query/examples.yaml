@@ -1,0 +1,640 @@
+# Example fetch.yaml files for the model and its JSON Schema.
+# expect: accepted | refused-form | refused-t2
+# row: the T2 row the file breaks when expect is refused-t2.
+examples:
+  - name: accepted_points
+    expect: accepted
+    data:
+      location:
+        points: gages.geojson
+        buffer: {distance: 5, unit: km}
+      time: {first: "2024-06-01", last: "2024-06-30"}
+      products:
+        rain:
+          quantity: rain
+          datasets: [radar]
+          class: rainfall
+          timestep: PT2M
+          steps:
+            - decision: estimator
+              option: ratio
+              settings: {upper: 20}
+      raw_store: null
+      retain_raw: false
+
+  - name: accepted_polygon_and_input
+    expect: accepted
+    data:
+      location:
+        polygon: watershed.geojson
+        buffer: {distance: 2, unit: degrees}
+      extent: shape
+      products:
+        radar_rain:
+          quantity: rain
+          datasets: [radar]
+          class: rainfall
+          timestep: PT1H
+          steps: []
+        corrected_rain:
+          quantity: rain
+          input: radar_rain
+          class: rainfall
+          timestep: PT1H
+          steps:
+            - decision: fill
+      raw_store: null
+      retain_raw: true
+
+  - name: accepted_full_domain
+    expect: accepted
+    data:
+      extent: full_domain
+      products:
+        rain:
+          quantity: rain
+          datasets: [radar]
+          class: rainfall
+          timestep: PT1H
+          steps: []
+      raw_store: null
+      retain_raw: false
+
+  - name: accepted_stations_and_datum
+    expect: accepted
+    data:
+      products:
+        tide:
+          quantity: stage
+          datasets: [gauges]
+          class: water_level
+          timestep: PT6M
+          steps: []
+          stations:
+            - agency: noaa_coops
+              id: "8638610"
+          datum: MLLW
+      raw_store: null
+      retain_raw: false
+
+  - name: accepted_padded_no_datum
+    expect: accepted
+    data:
+      location:
+        points: gages.geojson
+        buffer: {distance: 5, unit: km}
+      products:
+        rain:
+          quantity: rain
+          datasets: [radar]
+          class: rainfall
+          timestep: PT1H
+          steps: []
+          datum: " none "
+      raw_store: null
+      retain_raw: false
+
+  - name: accepted_all_places
+    expect: accepted
+    data:
+      location:
+        points: gages.geojson
+        buffer: {distance: 5, unit: km}
+      extent: rectangle
+      time: {first: "2024-06-01", last: "2024-06-30"}
+      products:
+        stage:
+          quantity: stage
+          datasets: [gauges]
+          class: water_level
+          timestep: PT6M
+          steps: []
+          stations:
+            - agency: noaa_coops
+              id: "8638610"
+          datum: MLLW
+          features:
+            file: features.geojson
+            name_column: name
+            named_by: USGS
+      lost_days:
+        - dataset: gauges
+          day: "2024-06-02"
+      excluded_periods:
+        - product: stage
+          first: "2024-06-01"
+          last: "2024-06-03"
+      deliveries:
+        - product: stage
+          form: csv
+          settings: {delimiter: ","}
+      comparisons:
+        - name: study
+          baseline: stage
+          variants: [stage]
+          yardstick: {store: other_store, product: hydro}
+          periods:
+            - {first: "2024-06-01", last: "2024-06-30"}
+          measures:
+            - measure: bias
+              settings: {}
+          matching:
+            method: nearest
+            reducer: mean
+            smallest_share: 0.5
+      quality_flags:
+        gauges: [verified]
+      wanted_results:
+        - products: {of: stage}
+          periods: each_year
+          smallest_share: 0.9
+          options:
+            - option: yearly_maximum
+              limits: {upper: 4}
+        - products: {reference: stage, judged: stage}
+          periods: {table: storms.yaml}
+          smallest_share: 0.5
+          alignment:
+            to: stage
+            method: {name: nearest}
+            reducer: {name: mean, settings: {}}
+          options:
+            - option: bias
+              settings: {}
+      accepted_changes:
+        - "0123456789abcdef0123456789abcdef0123456789abcdef0123456789abcdef"
+      raw_store: mrms_raw
+      retain_raw: true
+      stores_file: stores.yaml
+
+  - name: refused_form_missing_retain_raw
+    expect: refused-form
+    data:
+      location:
+        points: gages.geojson
+        buffer: {distance: 5, unit: km}
+      products:
+        rain:
+          quantity: rain
+          datasets: [radar]
+          class: rainfall
+          timestep: PT1H
+          steps: []
+      raw_store: null
+
+  - name: refused_form_unknown_key
+    expect: refused-form
+    data:
+      location:
+        points: gages.geojson
+        buffer: {distance: 5, unit: km}
+      products:
+        rain:
+          quantity: rain
+          datasets: [radar]
+          class: rainfall
+          timestep: PT1H
+          steps: []
+      raw_store: null
+      retain_raw: false
+      mystery: 1
+
+  - name: refused_form_unknown_entry_key
+    expect: refused-form
+    data:
+      location:
+        points: gages.geojson
+        buffer: {distance: 5, unit: km}
+      products:
+        rain:
+          quantity: rain
+          datasets: [radar]
+          class: rainfall
+          timestep: PT1H
+          steps: []
+          colour: blue
+      raw_store: null
+      retain_raw: false
+
+  - name: refused_form_bad_date
+    expect: refused-form
+    data:
+      location:
+        points: gages.geojson
+        buffer: {distance: 5, unit: km}
+      time: {first: "2024-13-40", last: "2024-06-30"}
+      products:
+        rain:
+          quantity: rain
+          datasets: [radar]
+          class: rainfall
+          timestep: PT1H
+          steps: []
+      raw_store: null
+      retain_raw: false
+
+  - name: refused_form_bad_timestep
+    expect: refused-form
+    data:
+      location:
+        points: gages.geojson
+        buffer: {distance: 5, unit: km}
+      products:
+        rain:
+          quantity: rain
+          datasets: [radar]
+          class: rainfall
+          timestep: 2min
+          steps: []
+      raw_store: null
+      retain_raw: false
+
+  - name: refused_form_points_without_buffer
+    expect: refused-form
+    data:
+      location:
+        points: gages.geojson
+      products:
+        rain:
+          quantity: rain
+          datasets: [radar]
+          class: rainfall
+          timestep: PT1H
+          steps: []
+      raw_store: null
+      retain_raw: false
+
+  - name: refused_form_negative_buffer
+    expect: refused-form
+    data:
+      location:
+        points: gages.geojson
+        buffer: {distance: -1, unit: km}
+      products:
+        rain:
+          quantity: rain
+          datasets: [radar]
+          class: rainfall
+          timestep: PT1H
+          steps: []
+      raw_store: null
+      retain_raw: false
+
+  - name: refused_form_unknown_agency
+    expect: refused-form
+    data:
+      location:
+        points: gages.geojson
+        buffer: {distance: 5, unit: km}
+      products:
+        rain:
+          quantity: rain
+          datasets: [radar]
+          class: rainfall
+          timestep: PT1H
+          steps: []
+          stations:
+            - agency: usgs
+              id: "1"
+      raw_store: null
+      retain_raw: false
+
+  - name: refused_form_bad_datum
+    expect: refused-form
+    data:
+      location:
+        points: gages.geojson
+        buffer: {distance: 5, unit: km}
+      products:
+        rain:
+          quantity: rain
+          datasets: [radar]
+          class: rainfall
+          timestep: PT1H
+          steps: []
+          datum: mllw
+      raw_store: null
+      retain_raw: false
+
+  - name: refused_form_bad_extent
+    expect: refused-form
+    data:
+      location:
+        points: gages.geojson
+        buffer: {distance: 5, unit: km}
+      extent: bbox
+      products:
+        rain:
+          quantity: rain
+          datasets: [radar]
+          class: rainfall
+          timestep: PT1H
+          steps: []
+      raw_store: null
+      retain_raw: false
+
+  - name: refused_form_bad_stores_file
+    expect: refused-form
+    data:
+      location:
+        points: gages.geojson
+        buffer: {distance: 5, unit: km}
+      products:
+        rain:
+          quantity: rain
+          datasets: [radar]
+          class: rainfall
+          timestep: PT1H
+          steps: []
+      raw_store: null
+      retain_raw: false
+      stores_file: other.yaml
+
+  - name: refused_form_bad_sha
+    expect: refused-form
+    data:
+      location:
+        points: gages.geojson
+        buffer: {distance: 5, unit: km}
+      products:
+        rain:
+          quantity: rain
+          datasets: [radar]
+          class: rainfall
+          timestep: PT1H
+          steps: []
+      accepted_changes: ["not-a-digest"]
+      raw_store: null
+      retain_raw: false
+
+  - name: refused_form_features_partial
+    expect: refused-form
+    data:
+      location:
+        points: gages.geojson
+        buffer: {distance: 5, unit: km}
+      products:
+        rain:
+          quantity: rain
+          datasets: [radar]
+          class: rainfall
+          timestep: PT1H
+          steps: []
+          features: {file: features.geojson, name_column: name}
+      raw_store: null
+      retain_raw: false
+
+  - name: refused_form_products_empty
+    expect: refused-form
+    data:
+      location:
+        points: gages.geojson
+        buffer: {distance: 5, unit: km}
+      products: {}
+      raw_store: null
+      retain_raw: false
+
+  - name: refused_form_retain_raw_string
+    expect: refused-form
+    data:
+      location:
+        points: gages.geojson
+        buffer: {distance: 5, unit: km}
+      products:
+        rain:
+          quantity: rain
+          datasets: [radar]
+          class: rainfall
+          timestep: PT1H
+          steps: []
+      raw_store: null
+      retain_raw: "false"
+
+  - name: t2_x1_both_datasets_and_input
+    expect: refused-t2
+    row: X1
+    data:
+      location:
+        points: gages.geojson
+        buffer: {distance: 5, unit: km}
+      products:
+        raw_rain:
+          quantity: rain
+          datasets: [radar]
+          class: rainfall
+          timestep: PT1H
+          steps: []
+        odd:
+          quantity: rain
+          datasets: [radar]
+          input: raw_rain
+          class: rainfall
+          timestep: PT1H
+          steps: []
+      raw_store: null
+      retain_raw: false
+
+  - name: t2_x2_input_states_datum
+    expect: refused-t2
+    row: X2
+    data:
+      extent: full_domain
+      products:
+        raw_rain:
+          quantity: rain
+          datasets: [radar]
+          class: rainfall
+          timestep: PT1H
+          steps: []
+        corrected:
+          quantity: rain
+          input: raw_rain
+          class: rainfall
+          timestep: PT1H
+          steps: []
+          datum: MLLW
+      raw_store: null
+      retain_raw: false
+
+  - name: t2_x3_stations_need_location
+    expect: refused-t2
+    row: X3
+    data:
+      products:
+        rain:
+          quantity: rain
+          datasets: [radar]
+          class: rainfall
+          timestep: PT1H
+          steps: []
+      raw_store: null
+      retain_raw: false
+
+  - name: t2_x4_time_order
+    expect: refused-t2
+    row: X4
+    data:
+      location:
+        points: gages.geojson
+        buffer: {distance: 5, unit: km}
+      time: {first: "2024-06-30", last: "2024-06-01"}
+      products:
+        rain:
+          quantity: rain
+          datasets: [radar]
+          class: rainfall
+          timestep: PT1H
+          steps: []
+      raw_store: null
+      retain_raw: false
+
+  - name: t2_x5_unknown_product_label
+    expect: refused-t2
+    row: X5
+    data:
+      location:
+        points: gages.geojson
+        buffer: {distance: 5, unit: km}
+      products:
+        rain:
+          quantity: rain
+          datasets: [radar]
+          class: rainfall
+          timestep: PT1H
+          steps: []
+      excluded_periods:
+        - product: ghost
+          first: "2024-06-01"
+          last: "2024-06-02"
+      raw_store: null
+      retain_raw: false
+
+  - name: t2_x6_circle
+    expect: refused-t2
+    row: X6
+    data:
+      extent: full_domain
+      products:
+        left:
+          quantity: rain
+          input: right
+          class: rainfall
+          timestep: PT1H
+          steps: []
+        right:
+          quantity: rain
+          input: left
+          class: rainfall
+          timestep: PT1H
+          steps: []
+      raw_store: null
+      retain_raw: false
+
+  - name: t2_x7_excluded_period_two_claims
+    expect: refused-t2
+    row: X7
+    data:
+      location:
+        points: gages.geojson
+        buffer: {distance: 5, unit: km}
+      products:
+        rain:
+          quantity: rain
+          datasets: [radar]
+          class: rainfall
+          timestep: PT1H
+          steps: []
+      excluded_periods:
+        - dataset: radar
+          product: rain
+          first: "2024-06-01"
+          last: "2024-06-02"
+      raw_store: null
+      retain_raw: false
+
+  - name: t2_x8_repeated_comparison_name
+    expect: refused-t2
+    row: X8
+    data:
+      location:
+        points: gages.geojson
+        buffer: {distance: 5, unit: km}
+      products:
+        rain:
+          quantity: rain
+          datasets: [radar]
+          class: rainfall
+          timestep: PT1H
+          steps: []
+      comparisons:
+        - name: study
+          baseline: rain
+          variants: [rain]
+          periods: [{first: "2024-06-01", last: "2024-06-30"}]
+          measures: [{measure: bias, settings: {}}]
+          matching: {method: nearest, reducer: mean, smallest_share: 0.5}
+        - name: study
+          baseline: rain
+          variants: [rain]
+          periods: [{first: "2024-06-01", last: "2024-06-30"}]
+          measures: [{measure: bias, settings: {}}]
+          matching: {method: nearest, reducer: mean, smallest_share: 0.5}
+      raw_store: null
+      retain_raw: false
+
+  - name: t2_x9_raw_store_omitted
+    expect: refused-t2
+    row: X9
+    data:
+      location:
+        points: gages.geojson
+        buffer: {distance: 5, unit: km}
+      products:
+        rain:
+          quantity: rain
+          datasets: [radar]
+          class: rainfall
+          timestep: PT1H
+          steps: []
+      retain_raw: false
+
+  - name: t2_x10_raw_store_without_stores_file
+    expect: refused-t2
+    row: X10
+    data:
+      location:
+        points: gages.geojson
+        buffer: {distance: 5, unit: km}
+      products:
+        rain:
+          quantity: rain
+          datasets: [radar]
+          class: rainfall
+          timestep: PT1H
+          steps: []
+      raw_store: mrms_raw
+      retain_raw: false
+
+  - name: t2_x10_comparison_store_without_stores_file
+    expect: refused-t2
+    row: X10
+    data:
+      location:
+        points: gages.geojson
+        buffer: {distance: 5, unit: km}
+      products:
+        rain:
+          quantity: rain
+          datasets: [radar]
+          class: rainfall
+          timestep: PT1H
+          steps: []
+      comparisons:
+        - name: study
+          baseline: rain
+          variants: [{store: other_store, product: hydro}]
+          periods: [{first: "2024-06-01", last: "2024-06-30"}]
+          measures: [{measure: bias, settings: {}}]
+          matching: {method: nearest, reducer: mean, smallest_share: 0.5}
+      raw_store: null
+      retain_raw: false

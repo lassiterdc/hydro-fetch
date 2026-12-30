@@ -1,0 +1,1021 @@
+{
+  "$defs": {
+    "Agency": {
+      "description": "The closed list of station agencies; the plan that adds an adapter adds its name.",
+      "enum": [
+        "noaa_coops"
+      ],
+      "title": "Agency",
+      "type": "string"
+    },
+    "Alignment": {
+      "additionalProperties": false,
+      "properties": {
+        "method": {
+          "$ref": "#/$defs/Choice",
+          "description": "Method that brings the other product there."
+        },
+        "reducer": {
+          "$ref": "#/$defs/Choice",
+          "description": "Reducer over the matched places and times."
+        },
+        "to": {
+          "description": "Label of the entry that gives the grid and the time step.",
+          "minLength": 1,
+          "title": "To",
+          "type": "string"
+        }
+      },
+      "required": [
+        "to",
+        "method",
+        "reducer"
+      ],
+      "title": "Alignment",
+      "type": "object"
+    },
+    "Buffer": {
+      "additionalProperties": false,
+      "properties": {
+        "distance": {
+          "description": "Distance the location is grown by.",
+          "minimum": 0,
+          "title": "Distance",
+          "type": "number"
+        },
+        "unit": {
+          "description": "Unit of the distance: km on the ground, or degrees of latitude and longitude.",
+          "enum": [
+            "km",
+            "degrees"
+          ],
+          "title": "Unit",
+          "type": "string"
+        }
+      },
+      "required": [
+        "distance",
+        "unit"
+      ],
+      "title": "Buffer",
+      "type": "object"
+    },
+    "Choice": {
+      "additionalProperties": false,
+      "properties": {
+        "name": {
+          "description": "Name of the method or reducer.",
+          "minLength": 1,
+          "title": "Name",
+          "type": "string"
+        },
+        "settings": {
+          "additionalProperties": true,
+          "description": "Its settings.",
+          "title": "Settings",
+          "type": "object"
+        }
+      },
+      "required": [
+        "name"
+      ],
+      "title": "Choice",
+      "type": "object"
+    },
+    "Comparison": {
+      "additionalProperties": false,
+      "properties": {
+        "baseline": {
+          "anyOf": [
+            {
+              "minLength": 1,
+              "type": "string"
+            },
+            {
+              "$ref": "#/$defs/StoreProduct"
+            }
+          ],
+          "description": "Product the variants are held against: a label or {store, product}.",
+          "title": "Baseline"
+        },
+        "matching": {
+          "$ref": "#/$defs/Matching",
+          "description": "How products are brought to the baseline."
+        },
+        "measures": {
+          "description": "Measures with their settings.",
+          "items": {
+            "$ref": "#/$defs/Measure"
+          },
+          "minItems": 1,
+          "title": "Measures",
+          "type": "array"
+        },
+        "name": {
+          "description": "Name of the set.",
+          "minLength": 1,
+          "title": "Name",
+          "type": "string"
+        },
+        "periods": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/Period"
+            },
+            {
+              "items": {
+                "$ref": "#/$defs/Period"
+              },
+              "minItems": 1,
+              "type": "array"
+            }
+          ],
+          "description": "Periods the comparison covers.",
+          "title": "Periods"
+        },
+        "variants": {
+          "description": "Products held against the baseline.",
+          "items": {
+            "anyOf": [
+              {
+                "minLength": 1,
+                "type": "string"
+              },
+              {
+                "$ref": "#/$defs/StoreProduct"
+              }
+            ]
+          },
+          "minItems": 1,
+          "title": "Variants",
+          "type": "array"
+        },
+        "yardstick": {
+          "anyOf": [
+            {
+              "minLength": 1,
+              "type": "string"
+            },
+            {
+              "$ref": "#/$defs/StoreProduct"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "Product the baseline and every variant are also held against, at most one.",
+          "title": "Yardstick"
+        }
+      },
+      "required": [
+        "name",
+        "baseline",
+        "variants",
+        "periods",
+        "measures",
+        "matching"
+      ],
+      "title": "Comparison",
+      "type": "object"
+    },
+    "Delivery": {
+      "additionalProperties": false,
+      "properties": {
+        "form": {
+          "description": "Form the product is delivered in.",
+          "minLength": 1,
+          "title": "Form",
+          "type": "string"
+        },
+        "product": {
+          "description": "Label of the product entry to deliver.",
+          "minLength": 1,
+          "title": "Product",
+          "type": "string"
+        },
+        "settings": {
+          "additionalProperties": true,
+          "description": "Settings of the delivery form.",
+          "title": "Settings",
+          "type": "object"
+        }
+      },
+      "required": [
+        "product",
+        "form",
+        "settings"
+      ],
+      "title": "Delivery",
+      "type": "object"
+    },
+    "ExcludedPeriod": {
+      "additionalProperties": false,
+      "properties": {
+        "dataset": {
+          "anyOf": [
+            {
+              "minLength": 1,
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "Dataset the period is left out of.",
+          "title": "Dataset"
+        },
+        "first": {
+          "description": "First UTC day left out, inclusive.",
+          "format": "date",
+          "title": "First",
+          "type": "string"
+        },
+        "last": {
+          "description": "Last UTC day left out, inclusive.",
+          "format": "date",
+          "title": "Last",
+          "type": "string"
+        },
+        "product": {
+          "anyOf": [
+            {
+              "minLength": 1,
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "Product entry the period is left out of.",
+          "title": "Product"
+        }
+      },
+      "required": [
+        "first",
+        "last"
+      ],
+      "title": "ExcludedPeriod",
+      "type": "object"
+    },
+    "Extent": {
+      "description": "How much of the grid a request covers.",
+      "enum": [
+        "full_domain",
+        "rectangle",
+        "shape"
+      ],
+      "title": "Extent",
+      "type": "string"
+    },
+    "Features": {
+      "additionalProperties": false,
+      "properties": {
+        "file": {
+          "description": "Path of the vector file holding the features.",
+          "minLength": 1,
+          "title": "File",
+          "type": "string"
+        },
+        "name_column": {
+          "description": "Column that holds the names of the features.",
+          "minLength": 1,
+          "title": "Name Column",
+          "type": "string"
+        },
+        "named_by": {
+          "description": "Who gave the features their names.",
+          "minLength": 1,
+          "title": "Named By",
+          "type": "string"
+        }
+      },
+      "required": [
+        "file",
+        "name_column",
+        "named_by"
+      ],
+      "title": "Features",
+      "type": "object"
+    },
+    "Limits": {
+      "additionalProperties": false,
+      "properties": {
+        "lower": {
+          "anyOf": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "Lower bound of the result.",
+          "title": "Lower"
+        },
+        "upper": {
+          "anyOf": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "Upper bound of the result.",
+          "title": "Upper"
+        }
+      },
+      "title": "Limits",
+      "type": "object"
+    },
+    "LostDay": {
+      "additionalProperties": false,
+      "properties": {
+        "dataset": {
+          "description": "Dataset the lost day belongs to.",
+          "minLength": 1,
+          "title": "Dataset",
+          "type": "string"
+        },
+        "day": {
+          "description": "UTC day accepted as lost.",
+          "format": "date",
+          "title": "Day",
+          "type": "string"
+        }
+      },
+      "required": [
+        "dataset",
+        "day"
+      ],
+      "title": "LostDay",
+      "type": "object"
+    },
+    "Matching": {
+      "additionalProperties": false,
+      "properties": {
+        "method": {
+          "description": "Method that brings a variant to the baseline.",
+          "minLength": 1,
+          "title": "Method",
+          "type": "string"
+        },
+        "reducer": {
+          "description": "Reducer over the matched places and times.",
+          "minLength": 1,
+          "title": "Reducer",
+          "type": "string"
+        },
+        "smallest_share": {
+          "description": "Smallest share of matched values a row must rest on.",
+          "title": "Smallest Share",
+          "type": "number"
+        }
+      },
+      "required": [
+        "method",
+        "reducer",
+        "smallest_share"
+      ],
+      "title": "Matching",
+      "type": "object"
+    },
+    "Measure": {
+      "additionalProperties": false,
+      "properties": {
+        "measure": {
+          "description": "Name of the measure.",
+          "minLength": 1,
+          "title": "Measure",
+          "type": "string"
+        },
+        "settings": {
+          "additionalProperties": true,
+          "description": "Settings of the measure.",
+          "title": "Settings",
+          "type": "object"
+        }
+      },
+      "required": [
+        "measure",
+        "settings"
+      ],
+      "title": "Measure",
+      "type": "object"
+    },
+    "Period": {
+      "additionalProperties": false,
+      "properties": {
+        "first": {
+          "description": "First UTC day of the period, inclusive.",
+          "format": "date",
+          "title": "First",
+          "type": "string"
+        },
+        "last": {
+          "description": "Last UTC day of the period, inclusive.",
+          "format": "date",
+          "title": "Last",
+          "type": "string"
+        }
+      },
+      "required": [
+        "first",
+        "last"
+      ],
+      "title": "Period",
+      "type": "object"
+    },
+    "PeriodTable": {
+      "additionalProperties": false,
+      "properties": {
+        "table": {
+          "description": "Path of the table of named periods.",
+          "minLength": 1,
+          "title": "Table",
+          "type": "string"
+        }
+      },
+      "required": [
+        "table"
+      ],
+      "title": "PeriodTable",
+      "type": "object"
+    },
+    "PointsLocation": {
+      "additionalProperties": false,
+      "properties": {
+        "buffer": {
+          "$ref": "#/$defs/Buffer",
+          "description": "Buffer around the points, required to derive the area of interest."
+        },
+        "points": {
+          "description": "Path of a vector file of points.",
+          "minLength": 1,
+          "title": "Points",
+          "type": "string"
+        }
+      },
+      "required": [
+        "points",
+        "buffer"
+      ],
+      "title": "PointsLocation",
+      "type": "object"
+    },
+    "PolygonLocation": {
+      "additionalProperties": false,
+      "properties": {
+        "buffer": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/Buffer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "Optional buffer around the polygon."
+        },
+        "polygon": {
+          "description": "Path of a vector file holding the polygon.",
+          "minLength": 1,
+          "title": "Polygon",
+          "type": "string"
+        }
+      },
+      "required": [
+        "polygon"
+      ],
+      "title": "PolygonLocation",
+      "type": "object"
+    },
+    "ProductEntry": {
+      "additionalProperties": false,
+      "properties": {
+        "class": {
+          "description": "Product class.",
+          "minLength": 1,
+          "title": "Class",
+          "type": "string"
+        },
+        "datasets": {
+          "anyOf": [
+            {
+              "items": {
+                "minLength": 1,
+                "type": "string"
+              },
+              "minItems": 1,
+              "type": "array"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "Datasets that supply the quantity, in order.",
+          "title": "Datasets"
+        },
+        "datum": {
+          "anyOf": [
+            {
+              "pattern": "^(?:[0-9A-Z]+|\\s*(?:[Nn][Oo][Nn][Ee]|[Nn][Uu][Ll][Ll]|[Uu][Nn][Kk][Nn][Oo][Ww][Nn])\\s*|\\s*)$",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "Name of the vertical datum, in capital letters and digits; none, null and unknown are no datum.",
+          "title": "Datum"
+        },
+        "features": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/Features"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "Feature file, name column and who named them."
+        },
+        "input": {
+          "anyOf": [
+            {
+              "minLength": 1,
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "Label of another entry this entry starts from.",
+          "title": "Input"
+        },
+        "quantity": {
+          "description": "Quantity the product holds.",
+          "minLength": 1,
+          "title": "Quantity",
+          "type": "string"
+        },
+        "stations": {
+          "anyOf": [
+            {
+              "items": {
+                "$ref": "#/$defs/Station"
+              },
+              "type": "array"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "Stations the product is measured at; an entry with stations needs no location.",
+          "title": "Stations"
+        },
+        "steps": {
+          "description": "Method choices in the order they are applied.",
+          "items": {
+            "$ref": "#/$defs/Step"
+          },
+          "title": "Steps",
+          "type": "array"
+        },
+        "timestep": {
+          "description": "Time step as an ISO 8601 duration.",
+          "pattern": "^P(?:(?:[0-9]+(?:\\.[0-9]+)?Y(?:[0-9]+(?:\\.[0-9]+)?M)?(?:[0-9]+(?:\\.[0-9]+)?W)?(?:[0-9]+(?:\\.[0-9]+)?D)?|[0-9]+(?:\\.[0-9]+)?M(?:[0-9]+(?:\\.[0-9]+)?W)?(?:[0-9]+(?:\\.[0-9]+)?D)?|[0-9]+(?:\\.[0-9]+)?W(?:[0-9]+(?:\\.[0-9]+)?D)?|[0-9]+(?:\\.[0-9]+)?D)(?:T(?:[0-9]+(?:\\.[0-9]+)?H(?:[0-9]+(?:\\.[0-9]+)?M)?(?:[0-9]+(?:\\.[0-9]+)?S)?|[0-9]+(?:\\.[0-9]+)?M(?:[0-9]+(?:\\.[0-9]+)?S)?|[0-9]+(?:\\.[0-9]+)?S))?|T(?:[0-9]+(?:\\.[0-9]+)?H(?:[0-9]+(?:\\.[0-9]+)?M)?(?:[0-9]+(?:\\.[0-9]+)?S)?|[0-9]+(?:\\.[0-9]+)?M(?:[0-9]+(?:\\.[0-9]+)?S)?|[0-9]+(?:\\.[0-9]+)?S))$",
+          "title": "Timestep",
+          "type": "string"
+        }
+      },
+      "required": [
+        "quantity",
+        "class",
+        "timestep",
+        "steps"
+      ],
+      "title": "ProductEntry",
+      "type": "object"
+    },
+    "ResultGroup": {
+      "additionalProperties": false,
+      "properties": {
+        "alignment": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/Alignment"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "How the products of a comparison are aligned."
+        },
+        "options": {
+          "description": "Results wanted of these products.",
+          "items": {
+            "$ref": "#/$defs/ResultOption"
+          },
+          "minItems": 1,
+          "title": "Options",
+          "type": "array"
+        },
+        "periods": {
+          "anyOf": [
+            {
+              "enum": [
+                "whole_span",
+                "each_year",
+                "each_month",
+                "month_of_year"
+              ],
+              "type": "string"
+            },
+            {
+              "$ref": "#/$defs/PeriodTable"
+            },
+            {
+              "items": {
+                "anyOf": [
+                  {
+                    "enum": [
+                      "whole_span",
+                      "each_year",
+                      "each_month",
+                      "month_of_year"
+                    ],
+                    "type": "string"
+                  },
+                  {
+                    "$ref": "#/$defs/PeriodTable"
+                  }
+                ]
+              },
+              "minItems": 1,
+              "type": "array"
+            }
+          ],
+          "description": "A period rule or a table of named periods, or a list of them.",
+          "title": "Periods"
+        },
+        "products": {
+          "additionalProperties": {
+            "minLength": 1,
+            "type": "string"
+          },
+          "description": "Each role mapped to the label of an entry.",
+          "minProperties": 1,
+          "propertyNames": {
+            "minLength": 1
+          },
+          "title": "Products",
+          "type": "object"
+        },
+        "smallest_share": {
+          "description": "Smallest share of values a result must rest on.",
+          "maximum": 1,
+          "minimum": 0,
+          "title": "Smallest Share",
+          "type": "number"
+        }
+      },
+      "required": [
+        "products",
+        "periods",
+        "smallest_share",
+        "options"
+      ],
+      "title": "ResultGroup",
+      "type": "object"
+    },
+    "ResultOption": {
+      "additionalProperties": false,
+      "properties": {
+        "limits": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/Limits"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "Bounds; only with them does a result pass or fail."
+        },
+        "option": {
+          "description": "Check, description or comparison asked for.",
+          "minLength": 1,
+          "title": "Option",
+          "type": "string"
+        },
+        "settings": {
+          "additionalProperties": true,
+          "description": "Settings of the option.",
+          "title": "Settings",
+          "type": "object"
+        }
+      },
+      "required": [
+        "option"
+      ],
+      "title": "ResultOption",
+      "type": "object"
+    },
+    "Station": {
+      "additionalProperties": false,
+      "properties": {
+        "agency": {
+          "$ref": "#/$defs/Agency",
+          "description": "Agency that gives the station its identifier."
+        },
+        "id": {
+          "description": "Identifier of the station as its agency gives it.",
+          "minLength": 1,
+          "title": "Id",
+          "type": "string"
+        }
+      },
+      "required": [
+        "agency",
+        "id"
+      ],
+      "title": "Station",
+      "type": "object"
+    },
+    "Step": {
+      "additionalProperties": false,
+      "properties": {
+        "decision": {
+          "description": "Name of the methodological decision in the registry.",
+          "minLength": 1,
+          "title": "Decision",
+          "type": "string"
+        },
+        "inputs": {
+          "additionalProperties": {
+            "minLength": 1,
+            "type": "string"
+          },
+          "description": "Further inputs of the step: each role mapped to the label of an entry.",
+          "title": "Inputs",
+          "type": "object"
+        },
+        "option": {
+          "anyOf": [
+            {
+              "minLength": 1,
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "Option of the decision; left out when the registry has a default.",
+          "title": "Option"
+        },
+        "settings": {
+          "additionalProperties": true,
+          "description": "Settings of the option.",
+          "title": "Settings",
+          "type": "object"
+        }
+      },
+      "required": [
+        "decision"
+      ],
+      "title": "Step",
+      "type": "object"
+    },
+    "StoreProduct": {
+      "additionalProperties": false,
+      "properties": {
+        "product": {
+          "description": "Product of that store.",
+          "minLength": 1,
+          "title": "Product",
+          "type": "string"
+        },
+        "store": {
+          "description": "Name of a store in the store list.",
+          "minLength": 1,
+          "title": "Store",
+          "type": "string"
+        }
+      },
+      "required": [
+        "store",
+        "product"
+      ],
+      "title": "StoreProduct",
+      "type": "object"
+    },
+    "TimeRange": {
+      "additionalProperties": false,
+      "properties": {
+        "first": {
+          "anyOf": [
+            {
+              "format": "date",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "First UTC day, inclusive.",
+          "title": "First"
+        },
+        "last": {
+          "anyOf": [
+            {
+              "format": "date",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "Last UTC day, inclusive.",
+          "title": "Last"
+        }
+      },
+      "title": "TimeRange",
+      "type": "object"
+    }
+  },
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "additionalProperties": false,
+  "description": "One project instance: its location, time span, product entries and accepted lists.",
+  "properties": {
+    "accepted_changes": {
+      "description": "Digests of accepted lists of changes.",
+      "items": {
+        "pattern": "^[0-9a-f]{64}$",
+        "type": "string"
+      },
+      "title": "Accepted Changes",
+      "type": "array"
+    },
+    "comparisons": {
+      "description": "Sets that hold products against one baseline.",
+      "items": {
+        "$ref": "#/$defs/Comparison"
+      },
+      "title": "Comparisons",
+      "type": "array"
+    },
+    "deliveries": {
+      "description": "Deliveries of a product; their settings are checked by delivery.",
+      "items": {
+        "$ref": "#/$defs/Delivery"
+      },
+      "title": "Deliveries",
+      "type": "array"
+    },
+    "excluded_periods": {
+      "description": "Periods left out of a dataset or a product.",
+      "items": {
+        "$ref": "#/$defs/ExcludedPeriod"
+      },
+      "title": "Excluded Periods",
+      "type": "array"
+    },
+    "extent": {
+      "anyOf": [
+        {
+          "$ref": "#/$defs/Extent"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "description": "Retrieve the full domain, a rectangle or a shape."
+    },
+    "location": {
+      "anyOf": [
+        {
+          "$ref": "#/$defs/PointsLocation"
+        },
+        {
+          "$ref": "#/$defs/PolygonLocation"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "description": "Points with a required buffer, or a polygon with an optional one.",
+      "title": "Location"
+    },
+    "lost_days": {
+      "description": "Days accepted as lost, each with a dataset and a UTC day.",
+      "items": {
+        "$ref": "#/$defs/LostDay"
+      },
+      "title": "Lost Days",
+      "type": "array"
+    },
+    "products": {
+      "additionalProperties": {
+        "$ref": "#/$defs/ProductEntry"
+      },
+      "description": "Product entries by label.",
+      "minProperties": 1,
+      "title": "Products",
+      "type": "object"
+    },
+    "quality_flags": {
+      "additionalProperties": {
+        "items": {
+          "minLength": 1,
+          "type": "string"
+        },
+        "minItems": 1,
+        "type": "array"
+      },
+      "description": "Quality flags named for a dataset; checked by form only.",
+      "propertyNames": {
+        "minLength": 1
+      },
+      "title": "Quality Flags",
+      "type": "object"
+    },
+    "raw_store": {
+      "anyOf": [
+        {
+          "minLength": 1,
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "description": "Name of the raw-retrieval store, or null when the project reads from stores alone.",
+      "title": "Raw Store"
+    },
+    "retain_raw": {
+      "description": "Whether raw downloads outlive the run.",
+      "title": "Retain Raw",
+      "type": "boolean"
+    },
+    "stores_file": {
+      "anyOf": [
+        {
+          "pattern": "^([^/]+/)*stores\\.yaml$",
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "description": "Path of the store list, ending in stores.yaml.",
+      "title": "Stores File"
+    },
+    "time": {
+      "anyOf": [
+        {
+          "$ref": "#/$defs/TimeRange"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "description": "First and last UTC day of the request."
+    },
+    "wanted_results": {
+      "description": "Results wanted about products, in groups; options are checked against the registry later.",
+      "items": {
+        "$ref": "#/$defs/ResultGroup"
+      },
+      "title": "Wanted Results",
+      "type": "array"
+    }
+  },
+  "required": [
+    "products",
+    "retain_raw"
+  ],
+  "title": "FetchConfig",
+  "type": "object"
+}

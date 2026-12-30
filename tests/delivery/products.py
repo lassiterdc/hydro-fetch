@@ -35,7 +35,7 @@ def write_registry(directory: str | Path) -> Path:
     document = yaml.safe_load(OPTIONS.read_text(encoding="utf-8"))
     document["datasets"][DATASET] = {
         "state": "supported",
-        "quantities": ["water_level"],
+        "quantities": {"water_level": {"kind": "level", "time": "instant"}},
         "classes": ["time_series"],
         "axes": ["valid_time"],
         "arose": "observed",

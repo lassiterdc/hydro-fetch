@@ -1,0 +1,57 @@
+# A small registry for the configuration tests: two decisions and three datasets.
+decisions:
+  estimator:
+    owner: correction
+    policy: selection_required
+    options:
+      ratio:
+        state: supported
+        implementation: json:dumps
+        window_dependence: {temporal: independent, spatial: independent}
+        known_issues: [unstable near zero]
+        settings:
+          upper:
+            type: float
+            contested: {range: [10, 100]}
+          count:
+            type: int
+            default: 1
+            ground: one value is enough
+      quantile:
+        state: enabled_future
+  fill:
+    owner: resampling
+    policy: named_default
+    default: missing
+    ground: it is the only option that is not wrong
+    options:
+      missing:
+        state: supported
+        implementation: json:loads
+        window_dependence: {temporal: independent, spatial: independent}
+      zero:
+        state: ruled_out
+        reason: missing would read as zero
+datasets:
+  gauges:
+    state: supported
+    quantities:
+      rain: {kind: amount, time: period, closing_file: next_day}
+      stage: {kind: level, time: instant}
+    classes: [time_series]
+    axes: [valid_time, horizontal]
+    arose: observed
+  radar:
+    state: supported
+    quantities:
+      rain: {kind: rate, time: period, closing_file: same_day}
+      stage: {kind: level, time: instant}
+    classes: [time_series, grid]
+    axes: [valid_time, horizontal]
+    arose: observed
+  forecast:
+    state: enabled_future
+    quantities: {rain: }
+    classes: [grid]
+    axes: [valid_time, horizontal]
+    arose: forecast

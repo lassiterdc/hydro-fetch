@@ -124,7 +124,8 @@ how that data arose:
 datasets:
   aorc:
     state: supported
-    quantities: [rainfall]
+    quantities:
+      rainfall: {kind: amount, time: period, closing_file: next_day}
     classes: [grid]
     axes: [valid_time, horizontal]
     arose: analysis

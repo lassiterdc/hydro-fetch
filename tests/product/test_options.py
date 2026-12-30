@@ -6,6 +6,7 @@ import pytest
 from hydro_fetch.product.options import (
     KnownIssueWarning,
     OptionRefused,
+    Quantity,
     RegistryError,
     implementation,
     known_issue_report,
@@ -51,19 +52,22 @@ decisions:
 datasets:
   gauges:
     state: supported
-    quantities: [rain, stage]
+    quantities:
+      rain: {kind: amount, time: period, closing_file: next_day}
+      stage: {kind: level, time: instant}
     classes: [time_series]
     axes: [valid_time, horizontal]
     arose: observed
   radar:
     state: supported
-    quantities: [rain]
+    quantities:
+      rain: {kind: rate, time: period, closing_file: same_day}
     classes: [grid]
     axes: [valid_time, horizontal]
     arose: observed
   model:
     state: enabled_future
-    quantities: [rain]
+    quantities: {rain: }
     classes: [grid]
     axes: [valid_time, horizontal]
     arose: forecast
@@ -175,3 +179,49 @@ def test_a_contradictory_entry_is_refused_at_load(tmp_path, old, new, entry):
     path.write_text(REGISTRY.replace(old, new), encoding="utf-8")
     with pytest.raises(RegistryError, match=entry):
         load_registry(path)
+
+
+def test_a_supported_dataset_gives_the_facts_of_each_quantity(registry):
+    assert dict(registry.datasets["gauges"].quantities) == {
+        "rain": Quantity("amount", "period", "next_day"),
+        "stage": Quantity("level", "instant"),
+    }
+
+
+def test_a_dataset_that_is_not_supported_loads_without_the_facts(registry):
+    assert dict(registry.datasets["model"].quantities) == {"rain": Quantity()}
+
+
+@pytest.mark.parametrize(
+    "quantities",
+    [
+        "{x: {kind: level}}",
+        "{x: {time: instant}}",
+        "{x: {kind: depth, time: instant}}",
+        "{x: {kind: level, time: hourly}}",
+        "{x: {kind: rate, time: period, closing_file: later}}",
+        "{x: {kind: amount, time: instant}}",
+        "{x: {kind: rate, time: period}}",
+        "{x: {kind: level, time: instant, closing_file: same_day}}",
+    ],
+    ids=[
+        "missing-time",
+        "missing-kind",
+        "unknown-kind",
+        "unknown-time",
+        "unknown-closing-file",
+        "amount-at-instant",
+        "period-without-closing-file",
+        "instant-with-closing-file",
+    ],
+)
+def test_a_supported_quantity_with_bad_facts_is_refused_with_its_entry(tmp_path, quantities):
+    path = tmp_path / "options.yaml"
+    path.write_text(
+        "decisions: {}\ndatasets:\n"
+        f"  z: {{state: supported, quantities: {quantities}, classes: [grid], axes: [valid_time], arose: observed}}\n",
+        encoding="utf-8",
+    )
+    with pytest.raises(RegistryError) as refused:
+        load_registry(path)
+    assert "datasets.z.quantities.x" in str(refused.value)

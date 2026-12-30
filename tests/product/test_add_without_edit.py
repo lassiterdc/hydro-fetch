@@ -135,7 +135,7 @@ def _edit_yaml(path: Path, change: Callable[[dict[str, Any]], None]) -> None:
 def _dataset_entry() -> dict[str, Any]:
     return {
         "state": "supported",
-        "quantities": [QUANTITY],
+        "quantities": {QUANTITY: {"kind": "rate", "time": "period", "closing_file": "same_day"}},
         "classes": ["grid"],
         "axes": ["valid_time", "horizontal"],
         "arose": "observed",

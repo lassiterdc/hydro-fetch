@@ -29,6 +29,7 @@ dependencies:
   - rioxarray
   - rasterio
   - shapely
+  - pyproj
   - cartopy
   # data formats
   - zarr

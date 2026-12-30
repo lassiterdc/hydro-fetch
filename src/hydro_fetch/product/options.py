@@ -29,6 +29,7 @@ __all__ = [
     "KnownIssueWarning",
     "Option",
     "OptionRefused",
+    "Quantity",
     "Registry",
     "RegistryError",
     "Setting",
@@ -51,6 +52,9 @@ POLICIES = (SELECTION_REQUIRED, NAMED_DEFAULT)
 SETTING_TYPES = ("float", "int", "str", "bool")
 DEPENDENCE = ("independent", "dependent")
 DEPENDENCE_ARMS = ("temporal", "spatial")
+KINDS = ("rate", "amount", "level")
+TIMES = ("instant", "period")
+CLOSING_FILES = ("same_day", "next_day")
 
 
 class RegistryError(ValueError):
@@ -115,11 +119,20 @@ class Decision:
 
 
 @dataclass(frozen=True)
+class Quantity:
+    """The facts of one quantity; a dataset that is not supported may leave them out."""
+
+    kind: str | None = None
+    time: str | None = None
+    closing_file: str | None = None
+
+
+@dataclass(frozen=True)
 class Dataset:
-    """One dataset: the quantities it can supply, its shape, how its data arose and its state."""
+    """One dataset: its quantities and their facts, its shape, how its data arose and its state."""
 
     state: str
-    quantities: tuple[str, ...]
+    quantities: Mapping[str, Quantity]
     classes: tuple[str, ...]
     axes: tuple[str, ...]
     arose: str
@@ -289,15 +302,37 @@ def _parse_decision(raw: Any, entry: str) -> Decision:
     )
 
 
+def _parse_quantity(raw: Any, supported: bool, entry: str) -> Quantity:
+    names = {"kind": KINDS, "time": TIMES, "closing_file": CLOSING_FILES}
+    body = _mapping({} if raw is None and not supported else raw, entry)
+    _keys(body, ("kind", "time") if supported else (), tuple(names), entry)
+    facts = Quantity(**{name: _member(value, names[name], name, entry) for name, value in body.items()})
+    if facts.kind == "amount" and facts.time == "instant":
+        raise RegistryError(f"{entry}: an amount falls in a period and cannot be at an instant")
+    if facts.time == "instant" and facts.closing_file:
+        raise RegistryError(f"{entry}: closing_file is stated only for a quantity over a period")
+    if supported and facts.time == "period" and not facts.closing_file:
+        raise RegistryError(f"{entry}: missing closing_file")
+    return facts
+
+
 def _parse_dataset(raw: Any, entry: str) -> Dataset:
     body = _mapping(raw, entry)
     state = _member(body.get("state"), STATES, "state", entry)
     note = STATE_NOTES.get(state)
     required = ("state", "quantities", "classes", "axes", "arose", *((note,) if note else ()))
     _keys(body, required, ("library",), entry)
+    quantities = _mapping(body["quantities"], f"{entry}.quantities")
+    if not quantities:
+        raise RegistryError(f"{entry}: quantities must not be empty")
     return Dataset(
         state=state,
-        quantities=_texts(body["quantities"], "quantities", entry),
+        quantities=MappingProxyType(
+            {
+                name: _parse_quantity(value, state == SUPPORTED, f"{entry}.quantities.{name}")
+                for name, value in quantities.items()
+            }
+        ),
         classes=_texts(body["classes"], "classes", entry),
         axes=_texts(body["axes"], "axes", entry),
         arose=_text(body["arose"], "arose", entry),

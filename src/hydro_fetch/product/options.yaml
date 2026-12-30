@@ -28,11 +28,18 @@
 # datasets:
 #   <dataset>:
 #     state: supported                    # same states, with interface_change or reason as above
-#     quantities: [<quantity it provides>]
+#     quantities:                         # mapping from each quantity to its facts
+#       <quantity>:
+#         kind: amount                    # rate | amount | level
+#         time: period                    # instant | period
+#         closing_file: next_day          # same_day | next_day; for a period only
 #     classes: [<product class>]
 #     axes: [<axis role>]
 #     arose: <how the data arose>
 #     library: <library to wrap>          # optional
+#
+# A supported dataset states `kind` and `time` for every quantity, and `closing_file` for a quantity
+# over a period. A dataset that is not supported may leave the facts out.
 
 decisions:
   delivery_missing_inside:

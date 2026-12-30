@@ -35,7 +35,13 @@ decisions:
         window_dependence: {temporal: independent, spatial: independent}
       quantile: {state: enabled_future}
 datasets:
-  gauges: {state: supported, quantities: [rain], classes: [grid], axes: [valid_time], arose: observed}
+  gauges:
+    state: supported
+    quantities:
+      rain: {kind: rate, time: period, closing_file: same_day}
+    classes: [grid]
+    axes: [valid_time]
+    arose: observed
 """
 SPAN = {"valid_time": ["2026-01-01T00:00Z", "2026-02-01T00:00Z"]}
 RUN = RunContext("abc123", "def456", {"host": "node-1"})
