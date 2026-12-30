@@ -1,7 +1,8 @@
-"""The two failure classes of the package and the exit status each carries.
+"""The three failure classes of the package and the exit status each carries.
 
 The statuses follow caller actionability: a failure the user can remedy by changing an input is
-configuration and exits 1, and a failure the data makes impossible is processing and exits 3.
+configuration and exits 1, a failure of a source or of the way to it is retrieval and exits 2, and
+a failure the data makes impossible is processing and exits 3.
 """
 
 from __future__ import annotations
@@ -10,7 +11,7 @@ from collections.abc import Sequence
 from dataclasses import dataclass
 from typing import Any
 
-__all__ = ["ConfigurationError", "Problem", "ProcessingError"]
+__all__ = ["ConfigurationError", "Problem", "ProcessingError", "RetrievalError"]
 
 
 @dataclass(frozen=True)
@@ -33,6 +34,13 @@ class ConfigurationError(Exception):
 
     def __str__(self) -> str:
         return "\n".join(f"{item.where}: {item.message} (got {item.value!r})" for item in self.problems)
+
+
+class RetrievalError(Exception):
+    """What a source or the way to it makes impossible; exits with status 2."""
+
+    exit_status = 2
+    halts = False
 
 
 class ProcessingError(Exception):

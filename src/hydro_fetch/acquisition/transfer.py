@@ -24,7 +24,7 @@ from dataclasses import dataclass
 from datetime import UTC, datetime, timedelta
 from email.utils import parsedate_to_datetime
 from pathlib import Path
-from threading import Condition
+from threading import Condition, Lock
 from typing import TypeVar
 from urllib.parse import urljoin, urlsplit
 
@@ -41,6 +41,8 @@ from botocore.exceptions import (
 from botocore.exceptions import ConnectionError as BotoConnectionError
 from botocore.exceptions import SSLError as BotoSSLError
 
+from hydro_fetch.failures import RetrievalError
+
 _S3_TRANSPORT_ERRORS = (BotoConnectionError, HTTPClientError, IncompleteReadError)
 _SENSITIVE_HEADERS = frozenset({"authorization", "cookie", "proxy-authorization"})
 
@@ -54,6 +56,7 @@ __all__ = [
     "Reply",
     "Repetition",
     "S3Source",
+    "TooLarge",
     "TransferError",
     "TransferFailed",
     "UnknownReply",
@@ -128,7 +131,7 @@ class Reply:
     content: bytes
 
 
-class TransferError(Exception):
+class TransferError(RetrievalError):
     """The base of every outcome that ends an attempt without a whole copy."""
 
 
@@ -150,6 +153,10 @@ class _PassingFault(TransferError):  # noqa: N818
     def __init__(self, reason: str, retry_after: float | None = None) -> None:
         super().__init__(reason)
         self.retry_after = retry_after
+
+
+class TooLarge(TransferError):  # noqa: N818
+    """The files of one call would take more bytes on disk than it was given."""
 
 
 class _PartWriteError(TransferError):
@@ -225,6 +232,36 @@ def _parse_retry_after(value: str | None, clock: Callable[[], datetime]) -> floa
     if moment.tzinfo is None:
         moment = moment.replace(tzinfo=UTC)
     return max(0.0, (moment - clock()).total_seconds())
+
+
+class _Room:
+    """The bytes one call may still write, counted over all its files, unfinished ones included.
+
+    What stands in the directory already takes its share, so a call after an interrupted one cannot
+    bring the directory above ``most_bytes``.
+    """
+
+    def __init__(self, most_bytes: int | None, directory: Path) -> None:
+        self._left = most_bytes
+        if most_bytes is not None:
+            there = sum(path.stat().st_size for path in directory.rglob("*") if path.is_file())
+            self._left = max(0, most_bytes - there)
+        self._taken: dict[Path, int] = {}
+        self._lock = Lock()
+
+    def take(self, part: Path, count: int) -> None:
+        with self._lock:
+            if self._left is None:
+                return
+            if count > self._left:
+                raise TooLarge(f"the next {count} bytes would pass the size stated for these files")
+            self._left -= count
+            self._taken[part] = self._taken.get(part, 0) + count
+
+    def give_back(self, part: Path) -> None:
+        with self._lock:
+            if self._left is not None:
+                self._left += self._taken.pop(part, 0)
 
 
 class _PauseGate:
@@ -409,7 +446,7 @@ def _ssl_failure(exc: BaseException, where: str) -> TransferError:
     return Refused(f"{where}: TLS handshake refused: {exc}")
 
 
-def _write_part(part: Path, chunks: Iterable[bytes]) -> tuple[int, str]:
+def _write_part(part: Path, chunks: Iterable[bytes], room: _Room) -> tuple[int, str]:
     """Write ``chunks`` to ``part``, flush it to disk, and return its length and SHA-256.
 
     An error from reading ``chunks`` propagates unchanged, so the source classifies it; an error of the
@@ -431,6 +468,7 @@ def _write_part(part: Path, chunks: Iterable[bytes]) -> tuple[int, str]:
                 reading = False
                 if not chunk:
                     continue
+                room.take(part, len(chunk))
                 handle.write(chunk)
                 digest.update(chunk)
                 length += len(chunk)
@@ -514,7 +552,15 @@ class S3Source:
             if not token:
                 raise UnknownReply(f"{self.address(prefix)}: the listing is truncated without a continuation token")
 
-    def _attempt(self, listed: Listed, part: Path, *, gate: _PauseGate, clock: Callable[[], datetime]) -> _Attempt:
+    def _attempt(
+        self,
+        listed: Listed,
+        part: Path,
+        *,
+        gate: _PauseGate,
+        clock: Callable[[], datetime],
+        room: _Room,
+    ) -> _Attempt:
         arguments: dict[str, object] = {"Bucket": self.bucket, "Key": listed.name}
         if listed.mark is not None:
             arguments["IfMatch"] = listed.mark
@@ -545,7 +591,7 @@ class S3Source:
             )
         body = reply["Body"]
         try:
-            length, digest = _write_part(part, iter(lambda: body.read(_CHUNK), b""))
+            length, digest = _write_part(part, iter(lambda: body.read(_CHUNK), b""), room)
         except (*_S3_TRANSPORT_ERRORS, urllib3.exceptions.SSLError, OSError) as exc:
             raise _PassingFault(f"{listed.address}: content broke off: {exc}") from exc
         finally:
@@ -641,7 +687,15 @@ class WebSource:
             entries, current = read_page(reply)
             yield from entries
 
-    def _attempt(self, listed: Listed, part: Path, *, gate: _PauseGate, clock: Callable[[], datetime]) -> _Attempt:
+    def _attempt(
+        self,
+        listed: Listed,
+        part: Path,
+        *,
+        gate: _PauseGate,
+        clock: Callable[[], datetime],
+        room: _Room,
+    ) -> _Attempt:
         headers = {"If-Match": listed.mark} if listed.mark is not None else None
         gate.wait()
         reply = self.ask(listed.address, headers=headers)
@@ -667,7 +721,7 @@ class WebSource:
             )
         if declared is not None and len(reply.content) != declared:
             raise _PassingFault(f"{listed.address}: received {len(reply.content)} of {declared} declared bytes")
-        length, digest = _write_part(part, [reply.content])
+        length, digest = _write_part(part, [reply.content], room)
         return _Attempt(listed.mark, length, digest, _stamp(clock()))
 
 
@@ -708,7 +762,15 @@ class LocalSource:
                 length=stat.st_size,
             )
 
-    def _attempt(self, listed: Listed, part: Path, *, gate: _PauseGate, clock: Callable[[], datetime]) -> _Attempt:
+    def _attempt(
+        self,
+        listed: Listed,
+        part: Path,
+        *,
+        gate: _PauseGate,
+        clock: Callable[[], datetime],
+        room: _Room,
+    ) -> _Attempt:
         path = Path(listed.address)
         try:
             before = self.mark(path)
@@ -723,7 +785,7 @@ class LocalSource:
             raise MarkChanged(f"{listed.address}: the length {listed_size} differs from the listed {listed.length}")
         try:
             with open(path, "rb") as source_file:
-                length, digest = _write_part(part, iter(lambda: source_file.read(_CHUNK), b""))
+                length, digest = _write_part(part, iter(lambda: source_file.read(_CHUNK), b""), room)
         except FileNotFoundError as exc:
             raise Refused(f"{listed.address}: the file is gone") from exc
         except OSError as exc:
@@ -766,14 +828,16 @@ def _fetch_one(
     sleep: Callable[[float], None],
     clock: Callable[[], datetime],
     gate: _PauseGate,
+    room: _Room,
 ) -> Fetched | Lacking:
     part = directory / f"{secrets.token_hex(8)}.part"
 
     def attempt_once() -> _Attempt:
         try:
-            return source._attempt(listed, part, gate=gate, clock=clock)
+            return source._attempt(listed, part, gate=gate, clock=clock, room=room)
         except TransferError:
             _remove(part)
+            room.give_back(part)
             raise
 
     try:
@@ -790,6 +854,7 @@ def _fetch_one(
         os.replace(part, final)
     except OSError as exc:
         _remove(part)
+        room.give_back(part)
         return Lacking(listed.name, listed.address, f"cannot place the file at {final}: {exc}")
     return Fetched(
         name=listed.name,
@@ -809,21 +874,25 @@ def fetch_files(
     *,
     repetition: Repetition,
     simultaneous: int = 1,
+    most_bytes: int | None = None,
     sleep: Callable[[float], None],
     clock: Callable[[], datetime],
 ) -> list[Fetched]:
     """Fetch every listed file into ``directory`` and return one :class:`Fetched` for each.
 
     Every file is tried, also after another has failed. When any file lacks a whole copy, nothing
-    is returned and one :class:`TransferFailed` names every lacking file.
+    is returned and one :class:`TransferFailed` names every lacking file. With ``most_bytes`` the
+    call writes no more than that many bytes in all, what stands in ``directory`` already counted
+    and unfinished files included; a file that would pass it ends as lacking with :class:`TooLarge`.
     """
     items = list(files)
     target = Path(directory)
     target.mkdir(parents=True, exist_ok=True)
     gate = _PauseGate(sleep, clock)
+    room = _Room(most_bytes, target)
 
     def work(item: Listed) -> Fetched | Lacking:
-        return _fetch_one(source, item, target, repetition, sleep, clock, gate)
+        return _fetch_one(source, item, target, repetition, sleep, clock, gate, room)
 
     if simultaneous > 1:
         with ThreadPoolExecutor(max_workers=simultaneous) as executor:

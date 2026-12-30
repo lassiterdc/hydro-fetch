@@ -1,12 +1,13 @@
-"""The two errors of the package: exit statuses and one line per configuration problem."""
+"""The three errors of the package: exit statuses and one line per configuration problem."""
 
 from __future__ import annotations
 
-from hydro_fetch.failures import ConfigurationError, Problem, ProcessingError
+from hydro_fetch.failures import ConfigurationError, Problem, ProcessingError, RetrievalError
 
 
 def test_each_error_carries_its_exit_status():
     assert ConfigurationError([]).exit_status == 1
+    assert RetrievalError("the source refused").exit_status == 2
     assert ProcessingError("outside the grid").exit_status == 3
 
 

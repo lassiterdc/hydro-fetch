@@ -20,6 +20,8 @@ not_numerical:
 - boto3
 - urllib3
 - tenacity
+- snakemake
+- snakemake-executor-plugin-slurm
 computes_no_value:
 - path: src/hydro_fetch/delivery/deliver.py
   reason: writer of delivery files; no request reuses a delivery file
@@ -84,6 +86,11 @@ shared:
   change: same
   reason: an outer grid edge too large for a float is refused as a configuration error; computed values
     are unchanged
+- digest: 815ec7b2644b1e13b43f722271bff9cb96ef79cf59d5efe30febf22efff19f35
+  label: '1'
+  change: same
+  reason: snakemake and its SLURM plugin are orchestration dependencies that compute no stored value;
+    computed values are unchanged
 options:
   delivery_clock.zone:
   - digest: f97f34807f393e26b946900193ead95a8d7ebe2ee7d7ff2d45be545f13d5c43b
