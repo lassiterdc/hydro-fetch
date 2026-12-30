@@ -35,6 +35,7 @@ from typing import Any
 from hydro_fetch.equivalence import environment, register
 from hydro_fetch.equivalence import failure_report as report
 from hydro_fetch.equivalence.corpus_record import Item, parse_key, read_manifest
+from hydro_fetch.equivalence.lift_runner import Declaration
 
 ROOT = environment.ROOT
 NEW_CODE = "tests/equivalence/new_code"
@@ -52,40 +53,59 @@ class TableError(ValueError):
 
 @dataclass(frozen=True)
 class Entry:
-    """One table entry: the new side of one legacy item, and whether it is retrofitted code."""
+    """One table entry: the new side of one legacy item's lines, and whether it is retrofitted code."""
 
     item: str
     function: Callable[[Any], Mapping[str, Any]]
     retrofit: bool = False
+    lines: tuple[tuple[int, int], ...] = ()
 
 
 @dataclass(frozen=True)
 class Table:
-    """The entries of one system's table, keyed by legacy item."""
+    """The entries of one system's table, keyed by legacy item and the lines the entry covers."""
 
     system: str
     path: Path
-    entries: Mapping[str, Entry]
+    entries: Mapping[tuple[str, tuple[tuple[int, int], ...]], Entry]
 
-    def __contains__(self, item: str) -> bool:
-        return item in self.entries
+    def __contains__(self, item: object) -> bool:
+        if isinstance(item, tuple) and len(item) == 2:
+            key = (str(item[0]), register.line_ranges(item[1]))
+        else:
+            key = (str(item), ())
+        return key in self.entries
 
-    def get(self, item: str) -> Entry | None:
-        return self.entries.get(item)
+    def get(self, item: str, lines: Iterable[Iterable[int]] | None = ()) -> Entry | None:
+        try:
+            chosen = register.line_ranges(lines)
+        except ValueError:
+            return None
+        return self.entries.get((item, chosen))
 
 
-def entry(item: str, *, retrofit: bool = False) -> Callable[[Callable[..., Any]], Callable[..., Any]]:
+def entry(
+    item: str,
+    *,
+    retrofit: bool = False,
+    lines: Iterable[Iterable[int]] | None = (),
+) -> Callable[[Callable[..., Any]], Callable[..., Any]]:
     """Register a function as one item's new side in ``tests/equivalence/new_code/{system}.py``.
 
     The function takes the built inputs of one case and returns a mapping of named outputs.
-    ``retrofit=True`` marks code that existed before its test. The entry is recorded in the
-    module that calls :func:`entry`, which is the table, even when the function was defined or
+    ``retrofit=True`` marks code that existed before its test. ``lines`` names the ranges of lines
+    the entry covers; empty means the lines the register row keeps for itself. The entry is recorded
+    in the module that calls :func:`entry`, which is the table, even when the function was defined or
     wrapped in another module.
     """
     if not isinstance(item, str) or not item:
         raise TableError("a table entry must name a legacy item")
     if not isinstance(retrofit, bool):
         raise TableError(f"the entry for {item} must say retrofit true or false")
+    try:
+        chosen_lines = register.line_ranges(lines)
+    except ValueError as error:
+        raise TableError(f"the entry for {item}: {error}") from error
     caller = sys._getframe(1).f_globals
 
     def register_function(function: Callable[..., Any]) -> Callable[..., Any]:
@@ -94,7 +114,7 @@ def entry(item: str, *, retrofit: bool = False) -> Callable[[Callable[..., Any]]
         recorded = caller.setdefault(ENTRIES_ATTRIBUTE, [])
         if not isinstance(recorded, list):
             raise TableError(f"the entry for {item}: {ENTRIES_ATTRIBUTE} is not a list")
-        recorded.append((item, function, retrofit))
+        recorded.append((item, function, retrofit, chosen_lines))
         return function
 
     return register_function
@@ -123,12 +143,20 @@ def chain_entry(name: str) -> Callable[[Callable[..., Any]], Callable[..., Any]]
     return register_function
 
 
-def _item_systems(root: Path) -> dict[str, str | None]:
-    found: dict[str, str | None] = {}
+def item_rows(root: Path) -> dict[str, register.Row]:
+    """Every register row, keyed by its item key."""
+    found: dict[str, register.Row] = {}
     for legacy_path, file in register.register_files(root).items():
         for row in register.read_file(file, legacy_path):
-            system = row.get("system")
-            found[row.item.key] = str(system) if system else None
+            found[row.item.key] = row
+    return found
+
+
+def _row_systems(root: Path) -> dict[str, str | None]:
+    found: dict[str, str | None] = {}
+    for key, row in item_rows(root).items():
+        system = row.get("system")
+        found[key] = str(system) if system else None
     return found
 
 
@@ -138,8 +166,8 @@ def registered_systems(root: Path) -> set[str]:
 
 
 def systems_by_item(root: Path) -> dict[str, str]:
-    """Every register row's item key to the system it belongs to, leaving out rows with none."""
-    return {item: system for item, system in _item_systems(Path(root)).items() if system is not None}
+    """Every register row's item key to the system of the row itself, leaving out rows with none."""
+    return {item: system for item, system in _row_systems(Path(root)).items() if system is not None}
 
 
 def _load_module(path: Path) -> Any:
@@ -157,7 +185,8 @@ def read_table(root: Path, system: str) -> Table:
     """The table of new code for one system; a missing file is an empty table.
 
     A table that does not import, a double entry, or an entry for an item that the manifest does
-    not hold or that belongs to another system raises :class:`TableError`.
+    not hold, or for lines that belong to no system or to another system, raises
+    :class:`TableError`.
     """
     root = Path(root)
     path = root / NEW_CODE / f"{system}.py"
@@ -165,53 +194,72 @@ def read_table(root: Path, system: str) -> Table:
         return Table(system, path, {})
     files = read_manifest(root)["files"]
     known = {f"{name}:{first}-{last}" for name, info in files.items() for first, last in info["items"]}
-    systems = _item_systems(root)
+    rows = item_rows(root)
     module = _load_module(path)
     recorded = vars(module).get(ENTRIES_ATTRIBUTE, [])
     if not isinstance(recorded, list):
         raise TableError(f"{path}: {ENTRIES_ATTRIBUTE} must be a list")
-    entries: dict[str, Entry] = {}
+    entries: dict[tuple[str, tuple[tuple[int, int], ...]], Entry] = {}
     for raw in recorded:
-        if not (isinstance(raw, tuple) and len(raw) == 3):
-            raise TableError(f"{path}: an entry must be (item, function, retrofit)")
-        item, function, retrofit = raw
+        if not (isinstance(raw, tuple) and len(raw) == 4):
+            raise TableError(f"{path}: an entry must be (item, function, retrofit, lines)")
+        item, function, retrofit, given = raw
         if not isinstance(item, str) or not callable(function) or not isinstance(retrofit, bool):
-            raise TableError(f"{path}: an entry must be (item, function, retrofit)")
-        if item in entries:
-            raise TableError(f"{path}: double entry for {item}")
+            raise TableError(f"{path}: an entry must be (item, function, retrofit, lines)")
+        try:
+            chosen = register.line_ranges(given)
+        except ValueError as error:
+            raise TableError(f"{path}: {item}: {error}") from error
+        key = (item, chosen)
+        if key in entries:
+            where = f" lines {register.lines_text(chosen)}" if chosen else ""
+            raise TableError(f"{path}: double entry for {item}{where}")
         if item not in known:
             raise TableError(f"{path}: {item} is not an item of the manifest")
-        owner = systems.get(item, _MISSING)
-        if owner is _MISSING:
+        row = rows.get(item, _MISSING)
+        if row is _MISSING:
             raise TableError(f"{path}: {item} has no register row")
+        owner = register.owner_of(row, chosen)
         if owner is None:
+            where = f" lines {register.lines_text(chosen)}" if chosen else ""
+            raise TableError(f"{path}: {item}{where} do not belong to one system")
+        if owner.system is None:
             raise TableError(f"{path}: {item} belongs to no system, not {system!r}")
-        if owner != system:
-            raise TableError(f"{path}: {item} belongs to system {owner!r}, not {system!r}")
-        entries[item] = Entry(item, function, retrofit)
+        if owner.system != system:
+            raise TableError(f"{path}: {item} belongs to system {owner.system!r}, not {system!r}")
+        entries[key] = Entry(item, function, retrofit, chosen)
     return Table(system, path, entries)
 
 
-def find(root: Path, item: str, system: str | None = None) -> Entry | None:
-    """The entry registering new code for one legacy item, or None when its table has none."""
+def find(
+    root: Path,
+    item: str,
+    system: str | None = None,
+    lines: Iterable[Iterable[int]] | None = (),
+) -> Entry | None:
+    """The entry registering new code for one legacy item's lines, or None when its table has none."""
     root = Path(root)
     chosen = system
     if chosen is None:
-        chosen = _item_systems(root).get(item)
-        if chosen is None:
+        row = item_rows(root).get(item)
+        if row is None:
             raise TableError(f"{item}: no register row names its system")
-    return read_table(root, chosen).get(item)
+        owner = register.owner_of(row, lines)
+        if owner is None or owner.system is None:
+            raise TableError(f"{item}: no register row names its system")
+        chosen = owner.system
+    return read_table(root, chosen).get(item, lines)
 
 
-def registered(root: Path, item: str | Item) -> bool:
-    """True when the item's table has an entry; the one registration reader (DR-10).
+def registered(root: Path, item: str | Item, lines: Iterable[Iterable[int]] | None = ()) -> bool:
+    """True when the item's table has an entry for these lines; the one registration reader (DR-10).
 
     ``licence.new_code_registered`` scans table text for a quoted key, so a comment can register
     a missing item and a key built from a constant can be missed. The corpus harness gives the
     equivalence decorator this reader so the wait mark and the run agree.
     """
     key = item if isinstance(item, str) else item.key
-    return find(Path(root), key) is not None
+    return find(Path(root), key, lines=lines) is not None
 
 
 def check_tables(root: Path, systems: Iterable[str] | None = None) -> None:
@@ -235,16 +283,21 @@ def check_tables(root: Path, systems: Iterable[str] | None = None) -> None:
         raise TableError(f"{path}: {path.stem!r} is not a registered system")
 
 
-def new_side(item: str, root: Path | None = None, system: str | None = None) -> Callable[[Any], Mapping[str, Any]]:
-    """A function the equivalence decorator can take as its ``new`` side for one legacy item.
+def new_side(
+    item: str,
+    root: Path | None = None,
+    system: str | None = None,
+    lines: Iterable[Iterable[int]] | None = (),
+) -> Callable[[Any], Mapping[str, Any]]:
+    """A function the equivalence decorator can take as its ``new`` side for one legacy item's lines.
 
-    The lookup happens when the new side runs, through the table of the item's system. A missing
-    entry raises :class:`NotRegisteredError`, so the test can wait.
+    The lookup happens when the new side runs, through the table of the system that owns the lines.
+    A missing entry raises :class:`NotRegisteredError`, so the test can wait.
     """
     base = ROOT if root is None else Path(root)
 
     def run(inputs: Any) -> Mapping[str, Any]:
-        found = find(base, item, system)
+        found = find(base, item, system, lines)
         if found is None:
             raise report.NotRegisteredError(
                 report.Blame("NEW-WRONG", f"no table entry registers new code for {item}", party="new code")
@@ -286,19 +339,41 @@ def item_of(test: Callable[..., Any] | None) -> str | None:
     return None
 
 
-def waiting_reason(item: str) -> str:
+def lines_of(test: Callable[..., Any] | None) -> tuple[tuple[int, int], ...] | None:
+    """The lines of the declaration a test decorated by ``equivalence`` carries, or None."""
+    seen: set[int] = set()
+    current: Any = test
+    while callable(current) and id(current) not in seen:
+        seen.add(id(current))
+        function = getattr(current, "__func__", current)
+        try:
+            closure = inspect.getclosurevars(function)
+        except (TypeError, ValueError):
+            closure = None
+        if closure is not None:
+            declaration = closure.nonlocals.get("declaration")
+            if isinstance(declaration, Declaration):
+                return declaration.lines
+        current = getattr(current, "__wrapped__", None)
+    return None
+
+
+def waiting_reason(item: str, lines: Iterable[Iterable[int]] | None = ()) -> str:
     """The reason of the expected-failure mark an item without a table entry carries."""
-    return f"no registered new code for {item}"
+    chosen = register.line_ranges(lines)
+    if not chosen:
+        return f"no registered new code for {item}"
+    return f"no registered new code for {item} lines {register.lines_text(chosen)}"
 
 
-def waiting_mark(item: str) -> Any:
+def waiting_mark(item: str, lines: Iterable[Iterable[int]] | None = ()) -> Any:
     """The strict expected-failure mark for an item whose table has no entry.
 
     It accepts only :class:`NotRegisteredError`; another failure or a pass fails the run.
     """
     import pytest
 
-    return pytest.mark.xfail(reason=waiting_reason(item), strict=True, raises=report.NotRegisteredError)
+    return pytest.mark.xfail(reason=waiting_reason(item, lines), strict=True, raises=report.NotRegisteredError)
 
 
 def environment_void(mismatches: Iterable[environment.Mismatch | str]) -> str:

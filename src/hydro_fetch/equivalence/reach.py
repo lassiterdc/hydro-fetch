@@ -129,6 +129,8 @@ class _Row:
     path: str
     verdict: str
     system: str
+    row: register.Row | None = None
+    owners: tuple[register.Owner, ...] = ()
 
 
 class _Watch:
@@ -234,6 +236,8 @@ def _rows(root: Path) -> tuple[list[_Row], list[str]]:
                     path=row.item.path,
                     verdict=str(row.get("verdict") or "").strip(),
                     system=str(row.get("system") or "").strip(),
+                    row=row,
+                    owners=tuple(register.owners(row)),
                 )
             )
     return rows, findings
@@ -264,6 +268,12 @@ def _resolved_system(
 ) -> str | None:
     if entry.system is not None:
         return entry.system
+    matches = rows_by_key.get(entry.item, [])
+    for row in matches:
+        if row.row is not None and row.verdict == "scope-in":
+            owner = register.owner_of(row.row, entry.declaration.lines)
+            if owner is not None and owner.system:
+                return owner.system
     if not entry.source:
         return None
     path = Path(entry.source)
@@ -271,7 +281,6 @@ def _resolved_system(
         return path.parent.name
     if path.stem in known:
         return path.stem
-    matches = rows_by_key.get(entry.item, [])
     systems = {row.system for row in matches if row.system}
     if len(systems) == 1:
         return next(iter(systems))
@@ -498,32 +507,59 @@ def report(
             continue
         for key in (entry.item, *entry.declaration.supporting):
             declaration_systems.setdefault(key, set()).add(name)
-    systems = sorted({*known} | {row.system for row in rows if row.system} | {name for _, name in resolved if name})
+    systems = sorted(
+        {*known}
+        | {row.system for row in rows if row.system}
+        | {owner.system for row in rows for owner in row.owners if owner.system}
+        | {name for _, name in resolved if name}
+    )
     selected = resolved
+
+    row_by_key: dict[str, _Row] = {}
+    for row in rows:
+        row_by_key.setdefault(row.key, row)
 
     universe: dict[str, set[str]] = {}
     for name in systems:
-        keys = {row.key for row in rows if row.verdict == "scope-in" and row.system == name}
+        keys = {
+            row.key for row in rows if row.verdict == "scope-in" and any(owner.system == name for owner in row.owners)
+        }
         for entry, declared_system in selected:
             if declared_system == name:
                 keys.add(entry.item)
                 keys.update(entry.declaration.supporting)
         universe[name] = keys
-    memberships: dict[str, set[str]] = {}
-    for name in systems:
-        for key in universe[name]:
-            memberships.setdefault(key, set()).add(name)
-    owner: dict[str, str] = {}
-    for key, names in memberships.items():
+
+    def _owned_lines(key: str, name: str) -> set[int] | None:
+        row = row_by_key.get(key)
+        if row is not None and row.verdict == "scope-in":
+            owned: set[int] = set()
+            for owner in row.owners:
+                if owner.system == name:
+                    for first, last in owner.lines:
+                        owned.update(range(first, last + 1))
+            return owned or None
+        citing = {
+            declared_system
+            for entry, declared_system in selected
+            if declared_system is not None and (key == entry.item or key in entry.declaration.supporting)
+        }
+        if not citing:
+            return None
         target = _key_system(key, parse_key(key).path, rows, declaration_systems)
-        owner[key] = target if target in names else sorted(names)[0]
+        owner = target if target in citing else sorted(citing)[0]
+        if owner != name:
+            return None
+        item = parse_key(key)
+        return set(range(item.first, item.last + 1))
 
     can_run: dict[str, set[int]] = {}
     blocked: dict[str, str] = {}
     untraced: dict[str, str] = {}
     child_process: dict[str, str] = {}
     executed: set[tuple[str, int]] = set()
-    trace_paths = {parse_key(key).path for key in owner}
+    all_keys = sorted({key for keys in universe.values() for key in keys})
+    trace_paths = {parse_key(key).path for key in all_keys}
     for entry, _ in selected:
         item = parse_key(entry.item)
         info = files.get(item.path)
@@ -600,7 +636,7 @@ def report(
             for key in keys:
                 blocked.setdefault(key, failed)
 
-    for key in sorted(owner):
+    for key in all_keys:
         if key in blocked or key in can_run or key in untraced:
             continue
         item = parse_key(key)
@@ -636,6 +672,8 @@ def report(
                 if path.stem not in systems:
                     findings.append(f"{path.relative_to(root).as_posix()}: {path.stem!r} is not a registered system")
 
+    reported_blocked: set[str] = set()
+    reported_not_measured: set[tuple[str, str]] = set()
     for name in checked:
         rel = f"{UNREACHED}/{name}.toml"
         try:
@@ -645,27 +683,38 @@ def report(
             entries = []
         needed: set[tuple[str, int]] = set()
         for key in sorted(universe.get(name, set())):
-            if owner.get(key) != name:
+            owned = _owned_lines(key, name)
+            if not owned:
                 continue
             if key in blocked:
-                findings.append(f"{key}: {blocked[key]}")
+                if key not in reported_blocked:
+                    reported_blocked.add(key)
+                    findings.append(f"{key}: {blocked[key]}")
                 continue
             child = child_process.get(key)
             if child is not None:
-                not_measured.append(NotMeasuredItem(key, child))
+                marker = (key, child)
+                if marker not in reported_not_measured:
+                    reported_not_measured.add(marker)
+                    not_measured.append(NotMeasuredItem(key, child))
             lines = can_run.get(key)
             if lines is not None:
                 path = parse_key(key).path
                 measured_paths.add(path)
                 reached_here = {line for p, line in executed if p == path}
-                for line in lines - reached_here:
+                for line in (lines & owned) - reached_here:
                     needed.add((path, line))
                 continue
             cause = untraced.get(key)
             if cause is not None:
-                not_measured.append(NotMeasuredItem(key, cause))
+                marker = (key, cause)
+                if marker not in reported_not_measured:
+                    reported_not_measured.add(marker)
+                    not_measured.append(NotMeasuredItem(key, cause))
                 continue
-            findings.append(f"{key}: no traceable text")
+            if key not in reported_blocked:
+                reported_blocked.add(key)
+                findings.append(f"{key}: no traceable text")
         covered: set[tuple[str, int]] = set()
         seen: set[tuple[str, int]] = set()
         for entry in entries:

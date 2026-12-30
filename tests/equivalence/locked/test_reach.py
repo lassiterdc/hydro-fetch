@@ -249,6 +249,33 @@ def test_a_case_that_cannot_run_is_a_finding(tmp_path):
     assert isinstance(reach.check(root, "fitness"), cr.Findings)
 
 
+def test_an_unreached_line_needs_its_reason_in_the_file_of_the_system_that_owns_it(tmp_path):
+    root = _repo(tmp_path, files={A: CHOOSE, SH: SHELL}, row_systems={A: "fitness", SH: "fitness"})
+    row = (
+        '[[item]]\nlines = [1, 4]\ndigest = "digest"\nverdict = "scope-in"\nreason = "test"\n'
+        'system = "fitness"\n'
+        'parts = [{lines = [2, 2], system = "normalization", holds = "answer"}]\n'
+    )
+    write(root, {f"tests/equivalence/register/{A}.toml": f'legacy_file = "{A}"\n' + row})
+    _choose_module(root, {"no": False})
+    es.write(root)
+    normalization = reach.report(root, "normalization")
+    assert reach.Line(A, 2) in normalization.unreached
+    assert any(f"{A}:2" in finding and "unreached/normalization.toml" in finding for finding in normalization.findings)
+    assert reach.report(root, "fitness").findings == ()
+    _reasons(root, "normalization", [(A, 2, "no case passes a true flag")])
+    assert reach.report(root, "normalization").findings == ()
+    write(root, {"tests/equivalence/unreached/normalization.toml": ""})
+    _reasons(root, "fitness", [(A, 2, "in the wrong file")])
+    normalization = reach.report(root, "normalization")
+    assert any(f"{A}:2" in finding and "unreached/normalization.toml" in finding for finding in normalization.findings)
+    fitness = reach.report(root, "fitness")
+    assert any(
+        f"{A}:2" in finding and "unreached/fitness.toml" in finding and "names no unreached line" in finding
+        for finding in fitness.findings
+    )
+
+
 def test_a_python_item_without_stored_text_is_a_finding(tmp_path):
     root = _repo(tmp_path)
     _choose_module(root, {"yes": True})

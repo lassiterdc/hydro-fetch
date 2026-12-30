@@ -88,6 +88,7 @@ class Declared:
     hand_worked: bool = False
     cases: tuple[CaseDecl, ...] = ()
     supporting: tuple[str, ...] = ()
+    lines: tuple[tuple[int, int], ...] = ()
 
     @property
     def where(self) -> str:
@@ -104,6 +105,12 @@ class _RowInfo:
     same_as: str | None
     approved: bool
     obvious: bool
+    row: register.Row | None = None
+    owners: tuple[register.Owner, ...] = ()
+
+    @property
+    def parts(self) -> bool:
+        return self.row is not None and bool(self.row.values.get("parts"))
 
 
 def _has_hand_worked(value: Any) -> bool:
@@ -248,6 +255,7 @@ def _declared_in(root: Path, path: Path) -> list[Declared]:
                 hand_worked=_has_hand_worked(local.get("hand_worked")),
                 cases=tuple(CaseDecl(str(case_name), case.values) for case_name, case in declaration.cases.items()),
                 supporting=tuple(declaration.supporting),
+                lines=declaration.lines,
             )
         )
     return found
@@ -292,6 +300,8 @@ def _rows(root: Path) -> list[_RowInfo]:
                     same_as=str(row.get("same_as")) if row.get("same_as") else None,
                     approved=approved,
                     obvious=bool(row.get("obvious")),
+                    row=row,
+                    owners=tuple(register.owners(row)),
                 )
             )
     return found
@@ -304,14 +314,29 @@ def _by_key(rows: Iterable[_RowInfo]) -> dict[str, list[_RowInfo]]:
     return found
 
 
+def _covered_units(declared_test: Declared, row: _RowInfo) -> tuple[register.Owner, ...] | None:
+    """The owner units a comparison covers in its row, or None when its lines cover none."""
+    if row.row is None:
+        return None
+    return register.covered_units(row.row, declared_test.lines)
+
+
+def _declared_system(declared_test: Declared, known: set[str], by_key: dict[str, list[_RowInfo]]) -> str | None:
+    matches = by_key.get(declared_test.item, [])
+    if len(matches) == 1 and matches[0].row is not None:
+        owner = register.owner_of(matches[0].row, declared_test.lines)
+        if owner is not None and owner.system is not None:
+            return owner.system
+    from_source = _module_system(declared_test.source, known)
+    if from_source is not None:
+        return from_source
+    return matches[0].system if len(matches) == 1 else None
+
+
 def _in_system(declared_test: Declared, system: str | None, known: set[str], by_key: dict[str, list[_RowInfo]]) -> bool:
     if system is None:
         return True
-    from_source = _module_system(declared_test.source, known)
-    if from_source is not None:
-        return from_source == system
-    matches = by_key.get(declared_test.item, [])
-    return len(matches) == 1 and matches[0].system == system
+    return _declared_system(declared_test, known, by_key) == system
 
 
 def _capability_findings(
@@ -329,7 +354,9 @@ def _capability_findings(
     else:
         chosen: set[str] = set()
         for row in rows:
-            if row.verdict == "scope-in" and row.system == system:
+            if row.verdict == "scope-in" and (
+                row.system == system or any(owner.system == system for owner in row.owners)
+            ):
                 chosen.add(row.key)
             elif row.verdict in ("discard", "scope-out"):
                 kept = by_key.get(row.same_as or "", [])
@@ -376,10 +403,31 @@ def check(
     selected = [entry for entry in found if _in_system(entry, system, known, by_key)]
     cited = {entry.item for entry in selected}
 
-    in_scope_rows = [row for row in rows if row.verdict == "scope-in" and (system is None or row.system == system)]
+    in_scope_rows = [
+        row
+        for row in rows
+        if row.verdict == "scope-in"
+        and (system is None or row.system == system or any(owner.system == system for owner in row.owners))
+    ]
     for row in in_scope_rows:
-        if row.key not in cited:
-            findings.append(f"{row.key}: no test cites this scope-in row")
+        if not row.parts:
+            if row.key not in cited:
+                findings.append(f"{row.key}: no test cites this scope-in row")
+            continue
+        units = [owner for owner in row.owners if system is None or owner.system == system]
+        for unit in units:
+            covered = False
+            for entry in selected:
+                if entry.item != row.key:
+                    continue
+                covered_units = _covered_units(entry, row)
+                if covered_units is not None and unit in covered_units:
+                    covered = True
+                    break
+            if not covered:
+                findings.append(
+                    f"{row.key}: no comparison of lines {register.lines_text(unit.lines)} for {unit.system}"
+                )
 
     for entry in selected:
         matches = by_key.get(entry.item, [])
@@ -399,6 +447,29 @@ def check(
             findings.append(
                 f"{entry.where}: cited key {entry.item} is not exactly one scope-in row with an approval or a "
                 "stated obvious fact: it carries neither"
+            )
+        if row.row is not None and row.verdict == "scope-in":
+            resolved = register.owner_of(row.row, entry.lines)
+            text = register.lines_text(entry.lines) if entry.lines else "the kept lines"
+            if resolved is None:
+                findings.append(f"{entry.where}: {text} of {entry.item} do not belong to one system")
+            elif register.covered_units(row.row, entry.lines) is None:
+                findings.append(f"{entry.where}: {text} of {entry.item} name no part or kept lines of the row")
+    by_case: dict[tuple[str, str], list[Declared]] = {}
+    for entry in selected:
+        for case in entry.cases:
+            by_case.setdefault((entry.item, case.name), []).append(entry)
+    for (item, case_name), entries in sorted(by_case.items()):
+        seen: dict[tuple[tuple[int, int], ...], Declared] = {}
+        for entry in entries:
+            seen.setdefault(entry.lines, entry)
+        if len(seen) > 1:
+            described = "; ".join(
+                f"{register.lines_text(lines) if lines else 'kept lines'} at {owner.where}"
+                for lines, owner in sorted(seen.items())
+            )
+            findings.append(
+                f"{entries[0].where}: case name {case_name!r} of {item} is used twice with different lines: {described}"
             )
 
     for row in rows:

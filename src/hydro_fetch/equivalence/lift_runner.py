@@ -32,6 +32,7 @@ from typing import Any
 
 import numpy as np
 
+from hydro_fetch.equivalence import register
 from hydro_fetch.equivalence.corpus_record import Item, parse_key
 from hydro_fetch.equivalence.environment import identity
 from hydro_fetch.equivalence.extraction_store import text_path
@@ -67,13 +68,18 @@ class Digests:
 
 @dataclass(frozen=True)
 class Declaration:
-    """One legacy item, its supporting items, its named cases and its preparation."""
+    """One legacy item, its supporting items, its named cases and its preparation.
+
+    ``lines`` names the ranges of lines this comparison covers; empty means the lines the
+    register row keeps for itself (every line no part names).
+    """
 
     item: str
     supporting: tuple[str, ...]
     cases: Mapping[str, Case]
     adapted: bool
     prepare: Callable[..., Any]
+    lines: tuple[tuple[int, int], ...] = ()
 
 
 @dataclass(frozen=True)
@@ -98,14 +104,19 @@ def lift(
     supporting: Iterable[str] = (),
     cases: Mapping[str, Case] | None = None,
     adapted: bool = False,
+    lines: Iterable[Iterable[int]] | None = (),
 ) -> Callable[[Callable[..., Any]], Declaration]:
     """Declare the legacy item and its ``prepare`` function."""
     chosen = dict(cases) if cases is not None else {"default": Case(_empty_values, _empty_build)}
     if not chosen:
         raise LiftError("a declaration needs at least one named case")
+    try:
+        chosen_lines = register.line_ranges(lines)
+    except ValueError as error:
+        raise LiftError(f"{item}: {error}") from error
 
     def decorate(function: Callable[..., Any]) -> Declaration:
-        return Declaration(item, tuple(supporting), chosen, adapted, function)
+        return Declaration(item, tuple(supporting), chosen, adapted, function, chosen_lines)
 
     return decorate
 

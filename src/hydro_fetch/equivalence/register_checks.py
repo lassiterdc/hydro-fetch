@@ -109,6 +109,20 @@ def _row_findings(root: Path, row: register.Row, known_systems: set[str], verdic
             findings.append(f"a scope-out with an incomplete destination: {', '.join(missing or ['member'])}")
     if not approved and not row.get("obvious"):
         findings.append("neither an approval nor a fact that makes the verdict obvious")
+    parts = row.values.get("parts", []) or []
+    if parts and verdict != "scope-in":
+        findings.append("parts are only for a scope-in row")
+    for number, part in enumerate(parts):
+        first, last = part["lines"]
+        span = f"{first}-{last}"
+        if first < item.first or last > item.last:
+            findings.append(f"part lines {span} lies outside its item {item.first}-{item.last}")
+        if part["system"] not in known_systems:
+            findings.append(f"part lines {span} names unknown system {part['system']!r}")
+        for other in parts[:number]:
+            other_first, other_last = other["lines"]
+            if first <= other_last and other_first <= last:
+                findings.append(f"parts lines {span} and {other_first}-{other_last} overlap")
     return [f"{item.key}: {finding}" for finding in findings]
 
 

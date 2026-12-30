@@ -4,10 +4,10 @@ from __future__ import annotations
 
 import json
 import tomllib
-from collections.abc import Mapping
+from collections.abc import Iterable, Mapping
 from dataclasses import dataclass
 from pathlib import Path
-from typing import Any
+from typing import Any, NamedTuple
 
 from hydro_fetch.equivalence.corpus_record import RECORDS, Item
 from hydro_fetch.equivalence.range_cutter import CorpusError
@@ -28,10 +28,141 @@ _ROW = {
     "gate",
     "obvious",
     "same_as",
+    "parts",
 }
 _DESTINATION = {"project", "member", "record", "commit", "blocking", "date"}
 _GATE = {"date", "quote"}
 _COMMENTED = {"lines", "treatment"}
+_PART = {"lines", "system", "holds"}
+
+
+class Owner(NamedTuple):
+    """One system's claim on some lines of a row: a part, or the lines no part names."""
+
+    lines: tuple[tuple[int, int], ...]
+    system: str | None
+
+
+def line_ranges(value: Any) -> tuple[tuple[int, int], ...]:
+    """Normalize a declaration's lines into a sorted tuple of inclusive ``(first, last)`` pairs."""
+    if value is None:
+        return ()
+    if isinstance(value, str | bytes) or not isinstance(value, Iterable):
+        raise ValueError(f"lines must be pairs of line numbers, not {type(value).__name__}")
+    pairs: list[tuple[int, int]] = []
+    for entry in value:
+        if isinstance(entry, str | bytes) or not isinstance(entry, Iterable):
+            raise ValueError(f"lines must be pairs of line numbers: {entry!r}")
+        numbers = list(entry)
+        if len(numbers) != 2 or not all(type(number) is int for number in numbers):
+            raise ValueError(f"lines must be pairs of line numbers: {entry!r}")
+        first, last = numbers
+        if first < 1 or first > last:
+            raise ValueError(f"lines must be [first, last] with 1 <= first <= last: {entry!r}")
+        pairs.append((first, last))
+    return tuple(sorted(pairs))
+
+
+def lines_text(lines: Iterable[tuple[int, int]]) -> str:
+    """Render line ranges as ``220-223`` or ``273``, joined by commas."""
+    return ", ".join(f"{first}-{last}" if first != last else str(first) for first, last in lines)
+
+
+def _row_system(row: Row) -> str | None:
+    system = row.get("system")
+    return str(system) if system else None
+
+
+def _parts(row: Row) -> list[tuple[tuple[int, int], str | None]]:
+    found: list[tuple[tuple[int, int], str | None]] = []
+    for part in row.values.get("parts", []) or []:
+        first, last = part["lines"]
+        found.append(((first, last), part["system"]))
+    return sorted(found, key=lambda entry: entry[0])
+
+
+def _kept_ranges(row: Row) -> tuple[tuple[int, int], ...]:
+    kept: list[tuple[int, int]] = []
+    cursor = row.item.first
+    for (first, last), _ in _parts(row):
+        if last < cursor:
+            continue
+        if first > cursor:
+            kept.append((cursor, first - 1))
+        cursor = max(cursor, last + 1)
+    if cursor <= row.item.last:
+        kept.append((cursor, row.item.last))
+    return tuple(kept)
+
+
+def owners(row: Row) -> list[Owner]:
+    """The line ranges of the row with their systems: each part, and the lines no part names."""
+    found = [Owner(((first, last),), system) for (first, last), system in _parts(row)]
+    kept = _kept_ranges(row)
+    if kept:
+        found.append(Owner(kept, _row_system(row)))
+    found.sort(key=lambda owner: owner.lines[0][0])
+    return found
+
+
+def owner_of(row: Row, lines: Any = ()) -> Owner | None:
+    """The system that owns a comparison's lines, or None when no single system owns them.
+
+    Empty ``lines`` names the lines the row keeps for itself: every line no part names.
+    """
+    blocks = owners(row)
+    chosen = line_ranges(lines)
+    if not chosen:
+        kept = _kept_ranges(row)
+        if not kept:
+            return None
+        return Owner(kept, _row_system(row))
+    for first, last in chosen:
+        if first < row.item.first or last > row.item.last:
+            return None
+    systems: set[str | None] = set()
+    for first, last in chosen:
+        for number in range(first, last + 1):
+            for owner in blocks:
+                if any(low <= number <= high for low, high in owner.lines):
+                    systems.add(owner.system)
+                    break
+            else:
+                return None
+    if len(systems) != 1:
+        return None
+    return Owner(chosen, systems.pop())
+
+
+def covered_units(row: Row, lines: Any = ()) -> tuple[Owner, ...] | None:
+    """The owner units a comparison's lines cover, or None when they cover no exact union of units.
+
+    Empty ``lines`` covers the unit the row keeps for itself: every line no part names. A
+    comparison may cover one unit or the exact union of several units of one system.
+    """
+    blocks = owners(row)
+    chosen = line_ranges(lines)
+    covered: list[Owner] = []
+    union: set[int] = set()
+    declared = {number for first, last in chosen for number in range(first, last + 1)}
+    if not chosen:
+        kept = _kept_ranges(row)
+        if not kept:
+            return None
+        for owner in blocks:
+            if owner.lines == kept:
+                covered.append(owner)
+        return tuple(covered) if covered else None
+    for owner in blocks:
+        numbers = {number for first, last in owner.lines for number in range(first, last + 1)}
+        if numbers <= declared:
+            covered.append(owner)
+            union |= numbers
+    if not covered or union != declared:
+        return None
+    if len({owner.system for owner in covered}) != 1:
+        return None
+    return tuple(covered)
 
 
 @dataclass(frozen=True)
@@ -74,7 +205,10 @@ def _closed(where: str, table: Any, allowed: set[str]) -> dict[str, Any]:
 def _span(where: str, value: Any) -> tuple[int, int]:
     if not (isinstance(value, list) and len(value) == 2 and all(type(n) is int for n in value)):
         raise CorpusError(f"{where}: lines must be [first, last]")
-    return value[0], value[1]
+    first, last = value
+    if first < 1 or first > last:
+        raise CorpusError(f"{where}: lines must be [first, last] with 1 <= first <= last")
+    return first, last
 
 
 def read_file(path: Path, legacy_path: str) -> list[Row]:
@@ -88,6 +222,21 @@ def read_file(path: Path, legacy_path: str) -> list[Row]:
         first, last = _span(str(path), table.get("lines"))
         _closed(str(path), table.get("destination", {}), _DESTINATION)
         _closed(str(path), table.get("gate", {}), _GATE)
+        parts = table.get("parts", [])
+        if not isinstance(parts, list):
+            raise CorpusError(f"{path}: parts must be an array of tables")
+        for part in parts:
+            if not isinstance(part, dict):
+                raise CorpusError(f"{path}: a part must be a table")
+            _closed(f"{path}: part", part, _PART)
+            missing = [name for name in ("lines", "system", "holds") if name not in part]
+            if missing:
+                raise CorpusError(f"{path}: a part is missing {', '.join(missing)}")
+            _span(f"{path}: part", part["lines"])
+            if not isinstance(part["system"], str) or not part["system"].strip():
+                raise CorpusError(f"{path}: a part needs a non-empty system")
+            if not isinstance(part["holds"], str) or not part["holds"].strip():
+                raise CorpusError(f"{path}: a part needs a non-empty holds")
         for run in table.get("commented", []):
             _closed(str(path), run, _COMMENTED)
             _span(str(path), run.get("lines"))
