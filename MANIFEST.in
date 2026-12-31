@@ -1,0 +1,6 @@
+# The files of the source file. setuptools-scm offers every file git tracks, so start from none.
+global-exclude *
+include LICENSE README.md pyproject.toml MANIFEST.in
+recursive-include src/hydro_fetch *.py
+include src/hydro_fetch/product/*.yaml
+prune src/hydro_fetch/equivalence

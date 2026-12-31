@@ -274,8 +274,8 @@ def test_a_not_numerical_dependency_change_needs_no_label(tmp_path, capsys):
     repo = _copy_tree(tmp_path)
     pyproject = repo / "pyproject.toml"
     text = pyproject.read_text(encoding="utf-8")
-    assert '"tenacity",' in text
-    pyproject.write_text(text.replace('"tenacity",', '"tenacity>=8.2",'), encoding="utf-8")
+    assert '"tenacity>=9.0",' in text
+    pyproject.write_text(text.replace('"tenacity>=9.0",', '"tenacity>=9.1",'), encoding="utf-8")
     code, output = _run(capsys, repo)
     assert code == 0, output
 
@@ -284,7 +284,7 @@ def test_a_runtime_dependency_in_neither_list_is_refused(tmp_path, capsys):
     repo = _copy_tree(tmp_path)
     pyproject = repo / "pyproject.toml"
     text = pyproject.read_text(encoding="utf-8")
-    pyproject.write_text(text.replace('"tenacity",', '"tenacity",\n    "some-new-lib",'), encoding="utf-8")
+    pyproject.write_text(text.replace('"tenacity>=9.0",', '"tenacity>=9.0",\n    "some-new-lib",'), encoding="utf-8")
     code, output = _run(capsys, repo)
     assert code == 1
     assert "some-new-lib" in output
