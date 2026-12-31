@@ -9,7 +9,7 @@ python3 scripts/check.py               # every check
 python3 scripts/check.py style tests   # some of them
 ```
 
-The steps are `style`, `tests`, `corpus`, `docs`, `scan`, `package`, `forms` and `history`. GitHub runs the same command on every push and pull request.
+The steps are `style`, `tests`, `corpus`, `docs`, `scan`, `package`, `forms`, `history` and `statements`. GitHub runs the same command on every push and pull request.
 
 ## The hook
 

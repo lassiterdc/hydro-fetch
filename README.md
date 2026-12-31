@@ -36,12 +36,11 @@ Each run ends with a record: the code it tested, the tests it ranged over, and o
 
 ## License
 
-Licensed under the [GNU Affero General Public License v3.0 or later](LICENSE).
+Licensed under the [GNU Affero General Public License v3.0 or later](LICENSE)
+(`AGPL-3.0-or-later`).
 The legacy corpus under `_old_code_to_refactor/` is carried under the same
 licence, except the four scripts absorbed from `multidriver-swg` at
 `1fba5826d024cf10ffb5d31ebd268b2900c48651` under
 `_old_code_to_refactor/from_multidriver_swg/`, which carry the MIT licence;
 see [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md) for the audit and
-notices. The `v0.1.0` distribution predates the relicensing and declares
-PolyForm Noncommercial 1.0.0 in metadata that cannot be changed after
-publication.
+notices. Version 0.1.0 was published under the MIT licence.

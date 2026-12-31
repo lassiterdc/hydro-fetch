@@ -34,3 +34,4 @@ nav:
   - Cluster Image: cluster-image.md
   - Usage: usage.md
   - API Reference: api.md
+  - Releasing: releasing.md
