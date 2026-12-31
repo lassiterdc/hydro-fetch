@@ -865,7 +865,8 @@ def _check_result_steps(origin: FromProducts, registry: Registry) -> list[Method
             raise EmitError(f"step {step.decision}={step.option}: not registered as a supported option")
         if not step.produces:
             raise EmitError(f"step {step.decision}={step.option}: names no variable it made")
-        missing = sorted(set(option.settings) - set(step.settings))
+        required = {name for name, setting in option.settings.items() if not setting.supplied}
+        missing = sorted(required - set(step.settings))
         if missing:
             raise EmitError(f"step {step.decision}={step.option}: states no setting {missing[0]!r}")
         extra = sorted(set(step.settings) - set(option.settings))

@@ -29,6 +29,7 @@ import numpy as np
 import pandas
 import shapely
 from pyproj import CRS, Geod, Transformer
+from shapely.errors import GEOSException
 from shapely.geometry import LineString, MultiPoint, MultiPolygon, Point, Polygon, box, mapping
 from shapely.geometry.base import BaseGeometry
 
@@ -1075,7 +1076,11 @@ def read_features(
         if not _has_position(geometry, to_degrees):
             problems.append(Problem(where, "the shape has a corner with no position in degrees", geometry.bounds))
             continue
-        shape = _normalize_degrees(_to_degrees(geometry, crs))
+        try:
+            shape = _normalize_degrees(_to_degrees(geometry, crs))
+        except GEOSException:
+            problems.append(Problem(where, "the shape has a corner with no position in degrees", geometry.bounds))
+            continue
         if isinstance(shape, Polygon | MultiPolygon):
             if _encloses_pole(shape):
                 problems.append(Problem(where, "the outline encloses a pole and has no one form in degrees", "pole"))
@@ -1155,8 +1160,8 @@ def _cell_problems(
                 placed = shapely.force_2d(geometry)
             else:
                 placed = _project_onto(shape, grid, grid_crs)[0]
-        except ProcessingError:
-            return no_cell
+        except ProcessingError as error:
+            return [Problem(where, f"the feature needs no cell of the grid: {error}", grid.crs)]
         except ConfigurationError as error:
             return [Problem(where, item.message, item.value) for item in error.problems]
         columns, rows = _cells_sharing_ground(placed, grid)

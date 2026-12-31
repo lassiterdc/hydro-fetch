@@ -793,7 +793,9 @@ def _read_table(path: Path) -> tuple[str, NamedPeriodTable]:
             node = loader.get_single_node()
             twice = [] if node is None else _duplicate_problems(loader, node, (where,))
             if twice:
-                raise ConfigurationError(twice)
+                raise ConfigurationError(
+                    [Problem(item.where, f"{item.message} in {path.name}", item.value) for item in twice]
+                )
             table = NamedPeriodTable.model_validate(None if node is None else loader.construct_document(node))
         finally:
             loader.dispose()

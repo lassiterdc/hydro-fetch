@@ -57,6 +57,7 @@ __all__ = [
     "Shared",
     "ValueVersionWarning",
     "check_products",
+    "check_role_counts",
     "current_value_versions",
     "days_read",
     "follow_kind",
@@ -1094,6 +1095,25 @@ def _role_fits(count: str, number: int) -> bool:
     return True
 
 
+def _check_counts(decision: str, name: str, roles: Mapping[str, Any], numbers: Mapping[str, int]) -> None:
+    for role, count in roles.items():
+        number = numbers.get(role, 0)
+        if not _role_fits(count, number):
+            raise OptionRefused(
+                decision,
+                number,
+                f"option {name!r} role {role!r} takes {count} product(s) and received {number}",
+            )
+
+
+def check_role_counts(
+    decision: str, option: str | None, numbers: Mapping[str, int], *, registry: Registry | None = None
+) -> None:
+    """Refuse a wrong number of products in a role of a result option, whatever the products are."""
+    name, entry = _supported_option(registry or load_registry(), decision, option)
+    _check_counts(decision, name, entry.roles, numbers)
+
+
 def check_products(
     decision: str,
     option: str | None,
@@ -1124,14 +1144,7 @@ def check_products(
             )
         values = list(value) if isinstance(value, list | tuple) else [value]
         role_facts[role] = [_as_kind(item, decision, products) for item in values]
-    for role, count in entry.roles.items():
-        number = len(role_facts.get(role, []))
-        if not _role_fits(count, number):
-            raise OptionRefused(
-                decision,
-                number,
-                f"option {name!r} role {role!r} takes {count} product(s) and received {number}",
-            )
+    _check_counts(decision, name, entry.roles, {role: len(facts) for role, facts in role_facts.items()})
     rows: list[KindRow] = []
     for row in entry.kinds:
         fits = True
