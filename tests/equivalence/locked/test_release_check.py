@@ -710,7 +710,7 @@ def test_a_part_gap_stops_a_released_system_and_is_printed_for_an_unreleased_one
 def test_both_publishing_jobs_need_the_equivalence_check():
     workflow = yaml.safe_load((ROOT / ".github/workflows/publish.yml").read_text(encoding="utf-8"))
     jobs = workflow["jobs"]
-    for name in ("publish-to-testpypi", "publish-to-pypi"):
+    for name in ("testpypi", "pypi"):
         assert "equivalence" in jobs[name]["needs"], jobs[name]["needs"]
     assert "equivalence" in jobs
     checks = yaml.safe_load((ROOT / ".github/workflows/checks.yml").read_text(encoding="utf-8"))

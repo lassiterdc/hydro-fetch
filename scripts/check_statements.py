@@ -31,6 +31,7 @@ from pathlib import Path
 
 import yaml
 from check_package import CheckError, library_name, pair, wheel_files
+from release import is_trial
 
 ROOT = Path(__file__).resolve().parent.parent
 CITATION = "CITATION.cff"
@@ -87,10 +88,6 @@ LISTED_LIBRARIES = {
 
 class CannotJudgeError(Exception):
     pass
-
-
-def is_trial(version: str) -> bool:
-    return re.search(r"rc\d+$", version) is not None
 
 
 def git(*args: str) -> str:

@@ -1,113 +1,180 @@
-name: Publish to PyPI
+# A version tag publishes a version. Every job names all the conditions in `needs`, and none runs
+# whatever happened before it, so a condition that fails or is skipped stops everything after it.
+# The package files are built once, by the job `package` of `checks.yml`; every later job takes
+# that stored pair. A second start of failed jobs takes it again.
+name: publish
 
 on:
   push:
     tags:
       - "v*"
 
+permissions:
+  contents: read
+
 jobs:
-  build:
-    name: Build distribution
+  conditions:
     runs-on: ubuntu-latest
+    outputs:
+      trial: ${{ steps.tag.outputs.trial }}
     steps:
       - uses: actions/checkout@v6
         with:
-          persist-credentials: false
-      - name: Set up Python
-        uses: actions/setup-python@v6
-        with:
-          python-version: "3.x"
-      - name: Install build
-        run: python -m pip install build
-      - name: Build wheel and sdist
-        run: python -m build
-      - name: Upload distribution artifacts
-        uses: actions/upload-artifact@v5
-        with:
-          name: python-package-distributions
-          path: dist/
+          fetch-depth: 0
+      - uses: astral-sh/setup-uv@v6
+      # The checkout of a pushed tag keeps the commit and drops the tag's own date.
+      - run: git fetch --force --tags origin
+      - id: tag
+        run: python3 scripts/release.py conditions --tag "$GITHUB_REF_NAME"
+      - run: uv run --locked --extra check python scripts/check_statements.py --tag "$GITHUB_REF_NAME"
+
+  checks:
+    uses: ./.github/workflows/checks.yml
+    secrets:
+      PRIVATE_PATTERNS: ${{ secrets.PRIVATE_PATTERNS }}
 
   equivalence:
-    name: Equivalence release check
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v6
         with:
-          persist-credentials: false
-      - name: Set up Python
-        uses: actions/setup-python@v6
-        with:
-          python-version: "3.13"
-      - name: Install uv
-        run: python -m pip install uv
-      - name: Run the release check on the tag
-        run: PYTHONPATH=src python -m hydro_fetch.equivalence.environment run -- -m hydro_fetch.equivalence.release_check --tag "${{ github.ref_name }}"
-
-  value-versions:
-    name: Value version check
-    runs-on: ubuntu-latest
-    steps:
-      - uses: actions/checkout@v6
-        with:
-          persist-credentials: false
           fetch-depth: 0
-      - name: Set up Python
-        uses: actions/setup-python@v6
-        with:
-          python-version: "3.12"
-      - name: Install PyYAML
-        run: python -m pip install pyyaml
-      - name: Resolve the last earlier version tag
-        id: accepted
-        env:
-          REF_NAME: ${{ github.ref_name }}
-        run: |
-          base="$(git describe --tags --abbrev=0 --match 'v*' --exclude "$REF_NAME" "${REF_NAME}^" 2>/dev/null || true)"
-          echo "base=$base" >> "$GITHUB_OUTPUT"
-      - name: Value version check
-        env:
-          BASE: ${{ steps.accepted.outputs.base }}
-        run: |
-          if [ -n "$BASE" ]; then
-            python scripts/check_value_versions.py --base "$BASE"
-          else
-            python scripts/check_value_versions.py
-          fi
+      - uses: astral-sh/setup-uv@v6
+      - run: >-
+          PYTHONPATH=src python3 -m hydro_fetch.equivalence.environment run --
+          -m hydro_fetch.equivalence.release_check --tag "$GITHUB_REF_NAME"
 
-  publish-to-testpypi:
-    name: Publish to TestPyPI
-    needs: [build, equivalence, value-versions]
+  files:
+    needs: [conditions, checks, equivalence]
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          fetch-depth: 0
+      - uses: astral-sh/setup-uv@v6
+      - run: git fetch --force --tags origin
+      - uses: actions/download-artifact@v6
+        with:
+          name: package-files
+          path: dist/
+      - uses: actions/download-artifact@v6
+        with:
+          pattern: test-report-3.*
+          path: reports/
+      - run: python3 scripts/release.py checksums --files dist
+      - run: python3 scripts/release.py record --reports reports | tee -a "$GITHUB_STEP_SUMMARY"
+        shell: bash
+      - run: >-
+          uv run --locked --extra check python scripts/check_statements.py
+          --tag "$GITHUB_REF_NAME" --files dist
+      - run: cat dist/SHA256SUMS >> "$GITHUB_STEP_SUMMARY"
+
+  testpypi:
+    needs: [conditions, checks, equivalence, files]
     runs-on: ubuntu-latest
     environment:
       name: testpypi
       url: https://test.pypi.org/p/hydro-fetch
     permissions:
+      contents: read
       id-token: write
     steps:
-      - name: Download distribution artifacts
-        uses: actions/download-artifact@v6
+      - uses: actions/checkout@v6
+      - uses: actions/download-artifact@v6
         with:
-          name: python-package-distributions
+          name: package-files
           path: dist/
-      - name: Publish to TestPyPI
+      - id: compare
+        run: >-
+          python3 scripts/release.py compare --site testpypi --tag "$GITHUB_REF_NAME"
+          --files dist --upload upload
+      - if: steps.compare.outputs.upload == 'true'
         uses: pypa/gh-action-pypi-publish@release/v1
         with:
           repository-url: https://test.pypi.org/legacy/
+          packages-dir: upload/
 
-  publish-to-pypi:
-    name: Publish to PyPI
-    needs: [build, publish-to-testpypi, equivalence, value-versions]
+  install:
+    needs: [conditions, checks, equivalence, files, testpypi]
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v6
+      - uses: astral-sh/setup-uv@v6
+      - uses: actions/download-artifact@v6
+        with:
+          name: package-files
+          path: dist/
+      - run: python3 scripts/release.py install --tag "$GITHUB_REF_NAME" --files dist
+
+  pypi:
+    needs: [conditions, checks, equivalence, files, testpypi, install]
+    if: needs.conditions.outputs.trial == 'false'
     runs-on: ubuntu-latest
     environment:
       name: pypi
       url: https://pypi.org/p/hydro-fetch
     permissions:
+      contents: read
       id-token: write
     steps:
-      - name: Download distribution artifacts
-        uses: actions/download-artifact@v6
+      - uses: actions/checkout@v6
+      - uses: actions/download-artifact@v6
         with:
-          name: python-package-distributions
+          name: package-files
           path: dist/
-      - name: Publish to PyPI
+      - id: compare
+        run: >-
+          python3 scripts/release.py compare --site pypi --tag "$GITHUB_REF_NAME"
+          --files dist --upload upload
+      - if: steps.compare.outputs.upload == 'true'
         uses: pypa/gh-action-pypi-publish@release/v1
+        with:
+          packages-dir: upload/
+
+  release:
+    needs: [conditions, checks, equivalence, files, testpypi, install, pypi]
+    if: needs.conditions.outputs.trial == 'false'
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v6
+      - uses: actions/download-artifact@v6
+        with:
+          name: package-files
+          path: dist/
+      - uses: actions/download-artifact@v6
+        with:
+          pattern: test-report-3.*
+          path: reports/
+      - run: python3 scripts/release.py checksums --files dist
+      - run: python3 scripts/release.py notes --tag "$GITHUB_REF_NAME" --reports reports --output notes.md
+      - run: >-
+          gh release create "$GITHUB_REF_NAME" dist/*.whl dist/*.tar.gz dist/SHA256SUMS uv.lock
+          --verify-tag --title "$GITHUB_REF_NAME" --notes-file notes.md
+        env:
+          GH_TOKEN: ${{ github.token }}
+
+  trial-release:
+    needs: [conditions, checks, equivalence, files, testpypi, install]
+    if: needs.conditions.outputs.trial == 'true'
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v6
+      - uses: actions/download-artifact@v6
+        with:
+          name: package-files
+          path: dist/
+      - uses: actions/download-artifact@v6
+        with:
+          pattern: test-report-3.*
+          path: reports/
+      - run: python3 scripts/release.py checksums --files dist
+      - run: python3 scripts/release.py notes --tag "$GITHUB_REF_NAME" --reports reports --output notes.md
+      - run: >-
+          gh release create "$GITHUB_REF_NAME" dist/*.whl dist/*.tar.gz dist/SHA256SUMS uv.lock
+          --verify-tag --title "$GITHUB_REF_NAME" --notes-file notes.md --prerelease
+        env:
+          GH_TOKEN: ${{ github.token }}

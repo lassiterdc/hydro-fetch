@@ -64,11 +64,7 @@ def check_workflows() -> None:
         raise StepError("there is no workflow to look at")
     found = []
     for path in workflows:
-        text = path.read_text(encoding="utf-8")
-        # The publishing workflow is held to this from the day it runs the checks of `checks.yml`.
-        if path.name == "publish.yml" and "./.github/workflows/checks.yml" not in text:
-            continue
-        for number, line in enumerate(text.splitlines(), 1):
+        for number, line in enumerate(path.read_text(encoding="utf-8").splitlines(), 1):
             if not line.lstrip().startswith("#") and NAMES_A_LIBRARY.search(line):
                 found.append(f"{path.name}:{number}: {line.strip()}")
     if found:
