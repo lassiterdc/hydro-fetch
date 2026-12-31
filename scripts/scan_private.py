@@ -40,9 +40,10 @@ SETTINGS = REPO_ROOT / ".gitleaks.toml"
 # findings are recorded elsewhere. Files and names are always scanned whole.
 RECORDED_UNTIL = "62aa1ba634d6856cfe28ebfac169b26c12b4471a"
 
-# The release v0.1.0 and `main` as published. The daily scan passes over the files they hold, which
-# cannot be unpublished; their names and messages, and everything committed later, are scanned.
-PUBLISHED_FILES = ("9e3524c138e08f4af87bcc1a272dcae97208760e", "b83d398d24498228f07fdff62aefdbe4e65a01f6")
+# The release v0.1.0 and `main` as published, which cannot be unpublished. The daily scan takes
+# them and the commits leading to them as seen: their files, file names and messages are not
+# reported again. Everything committed later is scanned in full.
+ALREADY_SEEN = ("9e3524c138e08f4af87bcc1a272dcae97208760e", "b83d398d24498228f07fdff62aefdbe4e65a01f6")
 
 VERSION = "8.30.1"
 ARCHIVE_SHA256 = {
@@ -109,8 +110,8 @@ def blobs(root: Path, shas: list[str]) -> dict[str, bytes]:
     return found
 
 
-def add_trees(root: Path, target: Target, commits: list[str], names_only: tuple[str, ...] = ()) -> None:
-    """The whole tree of each commit; of a commit in `names_only` the file names alone."""
+def add_trees(root: Path, target: Target, commits: list[str]) -> None:
+    """The whole tree of each commit."""
     entries: dict[tuple[str, str], str] = {}  # (path, blob) -> first commit that holds it
     for commit in commits:
         for record in git(root, "ls-tree", "-r", "-z", "--full-tree", commit).split(b"\0"):
@@ -120,32 +121,26 @@ def add_trees(root: Path, target: Target, commits: list[str], names_only: tuple[
             _, kind, sha = meta.decode().split()
             path = os.fsdecode(raw_path)
             target.add_path(commit, path)
-            if kind == "blob" and commit not in names_only:  # a submodule has a name here and no content
+            if kind == "blob":  # a submodule has a name here and no content
                 entries.setdefault((path, sha), commit)
     content = blobs(root, list({sha for _, sha in entries}))
     for (path, sha), commit in entries.items():
         target.add_file(commit, path, content[sha])
 
 
-def add_history(
-    root: Path, target: Target, tips: list[str], passed_over: str | None, names_only: tuple[str, ...] = ()
-) -> None:
+def add_history(root: Path, target: Target, tips: list[str], passed_over: tuple[str, ...]) -> None:
     """Message, new file names and added lines of every commit that leads to `tips`.
 
-    Of the commits that lead to one in `names_only` the added lines are left out.
+    The commits that lead to one in `passed_over` are left out.
     """
     if not tips:
         return
-    revisions = list(tips)
-    if passed_over and git(root, "rev-parse", "-q", "--verify", f"{passed_over}^{{commit}}", check=False):
-        revisions.append(f"^{passed_over}")
+    known = [c for c in passed_over if git(root, "rev-parse", "-q", "--verify", f"{c}^{{commit}}", check=False)]
+    revisions = [*tips, *(f"^{c}" for c in known)]
     fields = git(root, "log", "-z", "--format=%H%x00%B", *revisions, "--").split(b"\0")
     for commit, message in zip(fields[::2], fields[1::2], strict=False):
         sha = commit.decode().strip()
         target.add_name(MESSAGES, message.decode(errors="replace"), f"{sha} message")
-
-    known = [c for c in names_only if git(root, "rev-parse", "-q", "--verify", f"{c}^{{commit}}", check=False)]
-    lines_passed = set(git(root, "rev-list", *known, "--").decode().split()) if known else set()
 
     # A merge shows only the files that differ from every parent.
     raw = git(
@@ -167,8 +162,6 @@ def add_history(
             continue  # removed, or a submodule
         if any(set(old) == {"0"} for old in shas[:-1]):
             target.add_path(commit, path)
-        if commit in lines_passed:
-            continue
         changes.append((commit, path, shas[-1], [old for old in shas[:-1] if set(old) != {"0"}]))
 
     wanted = {sha for _, _, new, olds in changes for sha in (new, *olds)}
@@ -222,7 +215,7 @@ def working_tree(root: Path) -> Target:
             target.add_name(REF_NAMES, branch, f"branch name {head}")
         for tag in lines_of(git(root, "tag", "--points-at", "HEAD")):
             add_ref(root, target, "tag", tag, git(root, "rev-parse", f"refs/tags/{tag}").decode().strip())
-        add_history(root, target, [head], RECORDED_UNTIL)
+        add_history(root, target, [head], (RECORDED_UNTIL,))
     return target
 
 
@@ -241,12 +234,12 @@ def pushed(root: Path, lines: list[str]) -> Target:
         name = remote_ref.removeprefix("refs/tags/").removeprefix("refs/heads/")
         tips.append(add_ref(root, target, kind, name, sha))
     add_trees(root, target, tips)
-    add_history(root, target, tips, RECORDED_UNTIL)
+    add_history(root, target, tips, (RECORDED_UNTIL,))
     return target
 
 
-def published(root: Path, passed_over: str | None, names_only: tuple[str, ...] = ()) -> Target:
-    """Every branch and tag as `origin` has it now."""
+def published(root: Path, passed_over: tuple[str, ...] = (), seen: tuple[str, ...] = ()) -> Target:
+    """Every branch and tag as `origin` has it now; of a commit in `seen` neither tree nor history."""
     refs = {}
     for line in lines_of(git(root, "ls-remote", "--heads", "--tags", "origin")):
         sha, ref = line.split("\t")
@@ -261,8 +254,8 @@ def published(root: Path, passed_over: str | None, names_only: tuple[str, ...] =
         kind = "tag" if ref.startswith("refs/tags/") else "branch"
         name = ref.removeprefix("refs/tags/").removeprefix("refs/heads/")
         tips.append(add_ref(root, target, kind, name, sha))
-    add_trees(root, target, tips, names_only)
-    add_history(root, target, tips, passed_over, names_only)
+    add_trees(root, target, [tip for tip in tips if tip not in seen])
+    add_history(root, target, tips, (*passed_over, *seen))
     return target
 
 
@@ -405,9 +398,9 @@ def scan(args: argparse.Namespace, root: Path) -> int:
     if args.hook:
         target = pushed(root, sys.stdin.read().splitlines())
     elif args.daily:
-        target = published(root, RECORDED_UNTIL, PUBLISHED_FILES)
+        target = published(root, (RECORDED_UNTIL,), ALREADY_SEEN)
     elif args.published:
-        target = published(root, None)
+        target = published(root)
     else:
         target = working_tree(root)
     findings = run_gitleaks(target, private)

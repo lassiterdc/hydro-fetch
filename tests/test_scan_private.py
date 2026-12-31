@@ -135,19 +135,24 @@ def test_old_history_is_passed_over_except_by_the_published_form(tmp_path, monke
     assert places(root, tmp_path, "--published") == (2, set())
 
 
-def test_the_daily_form_passes_over_the_files_already_published(tmp_path, monkeypatch):
+def test_the_daily_form_reports_only_what_is_new_since_the_commits_already_seen(tmp_path, monkeypatch):
     origin = make_repo(tmp_path / "origin")
-    released = commit(origin, {"a.py": f"# {REF}\n"}, f"about {REF}")
-    monkeypatch.setattr(sp, "PUBLISHED_FILES", (released,))
+    released = commit(origin, {f"{REF}.txt": f"{REF}\n"}, f"about {REF}")
+    monkeypatch.setattr(sp, "ALREADY_SEEN", (released,))
     root = tmp_path / "clone"
     git(tmp_path, "clone", "-q", str(origin), str(root))
 
-    assert places(root, tmp_path, "--daily") == (1, {f"{released} message"})
-    assert f"{released} a.py:1" in places(root, tmp_path, "--published")[1]
+    assert places(root, tmp_path, "--daily") == (0, set())
+    everything = places(root, tmp_path, "--published")[1]
+    assert {f"{released} message", f"file name {released}"} <= everything
 
     later = commit(origin, {"b.py": f"# {REF}\n"})
-    # The unchanged file counts again in the tree of a later commit.
-    assert places(root, tmp_path, "--daily")[1] == {f"{released} message", f"{later} a.py:1", f"{later} b.py:1"}
+    # The unchanged file and its name count again in the tree of a later commit.
+    assert places(root, tmp_path, "--daily")[1] == {
+        f"file name {later}",
+        f"{later} (a file with a reference in its name):1",
+        f"{later} b.py:1",
+    }
 
 
 def test_the_hook_refuses_a_push_with_a_reference(tmp_path, monkeypatch):
