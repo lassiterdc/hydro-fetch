@@ -1,0 +1,305 @@
+#%%
+ds_mrms = xr.open_dataset(fl_in_zarr, chunks = "auto", engine = "zarr")
+
+print(f"days_per_chunk, space_chunk_size = {days_per_chunk}, {space_chunk_size}")
+
+tmp_raw_mrms_zarr = fldr_scratch_zarr + in_date + "_raw.zarr"
+
+dic_auto_chunk = {'time':'auto', 'latitude': "auto", 'longitude': "auto"}
+# dic_mrms_chunks = {'time':1, 'latitude': 3500, 'longitude': 3500}
+
+lst_tmp_files_to_delete = []
+
+
+performance["filepath_mrms"] = fl_in_zarr
+# create a single row dataset with netcdf attributes
+columns = []
+values = []
+columns.append('filepath')
+values.append(ds_mrms.encoding['source'])
+for key in ds_mrms.attrs:
+    if isinstance(ds_mrms.attrs[key], dict):
+        for key2 in ds_mrms.attrs[key]:
+            columns.append(key2)
+            values.append(str(ds_mrms.attrs[key][key2]))
+    if key == 'warnings':
+        input_string = ds_mrms.attrs[key]
+        result_dict = ast.literal_eval(input_string)
+        for key2 in result_dict:
+            columns.append(key2)
+            values.append(str(result_dict[key2]))
+    else:
+        columns.append(key)
+        values.append(str(ds_mrms.attrs[key]))
+# select subset based on the extents of the transposition domain
+# the +360 is to convert from degrees west to degrees east; the + or - 0.05 is to buffer the selction by 5 gridcells assuming 0.01 degree grid
+if gdf_transdomain is not None:
+    ds_mrms = clip_ds_to_transposition_domain(ds_mrms, gdf_transdomain)
+# replace na and negative values with 0
+ds_mrms = ds_mrms.fillna(0)
+ds_mrms = ds_mrms.where(ds_mrms>=0, 0, drop=False) # if negative values are present, replace them with 0
+
+# update mrms data to have centered gridcells if aorc is used for correction
+if bias_correction_reference == "aorc":
+    # reindex mrms gridcells to represent centers
+    grid_spacing = ds_mrms.attrs["grid_spacing"]
+    if ds_mrms.attrs["gridcell_feature_represented_by_coordinate"] == 'upper_left':
+        ds_mrms["latitude"] = ds_mrms.latitude - grid_spacing/2 # shift DOWN to middel
+        ds_mrms["longitude"] = ds_mrms.longitude + grid_spacing/2 # shift RIGHT to middle
+        ds_mrms.attrs["gridcell_feature_represented_by_coordinate"] = "center"
+
+# update mrms timestep if necessary
+tstep_min = pd.to_timedelta(ds_mrms.attrs["time_step_min"]).total_seconds() / 60
+num_tsteps = ds_mrms.coords["time"].shape[0]
+duration_h = num_tsteps * tstep_min / 60
+performance["duration_h"] = duration_h
+performance["problem_with_duration"] = False
+if duration_h != 24:
+    performance["problem_with_duration"] = True
+performance["current_tstep_different_than_target"] = False
+if tstep_min != target_tstep_min: # consolidate to target timestep
+    performance["current_tstep_different_than_target"] = True
+    # resampling
+    # performance["problems_resampling"] = True
+    t_idx_1min = pd.date_range(ds_mrms.time.values[0], periods = 24*60, freq='1min')
+    da_1min = ds_mrms.rainrate.reindex(dict(time = t_idx_1min)).ffill(dim="time")
+    da_target = da_1min.resample(time = "{}Min".format(target_tstep_min)).mean()
+    del ds_mrms['rainrate']
+    ds_mrms['time'] = da_target.time
+    ds_mrms['rainrate'] = da_target
+
+mrms_tstep_hr = pd.Series(ds_mrms.time.values).diff().mode().loc[0]/np.timedelta64(1, "h")
+tsteps_per_day = 24 / mrms_tstep_hr
+mrmrs_time_chunk = days_per_chunk * tsteps_per_day
+
+total_mb_mrms, dic_chunks_mrms = estimate_chunk_memory(ds_mrms, dict(time = mrmrs_time_chunk, latitude = space_chunk_size, longitude = space_chunk_size))
+print("MRMS chunk memory (mb) and chunks: {:.2f}, {}".format(total_mb_mrms, dic_chunks_mrms))
+
+bm_time = time.time()
+lst_tmp_files_to_delete.append(tmp_raw_mrms_zarr)
+ds_mrms.chunk(dic_chunks_mrms).to_zarr(tmp_raw_mrms_zarr, mode = "w", encoding = define_zarr_compression(ds_mrms), consolidated=True)
+performance["problems_loading_raw_mrms_data"] = "no_problems"
+try:
+    ds_mrms = xr.open_dataset(tmp_raw_mrms_zarr, chunks = dic_chunks_mrms, engine = "zarr")
+except Exception as e:
+    print("###########################")
+    print(f"There were problems loading the raw mrms data. Filepath: {tmp_raw_mrms_zarr}")
+    print(f"Error: {e}")
+    print("###########################")
+    performance["problems_loading_raw_mrms_data"] = e
+
+print(f"Time to export rechunked mrms dataset (min): {((time.time() - bm_time)/60):.2f} | total script runtime (min): {((time.time() - start_time)/60):.2f}")
+
+# attempt to load reference data
+performance["problems_loading_data_for_bias_correction"] = "no_problems"
+try:
+    if bias_correction_reference == "stageiv":
+        f_nc_stageiv = glob(fldr_bias_crxn_ref + "{}/*{}*".format(in_date[0:4],in_date))
+        if len(f_nc_stageiv)>0:
+            f_nc_stageiv = f_nc_stageiv[0]
+            # data_available_for_bias_correction = True
+            performance["data_available_for_bias_correction"] = True
+        else:
+            # data_available_for_bias_correction = False
+            performance["data_available_for_bias_correction"] = False
+            print("No stage iv data for this date. No bias correction being performed....")
+        if performance["data_available_for_bias_correction"]:
+            performance["filepath_ref_data"] = f_nc_stageiv
+            ds_ref = xr.open_dataset(f_nc_stageiv, chunks = dic_auto_chunk)
+            ds_ref = process_dans_stageiv(ds_ref, ds_mrms)
+            ds_ref['time'] = ds_ref.time - pd.Timedelta(1, "hours")
+    if bias_correction_reference == "aorc":
+        year=in_date[0:4]
+        lst_f_aorc_yr = glob(f"{fldr_bias_crxn_ref}/data/{year}*")
+        if len(lst_f_aorc_yr) == 0:
+            performance["data_available_for_bias_correction"] = False
+            # data_available_for_bias_correction = False
+        else:
+            performance["data_available_for_bias_correction"] = True
+            # data_available_for_bias_correction = True
+        if performance["data_available_for_bias_correction"]:
+            f_aorc_yr = lst_f_aorc_yr[0]
+            performance["filepath_ref_data"] = f_aorc_yr
+            da_aorc_rainfall = xr.open_dataset(f_aorc_yr, engine = "zarr", chunks = 'auto')["APCP_surface"]
+            da_aorc_rainfall = da_aorc_rainfall.sel(time=in_date)
+            da_aorc_rainfall.name = "rainrate" # rename like mrms
+            if da_aorc_rainfall.attrs["units"] != "kg/m^2": # verify units (these are equivalent to mm/hr)
+                sys.exit(f'WARNING: AORC RAINFALL UNITS NOT RECOGNIZED da_aorc_rainfall.attrs["units"]={da_aorc_rainfall.attrs["units"]}')
+            ds_ref = da_aorc_rainfall.to_dataset()
+            if ds_ref.longitude.values.min() < 0:
+                ds_ref["longitude"] = ds_ref.longitude + 360
+except Exception as e:
+    print("#####################################")
+    print(f"Trouble loading file {performance['filepath_ref_data']}")
+    print(e)
+    print("#####################################")
+    performance["data_available_for_bias_correction"] = False
+    performance["problems_loading_data_for_bias_correction"] = e
+
+# sort the dimensions of the mrms and reference dataset
+for dim in ds_mrms.dims:
+    ds_mrms = ds_mrms.sortby(dim)
+    ds_ref = ds_ref.sortby(dim)
+
+if performance["data_available_for_bias_correction"] and (performance["problems_loading_raw_mrms_data"] == "no_problems"):
+    if gdf_transdomain is not None:
+        ds_ref = clip_ds_to_transposition_domain(ds_ref, gdf_transdomain)
+    # replace na and negative values with 0 (there shouldn't be any so this is just to make sure)
+    ds_ref = ds_ref.fillna(0) 
+    ds_ref = ds_ref.where(ds_ref>=0, 0, drop=False) # if negative values are present, replace them with 0
+    #
+    for dim in ds_ref.dims:
+        ds_ref = ds_ref.sortby(dim)
+    ds_ref_tstep_hr = pd.Series(ds_ref.time.values).diff().mode().loc[0]/np.timedelta64(1, "h")
+    tsteps_per_day = 24 / ds_ref_tstep_hr
+    ds_ref_time_chunk = int(days_per_chunk * tsteps_per_day)
+    total_mb_ds_ref, dic_chunks_ds_ref = estimate_chunk_memory(ds_ref, dict(time = ds_ref_time_chunk, latitude = space_chunk_size, longitude = space_chunk_size))
+    # write to zarr and re-load dataset
+    bm_time = time.time()
+    tmp_raw_ds_ref_zarr = fldr_scratch_zarr + in_date + "_ref_data_raw.zarr"
+    lst_tmp_files_to_delete.append(tmp_raw_ds_ref_zarr)
+    ds_ref.chunk(dic_chunks_ds_ref).to_zarr(tmp_raw_ds_ref_zarr, mode = "w", encoding = define_zarr_compression(ds_ref), consolidated=True)
+    ds_ref = xr.open_dataset(tmp_raw_ds_ref_zarr, chunks = dic_chunks_ds_ref, engine = "zarr")
+    # print("Loaded Stage IV data and filled missing and negative values with 0")
+    print(f"Wrote raw {bias_correction_reference} data to zarr: {((time.time() - bm_time)/60):.2f} | total script runtime (min): {((time.time() - start_time)/60):.2f}")
+
+    ds_mrms_biascorrected_filled,ds_mrms_hourly_to_ref,ds_ref_proceeding,\
+            ds_correction_to_mrms, ds_ref_where_mrms_is_0_and_ref_is_not,\
+                    lst_tmp_files_to_delete = bias_correct_and_fill_mrms(ds_mrms, ds_ref, lst_tmp_files_to_delete)
+    
+    # ds_mrms_biascorrected_filled,ds_mrms_hourly_to_ref,ds_ref_proceeding, ds_correction_to_mrms, ds_ref_where_mrms_is_0_and_ref_is_not, lst_tmp_files_to_delete = xds_mrms_biascorrected_filled, xds_mrms_hourly_to_ref, ds_ref, xds_correction_to_mrms, xds_ref_where_mrms_is_0_and_ref_is_not, lst_tmp_files_to_delete
+    # print("ran function bias_correct_and_fill_mrms")
+    # ds_mrms_biascorrected_filled,ds_mrms_hourly_to_ref,ds_ref_proceeding,\
+    #         ds_correction_to_mrms, ds_ref_where_mrms_is_0_and_ref_is_not = xds_mrms_biascorrected_filled, xds_mrms_hourly_to_ref, ds_ref, xds_correction_to_mrms, xds_ref_where_mrms_is_0_and_ref_is_not
+    # # gc.collect()
+    # tmp_bias_crctd_fld = f"{fldr_scratch_zarr}{in_date}_bias_crctd_fld2.zarr"
+    # lst_tmp_files_to_delete.append(tmp_bias_crctd_fld)
+    # ds_mrms_biascorrected_filled.chunk(dict(time = "auto", latitude = "auto", longitude = "auto")).to_zarr(tmp_bias_crctd_fld, mode = "w")
+    # ds_mrms_biascorrected_filled = xr.open_zarr(store=tmp_bias_crctd_fld).chunk(dict(time = "auto", latitude = "auto", longitude = "auto"))
+    # print("exported bias corrected and filled mrms dataset to zarr (again)")
+    # tmp0_ds_biascorrected_filled_zarr = fldr_scratch_zarr + fl_in_nc.split("/")[-1].split(".nc")[0] + "_processed0.zarr"
+    # lst_tmp_files_to_delete.append(tmp0_ds_biascorrected_filled_zarr)
+    # print("exporting intermediate output........")
+    # time_size = ds_mrms_biascorrected_filled.sizes['time']
+    # ds_mrms_biascorrected_filled.chunk(dict(time = "auto", latitude = "auto", longitude = "auto")).to_zarr(tmp0_ds_biascorrected_filled_zarr, mode = "w")
+    # print("exported temporary bias corrected dataset to zarr (first intermediate output)")
+    # ds_mrms_biascorrected_filled = xr.open_zarr(store=tmp0_ds_biascorrected_filled_zarr).chunk(dict(time = "auto", latitude = "auto", longitude = "auto"))
+    # print("loaded temporary bias corrected dataset from zarr to consolidate to targeted timestep (first intermediate output)")
+    # print("ran function bias_correct_and_fill_mrms")
+    ds_mrms_biascorrected_filled,lst_new_data_arrays, lst_tmp_files_to_delete = process_bias_corrected_dataset(ds_mrms_biascorrected_filled, ds_mrms, ds_ref_proceeding,
+                                    ds_correction_to_mrms, ds_ref_where_mrms_is_0_and_ref_is_not, lst_tmp_files_to_delete,
+                                    lst_quants)
+
+    # print("ran function process_bias_corrected_dataset")
+    performance["domainwide_totals_CORRECTED_mrms_mm"] = ds_mrms_biascorrected_filled.attrs["domainwide_totals_CORRECTED_mrms_mm"]
+    performance["domainwide_totals_uncorrected_mrms_mm"] = ds_mrms_biascorrected_filled.attrs["domainwide_totals_uncorrected_mrms_mm"]
+    performance["domainwide_totals_ref_mm"] = ds_mrms_biascorrected_filled.attrs["domainwide_totals_ref_mm"]
+    # performance["domainwide_totals_CORRECTED_mrms_over_ref"] = ds_mrms_biascorrected_filled.attrs["domainwide_totals_CORRECTED_mrms_over_ref"]
+    performance["domainwide_totals_uncorrected_mrms_over_ref"] = ds_mrms_biascorrected_filled.attrs["domainwide_totals_uncorrected_mrms_over_ref"]
+    performance["correction_factor_upperbound"] = ds_mrms_biascorrected_filled.attrs["correction_factor_upperbound"]
+    performance["correction_factor_lowerbound"] = ds_mrms_biascorrected_filled.attrs["correction_factor_lowerbound"]
+    print("finished bias correcting and filling mrms dataset")
+else:
+    performance["loading_raw_data_errors"] = False
+df_input_dataset_attributes = pd.DataFrame([values], columns=columns)
+
+
+# tstep = ds.attrs["time_step"]
+if performance["data_available_for_bias_correction"] and (performance["problems_loading_raw_mrms_data"] == "no_problems"):
+    ds_to_export = ds_mrms_biascorrected_filled
+    # bm_time = time.time()
+    # tmp_ds_biascorrected_filled_zarr = fldr_scratch_zarr + fl_in_zarr.split("/")[-1].split(".zarr")[0] + "_processed.zarr"
+    # lst_tmp_files_to_delete.append(tmp_ds_biascorrected_filled_zarr)
+    # # gc.collect()
+    # ds_to_export.chunk(dict(time = "auto", latitude = "auto", longitude = "auto")).to_zarr(tmp_ds_biascorrected_filled_zarr, mode = "w",
+    #                                                                                         encoding = define_zarr_compression(ds_to_export))
+    # print("exported temporary bias corrected dataset to zarr")
+    # ds_to_export = xr.open_zarr(store=tmp_ds_biascorrected_filled_zarr).chunk(dict(time = "auto", latitude = "auto", longitude = "auto"))
+    # gc.collect()
+    # print("loaded temporary bias corrected dataset from zarr to consolidate to targeted timestep")
+    # print(f"Time to export (min): {((time.time() - bm_time)/60):.2f} | total script runtime (min): {((time.time() - start_time)/60):.2f}")
+    # add dimension so data can be indexed based on whether it was bias corrected
+    ds_to_export = ds_to_export.assign_coords(bias_corrected=True)
+    ds_to_export = ds_to_export.expand_dims("bias_corrected")
+elif performance["problems_loading_raw_mrms_data"] == "no_problems":
+    ds_to_export = ds_mrms
+    ds_to_export = ds_to_export.assign_coords(bias_corrected=False)
+    ds_to_export = ds_to_export.expand_dims("bias_corrected")
+    # performance["problems_resampling"] = False
+if (performance["problems_loading_raw_mrms_data"] == "no_problems"):
+    try:
+        bm_time = time.time()
+        # tmp_ds_penultimate_zarr = fldr_scratch_zarr + fl_in_zarr.split("/")[-1].split(".zarr")[0] + "_penultimate.zarr"
+        # lst_tmp_files_to_delete.append(tmp_ds_penultimate_zarr)
+        # ds_to_export.chunk(dict(time = "auto", latitude = "auto", longitude = "auto")).to_zarr(tmp_ds_penultimate_zarr, mode = "w",
+                                                                                                # encoding = define_zarr_compression(ds_to_export) , consolidated=True)
+        # ds_to_export = xr.open_zarr(store=tmp_ds_penultimate_zarr).chunk(dict(time = "auto", latitude = "auto", longitude = "auto"))
+        # print(f"Time to export penultimate zarr (min): {((time.time() - bm_time)/60):.2f} | total script runtime (min): {((time.time() - start_time)/60):.2f}")
+        # bm_time = time.time()
+        # gc.collect()
+        # chunk based on rainrate
+        # size, chnk_dic = estimate_chunk_memory(ds_to_export["rainrate"], input_chunk_sizes=final_chunking_dict)
+        # print(f"exporting to zarr with chunking {chnk_dic}")
+        ds_to_export = ds_to_export.chunk(dic_chunks_mrms)#time = "auto", latitude = "auto", longitude = "auto")
+        print(f"Exporting final zarr file with chunks: {dic_chunks_mrms}")
+        print(ds_to_export.chunks)
+        ds_to_export.to_zarr(fl_out_zarr, mode="w", encoding=define_zarr_compression(ds_to_export), consolidated=True)
+        # gc.collect()
+        print(f"time to export zarr (min): {((time.time() - bm_time)/60):.2f} | total script runtime (min): {((time.time() - start_time)/60):.2f}")
+        performance["to_zarr_errors"] = "No errors"
+        performance["problem_exporting_zarr"] = False
+        if final_output_type == "zarr":
+            print(f"Wrote {fl_out_zarr}")
+    except Exception as e:
+        print("#####################################")
+        print("Problem exporting final zarr")
+        print(e)
+        print("#####################################")
+        performance["to_zarr_errors"]  = e
+        performance["problem_exporting_zarr"] = True
+
+    if ((final_output_type == "nc") or write_ncs_to_scratch_folder) and (performance["problem_exporting_zarr"] == False):
+        try:
+            # print("exporting to netcdf....")
+            bm_time = time.time()
+            if write_ncs_to_scratch_folder:
+                # fldr_scratch_zarr
+                fname = fl_out_zarr.split("/")[-1].replace("zarr", "nc")
+                fl_out_nc = fldr_scratch_zarr.replace("zarrs", "nc_bias_crctd") + fname
+            else:
+                fl_out_nc = fl_out_zarr.replace("zarr", "nc")
+            Path(fl_out_nc).parent.mkdir(parents=True, exist_ok=True)
+            ds_to_export = xr.open_zarr(store=fl_out_zarr).chunk(dic_chunks_mrms)
+            encoding={var: {"zlib": True, "complevel": 5} for var in ds_to_export.data_vars}
+            ds_to_export.to_netcdf(fl_out_nc, encoding = encoding, engine = "h5netcdf")
+            print(f"time to export netcdf (min): {((time.time() - bm_time)/60):.2f} | total script runtime (min): {((time.time() - start_time)/60):.2f}")
+            if final_output_type == "nc": # remove the zarr file
+                shutil.rmtree(fl_out_zarr)
+            performance["to_nc_errors"] = "No errors"
+            performance["problem_exporting_nc"] = False
+            print(f"Wrote {fl_out_nc}")
+        except Exception as e:
+            performance["to_nc_errors"] = e
+            performance["problem_exporting_nc"] = False
+
+# delete intermediate inputs:
+for i, f in enumerate(lst_tmp_files_to_delete):
+    try:
+        shutil.rmtree(f)
+    except Exception as e:
+        print("#####################################")
+        print(f"File index {i} in lst_tmp_files_to_delete could not be removed. Filepath: {f}")
+        print(f"Full list: {lst_tmp_files_to_delete}")
+        print(f"Error: {e}")
+        print("#####################################")
+
+# export performance dictionary to a csv
+time_elapsed_min = round((time.time() - start_time) / 60, 2)
+performance["time_elapsed_min"] = time_elapsed_min
+df = pd.DataFrame(performance, index = [1])
+df.to_csv(fl_out_csv)
+print("wrote file: {}".format(fl_out_csv))
+df_input_dataset_attributes.to_csv(fl_out_csv_qaqc)
+print("wrote file: {}".format(fl_out_csv_qaqc))
+print(f"script finished. Elapsed time (min): {performance['time_elapsed_min']}")
+# %%

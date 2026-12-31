@@ -1,0 +1,10 @@
+#%% summarize to other timesteps
+def add_attributes(new_ds, tstep, desc, units, old_ds = mrms):
+    new_ds.rainrate.attrs["long_name"] = "{} precipitation {} ({})".format(tstep, desc, units)
+    new_ds.rainrate.attrs["short_name"] = "{}_precip_{}".format(tstep, units)
+    new_ds.rainrate.attrs["units"] = units
+    new_ds.rainrate.attrs["description"] = "radar {} precipitation".format(tstep)
+
+    new_ds.attrs = old_ds.attrs
+    return new_ds
+

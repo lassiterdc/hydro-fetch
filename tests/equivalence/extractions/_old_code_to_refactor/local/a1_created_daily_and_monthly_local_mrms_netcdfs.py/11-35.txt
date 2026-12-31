@@ -1,0 +1,25 @@
+#%% load netcdf data
+mrms = xr.open_mfdataset(f_ncs_fullres,  concat_dim = "time",
+            combine = "nested", engine = 'netcdf4', coords='minimal')
+
+attrs_to_drop = ["source", "warnings", "missing_timesteps_filled_with_NA_values", 
+"coordinates_adjusted_to_conform_to_modern_grid", "previous_latitude_values_on_grid_centers",
+"previous_longitude_values_on_grid_centers", 
+"mean_latitude_shift_in_translation_to_modern_grid (most recent minus previous, so positive means the most recent grid was more north)",
+"mean_longitude_shift_in_translation_to_modern_grid (most recent minus previous, so positive means the most recent grid was more east)",
+]
+
+vars_to_drop = ['step', 'heightAboveSea', 'valid_time']
+
+for at in attrs_to_drop:
+    try:
+        del mrms.attrs[at]
+    except:
+        continue
+
+for var in vars_to_drop:
+    try:
+        del mrms[var]
+    except:
+        continue
+

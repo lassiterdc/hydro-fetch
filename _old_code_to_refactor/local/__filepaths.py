@@ -1,6 +1,6 @@
 #%% directories 
-fldr_stageIV_data = "D:/GDrive/grad_school/StageIV_rainfall/{}/{}.nc" # (year, file name)
-fldr_repo = "D:/Dropbox/_GradSchool/_norfolk/highres-radar-rainfall-processing/"
+fldr_stageIV_data = "data/StageIV_rainfall/{}/{}.nc" # (year, file name)
+fldr_repo = "data/highres-radar-rainfall-processing/"
 fldr_data = fldr_repo + "data/"
 # f_ncs_fullres = fldr_data + "mrms_nc_preciprate_fullres_yearlyfiles_atgages/*.nc"
 fldr_mrms_at_gages = fldr_data + "mrms_zarr_preciprate_fullres_yearlyfiles_atgages/"
@@ -31,10 +31,10 @@ f_csv_qaqc_resampled_data = fldr_mrms_bias_crctd_cnstnt_tstep + "_da3_resampling
 ## year grouping
 
 
-# f_in_nc_24h = "D:/mrms_processing/out_netcdfs/a1_mrms_at_norfolk_24h.nc"
-# f_in_nc = "D:/mrms_processing/out_netcdfs/a1_mrms_at_norfolk.nc"
-# f_in_csv = "D:/mrms_processing/out_csvs/a_mrms_and_hrsd_event_data.csv"
-fldr_out_plots = "D:/Dropbox/_GradSchool/_norfolk/highres-radar-rainfall-processing/plots/"
+# f_in_nc_24h = "data/mrms_processing/out_netcdfs/a1_mrms_at_norfolk_24h.nc"
+# f_in_nc = "data/mrms_processing/out_netcdfs/a1_mrms_at_norfolk.nc"
+# f_in_csv = "data/mrms_processing/out_csvs/a_mrms_and_hrsd_event_data.csv"
+fldr_out_plots = "data/highres-radar-rainfall-processing/plots/"
 fldr_out_plots_b = fldr_out_plots + "b_visualizations_of_gage_vs_mrms_data/"
 fldr_out_plots_d = fldr_out_plots + "d_visualizations_of_gage_vs_mrms_and_stageIV_data/"
 fldr_out_plots_h = fldr_out_plots + "h_annual_statistics/"
@@ -56,7 +56,7 @@ f_nexrad_station_shp = fldr_nexrad_data + "nexrad_stations.shp"
 # filepaths for _work scripts
 ## work_a
 fld_mrms_hourly = fldr_data + "mrms_nc_preciprate_hourly_dailyfiles/"
-f_stormcat_mrms_hrly_2003 = "D:/Dropbox/_GradSchool/_norfolk/stormy/stochastic_storm_transposition/norfolk/norfolk_mrms_sst_subset_short_2003_hourly_rivanna.nc"
+f_stormcat_mrms_hrly_2003 = "data/stormy/stochastic_storm_transposition/norfolk/norfolk_mrms_sst_subset_short_2003_hourly_rivanna.nc"
 ## work b
 f_nc_yearly_stageIV = fldr_data + "stageiv_nc_preciprate_yearly_singlefile.nc"
 

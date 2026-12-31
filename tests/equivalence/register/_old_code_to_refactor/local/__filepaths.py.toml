@@ -1,0 +1,67 @@
+legacy_file = "_old_code_to_refactor/local/__filepaths.py"
+
+[[item]]
+lines = [1, 87]
+digest = "lines-inclusive:1:6a649181a30be193483c0e32156c274bddbdb50445bd33cf56b8817263d340db"
+verdict = "discard"
+reason = "Hard-coded paths, chunk sizes, plot settings and constants; no computation."
+obvious = "Hard-coded paths, chunk sizes, plot settings and constants; no computation."
+commented = [{lines = [5, 5], treatment = "dropped"}, {lines = [25, 25], treatment = "dropped"}, {lines = [27, 28], treatment = "dropped"}, {lines = [34, 36], treatment = "dropped"}]
+
+[[item]]
+lines = [88, 92]
+digest = "lines-inclusive:1:fdc485bc6b5ca9ef9ab7ae29cb63b0b39e656ee5293981d5b1212459655d59c1"
+verdict = "discard"
+reason = "Returns plot colour-bar settings."
+obvious = "Returns plot colour-bar settings."
+
+[[item]]
+lines = [93, 111]
+digest = "lines-inclusive:1:e7786d189be87b88bf8f7d9e5134d33570efeff4099912ef789320a396bae60f"
+verdict = "discard"
+reason = "Picks memory chunk sizes and grid dimensions for old scripts."
+obvious = "Picks memory chunk sizes and grid dimensions for old scripts."
+
+[[item]]
+lines = [112, 114]
+digest = "lines-inclusive:1:a211cb45e2cb21cebe5ea25940464b7645c42e963297809fdfa315acf38dfbf9"
+verdict = "discard"
+reason = "Path getter."
+obvious = "Path getter."
+
+[[item]]
+lines = [115, 117]
+digest = "lines-inclusive:1:e9b47ca8ccbead984e42eb0c39358bfe962f47188a2674f1dafbac8ce21df345"
+verdict = "discard"
+reason = "Path getter; names an undefined variable and is only referenced in a commented-out call."
+obvious = "Path getter; names an undefined variable and is only referenced in a commented-out call."
+
+[[item]]
+lines = [118, 120]
+digest = "lines-inclusive:1:2a47be113d7178f4ec60dddc345992a6bca162e75d2374acc1353f8944896171"
+verdict = "discard"
+reason = "Path getter."
+obvious = "Path getter."
+
+[[item]]
+lines = [121, 126]
+digest = "lines-inclusive:1:fcd28339163213d37cb2e1608c666667442fd73d3501cb19bebe295127942fb7"
+verdict = "discard"
+reason = "Path getter plus a commented-out getter."
+obvious = "Path getter plus a commented-out getter."
+commented = [{lines = [124, 125], treatment = "dropped"}]
+
+[[item]]
+lines = [127, 129]
+digest = "lines-inclusive:1:db51583ac3d63054c07484e16c0f6a735c3642a42154bc6e83b7b05e8cdfe1fd"
+verdict = "discard"
+reason = "Path getter."
+obvious = "Path getter."
+
+[[item]]
+lines = [130, 134]
+digest = "lines-inclusive:1:04370328e00527155dbb88d556c4e6cf76bdfaf8a5bb24eefbf6b32d87be2535"
+verdict = "discard"
+reason = "Path getter plus a commented-out getter."
+obvious = "Path getter plus a commented-out getter."
+commented = [{lines = [133, 134], treatment = "dropped"}]

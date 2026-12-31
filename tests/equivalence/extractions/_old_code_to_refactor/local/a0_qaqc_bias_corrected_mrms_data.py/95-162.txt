@@ -1,0 +1,68 @@
+# define hexbin plot function
+def plt_hexbin(df, frac_tol = 0.1, col1="mrms_biascorrected_daily_totals_mm", col2="mrms_nonbiascorrected_daily_totals_mm",
+                refcol ="ref_daily_totals_mm",logcount = True, gridcnt = 40, fig_fpath = None,
+                fig_title = None):
+    fig, (ax0, ax1) = plt.subplots(ncols=2, figsize=(10, 4), dpi = 300)
+
+    ylim = xlim = (0, df.loc[:,refcol ].max())
+    nx = gridcnt
+    ny = int(round(nx / np.sqrt(3),0))
+    extent = xlim[0], xlim[1], ylim[0], ylim[1]
+    # xlim = (0, max(df.loc[:, col1].max(), df.loc[:, col2].max()))
+    ax0.set(xlim=xlim, ylim=ylim)
+    ax1.set(xlim=xlim, ylim=ylim)
+
+    if logcount:
+        hb1 = ax0.hexbin(df.loc[:, col1], df.loc[:,refcol ], bins='log', cmap='inferno',mincnt=5,gridsize=(nx, ny), extent = extent)
+        hb2 = ax1.hexbin(df.loc[:, col2], df.loc[:,refcol ], bins='log', cmap='inferno',mincnt=5,gridsize=(nx, ny), extent = extent)
+    else:
+        hb1 = ax0.hexbin(df.loc[:, col1], df.loc[:,refcol ], cmap='inferno', mincnt=5,gridsize=(nx, ny), extent = extent)
+        hb2 = ax1.hexbin(df.loc[:, col2], df.loc[:,refcol ], cmap='inferno', mincnt=5,gridsize=(nx, ny), extent = extent)
+
+    # compute frac of points within tolerance
+    dist1, nearest_x1, nearest_y1 = comp_dist_to_1to1_line(df, col1, refcol)
+    frac_pts_in_tol1 = compute_frac_within_tolerance_of_1to1_line(dist1, nearest_x1, frac_tol)
+    dist2, nearest_x2, nearest_y2 = comp_dist_to_1to1_line(df, col2, refcol)
+    frac_pts_in_tol2 = compute_frac_within_tolerance_of_1to1_line(dist2, nearest_x2, frac_tol)
+
+    ax0.set_xlabel(df.loc[:, col1].name)
+    ax0.set_ylabel(df.loc[:,refcol ].name)
+    ax1.set_xlabel(df.loc[:, col2].name)
+    ax1.set_ylabel(df.loc[:,refcol ].name)
+
+    ax0.set_title("Percent of observations within {}% of the 1:1 line: {}%".format(int(frac_tol*100), round(frac_pts_in_tol1*100, 2)),
+                  fontsize = 9)
+    ax1.set_title("Percent of observations within {}% of the 1:1 line: {}%".format(int(frac_tol*100), round(frac_pts_in_tol2*100, 2)),
+                  fontsize = 9)
+    # add lines showing tolerance threshold
+    x0 = y0 = np.linspace(0, xlim, 500)
+    dist = x0 * frac_tol/2
+    # based on a^2 + b^2 = c^2, assuming 1:1 line so a=b
+    x_upper = x0 - np.sqrt(dist**2/2)
+    y_upper = y0 + np.sqrt(dist**2/2)
+    x_lower = x0 + np.sqrt(dist**2/2)
+    y_lower = y0 - np.sqrt(dist**2/2)
+
+    ax0.plot(x_upper, y_upper, label = "upper bound", c = "cyan", ls = "--", linewidth = 0.7, alpha = 0.8)
+    ax0.plot(x_lower, y_lower, label = "lower bound", c = "cyan", ls = "--", linewidth = 0.7, alpha = 0.8)
+
+    ax1.plot(x_upper, y_upper, label = "upper bound", c = "cyan", ls = "--", linewidth = 0.7, alpha = 0.8)
+    ax1.plot(x_lower, y_lower, label = "lower bound", c = "cyan", ls = "--", linewidth = 0.7, alpha = 0.8)
+
+    # ax1.set_title("With a log color scale")
+    cb1 = fig.colorbar(hb1, ax=ax0, label='')
+    cb2 = fig.colorbar(hb2, ax=ax1, label='')
+    ax0.axline((0, 0), slope=1, c = "cyan", ls = "--", linewidth = 1.2)
+    ax1.axline((0, 0), slope=1, c = "cyan", ls = "--", linewidth = 1.2)
+    # define lines based on upper and lower bounds of defined tolerance
+    pts = nearest_y1[nearest_y1>0].quantile([0.1, 0.9])
+    # create folder if it doesn't already exist
+    Path(fig_fpath).parent.mkdir(parents=True, exist_ok=True)
+    if fig_title is not None:
+        fig.suptitle(fig_title)
+    # fig.tight_layout()
+    if fig_fpath is not None:
+        plt.savefig(fig_fpath)
+    plt.close()
+    return
+

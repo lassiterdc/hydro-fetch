@@ -1,0 +1,4 @@
+def compute_frac_within_tolerance_of_1to1_line(dist, nearest_x, frac_tol):
+    s_within_tol = (dist <= nearest_x*(frac_tol/2))
+    return s_within_tol.sum()/len(s_within_tol)
+

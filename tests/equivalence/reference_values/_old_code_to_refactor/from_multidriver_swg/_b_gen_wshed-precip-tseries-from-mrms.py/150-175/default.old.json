@@ -1,0 +1,18 @@
+{
+  "archive": "npz-bytes:1:d6532656ac71ac04e1f7cc5925bd06e83ec5ecd351bb5f79dbaf801ba9ea5be5",
+  "digests": {
+    "case": "f21f2aa629cea1903f5761087726364f8fc26c2eeb55c8e3e8d7fb2a4a87d058",
+    "environment": "0c47cdf65c7a3bd82a9fcc23a1252ffee68b4fec7ea7019492a4a0fca4727d89",
+    "picker": "2a74390f1969dcb319a1383365cae1957a6f40e8cd5ede04a3ccba7999de8cc7",
+    "prepare": "86c7ddba917ea516e01cf8b31d376eaac725fae126c16012ae3b2fe8d89c41db",
+    "texts": "422af1a7335471ae04e139942b82550eec9bdc5b98b5338144c321039d67dbd0"
+  },
+  "error": null,
+  "identity": {
+    "lock_digest": "ddef23cbadcc164718878a789d495fdee3496b26f9cbc4d04eba212c792bb180",
+    "machine": "x86_64",
+    "python_version": "3.11.15",
+    "settings_digest": "2b9345ad40ccaef01f6757efd93c2776f27677f1ec3dfcc8d6bbd5455438be33"
+  },
+  "source": "_old_code_to_refactor/from_multidriver_swg/_b_gen_wshed-precip-tseries-from-mrms.py:150-175"
+}

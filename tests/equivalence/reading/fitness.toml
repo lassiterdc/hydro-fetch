@@ -1,0 +1,342 @@
+# The reading of the 32 fitness rows.
+#
+# One [[row]] for each row: the item, what changed and why, and the case/output names
+# added, removed or moved by the change. The recapture command reads these names.
+
+[[row]]
+item = "_old_code_to_refactor/hpc/__utils.py:6-18"
+result = "Reading: the row keeps only the January 2015 bad-data omission dates; the seven folder and file paths are dropped because the rest are path constants and become project configuration. The dates keep their stored value."
+added = []
+removed = [
+  "default/fldr_repo",
+  "default/fldr_nc_fullres_daily",
+  "default/fldr_nc_fullres_daily_constant_tstep",
+  "default/fldr_scratch_zarr",
+  "default/fldr_scratch_csv",
+  "default/f_shp_sst_transom",
+  "default/fldr_nc_stageiv",
+]
+moved = []
+
+[[row]]
+item = "_old_code_to_refactor/from_multidriver_swg/_b_gen_wshed-precip-tseries-from-mrms.py:150-175"
+result = "Reading: the row keeps the daily corrected, uncorrected and reference totals, their dates, years and agreement percentages; the plot titles, axis labels and texts are dropped. Every kept output keeps its stored value."
+added = []
+removed = [
+  "default/titles",
+  "default/xlabels",
+  "default/ylabels",
+  "default/suptitles",
+  "default/texts",
+]
+moved = []
+
+[[row]]
+item = "_old_code_to_refactor/from_multidriver_swg/_c_gen_ncei_hrly_and_daily_data.py:51-100"
+result = "Reading: the row keeps zero-filling, the 999.99 removal, the gap hours and the annual totals; the plot titles and axis labels are dropped. The line values keep their stored values."
+added = []
+removed = [
+  "default/titles",
+  "default/xlabels",
+  "default/ylabels",
+]
+moved = []
+
+[[row]]
+item = "_old_code_to_refactor/local/a0_qaqc_bias_corrected_mrms_data.py:95-162"
+result = "Reading: the row keeps the corrected and uncorrected agreement fractions and the totals they compare; the plot titles, axis labels and texts are dropped. Every kept output keeps its stored value."
+added = []
+removed = [
+  "default/titles",
+  "default/xlabels",
+  "default/ylabels",
+  "default/suptitles",
+  "default/texts",
+]
+moved = []
+
+[[row]]
+item = "_old_code_to_refactor/local/a0_qaqc_bias_corrected_mrms_data.py:173-193"
+result = "Reading: the row keeps the yearly sums, the filter requiring uncorrected and reference above zero and the agreement fractions; the plot titles, axis labels and texts are dropped. Every kept output keeps its stored value."
+added = []
+removed = [
+  "default/titles",
+  "default/xlabels",
+  "default/ylabels",
+  "default/suptitles",
+  "default/texts",
+]
+moved = []
+
+[[row]]
+item = "_old_code_to_refactor/local/a0_qaqc_bias_corrected_mrms_data.py:194-212"
+result = "Reading: the row keeps the year-month sums, the filter requiring uncorrected and reference above zero and the agreement fractions; the plot titles, axis labels and texts are dropped. Every kept output keeps its stored value."
+added = []
+removed = [
+  "default/titles",
+  "default/xlabels",
+  "default/ylabels",
+  "default/suptitles",
+  "default/texts",
+]
+moved = []
+
+[[row]]
+item = "_old_code_to_refactor/local/b_generate_visualizations_of_gaga_vs_mrms_events.py:133-147"
+result = "Reading: the row keeps the mean difference and the normal 95% interval, taken from the figure text as numbers with the digits the old code shows; the title, axis labels, texts, histogram bins and counts are dropped. The differences keep their stored value."
+added = [
+  "default/mean_difference",
+  "default/interval_half_width",
+]
+removed = [
+  "default/texts",
+  "default/titles",
+  "default/xlabels",
+  "default/ylabels",
+  "default/counts",
+  "default/bin_edges",
+]
+moved = []
+
+[[row]]
+item = "_old_code_to_refactor/local/b_generate_visualizations_of_gaga_vs_mrms_events.py:148-230"
+result = "Reading: the row keeps the under-10 filter, four-value minimum, event totals, nonzero subsets, top-30 ranking, and the mean difference and interval of each subset, taken from the figure texts as numbers with the digits the old code shows; the names of saved plots, titles and texts are dropped. Every kept output keeps its stored value."
+added = [
+  "default/all_timestep_mean_difference",
+  "default/all_timestep_interval_half_width",
+  "default/nonzero_timestep_mean_difference",
+  "default/nonzero_timestep_interval_half_width",
+  "default/event_total_mean_difference",
+  "default/event_total_interval_half_width",
+]
+removed = [
+  "default/saved_files",
+  "default/figure_titles",
+  "default/figure_texts",
+]
+moved = []
+
+[[row]]
+item = "_old_code_to_refactor/local/d_compare_gaga_vs_mrms_events_vs_stageIV.py:53-88"
+result = "Reading: the row keeps the join, the 10-or-above filter, the event totals, the top-15 ranking and the row counts; the Stage IV part is dropped, so the Stage IV event totals are removed and the MRMS and gage totals are named mrms_gage_event_totals. Every kept output keeps its stored value."
+added = [
+  "default/mrms_gage_event_totals",
+]
+removed = [
+  "default/event_totals",
+]
+moved = []
+
+[[row]]
+item = "_old_code_to_refactor/local/d_compare_gaga_vs_mrms_events_vs_stageIV.py:405-449"
+result = "Reading: the row keeps the MRMS differences from the gage and their bootstrap interval, the interval taken from the figure text as numbers with the digits the old code shows; the Stage IV part, title, axis labels, legend, texts, histogram bins and counts are dropped. The old side still fails with the same text error."
+added = [
+  "default/differences",
+  "default/interval_low",
+  "default/interval_high",
+]
+removed = [
+  "default/texts",
+  "default/title",
+  "default/xlabel",
+  "default/ylabel",
+  "default/legend",
+  "default/mrms_counts",
+  "default/stageiv_counts",
+  "default/bin_edges",
+]
+moved = []
+
+[[row]]
+item = "_old_code_to_refactor/from_multidriver_swg/_a_dwnld_and_process_water-level-data.py:318-346"
+result = "Reading: the row keeps the Cramér–von Mises and rank-sum results at 0.05 and both series' means, medians and their percent differences, taken from the figure texts as numbers with the digits the old code shows; the histogram drawing is dropped. Every kept output keeps its stored value."
+added = [
+  "default/same_mean_six_minute",
+  "default/same_mean_hourly",
+  "default/same_mean_percent_difference",
+  "default/same_median_six_minute",
+  "default/same_median_hourly",
+  "default/same_median_percent_difference",
+  "default/different_mean_six_minute",
+  "default/different_mean_hourly",
+  "default/different_mean_percent_difference",
+  "default/different_median_six_minute",
+  "default/different_median_hourly",
+  "default/different_median_percent_difference",
+]
+removed = []
+moved = []
+
+[[row]]
+item = "_old_code_to_refactor/hpc/_da2_resampling_to_same_tstep.py:450-558"
+result = "Reading: the row keeps the daily correction diagnostics; the names of the old variables and the number of scratch files are dropped. Every kept output keeps its stored value."
+added = []
+removed = [
+  "default/new_data_arrays",
+  "default/tmp_file_count",
+]
+moved = []
+
+[[row]]
+item = "_old_code_to_refactor/hpc/_da3_qaqc_resampling.py:105-223"
+result = "Reading: the row keeps the monthly collection of diagnostics and the duplicate check results, asking for the months and the duplicate days as values instead of file names. Every kept output keeps its stored value."
+added = [
+  "default/months",
+  "default/duplicate_days",
+]
+removed = [
+  "default/monthly_files",
+  "default/duplicate_files",
+]
+moved = []
+
+[[row]]
+item = "_old_code_to_refactor/hpc/_da3b_qaqc_preprocessing.py:27-37"
+result = "Reading: the row keeps the year, month and year-month groupings; the old spellings are dropped and the year and month of each day are asked for as values. Every kept output keeps its stored value; the old side still fails with the same engine error."
+added = [
+  "default/year",
+  "default/month",
+]
+removed = [
+  "default/groupings",
+]
+moved = []
+
+[[row]]
+item = "_old_code_to_refactor/hpc/_da3b_qaqc_preprocessing.py:71-128"
+result = "Reading: the row keeps the sum, smallest, largest, mean and quantiles of the diagnostics by year, and the Stage IV copy is dropped; the nine saved file names are dropped and the smallest, largest and mean are asked for as values. Every kept output keeps its stored value; the old side still fails with the same engine error."
+added = [
+  "default/min_years",
+  "default/min_values",
+  "default/max_years",
+  "default/max_values",
+  "default/mean_years",
+  "default/mean_values",
+]
+removed = [
+  "default/files",
+]
+moved = []
+
+[[row]]
+item = "_old_code_to_refactor/local/a2_create_mrms_vs_gage_csv.py:83-100"
+result = "Reading: the row keeps the matched event rows; the old column names are dropped. Every kept output keeps its stored value."
+added = []
+removed = [
+  "default/columns",
+]
+moved = []
+
+[[row]]
+item = "_old_code_to_refactor/hpc/_da3_qaqc_resampling.py:224-289"
+result = "Reading: the row keeps the yearly diagnostics; the deletion of the monthly scratch files is dropped, and the test no longer asks whether the scratch files are gone. Every kept output keeps its stored value."
+added = []
+removed = [
+  "default/monthly_files_remaining",
+]
+moved = []
+
+[[row]]
+item = "_old_code_to_refactor/from_multidriver_swg/_a_dwnld_and_process_water-level-data.py:308-317"
+result = "nothing changed"
+added = []
+removed = []
+moved = []
+
+[[row]]
+item = "_old_code_to_refactor/from_multidriver_swg/_a_dwnld_and_process_water-level-data.py:347-355"
+result = "nothing changed"
+added = []
+removed = []
+moved = []
+
+[[row]]
+item = "_old_code_to_refactor/from_multidriver_swg/_a_dwnld_and_process_water-level-data.py:356-385"
+result = "nothing changed"
+added = []
+removed = []
+moved = []
+
+[[row]]
+item = "_old_code_to_refactor/from_multidriver_swg/_c_gen_ncei_hrly_and_daily_data.py:36-45"
+result = "nothing changed"
+added = []
+removed = []
+moved = []
+
+[[row]]
+item = "_old_code_to_refactor/from_multidriver_swg/_c_gen_ncei_hrly_and_daily_data.py:46-50"
+result = "nothing changed"
+added = []
+removed = []
+moved = []
+
+[[row]]
+item = "_old_code_to_refactor/hpc/_da2_resampling_to_same_tstep.py:140-155"
+result = "nothing changed"
+added = []
+removed = []
+moved = []
+
+[[row]]
+item = "_old_code_to_refactor/hpc/_da2_resampling_to_same_tstep.py:215-220"
+result = "nothing changed"
+added = []
+removed = []
+moved = []
+
+[[row]]
+item = "_old_code_to_refactor/local/a0_qaqc_bias_corrected_mrms_data.py:72-90"
+result = "nothing changed"
+added = []
+removed = []
+moved = []
+
+[[row]]
+item = "_old_code_to_refactor/local/a0_qaqc_bias_corrected_mrms_data.py:91-94"
+result = "nothing changed"
+added = []
+removed = []
+moved = []
+
+[[row]]
+item = "_old_code_to_refactor/local/a0_qaqc_bias_corrected_mrms_data.py:163-168"
+result = "nothing changed"
+added = []
+removed = []
+moved = []
+
+[[row]]
+item = "_old_code_to_refactor/local/b_generate_visualizations_of_gaga_vs_mrms_events.py:37-41"
+result = "nothing changed"
+added = []
+removed = []
+moved = []
+
+[[row]]
+item = "_old_code_to_refactor/local/b_generate_visualizations_of_gaga_vs_mrms_events.py:42-55"
+result = "nothing changed"
+added = []
+removed = []
+moved = []
+
+[[row]]
+item = "_old_code_to_refactor/local/d_compare_gaga_vs_mrms_events_vs_stageIV.py:397-404"
+result = "nothing changed"
+added = []
+removed = []
+moved = []
+
+[[row]]
+item = "_old_code_to_refactor/hpc/_hb2_generate_annual_statistics_plots_stageIV.py:100-121"
+result = "nothing changed"
+added = []
+removed = []
+moved = []
+
+[[row]]
+item = "_old_code_to_refactor/hpc/_da_cmbn_to_dly_ncs_frmtd_for_RainyDay.py:411-428"
+result = "nothing changed"
+added = []
+removed = []
+moved = []

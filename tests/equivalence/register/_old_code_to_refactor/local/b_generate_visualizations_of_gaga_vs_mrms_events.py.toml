@@ -1,0 +1,80 @@
+legacy_file = "_old_code_to_refactor/local/b_generate_visualizations_of_gaga_vs_mrms_events.py"
+
+[[item]]
+lines = [1, 29]
+digest = "lines-inclusive:1:eac3e5b490213ab9a1c8900fbe69bcce8978a4751481f49cfb63cf6e32075648"
+verdict = "discard"
+reason = "Imports, constants and paths."
+obvious = "Imports, constants and paths."
+commented = [{lines = [21, 27], treatment = "dropped"}]
+
+[[item]]
+lines = [30, 36]
+digest = "lines-inclusive:1:d5a4936b6f747b93bf34bdbda230ce8e61be3aa426e3649c3274f21484ae3eaa"
+verdict = "discard"
+reason = "Loads inputs."
+obvious = "Loads inputs."
+
+[[item]]
+lines = [37, 41]
+digest = "lines-inclusive:1:e78a2f60109c8825e1cb9bd8e9199f2aa1907199f13ac8067092919c0ea4d9c4"
+verdict = "scope-in"
+reason = "Mask that drops the years 2012 to 2014. Becomes project configuration, not a fixed value in code."
+system = "fitness"
+gate = {date = "2026-12-23", quote = "though these should probably be more of a 'project-specific' config"}
+
+[[item]]
+lines = [42, 55]
+digest = "lines-inclusive:1:be2c70dc3d4fc18adeb74c4112ee089786b299c41aa8359e5644187f5df74f1a"
+verdict = "scope-in"
+reason = "Applies the 2012 to 2014 exclusion to gage pairs and gridded data. Becomes project configuration, not a fixed value in code."
+system = "fitness"
+gate = {date = "2026-12-23", quote = "though these should probably be more of a 'project-specific' config"}
+
+[[item]]
+lines = [56, 72]
+digest = "lines-inclusive:1:226b0fc7e77261111e3a82791ec2db5db4088f74e8fdcbac98bb22885c6c7a06"
+verdict = "discard"
+reason = "Map setup and shapefile loading."
+obvious = "Map setup and shapefile loading."
+commented = [{lines = [58, 58], treatment = "dropped"}, {lines = [66, 67], treatment = "dropped"}, {lines = [69, 69], treatment = "dropped"}]
+
+[[item]]
+lines = [73, 78]
+digest = "lines-inclusive:1:69df4a3a83da41d8aaeac81c090e83a7ce5a012ec41814615b8c68b63ac343a1"
+verdict = "discard"
+reason = "Rate to event-depth factor, one step short; the d script's version is better."
+gate = {date = "2026-12-23", quote = "q10 agreed"}
+
+[[item]]
+lines = [79, 132]
+digest = "lines-inclusive:1:7236100771ccb2876112b7efff9b5d0105aa7a8834e32cf6a01734556eed32a5"
+verdict = "discard"
+reason = "Event rainfall map with gage overlay."
+gate = {date = "2026-12-23", quote = "q3 agreed"}
+commented = [{lines = [81, 81], treatment = "dropped"}, {lines = [120, 120], treatment = "dropped"}, {lines = [129, 129], treatment = "dropped"}]
+
+[[item]]
+lines = [133, 147]
+digest = "lines-inclusive:1:ed047c3faf4ed9c3e419df0555f8378cce3fcab25a3a08cc90a2aaf7f3b8e4f3"
+verdict = "scope-in"
+reason = "Keep mean difference and normal 95% interval; drop histogram drawing."
+system = "fitness"
+gate = {date = "2026-12-23", quote = "q2 agreed"}
+
+[[item]]
+lines = [148, 230]
+digest = "lines-inclusive:1:7e6720ab3ee87be9e4d2a612b8021332e6511aa6efb1f4f0c0b827b87e352893"
+verdict = "scope-in"
+reason = "Keep the under-10 filter, four-value minimum, event totals, nonzero subsets and top-30 ranking; drop plots."
+system = "fitness"
+obvious = "Keep the under-10 filter, four-value minimum, event totals, nonzero subsets and top-30 ranking; drop plots."
+commented = [{lines = [184, 190], treatment = "dropped"}, {lines = [194, 194], treatment = "dropped"}, {lines = [211, 211], treatment = "dropped"}, {lines = [216, 216], treatment = "dropped"}]
+
+[[item]]
+lines = [231, 264]
+digest = "lines-inclusive:1:b6f19bc6aeac485a2065182d17769034a0554333ab0442d63ebe31d7f5b40195"
+verdict = "discard"
+reason = "Writes event maps and lists failed ones."
+gate = {date = "2026-12-23", quote = "q3 agreed"}
+commented = [{lines = [264, 264], treatment = "dropped"}]

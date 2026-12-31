@@ -1,0 +1,7 @@
+#%% functions
+def clip_ds_to_transposition_domain(ds, gdf_transdomain, buffer = 0.15):
+    # clips a rectangle that overs the transposition domain
+    transdom_bounds = gdf_transdomain.bounds
+    ds = ds.where((ds.latitude >= float(transdom_bounds.miny.iloc[0]-.05-buffer)) & (ds.latitude <= float(transdom_bounds.maxy.iloc[0]+.05+buffer)) & (ds.longitude >= float(transdom_bounds.minx.iloc[0]+360-.05-buffer)) & (ds.longitude <= float(transdom_bounds.maxx.iloc[0]+360+.05+buffer)), drop = True)
+    return ds
+

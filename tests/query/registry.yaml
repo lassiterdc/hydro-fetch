@@ -1,0 +1,177 @@
+# A small registry for the configuration tests: five decisions and three datasets.
+decisions:
+  estimator:
+    owner: correction
+    policy: selection_required
+    options:
+      ratio:
+        state: supported
+        gives: product
+        value_version: "1"
+        implementation: json:dumps
+        datum_from: input
+        margins:
+          input: {cells: 0, days_before: 0, days_after: 0}
+        result_grid: {input: input}
+        kinds:
+          - accepts: {input: {kind: amount, time: period}}
+            gives: {kind: amount, time: period}
+          - accepts: {input: {kind: rate, time: period}}
+            gives: {kind: rate, time: period}
+          - accepts: {input: {kind: level, time: instant}}
+            gives: {kind: level, time: instant}
+        window_dependence: {temporal: independent, spatial: independent}
+        known_issues: [unstable near zero]
+        settings:
+          upper:
+            type: float
+            contested: {range: [10, 100]}
+          count:
+            type: int
+            default: 1
+            ground: one value is enough
+      quantile:
+        state: enabled_future
+  fill:
+    owner: resampling
+    policy: named_default
+    default: missing
+    ground: it is the only option that is not wrong
+    options:
+      missing:
+        state: supported
+        gives: product
+        value_version: "1"
+        implementation: json:loads
+        margins:
+          input: {cells: 0, days_before: 0, days_after: 0}
+        result_grid: {input: input}
+        kinds:
+          - accepts: {input: {kind: amount, time: period}}
+            gives: {kind: amount, time: period}
+          - accepts: {input: {kind: rate, time: period}}
+            gives: {kind: rate, time: period}
+        window_dependence: {temporal: independent, spatial: independent}
+      zero:
+        state: ruled_out
+        reason: missing would read as zero
+  merge:
+    owner: correction
+    policy: selection_required
+    options:
+      pair:
+        state: supported
+        gives: product
+        value_version: "1"
+        implementation: json:dumps
+        margins:
+          input: {cells: 0, days_before: 0, days_after: 0}
+          second: {cells: 0, days_before: 0, days_after: 0}
+        result_grid: {input: input}
+        kinds:
+          - accepts:
+              input: {kind: rate, time: period}
+              second: {kind: rate, time: period}
+            gives: {kind: rate, time: period}
+          - accepts:
+              input: {kind: rate, time: period}
+              second: {kind: amount, time: period}
+            gives: {kind: rate, time: period}
+          - accepts:
+              input: {kind: amount, time: period}
+              second: {kind: rate, time: period}
+            gives: {kind: amount, time: period}
+          - accepts:
+              input: {kind: amount, time: period}
+              second: {kind: amount, time: period}
+            gives: {kind: amount, time: period}
+        window_dependence: {temporal: independent, spatial: independent}
+  feature_value:
+    owner: reduction
+    policy: selection_required
+    options:
+      point:
+        state: supported
+        gives: product
+        value_version: "1"
+        implementation: json:dumps
+        margins:
+          input: {cells: 0, days_before: 0, days_after: 0}
+        result_grid: none
+        features: {cells: holds_point, setting: digest}
+        settings:
+          digest: {type: str, supplied: true}
+        kinds:
+          - accepts: {input: {kind: rate, time: period}}
+            gives: {kind: rate, time: period}
+        window_dependence: {temporal: independent, spatial: independent}
+  description:
+    owner: fitness
+    policy: selection_required
+    options:
+      check: &any_input
+        state: supported
+        gives: result
+        value_version: "1"
+        implementation: json:dumps
+        roles: {input: one}
+        kinds:
+          - accepts: {input: any}
+      sum: &any_of
+        state: supported
+        gives: result
+        value_version: "1"
+        implementation: json:dumps
+        roles: {of: one}
+        kinds:
+          - accepts: {of: any}
+      wet_days:
+        <<: *any_of
+        settings:
+          threshold: {type: float, default: 1.0, ground: one millimetre is a wet day}
+      dry_spell: *any_of
+datasets:
+  gauges:
+    state: supported
+    quantities:
+      rain: {kind: amount, time: period, closing_file: next_day}
+      stage: {kind: level, time: instant}
+    classes: [time_series]
+    axes: [valid_time, horizontal]
+    arose: observed
+    version: "1"
+    first_day: "2024-01-01"
+    grid: {crs: EPSG:4326, x: [-130, -60], y: [20, 55], nx: 7000, ny: 3500}
+  radar:
+    state: supported
+    quantities:
+      rain: {kind: rate, time: period, closing_file: same_day}
+      stage: {kind: level, time: instant}
+    classes: [time_series, grid]
+    axes: [valid_time, horizontal]
+    arose: observed
+    version: "1"
+    first_day: "2024-01-01"
+    grid: {crs: EPSG:4326, x: [-130, -60], y: [20, 55], nx: 7000, ny: 3500}
+  forecast:
+    state: enabled_future
+    quantities: {rain: }
+    classes: [grid]
+    axes: [valid_time, horizontal]
+    arose: forecast
+    version: "1"
+    first_day: "2024-01-01"
+    grid: {crs: EPSG:4326, x: [-130, -60], y: [20, 55], nx: 7000, ny: 3500}
+shared:
+  value_version: "1"
+  libraries:
+    numpy: ["1"]
+    xarray: ["1"]
+    zarr: ["1"]
+    netcdf4: ["1"]
+    shapely: ["1"]
+    rioxarray: ["1"]
+    pandas: ["1"]
+    pint: ["1"]
+    geopandas: ["1"]
+units: {rate: mm/h, amount: mm, level: m}

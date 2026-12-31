@@ -1,0 +1,18 @@
+{
+  "archive": "npz-bytes:1:65903a48f6737c27b5f7ac2a823219bc211206ad344997f1e7664eeef4a4f049",
+  "digests": {
+    "case": "1e72dbf03af67178481a7cc8d79620a08da0ae0f20654ebc361bd02b2cf0911c",
+    "environment": "ab32dcc7c48e2c6c44bec09266ba45dee6e8cbe16f7c3ec3e5a1524f94fec860",
+    "picker": "1f94405bdd3497ccef51a65740b03d646e7c3544dfee95f622a50e364b28a5b0",
+    "prepare": "5c2915f2d959a7aff333a3cf42da8a915b5e10e908999764499358d957d62821",
+    "texts": "5729254f58e681d3c765fb4a39b8bec24e3c5b625e53373a7d1797b731ff001e"
+  },
+  "error": null,
+  "identity": {
+    "lock_digest": "18c3c74db0543c8a64ca93a251d4f9cfd632eb6d6c9c47867324b7b654b73f50",
+    "machine": "x86_64",
+    "python_version": "3.13.5",
+    "settings_digest": "2b9345ad40ccaef01f6757efd93c2776f27677f1ec3dfcc8d6bbd5455438be33"
+  },
+  "source": "_old_code_to_refactor/hpc/d_download_AORC.sh:1-65"
+}

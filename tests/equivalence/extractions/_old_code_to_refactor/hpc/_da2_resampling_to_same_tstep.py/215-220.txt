@@ -1,0 +1,6 @@
+def compute_total_rainfall_over_domain(ds):
+    # find daily total rainfall over entire domain in mm
+    # assumes hourly rainfall intensities
+    tot_rain = ds.rainrate.mean(dim = ["time", "latitude", "longitude"])*24
+    return tot_rain.values
+

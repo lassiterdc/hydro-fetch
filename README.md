@@ -8,7 +8,7 @@ Retrieve and process hydrologic datasets including MRMS radar rainfall and AORC 
 pip install hydro-fetch
 ```
 
-> **Note**: PyPI publishing requires one-time setup of [trusted publishers](https://docs.pypi.org/trusted-publishers/) on pypi.org and test.pypi.org. See the [Copier Update Guide](https://github.com/lassiterdc/copier-python-template/blob/main/COPIER_UPDATE_GUIDE.md) for setup instructions.
+> **Note**: PyPI publishing requires one-time setup of [trusted publishers](https://docs.pypi.org/trusted-publishers/) on pypi.org and test.pypi.org.
 
 ## Quick start
 
@@ -24,10 +24,35 @@ Full documentation at [ReadTheDocs](https://hydro-fetch.readthedocs.io/).
 
 See [CONTRIBUTING.md](CONTRIBUTING.md) for setup and contribution guidelines.
 
+### Running the tests
+
+```bash
+uv run --locked --extra test pytest
+```
+
+Each run ends with a record: the code it tested, the tests it ranged over, and one of three verdicts — `pass`, `fail` or `VOID`. `VOID` means the run loaded `hydro_fetch` from another file than this checkout. The verdict counts, not the numbers of pytest's own report, which show no failure for an interrupted run. `--junitxml=PATH` writes the same facts into the report's test suite, and `--purpose TEXT` states the claim the run is to support.
+
+`--locked` refuses to run when `pyproject.toml` and `uv.lock` disagree. After a change to the dependencies, run `uv lock` and commit the result.
+
+### Running the tests on the cluster
+
+```bash
+scripts/submit_tests [--purpose TEXT] [COMMIT]
+```
+
+This submits the whole suite of one commit as a Slurm job, the last commit of the checkout unless one is named. Set `HYDRO_FETCH_PROJECTS` to your copy of the private projects repository and `HYDRO_FETCH_MACHINE` to the name of a machine file in it that has a `slurm` entry. Work has to be committed first: with a changed or untracked file nothing is submitted.
+
+The job reserves 8 cores and 16 GB and runs the tests in 8 processes with `pytest-xdist`. A commit whose lock file has no `pytest-xdist` is tested in one process. A test whose process crashes counts as failed.
+
+The command prints the job and its run folder, below the `outputs_root` of the machine file. After the job the folder holds the record, `record.xml`, and the output, `output.txt`. The command ends with 0 as soon as the job is queued, so read the verdict in the record. A job that is cancelled or killed leaves its folder; remove it by hand.
+
 ## License
 
-Licensed under the [GNU Affero General Public License v3.0 or later](LICENSE).
+Licensed under the [GNU Affero General Public License v3.0 or later](LICENSE)
+(`AGPL-3.0-or-later`).
 The legacy corpus under `_old_code_to_refactor/` is carried under the same
-licence. The `v0.1.0` distribution predates the relicensing and declares
-PolyForm Noncommercial 1.0.0 in metadata that cannot be changed after
-publication.
+licence, except the four scripts absorbed from `multidriver-swg` at
+`1fba5826d024cf10ffb5d31ebd268b2900c48651` under
+`_old_code_to_refactor/from_multidriver_swg/`, which carry the MIT licence;
+see [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md) for the audit and
+notices. Version 0.1.0 was published under the MIT licence.

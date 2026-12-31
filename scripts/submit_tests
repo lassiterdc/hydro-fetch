@@ -1,0 +1,103 @@
+#!/bin/bash
+# Run the whole test suite of one commit as a cluster job.
+#
+#     scripts/submit_tests [--purpose TEXT] [COMMIT]
+#
+# COMMIT is the last commit of this checkout unless given. Needs git, uv, sbatch and a machine file with a
+# `slurm` entry, named by HYDRO_FETCH_PROJECTS and HYDRO_FETCH_MACHINE. Everything is written in a new run
+# folder below the `outputs_root` of that file. After the job the folder holds record.xml and output.txt.
+set -euo pipefail
+
+fail() {
+    echo "submit_tests: $*" >&2
+    exit 1
+}
+
+# The job. It gets this text and no file of the checkout, and ends with the status of the suite.
+run_job() {
+    local run=$1 purpose=$2 status=0 tmp
+    # On the node: the tests write many small files, which is slow on a shared disk.
+    tmp=$(mktemp -d) && cd "$run/work/code" || exit 1
+    # One thread for each process: the cores are for the test processes.
+    local clean=(env -i PATH="$PWD/.venv/bin:$run/work/bin:/usr/local/bin:/usr/bin:/bin" HOME="$run/work/home"
+        TMPDIR="$tmp" LANG=C.UTF-8 OMP_NUM_THREADS=1)
+    # One test process for each core of the job. A commit whose lock file has no pytest-xdist runs in one.
+    local cores=${SLURM_CPUS_PER_TASK:-1} parallel=()
+    if ((cores > 1)) && "${clean[@]}" python -c 'import xdist' 2>/dev/null; then
+        # loadgroup keeps the tests of one xdist_group mark in one process.
+        parallel=(-n "$cores" --dist loadgroup)
+    fi
+    "${clean[@]}" python -m pytest "${parallel[@]}" --junitxml="$run/record.xml" ${purpose:+"--purpose=$purpose"} ||
+        status=$?
+    cd "$run" && rm -rf work "$tmp" || exit 1
+    exit "$status"
+}
+
+main() {
+    local purpose=""
+    if [[ ${1-} == --purpose ]]; then
+        purpose=${2:?"--purpose needs a text"}
+        shift 2
+    fi
+    [[ $# -le 1 && ${1-} != -* ]] || fail "usage: submit_tests [--purpose TEXT] [COMMIT]"
+    unset "${!GIT_@}"
+    local checkout commit changes
+    checkout=$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd -P)
+    commit=$(git -C "$checkout" rev-parse --quiet --verify "${1:-HEAD}^{commit}") || fail "no such commit: $1"
+    git -C "$checkout" cat-file -e "$commit:uv.lock" 2>/dev/null ||
+        fail "commit $commit has no uv.lock, so its libraries are unknown"
+    changes=$(git --no-optional-locks -C "$checkout" status --porcelain --untracked-files=normal)
+    [[ -z $changes ]] || fail "commit these changes first, nothing was submitted:"$'\n'"$changes"
+
+    local machine root
+    machine=$(realpath -e "${HYDRO_FETCH_PROJECTS:?is not set}/machines/${HYDRO_FETCH_MACHINE:?is not set}.yaml")
+    # A tool that can read YAML goes into the run folder, so this one line is read without it, in
+    # the form the machine files have to keep. Below, the YAML reader has to find the same path.
+    root=$(sed -nE "s/^outputs_root: +([\"']?)((\/[A-Za-z0-9._@+-]+)+)\\1 *( #.*)?\$/\\2/p" "$machine")
+    [[ -n $root ]] || fail "write outputs_root of $machine on one line, as its schema says"
+    [[ -d $root ]] || fail "outputs_root of $machine is no folder: '$root'"
+
+    # Not local: the trap runs after this function has ended.
+    run=$(mktemp -d "$root/test-${commit:0:10}-XXXXXX")
+    trap 'rm -rf "$run"' EXIT
+    local work=$run/work
+    mkdir -p "$work/bin" "$work/home" "$work/tmp"
+    # Some tests call uv. The job gets a copy, which nobody can change while it waits.
+    cp "$(command -v uv)" "$work/bin/uv"
+    local clean=(env -i PATH="$PATH" HOME="$work/home" TMPDIR="$work/tmp" LANG=C.UTF-8)
+    # A Python of its own: one of a module or of the home folder can change while the job waits.
+    local tools=("${clean[@]}" UV_PYTHON_INSTALL_DIR="$work/python" UV_PYTHON_PREFERENCE=only-managed)
+    local slurm
+    slurm=$("${tools[@]}" uv run --quiet --no-cache --no-project --with pyyaml python -c '
+import sys, yaml
+path, root = sys.argv[1:]
+machine = yaml.safe_load(open(path, encoding="utf-8"))
+if machine["outputs_root"] != root:
+    sys.exit(f"submit_tests: outputs_root of {path} is read as {root}, not as YAML reads it")
+if "slurm" not in machine:
+    sys.exit(f"submit_tests: {path} has no slurm entry, so it is no cluster")
+print(machine["slurm"]["account"], machine["slurm"]["partition"])
+' "$machine" "$root")
+    "${clean[@]}" git clone --quiet --no-hardlinks --no-checkout "$checkout" "$work/code"
+    "${clean[@]}" git -C "$work/code" checkout --quiet --detach "$commit"
+    # The lock was made under a limit on the age of releases, and uv accepts it only under the same limit.
+    local limit
+    limit=$(sed -n 's/^exclude-newer-span = "\(.*\)"$/\1/p' "$work/code/uv.lock")
+    "${tools[@]}" ${limit:+"UV_EXCLUDE_NEWER=$limit"} \
+        uv sync --quiet --no-cache --locked --extra test --project "$work/code"
+
+    # Memory: the suite in one process peaks at 1.9 GB, and 8 processes of that size need 15.2 GB.
+    local job
+    job=$({
+        echo '#!/bin/bash'
+        declare -f run_job
+        printf 'run_job %q %q\n' "$run" "$purpose"
+    } | "${clean[@]}" ${SLURM_CONF:+SLURM_CONF="$SLURM_CONF"} sbatch --parsable --export=NIL --no-requeue \
+        --account="${slurm% *}" --partition="${slurm#* }" --job-name=hydro-fetch-tests \
+        --nodes=1 --ntasks=1 --cpus-per-task=8 --mem=16G --time=60 --chdir="$run" --output="$run/output.txt")
+    trap - EXIT
+    echo "job $job tests $commit in $run"
+}
+
+main "$@"
+exit

@@ -1,0 +1,40 @@
+#%% export combined dataset as intermediate output
+ds_comb = process_for_rainyday(ds_comb, v_lats_most_recent, v_lons_most_recent, lst_problems)
+ds_comb = remove_vars(ds_comb)
+
+ds_comb = ds_comb.chunk(chunks={"longitude":'auto', "latitude":'auto', "time":'auto'})
+
+
+encoding = {
+    "rainrate": {
+        "compressors": zarr.codecs.BloscCodec(cname="zstd", clevel=5, shuffle="shuffle")
+    }
+}
+# "compressor": zarr.Blosc(cname="zstd", clevel=9, shuffle=zarr.Blosc.SHUFFLE |  1.1GB in 34.48 minutes
+# "compressor": zarr.Blosc(cname="zstd", clevel=5, shuffle=zarr.Blosc.BITSHUFFLE | 2.9 GB in 16.15 minutes
+# "compressor": zarr.Blosc(cname="zstd", clevel=5, shuffle=zarr.Blosc.SHUFFLE | 1.2GB in 15.21 minutes
+
+print("exporting to zarr....")
+bm_time = time.time()
+if show_progress_bar:
+    with ProgressBar():
+        ds_comb.to_zarr(fl_out_zarr, mode="w", encoding=encoding)
+else:
+    ds_comb.to_zarr(fl_out_zarr, mode="w", encoding=encoding)
+
+print(f"after time {(time.time() - bm_time)/60:.2f} successfully exported {fl_out_zarr}")
+#%% process and export to netcdf
+# ds_comb = xr.open_zarr(store=fl_out_zar, chunks={"longitude":'auto', "latitude":'auto', "time":'auto'})
+# bm_time = time.time()
+# if show_progress_bar:
+#     with ProgressBar():
+#         ds_comb.chunk({"longitude":'auto', "latitude":'auto', "time":'auto'}).to_netcdf(fl_out_nc, encoding= {"rainrate":{"zstd":True}})
+# else:
+#     ds_comb.chunk({"longitude":'auto', "latitude":'auto', "time":'auto'}).to_netcdf(fl_out_nc, encoding= {"rainrate":{"zstd":True}})
+
+# print(f"successfully exported netcdf after time {(time.time() - bm_time)/60:.2f}")
+# bm_time = time.time()
+# shutil.rmtree(fl_out_zar)
+# if ".grib2" in f:
+#     # delete temporary concatenated grib file
+#     os.remove('{}{}.grib2'.format(fldr_out_tmp_grib, in_date))

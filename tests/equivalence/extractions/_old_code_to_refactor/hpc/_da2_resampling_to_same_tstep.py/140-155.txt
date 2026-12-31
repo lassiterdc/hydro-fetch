@@ -1,0 +1,16 @@
+# Function to check for duplicate values along a dimension
+def check_duplicates(ds, dims=['latitude', "longitude"]):
+    import warnings
+    try:
+        result = "no_duplicates"
+        with warnings.catch_warnings():
+            warnings.simplefilter("ignore")
+            for dim in dims:
+                if ds[dim].to_pandas().duplicated().any():
+                    # print(f"Duplicate values found in dimension '{dim}' for file: {file_path}")
+                    result = "duplicates"
+                ds.close()  # Close the dataset to release resources
+    except Exception as e:
+        # print(f"Error while processing file {file_path}: {e}")
+        result = f"failed due to error {e}"
+    return result

@@ -1,0 +1,11 @@
+--- stored
++++ adapted
+@@ -22,6 +22,8 @@
+     xds_to_resampled = xds_to_resampled.rename({"y":lat_varname, "x":lon_varname})
+     # fill missing values with prespecified val (this should just corresponds to areas where one dataset has pieces outside the other)
+     xds_to_resampled = xr.where(xds_to_resampled>=3.403e+37, x = missingfillval, y = xds_to_resampled)
++    for _variable in xds_to_resampled.data_vars:
++        xds_to_resampled[_variable].attrs.pop("_FillValue", None)
+     return xds_to_resampled
+ 
+ 

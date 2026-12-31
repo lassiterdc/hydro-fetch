@@ -1,0 +1,14 @@
+
+if exclude_2012_2013_and_2014 == True:
+    mask = create_time_mask_to_exclude_target_years(df_gage_and_mrms.time)
+    df_gage_and_mrms = df_gage_and_mrms[mask]
+
+    mask = create_time_mask_to_exclude_target_years(mrms_1d.time.values)
+    times_idx = (np.where(mask == True))[0]
+    mrms_1d = mrms_1d.isel(time=times_idx)
+
+    mask = create_time_mask_to_exclude_target_years(mrms.time.values)
+    times_idx = (np.where(mask == True))[0]
+    mrms = mrms.isel(time=times_idx)
+
+

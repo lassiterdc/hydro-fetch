@@ -1,0 +1,7 @@
+#%% remove stations with less than minimum duration
+df_daily = df_daily[['STATION', 'NAME', 'LATITUDE', 'LONGITUDE', 'DATE', 'PRCP']]
+df_daily = filter_stations_with_min_record(df_daily)
+
+df_hrlyprcp = df_hrlyprcp[['STATION', 'STATION_NAME', 'LATITUDE', 'LONGITUDE','DATE', 'HPCP']]
+df_hrlyprcp = df_hrlyprcp.rename(columns={'HPCP':'PRCP', 'STATION_NAME':'NAME'})
+df_hrlyprcp = filter_stations_with_min_record(df_hrlyprcp)

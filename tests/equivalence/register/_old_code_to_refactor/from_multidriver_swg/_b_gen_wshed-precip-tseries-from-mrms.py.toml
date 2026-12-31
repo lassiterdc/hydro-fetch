@@ -1,0 +1,156 @@
+legacy_file = "_old_code_to_refactor/from_multidriver_swg/_b_gen_wshed-precip-tseries-from-mrms.py"
+
+[[item]]
+lines = [1, 26]
+digest = "lines-inclusive:1:7bad1cdb528bdfd059fbe23f629f2359c5a82925173cebca057d1bd1ecdcfd07"
+verdict = "discard"
+reason = "Header, imports, dead commented accessor call."
+obvious = "Header, imports, dead commented accessor call."
+commented = [{lines = [26, 26], treatment = "dropped"}]
+
+[[item]]
+lines = [27, 46]
+digest = "lines-inclusive:1:2ce6d5d04cc875a24000eb157c08abae0c311f9a340aebc33de63254129f36ec"
+verdict = "discard"
+reason = "The code is identical to _old_code_to_refactor/local/a0_qaqc_bias_corrected_mrms_data.py:72-90."
+same_as = "_old_code_to_refactor/local/a0_qaqc_bias_corrected_mrms_data.py:72-90"
+gate = {date = "2026-12-23", quote = "q2 agreed"}
+
+[[item]]
+lines = [47, 50]
+digest = "lines-inclusive:1:b19559c3e046bfd12259a4c568bb2b73af2b65e48c2f98baf16ad90e99e8c722"
+verdict = "discard"
+reason = "The code is identical to _old_code_to_refactor/local/a0_qaqc_bias_corrected_mrms_data.py:91-94."
+same_as = "_old_code_to_refactor/local/a0_qaqc_bias_corrected_mrms_data.py:91-94"
+gate = {date = "2026-12-23", quote = "q2 agreed"}
+
+[[item]]
+lines = [51, 117]
+digest = "lines-inclusive:1:2a80f35c733ee3526fea7f070cf31111a9081b96a8ede8ed09a91e16a0a959ed"
+verdict = "discard"
+reason = "The code is identical to _old_code_to_refactor/local/a0_qaqc_bias_corrected_mrms_data.py:95-162."
+same_as = "_old_code_to_refactor/local/a0_qaqc_bias_corrected_mrms_data.py:95-162"
+gate = {date = "2026-12-23", quote = "q2 agreed"}
+commented = [{lines = [61, 61], treatment = "dropped"}, {lines = [102, 102], treatment = "dropped"}, {lines = [113, 113], treatment = "dropped"}]
+
+[[item]]
+lines = [118, 138]
+digest = "lines-inclusive:1:4075b78ea76dac7951ca0e64edde5fd3dc9198eb339c37bfb2de2b0c7364f248"
+verdict = "discard"
+reason = "Globs yearly zarrs, splits QAQC from rainfall by filename, concatenates."
+obvious = "It only assembles files laid out by the old names."
+commented = [{lines = [119, 119], treatment = "dropped"}]
+
+[[item]]
+lines = [139, 143]
+digest = "lines-inclusive:1:4d247e85899aa319df0d0f977fa180192314db63ac1b89879728dc56599105fc"
+verdict = "scope-in"
+reason = "Shifts longitude from 0-360 to signed when the maximum exceeds 180."
+system = "normalization"
+obvious = "Shifts longitude from 0-360 to signed when the maximum exceeds 180."
+
+[[item]]
+lines = [144, 149]
+digest = "lines-inclusive:1:598109c74d53e52cddd309080df23b3edbe9e376304c9aa8c23b8051d2a9aa77"
+verdict = "scope-in"
+reason = "Applies the longitude convention to MRMS, QAQC and AORC."
+system = "normalization"
+obvious = "Applies the longitude convention to MRMS, QAQC and AORC."
+commented = [{lines = [148, 148], treatment = "dropped"}]
+
+[[item]]
+lines = [150, 175]
+digest = "lines-inclusive:1:cc49ac7455548d3e82524e03f73cdbc4fc6c7d25e924a6ccb01666f2de51da1b"
+verdict = "scope-in"
+reason = "Daily corrected, uncorrected and reference totals compared overall and by year (NaNs dropped per year only)."
+system = "fitness"
+gate = {date = "2026-12-23", quote = "q2 agreed"}
+commented = [{lines = [153, 153], treatment = "dropped"}, {lines = [155, 156], treatment = "dropped"}, {lines = [159, 161], treatment = "dropped"}, {lines = [163, 163], treatment = "dropped"}]
+
+[[item]]
+lines = [176, 181]
+digest = "lines-inclusive:1:594ae98d3f1705a33e7069e9940a5a2c5fcf5c950d86a8cac6dcfbcbea9818ea"
+verdict = "discard"
+reason = "Reads the subcatchment shapefile."
+obvious = "Reads the subcatchment shapefile."
+
+[[item]]
+lines = [182, 207]
+digest = "lines-inclusive:1:e5b6212e876fd174a66417b4c4b33a4c051a51ca8010baca1cde10b9855e71ec"
+verdict = "scope-in"
+reason = "Nearest grid cell to each subcatchment centroid, measured in EPSG:2284."
+system = "reduction"
+obvious = "Nearest grid cell to each subcatchment centroid, measured in EPSG:2284."
+
+[[item]]
+lines = [208, 245]
+digest = "lines-inclusive:1:eb088d4575b3aa2737f534a50642dee37c49cf2dfa200eb3b0cceb6f90065c4b"
+verdict = "scope-in"
+reason = "Matches MRMS cells, then AORC cells nearest those MRMS cells; drop commented loop."
+system = "reduction"
+obvious = "Matches MRMS cells, then AORC cells nearest those MRMS cells; drop commented loop."
+commented = [{lines = [213, 213], treatment = "dropped"}, {lines = [224, 224], treatment = "dropped"}, {lines = [232, 235], treatment = "dropped"}, {lines = [237, 243], treatment = "dropped"}]
+
+[[item]]
+lines = [246, 251]
+digest = "lines-inclusive:1:531f7817e082deb8e883efe8746a3fc95d3f86491409678a4b03f107f27cb891"
+verdict = "discard"
+reason = "Visual check plot of chosen cells."
+obvious = "Visual check plot of chosen cells."
+
+[[item]]
+lines = [252, 258]
+digest = "lines-inclusive:1:9d09f6902cebf4cc98fc1130aaecb0bace7162b3d7027ab420fd5550ce1af898"
+verdict = "scope-in"
+reason = "Records which grid cell each subcatchment uses, written to csv."
+system = "reduction"
+obvious = "Records which grid cell each subcatchment uses, written to csv."
+
+[[item]]
+lines = [259, 260]
+digest = "lines-inclusive:1:211a62b111df45645333db078aadc78f5d0b6c82ba544cbcff1d427cf82785c7"
+verdict = "discard"
+reason = "Cell header and import."
+obvious = "Cell header and import."
+
+[[item]]
+lines = [261, 294]
+digest = "lines-inclusive:1:21bffc6c0b801d57ffc07ca45c597c2bb27600d740de54f3876815d24352ba5c"
+verdict = "scope-in"
+reason = "Per-cell series, NaN and duplicate removal, unweighted unique-cell mean, bias-correction alignment check."
+system = "reduction"
+obvious = "Per-cell series, NaN and duplicate removal, unweighted unique-cell mean, bias-correction alignment check."
+commented = [{lines = [262, 262], treatment = "dropped"}, {lines = [267, 267], treatment = "dropped"}, {lines = [280, 280], treatment = "dropped"}]
+
+[[item]]
+lines = [295, 299]
+digest = "lines-inclusive:1:4619faff0dc04b090511aceff4bdbe01fb7e3912c90cc1cc016dee0d3829712f"
+verdict = "scope-in"
+reason = "Builds and writes the AORC cell series."
+system = "reduction"
+obvious = "Builds and writes the AORC cell series."
+
+[[item]]
+lines = [300, 307]
+digest = "lines-inclusive:1:9fd191423e46181ce668d94dbb6186f22f32d8f7881c97c4cde52b3fe4d53429"
+verdict = "scope-in"
+reason = "Builds and writes the MRMS cell series."
+system = "reduction"
+obvious = "Builds and writes the MRMS cell series."
+
+[[item]]
+lines = [308, 335]
+digest = "lines-inclusive:1:ce84a7d4a0b1fb2f1caee34882675f943821317662ce4c37699d5ca6a293287d"
+verdict = "scope-in"
+reason = "SWMM long format: mm to inches, keep only positive values; the handover notes give it to hydro-fetch."
+system = "delivery"
+obvious = "SWMM long format: mm to inches, keep only positive values; the handover notes give it to hydro-fetch."
+commented = [{lines = [325, 330], treatment = "dropped"}]
+
+[[item]]
+lines = [336, 346]
+digest = "lines-inclusive:1:14b6911537d8d76cb7bdc2d1436e1a2abfdeea1d3682ef9687d254743bf1d126"
+verdict = "scope-in"
+reason = "One .dat file per series with SWMM comment header, tab-separated."
+system = "delivery"
+obvious = "One .dat file per series with SWMM comment header, tab-separated."

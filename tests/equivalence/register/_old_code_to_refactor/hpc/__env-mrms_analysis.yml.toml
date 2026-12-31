@@ -1,0 +1,8 @@
+legacy_file = "_old_code_to_refactor/hpc/__env-mrms_analysis.yml"
+
+[[item]]
+lines = [1, 171]
+digest = "lines-inclusive:1:fe3a832228005ec54e24b45f8519df5e45f7131378023edc0bd99e117b7254aa"
+verdict = "discard"
+reason = "Old pinned Python 3.8 environment."
+gate = {date = "2026-12-23", quote = "q11 agreed"}

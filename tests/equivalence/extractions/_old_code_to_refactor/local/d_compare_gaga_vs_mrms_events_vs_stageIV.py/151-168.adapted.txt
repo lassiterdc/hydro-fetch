@@ -1,0 +1,22 @@
+#%% define plotting functions
+def convert_mm_per_hour_to_in_per_event(da):
+    # tseries = da.time.values
+    # https://pandas.pydata.org/pandas-docs/stable/user_guide/timeseries.html#offset-aliases
+    tseries = pd.DatetimeIndex(da.time.values)
+    freq = tseries.inferred_freq
+    period = 1
+    try:
+        if freq.endswith("T"):
+            period=int(freq.split("T")[0])
+            freq="T"
+        elif freq.endswith("min"):
+            period=int(freq.split("min")[0])
+            freq="min"
+    except:
+        pass
+    if freq is not None:
+        hrs_in_event = pd.Timedelta(len(tseries), freq)*period / np.timedelta64(1, 'h')
+    # hrs_in_event = (max(tseries) - min(tseries)) / np.timedelta64(1, 'h')
+    da = da * hrs_in_event * inches_per_mm # mm/hr * hrs in event * inches_per_mm
+    return da
+

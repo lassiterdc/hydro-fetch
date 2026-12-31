@@ -1,0 +1,14 @@
+#%% load mrms data
+bm_time0 = time.time()
+if year != "all":
+    lst_f_mrms = glob(f"{fldr_mrms}{year}*.zarr")
+else:
+    lst_f_mrms = []
+    for f in glob(f"{fldr_mrms}*.zarr"):
+        if "qaqc" not in f.split("/")[-1]:
+            lst_f_mrms.append(f)
+
+# ds = xr.open_dataset(lst_f_mrms[0], engine=engine, consolidated = True)
+gdf_clip = gpd.read_file(shp_gages).buffer(2500).to_crs("EPSG:4326")
+minx, miny, maxx, maxy = gdf_clip.total_bounds
+

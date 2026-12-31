@@ -1,0 +1,6 @@
+#%% assign timezone to time
+def assign_tz(df):
+    dt = df.time
+    dti = pd.DatetimeIndex(dt, tz="utc")
+    df.time = dti
+    return df

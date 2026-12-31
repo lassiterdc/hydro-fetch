@@ -1,0 +1,11 @@
+#%% create more aggregated summary statistic netcdfs
+bm_time = time.time()
+import dask
+dask.config.set(**{'array.slicing.split_large_chunks': False})
+ds_qaqc_all = xr.open_dataset(fl_nc_qaqc_out_all, engine="netcdf4", chunks = dict(latitude = 'auto', longitude = 'auto', date = -1))
+
+# create list of grouping variables
+ds_qaqc_all.coords["year_month"] = ds_qaqc_all['date'].dt.strftime('%Y-%m')
+groupings = ['date.year', 'date.month', "year_month"]
+f_pattern = fldr_out + "_qaqc_of_resampled_data_{}_{}.nc"
+

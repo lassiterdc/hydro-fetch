@@ -1,0 +1,11 @@
+--- stored
++++ adapted
+@@ -7,7 +7,7 @@
+     # ds_ref = ds_ref_og.copy()
+     # create hourly version of mrms data
+     try:
+-        ds_mrms_hourly = ds_mrms.resample(time = "H").mean() # convert to hourly timestep
++        ds_mrms_hourly = ds_mrms.resample(time = "h").mean() # convert to hourly timestep
+     except Exception as e:
+         print("there was an errro when computing this line:")
+         print("ds_mrms_hourly = ds_mrms.resample(time = 'H').mean()")

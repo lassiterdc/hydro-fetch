@@ -9,7 +9,7 @@ from pathlib import Path
 
 # define filepaths
 f_plot_ptrn = "plots/bias_crctd_mrms_qaqc/"
-fldr_mrms_constant_tstep = "D:/Dropbox/_GradSchool/_norfolk/highres-radar-rainfall-processing/data/mrms_zarr_preciprate_fullres_dailyfiles_constant_tstep/"
+fldr_mrms_constant_tstep = "data/highres-radar-rainfall-processing/data/mrms_zarr_preciprate_fullres_dailyfiles_constant_tstep/"
 lst_fs_qaqc = glob(fldr_mrms_constant_tstep + "*qaqc*.zarr")
 
 #%%

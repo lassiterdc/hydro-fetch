@@ -1,0 +1,13 @@
+#%% # inputs
+in_date = str(sys.argv[1]) # YYYYMMDD
+if "NULL" in in_date:
+    sys.exit("Failed to create netcdf for {}. No netcdf file created likely because the SLURM_ARRAY_TASK_ID is 366 on a non-leap year. This is expected.".format(in_date))
+# populate list of netcdfs used for input, omitting any that contain the "qaqc" signifier
+lst_all_ncs = str(sys.argv[2]) + "{}*.nc".format(in_date)
+f_in_nc = []
+for f in lst_all_ncs:
+    if "qaqc" not in f.lower():
+        f_in_nc.append(f)
+fl_out_zar = str(sys.argv[3]) + "{}_yearly.zarr".format(in_date)
+f_out_nc_daily = str(sys.argv[4]) + "{}.nc".format(in_date)
+

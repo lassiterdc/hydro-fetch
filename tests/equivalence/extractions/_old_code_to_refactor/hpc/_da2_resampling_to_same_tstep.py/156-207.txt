@@ -1,0 +1,52 @@
+
+
+# if toggled to not reprocess existing outputs, only continue if they don't already exist
+check = False
+check2 = False
+if not overwrite_existing_outputs:
+    try:
+        # check to see if the export was completed error-free
+        s_perf = pd.read_csv(fl_out_csv).iloc[0]
+        if final_output_type == "nc":
+            check = (s_perf["to_nc_errors"] == "No errors") and (s_perf["problem_exporting_nc"] == False)
+        elif final_output_type == "zarr":
+            check = (s_perf["to_zarr_errors"] == "No errors") and (s_perf["problem_exporting_zarr"] == False)
+        # if picking up where left off, start with the last processed dataset
+        check2 = True
+        ds_out = xr.open_dataset(fl_out_zarr, engine = "zarr")
+        result = check_duplicates(ds_out, dims=['latitude', "longitude"])
+        if result == "duplicates":
+            print("Invalid spatial coordinates for previously output dataset. Reprocessing....")
+            check2 = False
+        # if pickup_where_left_off: # figure out on which indate to resume
+        #     lst_existing_files = glob(fldr_zarr_fullres_daily_constant_tstep +"*{}.zarr".format(in_date[4:]))
+        #     dic_fs_processed = dict()
+        #     dic_fs_processed["files"] = []
+        #     dic_fs_processed["date_strings"] = []
+        #     dic_fs_processed["date_idx"] = []
+        #     for f in lst_existing_files:
+        #         date_str = f.split("/")[-1].split(".")[0]
+        #         date_index = pd.to_datetime(date_str, format="%Y%m%d")
+        #         dic_fs_processed["date_strings"].append(date_str)
+        #         dic_fs_processed["date_idx"].append(date_index)
+        #         dic_fs_processed["files"].append(f)
+        #     df_files = pd.DataFrame(dic_fs_processed).set_index("date_idx").sort_index().iloc[:-1,:]
+        #     check2 = fl_out_zarr in df_files["files"].to_list()
+    except:
+        pass
+if check and check2:
+    print(f"Output already created with no errors and overwrite_existing_outputs is set to {overwrite_existing_outputs}. Not re-running. Output filepath: {fl_out_zarr}")
+    sys.exit(0)
+else:
+    # delete previous outputs
+    if Path(fl_out_zarr).exists():
+        shutil.rmtree(fl_out_zarr)
+    for f in [fl_out_csv, fl_out_csv_qaqc]:
+        if Path(f).exists():
+            os.remove(f)
+
+if f_shp_sst_transom is not None:
+    gdf_transdomain = gp.read_file(f_shp_sst_transom)
+else: 
+    gdf_transdomain = None
+

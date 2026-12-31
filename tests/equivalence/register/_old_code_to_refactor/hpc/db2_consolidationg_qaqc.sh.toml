@@ -1,0 +1,8 @@
+legacy_file = "_old_code_to_refactor/hpc/db2_consolidationg_qaqc.sh"
+
+[[item]]
+lines = [1, 21]
+digest = "lines-inclusive:1:33e7c27d0f2dd1c3dbe2ac8a04ba76847fc96630047b9c8c0f56f6338378a49d"
+verdict = "discard"
+reason = "Slurm wrapper."
+gate = {date = "2026-12-23", quote = "q7 agreed"}

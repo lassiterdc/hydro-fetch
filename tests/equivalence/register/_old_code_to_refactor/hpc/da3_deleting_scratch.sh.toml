@@ -1,0 +1,8 @@
+legacy_file = "_old_code_to_refactor/hpc/da3_deleting_scratch.sh"
+
+[[item]]
+lines = [1, 50]
+digest = "lines-inclusive:1:a723346d15a4d67273a516682aed0b5f100f1719c2f64f77df90db008b1c934c"
+verdict = "discard"
+reason = "Scratch cleanup."
+obvious = "Scratch cleanup."

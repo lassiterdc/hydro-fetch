@@ -4,4 +4,17 @@ repos:
     hooks:
       - id: ruff
         args: [--fix]
+        exclude: ^_old_code_to_refactor/
       - id: ruff-format
+        exclude: ^_old_code_to_refactor/
+
+  # The divergence ledger check, on every commit. The job of the same name in `checks.yml` is the
+  # gate; this hook only tells sooner.
+  - repo: local
+    hooks:
+      - id: divergence-ledger
+        name: divergence ledger
+        entry: python3 src/hydro_fetch/equivalence/ledger_check.py
+        language: system
+        pass_filenames: false
+        always_run: true

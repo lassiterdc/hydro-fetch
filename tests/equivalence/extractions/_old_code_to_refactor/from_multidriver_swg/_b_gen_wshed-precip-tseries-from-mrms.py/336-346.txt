@@ -1,0 +1,11 @@
+#%% export to file
+for g_id in gage_ids:
+    # initialize file with proper header
+    with open(f_out_swmm_rainfall.format(g_id), "w+") as file:
+        file.write(";;MRMS Precipitation Data\n")
+        file.write(";;Rainfall (in/hr)\n")
+    df_long_subset = df_long[df_long['station_id'] == g_id]
+    df_long_subset = df_long_subset.drop(["station_id"], axis=1)
+    df_long_subset.to_csv(f_out_swmm_rainfall.format(g_id), sep = '\t', index = False, header = False, mode="a")
+    
+

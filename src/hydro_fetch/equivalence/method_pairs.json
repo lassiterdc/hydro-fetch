@@ -1,0 +1,57 @@
+[
+  {
+    "pair_id": "csv-level-table",
+    "current": "hydro_fetch.delivery.tables:write_csv",
+    "legacy": "_old_code_to_refactor/from_multidriver_swg/_a_dwnld_and_process_water-level-data.py:207-273"
+  },
+  {
+    "pair_id": "json-station",
+    "current": "hydro_fetch.delivery.tables:write_json",
+    "legacy": "_old_code_to_refactor/from_multidriver_swg/_a_dwnld_and_process_water-level-data.py:207-273"
+  },
+  {
+    "pair_id": "shapefile-gage-point",
+    "current": "hydro_fetch.delivery.shapes:write_shapefile",
+    "legacy": "_old_code_to_refactor/from_multidriver_swg/_a_dwnld_and_process_water-level-data.py:207-273"
+  },
+  {
+    "pair_id": "swmm-dry-rows",
+    "current": "hydro_fetch.delivery.swmm_series:write",
+    "legacy": "_old_code_to_refactor/from_multidriver_swg/_b_gen_wshed-precip-tseries-from-mrms.py:308-335"
+  },
+  {
+    "pair_id": "swmm-level-file",
+    "current": "hydro_fetch.delivery.swmm_series:write",
+    "legacy": "_old_code_to_refactor/from_multidriver_swg/_a_dwnld_and_process_water-level-data.py:207-273"
+  },
+  {
+    "pair_id": "swmm-missing-level",
+    "current": "hydro_fetch.delivery.deliver:_check_missing",
+    "legacy": "_old_code_to_refactor/from_multidriver_swg/_a_dwnld_and_process_water-level-data.py:207-273"
+  },
+  {
+    "pair_id": "swmm-missing-rain",
+    "current": "hydro_fetch.delivery.deliver:_check_missing",
+    "legacy": "_old_code_to_refactor/from_multidriver_swg/_b_gen_wshed-precip-tseries-from-mrms.py:308-335"
+  },
+  {
+    "pair_id": "swmm-negative-rain",
+    "current": "hydro_fetch.delivery.rain_gage:check",
+    "legacy": "_old_code_to_refactor/from_multidriver_swg/_b_gen_wshed-precip-tseries-from-mrms.py:308-335"
+  },
+  {
+    "pair_id": "swmm-rain-files",
+    "current": "hydro_fetch.delivery.swmm_series:write",
+    "legacy": "_old_code_to_refactor/from_multidriver_swg/_b_gen_wshed-precip-tseries-from-mrms.py:336-346"
+  },
+  {
+    "pair_id": "swmm-rain-stamps",
+    "current": "hydro_fetch.delivery.rain_gage:interval_start",
+    "legacy": "_old_code_to_refactor/from_multidriver_swg/_b_gen_wshed-precip-tseries-from-mrms.py:308-335"
+  },
+  {
+    "pair_id": "transposition_domain_rectangle",
+    "current": "hydro_fetch.query.region:location_from",
+    "legacy": "_old_code_to_refactor/hpc/_da2_resampling_to_same_tstep.py:208-214"
+  }
+]

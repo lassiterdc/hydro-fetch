@@ -1,0 +1,127 @@
+# Every check of the repository, as `scripts/check.py` runs it on a laptop, and the check of the
+# divergence ledger. The job `checks-passed` is the one check the branch rules ask for. Version
+# tags are left to `publish.yml`, which can call this workflow.
+name: checks
+
+on:
+  push:
+    branches: ["**"]
+    tags-ignore: ["v*"]
+  pull_request:
+  workflow_call:
+    secrets:
+      PRIVATE_PATTERNS:
+        required: false
+
+permissions:
+  contents: read
+
+jobs:
+  check:
+    name: ${{ matrix.step }}
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        step: [style, docs, forms, history, statements]
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          fetch-depth: 0
+      - uses: astral-sh/setup-uv@v6
+      - run: python3 scripts/check.py ${{ matrix.step }}
+
+  tests:
+    name: tests (Python ${{ matrix.python-version }})
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        python-version: ["3.11", "3.14"]
+    env:
+      UV_PYTHON: ${{ matrix.python-version }}
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          fetch-depth: 0
+      - uses: astral-sh/setup-uv@v6
+      - run: python3 scripts/check.py tests
+      - uses: actions/upload-artifact@v5
+        if: ${{ !cancelled() }}
+        with:
+          name: test-report-${{ matrix.python-version }}
+          path: build/reports/
+          if-no-files-found: error
+          # A second start of a failed job replaces the report of the first.
+          overwrite: true
+
+  corpus:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          fetch-depth: 0
+      - uses: astral-sh/setup-uv@v6
+      - run: python3 scripts/check.py corpus
+      - uses: actions/upload-artifact@v5
+        if: ${{ !cancelled() }}
+        with:
+          name: test-report-corpus
+          path: build/reports/
+          if-no-files-found: error
+          # A second start of a failed job replaces the report of the first.
+          overwrite: true
+
+  scan:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          fetch-depth: 0
+      # The checkout of a pushed tag keeps the commit and drops the tag's own message.
+      - run: git fetch --force --tags origin
+      # A pull request from a stranger's copy cannot read the private patterns.
+      - run: >-
+          python3 scripts/check.py scan
+          ${{ github.repository == 'lassiterdc/hydro-fetch'
+          && (github.event_name != 'pull_request' || github.event.pull_request.head.repo.full_name == github.repository)
+          && '--require-private' || '' }}
+        env:
+          PRIVATE_PATTERNS: ${{ secrets.PRIVATE_PATTERNS }}
+
+  package:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          fetch-depth: 0
+      - uses: astral-sh/setup-uv@v6
+      - run: python3 scripts/check.py package --output dist
+      - uses: actions/upload-artifact@v5
+        with:
+          name: package-files
+          path: dist/
+          retention-days: 90
+          if-no-files-found: error
+
+  divergence-ledger:
+    name: divergence-ledger
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.13"
+      - name: Check the divergence ledger
+        run: python3 src/hydro_fetch/equivalence/ledger_check.py
+
+  checks-passed:
+    name: checks-passed
+    needs: [check, tests, corpus, scan, package, divergence-ledger]
+    # A skipped required check counts as passed, so this job runs whatever the others did.
+    if: always()
+    runs-on: ubuntu-latest
+    steps:
+      - run: test "${{ contains(needs.*.result, 'failure') || contains(needs.*.result, 'cancelled') || contains(needs.*.result, 'skipped') }}" = false

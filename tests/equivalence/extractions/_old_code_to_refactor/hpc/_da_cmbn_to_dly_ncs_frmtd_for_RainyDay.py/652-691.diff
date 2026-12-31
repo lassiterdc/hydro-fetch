@@ -1,0 +1,11 @@
+--- stored
++++ adapted
+@@ -7,7 +7,7 @@
+ 
+ encoding = {
+     "rainrate": {
+-        "compressor": zarr.Blosc(cname="zstd", clevel=5, shuffle=zarr.Blosc.SHUFFLE)
++        "compressors": zarr.codecs.BloscCodec(cname="zstd", clevel=5, shuffle="shuffle")
+     }
+ }
+ # "compressor": zarr.Blosc(cname="zstd", clevel=9, shuffle=zarr.Blosc.SHUFFLE |  1.1GB in 34.48 minutes

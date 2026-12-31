@@ -1,0 +1,48 @@
+#%% define functions
+def dwnld_data(sta, b_date, e_date):
+    data_wl = data_tide_pred = data_hourly_height = data_high_low = None
+    lst_errors = []
+    try:
+        data_wl = sta.get_data(begin_date=b_date,
+                            end_date=e_date,
+                            product=prods[0],
+                            datum=datum,
+                            units=units,
+                            time_zone=time_zone
+            )
+    except Exception as e:
+        lst_errors.append("water_level failed to download. Error: {}".format(e))
+        pass
+    try:
+        data_tide_pred = sta.get_data(begin_date=b_date,
+                            end_date=e_date,
+                            product=prods[1],
+                            datum=datum,
+                            units=units,
+                            time_zone=time_zone)
+    except Exception as e:
+        lst_errors.append("predictions failed to download. Error: {}".format(e))
+        pass
+    try:
+        data_hourly_height = sta.get_data(begin_date=b_date,
+                            end_date=e_date,
+                            product=prods[2],
+                            datum=datum,
+                            units=units,
+                            time_zone=time_zone)
+    except Exception as e:
+        lst_errors.append("hourly_height failed to download. Error: {}".format(e))
+        pass
+    try:
+        data_high_low = sta.get_data(begin_date=b_date,
+                            end_date=e_date,
+                            product=prods[3],
+                            datum=datum,
+                            units=units,
+                            time_zone=time_zone)
+    except Exception as e:
+        lst_errors.append("high_low failed to download. Error: {}".format(e))
+        pass
+    
+    return data_wl, data_tide_pred, data_hourly_height, data_high_low, lst_errors
+

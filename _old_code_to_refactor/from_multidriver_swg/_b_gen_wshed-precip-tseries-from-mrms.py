@@ -4,7 +4,7 @@
 # Source path: _old_code_to_refactor/_b_gen_wshed-precip-tseries-from-mrms.py
 # Absorption:  FULL, INCLUDING THE SWMM .dat EXPORT at the end of this file.
 #              That tail is arguably a consumer concern rather than a producer
-#              one; the developer ruled 2026-08-17 that rainfall formatting and
+#              one; it was decided on 2026-08-17 that rainfall formatting and
 #              pre-processing (watershed-wide averages included) belong to
 #              hydro-fetch, explicitly reserving the right to move the SWMM
 #              formatting later. It is a DECISION WITH STATED REVERSIBILITY,

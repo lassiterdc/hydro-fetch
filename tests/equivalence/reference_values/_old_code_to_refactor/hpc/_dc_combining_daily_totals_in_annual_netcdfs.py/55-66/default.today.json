@@ -1,0 +1,18 @@
+{
+  "archive": "npz-bytes:1:7535962df93cdcf6aa4a67c0784853529e29ae7b8b72ab8160196de93dbaa371",
+  "digests": {
+    "case": "6c7d22f6e1f72eae05e7eb12f9d60a0554af865ddd56b3f820be1e475ef10737",
+    "environment": "ab32dcc7c48e2c6c44bec09266ba45dee6e8cbe16f7c3ec3e5a1524f94fec860",
+    "picker": "9336168295971019dc5d596b2f53bb9a66a9649b6dff3741289d3330ca431637",
+    "prepare": "30d2d86f9498edd23862705bd28af408dbd1242491a76baa9824decefaf87835",
+    "texts": "ba89c113b7e9e32d243e3f1a5511cc4524111ea5724784a825161574df65339b"
+  },
+  "error": null,
+  "identity": {
+    "lock_digest": "18c3c74db0543c8a64ca93a251d4f9cfd632eb6d6c9c47867324b7b654b73f50",
+    "machine": "x86_64",
+    "python_version": "3.13.5",
+    "settings_digest": "2b9345ad40ccaef01f6757efd93c2776f27677f1ec3dfcc8d6bbd5455438be33"
+  },
+  "source": "_old_code_to_refactor/hpc/_dc_combining_daily_totals_in_annual_netcdfs.py:55-66"
+}

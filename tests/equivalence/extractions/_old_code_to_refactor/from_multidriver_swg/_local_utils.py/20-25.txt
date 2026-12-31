@@ -1,0 +1,6 @@
+def define_zarr_compression(ds, clevel=5):
+    import zarr
+    encoding = {}
+    for da_name in ds.data_vars:
+        encoding[da_name] = {"compressor": zarr.Blosc(cname="zstd", clevel=clevel, shuffle=zarr.Blosc.SHUFFLE)}
+    return encoding

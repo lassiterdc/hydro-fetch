@@ -1,0 +1,46 @@
+# Legacy lines of the acquisition system that no declared case reaches, with the reason.
+
+[[line]]
+path = "_old_code_to_refactor/from_multidriver_swg/_a_dwnld_and_process_water-level-data.py"
+line = 180
+reason = "the retry loop's bare except handles an exception dwnld_data never raises, because it catches every Exception separately for each product"
+
+[[line]]
+path = "_old_code_to_refactor/from_multidriver_swg/_a_dwnld_and_process_water-level-data.py"
+line = 181
+reason = "the retry loop's bare except body is the pass paired with the unreachable handler on line 180"
+
+[[line]]
+path = "_old_code_to_refactor/from_multidriver_swg/_a_dwnld_and_process_water-level-data.py"
+line = 192
+reason = "the outer except handles an exception from dwnld_data or the list appends that no case produces, because dwnld_data catches every product exception itself"
+
+[[line]]
+path = "_old_code_to_refactor/from_multidriver_swg/_a_dwnld_and_process_water-level-data.py"
+line = 193
+reason = "the outer except body records the problem as the year's exception, which no case reaches"
+
+[[line]]
+path = "_old_code_to_refactor/from_multidriver_swg/_a_dwnld_and_process_water-level-data.py"
+line = 194
+reason = "the outer except body prints the year's download failure, which no case reaches"
+
+[[line]]
+path = "_old_code_to_refactor/from_multidriver_swg/_a_dwnld_and_process_water-level-data.py"
+line = 195
+reason = "the outer except body prints the exception, which no case reaches"
+
+[[line]]
+path = "_old_code_to_refactor/hpc/_i_extract_mrms_at_gages.py"
+line = 22
+reason = "the supported import block sets final_output_type to 'zarr', so the non-zarr engine branch never runs"
+
+[[line]]
+path = "_old_code_to_refactor/hpc/_i_extract_mrms_at_gages.py"
+line = 65
+reason = "the duplicate-coordinate check catches a read error; every case builds a readable Zarr store, so no read raises"
+
+[[line]]
+path = "_old_code_to_refactor/hpc/_i_extract_mrms_at_gages.py"
+line = 67
+reason = "the duplicate-coordinate check catches a read error; every case builds a readable Zarr store, so no read raises"

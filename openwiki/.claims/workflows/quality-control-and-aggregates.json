@@ -1,0 +1,124 @@
+{
+  "schemaVersion": 1,
+  "pageVersion": "sha256:1d5359fa492dc1c6509b00f825ca6d56d0b51bc86e84b5810bdbbc3dc441359f",
+  "claims": [
+    {
+      "id": "claim_9d11e41ae6344e9da47ce1c5950831f6",
+      "statement": "Correction QAQC consolidates CSVs in the starting-year job, extracts non-time diagnostic variables only from bias-corrected daily products, repairs duplicate labels from a duplicate-free reference, and consolidates daily/monthly scratch stores into yearly diagnostic Zarrs.",
+      "evidence": [
+        {
+          "resource": "repo://_old_code_to_refactor/hpc/_da3_qaqc_resampling.py#L121-L202",
+          "version": "repo-lines-v1:sha256:84d433bc54ee5b992d33431702ee94cdbb419fea1b5c7f9546b69db694d5c54b:eyJzZWxlY3RlZExpbmVDb3VudCI6ODIsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjIzYjg0NzAwNWQxYjY4NzJmODAwODE2MjUwOWVjNDE2YjJjMDg5ZDk2M2Y2NWJhYjY3NzFiYzFmYTUzYTllNjQiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjI1ZDZmMTk5ODU5MmY1YzlhOGFjZmE5YTMzZmUxODZhMzY3NWMzYzhjNzU4YWFhYWNiYjMwNDllMzljMWI4NjIiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImMzZjJhYjA5NGYwNjU4MDYwZTI5MjNkODY1NjczZjYzYjZkNjgyNzIzNGQzYTMwZjM1NTgyMDIyNDUxNWE5YTgiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImQxZDgxZDBlMGU2MGE1MWViMWNjNmJjZGEzZjI4M2QzOTg3MDdiOGMwMDAxNTQwZjAwYjgyZmQxMzViZmExNTIifQ"
+        },
+        {
+          "resource": "repo://_old_code_to_refactor/hpc/_da3_qaqc_resampling.py#L225-L247",
+          "version": "repo-lines-v1:sha256:987a4d9bb423ec39cefa78fbf75d3472fc9fddf414e1eab8c64441047d9ccab7:eyJzZWxlY3RlZExpbmVDb3VudCI6MjMsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImE4YjdlYTBhYzg2MGMxOTY5MGJhNWZkZmU2M2Q3MjZhNTU5ZWMxMmE0YTY2MjllMjc0OGYwZWM4NmNhYjU0YmMiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImYwNjJlNThlYTBiMGZkMTk1YmEwNzY2MTNiNjMwZDU5ZTY3YmQ0NzBiYjE5ZTk3YTIwYzkwMjM2NmU1YmEwZTYiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjcyMzIwNGE3ZDE0YTM5Y2E2Yzc0MGUyNWQ0YzY5MzY3OGVmODg0ZTA1OGQxNjFhZTZkY2QyN2JlNTJlMmFjNjciLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjZhM2NmNTE5MjM1NGY3MTYxNWFjNTEwMzRiM2U5N2MyMGVkYTk5NjQzZmNhZjViYmU2ZDQxYWQ1OWJkMTIxNjcifQ"
+        },
+        {
+          "resource": "repo://_old_code_to_refactor/hpc/_da3_qaqc_resampling.py#L36-L63",
+          "version": "repo-lines-v1:sha256:d24979e417979175af916ec6c9a36bfc20f8e349e07b834308f1b358614f22c7:eyJzZWxlY3RlZExpbmVDb3VudCI6MjgsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjYzNTlmODA1MTFkMTc1MGY2NzEwM2E1M2M0ZWQyZmNkOGE2YTkyYzU2MmM0ZjJkZjc3ZTRmOTBkYWU2NTViZjAiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjU0NDVlMTdhZGVkMzA5NzQ1ZmZkYTMyOWZjZDY1ODYyZDUyOTZjNGVkN2IwZmVjZWIzMzA0NzVmNmUyNzRjNjEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjBmYTg3MDc5ODljZjViMDQyMzk0MmM4NDg1ZTJlMWRkNDJhMTY2YzUxYTkzODdhNGQ3ZWFhZjg1MmM3MzBmOTMiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImZmNjU0NjJkOTA4ZmY4Yjk5NTFlNzgyNmE1YzRmYzFkZWEyZjVhOWI0MzJlZjQwNjdlNTc5NzZkOGMyMTczOTcifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_0731618c69734af59d5ce0b81ad28234",
+      "statement": "The older preprocessing-QAQC consumer expects a single NetCDF rather than yearly diagnostic Zarrs and computes grouped statistics; its Stage IV helper call lacks the target required by the current helper.",
+      "evidence": [
+        {
+          "resource": "repo://_old_code_to_refactor/hpc/__utils.py#L78-L92",
+          "version": "repo-lines-v1:sha256:5c9d1686a161877a38c3dcca80cc5a5aa0b3087b680092af66e505a93b7cd407:eyJzZWxlY3RlZExpbmVDb3VudCI6MTUsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImI0N2ZlMDUzZmFkNTlhNjM5OWRmNzg1MjNlYmVmYzQ4YjJiNzVjYjQzODM3NGZiOGFiMjljNTA3MjkwNzZkYzgiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImQ3ZTE4NjFjMTEzYTYxYzUwOTAyOTg1N2Y0NGY3NmQ1OTFkYTM5ZGMyOTUyYWU1MTFlMjE4OTgyOWFmMGQ5NzAiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImU0ZGVlYmRkOTU3NWMzYTIxN2I5NTdlMmU4YTE0ZDA0ZTc4YTdmNjYxMzliZTVhNzIwMTE3MGZlZjg2MTAzOGIiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjljZGQ2NTExYTI0N2Q4ZDY3MGY4OTlkOTFkNzk5NmU3MzEwMTE1ZDcxOWU5YjZjOTM3OTY4NGEyZjhlMTNmMjIifQ"
+        },
+        {
+          "resource": "repo://_old_code_to_refactor/hpc/_da3b_qaqc_preprocessing.py#L21-L36",
+          "version": "repo-lines-v1:sha256:27a06c5ec0290c2fbc39408e61958c8732f0553b5ea0f71a008ce65d30c35668:eyJzZWxlY3RlZExpbmVDb3VudCI6MTYsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImY0ZmRhZGQ5MWZkYzY1OTY2ZWJiMGI5MWVjYjBiZjUwMDE4OTBkY2RhMDQ2ZjhmZTI1MjRmYWI0N2ZiODhkMmMiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImJhMDhjYTcxODllN2Q1YmFhN2Q2OGY2MTk2ODQwZDA3ZGQ2OTkzNjUxNmViNWIzOThmZmI2NzUwNjFhOGViNTgiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjU0MjkxMWE4OTI5NTRkMGRmNDgwOTU0OGRlOGNkZTg5ZWU0YzY3N2YxMjY5MTc1NmI0NTFlMTZlODcxZmRmMjMiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjYyMzNjZDQ4MzA4NDU0MzE5YjdiZGU1YzZmOTgwMTFhNTk0YmYxZDQzOWQwNTU2MTAzODUyNTUwYTllZDVlMDIifQ"
+        },
+        {
+          "resource": "repo://_old_code_to_refactor/hpc/_da3b_qaqc_preprocessing.py#L71-L122",
+          "version": "repo-lines-v1:sha256:453bad470f0aad686747e63c016c1b1b422d4d63c1e8aeadae2c793bf09b9984:eyJzZWxlY3RlZExpbmVDb3VudCI6NTIsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjMyZGE2MjQzMTYwZGVkYTZlOTcyODM5NDMzYWVkZjQyMDdiMDZiZDhkOWZkNDNhZGYwMzIzN2ZiMTMyZGEyZDciLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjE3NGY2OWVjN2Q0OGEwOTYwMjc4MzY1NmRhNTNiNmY2Njg4YmE1NjMwN2VjMzk1NDg3MmZiODM4ZWFlN2Y5OTMiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjQ2YjgwMjZiYTA4NWYzNTgwZTViZDYxZDE1NzJiNDVhMTM1Zjk1OTdmZjkwMTA2M2YyYjkwNDZjMjhiMDVlMDciLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImRkYTlmZjU0ZWRkMjYyMmM3YzcwMGQ4ZmI5NjljOGVhYTdhYTkwOWI4MGU4YmUxZDM1NTdlODdlYzdiYjJlNGYifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_7b7ce43b1cca496aaffd200b747974c5",
+      "statement": "Hourly/daily aggregation consumes NetCDF rainrate, uses skipna hourly means then a daily mean of hourly values multiplied by 24, and exports NetCDF plus a performance CSV; missing coverage is not enforced by these means.",
+      "evidence": [
+        {
+          "resource": "repo://_old_code_to_refactor/hpc/__directories.sh#L76-L78",
+          "version": "repo-lines-v1:sha256:c1ece913d4ae2ed17858248f69818d1fe782ba54636cb98289ccad04889ff212:eyJzZWxlY3RlZExpbmVDb3VudCI6MywiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiMWJkY2QzYzE2M2YyYWE5NTJlNjhkNGZkM2QwNGIxY2U3Mjc4NGQ4NzkyNDI5NDhiMDE4Zjc0OTg0ZDkzZDY1ZCIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiYTA3MzFlMzIzMTNjNDQ4M2U0ZjViOGIxZGQzOWU3OWQxZTBmM2ZhNTMyMzU4ZGRkZjY1ZTE1ZmI3NzkwY2RjMiIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiNmUxYmE2YmRhNWE1MTI0ODgwMWE1ZWNhOTk2ZGI3OTIwMDRhMTY4N2MzYjRiYTlkZDQ0MjIxNGVhMTUzMTY4ZiIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiMTRiNmE5ZDRlZDU3ZTE0ZmY1NWI5YjRkMzI5NjA5NzE1ZjdmY2EzNjQzYjgwNzlmNDM4YjgxNzVkOTU1ZjY5NCJ9"
+        },
+        {
+          "resource": "repo://_old_code_to_refactor/hpc/_db_resampling_to_hourly_and_daily_timesteps.py#L30-L124",
+          "version": "repo-lines-v1:sha256:a9869cb6b1598304e65ae94d69b5f7bf6902db17330ab079d6e48128830d2b61:eyJzZWxlY3RlZExpbmVDb3VudCI6OTUsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjMwZWMxNWVlZWYxNDAwZWM1MTYyYmJmMDRlZDNmZmZkY2QwMWY3YmM4YmUyYzE5NDdkZGNlN2Y2NjI2MDRiMTkiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjgwNjBmZTQ5Zjk3NmYxZWRmM2IzODFmMDM2OGM4NTE2YzE4M2NmYjZhZWFhYjIyYTZiNWY4ZWVjMTQ3NTQ4ZDUiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjAwNjI0NDg0NzgwNGU5MWM3ZDQwMzJlMmY4NDc4OTRmNmFhOTM0ZmM3MzY2ODllMmYyZGNjMjMyNGRiMmQ2NDkiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjowLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_1bda56b91bc24194b3e1ff7b334a751c",
+      "statement": "Annual daily-file concatenation currently loops over characters of a pattern string instead of glob results, although its intended persistence path is scratch Zarr to NetCDF with daily input deletion disabled.",
+      "evidence": [
+        {
+          "resource": "repo://_old_code_to_refactor/hpc/_dc_combining_daily_totals_in_annual_netcdfs.py#L21-L72",
+          "version": "repo-lines-v1:sha256:eee6ffac9077f68f2aa70e39e7d5f11fa85ff00e11e45724c63a33f21d4e7925:eyJzZWxlY3RlZExpbmVDb3VudCI6NTIsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImM4ZGQ5NDE3NDk0ZGJmMzA0NDFlZDZjNzU2ZWRkMTQ4MzA2MjFlMjQ0MTE4NTlkOGVhYjIwMTZkN2ZlY2YzYTAiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjlkYWY3MzFhODgzM2UxMGFkNzI4OTZhMDI2MTlhZTJmMzY4YjYzOGJiMGY0MTgxMzVhZDVhNDk3MGQ1NmE0NWYiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjJhZTY1NWVjNzg1ZTA1MzJkMjljNTU2NDJlZTI0OTNhNzg5ZTdhNWRjNzgwZDkwYjI4MTJkY2Q1YWNkY2I5NDkiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjoyLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImIyMDZkOGRkMzYxYTNmZGZjNWE0NjBlYWU1YzQ3ZTQ5M2M5ZTFmNjBmMTBlZjM5MmZhMjQ1YmI2ZDVmNzk0NGYifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_ea6297566f7b4c4f94f4793fd1fe1316",
+      "statement": "MRMS annual statistics scale available-day yearly means by days/year, while Stage IV scales yearly hourly means by hours/year after shifting timestamps and masking invalid rainfall; both rely on a currently commented-out chunking helper.",
+      "evidence": [
+        {
+          "resource": "repo://_old_code_to_refactor/hpc/__utils.py#L165-L185",
+          "version": "repo-lines-v1:sha256:4b736a3ce5d39b4bd534bd7189dbfd3a58264041278b5fa90ef9369291637bb2:eyJzZWxlY3RlZExpbmVDb3VudCI6MjEsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImZhZjlkZjY4YjEwMjRlMzBkMWQwMjA0MzllMzg4MWQ3MTViNjM4YTI0ZDBmNmIwZGFjNmMyNmQwMjkxYWY1MTgiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImQ5YzE1MTM3MzRjZTA3MmNhM2Y3ZDkwMTlmYzkzMGQ2ZWE1MjRlM2M5ODBkMWNhMzM2ZmM4YmY4MWM2OWI1ZTMiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjY3MGUxNzlkNjY2YTA1MTNjNTA0OTg2ZjY1MmMyNWFiMzA0MGRiMzUzN2IwMTU2MDc2MjQzOTJiNjczZmVkNjAiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjIyNjdlZGEyODEyY2M2OWVkODc5ZmJjYTIyN2I1MTU2YjAzYzQ1MzEzNmNiNTgzNDI3ZmIwZDVlMzhhMjEwODAifQ"
+        },
+        {
+          "resource": "repo://_old_code_to_refactor/hpc/_ha2_generate_annual_statistics_netcdfs_stageIV.py#L64-L71",
+          "version": "repo-lines-v1:sha256:6b8ab9105f7d73a65d2fa957a0390a8ac0e5eed749a025e6f1d364ca7582ac31:eyJzZWxlY3RlZExpbmVDb3VudCI6OCwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiNTUwODZjM2I3YzYxNGZjNDQ1Y2FlZTY0ZDM5ZWU0YzFlNjViNmZiY2U3NzViNDI3YmRiNjEwNzU0MDMyY2UxMCIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiMWNiODg1OTA2ZmYxZjhmNWQ1NmFkN2UyNjllM2U1NTA2MDBlNWIxZmFhNWJjZTUxZGY4NWQ4MGJmZDBkNGZjZiIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiMmI5MTQyMWIzOGYyYjg1NjcwOWQzYWJlOWYzNjkwNTgyMTM1YmE4YmZhZDc3OWQxMDk5NDA5MjA2ZDlkOTRmZSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiZWU1YzFiYzBjOTIzNjA0ODhiZjcyNGYzNzFmZGUxOGU5NjljZGIxOWRjZjgzNmU3ZGQxZWI1MmJhZjU0OGRhZiJ9"
+        },
+        {
+          "resource": "repo://_old_code_to_refactor/hpc/_ha2_generate_annual_statistics_netcdfs_stageIV.py#L84-L133",
+          "version": "repo-lines-v1:sha256:65faf004819c9b08940861c4bf55536bf5d922eb1d98b82477f2ed1ac39e487d:eyJzZWxlY3RlZExpbmVDb3VudCI6NTAsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImNkNzM3ZmFjNjljNmZkZWVjNjQ4OGEyY2ZkYmIxYmUwMzJlM2JiOGNlODZiOWE3MjkxN2JhOWUxMzBjZDcyZDEiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjdhZDE2NzFkYmVjNzhmZjZlMjQ3Y2ExYjZkNzFlNmVjYzM1NzNkNGQ4ZWUxMzUzOWY1ZDBmNmRiODk1ZGFjODIiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjNkMjFjNDYwZjRjNjllZjFlMTFiM2ZlYzE4OTNiMzBiMjZkMTUzNTFiMjY5OTJlMmRlNGIyYTQ3MmUzYjI2N2QiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImM0ZmQyYWFiYTJiNmRlMWM0M2VhZDY5NmQ2MWJiNGYyNWYzM2QyNGFkZjg1YjQyZTkzMDYyM2MyZDE1OTAyOWMifQ"
+        },
+        {
+          "resource": "repo://_old_code_to_refactor/hpc/_ha_generate_annual_statistics_netcdfs.py#L12-L80",
+          "version": "repo-lines-v1:sha256:492e6e817a4e1f883a87c0cd80be8db050ec3714641f7210272a05b436818dee:eyJzZWxlY3RlZExpbmVDb3VudCI6NjksImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjFmYTU1ZWFiMTA1MjdmYjc5NmU2MjZjZjJkMjZkMDZhNjM1NmFiNWJiOTQwYzdhMTExOTI5NmM1MTA1NWViZWMiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImRiNGExMDQzYzg1MTdhM2U0MWNlY2JmYzFlMThjMjljMzVhY2IxOTc2NTgxZDU2YzM0ZjBhODYxNDNlOGQ1MzgiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjNlZjdlYjY5MzQ1OTQxZTg0MjczMmQ0NmU4OWNlMzY1YjJlMDQwZWVhNzdmZmU2ODAyM2JhOTAyMDU0NDI5ZDEiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjdmYTBmYjc5NmJmM2NlZDdhMGQzNzNlYzNlZjJhNWM2NzRlNmE0MTg4ZDZjY2IxM2M4N2E4OTczM2ZlYzFkYmEifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_2a802ca80d6749c48d4fb82280162b69",
+      "statement": "Local comparison scripts produce corrected-versus-reference annual/monthly hexbin comparisons and gage/MRMS/Stage IV event comparisons using prepared external data and embedded analysis selections.",
+      "evidence": [
+        {
+          "resource": "repo://_old_code_to_refactor/local/a0_qaqc_bias_corrected_mrms_data.py#L164-L212",
+          "version": "repo-lines-v1:sha256:a901c6d1e9e3ce2d7843b81b3ceb7869d08a3994129968983df29dca8ca59b55:eyJzZWxlY3RlZExpbmVDb3VudCI6NDksImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjUxYmYyNzYyYmNhYTFmMWQxMDkyNTZjNTY5NTRjNzgzMTcwOGZiODYwMWUzNDc4ZWFkOWUwZDY5NjUwZGIzZDYiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImE0YWFjMWJkMmM0ZTIzMTYzNWZhMGM2ZmE0OWQ3M2MwM2Q0MjU1NWZmM2UwYWY1YmNlN2RkMzZkYjAyMDNmZTQiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjMzNzJhZjgwN2NkMzBmMzA4NDY0YTNkMzg3MGNkMzhmMDFmMzFlNDlhZGFiZTEyODk2OWRkYWI2Nzk3Y2Q0MzEiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjowLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUifQ"
+        },
+        {
+          "resource": "repo://_old_code_to_refactor/local/d_compare_gaga_vs_mrms_events_vs_stageIV.py#L43-L84",
+          "version": "repo-lines-v1:sha256:05b63d603371595cec35c495e6ea1cd6f12275a6b71f3898c9ff29a8eea2f9ae:eyJzZWxlY3RlZExpbmVDb3VudCI6NDIsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjZmNjhhYzQzZGU2ZGIzMTI0Yzk0Y2YxZWZjYzRiNjU5NWFmNGY3NWM4NDQ0MjViMjY2ZDZiNTFhNGVjZTgxZjgiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImQ5ZDAxMWIwNDM1N2VkM2VlZDRjM2JjY2RkNmU5NjE3NzIwNzliNGFhM2YwOWI3Mzk2ZDBhNWRiNzBmZDIxZmEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjcwNWMzODNjNzQyNzBmYjhlODE1Mjk3NmI3ZDNhOGU0MDVkMTEwM2Q3NmU2MWQ2OGQ4ZTA3NjAxM2I2NWQyOGUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImY3YmZhNWRjNWIwYmE4NGVjYTg0MzhkNzVhZDE5NzQzY2JkMWI0NzY3M2FiMjIzYWEzZDNlYTQxNzc2NTVkN2UifQ"
+        },
+        {
+          "resource": "repo://_old_code_to_refactor/local/d_compare_gaga_vs_mrms_events_vs_stageIV.py#L450-L466",
+          "version": "repo-lines-v1:sha256:91c23a56fca2b864e7fc8ae4d8a8a88c3cb653f01c421ce6424225316371511e:eyJzZWxlY3RlZExpbmVDb3VudCI6MTcsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImJlYjc0NzQ1OWYwNzdmZTJlN2I3ZWY0N2FhNmJlYzg2NjQ1OWE0ODhkYWMyY2E2MThjZTM3ZjQwNjNlOWI2NDIiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImY4NTUyN2E2OWRiYzFmNTVmOTYwZTQ0Yzg5YTgzZmQyMTg1ZjQwYTdhMjRjMDA2YTcxZjFhYWMxNTFmM2U3ZDYiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjNlZmJjNGJiNzNhYzIzNjcwNDMxZGVjYmNjNzc0MTc3NzY4NDMwMmUyYjVhMzk2OWNmNjYyM2NhZDViNmY3Y2QiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjlhODQ4NjllYTE3NDliYWFmODRmZDE1NTI4YmQwZTg0ODIyMzU5YmRlZDBmZmU2YzFlNTM2NzY0ZTlhZDQ2ZjUifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_0289f3660dd14c0ca6d3eaf153a1b310",
+      "statement": "NCEI processing retains records by endpoint-year span strictly exceeding the global minimum rather than the cutoff argument; its plotting helper filters rainfall flags and plots wet-observation gaps and annual totals, while the hourly input alias remains flagged as mismatched.",
+      "evidence": [
+        {
+          "resource": "repo://_old_code_to_refactor/from_multidriver_swg/_c_gen_ncei_hrly_and_daily_data.py#L32-L107",
+          "version": "repo-lines-v1:sha256:78d3d1e8781335169d26cbbc61d354f0fc529e10962ac9d59a91449c925848f5:eyJzZWxlY3RlZExpbmVDb3VudCI6NzYsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjZkMGQ2NjJlYjIwYWQ1Y2Y4YzViMGRmMTQ3YTc2Y2E5NDU3MjA1ZTJjNDY4NWZiZjMxMjUwYjdmZDBhM2IzMDkiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjdlZTQ5N2FjOTdlYWI1MWQ0ZDA4M2I5MTdlNmY5YjI1MDVkYmZkMDc2ODI3ZTY3YzMxYjQ4ZmIyMzJmNjFlN2QiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6Ijg1ZDNlYzZmNDZiZTllZTk5ZTIyYzZmM2RkMmFhOWRmN2VmZDc0YzViYmM2YmEwZjVlNmRlMWU4N2Y4MzBmMmMiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjowLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUifQ"
+        },
+        {
+          "resource": "repo://_old_code_to_refactor/from_multidriver_swg/_paths.py#L133-L152",
+          "version": "repo-lines-v1:sha256:67b557e23aa7d831cff3f64c6547727fd27df49c41e2188e062a7742a75bbae6:eyJzZWxlY3RlZExpbmVDb3VudCI6MjAsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjgwOTAzZjA1NjA4MzViMzM0YzY2ZTVkMWZhYzllOTAxMzY2ZmQ4ZDgyMzkwNDkyNGNiMTVhMDFiYmRhYTYyMjQiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjliYzk4NWIwOWE0NTJjODBlYWEwZWY2MTFkNjIzMThlZDE3ZTRhYjQyNmI0NjdkNjg3ZmUxYmY1ZjYzN2VmZWEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjQ2ZDU4OGQ1OThlZGU4NjRlNjEzNTllMGQzOTE1YThhNjdiNGIxYzQ1NjJiNGU5NThmYTFlN2UxZGJlNzlkNmQiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjI0YmEyZTg1MTMyNjdiMTJjNDdkOTJkNTRmOWIyNzdjNjZiZDcxNzE5MTYwNGZiYmI0MzRiNGZlYjYwMjY2ODEifQ"
+        }
+      ]
+    }
+  ],
+  "verification": {
+    "by": "openwiki/0.9.0",
+    "at": "2026-11-20T07:39:11.002Z"
+  }
+}

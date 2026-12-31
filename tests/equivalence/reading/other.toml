@@ -1,0 +1,307 @@
+# The reading of the 36 rows of the other seven systems.
+#
+# One [[row]] for each row: the item, what changed and why, and the case/output names
+# added, removed or moved by the change. The recapture command reads these names.
+#
+# Each row was read beside its test: the reason of the register says what the row keeps
+# and what it drops, and the test asks for what the reason keeps, each kept quantity as
+# a value. No test asks for a title, a label, a path of a folder, the name of a
+# saved file, an old column name or a number of scratch files unless the reason keeps it.
+
+[[row]]
+item = "_old_code_to_refactor/from_multidriver_swg/_a2_dwnld_aorc_pre_mrms.py:1-29"
+result = "nothing changed"
+added = []
+removed = []
+moved = []
+
+[[row]]
+item = "_old_code_to_refactor/from_multidriver_swg/_a2_dwnld_aorc_pre_mrms.py:50-68"
+result = "nothing changed"
+added = []
+removed = []
+moved = []
+
+[[row]]
+item = "_old_code_to_refactor/from_multidriver_swg/_a2_dwnld_aorc_pre_mrms.py:69-71"
+result = "nothing changed"
+added = []
+removed = []
+moved = []
+
+[[row]]
+item = "_old_code_to_refactor/from_multidriver_swg/_a_dwnld_and_process_water-level-data.py:10-74"
+result = "nothing changed"
+added = []
+removed = []
+moved = []
+
+[[row]]
+item = "_old_code_to_refactor/from_multidriver_swg/_a_dwnld_and_process_water-level-data.py:75-122"
+result = "nothing changed"
+added = []
+removed = []
+moved = []
+
+[[row]]
+item = "_old_code_to_refactor/from_multidriver_swg/_a_dwnld_and_process_water-level-data.py:123-206"
+result = "nothing changed"
+added = []
+removed = []
+moved = []
+
+[[row]]
+item = "_old_code_to_refactor/hpc/aa_download_mrms_nssl.sh:1-36"
+result = "nothing changed"
+added = []
+removed = []
+moved = []
+
+[[row]]
+item = "_old_code_to_refactor/hpc/ab_unzip_mrms_grib_nssl.sh:1-52"
+result = "nothing changed"
+added = []
+removed = []
+moved = []
+
+[[row]]
+item = "_old_code_to_refactor/hpc/c_download_mrms_mesonet.sh:1-102"
+result = "The reason keeps the archive URL, the file listing, skipping a file that exists locally and unzipping it. The test asked for the listing's scratch files by name in files (directory_listing_*.html, file_list_*.txt, sorted_file_list_*.txt), which the reason does not keep; skipped and downloaded already carry the listing. files is removed and the data held is asked for as its hours, 2024-10-01T00:00 and so on, under the new output name data_hours. addresses, skipped and downloaded keep their stored values on both sides."
+added = [
+  "outside_window/data_hours",
+  "processed_with_existing/data_hours",
+  "first_download_day/data_hours",
+  "today_excluded/data_hours",
+]
+removed = [
+  "outside_window/files",
+  "processed_with_existing/files",
+  "first_download_day/files",
+  "today_excluded/files",
+]
+moved = []
+
+[[row]]
+item = "_old_code_to_refactor/hpc/d_download_AORC.sh:1-65"
+result = "nothing changed"
+added = []
+removed = []
+moved = []
+
+[[row]]
+item = "_old_code_to_refactor/from_multidriver_swg/_a2_dwnld_aorc_pre_mrms.py:72-99"
+result = "Stopped, and the question goes to the developer. The reason keeps the live zarr write with chunks 720/2/3 and its compression, but no output of this test asks for the chunks, so a change of the chunk sizes would go unseen. The new-code entry for this row calls product.container.write_zarr, which sets no chunking, and neither that entry nor the container is in this chunk's write surface; asking for the chunks needs either that entry or the container changed, or the reading rule relaxed for this kept setting. added, removed and moved are empty because nothing in the test changed."
+added = []
+removed = []
+moved = []
+
+[[row]]
+item = "_old_code_to_refactor/from_multidriver_swg/_local_utils.py:20-25"
+result = "nothing changed"
+added = []
+removed = []
+moved = []
+
+[[row]]
+item = "_old_code_to_refactor/hpc/_da3b_qaqc_preprocessing.py:38-70"
+result = "nothing changed"
+added = []
+removed = []
+moved = []
+
+[[row]]
+item = "_old_code_to_refactor/hpc/_da_cmbn_to_dly_ncs_frmtd_for_RainyDay.py:652-691"
+result = "nothing changed"
+added = []
+removed = []
+moved = []
+
+[[row]]
+item = "_old_code_to_refactor/hpc/_dc_combining_daily_totals_in_annual_netcdfs.py:23-35"
+result = "The reason keeps the list of the year's daily files without the QAQC ones, broken as written. The test also asked for yearly_zarr and daily_netcdf, the names of the saved output files, which the reason does not keep; a test may not ask for the name of a saved file unless its reason keeps it. Both are removed. in_date and file_list keep their stored values on both sides."
+added = []
+removed = [
+  "qaqc_present/yearly_zarr",
+  "qaqc_present/daily_netcdf",
+]
+moved = []
+
+[[row]]
+item = "_old_code_to_refactor/hpc/_dc_combining_daily_totals_in_annual_netcdfs.py:36-54"
+result = "nothing changed"
+added = []
+removed = []
+moved = []
+
+[[row]]
+item = "_old_code_to_refactor/hpc/_dc_combining_daily_totals_in_annual_netcdfs.py:55-66"
+result = "nothing changed"
+added = []
+removed = []
+moved = []
+
+[[row]]
+item = "_old_code_to_refactor/local/a1_created_daily_and_monthly_local_mrms_netcdfs.py:36-45"
+result = "nothing changed"
+added = []
+removed = []
+moved = []
+
+[[row]]
+item = "_old_code_to_refactor/hpc/__utils.py:105-134"
+result = "The reason keeps the area-average regridding and the fill value for cells outside the overlap of the two grids. No case had a target cell outside the source, so the fill value went unseen. Added the outside case: a source whose missing value stands at the fill threshold (3.4028235e38) and a target reaching past the source, so the five target cells outside it take the fill value 0 while the four inside keep their average; the output is checked by hand. gaps/regridded keeps its stored value on both sides."
+added = [
+  "outside/regridded",
+]
+removed = []
+moved = []
+
+[[row]]
+item = "_old_code_to_refactor/hpc/_db_resampling_to_hourly_and_daily_timesteps.py:30-124"
+result = "nothing changed"
+added = []
+removed = []
+moved = []
+
+[[row]]
+item = "_old_code_to_refactor/hpc/_ha_generate_annual_statistics_netcdfs.py:50-81"
+result = "nothing changed"
+added = []
+removed = []
+moved = []
+
+[[row]]
+item = "_old_code_to_refactor/local/a1_created_daily_and_monthly_local_mrms_netcdfs.py:46-50"
+result = "The reason keeps the monthly depth as the mean hourly rate times the calendar days of that month times 24. Both cases were in January, whose 31 days would hide a constant 31. Added the february case (February 2015, 28 days), whose output is checked by hand as the mean times 28 * 24. complete/monthly_total and gaps/monthly_total keep their stored values on both sides."
+added = [
+  "february/monthly_total",
+]
+removed = []
+moved = []
+
+[[row]]
+item = "_old_code_to_refactor/local/a1_created_daily_and_monthly_local_mrms_netcdfs.py:51-54"
+result = "nothing changed"
+added = []
+removed = []
+moved = []
+
+[[row]]
+item = "_old_code_to_refactor/local/a1_created_daily_and_monthly_local_mrms_netcdfs.py:55-86"
+result = "nothing changed"
+added = []
+removed = []
+moved = []
+
+[[row]]
+item = "_old_code_to_refactor/local/a2_create_mrms_vs_gage_csv.py:54-82"
+result = "nothing changed"
+added = []
+removed = []
+moved = []
+
+[[row]]
+item = "_old_code_to_refactor/hpc/__utils.py:35-69"
+result = "The reason keeps the correction bounds, the quantiles, the grid corners and the removed metadata, and drops chunk and colorbar settings. The test asked for chunk_sizes (da/db/dc/ha/hb/i_chnk_sz), chunk_space (i_chnk_sz_space), cbar_percentile, nearest_int_for_rounding (used only to round the colorbar magnitude) and grid_counts (num_lats, num_lons, in the old text's chunking-parameter block); all are chunk or colorbar settings and are removed. correction_factor_bounds, quantiles, removed_coords, removed_attrs, grid_corners and target_tstep stay and keep their stored values on both sides."
+added = []
+removed = [
+  "default/chunk_sizes",
+  "default/chunk_space",
+  "default/cbar_percentile",
+  "default/nearest_int_for_rounding",
+  "default/grid_counts",
+]
+moved = []
+
+[[row]]
+item = "_old_code_to_refactor/hpc/_da2_resampling_to_same_tstep.py:1-96"
+result = "nothing changed"
+added = []
+removed = []
+moved = []
+
+[[row]]
+item = "_old_code_to_refactor/hpc/_da2_resampling_to_same_tstep.py:266-449"
+result = "nothing changed"
+added = []
+removed = []
+moved = []
+
+[[row]]
+item = "_old_code_to_refactor/hpc/_da2_resampling_to_same_tstep.py:559-863"
+result = "nothing changed"
+added = []
+removed = []
+moved = []
+
+[[row]]
+item = "_old_code_to_refactor/hpc/_da2_resampling_to_same_tstep.py:115-139"
+result = "The reason keeps the skip when the input is missing and the cleanup of stale scratch, and drops path strings. The test asked for out_zarr_name, out_csv_name and out_csv_qaqc_name, the names of the three output files; they are removed. prev_yr, matched, remaining, input_exists and exit_calls stay and keep their stored values on both sides."
+added = []
+removed = [
+  "input_present/out_zarr_name",
+  "input_present/out_csv_name",
+  "input_present/out_csv_qaqc_name",
+  "input_missing/out_zarr_name",
+  "input_missing/out_csv_name",
+  "input_missing/out_csv_qaqc_name",
+]
+moved = []
+
+[[row]]
+item = "_old_code_to_refactor/hpc/_da2_resampling_to_same_tstep.py:156-207"
+result = "nothing changed"
+added = []
+removed = []
+moved = []
+
+[[row]]
+item = "_old_code_to_refactor/hpc/_da_cmbn_to_dly_ncs_frmtd_for_RainyDay.py:100-133"
+result = "The reason keeps skipping a processed date and redoing the latest, possibly partial, year. The test also asked for out_zarr_name, the name of the saved output file, which the reason does not keep; a test may not ask for the name of a saved file unless its reason keeps it. It is removed. date_already_processed, processed_list, exited and process_date stay and keep their stored values on both sides."
+added = []
+removed = [
+  "already_processed_skipped/out_zarr_name",
+  "reprocess_last_year/out_zarr_name",
+  "overwrite_all_subset/out_zarr_name",
+]
+moved = []
+
+[[row]]
+item = "_old_code_to_refactor/from_multidriver_swg/_b_gen_wshed-precip-tseries-from-mrms.py:308-335"
+result = "nothing changed"
+added = []
+removed = []
+moved = []
+
+[[row]]
+item = "_old_code_to_refactor/from_multidriver_swg/_b_gen_wshed-precip-tseries-from-mrms.py:336-346"
+result = "nothing changed"
+added = []
+removed = []
+moved = []
+
+[[row]]
+item = "_old_code_to_refactor/hpc/__utils.py:94-104"
+result = "The reason keeps the clip of one grid to another grid's bounding box. The landed query work (cb5d77d, remade at 44f11ba) declared the box the clip compares against as the output bounds, so a wrong box is seen, and added the uneven case whose box falls between grid lines. The test still asks for what the reason keeps; default/clipped keeps its stored value on both sides and no other output changed."
+added = [
+  "default/bounds",
+  "uneven/bounds",
+  "uneven/clipped",
+]
+removed = []
+moved = []
+
+[[row]]
+item = "_old_code_to_refactor/hpc/_da2_resampling_to_same_tstep.py:208-214"
+result = "The reason keeps the clip to the transposition domain with a 0.2 degree total buffer. The landed query work (cb5d77d, remade at 44f11ba) declared the box the clip compares against as the output bounds, so a wrong box is seen, and added the uneven, two_shapes and east_longitudes cases, whose legacy values are kept beside their hand-worked right values. The test still asks for what the reason keeps; the outputs that stay keep their stored values on both sides."
+added = [
+  "default/bounds",
+  "east_longitudes/bounds",
+  "east_longitudes/clipped",
+  "two_shapes/bounds",
+  "two_shapes/clipped",
+  "uneven/bounds",
+  "uneven/clipped",
+]
+removed = []
+moved = []

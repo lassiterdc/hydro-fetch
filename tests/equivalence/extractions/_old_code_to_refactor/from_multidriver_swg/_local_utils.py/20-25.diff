@@ -1,0 +1,11 @@
+--- stored
++++ adapted
+@@ -1,6 +1,6 @@
+ def define_zarr_compression(ds, clevel=5):
+-    import zarr
++    from zarr.codecs import BloscCodec
+     encoding = {}
+     for da_name in ds.data_vars:
+-        encoding[da_name] = {"compressor": zarr.Blosc(cname="zstd", clevel=clevel, shuffle=zarr.Blosc.SHUFFLE)}
++        encoding[da_name] = {"compressors": BloscCodec(cname="zstd", clevel=clevel, shuffle="shuffle")}
+     return encoding

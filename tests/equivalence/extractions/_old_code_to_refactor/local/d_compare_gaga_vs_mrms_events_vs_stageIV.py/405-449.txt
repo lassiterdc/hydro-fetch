@@ -1,0 +1,45 @@
+def plot_histogram_of_mrms_vs_stageiv_vs_gage_data(df, title, fname, quant = None, bin_width = 0.2, txt_x = 0.02, txt_y = 0.8):
+    dif_mrms = df.loc[:, 'mrms_precip_in'] - df.loc[:, 'gage_precip_in']
+    dif_stageiv = df.loc[:, 'stageiv_precip_in'] - df.loc[:, 'gage_precip_in']
+    mean_dif_mrms = np.mean(dif_mrms)
+    mean_dif_stageiv = np.mean(dif_stageiv)
+
+    CI_low_mrms, CI_high_mrms = compute_ci_bootstrap(dif_mrms, alpha = 0.95, round_to = 4)
+    CI_low_stageiv, CI_high_stageiv = compute_ci_bootstrap(dif_stageiv, alpha = 0.95, round_to = 4)
+
+    # define bins so that one is centered on zero and so it contains all the stageiv and mrms data
+    all_difs = np.concatenate((dif_mrms, dif_stageiv))
+
+    if quant is not None:
+        q_low = (1 - quant) / 2
+        q_high = 1 -    q_low
+        min_bin = np.quantile(all_difs, q_low)
+        max_bin = np.quantile(all_difs, q_high)
+    else:
+        min_bin = np.floor(min(all_difs) * 100)/100.0 # rounding to the nearest 2 decimals
+        max_bin = np.ceil(max(all_difs) * 100)/100.0
+    bin_left_edge_next_to_0 = 0 - bin_width/2
+    bin_left_edge_right_of_0 = 0 + bin_width/2
+    left_bins = np.arange(start = abs(bin_left_edge_next_to_0), stop = abs(min_bin), step = bin_width) * -1
+    right_bins = np.arange(start = bin_left_edge_right_of_0, stop = max_bin+bin_width, step = bin_width)
+
+    bin_edges = np.concatenate((np.sort(left_bins), right_bins))
+
+
+    fig, ax = plt.subplots(dpi=500)
+    hist_outs_mrms = ax.hist(x=dif_mrms, bins=bin_edges, color = 'blue', alpha = 0.5, label = 'MRMS')
+    hist_outs_stageiv = ax.hist(x=dif_stageiv, bins=bin_edges, color = 'green', alpha = 0.5, label = "Stage IV")
+
+    # plt.text(txt_x, txt_y, ('$\mu_{MRMS}=' + str(round(mean_dif_mrms, 5)) + '\pm ' + str(CI_range_mrms) + r' \ (\alpha=95 \%) $'), transform=ax.transAxes)
+    # plt.text(txt_x, txt_y-0.07, ('$\mu_{StageIV}=' + str(round(mean_dif_stageiv, 5)) + '\pm ' + str(CI_range_stageiv) + r' \ (\alpha=95 \%) $'), transform=ax.transAxes)
+
+    plt.text(txt_x, txt_y, ('$' + str(CI_low_mrms) + ' \le ' +'\mu_{MRMS}'+ ' \le ' + str(CI_high_mrms) + r' \ (\alpha=95 \%) $'), transform=ax.transAxes)
+    plt.text(txt_x, txt_y-0.07, ('$' + str(CI_low_stageiv) + ' \le ' +'\mu_{Stage IV}'+ ' \le ' + str(CI_high_stageiv) + r' \ (\alpha=95 \%) $'), transform=ax.transAxes)
+
+    ax.set_title(title, horizontalalignment='center',verticalalignment='center')
+    ax.set_xlabel("Difference (in)")
+    ax.set_ylabel("Count")
+    ax.legend()
+    plt.tight_layout()
+    plt.savefig(fldr_out_plots+fname)
+

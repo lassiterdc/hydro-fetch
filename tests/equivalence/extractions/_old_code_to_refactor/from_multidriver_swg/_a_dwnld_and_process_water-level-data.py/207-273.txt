@@ -1,0 +1,67 @@
+#%% create dataset
+metadata = sta.metadata
+
+df_wl = pd.concat(lst_dfs_wl)
+df_wl = df_wl[~df_wl.index.duplicated(keep='first')]
+s_wl = df_wl.v.dropna()
+s_wl.name = "waterlevel_ft"
+
+df_tide_pred = pd.concat(lst_dfs_tide_pred)
+df_tide_pred = df_tide_pred[~df_tide_pred.index.duplicated(keep='first')]
+s_tide_pred = df_tide_pred.v.dropna()
+s_tide_pred.name = "tide_ft"
+
+df_comb = pd.concat([s_wl, s_tide_pred], axis = 1).dropna()
+# df_comb = s_wl.join(s_tide_pred, how='left')
+df_comb['surge_ft']=df_comb.waterlevel_ft - df_comb.tide_ft
+df_comb.index.name = "date_time"
+
+df_hourly_height = pd.concat(lst_dfs_hourly_height)
+df_hourly_height = df_hourly_height[~df_hourly_height.index.duplicated(keep='first')]
+s_hourly_height = df_hourly_height.v.dropna()
+s_hourly_height.name = "waterlevel_ft_hrly"
+s_hourly_height.index.name = "date_time"
+
+df_comb_hrly = pd.concat([s_hourly_height, s_tide_pred], axis = 1).dropna()
+# df_comb = s_wl.join(s_tide_pred, how='left')
+df_comb_hrly['surge_ft_hrly']=df_comb_hrly.waterlevel_ft_hrly - df_comb_hrly.tide_ft
+df_comb_hrly.index.name = "date_time"
+
+# convert from eastern standard time to UTC
+new_idx = df_comb.index.tz_localize('EST').tz_convert('UTC')
+new_idx = new_idx.tz_localize(None)
+df_comb.index = new_idx
+new_idx = df_comb_hrly.index.tz_localize('EST').tz_convert('UTC')
+new_idx = new_idx.tz_localize(None)
+df_comb_hrly.index = new_idx
+
+
+# saving tide data and metadata
+with open(f_out_a_meta, 'w', encoding='utf-8') as outfile:
+    json.dump(metadata,outfile,ensure_ascii=False, indent=4)
+
+df_comb.to_csv(f_water_level_storm_surge)
+df_comb_hrly.to_csv(f_water_level_storm_surge_hrly)
+
+keys=['name', 'lat', 'lng']
+geo_data={key:metadata[key] for key in keys}
+
+df = pd.DataFrame(geo_data, index=[0])
+
+gdf = gp.GeoDataFrame(df, geometry=gp.points_from_xy(df.lat, df.lng))
+
+gdf.to_file(f_out_a_shp)
+
+# exporting to SWMM .dat file
+df_wlevel = pd.read_csv(f_water_level_storm_surge, parse_dates=["date_time"])
+df_wlevel = df_wlevel.loc[:, ['date_time', 'waterlevel_ft']]
+
+df_wlevel['date'] = df_wlevel.date_time.dt.strftime('%m/%d/%Y')
+df_wlevel['time'] = df_wlevel.date_time.dt.time
+
+with open(f_out_swmm_waterlevel, "w+") as file:
+    file.write(";;Sewells Point Water Level Data\n")
+    file.write(";;Water Level (ft)\n")
+df_wlevel = df_wlevel[['date', 'time', 'waterlevel_ft']]
+df_wlevel.to_csv(f_out_swmm_waterlevel, sep = '\t', index = False, header = False, mode="a")
+

@@ -1,0 +1,8 @@
+#%% mrms (takes a while, 10-15 minutes)
+df_mrms_tseries = create_time_series(ds_mrms, df_mrms_at_subs_unique)
+df_mrms_tseries.to_csv(f_mrms_rainfall)
+print(f"Created {f_mrms_rainfall}")
+
+
+
+

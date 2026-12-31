@@ -1,0 +1,33 @@
+def write_netcdf(ds_out, f_out, write_zarr_first = False, xds_target = None):
+    bm_time_intermediate1 = time.time()
+    if write_zarr_first:
+        # write zarr file 
+        f_zarr = f_out.split(".nc")[0] + ".zarr"
+        ds_out.to_zarr(f_zarr, mode="w")
+        time_elapsed_min = round((time.time() - bm_time_intermediate1) / 60, 2)
+        print("{} minutes to export zarr".format(time_elapsed_min))
+        # load zarr file
+        ds_out = xr.open_dataset(f_zarr, engine = "zarr")
+    bm_time_intermediate = time.time() 
+    # write netcdf file
+    d_encoding = {}
+    for da_name in ds_out.data_vars:
+        d_encoding[da_name] = {"zlib":True}
+    ds_out.to_netcdf(f_out, encoding=d_encoding, engine = "h5netcdf")
+    time_elapsed_min = round((time.time() - bm_time_intermediate) / 60, 2)
+    print("{} minutes to write {}".format(time_elapsed_min, f_out))
+    if write_zarr_first:
+        print("{} additional minutes to export netcdf".format(time_elapsed_min))
+        shutil.rmtree(f_zarr)
+    if xds_target is not None:
+        bm_time_intermediate = time.time()
+        ds_out = xr.open_dataset(f_out)
+        ds_out_to_st4 = spatial_resampling(ds_out, xds_target, "latitude", "longitude", missingfillval = 0)
+        f_out_resampled = f_out.split(".nc")[0] + "_st4_res.nc"
+        ds_out_to_st4.to_netcdf(f_out_resampled, encoding=d_encoding, engine = "h5netcdf")
+        time_elapsed_min = round((time.time() - bm_time_intermediate) / 60, 2)
+        print("{} additional minutes to export netcdf coarsened to stage iv resolution: {}".format(time_elapsed_min, f_out_resampled))
+    time_elapsed_min = round((time.time() - bm_time_intermediate1) / 60, 2)
+    print("Total time to write netcdf file(s): {}".format(time_elapsed_min))
+    return
+

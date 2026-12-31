@@ -1,0 +1,51 @@
+legacy_file = "_old_code_to_refactor/hpc/_i_extract_mrms_at_gages.py"
+
+[[item]]
+lines = [1, 23]
+digest = "lines-inclusive:1:abca84c17545767625d6eae1b44e1ff8bdc0d5dcce425e9862789c280e25d550"
+verdict = "discard"
+reason = "Imports, timer and output engine setting."
+obvious = "Imports, timer and output engine setting."
+
+[[item]]
+lines = [24, 29]
+digest = "lines-inclusive:1:40abb4936c573464695e1f5c46ff36c5a203804d08a663b133beda8093cb2741"
+verdict = "discard"
+reason = "Hard-coded paths, later overwritten by command-line arguments."
+obvious = "Hard-coded paths, later overwritten by command-line arguments."
+
+[[item]]
+lines = [30, 38]
+digest = "lines-inclusive:1:67ad5d0e65a670a2c1cc6519e945cbfdd6932d8ca05bed89ae9437b995a46318"
+verdict = "discard"
+reason = "Command-line parsing; year defaults to all."
+obvious = "Command-line parsing; year defaults to all."
+
+[[item]]
+lines = [39, 52]
+digest = "lines-inclusive:1:a699285978a54add7068466231de9d416e84fd2a1a8e0924a687441c143913e1"
+verdict = "scope-in"
+reason = "Keep the MRMS file listing by year or for all, excluding QAQC files; the buffered gage bounds are a part. Drop timing."
+system = "acquisition"
+obvious = "Keep the MRMS file listing by year or for all, excluding QAQC files. Drop timing."
+parts = [{lines = [50, 51], system = "query", holds = "bounds of the gage shapefile buffered 2500 units"}]
+commented = [{lines = [49, 49], treatment = "dropped"}]
+
+[[item]]
+lines = [53, 68]
+digest = "lines-inclusive:1:6539fefb3d3af0d6da17be161ee53a1c8b39e5cc514999de424fae8c7c92c4ff"
+verdict = "discard"
+reason = "The code is identical to _old_code_to_refactor/hpc/_da2_resampling_to_same_tstep.py:140-155."
+same_as = "_old_code_to_refactor/hpc/_da2_resampling_to_same_tstep.py:140-155"
+gate = {date = "2026-12-23", quote = "q9 agreed"}
+commented = [{lines = [62, 62], treatment = "dropped"}, {lines = [66, 66], treatment = "dropped"}]
+
+[[item]]
+lines = [69, 145]
+digest = "lines-inclusive:1:003b395a4262054024c28adfd6c26fdbee5e57586cf59d81c51694f6c9903b9d"
+verdict = "scope-in"
+reason = "Keep the duplicate check, the reference coordinates and the coordinate repair; the cut, the QAQC fill and store and the rain store are parts. Drop chunking and timing."
+system = "normalization"
+obvious = "Keep the duplicate check, the reference coordinates and the coordinate repair. Drop chunking and timing."
+parts = [{lines = [98, 99], system = "acquisition", holds = "cut each dataset to the buffered gage box"}, {lines = [101, 117], system = "fitness", holds = "fill missing QAQC variables and split rain and QAQC variables"}, {lines = [120, 136], system = "product", holds = "concatenate and store the rain variables compressed"}, {lines = [138, 142], system = "fitness", holds = "concatenate and store the QAQC variables compressed"}]
+commented = [{lines = [89, 89], treatment = "dropped"}, {lines = [118, 118], treatment = "dropped"}, {lines = [126, 126], treatment = "dropped"}, {lines = [128, 128], treatment = "dropped"}]

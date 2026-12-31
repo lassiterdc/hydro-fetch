@@ -1,0 +1,81 @@
+legacy_file = "_old_code_to_refactor/hpc/_evaluate_errors.py"
+
+[[item]]
+lines = [1, 8]
+digest = "lines-inclusive:1:d9c52d19ef3ae766445f9cffbfcfd58851074b308ee57e09440b6e38f0a331e7"
+verdict = "discard"
+reason = "Imports and commented arguments."
+obvious = "Imports and commented arguments."
+commented = [{lines = [2, 3], treatment = "dropped"}]
+
+[[item]]
+lines = [9, 67]
+digest = "lines-inclusive:1:c24fbef0c0f681803204741f546407d39d17f37c82aa306e7bedac35b7f8ddb9"
+verdict = "discard"
+reason = "Run-status gathering and log scanning are left out."
+gate = {date = "2026-12-23", quote = "q7 agreed"}
+
+[[item]]
+lines = [68, 76]
+digest = "lines-inclusive:1:46edc1d571d40cfa05387e51467b8e6996a34c3de4bed518798017aa26674a80"
+verdict = "discard"
+reason = "Checks a hand-typed excluded-node list."
+obvious = "Checks a hand-typed excluded-node list."
+
+[[item]]
+lines = [77, 84]
+digest = "lines-inclusive:1:0c1d05e05c2420f82e2912802d5d4f58d1f4d3ff300ba4cc44f3eea61d9e8736"
+verdict = "discard"
+reason = "Dumps error logs to text; depends on undefined local names."
+obvious = "Dumps error logs to text; depends on undefined local names."
+
+[[item]]
+lines = [85, 92]
+digest = "lines-inclusive:1:4164139d83e7d00fc9fc012c6d9c2ea012f5bd24a04bd722fdac0f4173bfe74d"
+verdict = "discard"
+reason = "One-off check of a specific past job."
+obvious = "One-off check of a specific past job."
+
+[[item]]
+lines = [93, 100]
+digest = "lines-inclusive:1:500b915341ea70540de7c01a3f726ca28d847ff6458de55517e86deec1c06023"
+verdict = "discard"
+reason = "One-off check of a specific past job."
+obvious = "One-off check of a specific past job."
+
+[[item]]
+lines = [101, 109]
+digest = "lines-inclusive:1:2ac90411fbcf02e4ed169b814ebaea3246725049a49551129e2247f3f33024ec"
+verdict = "discard"
+reason = "One-off check of a specific past job."
+obvious = "One-off check of a specific past job."
+commented = [{lines = [106, 107], treatment = "dropped"}]
+
+[[item]]
+lines = [110, 117]
+digest = "lines-inclusive:1:1f16f60700d081136cfbfbcb02e1d08e2a066a1646d762770ca2f3fcf2a797da"
+verdict = "discard"
+reason = "One-off check of a specific past job."
+obvious = "One-off check of a specific past job."
+commented = [{lines = [115, 116], treatment = "dropped"}]
+
+[[item]]
+lines = [118, 121]
+digest = "lines-inclusive:1:c20c1d719e8fb85386032d36793b83e6e2c6f6500b500162b7333a59e53ea725"
+verdict = "discard"
+reason = "One-off check of a specific past job."
+obvious = "One-off check of a specific past job."
+
+[[item]]
+lines = [122, 125]
+digest = "lines-inclusive:1:7c2e4a3aaa2dba236d8606b4bfc2a096d65acccd205f8cede0f7553e48e23066"
+verdict = "discard"
+reason = "One-off check of a specific past job."
+obvious = "One-off check of a specific past job."
+
+[[item]]
+lines = [126, 129]
+digest = "lines-inclusive:1:12cdff24eefee0d7307715732b8469502cd1a3e107dc643df217b7e46dc192c3"
+verdict = "discard"
+reason = "One-off check of a specific past job."
+obvious = "One-off check of a specific past job."

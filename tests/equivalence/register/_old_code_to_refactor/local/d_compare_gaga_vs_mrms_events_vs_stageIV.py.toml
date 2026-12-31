@@ -1,0 +1,99 @@
+legacy_file = "_old_code_to_refactor/local/d_compare_gaga_vs_mrms_events_vs_stageIV.py"
+
+[[item]]
+lines = [1, 52]
+digest = "lines-inclusive:1:5058eb6f9c1369adecb3aa7dbaf0e2f0b73309f8207bdf253105cc49c9655144"
+verdict = "discard"
+reason = "Imports, plot settings and hand-picked events and gages."
+obvious = "Imports, plot settings and hand-picked events and gages."
+
+[[item]]
+lines = [53, 88]
+digest = "lines-inclusive:1:b3a257ab5ef684ce720229af921947d83d508958389b31fc964e46fc3db66f09"
+verdict = "scope-in"
+reason = "Joins MRMS, Stage IV and gage values, filters values 10 or above, totals events, ranks top 15. The Stage IV part is dropped."
+system = "fitness"
+gate = {date = "2026-12-23", quote = "i actually would say no"}
+commented = [{lines = [86, 86], treatment = "dropped"}]
+
+[[item]]
+lines = [89, 94]
+digest = "lines-inclusive:1:3803ee1daa98904368be853fcf7b0beab7ba33a7b0bd17db8f2d33f04dce70a3"
+verdict = "discard"
+reason = "The code is identical to _old_code_to_refactor/local/b_generate_visualizations_of_gaga_vs_mrms_events.py:37-41."
+same_as = "_old_code_to_refactor/local/b_generate_visualizations_of_gaga_vs_mrms_events.py:37-41"
+gate = {date = "2026-12-23", quote = "though these should probably be more of a 'project-specific' config"}
+
+[[item]]
+lines = [95, 150]
+digest = "lines-inclusive:1:a98bd34d7cf898817a1f6b8b781c1c6660dde8dbcaa613d5e8a3a8fdf94c1bca"
+verdict = "discard"
+reason = "Loads gridded data and shapefiles; also applies the 2012 to 2014 exclusion."
+obvious = "It only loads inputs; the exclusion it repeats has its own item."
+commented = [{lines = [124, 128], treatment = "dropped"}, {lines = [143, 143], treatment = "dropped"}, {lines = [145, 145], treatment = "dropped"}]
+
+[[item]]
+lines = [151, 168]
+digest = "lines-inclusive:1:a41c7c9d512468994996c2a8913a08cf6fdc4f511d6bdb6894a5ae100a0ac946"
+verdict = "scope-in"
+reason = "Event depth factor from step count and inferred frequency; fails if frequency is not inferred."
+system = "resampling"
+gate = {date = "2026-12-23", quote = "q10 agreed"}
+commented = [{lines = [153, 153], treatment = "dropped"}, {lines = [165, 165], treatment = "dropped"}]
+
+[[item]]
+lines = [169, 223]
+digest = "lines-inclusive:1:abb9c393741905c64019d6be9f2f3d1ea370d6a039fe86764d31a0afd412fc18"
+verdict = "discard"
+reason = "Single-product map; its only calls are commented out."
+obvious = "Single-product map; its only calls are commented out."
+commented = [{lines = [171, 171], treatment = "dropped"}, {lines = [210, 210], treatment = "dropped"}, {lines = [219, 219], treatment = "dropped"}]
+
+[[item]]
+lines = [224, 396]
+digest = "lines-inclusive:1:6a8b171b7d2f43cc9e84ebf15afd9f644d6c4765c9b41eba56a825d2698d13be"
+verdict = "discard"
+reason = "Side-by-side MRMS and Stage IV maps, repeating the event-depth math inline, plus commented-out helpers."
+gate = {date = "2026-12-23", quote = "q3 agreed"}
+commented = [{lines = [257, 257], treatment = "dropped"}, {lines = [268, 268], treatment = "dropped"}, {lines = [271, 275], treatment = "dropped"}, {lines = [282, 282], treatment = "dropped"}, {lines = [293, 293], treatment = "dropped"}, {lines = [298, 298], treatment = "dropped"}, {lines = [303, 303], treatment = "dropped"}, {lines = [306, 307], treatment = "dropped"}, {lines = [322, 322], treatment = "dropped"}, {lines = [348, 350], treatment = "dropped"}, {lines = [358, 358], treatment = "dropped"}, {lines = [361, 373], treatment = "dropped"}, {lines = [376, 389], treatment = "dropped"}, {lines = [391, 395], treatment = "dropped"}]
+
+[[item]]
+lines = [397, 404]
+digest = "lines-inclusive:1:25df8cd11af86f893e83ac0378f32271768afaf20ca84c925889adc1d146388c"
+verdict = "scope-in"
+reason = "Bootstrap confidence interval for the mean difference."
+system = "fitness"
+gate = {date = "2026-12-23", quote = "q2 agreed"}
+
+[[item]]
+lines = [405, 449]
+digest = "lines-inclusive:1:ec4f6118597345ee3bfffff3b6775dd77d327c603ab460ffc43e136f52cddc2b"
+verdict = "scope-in"
+reason = "Keep both products' differences from gage and their intervals; drop binning and drawing. The Stage IV part is dropped."
+system = "fitness"
+gate = {date = "2026-12-23", quote = "q2 agreed"}
+commented = [{lines = [437, 438], treatment = "dropped"}]
+
+[[item]]
+lines = [450, 466]
+digest = "lines-inclusive:1:91c23a56fca2b864e7fc8ae4d8a8a88c3cb653f01c421ce6424225316371511e"
+verdict = "discard"
+reason = "Histogram calls with titles and trim settings."
+obvious = "Histogram calls with titles and trim settings."
+commented = [{lines = [458, 460], treatment = "dropped"}]
+
+[[item]]
+lines = [467, 605]
+digest = "lines-inclusive:1:314d2a3e9f7de608827dba080c8786c69912adb14accb499fc2785da01817ab8"
+verdict = "discard"
+reason = "Per-event time-series plots and commented-out code."
+obvious = "Per-event time-series plots and commented-out code."
+commented = [{lines = [471, 473], treatment = "dropped"}, {lines = [477, 479], treatment = "dropped"}, {lines = [483, 489], treatment = "dropped"}, {lines = [518, 518], treatment = "dropped"}, {lines = [521, 521], treatment = "dropped"}, {lines = [527, 527], treatment = "dropped"}, {lines = [541, 541], treatment = "dropped"}, {lines = [551, 552], treatment = "dropped"}, {lines = [567, 567], treatment = "dropped"}, {lines = [570, 570], treatment = "dropped"}, {lines = [573, 573], treatment = "dropped"}, {lines = [575, 575], treatment = "dropped"}, {lines = [577, 577], treatment = "dropped"}, {lines = [579, 579], treatment = "dropped"}, {lines = [581, 581], treatment = "dropped"}, {lines = [583, 583], treatment = "dropped"}, {lines = [585, 589], treatment = "dropped"}, {lines = [591, 592], treatment = "dropped"}, {lines = [598, 598], treatment = "dropped"}, {lines = [600, 603], treatment = "dropped"}]
+
+[[item]]
+lines = [606, 644]
+digest = "lines-inclusive:1:ada5e90f872c2d0a9d573d2b472e2c419c7ebaa17cdb663b5f7d057b857fd6e6"
+verdict = "discard"
+reason = "Runs the comparison map for one hand-picked event."
+obvious = "Runs the comparison map for one hand-picked event."
+commented = [{lines = [621, 621], treatment = "dropped"}, {lines = [625, 625], treatment = "dropped"}, {lines = [627, 627], treatment = "dropped"}, {lines = [637, 637], treatment = "dropped"}, {lines = [639, 641], treatment = "dropped"}]

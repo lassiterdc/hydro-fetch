@@ -1,0 +1,11 @@
+# What changed when the old environment's vector file reader was pinned to fiona 1.8.22, and when the
+# gage bounds got a shapefile in metres.
+#
+# geopandas 0.9.0 cannot read a file with fiona 1.9 or later, so every old text that read a vector file
+# failed before its first calculation.
+
+[[row]]
+item = "_old_code_to_refactor/hpc/_i_extract_mrms_at_gages.py:39-52"
+result = "The text reads the gage file now, so the file listing runs. The bounds cases read a shapefile in metres, the only unit in which the legacy 2500 is a distance, and have new names."
+added = ["year/files", "all/files", "metres_year_bounds/bounds", "metres_all_bounds/bounds"]
+removed = ["year_bounds/*", "all_bounds/*"]

@@ -1,0 +1,65 @@
+#%% import libraries and define parameters
+# ---------------------------------------------------------------------------
+# ABSORBED FROM multidriver-swg @ 1fba582 -- see README.md in this directory.
+# Source path: _old_code_to_refactor/_a_dwnld_and_process_water-level-data.py
+# Absorption:  PARTIAL. This file has three parts and only the first two are
+#              hydro-fetch's:
+#                lines ~1-251  ACQUISITION  -> hydro-fetch (download CO-OPS water
+#                              level + tide prediction, compute surge, export)
+#                lines ~252-362 CHARACTERIZATION -> hydro-fetch (hourly vs 6-min
+#                              distributional comparison; QAQC of the product)
+#                lines ~364-end EVENT SELECTION -> multidriver-swg. The source
+#                              file annotates this section itself: "transferred
+#                              to script b2". It is retained UNMODIFIED here for
+#                              readability, NOT claimed as hydro-fetch scope.
+#              See README.md § Partial absorptions -- this is the boundary the
+#              maintainers of multidriver-swg should read first.
+# Edits from source: ONLY the import line below (`_inputs` -> `_paths`).
+#                    Everything else is byte-identical, INCLUDING the NameError
+#                    at the `wlevel_event_selection(...)` calls -- see README.md
+#                    § Defects found in the source, item 2. It is preserved
+#                    deliberately; repairing it would hide evidence the refactor
+#                    needs and would change behavior in a file nobody has run.
+# ---------------------------------------------------------------------------
+from _paths import *  # ABSORPTION EDIT: was `from _inputs import *`
+import warnings
+warnings.simplefilter(action='ignore', category=FutureWarning)
+import pandas as pd
+import json
+import os
+os.environ['USE_PYGEOS'] = '0'
+import geopandas as gp
+import noaa_coops as nc
+import numpy as np
+from datetime import date
+from tqdm import tqdm
+
+# begin_year, f_out_a_meta, f_water_level_storm_surge, f_out_a_shp, f_out_swmm_waterlevel= def_inputs_for_a()
+
+# parameters for downloading data
+b_md = "0101" # start date of each year downloaded
+e_md = "1231" # end date of each year downloaded
+record_start = "19270701" # beginning of record for station
+begin_year = int(record_start[0:4])
+sta_id = "8638610" # sewells point gage id
+
+
+
+# set up to download tide gage and tide prediction data
+tday = date.today()
+end_year = tday.year
+end_md = "{}{}".format(str(tday.month).zfill(2), str(tday.day).zfill(2))
+
+years = np.arange(begin_year, end_year+1, 1) 
+
+prods = ["water_level", 'predictions', "hourly_height", "high_low", "wind", "air_pressure", "one_minute_water_level", "datums"]
+datum = "NAVD"
+units = "english"
+time_zone = "lst" # local standard time
+sta = nc.Station(sta_id)
+
+lat, lon = sta.lat_lon
+
+# for downloading the day prior to the first desired day in case timezone conversion cuts time off
+dwnlded_time_cushion = False
+

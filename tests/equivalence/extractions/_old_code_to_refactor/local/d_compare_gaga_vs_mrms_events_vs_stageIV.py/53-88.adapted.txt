@@ -1,0 +1,35 @@
+#%% analyze event totals
+# loading and preprocessing data
+df_gage_and_mrms = pd.read_csv(f_csv_mrms_and_gage_events, parse_dates=["time"], index_col=0)
+df_gage_and_stageiv = pd.read_csv(f_csv_stageiv_and_gage_events, parse_dates=["time"], index_col=0)
+
+# rename precip columns
+df_gage_and_mrms.rename(columns = dict(precip_in = "mrms_precip_in"), inplace=True)
+df_gage_and_stageiv.rename(columns = dict(precip_in = "stageiv_precip_in"), inplace=True)
+# join gage and mrms data into single dataframe
+df_mrms_stageiv_gage = pd.merge(df_gage_and_stageiv, df_gage_and_mrms, on = ["time", "gage_id", "event_id", "gage_precip_in"], how = "inner")
+
+# processing event data
+# in order of largest to smallest events
+event_max_time = df_mrms_stageiv_gage.loc[:,["event_id", "time"]].groupby(["event_id"]).max()
+event_min_time = df_mrms_stageiv_gage.loc[:,["event_id", "time"]].groupby(["event_id"]).min()
+event_duration = event_max_time - event_min_time
+
+# removing invalid readings from df_mrms_stageiv_gage
+event_timeseries = df_mrms_stageiv_gage.set_index(["event_id", "gage_id", "time"])
+m = event_timeseries < 10
+event_timeseries = event_timeseries.where(m, np.nan)
+
+# event totals
+# a min_count of 4 means there has to be at least an hour's worth of non-NA values
+event_totals = event_timeseries.groupby(["event_id", "gage_id"]).sum(min_count=4)
+
+event_timeseries_no_na_no_zeros = event_timeseries[(event_timeseries.mrms_precip_in>0) | (event_timeseries.gage_precip_in>0)]
+event_timeseries_no_na_no_zeros = event_timeseries_no_na_no_zeros.dropna()
+
+event_totals_no_na = event_totals.dropna()
+
+top_mrms = event_totals.groupby("event_id").mean().nlargest(n_largest, "mrms_precip_in")
+event_ids = top_mrms.index.values
+# event_mrms_ranks = np.arange(1, n_largest+1)
+gage_ids = np.unique(event_totals.index.get_level_values(1).values)

@@ -1,0 +1,17 @@
+--- stored
++++ adapted
+@@ -6,8 +6,12 @@
+     freq = tseries.inferred_freq
+     period = 1
+     try:
+-        period=int(freq.split("T")[0])
+-        freq="T"
++        if freq.endswith("T"):
++            period=int(freq.split("T")[0])
++            freq="T"
++        elif freq.endswith("min"):
++            period=int(freq.split("min")[0])
++            freq="min"
+     except:
+         pass
+     if freq is not None:

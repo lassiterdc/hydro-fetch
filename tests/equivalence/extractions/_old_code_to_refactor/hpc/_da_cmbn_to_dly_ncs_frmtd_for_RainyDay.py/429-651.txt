@@ -1,0 +1,223 @@
+def process_for_rainyday(ds_comb, v_lats_most_recent, v_lons_most_recent, lst_problems):
+    ds_comb = ds_comb.sortby(["time", "latitude", "longitude"])
+    # check timestep regularity:
+    ## infer timestep
+    v_time = np.sort(ds_comb.time.values)
+    v_time_diff = np.diff(v_time) / np.timedelta64(1, 'm')
+    try:
+        s_tstep = stats.mode(v_time_diff, axis=0, keepdims=True) # time step scalar
+    except:
+        s_tstep = stats.mode(v_time_diff, axis=0) 
+    s_tstep = pd.Timedelta(int(s_tstep[0]), 'm')
+    s_tstep_previous = s_tstep
+    # check that timestep is standard 2 minutes or 5 minutes; if not, assign it one
+    ds_comb.warnings["standard_timestep"] = "True"
+    if not (s_tstep == pd.Timedelta(2, 'm') or s_tstep == pd.Timedelta(5, 'm')):
+        v_time = pd.DatetimeIndex(np.sort(ds_comb.time.values))
+        if sum(v_time.minute.values % 2) == 0: # if all the minutes are divisible by 2
+            s_tstep = pd.Timedelta(2, 'm')
+        elif sum(v_time.minute.values % 5) == 0: # if all the minutes are divisible by 5
+            s_tstep = pd.Timedelta(5, 'm')
+        else:
+            ds_comb.warnings["standard_timestep"] = "False"
+    #
+    ds_comb.attrs['time_step_min']  = str(s_tstep)
+    ds_comb.attrs['time_step_original_min']  = str(s_tstep_previous)
+    #
+    # check whether the entire 24-hour period is accounted for
+    v_time_diff = np.append(v_time_diff, s_tstep_previous / np.timedelta64(1, 'm'))
+    df_counts = pd.DataFrame(np.unique(v_time_diff, return_counts=True)).T
+    df_counts.columns=["timestep_min", "count"]
+    # df_counts.astype(int)
+    #
+    s_hours_accounted_for = df_counts.product(axis="columns").sum()/60
+    #
+    if len(df_counts)>1:
+        ds_comb.warnings["data_complete_ie_no_missing_timesteps"] = "False"
+    if s_hours_accounted_for != 24:
+        ds_comb.warnings["data_complete_ie_no_missing_timesteps"] = "False"
+    #
+    # ensure a proceeding interval
+    if ds_comb.attrs['time_units'] != "proceeding":
+        if ds_comb.attrs['time_units']  == "preceding":
+            ds_comb['time'] = ds_comb['time'] - s_tstep
+            ds_comb.attrs['time_units']  = "proceeding"
+        else:
+            lst_problems.append("Time units are unrecognized so conversion to a preceding could not be completed.")
+            # sys.exit("Time units are unrecognized so conversion to a preceding could not be completed.")
+    #
+    # # reindex dataset so that all 24 hours are accounted for
+    if ds_comb.warnings["data_complete_ie_no_missing_timesteps"] == "False":
+        v_time = pd.DatetimeIndex(np.sort(ds_comb.time.values))
+        s_date = (pd.to_datetime(min(v_time))).date()
+        try:
+            v_time_complete_24h = pd.date_range(start=s_date, end=s_date + pd.Timedelta(1, "day"),\
+                                                freq=s_tstep, inclusive='left')
+        except:
+            v_time_complete_24h = pd.date_range(start=s_date, end=s_date + pd.Timedelta(1, "day"),\
+                                        freq=s_tstep, closed='left')
+        missing_tsteps = []
+        for d in v_time_complete_24h:
+            if d not in v_time:
+                missing_tsteps.append(str(d))
+        #
+        ds_comb = ds_comb.reindex(indexers={"time":v_time_complete_24h})
+        ds_comb = ds_comb.unify_chunks()
+        #
+        ds_comb.attrs["missing_timesteps_filled_with_NA_values"] = missing_tsteps
+        #
+    # ensure consistent coordinates and dimensions
+    ## rainrate
+    if ds_comb.attrs['rainrate_units'] != "mm_per_hour":
+        if ds_comb.attrs['rainrate_units']  == "mm":
+            ds_comb['rainrate'] = ds_comb['rainrate'] * (np.timedelta64(1, "h") / s_tstep) # convert rainrate from mm per timestep to mm per hour by multiplying rainrate by timesteps per hour
+            ds_comb.attrs['rainrate_units']  = "mm_per_hour"
+        else:
+            lst_problems.append("units of measure are unrecognized so conversion to mm per hour could not be completed.")
+            # sys.exit("units of measure are unrecognized so conversion to mm per hour could not be completed.")
+    ## longitude
+    if ds_comb.attrs['longitude_units'] != "degrees_east":
+        if ds_comb.attrs['longitude_units']  == "degrees_west":
+            ds_comb['longitude'] = 360 +  ds_comb['longitude']
+            ds_comb.attrs['longitude_units']  = "degrees_east"
+        else:
+            lst_problems.append("Longitude units are unrecognized so conversion to degrees east could not be completed.")
+            # sys.exit("Longitude units are unrecognized so conversion to degrees east could not be completed.")
+    #
+    if (np.min(ds_comb['longitude'].values) < 0) or (np.max(ds_comb['longitude'].values) > 360):
+        lst_problems.append("Longitude values are messed up. This indicates inconsistency in the grid between the netcdfs from quantized pngs or the grib files.")
+        # sys.exit("Longitude values are messed up. This indicates inconsistency in the grid between the netcdfs from quantized pngs or the grib files.")
+    #
+    ## ensure gridcells represent the center
+    ds_comb.attrs['center_of_northwest_cell_longitude_deg_east'] = s_nw_corner_lon
+    ds_comb.attrs['center_of_northwest_cell_latitude_deg_north'] = s_nw_corner_lat
+    ds_comb.attrs['center_of_southeast_cell_longitude_deg_east'] = s_se_corner_lon
+    ds_comb.attrs['center_of_southeast_cell_latitude_deg_north'] = s_se_corner_lat
+    ds_comb.attrs['gricell_center_source'] = "Personal communications with Dr. Jian Zhang, lead on the 2001-2011 MRMS reanalysis dataset (https://doi.org/10.25638/EDC.PRECIP.0001)" 
+    #
+    if ds_comb.attrs['gridcell_feature_represented_by_coordinate'] != "center":
+        if ds_comb.attrs['gridcell_feature_represented_by_coordinate'] == "lower_left":
+            # extract current latitude and longitude values
+            v_lats = ds_comb.latitude.values
+            v_lons = ds_comb.longitude.values
+            # shift coordinates east 1/2 gridcell
+            v_lats_diff = abs(np.diff(v_lats))
+            v_lats_diff = np.append(v_lats_diff, v_lats_diff[-1])
+            v_lats_correction = v_lats_diff/2
+            v_lats = v_lats + v_lats_correction
+            #
+            # shift coordinates north 1/2 gridcell
+            v_lon_diff = abs(np.diff(v_lons))
+            v_lon_diff = np.append(v_lon_diff, v_lon_diff[-1])
+            v_lon_correction = v_lon_diff/2
+            v_lons = v_lons + v_lon_correction
+            #
+            # update the latitude and longitude coordinates
+            ds_comb["latitude"] = v_lats 
+            ds_comb["longitude"] = v_lons
+            #
+            ds_comb.attrs['gridcell_feature_represented_by_coordinate'] = "center"
+        else:
+            lst_problems.append("The gricell feature represented by the coordinates is neither 'center' nor 'lower_left'")
+    #
+    ### if the coordinates are classified as representing the center but the sum of the differences is not 0:
+    s_ds_minus_center_nw_corner_lat, s_ds_minus_center_nw_corner_lon, s_ds_minus_center_se_corner_lat, s_ds_minus_center_se_corner_lon = \
+        check_for_center(ds_comb, s_nw_corner_lat, s_nw_corner_lon,s_se_corner_lat, s_se_corner_lon)
+    #
+    if (abs(s_ds_minus_center_nw_corner_lat) + abs(s_ds_minus_center_nw_corner_lon) + \
+            abs(s_ds_minus_center_se_corner_lat) + abs(s_ds_minus_center_se_corner_lon)) != 0:
+        # if these sum to anything other than 0
+        s_problem = """The gridcell feature represented by coordinates is set to 'center' 
+        but there is a discrepancy between either the northwestern-most or southeastern-most coordinates.
+        Northwest lat and lon differences: ({}, {})
+        Southeast lat and lon differences: ({}, {})
+        """.format(s_ds_minus_center_nw_corner_lat, s_ds_minus_center_nw_corner_lon, 
+            s_ds_minus_center_se_corner_lat, s_ds_minus_center_se_corner_lon)
+        lst_problems.append(s_problem)
+    #
+    ## Check to see if the lats and lons conform to the most recent grid and 
+    ## assign it the most recent grid if not
+    v_lats = ds_comb.latitude.values
+    v_lons = ds_comb.longitude.values
+    chk_lats = np.sum(np.not_equal(v_lats, v_lats_most_recent.values))
+    chk_lons = np.sum(np.not_equal(v_lons, v_lons_most_recent.values))
+    # chk_lats = sum(v_lats != v_lats_most_recent.values)
+    # chk_lons = sum(v_lons != v_lons_most_recent.values)
+    s_mean_lat_dif = np.mean(v_lats_most_recent.values - v_lats)
+    s_mean_lon_dif = np.mean(v_lons_most_recent.values - v_lons)
+    ds_comb.attrs["coordinates_adjusted_to_conform_to_modern_grid"] = "False"
+    if chk_lats>0 or chk_lons>0:
+        ds_comb.attrs["coordinates_adjusted_to_conform_to_modern_grid"] = "True"
+        ds_comb.attrs["previous_latitude_values_on_grid_centers"] = v_lats.tolist()
+        ds_comb.attrs["previous_longitude_values_on_grid_centers"] = v_lons.tolist()
+        ds_comb.attrs["mean_latitude_shift_in_translation_to_modern_grid (most recent minus previous, so positive means the most recent grid was more north)"] = float(s_mean_lat_dif)
+        ds_comb.attrs["mean_longitude_shift_in_translation_to_modern_grid (most recent minus previous, so positive means the most recent grid was more east)"] = float(s_mean_lon_dif)
+        ds_comb["latitude"] = v_lats_most_recent
+        ds_comb["longitude"] = v_lons_most_recent
+    #
+    ## Convert to upper left coordinates
+    ### extract current latitude and longitude values
+    v_lats = ds_comb.latitude.values
+    v_lons = ds_comb.longitude.values
+    ### shift coordinates north 1/2 gridcell
+    v_lats_diff = abs(np.diff(v_lats))
+    v_lats_diff = np.append(v_lats_diff, v_lats_diff[-1])
+    v_lats_correction = v_lats_diff/2
+    v_lats = v_lats + v_lats_correction
+    #
+    ### shift coordinates west 1/2 gridcell
+    v_lon_diff = abs(np.diff(v_lons))
+    v_lon_diff = np.append(v_lon_diff, v_lon_diff[-1])
+    v_lon_correction = v_lon_diff/2
+    v_lons = v_lons - v_lon_correction
+    #
+    ### update the latitude and longitude coordinates
+    ds_comb["latitude"] = v_lats 
+    ds_comb["longitude"] = v_lons
+    #
+    ds_comb.attrs['gridcell_feature_represented_by_coordinate'] = "upper_left"
+    ds_comb.attrs['grid_spacing'] = np.mean(v_lon_diff).round(3)
+    #
+    ## convert any negative values to nan
+    ds_comb = ds_comb.where(ds_comb["rainrate"]>=0) # converts "falses" to nan, where false means less than 0
+    #
+    ## convert any values above 9000 to nan
+    ds_comb = ds_comb.where(ds_comb["rainrate"]<9000) # converts "falses" to nan, where false means greater than 9000
+    #
+    ## Append attributes created in this script
+    ds_comb.attrs["problems"] = "none detected" if len(lst_problems)==0 else str(lst_problems)
+    ds_comb.attrs["data_source"] = str(ds_comb.attrs["data_source"])
+    # create an attribute for each warning
+    for key in ds_comb.attrs["warnings"]:
+        ds_comb.attrs[key] = ds_comb.attrs["warnings"][key]
+    del ds_comb.attrs["warnings"]
+    # ds_comb.attrs["warnings"] = str(ds_comb.attrs["warnings"])
+    #
+    ## update attributes
+    ds_comb.latitude.attrs["units"] = "degrees_north"
+    ds_comb.longitude.attrs["units"] = "degrees_east"
+    #
+    ### clear out rainrate attributes
+    current_attributes = ds_comb.rainrate.attrs.copy()
+    for at in current_attributes:
+        try:
+            del ds_comb.rainrate.attrs[at]
+        except:
+            continue
+    #
+    ds_comb.rainrate.attrs["long_name"] = "Precipitation Rate"
+    ds_comb.rainrate.attrs["short_name"] = "PrecipRate"
+    ds_comb.rainrate.attrs["units"] = "mm/hr"
+    ds_comb.rainrate.attrs["description"] = "Radar Precipitation Rate"
+    ds_comb.rainrate.attrs["missing_value"] = np.nan
+    ds_comb.rainrate.attrs["_FillValue"] = np.nan
+    ds_comb.rainrate.attrs["Grib2_Parameter_Name"] = "PrecipRate"
+    ds_comb.rainrate.attrs["Originating_or_generating_Center"] = "US NOAA Office of Oceanic and Atmospheric Research"
+    #
+    # make sure there are no boolean attributes
+    for at in ds_comb.attrs:
+        if ds_comb.attrs[at] == True:
+            ds_comb.attrs[at] = "True"
+        if ds_comb.attrs[at] == False:
+            ds_comb.attrs[at] = "False"
+    return ds_comb

@@ -1,0 +1,8 @@
+legacy_file = "_old_code_to_refactor/hpc/da3c_deleting_questionable_data.sh"
+
+[[item]]
+lines = [1, 28]
+digest = "lines-inclusive:1:2bdf2dc2ffc7615eb1890d83eb27b25ea0727fcedd8f4e6325ba4ff88ce19951"
+verdict = "discard"
+reason = "Slurm wrapper; the deletion rules are in the Python file."
+gate = {date = "2026-12-23", quote = "q7 agreed"}

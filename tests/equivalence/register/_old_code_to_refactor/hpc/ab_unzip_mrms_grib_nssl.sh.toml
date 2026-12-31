@@ -1,0 +1,9 @@
+legacy_file = "_old_code_to_refactor/hpc/ab_unzip_mrms_grib_nssl.sh"
+
+[[item]]
+lines = [1, 52]
+digest = "lines-inclusive:1:5b5fa72aadbca760506ff822967c2bd004746483927f9ba5f5b46e691c4f187a"
+verdict = "scope-in"
+reason = "Keep decompression of the reanalysis .grib2.gz files that the daily combine reads; drop Slurm and the day-of-year loop."
+obvious = "Keep decompression of the reanalysis .grib2.gz files that the daily combine reads; drop Slurm and the day-of-year loop."
+system = "acquisition"

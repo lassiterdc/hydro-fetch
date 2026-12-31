@@ -1,0 +1,9 @@
+legacy_file = "_old_code_to_refactor/hpc/c_download_mrms_mesonet.sh"
+
+[[item]]
+lines = [1, 102]
+digest = "lines-inclusive:1:e55082e6362f10d37e5e1d78ed54616d191f4480e662293f3b3dcd2a9cf016dc"
+verdict = "scope-in"
+reason = "Keep archive URL, file listing, skip-existing and unzip. Drop Slurm and fixed start date."
+system = "acquisition"
+obvious = "Keep archive URL, file listing, skip-existing and unzip. Drop Slurm and fixed start date."

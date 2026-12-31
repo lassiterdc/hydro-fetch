@@ -1,0 +1,18 @@
+{
+  "archive": "npz-bytes:1:90669661b4857a841a4e5c94d57531bed39e121c7a9ac8db2cf9e495141b895f",
+  "digests": {
+    "case": "a116915736f6508799602b60985d3ecb8ee884b09de9c418ad2e2d579f5586a0",
+    "environment": "0c47cdf65c7a3bd82a9fcc23a1252ffee68b4fec7ea7019492a4a0fca4727d89",
+    "picker": "1308a04abf62a00cbdcea5ff9cbf6b847cada672b1962b0988bf9e8026f1fdf8",
+    "prepare": "c026f6435d24e4aaaa3f31ba8644bf02affb91038de96f767315b9b821de49d4",
+    "texts": "16fd84a93a79d759e0c5d134fe0bcd02d9ce89fc7d0b6cb5aa3c2a651bb1e4ab"
+  },
+  "error": null,
+  "identity": {
+    "lock_digest": "ddef23cbadcc164718878a789d495fdee3496b26f9cbc4d04eba212c792bb180",
+    "machine": "x86_64",
+    "python_version": "3.11.15",
+    "settings_digest": "2b9345ad40ccaef01f6757efd93c2776f27677f1ec3dfcc8d6bbd5455438be33"
+  },
+  "source": "_old_code_to_refactor/hpc/_da_cmbn_to_dly_ncs_frmtd_for_RainyDay.py:652-691"
+}

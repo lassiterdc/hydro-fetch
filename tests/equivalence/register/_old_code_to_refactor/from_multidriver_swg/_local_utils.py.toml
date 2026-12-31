@@ -1,0 +1,16 @@
+legacy_file = "_old_code_to_refactor/from_multidriver_swg/_local_utils.py"
+
+[[item]]
+lines = [1, 19]
+digest = "lines-inclusive:1:2183b2f38f5eac59bd763332c1d6aaa348cb7e9eb1e105d2b2c2abb975347e52"
+verdict = "discard"
+reason = "Docstring about vendoring."
+obvious = "Docstring about vendoring."
+
+[[item]]
+lines = [20, 25]
+digest = "lines-inclusive:1:8c46eb88199bc115708e8119092216c3f8f416ae737ef1e698b52176d51dbd27"
+verdict = "scope-in"
+reason = "Zarr encoding per variable: Blosc zstd, level 5, byte shuffle."
+system = "product"
+obvious = "The encoding is applied to every stored output."

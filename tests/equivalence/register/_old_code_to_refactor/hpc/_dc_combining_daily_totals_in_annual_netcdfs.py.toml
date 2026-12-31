@@ -1,0 +1,55 @@
+legacy_file = "_old_code_to_refactor/hpc/_dc_combining_daily_totals_in_annual_netcdfs.py"
+
+[[item]]
+lines = [1, 3]
+digest = "lines-inclusive:1:8429062320a58208eecf284ffe74e65a814d638bc5cb9017194bb924a1290be4"
+verdict = "discard"
+reason = "Docstring copied from the resampling script."
+obvious = "Docstring copied from the resampling script."
+
+[[item]]
+lines = [4, 22]
+digest = "lines-inclusive:1:f6544c747eefa56a504d3b94fca638ebc32ef58b6d5ed67c238e81ef453e136c"
+verdict = "discard"
+reason = "Imports and settings."
+obvious = "Imports and settings."
+
+[[item]]
+lines = [23, 35]
+digest = "lines-inclusive:1:7753ab26fdc449973bf6b7ddb2a18ed5ebeb06cfa3c635ab46524c506c018aab"
+verdict = "scope-in"
+reason = "Intended to pick a year's files without QAQC ones; broken as written."
+system = "product"
+gate = {date = "2026-12-23", quote = "q5 agreed, at least as a functionality"}
+
+[[item]]
+lines = [36, 54]
+digest = "lines-inclusive:1:10b334d171d5c90d4246799e2348e8d57255eaacf369931f3f097256caf5aea2"
+verdict = "scope-in"
+reason = "Concatenates daily files along time."
+system = "product"
+gate = {date = "2026-12-23", quote = "q5 agreed, at least as a functionality"}
+commented = [{lines = [43, 45], treatment = "dropped"}, {lines = [47, 47], treatment = "dropped"}, {lines = [54, 54], treatment = "dropped"}]
+
+[[item]]
+lines = [55, 66]
+digest = "lines-inclusive:1:56e689430f99f0cacd6f41f780a1c27d9f16c4ac6d4070086ee4fb4bb4732da2"
+verdict = "scope-in"
+reason = "Writes the annual NetCDF through a temporary Zarr."
+system = "product"
+gate = {date = "2026-12-23", quote = "q5 agreed, at least as a functionality"}
+commented = [{lines = [61, 61], treatment = "dropped"}, {lines = [66, 66], treatment = "dropped"}]
+
+[[item]]
+lines = [67, 72]
+digest = "lines-inclusive:1:70685a3bf9604c2c9c1194965b28308a0c86c684a7303874dee75167529e6cb0"
+verdict = "discard"
+reason = "Daily file removal, switched off."
+obvious = "Daily file removal, switched off."
+
+[[item]]
+lines = [73, 74]
+digest = "lines-inclusive:1:b206d8dd361a3fdfc5a460eae5c47e493c9e1f60f10ef392fa245bb6d5f7944f"
+verdict = "discard"
+reason = "Runtime message."
+obvious = "Runtime message."

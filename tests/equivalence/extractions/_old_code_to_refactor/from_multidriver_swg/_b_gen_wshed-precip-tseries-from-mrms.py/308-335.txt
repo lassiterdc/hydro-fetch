@@ -1,0 +1,28 @@
+#%% creating .dat files for swmmm
+"""
+From SWMM Manual Version 5.1:
+"a standard user-prepared format where each line of the file contains
+the station ID, year, month, day, hour, minute, and non-zero precipitation
+reading, all separated by one or more spaces."
+Also
+"""
+
+gage_ids = df_mrms_tseries.columns
+df_rain_tseries = df_mrms_tseries.reset_index()
+df_rain_tseries['date'] = df_rain_tseries.time.dt.strftime('%m/%d/%Y')
+df_rain_tseries['time'] = df_rain_tseries.time.dt.time
+
+# station ID has a ';' which is the comment symbol in SWMM
+df_long = pd.melt(df_rain_tseries, id_vars = ["date", "time"], var_name="station_id", value_name="precip")
+
+# df_long["year"] = df_long.time.dt.year
+# df_long["month"] = df_long.time.dt.month
+# df_long["day"] = df_long.time.dt.day
+# df_long["hour"] = df_long.time.dt.hour
+# df_long["minute"] = df_long.time.dt.minute
+# df_long["time"] = df_long.time.dt.time
+df_long["precip_in"] = df_long.precip / mm_per_inch
+df_long = df_long[["station_id", "date", "time", "precip_in"]]
+
+# remove non-zero values (swmm assumes zeros if there is no data at a timestep)
+df_long = df_long[df_long['precip_in'] > 0]

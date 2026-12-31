@@ -1,0 +1,4 @@
+def convert_mm_per_hr_to_mm_per_day(ds):
+    hrs_in_day = 24
+    ds["rainrate"] = ds.rainrate * hrs_in_day # mm/hr * hrs
+    return ds

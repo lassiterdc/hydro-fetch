@@ -1,0 +1,18 @@
+{
+  "archive": "npz-bytes:1:6635f39449bfbe54a9ebd6b17a899fa180f7b240e2bc08d55ca0c8b58b404364",
+  "digests": {
+    "case": "ebbeee49970511da1689e4c0a4dfdccf630ef0c456351bff335ecb311cb375a1",
+    "environment": "ab32dcc7c48e2c6c44bec09266ba45dee6e8cbe16f7c3ec3e5a1524f94fec860",
+    "picker": "3882f72c30322772ac8ba525f30d5f4cc19e52ad95958c876d08de0ae74a0cac",
+    "prepare": "93e8d5a974ec39de9ecd8488f583251f27097dc6084b2d77e11f5b06b4739b35",
+    "texts": "f9572af9d56e5cdaaeb7ac8c11eb311cac430648650a84d2e7e542d9400b3eaa"
+  },
+  "error": null,
+  "identity": {
+    "lock_digest": "18c3c74db0543c8a64ca93a251d4f9cfd632eb6d6c9c47867324b7b654b73f50",
+    "machine": "x86_64",
+    "python_version": "3.13.5",
+    "settings_digest": "2b9345ad40ccaef01f6757efd93c2776f27677f1ec3dfcc8d6bbd5455438be33"
+  },
+  "source": "_old_code_to_refactor/hpc/_da3_qaqc_resampling.py:224-289"
+}

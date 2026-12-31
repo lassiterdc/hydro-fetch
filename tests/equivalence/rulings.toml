@@ -1,0 +1,153 @@
+# The rulings file: which old results the tests accept, for one item, output and named cases.
+#
+# Each entry is a [[ruling]] table with these fields:
+#   kind      one of "defect", "tolerance", "renewal", "unverified"
+#   item      the legacy item key, "<path>:<first>-<last>"
+#   output    one named output of that item
+#   cases     one or more case names of that item
+#   decision  "kept" or "corrected" for a defect; the ruling's decision otherwise
+#   date      the day of the ruling, as a TOML date (YYYY-MM-DD)
+#   words     the words the ruling was given in
+#
+# A defect with decision "kept" requires the new value to equal the old one, so a difference is
+# OLD-WRONG-PRESERVED. A defect with decision "corrected" accepts a difference from the old code
+# only when the test's own hand-worked check says the new value is right.
+# An entry naming an item, output or case that does not exist is refused.
+#
+# Entries are added with the test whose item, output and cases they name, and the file retires
+# with the corpus.
+
+[[ruling]]
+kind = "defect"
+item = "_old_code_to_refactor/hpc/_db_resampling_to_hourly_and_daily_timesteps.py:30-124"
+output = "daily_total"
+cases = ["gaps"]
+decision = "kept"
+date = 2026-12-27
+words = "agreed on all"
+
+[[ruling]]
+kind = "defect"
+item = "_old_code_to_refactor/hpc/_ha_generate_annual_statistics_netcdfs.py:50-81"
+output = "yearly_total"
+cases = ["gaps"]
+decision = "kept"
+date = 2026-12-27
+words = "agreed on all"
+
+[[ruling]]
+kind = "defect"
+item = "_old_code_to_refactor/local/a1_created_daily_and_monthly_local_mrms_netcdfs.py:46-50"
+output = "monthly_total"
+cases = ["gaps"]
+decision = "kept"
+date = 2026-12-27
+words = "agreed on all"
+
+[[ruling]]
+kind = "defect"
+item = "_old_code_to_refactor/local/a1_created_daily_and_monthly_local_mrms_netcdfs.py:51-54"
+output = "daily_total"
+cases = ["gaps"]
+decision = "kept"
+date = 2026-12-27
+words = "agreed on all"
+
+[[ruling]]
+kind = "defect"
+item = "_old_code_to_refactor/local/a1_created_daily_and_monthly_local_mrms_netcdfs.py:55-86"
+output = "monthly_total"
+cases = ["gaps"]
+decision = "kept"
+date = 2026-12-27
+words = "agreed on all"
+
+[[ruling]]
+kind = "defect"
+item = "_old_code_to_refactor/local/a1_created_daily_and_monthly_local_mrms_netcdfs.py:55-86"
+output = "daily_total"
+cases = ["gaps"]
+decision = "kept"
+date = 2026-12-27
+words = "agreed on all"
+
+[[ruling]]
+kind = "defect"
+item = "_old_code_to_refactor/from_multidriver_swg/_a_dwnld_and_process_water-level-data.py:207-273"
+output = "gage_point_coordinates"
+cases = ["default_export", "duplicates_export"]
+decision = "corrected"
+date = 2026-12-27
+words = "agreed on all"
+
+[[ruling]]
+kind = "defect"
+item = "_old_code_to_refactor/from_multidriver_swg/_b_gen_wshed-precip-tseries-from-mrms.py:336-346"
+output = "written_rainfall_files"
+cases = ["with_mean_and_flag"]
+decision = "corrected"
+date = 2026-12-27
+words = "agreed on all"
+
+[[ruling]]
+kind = "defect"
+item = "_old_code_to_refactor/hpc/_dc_combining_daily_totals_in_annual_netcdfs.py:23-35"
+output = "file_list"
+cases = ["qaqc_present"]
+decision = "corrected"
+date = 2026-12-27
+words = "agreed on all"
+
+[[ruling]]
+kind = "defect"
+item = "_old_code_to_refactor/hpc/_da2_resampling_to_same_tstep.py:208-214"
+output = "bounds"
+cases = ["two_shapes"]
+decision = "corrected"
+date = 2026-12-29
+words = "agreed on all"
+
+[[ruling]]
+kind = "defect"
+item = "_old_code_to_refactor/hpc/_da2_resampling_to_same_tstep.py:208-214"
+output = "clipped"
+cases = ["two_shapes"]
+decision = "corrected"
+date = 2026-12-29
+words = "agreed on all"
+
+[[ruling]]
+kind = "defect"
+item = "_old_code_to_refactor/hpc/_da2_resampling_to_same_tstep.py:208-214"
+output = "bounds"
+cases = ["east_longitudes"]
+decision = "corrected"
+date = 2026-12-29
+words = "agreed on all"
+
+[[ruling]]
+kind = "defect"
+item = "_old_code_to_refactor/hpc/_da2_resampling_to_same_tstep.py:208-214"
+output = "clipped"
+cases = ["east_longitudes"]
+decision = "corrected"
+date = 2026-12-29
+words = "agreed on all"
+
+[[ruling]]
+kind = "renewal"
+item = "_old_code_to_refactor/hpc/_da3b_qaqc_preprocessing.py:38-70"
+output = "shuffle"
+cases = ["plain", "through_zarr"]
+decision = "new files are written with shuffle, which the old script did not use; the rain values are the same"
+date = 2026-12-31
+words = "agreed on all"
+
+[[ruling]]
+kind = "defect"
+item = "_old_code_to_refactor/hpc/_i_extract_mrms_at_gages.py:39-52"
+output = "bounds"
+cases = ["metres_year_bounds", "metres_all_bounds"]
+decision = "corrected"
+date = 2026-12-31
+words = "agreed on all"

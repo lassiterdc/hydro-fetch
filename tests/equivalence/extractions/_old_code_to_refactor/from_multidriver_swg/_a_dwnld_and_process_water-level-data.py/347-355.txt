@@ -1,0 +1,9 @@
+def succeeded_stat_test(result):
+    if result == "reject":
+        return False
+    if result == "fail_to_reject":
+        return True
+
+# compare_stats(df_comb.surge_ft, df_comb_hrly.surge_ft_hrly, txt_about_data = "Comparing 6-minute surge data to hourly surge data")
+# compare_stats(df_comb.surge_ft.resample("1D").max().dropna(), df_comb_hrly.surge_ft_hrly.resample("1D").max().dropna(), txt_about_data = "Comparing daily maxes of the 6-minute surge data to hourly surge data")
+

@@ -1,0 +1,83 @@
+#%% try plotting all the events
+# in order of largest to smallest events
+event_max_time = df_gage_and_mrms.loc[:,["event_id", "time"]].groupby(["event_id"]).max()
+event_min_time = df_gage_and_mrms.loc[:,["event_id", "time"]].groupby(["event_id"]).min()
+event_duration = event_max_time - event_min_time
+
+# removing invalid readings from df_gage_and_mrms
+event_timeseries = df_gage_and_mrms.set_index(["event_id", "gage_id", "time"])
+m = event_timeseries < 10
+event_timeseries = event_timeseries.where(m, np.nan)
+
+# event totals
+# a min_count of 4 means there has to be at least an hour's worth of non-NA values
+event_totals = event_timeseries.groupby(["event_id", "gage_id"]).sum(min_count=4)
+
+# plot difs at each timestep
+event_timeseries_no_na = event_timeseries.dropna()
+title = "MRMS minus Gage Depth at Each Timestep \n Where Neither are NA"
+fname = "b_mrms_minus_gage_time_series_histogram.png"
+plot_histogram_of_mrms_vs_gage_data(event_timeseries_no_na, title, fname)
+
+# plot difs at each timestep with where at least one is non-zero
+event_timeseries_no_na_no_zeros = event_timeseries[(event_timeseries.mrms_precip_in>0) | (event_timeseries.gage_precip_in>0)]
+event_timeseries_no_na_no_zeros = event_timeseries_no_na_no_zeros.dropna()
+title = "MRMS minus Gage Depth at Each Timestep \n Where Neither are NA and At Least One Is Non-zero"
+fname = "b_mrms_minus_gage_no_zeros_time_series_histogram.png"
+plot_histogram_of_mrms_vs_gage_data(event_timeseries_no_na_no_zeros, title, fname)
+
+# plot differences of event totals
+event_totals_no_na = event_totals.dropna()
+title = "MRMS minus Gage Event Totals \n Where Neither are NA"
+fname = "b_mrms_minus_gage_event_totals_histogram.png"
+plot_histogram_of_mrms_vs_gage_data(event_totals_no_na, title, fname, txt_x = 0.5, txt_y = 0.8)
+
+
+# plot the time series for the top 30 mrms data events
+# for i in np.arange(10, 30):
+#     n_largest = i
+#     top_mrms = event_totals.groupby("event_id").mean().nlargest(n_largest, "mrms_precip_in")
+#     top_gage = event_totals.groupby("event_id").mean().nlargest(n_largest, "gage_precip_in")
+#     event_ids = np.unique(np.concatenate((top_gage.index.values, top_mrms.index.values)))
+#     if len(event_ids) >= 30:
+#         break
+n_largest = 30
+top_mrms = event_totals.groupby("event_id").mean().nlargest(n_largest, "mrms_precip_in")
+event_ids = top_mrms.index.values
+# event_mrms_ranks = np.arange(1, n_largest+1)
+gage_ids = np.unique(event_totals.index.get_level_values(1).values)
+
+ # don't want plots showing up on console
+ #%% plotting individual events
+ # empty and create folders for each gage
+for g_id in gage_ids:
+    try:
+        shutil.rmtree(fldr_out_plots+g_id)
+    except:
+        pass
+    try:
+        os.mkdir(fldr_out_plots+g_id)
+    except:
+        continue
+for g_id, e_id  in itertools.product(gage_ids, event_ids):
+    event_index = int(np.where(event_ids==e_id)[0])+1
+    # print("{}, {}".format(g_id, e_id))
+    fig, ax = plt.subplots(dpi=150)
+    tseries = df_gage_and_mrms[df_gage_and_mrms["event_id"]==e_id].time
+    str_start_datetime = ":".join(str(min(tseries)).split(":")[0:2])
+    str_end_datetime = ":".join(str(max(tseries)).split(":")[0:2])
+    # plt.ioff()
+    df_plt = df_gage_and_mrms[df_gage_and_mrms["gage_id"]==g_id]
+    df_plt = df_plt[df_plt["event_id"]==e_id]
+    df_plt = df_plt.set_index("time")
+    df_plt = df_plt.loc[:, ["mrms_precip_in", "gage_precip_in"]]
+    # skip when there is no overlapping data
+    if (df_plt.sum()[0] == 0) or (df_plt.sum()[1] == 0):
+        continue
+
+    df_plt.plot(ax=ax, xlabel="", ylabel="rainfall depth (in)",
+                title="gage: {}, event: {} ({} to {})".format(g_id, e_id, str_start_datetime, str_end_datetime))
+    plt.tight_layout()
+    plt.savefig(fldr_out_plots+g_id + "/{}_e_id_{}".format(event_index, e_id))
+    plt.close()
+

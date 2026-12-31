@@ -1,0 +1,96 @@
+#%% Import libraries
+import time
+import shutil
+import xarray as xr
+import geopandas as gp
+import pandas as pd
+import zarr
+import sys
+from pathlib import Path
+import gc
+import dask
+dask.config.set(**{'array.slicing.split_large_chunks': False}) # to silence warnings of loading large slice into memory
+# dask.config.set(scheduler='synchronous') # this forces single threaded computations
+dask.config.set(scheduler='threads')
+from __utils import *
+import ast
+from glob import glob
+from rasterio.enums import Resampling
+import rioxarray
+import numpy as np
+import os
+import warnings
+warnings.filterwarnings("ignore")
+
+start_time = time.time()
+
+# pickup_where_left_off = True # this is the next thing I want to implement; reprocess starting with the last one that was attempted (assuming preceding ones were done successfully)
+overwrite_existing_outputs = False
+bias_correction_reference = "aorc"
+target_tstep_min = 2
+
+final_output_type = "zarr" # must be "nc" or "zarr"
+write_ncs_to_scratch_folder = False
+
+tsteps_per_day = int(24 * 60 / target_tstep_min)
+tsteps_per_hr = 60 / target_tstep_min
+days_per_chunk, space_chunk_size = 1/24, 100
+# days_per_chunk, space_chunk_size = .5, 5
+# days_per_chunk, space_chunk_size = 1, 5 | Killed
+# days_per_chunk, space_chunk_size = 1, 10
+# days_per_chunk, space_chunk_size = 1, 25
+# days_per_chunk, space_chunk_size = 1, 50
+# days_per_chunk, space_chunk_size = 1, 10 | Killed
+# days_per_chunk, space_chunk_size = 1, 25 | Killed
+# days_per_chunk, space_chunk_size = 1, 50 Elapsed time (min): 28.28
+# days_per_chunk, space_chunk_size = 0.25, 50 | Elapsed time (min): 26.6
+# days_per_chunk, space_chunk_size = 0.5, 50 | Elapsed time (min): 60.34
+# days_per_chunk, space_chunk_size = 1, 50 | killed
+# final_chunking_dict = dict(time = tsteps_per_hr*1, latitude = 1, longitude = 1)
+# WITH exporting penultimate zarr
+# final_chunking_dict = dict(time = tsteps_per_hr*1, latitude = 5, longitude = 5) | killed
+# final_chunking_dict = dict(time = tsteps_per_hr*1, latitude = 5, longitude = 5) | killed
+# final_chunking_dict = dict(time = tsteps_per_hr*1, latitude = 5, longitude = 5) | killed
+# final_chunking_dict = dict(time = tsteps_per_hr*3, latitude = 1, longitude = 1) | killed
+# final_chunking_dict = dict(time = tsteps_per_hr*3, latitude = 3, longitude = 3) | killed
+# final_chunking_dict = dict(time = tsteps_per_hr*3, latitude = 5, longitude = 5) | killed
+# final_chunking_dict = dict(time = tsteps_per_hr*6, latitude = 5, longitude = 5) | killed
+# final_chunking_dict = dict(time = tsteps_per_hr*6, latitude = 3, longitude = 3) | killed
+# final_chunking_dict = dict(time = tsteps_per_hr*6, latitude = 1, longitude = 1) | killed
+# final_chunking_dict = dict(time = tsteps_per_day/2, latitude = 5, longitude = 5)| killed
+# final_chunking_dict = dict(time = tsteps_per_day/2, latitude = 3, longitude = 3)| killed
+# final_chunking_dict = dict(time = tsteps_per_day/2, latitude = 1, longitude = 1)| killed
+# final_chunking_dict = dict(time = tsteps_per_day, latitude = 4, longitude = 4) | killed
+# final_chunking_dict = dict(time = tsteps_per_day, latitude = 3, longitude = 3) | killed
+# final_chunking_dict = dict(time = tsteps_per_day, latitude = 1, longitude = 1) | killed
+# final_chunking_dict = dict(time = tsteps_per_day, latitude = 500, longitude = 500) | killed
+# final_chunking_dict = dict(time = tsteps_per_day, latitude = 50, longitude = 50) | killed
+# final_chunking_dict = dict(time = tsteps_per_day, latitude = 5, longitude = 5) | killed
+# WITHOUT exporting penultimate zarr
+# final_chunking_dict = dict(time = tsteps_per_day, latitude = 1, longitude = 1) | killed
+# final_chunking_dict = dict(time = tsteps_per_hr*2, latitude = 500, longitude = 500) | killed
+# final_chunking_dict = dict(time = tsteps_per_day/2, latitude = 10, longitude = 10) | killed
+# final_chunking_dict = dict(time = tsteps_per_hr, latitude = 100, longitude = 100) | script finished. Elapsed time (min): 45.73
+# final_chunking_dict = dict(time = tsteps_per_hr, latitude = 500, longitude = 500) | script finished. Elapsed time (min): 49.03
+# final_chunking_dict = dict(time = tsteps_per_day/2, latitude = 50, longitude = 50) | killed
+# final_chunking_dict = dict(time = tsteps_per_day, latitude = 4, longitude = 4) | killed
+# final_chunking_dict = dict(time = tsteps_per_day, latitude = 5, longitude = 5) | killed
+# final_chunking_dict = dict(time = 1, latitude = 3500, longitude = 3500) | script finished. Elapsed time (min): 50.91
+# final_chunking_dict = dict(time = tsteps_per_day, latitude = 50, longitude = 50) | killed
+# final_chunking_dict = dict(time = tsteps_per_day, latitude = 500, longitude = 500) | killed
+
+
+# chnk_sz = "100MB"
+
+performance = {}
+#%% work
+
+# in_date = "20191027" # "20020224" #"20210721" # "20210719" corresponds to slurm task array 200
+# fldr_zarr_fullres_daily = "/scratch/dcl3nd/highres-radar-rainfall-processing/_scratch/mrms_zarr_preciprate_fullres_dailyfiles/"
+# fldr_zarr_fullres_daily_constant_tstep = "/project/quinnlab/dcl3nd/norfolk/highres-radar-rainfall-processing/data/mrms_zarr_preciprate_fullres_dailyfiles_constant_tstep/"
+# fldr_scratch_zarr = "/scratch/dcl3nd/highres-radar-rainfall-processing/_scratch/zarrs/"
+# fldr_scratch_csv = "/scratch/dcl3nd/highres-radar-rainfall-processing/_scratch/csv/"
+# fldr_bias_crxn_ref = "/project/quinnlab/dcl3nd/norfolk/highres-radar-rainfall-processing/data/raw_data/raw_data/aorc/"
+# # fldr_bias_crxn_ref = "/project/quinnlab/dcl3nd/norfolk/stormy/data/climate/StageIV_rainfall/"
+# # f_shp_sst_transom = "/project/quinnlab/dcl3nd/stormy/stochastic_storm_transposition/norfolk/transposition_domain/norfolk_trans_dom_4326.shp"
+# f_shp_sst_transom = None

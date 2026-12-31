@@ -1,0 +1,96 @@
+legacy_file = "_old_code_to_refactor/hpc/_da2_resampling_to_same_tstep.py"
+
+[[item]]
+lines = [1, 96]
+digest = "lines-inclusive:1:9842932d039e03a927612297ddea27b4794be279ef97e13e5c0be78df51cf933"
+verdict = "scope-in"
+reason = "Keep 2-minute target and AORC reference choice; drop imports and chunk-tuning notes."
+system = "correction"
+obvious = "Keep 2-minute target and AORC reference choice; drop imports and chunk-tuning notes."
+commented = [{lines = [13, 13], treatment = "dropped"}, {lines = [27, 27], treatment = "dropped"}, {lines = [38, 44], treatment = "dropped"}, {lines = [48, 49], treatment = "dropped"}, {lines = [51, 68], treatment = "dropped"}, {lines = [70, 72], treatment = "dropped"}, {lines = [75, 77], treatment = "dropped"}, {lines = [79, 80], treatment = "dropped"}, {lines = [83, 83], treatment = "dropped"}, {lines = [88, 93], treatment = "dropped"}, {lines = [96, 96], treatment = "dropped"}]
+
+[[item]]
+lines = [97, 114]
+digest = "lines-inclusive:1:1142089b04b1ba71c03cdf60f022b3ab0464ff76048b5a949696abe894fb3165"
+verdict = "discard"
+reason = "Command-line arguments and paths."
+obvious = "Command-line arguments and paths."
+commented = [{lines = [114, 114], treatment = "dropped"}]
+
+[[item]]
+lines = [115, 139]
+digest = "lines-inclusive:1:7265879c72fbf1c6dce85daf2fb76b987d56b7b0b7d9358dc303cc1bd33b3dd7"
+verdict = "scope-in"
+reason = "Keep skip-if-input-missing and stale scratch cleanup; drop path strings."
+system = "orchestration"
+obvious = "Keep skip-if-input-missing and stale scratch cleanup; drop path strings."
+commented = [{lines = [132, 134], treatment = "dropped"}]
+
+[[item]]
+lines = [140, 155]
+digest = "lines-inclusive:1:6539fefb3d3af0d6da17be161ee53a1c8b39e5cc514999de424fae8c7c92c4ff"
+verdict = "scope-in"
+reason = "Detects duplicated latitude or longitude values in an output."
+system = "fitness"
+gate = {date = "2026-12-23", quote = "q9 agreed"}
+commented = [{lines = [149, 149], treatment = "dropped"}, {lines = [153, 153], treatment = "dropped"}]
+
+[[item]]
+lines = [156, 207]
+digest = "lines-inclusive:1:1b60b17259df11e020cf1b915fbcd596abbc084be66cb3415265e58c35bf1f82"
+verdict = "scope-in"
+reason = "Skips only error-free, valid prior outputs; otherwise deletes and reprocesses."
+system = "orchestration"
+obvious = "Skips only error-free, valid prior outputs; otherwise deletes and reprocesses."
+commented = [{lines = [177, 189], treatment = "dropped"}]
+
+[[item]]
+lines = [208, 214]
+digest = "lines-inclusive:1:9a7b24509ec31f28ee5ca7011ba03017bae528a15e51cbfe843febc6c444365d"
+verdict = "scope-in"
+reason = "Clips to the transposition domain with a 0.2 degree total buffer."
+system = "query"
+obvious = "Clips to the transposition domain with a 0.2 degree total buffer."
+
+[[item]]
+lines = [215, 220]
+digest = "lines-inclusive:1:827e32297d43c8625ad27673e314f1eb1c50f644b5a2136b1524625803e64ebe"
+verdict = "scope-in"
+reason = "Domain-mean daily rainfall total used to compare against reference."
+system = "fitness"
+obvious = "Domain-mean daily rainfall total used to compare against reference."
+
+[[item]]
+lines = [221, 265]
+digest = "lines-inclusive:1:fcec02dfe7cf97b581390e82fa582010e64b786a45e695503d75663b0e964143"
+verdict = "discard"
+reason = "Chunk memory estimator; performance plumbing only."
+obvious = "Chunk memory estimator; performance plumbing only."
+commented = [{lines = [263, 263], treatment = "dropped"}]
+
+[[item]]
+lines = [266, 449]
+digest = "lines-inclusive:1:37afeb1a399848ee5499c5406ef9d924d68ace75d9058cf76c5da321f979f827"
+verdict = "scope-in"
+reason = "Hourly bounded bias factor and reference fill where MRMS is zero; drop scratch writes."
+system = "correction"
+obvious = "Hourly bounded bias factor and reference fill where MRMS is zero; drop scratch writes."
+commented = [{lines = [271, 272], treatment = "dropped"}, {lines = [289, 294], treatment = "dropped"}, {lines = [316, 322], treatment = "dropped"}, {lines = [330, 332], treatment = "dropped"}, {lines = [336, 336], treatment = "dropped"}, {lines = [339, 339], treatment = "dropped"}, {lines = [365, 367], treatment = "dropped"}, {lines = [372, 372], treatment = "dropped"}, {lines = [375, 376], treatment = "dropped"}, {lines = [383, 385], treatment = "dropped"}, {lines = [387, 388], treatment = "dropped"}, {lines = [390, 391], treatment = "dropped"}, {lines = [399, 399], treatment = "dropped"}, {lines = [402, 403], treatment = "dropped"}, {lines = [407, 407], treatment = "dropped"}, {lines = [409, 409], treatment = "dropped"}, {lines = [411, 411], treatment = "dropped"}, {lines = [420, 425], treatment = "dropped"}, {lines = [428, 434], treatment = "dropped"}]
+
+[[item]]
+lines = [450, 558]
+digest = "lines-inclusive:1:d6ac58c1d72adc3932a39df5856c96a787baf4787f6e62e29d558ba3806f641f"
+verdict = "scope-in"
+reason = "Daily correction diagnostics: factor statistics, quantiles, fill hours and fraction, differences from reference."
+system = "fitness"
+gate = {date = "2026-12-23", quote = "q2 agreed"}
+commented = [{lines = [468, 470], treatment = "dropped"}, {lines = [474, 474], treatment = "dropped"}, {lines = [476, 477], treatment = "dropped"}, {lines = [491, 495], treatment = "dropped"}, {lines = [504, 504], treatment = "dropped"}, {lines = [506, 507], treatment = "dropped"}, {lines = [510, 510], treatment = "dropped"}, {lines = [512, 513], treatment = "dropped"}, {lines = [518, 522], treatment = "dropped"}, {lines = [528, 528], treatment = "dropped"}, {lines = [530, 531], treatment = "dropped"}, {lines = [534, 537], treatment = "dropped"}, {lines = [556, 556], treatment = "dropped"}]
+
+[[item]]
+lines = [559, 863]
+digest = "lines-inclusive:1:9350f5412eca3ba7434a79a39f99a48a4cb323c69ed717a824d3f73520cce5b3"
+verdict = "scope-in"
+reason = "Keep zero-filling, cell centering, 1-minute forward-fill to 2-minute, reference loading, flags; drop scratch. The Stage IV part is dropped."
+system = "correction"
+obvious = "Keep zero-filling, cell centering, 1-minute forward-fill to 2-minute, reference loading, flags; drop scratch. The Stage IV part is dropped."
+commented = [{lines = [567, 567], treatment = "dropped"}, {lines = [621, 621], treatment = "dropped"}, {lines = [658, 658], treatment = "dropped"}, {lines = [661, 661], treatment = "dropped"}, {lines = [674, 674], treatment = "dropped"}, {lines = [677, 677], treatment = "dropped"}, {lines = [721, 721], treatment = "dropped"}, {lines = [728, 729], treatment = "dropped"}, {lines = [731, 731], treatment = "dropped"}, {lines = [733, 746], treatment = "dropped"}, {lines = [751, 751], treatment = "dropped"}, {lines = [755, 755], treatment = "dropped"}, {lines = [765, 765], treatment = "dropped"}, {lines = [768, 770], treatment = "dropped"}, {lines = [774, 778], treatment = "dropped"}, {lines = [786, 786], treatment = "dropped"}, {lines = [790, 791], treatment = "dropped"}, {lines = [794, 797], treatment = "dropped"}, {lines = [799, 800], treatment = "dropped"}, {lines = [805, 805], treatment = "dropped"}, {lines = [821, 821], treatment = "dropped"}]

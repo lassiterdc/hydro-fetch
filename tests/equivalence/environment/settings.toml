@@ -1,0 +1,48 @@
+# Calculation and process settings recorded for the equivalence tests.
+#
+# Every test applies `Settings.calculation_for(name)` (the calculation settings
+# that apply to the environment it runs in), reads them back, and restores the
+# earlier ones at its end. `environment run` starts its Python with the process
+# settings. The identity of an environment includes the digest of this file.
+
+[calculation.xarray]
+# Applied with xarray.set_options(**settings.calculation_for(name)["xarray"])
+# and read back with xarray.get_options().
+use_flox = true
+use_bottleneck = true
+use_numbagg = true
+
+[calculation.dask]
+# Applied with dask.config.set(**settings.calculation_for(name)["dask"]) and
+# read back with dask.config.get("scheduler").
+scheduler = "synchronous"
+
+[environment.old]
+# The old environment's xarray 2022.9.0 has no use_numbagg option.
+omit_calculation = ["xarray.use_numbagg"]
+
+[process]
+# Thread counts: every parallel library is limited to one thread.
+OMP_NUM_THREADS = "1"
+OPENBLAS_NUM_THREADS = "1"
+MKL_NUM_THREADS = "1"
+NUMEXPR_NUM_THREADS = "1"
+NUMBA_NUM_THREADS = "1"
+BLOSC_NTHREADS = "1"
+GDAL_NUM_THREADS = "1"
+# Time zone.
+TZ = "UTC"
+# Python takes time zones from the tzdata package of the lock, never from the machine.
+PYTHONTZPATH = ""
+# Deterministic string hashing.
+PYTHONHASHSEED = "0"
+# Highest CPU instruction set: AVX2 (x86-64-v3). OpenBLAS uses its Haswell
+# kernels, and every NumPy dispatch target above AVX2 is disabled. The list
+# names the targets of both NumPy generations: NumPy 1.23 warns that X86_V4
+# and AVX512_SPR are not its dispatch targets, and still disables AVX512F,
+# AVX512CD, AVX512_SKX, AVX512_CLX, AVX512_CNL and AVX512_ICL. numbagg
+# computes through numba, whose codegen target is the host CPU unless
+# NUMBA_CPU_NAME names one; haswell is AVX2.
+OPENBLAS_CORETYPE = "Haswell"
+NPY_DISABLE_CPU_FEATURES = "X86_V4,AVX512_ICL,AVX512_SPR,AVX512F,AVX512CD,AVX512_SKX,AVX512_CLX,AVX512_CNL"
+NUMBA_CPU_NAME = "haswell"

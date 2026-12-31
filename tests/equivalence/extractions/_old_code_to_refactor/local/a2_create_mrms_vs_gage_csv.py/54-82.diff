@@ -1,0 +1,20 @@
+--- stored
++++ adapted
+@@ -9,7 +9,7 @@
+     df_1min = df.set_index("time")
+     df_1min = df_1min.groupby("overlapping_gage_id")
+     df_1min = df_1min.resample("1min").bfill()
+-    df_1min = df_1min.droplevel("overlapping_gage_id")
++    df_1min = df_1min.reset_index("overlapping_gage_id")
+ 
+     # convert to 15 minute
+     for col in df.columns:
+@@ -20,7 +20,7 @@
+ 
+     df_15min = df_1min.groupby(["overlapping_gage_id", lat_name, lon_name])
+     df_15min = df_15min.resample("15min").mean()
+-    df_15min = df_15min.drop(labels=[lat_name, lon_name], axis="columns")
++    df_15min = df_15min.drop(labels=[lat_name, lon_name], axis="columns", errors="ignore")
+ 
+     # convert from mm/hr to inches
+     df_15min["precip_in"] = df_15min.loc[:, "precip_mm_per_hour"] * 15/60 * inches_per_mm # mm/hr * 15/60 hrs * in/mm

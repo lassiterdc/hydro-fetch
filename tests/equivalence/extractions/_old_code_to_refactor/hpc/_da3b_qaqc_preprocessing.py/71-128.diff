@@ -1,0 +1,43 @@
+--- stored
++++ adapted
+@@ -4,7 +4,7 @@
+ f_latest_st4 = lst_f_st4[-1]
+ 
+ ds_stageiv = xr.open_dataset(f_latest_st4)
+-ds_stageiv = process_dans_stageiv(ds_stageiv)
++ds_stageiv = process_dans_stageiv(ds_stageiv, ds_stageiv)
+ ds_stageiv_subset = clip_ds_to_another_ds(ds_stageiv, ds_qaqc_all)
+ 
+ coarsened_latitude = ds_stageiv_subset.latitude.values
+@@ -19,26 +19,26 @@
+ # rechunk for blockwise groupby operation
+ group_var =  groupings[grouping_index]
+ ds_qaqc_all = ds_qaqc_all.unify_chunks()
+-ds_qaqc_all = flox.rechunk_for_blockwise(ds_qaqc_all, axis = 'date', labels = ds_qaqc_all[group_var].values)
++ds_qaqc_all = flox.rechunk_for_blockwise(ds_qaqc_all, axis = 'date', labels = ds_qaqc_all[group_var].values)[1]
+ 
+ # sum
+ f_out = f_pattern.format(group_var, "sum")
+-ds_out = ds_qaqc_all.groupby(group_var).sum(dim = "date", method="blockwise", engine="flox")#.load()
++ds_out = ds_qaqc_all.groupby(group_var).sum(dim = "date")#.load()
+ write_netcdf(ds_out, f_out, write_zarr_first = False, xds_target = ds_dummy)
+ # write_netcdf(ds_out, f_out, write_zarr_first = False)
+ # min
+ f_out = f_pattern.format(group_var, "min")
+-ds_out = ds_qaqc_all.groupby(group_var).min(dim = "date", method="blockwise", engine="flox")#.load()
++ds_out = ds_qaqc_all.groupby(group_var).min(dim = "date")#.load()
+ write_netcdf(ds_out, f_out, write_zarr_first = False, xds_target = ds_dummy)
+ # write_netcdf(ds_out, f_out, write_zarr_first = False)
+ # max
+ f_out = f_pattern.format(group_var, "max")
+-ds_out = ds_qaqc_all.groupby(group_var).max("date", method="blockwise", engine="flox")
++ds_out = ds_qaqc_all.groupby(group_var).max(dim = "date")
+ write_netcdf(ds_out, f_out, write_zarr_first = False, xds_target = ds_dummy)
+ # write_netcdf(ds_out, f_out, write_zarr_first = False)
+ # mean
+ f_out = f_pattern.format(group_var, "mean")
+-ds_out = ds_qaqc_all.groupby(group_var).mean("date", method="blockwise", engine="flox")
++ds_out = ds_qaqc_all.groupby(group_var).mean(dim = "date")
+ write_netcdf(ds_out, f_out, write_zarr_first = False, xds_target = ds_dummy)
+ # write_netcdf(ds_out, f_out, write_zarr_first = False)
+ #quantiles

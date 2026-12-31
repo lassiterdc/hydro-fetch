@@ -1,0 +1,9 @@
+legacy_file = "_old_code_to_refactor/from_multidriver_swg/_paths.py"
+
+[[item]]
+lines = [1, 155]
+digest = "lines-inclusive:1:492de7a78ed66bf7051ee178e9c6d7314b37caf909797039ca8eeb6d698063d8"
+verdict = "discard"
+reason = "Path constants and shim; the used values (25.4, minimum 30 years) surface in consuming items."
+gate = {date = "2026-12-23", quote = "q11 agreed"}
+commented = [{lines = [35, 35], treatment = "dropped"}]

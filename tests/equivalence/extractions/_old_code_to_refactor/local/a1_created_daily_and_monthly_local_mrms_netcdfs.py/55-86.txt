@@ -1,0 +1,32 @@
+#%%
+mrms_sorted = mrms.sortby("time")
+
+# monthly
+print("Creating monthly netcdf timeseries...")
+bm_mnth = time.time()
+mrms_1m_mm_per_hr = mrms_sorted.resample(time="1M").mean()
+mrms_1m = mrms_1m_mm_per_hr.groupby("time").map(convert_mm_per_hr_to_mm_per_month)
+mrms_1m = add_attributes(mrms_1m, tstep = "monthly", desc="totals", units="mm")
+mrms_rsmpld_loaded = mrms_1m.load()
+mrms_rsmpld_loaded.to_netcdf(f_nc_1M_atgages)
+bm_mnth = time.time() - bm_mnth
+
+# daily
+print("Creating daily netcdf timeseries...")
+bm_day = time.time()
+mrms_1d_mm_per_hour = mrms_sorted.resample(time="24H").mean()
+mrms_1d = mrms_1d_mm_per_hour.groupby("time").map(convert_mm_per_hr_to_mm_per_day)
+mrms_1d = add_attributes(mrms_1d, tstep = "daily", desc="totals", units="mm")
+mrms_1d_loaded = mrms_1d.load()
+mrms_1d_loaded.to_netcdf(f_nc_24h_atgages)
+bm_day = time.time() - bm_day
+
+# export full dataset
+print("Exporting netdf with all data...")
+bm_full = time.time()
+mrms_loaded = mrms.load()
+mrms_loaded.to_netcdf(f_nc_atgages)
+mrms_loaded.close()
+bm_full = time.time() - bm_full
+
+print("Finished exporting netcdfs. BMs: {} for month, {} for day, {} for all".format(bm_mnth, bm_day, bm_full))

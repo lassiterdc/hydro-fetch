@@ -1,0 +1,8 @@
+legacy_file = "_old_code_to_refactor/hpc/da3_qaqc_resampling.sh"
+
+[[item]]
+lines = [1, 35]
+digest = "lines-inclusive:1:a79817e31dcaeb4ced70f26c1f131a5ae7244edf3b4608504cca4d5f46fb704d"
+verdict = "discard"
+reason = "Slurm wrapper, one job per year."
+gate = {date = "2026-12-23", quote = "q7 agreed"}

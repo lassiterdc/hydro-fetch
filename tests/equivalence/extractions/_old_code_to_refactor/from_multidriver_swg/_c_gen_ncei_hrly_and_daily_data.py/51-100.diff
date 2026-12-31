@@ -1,0 +1,36 @@
+--- stored
++++ adapted
+@@ -20,12 +20,12 @@
+     df = df[[colname_date, colname_station, colname_precip]]
+     df = df.sort_values([colname_station, colname_date])
+     df = df.set_index(colname_date, drop=True)
+-    df = df.groupby(colname_station, as_index=False).resample(resolution).asfreq(fill_value=0).reset_index()
+-    tstep_hrs = int(df.DATE.diff().mode().astype('timedelta64[h]')[0]) # ensure even time step; fill with zeros
++    df = df.groupby(colname_station).resample(resolution).asfreq(fill_value=0).reset_index()
++    tstep_hrs = int(round(df.DATE.diff().mode().dt.total_seconds().iloc[0] / 3600)) # ensure even time step; fill with zeros
+     df = df[df.PRCP>0] # remove observations with no rainfall
+     df = df[df.PRCP!=999.99] # remove observations with the 999.99 flag
+     # df = df.reset_index()
+-    df['tdiff_hr'] = df.groupby(colname_station).diff().DATE.astype('timedelta64[h]')-tstep_hrs # compute the hourly time difference between non-zero observations
++    df['tdiff_hr'] = df.groupby(colname_station).diff().DATE.dt.total_seconds()/3600.0-tstep_hrs # compute the hourly time difference between non-zero observations
+     df = df.set_index("DATE", drop=False) # add date index back to dataset
+     if cutoff_date is not None:
+         df = df[df.DATE>cutoff_date]
+@@ -36,15 +36,14 @@
+         s = df_plt['tdiff_hr']
+         upperlim = s.quantile(q=0.99)
+         s = s[s<upperlim]
+-        s.resample('1y').mean().plot(ax =ax)
++        s.resample('YE').mean().plot(ax =ax)
+         ax.set_ylabel("Annual Average Time Difference Between \n Non-Zero Rainfall Observations (hours)")
+         ax.set_xlabel("Year")
+         ax.set_title("Station: {} ({}hr timestep) \n Time Differences Between Non-Zero Observations \n (0.99 quantile and up excluded)".format(id, tstep_hrs))
+ 
+         fig, ax = plt.subplots(dpi=300)
+-        df_plt['PRCP'].resample('1y').sum().plot(ax =ax)
++        df_plt['PRCP'].resample('YE').sum().plot(ax =ax)
+         ax.set_ylabel("Total Annual Rainfall (in)")
+         ax.set_xlabel("Year")
+         ax.set_title("Station: {} ({}hr timestep) \n Annual Precipitation Totals".format(id, tstep_hrs))
+     return
+-

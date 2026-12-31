@@ -22,7 +22,7 @@ Last significant edits: 12/16/22
 #                              to script b2". It is retained UNMODIFIED here for
 #                              readability, NOT claimed as hydro-fetch scope.
 #              See README.md § Partial absorptions -- this is the boundary the
-#              multidriver-swg session should read first.
+#              maintainers of multidriver-swg should read first.
 # Edits from source: ONLY the import line below (`_inputs` -> `_paths`).
 #                    Everything else is byte-identical, INCLUDING the NameError
 #                    at the `wlevel_event_selection(...)` calls -- see README.md

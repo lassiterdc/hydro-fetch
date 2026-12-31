@@ -1,0 +1,8 @@
+legacy_file = "_old_code_to_refactor/local/annual_totals_hexbin.png"
+
+[[item]]
+lines = [1, 2886]
+digest = "lines-inclusive:1:54947da8f0282d4cb47485086f0b5a4d42a464f1570a72385fdcde314a6e513c"
+verdict = "discard"
+reason = "Image whose name matches a plot the a0 script writes."
+obvious = "Image whose name matches a plot the a0 script writes."

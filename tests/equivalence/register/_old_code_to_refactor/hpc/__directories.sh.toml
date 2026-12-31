@@ -1,0 +1,8 @@
+legacy_file = "_old_code_to_refactor/hpc/__directories.sh"
+
+[[item]]
+lines = [1, 93]
+digest = "lines-inclusive:1:8bf70494b0d46003235e3988cbf163824ef8a278bba2aff8b148aff2606ee79b"
+verdict = "discard"
+reason = "Path constants, but also records the output naming convention."
+gate = {date = "2026-12-23", quote = "q11 agreed"}

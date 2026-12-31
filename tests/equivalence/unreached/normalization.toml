@@ -1,0 +1,256 @@
+# Reasons for legacy lines of the normalization system that no declared case reaches.
+
+[[line]]
+path = "_old_code_to_refactor/hpc/_da_cmbn_to_dly_ncs_frmtd_for_RainyDay.py"
+line = 141
+reason = "the branch prints that no files exist for a day; no case runs with an empty file list"
+
+[[line]]
+path = "_old_code_to_refactor/hpc/_da_cmbn_to_dly_ncs_frmtd_for_RainyDay.py"
+line = 142
+reason = "the branch calls sys.exit(0) when the file list is empty, which ends a case as a failed run"
+
+[[line]]
+path = "_old_code_to_refactor/hpc/_da_cmbn_to_dly_ncs_frmtd_for_RainyDay.py"
+line = 257
+reason = "the corrupt-file handler catches EOFError from cfgrib.open_file; the file stand-in never raises it"
+
+[[line]]
+path = "_old_code_to_refactor/hpc/_da_cmbn_to_dly_ncs_frmtd_for_RainyDay.py"
+line = 259
+reason = "the corrupt-file handler logs a re-download; the file stand-in never raises EOFError"
+
+[[line]]
+path = "_old_code_to_refactor/hpc/_da_cmbn_to_dly_ncs_frmtd_for_RainyDay.py"
+line = 260
+reason = "the corrupt-file handler restores stderr; the file stand-in never raises EOFError"
+
+[[line]]
+path = "_old_code_to_refactor/hpc/_da_cmbn_to_dly_ncs_frmtd_for_RainyDay.py"
+line = 262
+reason = "the corrupt-file handler builds a download URL from in_date; the file stand-in never raises EOFError"
+
+[[line]]
+path = "_old_code_to_refactor/hpc/_da_cmbn_to_dly_ncs_frmtd_for_RainyDay.py"
+line = 263
+reason = "the corrupt-file handler builds a download URL from in_date; the file stand-in never raises EOFError"
+
+[[line]]
+path = "_old_code_to_refactor/hpc/_da_cmbn_to_dly_ncs_frmtd_for_RainyDay.py"
+line = 264
+reason = "the corrupt-file handler builds a download URL from in_date; the file stand-in never raises EOFError"
+
+[[line]]
+path = "_old_code_to_refactor/hpc/_da_cmbn_to_dly_ncs_frmtd_for_RainyDay.py"
+line = 265
+reason = "the corrupt-file handler builds a download URL; no case reaches the network, which the corpus refuses"
+
+[[line]]
+path = "_old_code_to_refactor/hpc/_da_cmbn_to_dly_ncs_frmtd_for_RainyDay.py"
+line = 266
+reason = "the corrupt-file handler downloads a file; no case reaches the network, which the corpus refuses"
+
+[[line]]
+path = "_old_code_to_refactor/hpc/_da_cmbn_to_dly_ncs_frmtd_for_RainyDay.py"
+line = 268
+reason = "the corrupt-file handler reads the downloaded header; no case reaches the network, which the corpus refuses"
+
+[[line]]
+path = "_old_code_to_refactor/hpc/_da_cmbn_to_dly_ncs_frmtd_for_RainyDay.py"
+line = 269
+reason = "the corrupt-file handler reads the downloaded header; no case reaches the network, which the corpus refuses"
+
+[[line]]
+path = "_old_code_to_refactor/hpc/_da_cmbn_to_dly_ncs_frmtd_for_RainyDay.py"
+line = 270
+reason = "the corrupt-file handler tests for a gzip header; no case reaches the network, which the corpus refuses"
+
+[[line]]
+path = "_old_code_to_refactor/hpc/_da_cmbn_to_dly_ncs_frmtd_for_RainyDay.py"
+line = 271
+reason = "the corrupt-file handler unzips the downloaded file; no case reaches the network, which the corpus refuses"
+
+[[line]]
+path = "_old_code_to_refactor/hpc/_da_cmbn_to_dly_ncs_frmtd_for_RainyDay.py"
+line = 272
+reason = "the corrupt-file handler unzips the downloaded file; no case reaches the network, which the corpus refuses"
+
+[[line]]
+path = "_old_code_to_refactor/hpc/_da_cmbn_to_dly_ncs_frmtd_for_RainyDay.py"
+line = 273
+reason = "the corrupt-file handler unzips the downloaded file; no case reaches the network, which the corpus refuses"
+
+[[line]]
+path = "_old_code_to_refactor/hpc/_da_cmbn_to_dly_ncs_frmtd_for_RainyDay.py"
+line = 274
+reason = "the corrupt-file handler reopens the unzipped file; no case reaches the network, which the corpus refuses"
+
+[[line]]
+path = "_old_code_to_refactor/hpc/_da_cmbn_to_dly_ncs_frmtd_for_RainyDay.py"
+line = 275
+reason = "the corrupt-file handler reopens the unzipped file; no case reaches the network, which the corpus refuses"
+
+[[line]]
+path = "_old_code_to_refactor/hpc/_da_cmbn_to_dly_ncs_frmtd_for_RainyDay.py"
+line = 276
+reason = "the corrupt-file handler reopens the unzipped file; no case reaches the network, which the corpus refuses"
+
+[[line]]
+path = "_old_code_to_refactor/hpc/_da_cmbn_to_dly_ncs_frmtd_for_RainyDay.py"
+line = 277
+reason = "the corrupt-file handler accepts the re-downloaded file; no case reaches the network, which the corpus refuses"
+
+[[line]]
+path = "_old_code_to_refactor/hpc/_da_cmbn_to_dly_ncs_frmtd_for_RainyDay.py"
+line = 278
+reason = "the corrupt-file handler accepts the re-downloaded file; no case reaches the network, which the corpus refuses"
+
+[[line]]
+path = "_old_code_to_refactor/hpc/_da_cmbn_to_dly_ncs_frmtd_for_RainyDay.py"
+line = 280
+reason = "the corrupt-file handler reads a bad download header; no case reaches the network, which the corpus refuses"
+
+[[line]]
+path = "_old_code_to_refactor/hpc/_da_cmbn_to_dly_ncs_frmtd_for_RainyDay.py"
+line = 281
+reason = "the corrupt-file handler reads a bad download header; no case reaches the network, which the corpus refuses"
+
+[[line]]
+path = "_old_code_to_refactor/hpc/_da_cmbn_to_dly_ncs_frmtd_for_RainyDay.py"
+line = 282
+reason = "the corrupt-file handler reports a bad download header; no case reaches the network, which the corpus refuses"
+
+[[line]]
+path = "_old_code_to_refactor/hpc/_da_cmbn_to_dly_ncs_frmtd_for_RainyDay.py"
+line = 283
+reason = "the corrupt-file handler deletes a bad download; no case reaches the network, which the corpus refuses"
+
+[[line]]
+path = "_old_code_to_refactor/hpc/_da_cmbn_to_dly_ncs_frmtd_for_RainyDay.py"
+line = 284
+reason = "the corrupt-file handler deletes a bad download; no case reaches the network, which the corpus refuses"
+
+[[line]]
+path = "_old_code_to_refactor/hpc/_da_cmbn_to_dly_ncs_frmtd_for_RainyDay.py"
+line = 285
+reason = "the generic open handler catches a cfgrib failure; the file stand-in opens every case's file"
+
+[[line]]
+path = "_old_code_to_refactor/hpc/_da_cmbn_to_dly_ncs_frmtd_for_RainyDay.py"
+line = 286
+reason = "the generic open handler restores stderr after a cfgrib failure; the file stand-in opens every case's file"
+
+[[line]]
+path = "_old_code_to_refactor/hpc/_da_cmbn_to_dly_ncs_frmtd_for_RainyDay.py"
+line = 287
+reason = "the generic open handler reports a cfgrib failure; the file stand-in opens every case's file"
+
+[[line]]
+path = "_old_code_to_refactor/hpc/_da_cmbn_to_dly_ncs_frmtd_for_RainyDay.py"
+line = 305
+reason = "the branch exits when reindexed latitudes differ in length from the reference grid; every case has equal lengths"
+
+[[line]]
+path = "_old_code_to_refactor/hpc/_da_cmbn_to_dly_ncs_frmtd_for_RainyDay.py"
+line = 311
+reason = "the branch exits when reindexed longitudes differ in length from the reference grid; every case has equal lengths"
+
+[[line]]
+path = "_old_code_to_refactor/hpc/_da_cmbn_to_dly_ncs_frmtd_for_RainyDay.py"
+line = 331
+reason = "the case datasets include the surface variable, so dropping it never raises"
+
+[[line]]
+path = "_old_code_to_refactor/hpc/_da_cmbn_to_dly_ncs_frmtd_for_RainyDay.py"
+line = 332
+reason = "the except fallback after dropping surface is not entered because surface is present"
+
+[[line]]
+path = "_old_code_to_refactor/hpc/_da_cmbn_to_dly_ncs_frmtd_for_RainyDay.py"
+line = 335
+reason = "every case dataset has the heightAboveSea coordinate, so its deletion succeeds"
+
+[[line]]
+path = "_old_code_to_refactor/hpc/_da_cmbn_to_dly_ncs_frmtd_for_RainyDay.py"
+line = 336
+reason = "the except fallback after deleting heightAboveSea is not entered because the coordinate is present"
+
+[[line]]
+path = "_old_code_to_refactor/hpc/_da_cmbn_to_dly_ncs_frmtd_for_RainyDay.py"
+line = 339
+reason = "every case dataset has the valid_time coordinate, so its deletion succeeds"
+
+[[line]]
+path = "_old_code_to_refactor/hpc/_da_cmbn_to_dly_ncs_frmtd_for_RainyDay.py"
+line = 340
+reason = "the except fallback after deleting valid_time is not entered because the coordinate is present"
+
+[[line]]
+path = "_old_code_to_refactor/hpc/_da_cmbn_to_dly_ncs_frmtd_for_RainyDay.py"
+line = 343
+reason = "every case dataset has the step coordinate, so its deletion succeeds"
+
+[[line]]
+path = "_old_code_to_refactor/hpc/_da_cmbn_to_dly_ncs_frmtd_for_RainyDay.py"
+line = 344
+reason = "the except fallback after deleting step is not entered because the coordinate is present"
+
+[[line]]
+path = "_old_code_to_refactor/hpc/_da_cmbn_to_dly_ncs_frmtd_for_RainyDay.py"
+line = 345
+reason = "the outer merge handler catches a failed combine; every case's files combine cleanly"
+
+[[line]]
+path = "_old_code_to_refactor/hpc/_da_cmbn_to_dly_ncs_frmtd_for_RainyDay.py"
+line = 346
+reason = "the outer merge handler calls sys.exit on a failed combine, which never occurs in these cases"
+
+[[line]]
+path = "_old_code_to_refactor/hpc/_da_cmbn_to_dly_ncs_frmtd_for_RainyDay.py"
+line = 373
+reason = "every case file is named .grib2; a quantized .nc input takes the branch that calls sys.exit"
+
+[[line]]
+path = "_old_code_to_refactor/hpc/_da_cmbn_to_dly_ncs_frmtd_for_RainyDay.py"
+line = 437
+reason = "the fallback mode call without keepdims is not entered because scipy returns the keepdims result"
+
+[[line]]
+path = "_old_code_to_refactor/hpc/_da_cmbn_to_dly_ncs_frmtd_for_RainyDay.py"
+line = 438
+reason = "the fallback mode call without keepdims is not entered because scipy returns the keepdims result"
+
+[[line]]
+path = "_old_code_to_refactor/hpc/_da_cmbn_to_dly_ncs_frmtd_for_RainyDay.py"
+line = 484
+reason = "the fallback date_range with the older closed keyword is not entered because both environments accept inclusive"
+
+[[line]]
+path = "_old_code_to_refactor/hpc/_da_cmbn_to_dly_ncs_frmtd_for_RainyDay.py"
+line = 485
+reason = "the fallback date_range with the older closed keyword is not entered because both environments accept inclusive"
+
+[[line]]
+path = "_old_code_to_refactor/hpc/_da_cmbn_to_dly_ncs_frmtd_for_RainyDay.py"
+line = 486
+reason = "the fallback date_range with the older closed keyword is not entered because both environments accept inclusive"
+
+[[line]]
+path = "_old_code_to_refactor/hpc/_da_cmbn_to_dly_ncs_frmtd_for_RainyDay.py"
+line = 631
+reason = "the case rainrate variables carry no attributes, so the attribute cleanup loop runs zero times"
+
+[[line]]
+path = "_old_code_to_refactor/hpc/_da_cmbn_to_dly_ncs_frmtd_for_RainyDay.py"
+line = 632
+reason = "the case rainrate variables carry no attributes, so the attribute cleanup loop runs zero times"
+
+[[line]]
+path = "_old_code_to_refactor/hpc/_da_cmbn_to_dly_ncs_frmtd_for_RainyDay.py"
+line = 633
+reason = "the case rainrate variables carry no attributes, so the attribute cleanup loop runs zero times"
+
+[[line]]
+path = "_old_code_to_refactor/hpc/_da_cmbn_to_dly_ncs_frmtd_for_RainyDay.py"
+line = 634
+reason = "the case rainrate variables carry no attributes, so the attribute cleanup loop runs zero times"

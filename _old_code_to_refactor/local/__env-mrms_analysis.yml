@@ -198,4 +198,4 @@ dependencies:
   - zstd=1.5.2=h7755175_4
   - pip:
     - tqdm==4.64.1
-# prefix: C:\Users\Daniel\anaconda3\envs\mrms_analysis
+

@@ -1,0 +1,18 @@
+{
+  "archive": "npz-bytes:1:e073140f7d1774b643948c3e6621955aab0d210416a1b88aa7dba06c0e93470c",
+  "digests": {
+    "case": "af5d7bc352509d6af8189ad1504adb2f25f82e91bd204cfceffd413911527dd3",
+    "environment": "ab32dcc7c48e2c6c44bec09266ba45dee6e8cbe16f7c3ec3e5a1524f94fec860",
+    "picker": "2a35a64f0f1123ffa3e8c85d62728e00126c8d50053ec0fdf79e9e13cf881c86",
+    "prepare": "bcb709c6c6fdc5f917d059fa089d8719f1b5723dc92ec920899711ddb60c8a6d",
+    "texts": "0445fe58e8325f1fd5afe88cfac263133a8cefb140bdf0879694c4b2bee5b6f6"
+  },
+  "error": null,
+  "identity": {
+    "lock_digest": "18c3c74db0543c8a64ca93a251d4f9cfd632eb6d6c9c47867324b7b654b73f50",
+    "machine": "x86_64",
+    "python_version": "3.13.5",
+    "settings_digest": "2b9345ad40ccaef01f6757efd93c2776f27677f1ec3dfcc8d6bbd5455438be33"
+  },
+  "source": "_old_code_to_refactor/hpc/__utils.py:105-134"
+}

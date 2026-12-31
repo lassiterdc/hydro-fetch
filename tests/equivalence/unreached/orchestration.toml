@@ -1,0 +1,11 @@
+# Legacy lines of the orchestration system that no declared case reaches, with the reason.
+
+[[line]]
+path = "_old_code_to_refactor/hpc/_da2_resampling_to_same_tstep.py"
+line = 129
+reason = "the bare except around shutil.rmtree handles a scratch path that cannot be removed; the declared cases build removable directories"
+
+[[line]]
+path = "_old_code_to_refactor/hpc/_da2_resampling_to_same_tstep.py"
+line = 130
+reason = "the bare except body is the pass paired with the unreachable handler on line 129"

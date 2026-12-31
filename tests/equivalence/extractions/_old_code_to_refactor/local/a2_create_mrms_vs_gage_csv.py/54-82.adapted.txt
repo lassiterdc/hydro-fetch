@@ -1,0 +1,29 @@
+#%% convert mrms data to a proceeding 15-minute timestamp (note that it is already a proceeding time interval)
+def convert_to_15min(df):
+    df = df.sort_values(["overlapping_gage_id", "time"])
+    # df["duplicated"] = df.duplicated(keep = False)
+    df = df.drop_duplicates()
+    # df_no_dups[(df_no_dups.time.dt.date == datetime.date(2013, 1, 3)).values]
+    # df[list(df.time.dt.date == datetime.date(2013, 1, 3))]
+    ## convert to 1 minute
+    df_1min = df.set_index("time")
+    df_1min = df_1min.groupby("overlapping_gage_id")
+    df_1min = df_1min.resample("1min").bfill()
+    df_1min = df_1min.reset_index("overlapping_gage_id")
+
+    # convert to 15 minute
+    for col in df.columns:
+        if "_lat" in col:
+            lat_name = col
+        if "_lon" in col:
+            lon_name = col
+
+    df_15min = df_1min.groupby(["overlapping_gage_id", lat_name, lon_name])
+    df_15min = df_15min.resample("15min").mean()
+    df_15min = df_15min.drop(labels=[lat_name, lon_name], axis="columns", errors="ignore")
+
+    # convert from mm/hr to inches
+    df_15min["precip_in"] = df_15min.loc[:, "precip_mm_per_hour"] * 15/60 * inches_per_mm # mm/hr * 15/60 hrs * in/mm
+    return df_15min
+
+#%% merge the dataframe 

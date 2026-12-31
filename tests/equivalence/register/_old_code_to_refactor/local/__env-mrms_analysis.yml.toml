@@ -1,0 +1,8 @@
+legacy_file = "_old_code_to_refactor/local/__env-mrms_analysis.yml"
+
+[[item]]
+lines = [1, 201]
+digest = "lines-inclusive:1:4c51b6000b54286e928c9796179682532cbdcc4c338bd747afd923fca16f04f5"
+verdict = "discard"
+reason = "Old pinned Windows environment; possibly useful only for reproducing old outputs."
+gate = {date = "2026-12-23", quote = "q11 agreed"}

@@ -1,0 +1,20 @@
+--- stored
++++ adapted
+@@ -4,7 +4,7 @@
+ # monthly
+ print("Creating monthly netcdf timeseries...")
+ bm_mnth = time.time()
+-mrms_1m_mm_per_hr = mrms_sorted.resample(time="1M").mean()
++mrms_1m_mm_per_hr = mrms_sorted.resample(time="1ME").mean()
+ mrms_1m = mrms_1m_mm_per_hr.groupby("time").map(convert_mm_per_hr_to_mm_per_month)
+ mrms_1m = add_attributes(mrms_1m, tstep = "monthly", desc="totals", units="mm")
+ mrms_rsmpld_loaded = mrms_1m.load()
+@@ -14,7 +14,7 @@
+ # daily
+ print("Creating daily netcdf timeseries...")
+ bm_day = time.time()
+-mrms_1d_mm_per_hour = mrms_sorted.resample(time="24H").mean()
++mrms_1d_mm_per_hour = mrms_sorted.resample(time="24h").mean()
+ mrms_1d = mrms_1d_mm_per_hour.groupby("time").map(convert_mm_per_hr_to_mm_per_day)
+ mrms_1d = add_attributes(mrms_1d, tstep = "daily", desc="totals", units="mm")
+ mrms_1d_loaded = mrms_1d.load()

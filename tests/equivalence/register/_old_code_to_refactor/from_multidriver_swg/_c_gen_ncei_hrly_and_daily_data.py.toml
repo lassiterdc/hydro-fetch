@@ -1,0 +1,48 @@
+legacy_file = "_old_code_to_refactor/from_multidriver_swg/_c_gen_ncei_hrly_and_daily_data.py"
+
+[[item]]
+lines = [1, 31]
+digest = "lines-inclusive:1:f19c1254dc12930a5be352bef2eaa521a0236a0802269f6b50b46e59dcbe5c21"
+verdict = "discard"
+reason = "Header and imports."
+obvious = "Header and imports."
+
+[[item]]
+lines = [32, 35]
+digest = "lines-inclusive:1:87dd64f2938c907486feefc831f39189e11435586bd04a500f61005f72421116"
+verdict = "discard"
+reason = "Reads two local NCEI csv files; no acquisition logic."
+obvious = "Reads two local NCEI csv files; no acquisition logic."
+
+[[item]]
+lines = [36, 45]
+digest = "lines-inclusive:1:443662a181fe52edafcf56d0956c016b79ed884922b36f158595e348e35b5c86"
+verdict = "scope-in"
+reason = "Keeps stations whose last-minus-first calendar year exceeds the minimum record length."
+system = "fitness"
+gate = {date = "2026-12-23", quote = "q2 agreed"}
+
+[[item]]
+lines = [46, 50]
+digest = "lines-inclusive:1:d272770598ce51e3f1c5b5446f3d27f91155c546738da9bf1571cd0f31bb53fb"
+verdict = "scope-in"
+reason = "Filters the data to stations passing the record-length screen."
+system = "fitness"
+gate = {date = "2026-12-23", quote = "q2 agreed"}
+
+[[item]]
+lines = [51, 100]
+digest = "lines-inclusive:1:bbaf5e58fc8878ce7e142772a79a6b59bfcbe06cdc6fb40e964b4bd6030c1507"
+verdict = "scope-in"
+reason = "Keep zero-filling, 999.99 removal, gap hours, annual totals; drop plotting. the handover notes keep the NCEI quality checks."
+system = "fitness"
+obvious = "Keep zero-filling, 999.99 removal, gap hours, annual totals; drop plotting. the handover notes keep the NCEI quality checks."
+commented = [{lines = [52, 52], treatment = "dropped"}, {lines = [67, 67], treatment = "dropped"}, {lines = [77, 77], treatment = "dropped"}]
+
+[[item]]
+lines = [101, 107]
+digest = "lines-inclusive:1:56596ac0c9a19b152fcdc8ff41e106d11faaf61f4a3af1a724d3207c8ae72574"
+verdict = "scope-in"
+reason = "Selects columns, renames HPCP and STATION_NAME to common names, applies the station screen."
+system = "normalization"
+obvious = "Selects columns, renames HPCP and STATION_NAME to common names, applies the station screen."

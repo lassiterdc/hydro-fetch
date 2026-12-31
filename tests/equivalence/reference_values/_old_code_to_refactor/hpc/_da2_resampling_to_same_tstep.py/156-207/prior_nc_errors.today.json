@@ -1,0 +1,18 @@
+{
+  "archive": "npz-bytes:1:6163420808a966f52370611b9fa5b198993a84a994957fab842c66aac362329a",
+  "digests": {
+    "case": "6f0578b4ee5f8e8922444e1a75399fed92b50f055509c75665de1a132b2da21c",
+    "environment": "ab32dcc7c48e2c6c44bec09266ba45dee6e8cbe16f7c3ec3e5a1524f94fec860",
+    "picker": "d2b69b997d1877c070c48f904128c1cab2298da04587cfed4619ed2c295e4f55",
+    "prepare": "faa63440ee6d67819b629a2319da95f8a0782615934cd0bba212613dbd633259",
+    "texts": "3373d2bc42581118063e6406182e9d9aab32cbd6edea166d2d629d155e36fc1c"
+  },
+  "error": null,
+  "identity": {
+    "lock_digest": "18c3c74db0543c8a64ca93a251d4f9cfd632eb6d6c9c47867324b7b654b73f50",
+    "machine": "x86_64",
+    "python_version": "3.13.5",
+    "settings_digest": "2b9345ad40ccaef01f6757efd93c2776f27677f1ec3dfcc8d6bbd5455438be33"
+  },
+  "source": "_old_code_to_refactor/hpc/_da2_resampling_to_same_tstep.py:156-207"
+}

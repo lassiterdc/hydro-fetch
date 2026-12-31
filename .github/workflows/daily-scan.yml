@@ -1,0 +1,22 @@
+# Once a day, every branch and tag as GitHub has it: some pushes start no workflow.
+name: daily scan
+
+on:
+  schedule:
+    - cron: "17 5 * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  daily-scan:
+    if: github.repository == 'lassiterdc/hydro-fetch'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          fetch-depth: 0
+      - run: python3 scripts/scan_private.py --daily --require-private
+        env:
+          PRIVATE_PATTERNS: ${{ secrets.PRIVATE_PATTERNS }}

@@ -1,0 +1,11 @@
+--- stored
++++ adapted
+@@ -2,7 +2,7 @@
+ bm_time = time.time()
+ import dask
+ dask.config.set(**{'array.slicing.split_large_chunks': False})
+-ds_qaqc_all = xr.open_dataset(fl_nc_qaqc_out_all, engine="h5netcdf", chunks = dict(latitude = 'auto', longitude = 'auto', date = -1))
++ds_qaqc_all = xr.open_dataset(fl_nc_qaqc_out_all, engine="netcdf4", chunks = dict(latitude = 'auto', longitude = 'auto', date = -1))
+ 
+ # create list of grouping variables
+ ds_qaqc_all.coords["year_month"] = ds_qaqc_all['date'].dt.strftime('%Y-%m')

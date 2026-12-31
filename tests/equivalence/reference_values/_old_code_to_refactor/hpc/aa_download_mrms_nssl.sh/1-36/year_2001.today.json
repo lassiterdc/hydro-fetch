@@ -1,0 +1,18 @@
+{
+  "archive": "npz-bytes:1:8b22f697b78872c2c9a9fbd2e9e9e00d95f66f255735de2dc810f3089a10ef26",
+  "digests": {
+    "case": "9c910d0f55741e3dc97802281385a4383e57d27ab16d4aa33f525085e103db6c",
+    "environment": "ab32dcc7c48e2c6c44bec09266ba45dee6e8cbe16f7c3ec3e5a1524f94fec860",
+    "picker": "574458faff0597ff55b991ce366aa4fd4427c78fc12aba199983cfe3f3dc701b",
+    "prepare": "9497d94b8debc23ca5a48ad4a1cb970db86fc3d31665e52ae78acfc2d6391727",
+    "texts": "0713732ada54e78220af298ca566bdd6f1cedec61db215c0f7362de205e48ab0"
+  },
+  "error": null,
+  "identity": {
+    "lock_digest": "18c3c74db0543c8a64ca93a251d4f9cfd632eb6d6c9c47867324b7b654b73f50",
+    "machine": "x86_64",
+    "python_version": "3.13.5",
+    "settings_digest": "2b9345ad40ccaef01f6757efd93c2776f27677f1ec3dfcc8d6bbd5455438be33"
+  },
+  "source": "_old_code_to_refactor/hpc/aa_download_mrms_nssl.sh:1-36"
+}

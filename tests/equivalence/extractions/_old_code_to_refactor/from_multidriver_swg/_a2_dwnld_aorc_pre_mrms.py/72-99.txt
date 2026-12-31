@@ -1,0 +1,28 @@
+#%% downloading data from 1979 to present
+encoding = define_zarr_compression(ds_aorc_rainfall_1979_to_now)
+chunks = dict(time = 24*30, latitude = 2, longitude = 3)
+ds_aorc_rainfall_1979_to_now.chunk(chunks).to_zarr(f_aorc_data, mode="w", encoding=encoding, consolidated=True)
+
+#%%
+# ds_aorc_rainfall_1979_to_2000 = load_aorc_rain_data(1979, 2000, shp_hrsd_gages)
+# ds_aorc_rainfall_2012_to_2014 = load_aorc_rain_data(2012, 2014, shp_hrsd_gages)
+#%% downloading data from 1979 to 2000
+# encoding = define_zarr_compression(ds_aorc_rainfall_1979_to_2000)
+# chunks = dict(time = 24*30, latitude = 2, longitude = 3)
+# ds_aorc_rainfall_1979_to_2000.chunk(chunks).to_zarr(f_aorc_data_pre_mrms, mode="w", encoding=encoding, consolidated=True)
+
+#%% downloading data from 2012-2014
+# encoding = define_zarr_compression(ds_aorc_rainfall_2012_to_2014)
+# chunks = dict(time = 24*30, latitude = 2, longitude = 3)
+# ds_aorc_rainfall_2012_to_2014.chunk(chunks).to_zarr(f_aorc_data_missing_mrms_fill, mode="w", encoding=encoding, consolidated=True)
+
+#%% to silence warning (did not work to silence warning)
+# from dask import delayed
+# @delayed
+# def save_chunk(data, filename):
+#     data.to_zarr(filename, mode="w", encoding=encoding, consolidated=True)
+
+# # Apply save_chunk to the dataset
+# save_task = save_chunk(subset.chunk(chunks), f_aorc_data_pre_mrms)
+# save_task.compute()
+

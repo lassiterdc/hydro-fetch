@@ -1,0 +1,34 @@
+#%%
+Path(fldr_out_zarr_day).mkdir(parents=True, exist_ok=True)
+fl_out_zarr = fldr_out_zarr_day +"{}.zarr".format(in_date)
+# inspect previous zarr outputs
+fpattern_out_zarr = fldr_out_zarr_day +"*{}.zarr".format(in_date[4:])
+lst_f_out_zarrs = glob(fpattern_out_zarr)
+lst_f_dates_processed = []
+for f in lst_f_out_zarrs:
+    lst_f_dates_processed.append(f.split(fldr_out_zarr_day)[-1].split(".zarr")[0])
+
+lst_f_dates_processed.sort()
+if reprocess_last_existing_indate: # remove the last one from the list
+    lst_f_dates_processed = lst_f_dates_processed[0:-1]
+
+if in_date in lst_f_dates_processed:
+    date_already_processed = True
+else:
+    date_already_processed = False
+
+if use_subset_of_files_for_testing == True:
+    fl_out_zarr = fldr_out_zarr_day +"{}_subset.nc".format(in_date)
+# if script is set to re process last date, not overwrite all, and this date has already been processed, halt the script
+if (not overwrite_all) and date_already_processed:
+    print(f"{in_date} already processed. Skipping re-processing this year.")
+    sys.exit(0)
+elif date_already_processed and (overwrite_all):
+    # if the file exists but it is being re-written, notify in print statement
+    process_date = True
+    print(f"File already exists but is being overwritten because overwrite_all={overwrite_all}. {fl_out_zarr}")
+else:
+    print(f"Processing MRMS data for date {in_date}")
+    pass
+
+

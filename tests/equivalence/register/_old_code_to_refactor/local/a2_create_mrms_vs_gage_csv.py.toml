@@ -1,0 +1,92 @@
+legacy_file = "_old_code_to_refactor/local/a2_create_mrms_vs_gage_csv.py"
+
+[[item]]
+lines = [1, 13]
+digest = "lines-inclusive:1:13f6eb636be924077852d5ca5025b06d1ae6253ef290459dd2d03a750dd8622b"
+verdict = "discard"
+reason = "Imports and a conversion constant."
+obvious = "Imports and a conversion constant."
+commented = [{lines = [13, 13], treatment = "dropped"}]
+
+[[item]]
+lines = [14, 24]
+digest = "lines-inclusive:1:a0e3e5ed457fa7e625f7b92526599ddf2c7c15179a151071cd2ea635df1114eb"
+verdict = "discard"
+reason = "Lists zarr stores whose loaded data is never used."
+obvious = "Lists zarr stores whose loaded data is never used."
+
+[[item]]
+lines = [25, 27]
+digest = "lines-inclusive:1:77a7f05afae00b4a0e795c16f3d1973037797f7af6e90f68e2c3faf19c2ed1cb"
+verdict = "discard"
+reason = "Opens datasets that are never used."
+obvious = "Opens datasets that are never used."
+
+[[item]]
+lines = [28, 34]
+digest = "lines-inclusive:1:62a70a32f47f4f759c8b681b741ef941eaefe63acfe95febf8cbf15baff67ba2"
+verdict = "discard"
+reason = "Reads and concatenates per-gage CSV files."
+obvious = "Reads and concatenates per-gage CSV files."
+
+[[item]]
+lines = [35, 40]
+digest = "lines-inclusive:1:7dab2322260163c4effaec4a964035a1e6421f932989aef61b88743a2d68f7e2"
+verdict = "scope-in"
+reason = "Labels unzoned grid-cell times as UTC."
+system = "normalization"
+obvious = "Labels unzoned grid-cell times as UTC."
+
+[[item]]
+lines = [41, 43]
+digest = "lines-inclusive:1:ee208d368e4c7662da50ac6fb02e16e686043179410451067c2e9d8b523504a8"
+verdict = "scope-in"
+reason = "Applies the UTC labelling to both gridded tables."
+system = "normalization"
+obvious = "Applies the UTC labelling to both gridded tables."
+
+[[item]]
+lines = [44, 53]
+digest = "lines-inclusive:1:16f741ff017222c0febc048dcb072558797d69dec4e67536e03a2b64607e6279"
+verdict = "scope-in"
+reason = "Loads gage events, refuses non-UTC times, reshapes to one row per gage."
+system = "normalization"
+obvious = "Loads gage events, refuses non-UTC times, reshapes to one row per gage."
+
+[[item]]
+lines = [54, 82]
+digest = "lines-inclusive:1:28f084fc8be14195075d620fa9050ad3d5e69323d4cb1990dc9a7821d06d4942"
+verdict = "scope-in"
+reason = "Removes duplicates, backfills to one minute, averages to 15 minutes, converts mm/hr to inches. Interval labelling matters."
+system = "resampling"
+obvious = "Removes duplicates, backfills to one minute, averages to 15 minutes, converts mm/hr to inches. Interval labelling matters."
+commented = [{lines = [57, 57], treatment = "dropped"}, {lines = [59, 60], treatment = "dropped"}]
+
+[[item]]
+lines = [83, 100]
+digest = "lines-inclusive:1:797a2a7bd89913401a6ef4d853a4e3e7cc348e16cc440d9c3559178255a9ad25"
+verdict = "scope-in"
+reason = "Matches gridded and gage values by time and gage; keeps only event timesteps."
+system = "fitness"
+obvious = "Matches gridded and gage values by time and gage; keeps only event timesteps."
+
+[[item]]
+lines = [101, 104]
+digest = "lines-inclusive:1:0bbca9db6a8e869dc7a9bdbb1f437b2ea080f87af23b4e4a41a27323e5e781cd"
+verdict = "discard"
+reason = "Script driver for the reference product; names an undefined output path."
+obvious = "Script driver for the reference product; names an undefined output path."
+
+[[item]]
+lines = [105, 108]
+digest = "lines-inclusive:1:ec05fad26202315ca1677106172312c5cfcaf4f38e36d60f4577432035d45fdd"
+verdict = "discard"
+reason = "Frees memory."
+obvious = "Frees memory."
+
+[[item]]
+lines = [109, 114]
+digest = "lines-inclusive:1:fefe9319c729afe488505156072a8ae8f93305882213863f0dcce5530898e0d9"
+verdict = "discard"
+reason = "Script driver for MRMS."
+obvious = "Script driver for MRMS."

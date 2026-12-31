@@ -1,0 +1,8 @@
+legacy_file = "_old_code_to_refactor/hpc/db_resampling_to_hourly_and_daily_timesteps.sh"
+
+[[item]]
+lines = [1, 42]
+digest = "lines-inclusive:1:ca71335906b999ed299334d3899ca90d24001232236cf457ca5b044cb250cc48"
+verdict = "discard"
+reason = "Slurm wrapper per day, 2002-2021."
+gate = {date = "2026-12-23", quote = "q7 agreed"}

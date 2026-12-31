@@ -1,0 +1,37 @@
+legacy_file = "_old_code_to_refactor/local/c_download_nexrad_metadata.py"
+
+[[item]]
+lines = [1, 12]
+digest = "lines-inclusive:1:fb18e735c4c7f29f8efefcf0e30c299a2d6f487e13bb0e70ebbd86f20f6467ba"
+verdict = "discard"
+reason = "Imports and paths."
+obvious = "Imports and paths."
+
+[[item]]
+lines = [13, 38]
+digest = "lines-inclusive:1:1531833eeee8963955f39d44c3d01cb192b0615ed9bf39795b4e8433b754544a"
+verdict = "discard"
+reason = "Fetches radar station location and record dates from NCEI; no other script here uses the output."
+gate = {date = "2026-12-23", quote = "q11 agreed"}
+
+[[item]]
+lines = [39, 57]
+digest = "lines-inclusive:1:c4671dff236bb9330a1d126ffe8b5e2849563b03b1195b267911812057b25dce"
+verdict = "discard"
+reason = "Builds the station table with record lengths and writes CSV."
+gate = {date = "2026-12-23", quote = "q11 agreed"}
+
+[[item]]
+lines = [58, 72]
+digest = "lines-inclusive:1:7c3e342693c7060141531fb87559ba1c332b04daf92c11f3bb5d1e0e7ba812b9"
+verdict = "discard"
+reason = "Builds station points; the rest is commented-out test plotting."
+gate = {date = "2026-12-23", quote = "q11 agreed"}
+commented = [{lines = [63, 63], treatment = "dropped"}, {lines = [66, 66], treatment = "dropped"}, {lines = [69, 69], treatment = "dropped"}, {lines = [71, 71], treatment = "dropped"}]
+
+[[item]]
+lines = [73, 74]
+digest = "lines-inclusive:1:62bea8861ba9f47cfd05f858083c30ee7a3a64c447fdd46eead6d6a475d2c136"
+verdict = "discard"
+reason = "Exports the station shapefile."
+gate = {date = "2026-12-23", quote = "q11 agreed"}
