@@ -26,7 +26,7 @@ complete = false
 [[system]]
 name = "query"
 sentence = "Finding what a store holds."
-complete = false
+complete = true
 
 [[system]]
 name = "product"

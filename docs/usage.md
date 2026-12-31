@@ -39,7 +39,7 @@ datasets:
     grid: {crs: EPSG:4326, x: [-130, -60], y: [20, 55], nx: 7000, ny: 3500}
 decisions:
   description:
-    owner: fitness
+    owner: product
     policy: selection_required
     options:
       wet_days:
@@ -243,7 +243,8 @@ or a list of these. A table file lists them, in UTC:
 periods:
   - {name: storm, start: 2024-06-10T06:00:00, end: 2024-06-11T18:00:00}
 ```
- `smallest_share` is the share of values a result must rest on. Only with
+
+`smallest_share` is the share of values a result must rest on. Only with
 `limits` does a result pass or fail. `alignment` says how the products of a comparison are brought
 together: `to` names the entry that gives the grid and time step, and `method` and `reducer` each
 have a `name` and `settings`.
@@ -426,7 +427,8 @@ how to run it. The test fails for a registered decision that has none.
 ### Add a dataset
 
 List the dataset with the quantities it supplies, the product classes and axis roles of its data, and
-how that data arose. A supported dataset also states its `version`, `first_day` and `grid` (the facts
+how that data arose. A supported dataset also states its `version`, `first_day` and `grid` (a dataset of stations states
+`full_domain` and no grid) (the facts
 below are only for the example):
 
 ```yaml
