@@ -40,9 +40,9 @@ SETTINGS = REPO_ROOT / ".gitleaks.toml"
 # findings are recorded elsewhere. Files and names are always scanned whole.
 RECORDED_UNTIL = "c6359f6bd31e9d9203418e4b4fa3db6254fd2d0f"
 
-# The release v0.1.0 and `main` as published, which cannot be unpublished. The daily scan takes
-# them and the commits leading to them as seen: their files, file names and messages are not
-# reported again. Everything committed later is scanned in full.
+# The release v0.1.0 and `main` as published, which cannot be unpublished. The scan takes
+# them and the commits leading to them as seen: the daily scan does not report their files and
+# names again, and no form but --published reports their messages. Later commits are scanned whole.
 ALREADY_SEEN = ("9e3524c138e08f4af87bcc1a272dcae97208760e", "b83d398d24498228f07fdff62aefdbe4e65a01f6")
 
 VERSION = "8.30.1"
@@ -219,7 +219,7 @@ def working_tree(root: Path) -> Target:
             target.add_name(REF_NAMES, branch, f"branch name {head}")
         for tag in lines_of(git(root, "tag", "--points-at", "HEAD")):
             add_ref(root, target, "tag", tag, git(root, "rev-parse", f"refs/tags/{tag}").decode().strip())
-        add_history(root, target, [head], (RECORDED_UNTIL,))
+        add_history(root, target, [head], (RECORDED_UNTIL, *ALREADY_SEEN))
     return target
 
 
@@ -238,7 +238,7 @@ def pushed(root: Path, lines: list[str]) -> Target:
         name = remote_ref.removeprefix("refs/tags/").removeprefix("refs/heads/")
         tips.append(add_ref(root, target, kind, name, sha))
     add_trees(root, target, tips)
-    add_history(root, target, tips, (RECORDED_UNTIL,))
+    add_history(root, target, tips, (RECORDED_UNTIL, *ALREADY_SEEN))
     return target
 
 
