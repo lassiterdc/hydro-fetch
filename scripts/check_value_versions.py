@@ -23,7 +23,7 @@ The check refuses when:
 
 The accepted state is the statement file at one commit. The caller passes it with `--base`:
 the base commit of a pull request, the commit before a push to `develop` or `main`, the common
-ancestor with `develop` for a push to another branch, or the last earlier version tag for a
+ancestor with `develop` for a push to another branch, or the last earlier release tag for a
 release. Without `--base` only the proposed state is checked.
 
 The statement file may be absent at the accepted commit only when `options.yaml` at that commit

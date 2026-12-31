@@ -52,6 +52,8 @@ jobs:
           name: test-report-${{ matrix.python-version }}
           path: build/reports/
           if-no-files-found: error
+          # A second start of a failed job replaces the report of the first.
+          overwrite: true
 
   corpus:
     runs-on: ubuntu-latest
@@ -67,6 +69,8 @@ jobs:
           name: test-report-corpus
           path: build/reports/
           if-no-files-found: error
+          # A second start of a failed job replaces the report of the first.
+          overwrite: true
 
   scan:
     runs-on: ubuntu-latest

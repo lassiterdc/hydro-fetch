@@ -61,6 +61,28 @@ def test_labels_that_differ_on_an_axis_not_named_are_refused():
         join_in_time([piece(1, label="raw"), piece(2, label="corrected")])
 
 
+def test_a_written_series_keeps_the_values_whatever_the_first_piece_was_stored_as(tmp_path):
+    """Packing and integer types of one stored piece must not reach the joined values."""
+    pieces = []
+    for day, kind, values, packing in (
+        (1, "raw", [1.0, 2.0], {"dtype": "int16", "scale_factor": 0.5, "_FillValue": -9999}),
+        (2, "raw", [0.1, 30000.0], {}),
+        (3, "corrected", [3.0, 4.0], {}),
+    ):
+        times = np.array([f"2024-01-0{day}T00:00", f"2024-01-0{day}T12:00"], dtype="datetime64[ns]")
+        data = xr.Dataset({"rain": ("time", np.array(values))}, coords={"time": times}).expand_dims(kind=[kind])
+        data["rain"].encoding = packing
+        data.to_netcdf(tmp_path / f"{day}.nc")
+        pieces.append(xr.load_dataset(tmp_path / f"{day}.nc"))
+
+    join_in_time(pieces, labels=("kind",)).to_netcdf(tmp_path / "joined.nc")
+
+    written = xr.load_dataset(tmp_path / "joined.nc")
+    gap = np.nan
+    np.testing.assert_array_equal(written["rain"].sel(kind="raw").values, [1, 2, 0.1, 30000, gap, gap])
+    np.testing.assert_array_equal(written["rain"].sel(kind="corrected").values, [gap] * 4 + [3, 4])
+
+
 def test_no_piece_is_refused():
     with pytest.raises(SeriesError, match="no piece"):
         join_in_time([])

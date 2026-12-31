@@ -178,9 +178,10 @@ def _dc_files(inputs):
         # The old list is read from empty files; a product of each stands in their place.
         for old in sorted(folder.glob("*.nc")):
             stamp = f"{old.name[:4]}-{old.name[4:6]}-{old.name[6:8]}"
-            old.unlink()
+            # A quality file has no record; it stays in the folder for the listing to leave out.
             if "qaqc" in old.name:
                 continue
+            old.unlink()
             products.source(old, times=[f"{stamp}T00:00:00"], rows={"rain": [1.0]}, features=None)
         found = stored_files(folder, days=(day, day))
     return {"in_date": np.array([in_date]), "file_list": np.array([f"<folder>/{path.name}" for path in found])}
