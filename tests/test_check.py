@@ -81,7 +81,10 @@ def test_a_missing_hook_is_reported(repo, capsys):
     assert capsys.readouterr().out == ""
 
 
-@pytest.mark.parametrize("command", ["pip install pytest", "uv pip install x", "uv run --with pyyaml python x.py"])
+@pytest.mark.parametrize(
+    "command",
+    ["pip install pytest", "apt-get -y install jq", "uv --quiet add x", "uv run --with pyyaml python x.py"],
+)
 def test_a_workflow_that_names_a_library_is_refused(repo, command):
     workflows = repo / ".github/workflows"
     workflows.mkdir(parents=True)

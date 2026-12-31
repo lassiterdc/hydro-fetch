@@ -25,7 +25,8 @@ REPORTS = "build/reports"
 OLD_CODE = "_old_code_to_refactor"
 # A command in a workflow that installs or adds libraries by name; they belong in `uv.lock`.
 NAMES_A_LIBRARY = re.compile(
-    r"\b(pip3?|pipx|conda|mamba|apt|apt-get)\s+install\b|\buv\s+(pip|add|tool)\b|\buvx\b|--with(-requirements)?[ =]"
+    r"\b(pip3?|pipx|conda|mamba|apt|apt-get)(\s+-\S+)*\s+install\b"  # options may stand before `install`
+    r"|\buv(\s+-\S+)*\s+(pip|add|tool)\b|\buvx\b|--with(-requirements)?[ =]"
 )
 
 
