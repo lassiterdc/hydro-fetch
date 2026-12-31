@@ -13,6 +13,8 @@ from hydro_fetch.product.record import (
     RecordError,
     Retrieval,
     build_record,
+    lasting_digest,
+    with_volatile,
 )
 
 CONTEXT_FILE = Path(__file__).with_name("data") / "ro-crate-1.2-context.jsonld"
@@ -129,3 +131,19 @@ def test_jsonld_expand_and_compact_drops_no_term(surface):
     after = {entity["@id"]: set(entity) for entity in compacted["@graph"]}
     for entity in document["@graph"]:
         assert set(entity) <= after[entity["@id"]], entity["@id"]
+
+
+def test_lasting_digest_ignores_what_a_run_writes_later_and_sees_every_other_change(tmp_path):
+    record = _record(volatile={})
+    sidecar = tmp_path / "a.nc.provenance.json"
+    sidecar.write_text(record.sidecar(), encoding="utf-8")
+    first = lasting_digest(sidecar)
+
+    later = with_volatile(json.loads(record.sidecar()), VOLATILE)
+    sidecar.write_text(json.dumps(later, indent=2), encoding="utf-8")
+    assert lasting_digest(sidecar) == first
+
+    changed = json.loads(record.sidecar())
+    next(entity for entity in changed["@graph"] if entity["@id"] == "./")["units"] = canonical_json("m")
+    sidecar.write_text(canonical_json(changed), encoding="utf-8")
+    assert lasting_digest(sidecar) != first

@@ -41,6 +41,8 @@ dependencies = [
     "urllib3>=2.2.2",
     "tenacity>=9.0",
     "rioxarray>=0.18.2",
+    "snakemake>=9.15",
+    "snakemake-executor-plugin-slurm>=2.0.3",
 ]
 
 [project.optional-dependencies]
