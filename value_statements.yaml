@@ -113,60 +113,16 @@ shared:
 - digest: 02bb0dc17091281a41cec5bfce7df4839f436a6b88c7c19966bfa279389a5834
   label: '1'
   change: same
-  reason: merge of the SWMM delivery landing and the orchestration run branch; computed values are unchanged
-- digest: 33ff98b3b35805ce155f987ca97628b68862a65d3dcfc5efa83d315cc2dfb2ed
-  label: '1'
-  change: same
-  reason: the coverage and day rules of a request compute no stored value and leave the shared code; computed
+  reason: the version is read from the installed package and a record needs a known version; computed
     values are unchanged
 - digest: d7f27918a5c2f65f2126eca6503fac0b421cb55a0e6e8ea57c737e8281b4ae49
   label: '1'
   change: same
   reason: the check of the release statements joins the check libraries; computed values are unchanged
-- digest: 1397ecea668f3c5a6764a18ffb60fd903bb461a9c3c4cf2f3b384a501b194ec4
-  label: '1'
-  change: same
-  reason: the location reader is marked as the current side of a method pair; computed values are unchanged
-- digest: 7114e5499268a6e82b048c5aeead0d1fc09d76d1379753ba25d626d720bab62e
-  label: '1'
-  change: same
-  reason: carry, widen and the reading of a feature file are added to query; computed values are unchanged
-- digest: 34e16120e3ac3628854f6fbcab696aec53951ada4acf3bf909094f42094665f5
-  label: '1'
-  change: same
-  reason: a feature whose corners have no position in degrees is refused; computed values are unchanged
-- digest: 9c9084a28355e6b74720757ca4a2119c3451ae317e579e45995ad437cbc2d8e5
-  label: '1'
-  change: same
-  reason: carry, widen, feature file reading, feature refusal and the request coverage rules are merged;
-    computed values are unchanged
-- digest: 7bbb8c9a5170f21ae8a22c9d582fddde2e6b2338e5fb4b7352dc15c0eb361938
-  label: '1'
-  change: same
-  reason: the run branch and the trunk are merged; computed values are unchanged
-- digest: ec597afc6c65c3e0da53fd81d7fd026fad43d89ee9fc66b0c8f5fbc9a767e57d
-  label: '1'
-  change: same
-  reason: the run branch and the trunk are merged and the pair marker is imported from its new module;
-    computed values are unchanged
-- digest: e76e972ccf212d8d857cad6bfa5e1717bb987698b70cca9fcd3864f166ff2767
-  label: '1'
-  change: same
-  reason: the run branch and the trunk are merged; computed values are unchanged
-- digest: 5a6decd6118a6192ffc2bc4ec7bdfeb8b89be415133e886ae13be10c9e79e646
-  label: '1'
-  change: same
-  reason: the registry reads the features fact and supplied settings and gives the margins of one role;
-    computed values are unchanged
-- digest: 288f3106121c6442dfc2388a7a06accd3d955892017f468e37fa23ddfa94189a
-  label: '1'
-  change: same
-  reason: kinds, roles, stations, features and option names are checked while a project file is read,
-    and the code of query that states choices leaves the shared code; computed values are unchanged
 - digest: a69e8a4add3073f77f49421d7858ccb4ed043a76dac1af28b9268e294b89c720
   label: '1'
   change: same
-  reason: the merged code computes the same values
+  reason: the request, store verdict and wanted results are added; computed values are unchanged
 options:
   delivery_clock.zone:
   - digest: f97f34807f393e26b946900193ead95a8d7ebe2ee7d7ff2d45be545f13d5c43b
