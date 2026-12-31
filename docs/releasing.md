@@ -55,6 +55,12 @@ The workflow runs these jobs, and each starts only when all before it have passe
 
 The summary of the run shows the checksums of the files you approve.
 
+## After a release
+
+1. On PyPI, mark `0.1.0` as withdrawn (yank it), once `0.2.0` is published.
+2. Merge `main` back into `develop` through a pull request.
+3. Check that the package from PyPI and the archive at Zenodo state the identifier of the software, that the identifier leads to the new version, and that the release page shows the identifier of that version alone.
+
 ## When a job fails
 
 **Start the failed jobs again** when the cause was outside the repository, such as a site that did not answer. They take the files stored by the first start. A file the site already holds is passed over, and another file under the same version stops the job. The stored files are kept for 90 days.
