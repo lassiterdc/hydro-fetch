@@ -48,5 +48,10 @@
     "pair_id": "swmm-rain-stamps",
     "current": "hydro_fetch.delivery.rain_gage:interval_start",
     "legacy": "_old_code_to_refactor/from_multidriver_swg/_b_gen_wshed-precip-tseries-from-mrms.py:308-335"
+  },
+  {
+    "pair_id": "transposition_domain_rectangle",
+    "current": "hydro_fetch.query.region:location_from",
+    "legacy": "_old_code_to_refactor/hpc/_da2_resampling_to_same_tstep.py:208-214"
   }
 ]

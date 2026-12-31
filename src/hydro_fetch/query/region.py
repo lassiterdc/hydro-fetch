@@ -1,4 +1,4 @@
-"""Read a location, grow it by its buffer, put it on a grid, and give feature points and cells.
+"""Read a location and a feature file, put shapes on grids, and give feature points and cells.
 
 A location is held in one form of degrees: coordinates rounded to 1e-9 degree, and longitudes moved
 by whole turns into the narrowest range that holds the location across the 180-degree line. A file in
@@ -8,35 +8,45 @@ A buffer in kilometres is laid off on the ground: the union of the location and 
 points of its outline every 0.1 degree, each circle of 128 corners drawn around the true circle and
 neighbours joined by their convex hull. A buffer in degrees grows the four bounds into a rectangle.
 Putting the region on a grid adds corners along its edges when the coordinate systems differ, and
-refuses a grid whose cut runs inside the region.
+refuses a grid whose cut runs inside the region. Carrying a geometry to another grid follows the
+same rules and moves a shape outward by the largest deviation, so the result holds it.
+
+A feature file holds one named shape for each feature. It is checked as a whole: every fault is
+named in one refusal, before anything is retrieved.
 """
 
 from __future__ import annotations
 
 import hashlib
 import math
-from collections.abc import Iterable, Mapping
+from collections.abc import Callable, Iterable, Mapping
 from dataclasses import dataclass
 from pathlib import Path
 from typing import Any
 
 import geopandas
 import numpy as np
+import pandas
 import shapely
 from pyproj import CRS, Geod, Transformer
-from shapely.geometry import LineString, MultiPoint, MultiPolygon, Point, Polygon, box
+from shapely.geometry import LineString, MultiPoint, MultiPolygon, Point, Polygon, box, mapping
 from shapely.geometry.base import BaseGeometry
 
 from hydro_fetch.failures import ConfigurationError, Problem, ProcessingError
+from hydro_fetch.markers import replaces
+from hydro_fetch.product.canonical import canonical_bytes
 from hydro_fetch.product.grid import Grid
 
 __all__ = [
     "Buffer",
+    "Features",
     "Location",
     "Region",
+    "carry",
     "cell_of",
     "feature_point",
     "location_from",
+    "read_features",
     "read_location",
     "region_on",
 ]
@@ -84,25 +94,48 @@ class Region:
     rule: str
 
 
+@dataclass(frozen=True)
+class Features:
+    """The features of a file: names, shapes in degrees, the file's coordinate system and one digest."""
+
+    names: tuple[str, ...]
+    shapes: tuple[BaseGeometry, ...]
+    crs: str
+    named_by: str
+    digest: str
+
+
 # ---------------------------------------------------------------- reading a location
 
 
 def read_location(path: str | Path, kind: str) -> Location:
     """Read a vector file into one form of degrees and take the digest of the file."""
     source = Path(path)
+    frame_of = _frame_reader(source, "location.file")
+    digest = _digest_of(source)
+    return location_from(frame_of(), kind, digest)
+
+
+def _frame_reader(source: Path, where: str) -> Callable[[], Any]:
+    """Check that a vector file has one readable layer, and return the function that reads it."""
     if not source.exists():
-        raise ConfigurationError([Problem("location.file", "the file does not exist", str(source))])
+        raise ConfigurationError([Problem(where, "the file does not exist", str(source))])
     layer_names = _layers_of(source)
     if len(layer_names) > 1:
-        raise ConfigurationError([Problem("location.file", "the file has several layers", layer_names)])
-    digest = _digest_of(source)
-    try:
-        frame = geopandas.read_file(source, layer=layer_names[0]) if layer_names else geopandas.read_file(source)
-    except Exception as exc:  # noqa: BLE001 - a file the reader refuses is a configuration problem
-        raise ConfigurationError([Problem("location.file", f"the file could not be read: {exc}", str(source))]) from exc
-    return location_from(frame, kind, digest)
+        raise ConfigurationError([Problem(where, "the file has several layers", layer_names)])
+
+    def read() -> Any:
+        try:
+            return geopandas.read_file(source, layer=layer_names[0]) if layer_names else geopandas.read_file(source)
+        except Exception as exc:  # noqa: BLE001 - a file the reader refuses is a configuration problem
+            raise ConfigurationError([Problem(where, f"the file could not be read: {exc}", str(source))]) from exc
+
+    return read
 
 
+@replaces(
+    "_old_code_to_refactor/hpc/_da2_resampling_to_same_tstep.py:208-214", pair_id="transposition_domain_rectangle"
+)
 def location_from(frame: Any, kind: str, digest: str) -> Location:
     """Check a frame in memory, turn it into degrees, and put its longitudes into one range."""
     problems: list[Problem] = []
@@ -246,14 +279,19 @@ def _long_edge(geometry: BaseGeometry) -> tuple[tuple[float, float], tuple[float
     return None
 
 
+def _densified(geometry: BaseGeometry, crs: CRS) -> BaseGeometry:
+    """Add corners along the edges of an area in a map projection, so its edges can be turned into degrees."""
+    if crs.is_geographic or geometry.geom_type not in ("Polygon", "MultiPolygon"):
+        return geometry
+    factor = crs.axis_info[0].unit_conversion_factor or 1.0
+    return shapely.segmentize(geometry, _PROJECTED_FILE_STEP_DEGREES * _DEGREES_TO_METRES / factor)
+
+
 def _to_degrees(geometry: BaseGeometry, crs: CRS) -> BaseGeometry:
     if geometry.has_z:
         geometry = shapely.force_2d(geometry)
     transformer = Transformer.from_crs(crs, "EPSG:4326", always_xy=True)
-    if not crs.is_geographic and geometry.geom_type in ("Polygon", "MultiPolygon"):
-        factor = crs.axis_info[0].unit_conversion_factor or 1.0
-        step = _PROJECTED_FILE_STEP_DEGREES * _DEGREES_TO_METRES / factor
-        geometry = shapely.segmentize(geometry, step)
+    geometry = _densified(geometry, crs)
 
     def project(coords: np.ndarray) -> np.ndarray:
         x, y = transformer.transform(coords[:, 0], coords[:, 1])
@@ -638,9 +676,31 @@ def _place_on_degree_grid(
     return moved, (rectangle[0], rectangle[1], rectangle[2], rectangle[3]), rule
 
 
-def _place_on_projected_grid(
-    geometry: BaseGeometry, grid: Grid, grid_crs: CRS
-) -> tuple[BaseGeometry, tuple[float, float, float, float], str]:
+def _check_overlap(placed: BaseGeometry, original: BaseGeometry, grid: Grid) -> None:
+    """Raise when a geometry placed on a projected grid shares nothing with it."""
+    grid_box = box(grid.x[0], grid.y[0], grid.x[1], grid.y[1])
+    if isinstance(placed, Point | MultiPoint):
+        coords = shapely.get_coordinates(placed)
+        inside = (
+            (coords[:, 0] >= grid.x[0])
+            & (coords[:, 0] <= grid.x[1])
+            & (coords[:, 1] >= grid.y[0])
+            & (coords[:, 1] <= grid.y[1])
+        )
+        overlaps = bool(inside.any())
+    elif original.area > 0.0 and original.is_valid:
+        overlaps = placed.intersection(grid_box).area > 0.0
+    else:
+        coords = shapely.get_coordinates(placed)
+        unique = list(dict.fromkeys((float(x), float(y)) for x, y in coords))
+        contact: BaseGeometry = Point(unique[0]) if len(unique) == 1 else LineString(unique)
+        overlaps = contact.intersects(grid_box)
+    if not overlaps:
+        raise ProcessingError("the region does not overlap the grid")
+
+
+def _project_onto(geometry: BaseGeometry, grid: Grid, grid_crs: CRS) -> tuple[BaseGeometry, float]:
+    """Put a geometry in degrees on a projected grid, with the largest deviation of its edges."""
     transformer = Transformer.from_crs("EPSG:4326", grid_crs, always_xy=True)
     cell_x = (grid.x[1] - grid.x[0]) / grid.nx
     cell_y = (grid.y[1] - grid.y[0]) / grid.ny
@@ -651,34 +711,72 @@ def _place_on_projected_grid(
         max_deviation = 0.0
     else:
         projected, max_deviation = _project_polygonal(geometry, transformer, tolerance, unit_factor)
+    _check_overlap(projected, geometry, grid)
+    return projected, max_deviation
+
+
+def _place_on_projected_grid(
+    geometry: BaseGeometry, grid: Grid, grid_crs: CRS
+) -> tuple[BaseGeometry, tuple[float, float, float, float], str]:
+    projected, max_deviation = _project_onto(geometry, grid, grid_crs)
     minx, miny, maxx, maxy = projected.bounds
     rectangle = (minx - max_deviation, miny - max_deviation, maxx + max_deviation, maxy + max_deviation)
-    grid_box = box(grid.x[0], grid.y[0], grid.x[1], grid.y[1])
-    if isinstance(projected, Point | MultiPoint):
-        coords = shapely.get_coordinates(projected)
-        inside = (
-            (coords[:, 0] >= grid.x[0])
-            & (coords[:, 0] <= grid.x[1])
-            & (coords[:, 1] >= grid.y[0])
-            & (coords[:, 1] <= grid.y[1])
-        )
-        overlaps = bool(inside.any())
-    elif geometry.area > 0.0 and geometry.is_valid:
-        overlaps = projected.intersection(grid_box).area > 0.0
-    else:
-        coords = shapely.get_coordinates(projected)
-        unique = list(dict.fromkeys((float(x), float(y)) for x, y in coords))
-        contact: BaseGeometry = Point(unique[0]) if len(unique) == 1 else LineString(unique)
-        overlaps = contact.intersects(grid_box)
-    if not overlaps:
-        raise ProcessingError("the region does not overlap the grid")
     unit_name = grid_crs.axis_info[0].unit_name if grid_crs.axis_info else "grid units"
     rule = (
         f"corners added along every edge until the middle of each piece lies within a hundredth of a cell "
         f"of its curve in {grid.crs}, and the rectangle moved outward by the largest deviation found "
         f"({max_deviation:.6g} {unit_name})"
     )
-    return projected, (rectangle[0], rectangle[1], rectangle[2], rectangle[3]), rule
+    return projected, rectangle, rule
+
+
+# ---------------------------------------------------------------- carrying a geometry to another grid
+
+
+def carry(geometry: BaseGeometry, crs: Any, grid: Grid) -> BaseGeometry:
+    """Put a geometry given in `crs` on a grid, in the grid's coordinate system, so it holds the original.
+
+    The rules are those of `region_on`. Corners are added along edges that bend, and a shape is moved
+    outward by the largest deviation found.
+    """
+    source = CRS.from_user_input(crs)
+    target = CRS.from_user_input(grid.crs)
+    if not source.is_geographic:
+        if source.equals(target, ignore_axis_order=True):
+            _check_overlap(geometry, geometry, grid)
+            return geometry
+        deviation = _degree_deviation(geometry, source)
+        geometry = _normalize_degrees(_to_degrees(geometry, source))
+        if not np.isfinite(shapely.get_coordinates(geometry)).all():
+            raise ConfigurationError([Problem("region", _CUT_MESSAGE, "a point has no position")])
+        if isinstance(geometry, Polygon | MultiPolygon) and _encloses_pole(geometry):
+            raise ConfigurationError([Problem("region", _CUT_MESSAGE, "the outline encloses a pole")])
+        geometry = _outward(geometry, deviation)
+    if target.is_geographic:
+        return _place_on_degree_grid(geometry, grid)[0]
+    projected, deviation = _project_onto(geometry, grid, target)
+    return _outward(projected, deviation)
+
+
+def _outward(geometry: BaseGeometry, distance: float) -> BaseGeometry:
+    # A mitred join holds every point within the distance and keeps the corners of a rectangle.
+    return geometry.buffer(distance, join_style="mitre") if distance > 0.0 else geometry
+
+
+def _degree_deviation(geometry: BaseGeometry, crs: CRS) -> float:
+    """Return how far, in degrees, the edges of a projected area leave the chords `_to_degrees` draws."""
+    transformer = Transformer.from_crs(crs, "EPSG:4326", always_xy=True)
+    largest = 0.0
+    for ring in _rings(_densified(geometry, crs)):
+        corners = np.asarray(ring, dtype=float)
+        middles = 0.5 * (corners[:-1] + corners[1:])
+        x, y = transformer.transform(corners[:, 0], corners[:, 1])
+        middle_x, middle_y = transformer.transform(middles[:, 0], middles[:, 1])
+        x = np.unwrap(x, period=360.0)
+        across = (middle_x - 0.5 * (x[:-1] + x[1:]) + 180.0) % 360.0 - 180.0
+        up = middle_y - 0.5 * (y[:-1] + y[1:])
+        largest = max(largest, float(np.hypot(across, up).max()))
+    return largest
 
 
 def _project_point(coords: np.ndarray, transformer: Transformer) -> np.ndarray:
@@ -915,3 +1013,189 @@ def _cell_index(value: float, low: float, high: float, count: int) -> int | None
     if position >= count:
         return count - 1
     return int(math.floor(position))
+
+
+# ---------------------------------------------------------------- the features of a file
+
+
+def read_features(
+    path: str | Path,
+    name_column: str,
+    named_by: str,
+    cells: str,
+    grid: Grid,
+    region: BaseGeometry,
+) -> Features:
+    """Read a feature file and refuse it with every fault it has.
+
+    `cells` is the registry fact of the way chosen: `holds_point` needs the cell that holds the point
+    of a feature, `shares_ground` every cell of the grid that shares ground with it. `region` is the
+    geometry of the extent on `grid`, in the grid's coordinate system.
+    """
+    source = Path(path)
+    frame = _frame_reader(source, "features.file")()
+    problems: list[Problem] = []
+    crs = None if getattr(frame, "crs", None) is None else CRS.from_user_input(frame.crs)
+    if crs is None:
+        problems.append(Problem("features.crs", "the file has no coordinate system", str(source)))
+    geometries = _geometries_of(frame) if hasattr(frame, "geometry") else [None] * len(frame)
+    if not geometries:
+        problems.append(Problem("features", "the file has no feature", str(source)))
+
+    names: list[str] = []
+    if name_column in frame.columns:
+        rows: dict[str, list[int]] = {}
+        for index, value in enumerate(frame[name_column]):
+            name = "" if pandas.isna(value) else str(value)
+            names.append(name)
+            if not name.strip():
+                problems.append(Problem(f"features.feature[{index}]", "the name is empty", value))
+            else:
+                rows.setdefault(name, []).append(index)
+        problems.extend(
+            Problem("features.name", f"the name occurs {len(found)} times, at features {found}", name)
+            for name, found in rows.items()
+            if len(found) > 1
+        )
+    else:
+        problems.append(Problem("features.name_column", "the file has no such column", name_column))
+
+    shapely.prepare(region)
+    to_degrees = None if crs is None else Transformer.from_crs(crs, "EPSG:4326", always_xy=True)
+    shapes: list[BaseGeometry] = []
+    for index, geometry in enumerate(geometries):
+        label = names[index] if names and names[index].strip() else index
+        where = f"features.feature[{label}]"
+        fault = _shape_fault(geometry, cells, crs)
+        if fault is not None:
+            problems.append(Problem(where, *fault))
+            continue
+        if crs is None:
+            continue
+        if not _has_position(geometry, to_degrees):
+            problems.append(Problem(where, "the shape has a corner with no position in degrees", geometry.bounds))
+            continue
+        shape = _normalize_degrees(_to_degrees(geometry, crs))
+        if isinstance(shape, Polygon | MultiPolygon):
+            if _encloses_pole(shape):
+                problems.append(Problem(where, "the outline encloses a pole and has no one form in degrees", "pole"))
+                continue
+            if isinstance(shape, MultiPolygon):
+                shape = shapely.union_all(shape)
+            if not shape.is_valid:
+                reason = shapely.is_valid_reason(shape)
+                problems.append(Problem(where, "the outline does not form one shape in degrees", reason))
+                continue
+        shapes.append(shape)
+        problems.extend(_cell_problems(where, geometry, crs, shape, cells, grid, region))
+
+    if problems:
+        raise ConfigurationError(problems)
+    content = [{"name": name, "shape": mapping(shape)} for name, shape in zip(names, shapes, strict=True)]
+    return Features(
+        names=tuple(names),
+        shapes=tuple(shapes),
+        crs=crs.to_string(),
+        named_by=named_by,
+        digest=hashlib.sha256(canonical_bytes(content)).hexdigest(),
+    )
+
+
+def _has_position(geometry: BaseGeometry, to_degrees: Transformer) -> bool:
+    """Tell whether every corner of a shape, as the file holds it, has a position in degrees."""
+    corners = shapely.get_coordinates(geometry)
+    return bool(np.isfinite(to_degrees.transform(corners[:, 0], corners[:, 1])).all())
+
+
+def _shape_fault(geometry: Any, cells: str, crs: CRS | None) -> tuple[str, Any] | None:
+    """Return what is wrong with the shape of a feature as the file holds it, with the value."""
+    if geometry is None or geometry.is_empty:
+        return "the shape is empty", None
+    kind = str(geometry.geom_type)
+    if kind in ("Point", "MultiPoint") and cells == "holds_point":
+        if kind == "MultiPoint" and len(geometry.geoms) > 1:
+            return "the shape is several points, and a feature has one", len(geometry.geoms)
+        return None
+    if kind not in ("Polygon", "MultiPolygon") or geometry.convex_hull.area == 0.0:
+        return "the shape has no area", kind
+    if not geometry.is_valid:
+        return "the outline crosses itself", shapely.is_valid_reason(geometry)
+    if crs is not None and crs.is_geographic:
+        corners = _long_edge(geometry)
+        if corners is not None:
+            return (
+                "an edge spans 180 degrees or more; add a corner on the edge, or cut the shape in two at 180 degrees",
+                corners,
+            )
+    return None
+
+
+def _cell_problems(
+    where: str,
+    geometry: BaseGeometry,
+    crs: CRS,
+    shape: BaseGeometry,
+    cells: str,
+    grid: Grid,
+    region: BaseGeometry,
+) -> list[Problem]:
+    """Name a feature that needs no cell of the grid, or a cell the region does not hold."""
+    no_cell = [Problem(where, "the feature needs no cell of the grid", grid.crs)]
+    if cells == "holds_point":
+        cell = cell_of(feature_point(geometry, crs), grid)
+        if cell is None:
+            return no_cell
+        columns, rows = np.array([cell[0]]), np.array([cell[1]])
+    else:
+        grid_crs = CRS.from_user_input(grid.crs)
+        try:
+            if grid_crs.is_geographic:
+                placed = _place_on_degree_grid(shape, grid)[0]
+            elif crs.equals(grid_crs, ignore_axis_order=True):
+                placed = shapely.force_2d(geometry)
+            else:
+                placed = _project_onto(shape, grid, grid_crs)[0]
+        except ProcessingError:
+            return no_cell
+        except ConfigurationError as error:
+            return [Problem(where, item.message, item.value) for item in error.problems]
+        columns, rows = _cells_sharing_ground(placed, grid)
+        if not columns.size:
+            return no_cell
+    held = shapely.intersects(region, _cell_boxes(grid, columns, rows))
+    if held.all():
+        return []
+    missing = list(zip(columns[~held].tolist(), rows[~held].tolist(), strict=True))
+    message = f"the region does not hold {len(missing)} of the cells (column, row) the feature needs"
+    return [Problem(where, message, missing[:5])]
+
+
+def _cell_boxes(grid: Grid, columns: np.ndarray, rows: np.ndarray) -> np.ndarray:
+    """Return the cells as boxes drawn in by the border tolerance, so a touch of a border shares no ground."""
+    cell_x = (grid.x[1] - grid.x[0]) / grid.nx
+    cell_y = (grid.y[1] - grid.y[0]) / grid.ny
+    return shapely.box(
+        grid.x[0] + (columns + _CELL_TOLERANCE) * cell_x,
+        grid.y[0] + (rows + _CELL_TOLERANCE) * cell_y,
+        grid.x[0] + (columns + 1 - _CELL_TOLERANCE) * cell_x,
+        grid.y[0] + (rows + 1 - _CELL_TOLERANCE) * cell_y,
+    )
+
+
+def _cells_sharing_ground(shape: BaseGeometry, grid: Grid) -> tuple[np.ndarray, np.ndarray]:
+    """Return the columns and rows of the cells of the grid that share ground with a shape."""
+    cell_x = (grid.x[1] - grid.x[0]) / grid.nx
+    cell_y = (grid.y[1] - grid.y[0]) / grid.ny
+    min_x, min_y, max_x, max_y = shape.bounds
+    columns, rows = np.meshgrid(
+        np.arange(
+            max(math.floor((min_x - grid.x[0]) / cell_x), 0), min(math.ceil((max_x - grid.x[0]) / cell_x), grid.nx)
+        ),
+        np.arange(
+            max(math.floor((min_y - grid.y[0]) / cell_y), 0), min(math.ceil((max_y - grid.y[0]) / cell_y), grid.ny)
+        ),
+    )
+    columns, rows = columns.ravel(), rows.ravel()
+    shapely.prepare(shape)
+    shares = shapely.intersects(shape, _cell_boxes(grid, columns, rows))
+    return columns[shares], rows[shares]

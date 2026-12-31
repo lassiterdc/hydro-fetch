@@ -49,6 +49,10 @@ def _ratio(upper: float, **overrides: Any) -> dict[str, Any]:
     return step
 
 
+def _merge(second: str) -> dict[str, Any]:
+    return {"decision": "merge", "option": "pair", "inputs": {"second": second}}
+
+
 def test_a_corrected_entry_takes_the_steps_of_its_inputs_first():
     products = {
         "radar_rain": _entry(
@@ -63,7 +67,7 @@ def test_a_corrected_entry_takes_the_steps_of_its_inputs_first():
             input="radar_rain",
             steps=[
                 {"decision": "fill"},
-                _ratio(30, inputs={"aorc": "gauge_rain"}),
+                _merge("gauge_rain"),
             ],
         ),
     }
@@ -72,7 +76,7 @@ def test_a_corrected_entry_takes_the_steps_of_its_inputs_first():
     expansion = expand(config.products, "corrected", registry=REGISTRY)
 
     assert expansion.datasets == ("radar", "gauges")
-    assert [step.decision for step in expansion.steps] == ["estimator", "fill", "fill", "estimator"]
+    assert [step.decision for step in expansion.steps] == ["estimator", "fill", "fill", "merge"]
     assert [step.produces for step in expansion.steps] == [
         ("radar_rain",),
         ("corrected",),
@@ -83,7 +87,7 @@ def test_a_corrected_entry_takes_the_steps_of_its_inputs_first():
     assert expansion.steps[0].settings == {"upper": 20.0, "count": 1}
     assert expansion.steps[1].option == "missing"
     assert expansion.steps[1].settings == {}
-    assert expansion.steps[3].inputs == {"aorc": ("gauge_rain",)}
+    assert expansion.steps[3].inputs == {"second": ("gauge_rain",)}
 
 
 def test_the_steps_of_a_step_input_come_before_the_step_that_uses_it():
@@ -92,7 +96,7 @@ def test_the_steps_of_a_step_input_come_before_the_step_that_uses_it():
         "gauge_rain": _entry(datasets=["gauges"], steps=[{"decision": "fill"}]),
         "corrected": _entry(
             input="radar_rain",
-            steps=[_ratio(30, inputs={"aorc": "gauge_rain"})],
+            steps=[_merge("gauge_rain")],
         ),
     }
 
@@ -106,7 +110,7 @@ def test_an_entry_reached_twice_contributes_its_steps_once():
         "base": _entry(datasets=["radar"], steps=[_ratio(20)]),
         "once": _entry(
             input="base",
-            steps=[{"decision": "fill", "inputs": {"again": "base"}}],
+            steps=[_merge("base")],
         ),
     }
 
@@ -119,14 +123,15 @@ def test_an_entry_reached_twice_contributes_its_steps_once():
 def test_datasets_come_in_order_without_repeats():
     products = {
         "first": _entry(datasets=["radar"], steps=[]),
-        "second": _entry(datasets=["gauges", "radar"], steps=[]),
-        "top": _entry(input="first", steps=[{"decision": "fill", "inputs": {"more": "second"}}]),
+        "second": _entry(datasets=["gauges"], steps=[]),
+        "third": _entry(datasets=["radar"], steps=[]),
+        "top": _entry(input="first", steps=[_merge("second"), _merge("third")]),
     }
 
     datasets, steps = expand(_config(products).products, "top", registry=REGISTRY)
 
     assert datasets == ("radar", "gauges")
-    assert len(steps) == 1
+    assert len(steps) == 2
 
 
 def test_two_entries_that_name_each_other_are_refused():
