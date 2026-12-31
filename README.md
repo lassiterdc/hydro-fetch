@@ -34,6 +34,16 @@ Each run ends with a record: the code it tested, the tests it ranged over, and o
 
 `--locked` refuses to run when `pyproject.toml` and `uv.lock` disagree. After a change to the dependencies, run `uv lock` and commit the result.
 
+### Running the tests on the cluster
+
+```bash
+scripts/submit_tests [--purpose TEXT] [COMMIT]
+```
+
+This submits the whole suite of one commit as a Slurm job, the last commit of the checkout unless one is named. Set `HYDRO_FETCH_PROJECTS` to your copy of the private projects repository and `HYDRO_FETCH_MACHINE` to the name of a machine file in it that has a `slurm` entry. Work has to be committed first: with a changed or untracked file nothing is submitted.
+
+The command prints the job and its run folder, below the `outputs_root` of the machine file. After the job the folder holds the record, `record.xml`, and the output, `output.txt`. The command ends with 0 as soon as the job is queued, so read the verdict in the record. A job that is cancelled or killed leaves its folder; remove it by hand.
+
 ## License
 
 Licensed under the [GNU Affero General Public License v3.0 or later](LICENSE)
