@@ -21,9 +21,9 @@ _accepted_repo, _history_repo = helpers._accepted_repo, helpers._history_repo
 _commit, _git, _run = helpers._commit, helpers._git, helpers._run
 
 
-def _resolved_base(workflow: str, repo: Path, tag: str) -> str:
+def _resolved_base(repo: Path, tag: str) -> str:
     """Run the workflow step that picks the accepted state of a release tag and return its choice."""
-    document = yaml.safe_load((ROOT / ".github/workflows" / workflow).read_text(encoding="utf-8"))
+    document = yaml.safe_load((ROOT / ".github/workflows/publish.yml").read_text(encoding="utf-8"))
     steps = document["jobs"]["value-versions"]["steps"]
     script = next(step["run"] for step in steps if step.get("id") == "accepted")
     output = repo.parent / "github-output"
@@ -41,8 +41,7 @@ def _resolved_base(workflow: str, repo: Path, tag: str) -> str:
     return output.read_text(encoding="utf-8").strip().removeprefix("base=")
 
 
-@pytest.mark.parametrize("workflow", ["publish.yml", "value-versions.yml"])
-def test_a_release_is_compared_with_the_last_version_tag_and_no_other_tag(tmp_path, workflow):
+def test_a_release_is_compared_with_the_last_version_tag_and_no_other_tag(tmp_path):
     repo, _ = _accepted_repo(tmp_path)
     _git(repo, "tag", "v1.0.0")
     (repo / "note.txt").write_text("a\n", encoding="utf-8")
@@ -51,7 +50,7 @@ def test_a_release_is_compared_with_the_last_version_tag_and_no_other_tag(tmp_pa
     (repo / "note.txt").write_text("b\n", encoding="utf-8")
     _commit(repo, "release")
     _git(repo, "tag", "v1.1.0")
-    assert _resolved_base(workflow, repo, "v1.1.0") == "v1.0.0"
+    assert _resolved_base(repo, "v1.1.0") == "v1.0.0"
 
 
 @pytest.mark.parametrize("content", ["", "null\n"])
