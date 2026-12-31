@@ -11,7 +11,7 @@
 #   matplotlib 3.6.1 (recorded 3.6.0), cartopy 0.22.0 (recorded 0.21.0),
 #   shapely 1.8.5.post1 (recorded 1.8.4),
 #   numpy 1.23.5, pandas 1.5.3, scipy 1.9.3, dask 2022.9.0, rasterio 1.3.11,
-#   h5py 3.8.0 (recorded 3.7.0)
+#   h5py 3.8.0 (recorded 3.7.0), fiona 1.8.22 (recorded 1.8.13.post1 and 1.8.21)
 # Asked for by an old text and recorded in no legacy environment file:
 #   h5netcdf 1.0.2 (the netCDF writer's engine)
 # Guessed versions (no legacy environment file records them):
@@ -747,33 +747,29 @@ findlibs==0.1.5 \
     --hash=sha256:48088b276ea3699422fb3921934db05f9eddfb3cd3fb689c39f5127a97350661 \
     --hash=sha256:68bc98d26cbd73ea2a20ee11920f60d8ad29c504e2ce82191aafd8ef734cb865
     # via eccodes
-fiona==1.10.1 \
-    --hash=sha256:15751c90e29cee1e01fcfedf42ab85987e32f0b593cf98d88ed52199ef5ca623 \
-    --hash=sha256:29ceeb38e3cd30d91d68858d0817a1bb0c4f96340d334db4b16a99edb0902d35 \
-    --hash=sha256:30594c0cd8682c43fd01e7cdbe000f94540f8fa3b7cb5901e805c88c4ff2058b \
-    --hash=sha256:41cde2c52c614457e9094ea44b0d30483540789e62fe0fa758c2a2963e980817 \
-    --hash=sha256:4e82d18acbe55230e9cf8ede2a836d99ea96b7c0cc7d2b8b993e6c9f0ac14dc2 \
-    --hash=sha256:537872cbc9bda7fcdf73851c91bc5338fca2b502c4c17049ccecaa13cde1f18f \
-    --hash=sha256:632bc146355af5ff0d77e34ebd1be5072d623b4aedb754b94a3d8c356c4545ac \
-    --hash=sha256:65308b7a7e57fcc533de8a5855b0fce798faabc736d1340192dd8673ff61bc4e \
-    --hash=sha256:6e2a94beebda24e5db8c3573fe36110d474d4a12fac0264a3e083c75e9d63829 \
-    --hash=sha256:6f1242f872dc33d3b4269dcaebf1838a359f9097e1cc848b0e11367bce010e4d \
-    --hash=sha256:7338b8c68beb7934bde4ec9f49eb5044e5e484b92d940bc3ec27defdb2b06c67 \
-    --hash=sha256:8c32f424b0641c79f4036b96c2e80322fb181b4e415c8cd02d182baef55e6730 \
-    --hash=sha256:8c77fcfd3cdb0d3c97237965f8c60d1696a64923deeeb2d0b9810286cbe25911 \
-    --hash=sha256:94bd3d448f09f85439e4b77c38b9de1aebe3eef24acc72bd631f75171cdfde51 \
-    --hash=sha256:98fe556058b370da07a84f6537c286f87eb4af2343d155fbd3fba5d38ac17ed7 \
-    --hash=sha256:9a67bd88918e87d64168bc9c00d9816d8bb07353594b5ce6c57252979d5dc86e \
-    --hash=sha256:a00b05935c9900678b2ca660026b39efc4e4b916983915d595964eb381763ae7 \
-    --hash=sha256:b00ae357669460c6491caba29c2022ff0acfcbde86a95361ea8ff5cd14a86b68 \
-    --hash=sha256:b62aa8d5a0981bd33d81c247219b1eaa1e655e0a0682b3a4759fccc40954bb30 \
-    --hash=sha256:b7b4c3c97b1d64a1b3321577e9edaebbd36b64006e278f225f300c497cc87c35 \
-    --hash=sha256:be29044d4aeebae92944b738160dc5f9afc4cdf04f551d59e803c5b910e17520 \
-    --hash=sha256:f4b19cb5bd22443ef439b39239272349023556994242a8f953a0147684e1c47f \
-    --hash=sha256:f78b781d5bcbbeeddf1d52712f33458775dbb9fd1b2a39882c83618348dd730f \
-    --hash=sha256:fa7e7e5ad252ef29905384bf92e7d14dd5374584b525632652c2ab8925304670 \
-    --hash=sha256:fc7366f99bdc18ec99441b9e50246fdf5e72923dc9cbb00267b2bf28edd142ba
-    # via geopandas
+fiona==1.8.22 \
+    --hash=sha256:18649326a7724611b16b648e14fd094089d517413b95ac91d0cdb0adc5fcb8de \
+    --hash=sha256:3f26c8b6ea9bc92cbd52a4dd83ffd44472450bf92f4e3d4ef2341adc2f35a54d \
+    --hash=sha256:59a3800bc09ebee3516d64d02a8a6818d07ab1573c6096f3ef3468bf9f8f95f8 \
+    --hash=sha256:6ba2294bc6adcbc36229862667aac6b98e6c306e1958caf53b8bfcf9a3b8c77a \
+    --hash=sha256:75924f69c51db6e258c91308780546278028c509db12aa33a47692a0266c9667 \
+    --hash=sha256:89cfcc3bdb4aba7bba1eb552b3866b851334693ab694529803122b21f5927960 \
+    --hash=sha256:904793b17aee70ca9c3d582dbf01623eccfdeacd00c5e1a8e421be41f2e43d67 \
+    --hash=sha256:a82a99ce9b3e7825740157c45c9fb2259d4e92f0a886aaac25f0db40ffe1eea3 \
+    --hash=sha256:b5cad3424b7473eb0e19f17ee45abec92133a694a4b452a278f02e3b8d0f810f \
+    --hash=sha256:b88e2e6548a41c1dfa3f96c8275ff472a3edca729e14a641c0fa5b2e146a8ab5 \
+    --hash=sha256:c28d9ffa5d230a1d9eaf571529fa9eb7573d39613354c090ad077ad153a37ee1 \
+    --hash=sha256:c4aafdd565b3a30bdd78cafae35d4945f6741eef31401c1bb1e166b6262d7539 \
+    --hash=sha256:ce9a22c9883cc5d11c05ba3fb9db5082044a07c6b299753ea5bb8e178b8ba53b \
+    --hash=sha256:d0df3e105ad7f0cca5f16b441c232fd693ef6c4adf2c1b6271aaaa1cdc06164d \
+    --hash=sha256:d47777890aa1d715025abc7a6d6b2a6bb8d2a37cc94c44ce95940b80eda21444 \
+    --hash=sha256:df34c980cd7396adfbc89bbb363bdd6e358c76f91969fc98c9dfc076dd11638d \
+    --hash=sha256:e33860aaf70bbd2726cff12fd3857bd832b6dc2ad3ce4b27e7563bd68abdc26f \
+    --hash=sha256:e3ed1c0c1c60f710a612aaeb294de54214d228c4ef40e0c1dc159e46f86a9446 \
+    --hash=sha256:ed75dd29c89e0e455e3a322f28cd92f192bcb8fced16e2bfb6422a7f95ffe5e9
+    # via
+    #   -r tests/equivalence/environment/old-requirements.in
+    #   geopandas
 flox==0.5.10 \
     --hash=sha256:bc8af7367cfa8f3eac7c8c4f71ee02d77aff3d25da62bf61b9a7ed1920cf900c \
     --hash=sha256:e624bed19c37ebdd5709d7af2affa1b63d8da1b4ce5cb83325173b7ee4dd0b4c
@@ -1558,6 +1554,10 @@ multidict==7.3.0 \
     # via
     #   aiohttp
     #   yarl
+munch==4.0.0 \
+    --hash=sha256:542cb151461263216a4e37c3fd9afc425feeaf38aaa3025cd2a981fadb422235 \
+    --hash=sha256:71033c45db9fb677a0b7eb517a4ce70ae09258490e419b0e7f00d1e386ecb1b4
+    # via fiona
 netcdf4==1.6.1 \
     --hash=sha256:097aaef9fdcecbd763e083aad821b56af16ae1d19ba5236c0fde85523ca4e00d \
     --hash=sha256:17f89ae686ccaf8a21b527c07ef871787b157aeca44789fb24b0976a147cf93e \
@@ -2174,7 +2174,9 @@ scipy==1.9.3 \
 setuptools==84.2.1 \
     --hash=sha256:3ff8b3b5492a0aa66960f4419365a86b84e013070d4313e4d4a6894f5d64d6bc \
     --hash=sha256:ca140b45d5325a9478f880e351484f62fef15f336462e449ca0c03c873d589c2
-    # via rasterio
+    # via
+    #   fiona
+    #   rasterio
 shapely==1.8.5.post1 \
     --hash=sha256:02dd5d7dc6e46515d88874134dc8fcdc65826bca93c3eecee59d1910c42c1b17 \
     --hash=sha256:0b4ee3132ee90f07d63db3aea316c4c065ed7a26231458dda0874414a09d6ba3 \
@@ -2225,7 +2227,9 @@ shapely==1.8.5.post1 \
 six==1.17.0 \
     --hash=sha256:4721f391ed90541fddacab5acf947aa0d3dc7d27b2e1e8eda2be8970586c3274 \
     --hash=sha256:ff70335d468e7eb6ec65b95b99d3a2836546063f63acc5171de367e834932a81
-    # via python-dateutil
+    # via
+    #   fiona
+    #   python-dateutil
 snuggs==1.4.7 \
     --hash=sha256:501cf113fe3892e14e2fee76da5cd0606b7e149c411c271898e6259ebde2617b \
     --hash=sha256:988dde5d4db88e9d71c99457404773dabcc7a1c45971bfbe81900999942d9f07

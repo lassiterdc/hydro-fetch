@@ -81,7 +81,10 @@ def test_a_missing_hook_is_reported(repo, capsys):
     assert capsys.readouterr().out == ""
 
 
-@pytest.mark.parametrize("command", ["pip install pytest", "uv pip install x", "uv run --with pyyaml python x.py"])
+@pytest.mark.parametrize(
+    "command",
+    ["pip install pytest", "apt-get -y install jq", "uv --quiet add x", "uv run --with pyyaml python x.py"],
+)
 def test_a_workflow_that_names_a_library_is_refused(repo, command):
     workflows = repo / ".github/workflows"
     workflows.mkdir(parents=True)
@@ -117,6 +120,7 @@ def test_the_commit_to_compare_with(repo, tmp_path, monkeypatch):
     git(repo, "update-ref", "refs/remotes/origin/develop", "HEAD")
     commit(repo, "two")
     git(repo, "tag", "checkpoint")
+    git(repo, "tag", "v1.1.0rc1")  # a trial is not what a release is compared with
     commit(repo, "three")
     git(repo, "tag", "v1.1.0")
     assert check.accepted_base() == first  # on a laptop: what `origin` already has

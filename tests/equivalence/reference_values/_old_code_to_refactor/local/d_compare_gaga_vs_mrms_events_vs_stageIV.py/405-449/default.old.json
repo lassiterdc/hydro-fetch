@@ -2,14 +2,14 @@
   "archive": null,
   "digests": {
     "case": "04e7d83a2a619db5e4b4ab189a7b71bf1b5bb5b644e30c88d9e1ee6202bff342",
-    "environment": "13383562d82b31ca01674931e62ddc5e298f89ce714ffbb2cc54149a814b070b",
+    "environment": "0c47cdf65c7a3bd82a9fcc23a1252ffee68b4fec7ea7019492a4a0fca4727d89",
     "picker": "ace5fdefc3e0e7720347dd7124c8bc94efcd0fc2ed987a8850c782390d6a7105",
     "prepare": "7cb2fc09b88e0fd5237c554b6c8717c76568519522c358f38607438be7fbcda5",
     "texts": "1e68073fe5f178835a9a4ffcf30999c7124e816f2ee8f8b3313a0d1f2b1f2d6a"
   },
   "error": "ValueError: \n0.5 \\le \\mu_{MRMS} \\le 0.75 \\ (\\alpha=95 \\%) \n    ^\nUnknown symbol: \\le, found '\\'  (at char 4), (line:1, col:5)",
   "identity": {
-    "lock_digest": "73fc9feda1e1a8c92573c675dd8e9cf6187e707128e1185c71887739cfbc913a",
+    "lock_digest": "ddef23cbadcc164718878a789d495fdee3496b26f9cbc4d04eba212c792bb180",
     "machine": "x86_64",
     "python_version": "3.11.15",
     "settings_digest": "2b9345ad40ccaef01f6757efd93c2776f27677f1ec3dfcc8d6bbd5455438be33"

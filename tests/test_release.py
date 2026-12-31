@@ -94,6 +94,18 @@ def test_one_job_builds_the_files_and_every_later_job_takes_them():
         assert "dist/*.whl dist/*.tar.gz dist/SHA256SUMS uv.lock" in commands(JOBS[name])
 
 
+def test_a_second_start_can_store_its_test_reports_but_not_other_package_files():
+    """A stored name is taken once, so a second start of a failed test job has to replace its report."""
+    uploads = {
+        step["with"]["name"]: step["with"].get("overwrite", False)
+        for job in workflow("checks.yml").values()
+        for step in job.get("steps", [])
+        if "upload-artifact" in step.get("uses", "")
+    }
+    assert uploads.pop("package-files") is False
+    assert uploads and all(uploads.values()), uploads
+
+
 def git(root: Path, *args: str) -> None:
     command = ["git", "-c", "user.name=t", "-c", "user.email=t@example.org", "-c", "commit.gpgsign=false", *args]
     subprocess.run(command, cwd=root, check=True, capture_output=True)
@@ -175,12 +187,18 @@ def report(folder: Path, verdict: str, whole: str) -> None:
 
 def test_the_notes_name_what_is_left_out_and_need_a_whole_run_that_passed(tmp_path):
     report(tmp_path / "good/test-report-3.11", "pass", "yes")
+    (tmp_path / "good/test-report-corpus").mkdir()
+    (tmp_path / "good/test-report-corpus/locked.xml").write_text(
+        '<testsuites><testsuite><testcase classname="tests.d" name="test_e"><skipped message="no data"/>'
+        "</testcase></testsuite></testsuites>"
+    )
     target = tmp_path / "notes.md"
     arguments = ["notes", "--tag", "v0.2.0rc1", "--output", str(target), "--reports"]
     assert release.main([*arguments, str(tmp_path / "good")]) == 0
     text = target.read_text(encoding="utf-8")
     assert "trial" in text and "- acquisition: " in text and "- `tests/a.py::test_c: why`" in text
     assert "- estate: " not in text
+    assert "- `tests/d.py::test_e - no data`" in text
     for verdict, whole in (("fail", "yes"), ("pass", "no")):
         report(tmp_path / f"{verdict}-{whole}", verdict, whole)
         assert release.main([*arguments, str(tmp_path / f"{verdict}-{whole}")]) == 1

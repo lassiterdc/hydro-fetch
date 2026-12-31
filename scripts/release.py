@@ -32,6 +32,7 @@ from pathlib import Path
 from xml.etree import ElementTree
 
 from check_package import CheckError, pair
+from list_test_outcomes import read_lines
 
 ROOT = Path(__file__).resolve().parent.parent
 USE_PACKAGE = ROOT / "scripts" / "use_package.py"
@@ -102,8 +103,13 @@ def reports(folder: Path) -> list[dict[str, str]]:
     return records
 
 
-def skipped_tests(records: list[dict[str, str]]) -> list[str]:
-    return sorted({line for record in records for line in record.get("skipped", "").splitlines() if line})
+def skipped_tests(folder: Path) -> list[str]:
+    """The skipped tests of every report below `folder`, once the whole runs are seen to have passed."""
+    found = {line for record in reports(folder) for line in record.get("skipped", "").splitlines() if line}
+    for path in folder.rglob("*.xml"):
+        if path.name != "tests.xml":  # a report of some of the tests has no run record
+            found.update(line.removeprefix("skipped ") for line in read_lines(path) if line.startswith("skipped "))
+    return sorted(found)
 
 
 def listed_files(site: str, version: str) -> dict[str, str]:
@@ -169,7 +175,7 @@ def notes(tag: str, folder: Path, target: Path) -> None:
     lines += ["## Not part of this version", ""]
     lines += [f"- {system['name']}: {system['sentence']}" for system in systems if not system["complete"]]
     lines += ["", "## Skipped tests", ""]
-    lines += [f"- `{test}`" for test in skipped_tests(reports(folder))] or ["None."]
+    lines += [f"- `{test}`" for test in skipped_tests(folder)] or ["None."]
     target.write_text("\n".join(lines) + "\n", encoding="utf-8")
 
 
@@ -197,7 +203,7 @@ def main(arguments: list[str] | None = None) -> int:
             for name, digest in checksums(given.files).items():
                 print(f"{digest}  {name}")
         elif given.step == "record":
-            for test in skipped_tests(reports(given.reports)):
+            for test in skipped_tests(given.reports):
                 print(f"skipped: {test}")
         elif given.step == "compare":
             compare(given.site, given.tag.removeprefix("v"), given.files, given.upload)
@@ -205,7 +211,7 @@ def main(arguments: list[str] | None = None) -> int:
             install(given.tag.removeprefix("v"), given.files)
         else:
             notes(given.tag, given.reports, given.output)
-    except (ReleaseError, CheckError, OSError, ElementTree.ParseError) as error:
+    except (ReleaseError, CheckError, OSError, ValueError, ElementTree.ParseError) as error:
         print(f"release: {error}", file=sys.stderr)
         return 1
     return 0
