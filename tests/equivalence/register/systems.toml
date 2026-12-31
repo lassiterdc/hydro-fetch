@@ -41,7 +41,7 @@ complete = false
 [[system]]
 name = "delivery"
 sentence = "Handing products to their users."
-complete = false
+complete = true
 
 [[system]]
 name = "estate"

@@ -13,7 +13,6 @@ Not part of this version:
 - reduction
 - query
 - orchestration
-- delivery
 - approach-comparison
 - fitness
 - documentation-and-examples
