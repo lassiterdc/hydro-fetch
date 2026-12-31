@@ -111,6 +111,22 @@ def test_a_stray_reference_is_found_beside_a_kept_one(tmp_path, capsys):
     assert sp.main([], root) == 2  # gitleaks would obey it
 
 
+def test_text_that_begins_like_a_binary_file_is_read(tmp_path):
+    root = make_repo(tmp_path / "r")
+    head = commit(root, {"a.md": f"MZ {REF}\n"}, f"SQLi: {REF}")
+    assert places(root, tmp_path) == (1, {"a.md:1", f"{head} message"})
+
+
+def test_a_path_that_turns_from_a_file_into_a_folder_is_scanned(tmp_path):
+    origin = make_repo(tmp_path / "origin")
+    commit(origin, {"x": "1\n"})
+    (origin / "x").unlink()
+    commit(origin, {"x/y": f"# {REF}\n"})
+    root = tmp_path / "clone"
+    git(tmp_path, "clone", "-q", str(origin), str(root))
+    assert places(root, tmp_path, "--published")[0] == 1
+
+
 def test_old_history_is_passed_over_except_by_the_published_form(tmp_path, monkeypatch):
     origin = make_repo(tmp_path / "origin")
     old = commit(origin, {"a.py": "x = 1\n"}, f"about {REF}")

@@ -102,6 +102,12 @@ def test_no_difference_lists_what_a_person_looks_at(capsys):
     assert not written
 
 
+def test_an_answer_that_cannot_be_read_is_not_a_difference_or_agreement():
+    stored = answers()
+    del stored["repos/lassiterdc/hydro-fetch_projects"]["visibility"]
+    assert check_settings.main([], stub(stored, [])) == 2
+
+
 def test_each_difference_is_named(capsys):
     stored = answers()
     stored[f"{REPO}/rulesets?includes_parents=false"][1]["name"] = "old-guard"  # so `develop` is gone

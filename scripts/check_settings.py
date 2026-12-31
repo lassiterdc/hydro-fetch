@@ -182,6 +182,9 @@ def main(argv: list[str] | None = None, api: Api = gh) -> int:
     except GitHubError as error:
         print(error, file=sys.stderr)
         return 2
+    except Exception as error:  # an uncaught error would end with 1, which means differences
+        print(f"an answer of GitHub could not be read: {type(error).__name__}: {error}", file=sys.stderr)
+        return 2
 
     if name is not None:
         print(f"set `{name}`")

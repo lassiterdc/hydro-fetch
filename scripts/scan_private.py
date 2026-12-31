@@ -288,9 +288,9 @@ def fetch_gitleaks(folder: Path) -> Path:
 
 def read_private_list(file: str | None) -> str | None:
     """The text of the private list, checked to build on the public settings."""
-    text = Path(file).read_text(encoding="utf-8") if file else os.environ.get("PRIVATE_PATTERNS", "")
+    text = os.environ.get("PRIVATE_PATTERNS", "") if file is None else Path(file).read_text(encoding="utf-8")
     if not text.strip():
-        if file:
+        if file is not None:
             raise ScanError("the private list is empty")
         return None
     try:
@@ -315,19 +315,21 @@ def run_gitleaks(target: Target, private: str | None) -> list[dict[str, str]]:
             settings = "private.toml"
             (folder / settings).write_text(private, encoding="utf-8")
 
-        written: dict[str, tuple[str, str]] = {}  # path under tree/ -> (commit, path)
-        copies: dict[str, int] = {}
-        for (path, content), commit in target.files.items():
-            number = copies[path] = copies.get(path, 0) + 1
+        # gitleaks takes a file that begins like a program or an archive, `MZ` or `SQLi` for
+        # example, for a binary one and does not read it. Text therefore gets an empty first line.
+        written: dict[str, tuple[str, str, int]] = {}  # path under tree/ -> (commit, path, added lines)
+        for number, ((path, content), commit) in enumerate(target.files.items()):
+            # A folder for each: one path can be a file in one commit and a folder in another.
             relative = f"{number}/{path}"
             file = folder / "tree" / relative
             file.parent.mkdir(parents=True, exist_ok=True)
-            file.write_bytes(content)
-            written[relative] = (commit, path)
+            added = 0 if b"\0" in content else 1
+            file.write_bytes(b"\n" * added + content)
+            written[relative] = (commit, path, added)
         for listing, entries in target.lists.items():
             file = folder / "tree" / listing
             file.parent.mkdir(parents=True, exist_ok=True)
-            file.write_bytes(b"".join(os.fsencode(text) + b"\n" for text, _ in entries))
+            file.write_bytes(b"".join(b"\n" + os.fsencode(text) for text, _ in entries))
 
         done = subprocess.run(
             [
@@ -357,16 +359,17 @@ def run_gitleaks(target: Target, private: str | None) -> list[dict[str, str]]:
     for found in report:
         relative = found["File"].removeprefix("tree/")
         hits.append((found["RuleID"], relative, found["StartLine"]))
-    named = {names[line - 1] for _, relative, line in hits if relative == FILE_NAMES}
+    # Line 1 of a list is the empty one, so its entries start at line 2.
+    named = {names[line - 2] for _, relative, line in hits if relative == FILE_NAMES}
     findings = set()
     for rule, relative, line in hits:
         if relative in places:
-            place = places[relative][line - 1]
+            place = places[relative][line - 2]
         else:
-            commit, path = written[relative]
+            commit, path, added = written[relative]
             if " ".join(path.splitlines()) in named:
                 path = "(a file with a reference in its name)"
-            place = f"{commit} {path}:{line}" if commit else f"{path}:{line}"
+            place = f"{commit} {path}:{line - added}" if commit else f"{path}:{line - added}"
         findings.add((place, rule))
     return [{"rule": rule, "place": place} for place, rule in sorted(findings)]
 
