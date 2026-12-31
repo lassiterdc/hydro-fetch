@@ -15,7 +15,7 @@ A version whose number ends in `rc` and a digit, such as `0.2.0rc1`, is a trial.
 On `develop`, through a pull request:
 
 1. State the version and the date in `CITATION.cff` and in the newest heading of `HISTORY.md`, as `## VERSION - YYYY-MM-DD`. The date may not be after the day you set the tag.
-2. For a trial, the `message` of `CITATION.cff` is `This is a trial release. Do not cite it.` and no identifier is stated anywhere. A release has another message, and states its identifier in `CITATION.cff`, `README.md` and `docs/index.md`.
+2. For a trial, the `message` of `CITATION.cff` is `This is a trial release. Do not cite it.` and no identifier is stated except that of the software as a whole, `10.5281/zenodo.25849674`. A release has another message, and states its identifier in `CITATION.cff`, `README.md` and `docs/index.md`.
 3. Renew the list of finished systems from the planning records:
 
     ```bash
