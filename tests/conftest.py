@@ -4,13 +4,17 @@ Every run prints its record at the end. With ``--junitxml=PATH`` the same facts
 are also properties of the report's test suite. Read the verdict there and not
 the report's own counts, which show no failure for an interrupted run.
 
-Only Python and pytest are needed here.
+With ``-n`` (pytest-xdist) the workers collect and run the tests, and the process
+that started them alone writes the record.
+
+Only Python and pytest are needed here; pytest-xdist is not.
 """
 
 from __future__ import annotations
 
 import importlib
 import importlib.metadata
+import json
 import os
 import platform
 import re
@@ -43,6 +47,10 @@ def pytest_configure(config: pytest.Config) -> None:
     pytest empties the folder named by ``--basetemp`` when a run starts, and with
     it the files of another run using it. So the run gets a new folder inside.
     """
+    if hasattr(config, "workerinput"):
+        # An xdist worker: xdist put its folder inside the one of the process that started it.
+        config.pluginmanager.register(WorkerCollection(config), "run-record")
+        return
     parent = config.option.basetemp
     if parent is not None:
         os.makedirs(parent, exist_ok=True)
@@ -51,23 +59,88 @@ def pytest_configure(config: pytest.Config) -> None:
     config.pluginmanager.register(RunRecord(config, folder), "run-record")
 
 
-class RunRecord:
+def load_package() -> tuple[str, int]:
+    """Where ``hydro_fetch`` was loaded from, and the status to stop with unless that is this checkout (else 0)."""
+    try:
+        loaded = importlib.import_module("hydro_fetch").__file__
+    except Exception as error:
+        return f"could not be loaded: {type(error).__name__}: {error}", 1
+    if loaded is None or Path(loaded).resolve() != PACKAGE_FILE:
+        return str(loaded), VOID_STATUS
+    return str(loaded), 0
+
+
+def stop_message(tested_code: str, status: int) -> str:
+    if status == VOID_STATUS:
+        return f"VOID: hydro_fetch was loaded from {tested_code}, not {PACKAGE_FILE}"
+    return f"hydro_fetch {tested_code}"
+
+
+class Collection:
+    """What collecting found. A serial run collects itself; under xdist every worker does."""
+
+    def __init__(self, config: pytest.Config) -> None:
+        self.config = config
+        self.tests: list[str] = []
+        self.left_out: dict[str, str] = {}
+        self.unreadable: dict[str, str] = {}
+        self.skipped: dict[str, str] = {}
+
+    @pytest.hookimpl(wrapper=True, tryfirst=True)
+    def pytest_collection_modifyitems(self, items: list[pytest.Item]) -> Iterator[None]:
+        self.tests = [item.nodeid for item in items]
+        return (yield)
+
+    def pytest_deselected(self, items: list[pytest.Item]) -> None:
+        self.left_out.update((item.nodeid, "left out by a selection") for item in items)
+
+    def pytest_collectreport(self, report: pytest.CollectReport) -> None:
+        if report.failed:
+            self.unreadable[report.nodeid] = report.longreprtext
+        elif report.skipped:
+            self.skipped[report.nodeid] = skip_reason(report)
+
+
+class WorkerCollection(Collection):
+    """An xdist worker: it checks the code it loads and hands on what it collected."""
+
+    @pytest.hookimpl(wrapper=True, tryfirst=True)
+    def pytest_collection(self) -> Iterator[None]:
+        tested_code, status = load_package()
+        if status:
+            self.config.workeroutput["package"] = (tested_code, status)
+            pytest.exit(stop_message(tested_code, status), returncode=status)
+        return (yield)
+
+    @pytest.hookimpl(tryfirst=True)
+    def pytest_collection_finish(self) -> None:
+        """Write the facts to a file, before xdist says that this worker has collected.
+
+        A file, because xdist passes on only one of two reports with the same text,
+        no deselection, and nothing of a worker that dies.
+        """
+        facts = {name: getattr(self, name) for name in ("tests", "left_out", "unreadable", "skipped")}
+        worker = self.config.workerinput
+        Path(worker["record_folder"], f"{worker['workerid']}.json").write_text(json.dumps(facts), encoding="utf-8")
+
+
+class RunRecord(Collection):
     """Collects the facts of one run, works out its verdict, and reports both."""
 
     def __init__(self, config: pytest.Config, folder: Path) -> None:
-        self.config = config
+        super().__init__(config)
         self.folder = folder
         self.clock = time.monotonic()
         self.xml: LogXML | None = None
         self.collecting = False
         self.own_code = False
         self.void = False
-        self.tests: list[str] = []
+        self.distributed = False
+        self.internal_error = False
+        self.lost_workers: dict[str, str] = {}
+        self.interrupted_workers: set[object] = set()
         self.passed: set[str] = set()
         self.failed: dict[str, str] = {}
-        self.unreadable: dict[str, str] = {}
-        self.left_out: dict[str, str] = {}
-        self.skipped: dict[str, str] = {}
         self.expected_failures: dict[str, str] = {}
         self.printed: list[str] = []
         self.facts = {
@@ -89,42 +162,72 @@ class RunRecord:
         if self.xml:
             Path(self.xml.logfile).unlink(missing_ok=True)
 
-    @pytest.hookimpl(tryfirst=True)
-    def pytest_collection(self) -> None:
+    @pytest.hookimpl(wrapper=True, tryfirst=True)
+    def pytest_collection(self) -> Iterator[None]:
         """Stop before any test unless ``hydro_fetch`` is the one of this checkout.
 
         Nothing before this may touch the search path. pytest writes no report
         for a run stopped before its collection, so the check is not earlier.
+        A wrapper, because xdist ends the collection of the starting process.
         """
         self.collecting = True
-        try:
-            loaded = importlib.import_module("hydro_fetch").__file__
-        except Exception as error:
-            self.facts["tested_code"] = f"could not be loaded: {type(error).__name__}: {error}"
-            pytest.exit(f"hydro_fetch {self.facts['tested_code']}", returncode=1)
-        self.facts["tested_code"] = str(loaded)
-        if loaded is None or Path(loaded).resolve() != PACKAGE_FILE:
-            self.void = True
-            self.facts["expected_code"] = str(PACKAGE_FILE)
-            pytest.exit(f"VOID: hydro_fetch was loaded from {loaded}, not {PACKAGE_FILE}", returncode=VOID_STATUS)
-        self.own_code = True
-
-    @pytest.hookimpl(wrapper=True, tryfirst=True)
-    def pytest_collection_modifyitems(self, items: list[pytest.Item]) -> Iterator[None]:
-        self.tests = [item.nodeid for item in items]
+        self.take_package(*load_package())
         return (yield)
 
-    def pytest_deselected(self, items: list[pytest.Item]) -> None:
-        self.left_out.update((item.nodeid, "left out by a selection") for item in items)
+    def take_package(self, tested_code: str, status: int) -> None:
+        """Note where this process or a worker loaded ``hydro_fetch`` from, and stop if it may not be tested."""
+        self.facts["tested_code"] = tested_code
+        if not status:
+            self.own_code = True
+            return
+        self.void = status == VOID_STATUS
+        if self.void:
+            self.facts["expected_code"] = str(PACKAGE_FILE)
+        # Nothing is collected in a serial run that stops here, whatever other workers found.
+        self.tests = []
+        for found in (self.left_out, self.unreadable, self.skipped, self.failed, self.expected_failures, self.passed):
+            found.clear()
+        pytest.exit(stop_message(tested_code, status), returncode=status)
 
-    def pytest_collectreport(self, report: pytest.CollectReport) -> None:
-        if report.failed:
-            self.unreadable[report.nodeid] = report.longreprtext
-        elif report.skipped:
-            self.skipped[report.nodeid] = skip_reason(report)
+    @pytest.hookimpl(optionalhook=True)
+    def pytest_configure_node(self, node) -> None:
+        self.distributed = True
+        node.workerinput["record_folder"] = str(self.folder)
+
+    @pytest.hookimpl(optionalhook=True)
+    def pytest_xdist_node_collection_finished(self, node) -> None:
+        found = json.loads((self.folder / f"{node.gateway.id}.json").read_text(encoding="utf-8"))
+        self.tests = found["tests"]
+        self.left_out = found["left_out"]
+        # In the order of the file; the reports xdist passed on add only what no worker's file has.
+        self.unreadable = found["unreadable"] | self.unreadable
+        self.skipped = found["skipped"] | self.skipped
+        # A serial run then runs no test, and xdist would run those of the other files.
+        if found["unreadable"] and not self.config.option.continue_on_collection_errors:
+            pytest.exit(
+                f"Interrupted: errors during collection: {len(found['unreadable'])}",
+                returncode=pytest.ExitCode.INTERRUPTED,
+            )
+
+    @pytest.hookimpl(optionalhook=True)
+    def pytest_testnodedown(self, node, error: object) -> None:
+        package = getattr(node, "workeroutput", {}).get("package")
+        if package:
+            self.take_package(*package)
+        elif error == "keyboard-interrupt":
+            self.interrupted_workers.add(node)
+        elif error:
+            self.lost_workers[node.gateway.id] = str(error)
+
+    def pytest_internalerror(self) -> None:
+        self.internal_error = True  # of a worker too, which need not change the exit status
 
     def pytest_runtest_logreport(self, report: pytest.TestReport) -> None:
-        if report.failed:
+        if report.when == "???":  # xdist's report on the test of a worker that went down
+            # An interrupted test has no result in a serial run, so it is not reached.
+            if report.node not in self.interrupted_workers:
+                self.failed[report.nodeid] = "the worker running it crashed"
+        elif report.failed:
             self.failed[report.nodeid] = f"failed in {report.when}"
         elif report.skipped and hasattr(report, "wasxfail"):
             self.expected_failures[report.nodeid] = report.wasxfail or "no reason given"
@@ -141,9 +244,15 @@ class RunRecord:
         not_reached = {
             test: "the run ended early" for test in self.tests if test not in reached and test not in self.left_out
         }
+        if self.distributed:  # results arrive as the workers finish them
+            position = {test: number for number, test in enumerate(self.tests)}
+            self.failed = in_order(self.failed, position)
+            self.expected_failures = in_order(self.expected_failures, position)
+            self.skipped = in_order(self.skipped, position)
+        broken = self.failed or self.unreadable or not_reached or self.lost_workers or self.internal_error
         if self.void:
             verdict = "VOID"
-        elif exitstatus == 0 and self.tests and not (self.failed or self.unreadable or not_reached):
+        elif exitstatus == 0 and self.tests and not broken:
             verdict = "pass"
         else:
             verdict = "fail"
@@ -162,6 +271,8 @@ class RunRecord:
             "left_out": self.left_out,
             "not_reached": not_reached,
         }
+        if self.lost_workers:
+            lists["lost_workers"] = self.lost_workers
         if self.xml:
             for name, value in self.facts.items():
                 self.xml.add_global_property(name, value)
@@ -213,6 +324,11 @@ def library_versions() -> str:
         except importlib.metadata.PackageNotFoundError:
             versions.append(f"{name} not installed")
     return ", ".join(versions)
+
+
+def in_order(entries: dict[str, str], position: Mapping[str, int]) -> dict[str, str]:
+    """The entries in the order of the tests; those of files, which are no tests, stay in front."""
+    return dict(sorted(entries.items(), key=lambda entry: position.get(entry[0], -1)))
 
 
 def ranges_over_all_tests(config: pytest.Config) -> bool:
