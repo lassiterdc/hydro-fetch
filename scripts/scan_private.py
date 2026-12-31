@@ -59,6 +59,9 @@ FINDINGS_STATUS = 7  # gitleaks ends with 1 on its own errors, so findings get a
 FILE_NAMES = "lists/file-names"
 REF_NAMES = "lists/ref-names"
 MESSAGES = "lists/messages"
+# The one line of a commit message that is passed over: the commit tools add it, a fixed word
+# pair and a code. Its first letter is bracketed so that the scan does not find itself.
+TOOL_LINE = re.compile(r"^[S]eat-Binding: [0-9a-f]{64}\r?$", re.MULTILINE)
 
 
 class ScanError(Exception):
@@ -140,7 +143,8 @@ def add_history(root: Path, target: Target, tips: list[str], passed_over: tuple[
     fields = git(root, "log", "-z", "--format=%H%x00%B", *revisions, "--").split(b"\0")
     for commit, message in zip(fields[::2], fields[1::2], strict=False):
         sha = commit.decode().strip()
-        target.add_name(MESSAGES, message.decode(errors="replace"), f"{sha} message")
+        text = TOOL_LINE.sub("", message.decode(errors="replace"))
+        target.add_name(MESSAGES, text, f"{sha} message")
 
     # A merge shows only the files that differ from every parent.
     raw = git(

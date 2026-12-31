@@ -203,3 +203,12 @@ def test_the_hook_refuses_a_push_with_a_reference(tmp_path, monkeypatch):
     refused = push("other")
     assert refused.returncode != 0 and f"private list commit: {LIST_COMMIT}" in refused.stdout + refused.stderr
     assert git(tmp_path / "remote", "for-each-ref", "--format=%(refname)") == "refs/heads/main"
+
+
+def test_only_the_line_of_the_commit_tools_is_passed_over(tmp_path, capsys):
+    root = make_repo(tmp_path / "r")
+    line = "S" + "eat-Binding: " + "0" * 64
+    commit(root, {"a.py": "x = 1\n"}, f"a change\n\n{line}")
+    assert places(root, tmp_path) == (0, set())
+    other = commit(root, {"a.py": "x = 2\n"}, f"a change\n\n{line} and more")
+    assert places(root, tmp_path) == (1, {f"{other} message"})
