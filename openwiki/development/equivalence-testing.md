@@ -7,8 +7,6 @@ verified:
   - by: openwiki/0.9.0
     at: 2026-12-30T05:28:50.428Z
 sources:
-  - id: openwiki-source-a9f7ffa53f7068fa5590b65e
-    resource: repo://.github/workflows/equivalence.yml
   - id: openwiki-source-05ccef8d4cf1698187f20464
     resource: repo://pyproject.toml
   - id: openwiki-source-4c00fb0b7b4c9c6fb9cbc027
@@ -21,6 +19,10 @@ sources:
     resource: repo://src/hydro_fetch/equivalence/lift_runner.py
   - id: openwiki-source-1abb400f748ec4b01f16e91a
     resource: repo://src/hydro_fetch/equivalence/reference_values.py
+  - id: openwiki-source-3ea54af4839eb75404d71b28
+    resource: repo://.github/workflows/checks.yml
+  - id: openwiki-source-478b34fb642ff04710119d26
+    resource: repo://scripts/check.py
 generated: { by: "omp", at: "2026-12-30T05:28:50.428Z" }
 ---
 
@@ -49,8 +51,6 @@ The wrapper resolves each output's licence before comparison; an undeclared lice
 
 ## CI boundary
 
-The push and pull-request matrix uses `uv run --frozen --extra test` on Python 3.11–3.13. Default pytest collection excludes `corpus` and `locked`. A separate Python 3.13 job runs the corpus using `PYTHONPATH=src python -m hydro_fetch.equivalence.environment run -- -m pytest tests/equivalence/corpus -q`; a push to `main` additionally runs the release check through the environment wrapper.
-
-The Git tree contains corpus modules and locked tests, but those files are absent from the current working tree. The workflow shows configured checks, not passing coverage.
+`checks.yml` runs the default tests with `python3 scripts/check.py tests` on Python 3.11 and 3.14; that collection excludes `corpus` and `locked`. Its `corpus` job runs `python3 scripts/check.py corpus`, which runs both directories in the locked equivalence environments and, on `main`, the release check. The `divergence-ledger` job checks the divergence ledger. `equivalence.yml` was removed. These are configured checks, not proof of passing coverage.
 
 See [Legacy corpus records](legacy-corpus-records.md) for manifest and register ownership, and [Verification and release](verification-and-release.md) for the other build and validation paths.
