@@ -1,4 +1,4 @@
-"""Tests of the citation join: each DR-11 finding is raised by a made-up case."""
+"""Tests of the citation join: each citation-join finding is raised by a made-up case."""
 
 from __future__ import annotations
 

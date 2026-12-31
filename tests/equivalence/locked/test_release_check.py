@@ -1,4 +1,4 @@
-"""Tests of the release check (DR-17): inventory, evidence, planning fields and tagged checks."""
+"""Tests of the release check: inventory, evidence, planning fields and tagged checks."""
 
 from __future__ import annotations
 

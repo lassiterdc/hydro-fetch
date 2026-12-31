@@ -1,4 +1,4 @@
-"""Reviewer's tests of the recapture command and the time zone checks (DR-4, DR-5)."""
+"""Reviewer's tests of the recapture command and the time zone checks."""
 
 from __future__ import annotations
 

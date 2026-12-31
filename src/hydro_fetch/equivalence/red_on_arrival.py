@@ -1,6 +1,6 @@
 """Find new code through the tables, compute the waiting mark, and write the run report.
 
-Each system has a table at ``tests/equivalence/new_code/{system}.py`` (DR-10). An entry names one
+Each system has a table at ``tests/equivalence/new_code/{system}.py``. An entry names one
 legacy item and is a function from the built inputs of one case to the named outputs::
 
     from hydro_fetch.equivalence.red_on_arrival import entry
@@ -15,7 +15,7 @@ entry leaves the other items waiting. A table that does not import, a double ent
 for an unknown item or another system raises :class:`TableError`, never waits.
 
 Before any corpus test, the running interpreter is compared with the environment's lock and
-settings (DR-1): :func:`environment_void` names each difference, and :func:`calculation_settings`
+settings: :func:`environment_void` names each difference, and :func:`calculation_settings`
 applies the recorded calculation settings, reads them back and restores the earlier ones, raising
 VOID when they do not read back. A :class:`RunReport` counts passed, waiting, retrofit, skipped,
 VOID, failed and accepted corrections for each system.
@@ -252,7 +252,7 @@ def find(
 
 
 def registered(root: Path, item: str | Item, lines: Iterable[Iterable[int]] | None = ()) -> bool:
-    """True when the item's table has an entry for these lines; the one registration reader (DR-10).
+    """True when the item's table has an entry for these lines; the one registration reader.
 
     ``licence.new_code_registered`` scans table text for a quoted key, so a comment can register
     a missing item and a key built from a constant can be missed. The corpus harness gives the

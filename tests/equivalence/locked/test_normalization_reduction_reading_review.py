@@ -1,4 +1,4 @@
-"""Reviewer's tests of the reading of the normalization and reduction rows (DR-17).
+"""Reviewer's tests of the reading of the normalization and reduction rows.
 
 A test asks for what its row's reason keeps. Each mutation below breaks one kept behaviour in a
 copy of the stored text; equal outputs mean a new implementation without it passes. The last test

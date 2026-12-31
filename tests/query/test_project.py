@@ -162,7 +162,7 @@ retain_raw: false
     assert lookups(project) == (Lookup("radar", None, None, None),)
 
 
-# ---------------------------------------------------------------- DR-3: dates and repeated keys
+# ---------------------------------------------------------------- Dates and repeated keys
 
 
 def test_quoted_and_unquoted_dates_give_the_same_day(tmp_path: Path):
@@ -261,7 +261,7 @@ stores_file: stores.yaml
     assert "missing_store" in text and "desktop" in text
 
 
-# ---------------------------------------------------------------- DR-6: names, machine, stores
+# ---------------------------------------------------------------- Names, machine, stores
 
 
 def test_an_unset_estate_or_machine_is_refused(monkeypatch: pytest.MonkeyPatch):

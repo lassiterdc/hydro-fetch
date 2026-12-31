@@ -1,11 +1,11 @@
-# The reading of the 20 rows that live in corpus/normalization.py and corpus/reduction.py (DR-17).
+# The reading of the 20 rows that live in corpus/normalization.py and corpus/reduction.py.
 #
 # One [[row]] for each row: the item, what changed and why, and the case/output names added,
 # removed or moved by the change. The recapture command reads these names.
 
 [[row]]
 item = "_old_code_to_refactor/local/a2_create_mrms_vs_gage_csv.py:35-40"
-result = "DR-17: the reason keeps the UTC label on the unzoned grid-cell times, and the test asked only for the time values, which an unlabelled result also gives. It asks the time zone label as a value beside the times."
+result = "The reason keeps the UTC label on the unzoned grid-cell times, and the test asked only for the time values, which an unlabelled result also gives. It asks the time zone label as a value beside the times."
 added = [
   "default/timezone",
 ]
@@ -14,7 +14,7 @@ moved = []
 
 [[row]]
 item = "_old_code_to_refactor/local/a2_create_mrms_vs_gage_csv.py:41-43"
-result = "DR-17: the reason keeps the UTC label applied to both gridded tables, and the test asked only for the time values. It asks the time zone label of each table as a value beside the times."
+result = "The reason keeps the UTC label applied to both gridded tables, and the test asked only for the time values. It asks the time zone label of each table as a value beside the times."
 added = [
   "default/mrms_timezone",
   "default/ref_timezone",
@@ -24,7 +24,7 @@ moved = []
 
 [[row]]
 item = "_old_code_to_refactor/local/a2_create_mrms_vs_gage_csv.py:44-53"
-result = "DR-17: the reason keeps the refusal of non-UTC times, and the test did not ask it. A case with unassigned event times records the refusal, and the UTC case records that no exit was taken."
+result = "The reason keeps the refusal of non-UTC times, and the test did not ask it. A case with unassigned event times records the refusal, and the UTC case records that no exit was taken."
 added = [
   "default/exit_calls",
   "non_utc/exit_calls",
@@ -41,7 +41,7 @@ moved = []
 
 [[row]]
 item = "_old_code_to_refactor/from_multidriver_swg/_c_gen_ncei_hrly_and_daily_data.py:101-107"
-result = "DR-17: the reason keeps the column selection, the common names and every selected column's values. The test asked some values only; it now asks the resulting column names of both tables (selection and rename) and the omitted name, latitude and longitude values."
+result = "The reason keeps the column selection, the common names and every selected column's values. The test asked some values only; it now asks the resulting column names of both tables (selection and rename) and the omitted name, latitude and longitude values."
 added = [
   "default/daily_columns",
   "default/daily_name",
@@ -91,7 +91,7 @@ moved = []
 
 [[row]]
 item = "_old_code_to_refactor/hpc/_da_cmbn_to_dly_ncs_frmtd_for_RainyDay.py:134-168"
-result = "DR-17: the reason drops index deletion and keeps the input file selection and the newest-file reference grid. The test stops asking whether index files were deleted and what the folder holds, and asks the selected inputs as the dataset and the day each file name stands for instead of the file names. Each input file now carries its own grid, the hand check asks the newest file's grid, and the quantized file survives the selection so the quantized branch is asked too."
+result = "The reason drops index deletion and keeps the input file selection and the newest-file reference grid. The test stops asking whether index files were deleted and what the folder holds, and asks the selected inputs as the dataset and the day each file name stands for instead of the file names. Each input file now carries its own grid, the hand check asks the newest file's grid, and the quantized file survives the selection so the quantized branch is asked too."
 added = [
   "standard/datasets",
   "standard/days",
@@ -124,7 +124,7 @@ moved = []
 
 [[row]]
 item = "_old_code_to_refactor/hpc/_da_cmbn_to_dly_ncs_frmtd_for_RainyDay.py:429-651"
-result = "DR-17: the reason drops the RainyDay corner shift and format. The test stops asking for the whole legacy dataset (the coordinates shifted to the upper left and the RainyDay attributes) and asks the rule outcomes: the bad-value masked and unit-converted rainrate, the cell-centre coordinates, the time axis, the rule attributes and the problems."
+result = "The reason drops the RainyDay corner shift and format. The test stops asking for the whole legacy dataset (the coordinates shifted to the upper left and the RainyDay attributes) and asks the rule outcomes: the bad-value masked and unit-converted rainrate, the cell-centre coordinates, the time axis, the rule attributes and the problems."
 added = [
   "standard/processed",
   "convert/processed",
@@ -145,7 +145,7 @@ moved = []
 
 [[row]]
 item = "_old_code_to_refactor/from_multidriver_swg/_b_gen_wshed-precip-tseries-from-mrms.py:182-207"
-result = "DR-17: the reason keeps the distance measured in EPSG:2284, and neither existing case tells that apart from a distance in degrees. A projection_gap case places a subcatchment whose nearest cell is the southern one when measured in EPSG:2284 and the northern one when measured in degrees, checked by hand."
+result = "The reason keeps the distance measured in EPSG:2284, and neither existing case tells that apart from a distance in degrees. A projection_gap case places a subcatchment whose nearest cell is the southern one when measured in EPSG:2284 and the northern one when measured in degrees, checked by hand."
 added = [
   "projection_gap/*",
 ]

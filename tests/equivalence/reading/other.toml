@@ -1,4 +1,4 @@
-# The reading of the 36 rows of the other seven systems (DR-17).
+# The reading of the 36 rows of the other seven systems.
 #
 # One [[row]] for each row: the item, what changed and why, and the case/output names
 # added, removed or moved by the change. The recapture command reads these names.

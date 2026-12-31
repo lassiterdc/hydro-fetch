@@ -1,4 +1,4 @@
-"""Tests of renewing the lock together with the stored values and the tolerances (DR-5)."""
+"""Tests of renewing the lock together with the stored values and the tolerances."""
 
 from __future__ import annotations
 

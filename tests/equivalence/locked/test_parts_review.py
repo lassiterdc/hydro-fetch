@@ -1,4 +1,4 @@
-"""Reviewer's tests: every reader agrees on who owns a comparison's lines (DR-13, DR-14, DR-15)."""
+"""Reviewer's tests: every reader agrees on who owns a comparison's lines."""
 
 from __future__ import annotations
 

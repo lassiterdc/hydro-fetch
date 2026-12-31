@@ -756,7 +756,7 @@ def renew(
     *,
     moved: Callable[..., Mapping[str, Any]] | None = None,
 ) -> Renewal:
-    """Renew the lock together with every stored value and every tolerance (DR-5).
+    """Renew the lock together with every stored value and every tolerance.
 
     Runs under the new lock: every declared item's today run is compared with its old record and
     with its last today record, and every licence record under ``tests/equivalence/licences/`` is
@@ -1379,7 +1379,7 @@ def _build_renewal_environment(lock: environment.Lock, folder: Path) -> Path:
 
 
 def _renew_in_new_environment(root: Path, lock_file: Path, modules: Sequence[Path]) -> int:
-    """Run the renewal command in a temporary environment built from the new lock (DR-5)."""
+    """Run the renewal command in a temporary environment built from the new lock."""
     lock = environment.read_lock(lock_file)
     settings = environment.read_settings()
     with tempfile.TemporaryDirectory(prefix="hydro_fetch_renew_") as folder:

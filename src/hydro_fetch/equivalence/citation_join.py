@@ -1,4 +1,4 @@
-"""Join the declared corpus tests and the triage register, in both directions (DR-11).
+"""Join the declared corpus tests and the triage register, in both directions.
 
 A test declares its legacy item in its ``Evidence`` and names its other implementations in
 ``Evidence.rejected_arms``. This module scans the declared tests under ``tests/equivalence/corpus``
@@ -383,7 +383,7 @@ def check(
     system: str | None = None,
     declarations: Iterable[Declared] | None = None,
 ) -> Result:
-    """Report every DR-11 finding for one system or all of the repository at ``root``."""
+    """Report every citation-join finding for one system or all of the repository at ``root``."""
     root = Path(root)
     try:
         rows = _rows(root)

@@ -1,4 +1,4 @@
-"""Tests of the reach report (DR-15): unreached lines, written reasons and shell items."""
+"""Tests of the reach report: unreached lines, written reasons and shell items."""
 
 from __future__ import annotations
 
