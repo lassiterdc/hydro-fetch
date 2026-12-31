@@ -45,7 +45,7 @@ def join_in_time(pieces: Sequence[xr.Dataset], *, labels: Sequence[Hashable] = (
     one value to the next. An axis named in `labels` is united: the result holds every label of
     any piece, with missing values where a piece lacks one. Attributes that differ between the
     pieces are left out, and so are the record fields of the pieces, which describe one piece
-    only. `SeriesError` refuses anything else.
+    only, and how each piece was stored, such as its packing. `SeriesError` refuses anything else.
     """
     if not pieces:
         raise SeriesError("no piece to join")
@@ -68,7 +68,7 @@ def join_in_time(pieces: Sequence[xr.Dataset], *, labels: Sequence[Hashable] = (
     if not np.all(times[1:] > times[:-1]):
         raise SeriesError("the times of the pieces repeat or go back")
     try:
-        return xr.concat(
+        joined = xr.concat(
             pieces,
             dim=time,
             data_vars="minimal",
@@ -79,3 +79,6 @@ def join_in_time(pieces: Sequence[xr.Dataset], *, labels: Sequence[Hashable] = (
         )
     except ValueError as exc:
         raise SeriesError(f"the pieces cannot be joined: {exc}") from exc
+    # The concatenation keeps the storage encoding of the first piece, whose integer type or
+    # packing would change the values of the others when the series is written.
+    return joined.drop_encoding()
