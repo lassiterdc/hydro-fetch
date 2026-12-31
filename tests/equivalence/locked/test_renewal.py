@@ -16,8 +16,11 @@ from hydro_fetch.equivalence import extraction_store as es
 from hydro_fetch.equivalence import licence
 from hydro_fetch.equivalence import lift_runner as lr
 from hydro_fetch.equivalence import reference_values as rv
+from hydro_fetch.equivalence.corpus_record import parse_key
 
 from .._support import LEGACY, make_repo
+from .test_reference_values import _capture_side, _commit, _write_corpus_module
+from .test_reference_values import _fake_environment as _recapture_environment
 
 A = f"{LEGACY}/fitness_item.py"
 B = f"{LEGACY}/resampling_item.py"
@@ -413,3 +416,66 @@ def test_renewal_runs_an_item_through_the_runner_its_target_declares(tmp_path, m
 
     assert outcome.applied, outcome.open
     assert seen == ["default"]
+
+
+def _failed_text_repo(tmp_path: Path, monkeypatch: pytest.MonkeyPatch) -> tuple[Path, Path, str]:
+    """A repository whose one old text fails, captured and committed."""
+    _recapture_environment(tmp_path, monkeypatch)
+    root = make_repo(tmp_path / "repo", {f"{LEGACY}/a.py": "y = n / 0\n"})
+    key = f"{LEGACY}/a.py:1-1"
+    es.write(root, [key])
+    module_path = root / "tests/equivalence/corpus/sample.py"
+    _write_corpus_module(module_path, [(key, "a", '{"y": namespace["y"], "n": namespace["n"]}')])
+    _capture_side(root, module_path, "old")
+    _commit(root, "first")
+    monkeypatch.setenv(env.ENVIRONMENT_VARIABLE, "old")
+    return root, module_path, key
+
+
+def _recapture_listed(root: Path, module_path: Path, key: str, entry: str) -> rv.Recapture:
+    changes = root.parent / "changes.toml"
+    changes.write_text(f'[[row]]\nitem = "{key}"\n{entry}\n', encoding="utf-8")
+    return rv.recapture(root, "old", changes=[changes], modules=[module_path], write=True)
+
+
+@pytest.mark.parametrize(
+    "entry",
+    ['added = ["only"]', 'added = ["only/*"]', 'added = ["only/y"]', 'errors = { only = "ZeroDivisionError" }'],
+)
+def test_a_text_that_runs_now_is_refused_unless_every_output_is_named(tmp_path, monkeypatch, entry):
+    root, module_path, key = _failed_text_repo(tmp_path, monkeypatch)
+    es.text_path(root, parse_key(key)).write_text("y = n\n", encoding="utf-8")
+    before = rv.record_path(root, key, "only", "old").read_bytes()
+
+    outcome = _recapture_listed(root, module_path, key, entry)
+
+    assert any("failed at HEAD and runs now" in problem for problem in outcome.problems)
+    assert rv.record_path(root, key, "only", "old").read_bytes() == before
+    assert not rv.archive_path(root, key, "only", "old").exists()
+
+
+def test_a_text_that_runs_now_is_written_when_every_output_is_named(tmp_path, monkeypatch):
+    root, module_path, key = _failed_text_repo(tmp_path, monkeypatch)
+    es.text_path(root, parse_key(key)).write_text("y = n\n", encoding="utf-8")
+
+    outcome = _recapture_listed(root, module_path, key, 'added = ["only/y", "only/n"]')
+
+    assert outcome.ok, outcome.problems
+    assert rv.load(root, key, "only", "old").outputs == {"y": 1, "n": 1}
+
+
+def test_a_text_that_fails_otherwise_is_written_only_with_its_new_error_word_for_word(tmp_path, monkeypatch):
+    root, module_path, key = _failed_text_repo(tmp_path, monkeypatch)
+    es.text_path(root, parse_key(key)).write_text("y = n + 'x'\n", encoding="utf-8")
+    error = "TypeError: unsupported operand type(s) for +: 'int' and 'str'"
+    before = rv.record_path(root, key, "only", "old").read_bytes()
+
+    for entry in ('added = ["only"]', 'added = ["only/*"]', f'errors = {{ only = "{error}." }}'):
+        outcome = _recapture_listed(root, module_path, key, entry)
+        assert any("failed with a different error" in problem for problem in outcome.problems), entry
+        assert rv.record_path(root, key, "only", "old").read_bytes() == before
+
+    outcome = _recapture_listed(root, module_path, key, f'errors = {{ only = "{error}" }}')
+
+    assert outcome.ok, outcome.problems
+    assert rv.load(root, key, "only", "old").error == error

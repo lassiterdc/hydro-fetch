@@ -1025,6 +1025,7 @@ class _ReadingRow:
     added: frozenset[tuple[str, str]]
     removed: frozenset[tuple[str, str]]
     moved: frozenset[tuple[str, str]]
+    errors: Mapping[str, str]
 
 
 def _case_output(name: str) -> tuple[str, str]:
@@ -1066,7 +1067,10 @@ def _read_changes(paths: Sequence[Path]) -> tuple[dict[str, _ReadingRow], list[s
                 if not isinstance(values, list) or not all(isinstance(value, str) and value for value in values):
                     raise ReferenceValueError(f"{path}: {item} {name} must be a list of case/output names")
                 lists[name] = frozenset(_case_output(value) for value in values)
-            rows[item] = _ReadingRow(item, lists["added"], lists["removed"], lists["moved"])
+            errors = entry.get("errors", {})
+            if not isinstance(errors, dict) or not all(isinstance(value, str) and value for value in errors.values()):
+                raise ReferenceValueError(f"{path}: {item} errors must give the new error text of each case")
+            rows[item] = _ReadingRow(item, lists["added"], lists["removed"], lists["moved"], errors)
     return rows, problems
 
 
@@ -1153,6 +1157,7 @@ def _item_problems(
     added = row.added if row is not None else frozenset()
     removed = row.removed if row is not None else frozenset()
     moved = row.moved if row is not None else frozenset()
+    errors = row.errors if row is not None else {}
     problems: list[str] = []
     ref_outputs: dict[tuple[str, str], Any] = {}
     cur_outputs: dict[tuple[str, str], Any] = {}
@@ -1187,11 +1192,11 @@ def _item_problems(
             continue
         if record.outputs is None:
             if kind == "failed":
-                if payload != record.error:
+                if payload != record.error and payload != errors.get(case):
                     problems.append(
                         f"{item} {case}: the text failed with a different error ({payload!r}, before {record.error!r})"
                     )
-            else:
+            elif not payload or any((case, str(name)) not in added for name in payload):
                 problems.append(f"{item} {case}: the text failed at {against} and runs now")
         elif kind == "failed":
             problems.append(f"{item} {case}: the text ran at {against} and now fails: {payload}")
@@ -1277,6 +1282,10 @@ def recapture(
     Every declared case is run twice, as ``capture`` does. A difference is explained by the
     ``--changes`` files; anything else is a problem and nothing is written. With ``write`` and no
     problem the records are replaced together at the end and a case that is gone is removed.
+
+    A text that failed at ``against`` and runs now is explained only when ``added`` names every one
+    of its outputs as ``case/output``; one that fails with another error only when ``errors`` gives
+    that error text for the case, word for word.
     """
     _check_side(side)
     root = Path(root)

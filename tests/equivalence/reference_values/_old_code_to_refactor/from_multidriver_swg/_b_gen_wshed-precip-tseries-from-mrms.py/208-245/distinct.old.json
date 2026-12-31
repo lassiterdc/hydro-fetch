@@ -2,14 +2,14 @@
   "archive": null,
   "digests": {
     "case": "605f8eb7f94f1b42604480987f55062c15d7a350be6db1347b3019dd731bd76c",
-    "environment": "8c99fcb689ed74b7ea9f90d72dbf223fbe3aef0ee09d7095d85489eb3ff1cb3f",
+    "environment": "13383562d82b31ca01674931e62ddc5e298f89ce714ffbb2cc54149a814b070b",
     "picker": "6f58150b7b98bcd4c5d20e74ab52349b31f3eeed6892fb1b116d3a5e6b1366d9",
     "prepare": "0b50b5493cef9b9fcb8ca229bc1e2ae3e0a2efb2c215572cca920cf47a40fb91",
     "texts": "89c231197fbee645b544a0a8c24fc29d5e7b0fbfddddbe7fa22c2459e0d1b0de"
   },
   "error": "AttributeError: module 'geopandas' has no attribute 'sjoin_nearest'",
   "identity": {
-    "lock_digest": "456b7007c66066c8b7c81fa549bff153f7f1df799e80c902b8dc18941a129e99",
+    "lock_digest": "73fc9feda1e1a8c92573c675dd8e9cf6187e707128e1185c71887739cfbc913a",
     "machine": "x86_64",
     "python_version": "3.11.15",
     "settings_digest": "2b9345ad40ccaef01f6757efd93c2776f27677f1ec3dfcc8d6bbd5455438be33"
