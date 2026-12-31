@@ -56,7 +56,7 @@ def stand_in(monkeypatch, breaks_at: str | None = None) -> None:
             (context / "hydro_fetch-1.2.3-py3-none-any.whl").write_bytes(b"wheel")
         elif step == "docker run":
             work = Path(parts[parts.index("--volume") + 1].removesuffix(":/work"))
-            (work / Path(parts[-2]).name).write_bytes(b"image")
+            (work / parts[-1]).write_bytes(b"image")
         if step == breaks_at:
             raise build_image.BuildError(f"{step} broke off")
         return ""

@@ -86,11 +86,15 @@ def convert(clone: Path, context: Path, sha: str, version: str, work: Path, name
     # Apptainer unpacks the image; all of that stays beside the output and not in the container.
     for folder in ("cache", "tmp"):
         (work / folder).mkdir()
+    # Apptainer needs a known user, so it runs as root and hands what it wrote back to the owner of /work.
+    script = (
+        "trap 'chown -R --reference=/work /work' EXIT; "
+        'apptainer build "/work/$1" docker-archive:/work/image.tar'
+    )
     run(
-        "docker", "run", "--rm", "--platform", PLATFORM, "--user", f"{os.getuid()}:{os.getgid()}",
-        "--volume", f"{work}:/work", "--env", "HOME=/work/tmp", "--env", "APPTAINER_CACHEDIR=/work/cache",
-        "--env", "APPTAINER_TMPDIR=/work/tmp", "--entrypoint", "apptainer", APPTAINER,
-        "build", f"/work/{name}", "docker-archive:/work/image.tar",
+        "docker", "run", "--rm", "--platform", PLATFORM, "--volume", f"{work}:/work",
+        "--env", "APPTAINER_CACHEDIR=/work/cache", "--env", "APPTAINER_TMPDIR=/work/tmp",
+        "--entrypoint", "sh", APPTAINER, "-c", script, "sh", name,
     )  # fmt: skip
 
 
