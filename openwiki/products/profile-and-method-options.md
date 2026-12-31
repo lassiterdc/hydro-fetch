@@ -7,8 +7,6 @@ verified:
   - by: openwiki/0.9.0
     at: 2026-12-30T05:28:50.428Z
 sources:
-  - id: openwiki-source-6585d02eb468a6ac8f4ac95d
-    resource: repo://.github/workflows/profile-gate.yml
   - id: openwiki-source-bb09a76cd68531380aeea585
     resource: repo://scripts/check_profile_diff.py
   - id: openwiki-source-93e6971d9eb68b6074840b4d
@@ -31,6 +29,10 @@ sources:
     resource: repo://src/hydro_fetch/product/relation.py
   - id: openwiki-source-6b07817d7ac51b780b83a166
     resource: repo://src/hydro_fetch/product/schema.py
+  - id: openwiki-source-3ea54af4839eb75404d71b28
+    resource: repo://.github/workflows/checks.yml
+  - id: openwiki-source-478b34fb642ff04710119d26
+    resource: repo://scripts/check.py
 generated: { by: "omp", at: "2026-12-30T05:28:50.428Z" }
 ---
 
@@ -58,6 +60,6 @@ New classes and axis roles can use the existing field and extent vocabularies wi
 
 ## Profile compatibility
 
-Pull requests run `scripts/check_profile_diff.py` against the PR base. It checks field classifications and compares entries in all four profile mappings: adding an entry requires at least a minor increase, changing or removing one requires a major increase, and the version cannot go backwards. Adding a role and also modifying an existing class to use it is therefore a major change. At read time, parent provenance from the hydro-fetch profile family is refused if its major version differs from the reader's profile.
+The `forms` step of `python3 scripts/check.py`, which `checks.yml` runs, runs `scripts/check_profile_diff.py` against the accepted base (for a pull request, its base commit). It checks field classifications and compares entries in all four profile mappings: adding an entry requires at least a minor increase, changing or removing one requires a major increase, and the version cannot go backwards. Adding a role and also modifying an existing class to use it is therefore a major change. At read time, parent provenance from the hydro-fetch profile family is refused if its major version differs from the reader's profile.
 
 Related: [Artifact identity, emission, and provenance](artifact-identity-and-provenance.md) and [Verification and release](../development/verification-and-release.md).
