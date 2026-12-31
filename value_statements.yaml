@@ -78,26 +78,11 @@ shared:
   change: same
   reason: an outer grid edge too large for a float is refused as a configuration error; computed values
     are unchanged
-- digest: 815ec7b2644b1e13b43f722271bff9cb96ef79cf59d5efe30febf22efff19f35
-  label: '1'
-  change: same
-  reason: snakemake and its SLURM plugin are orchestration dependencies that compute no stored value;
-    computed values are unchanged
 - digest: 6703bda1869349715331be604f1ea8a15d967e0b6cee0cd8139c19b74b3bcae6
   label: '1'
   change: same
   reason: records and forms gain a run identifier and a run end can be added to a sidecar; computed values
     are unchanged
-- digest: 476891c56ee887b2f61d1e3b8c28f752418d0d389ed885951fd1e72829315312
-  label: '1'
-  change: same
-  reason: merge of the run-identifier records change and the orchestration dependencies; computed values
-    are unchanged
-- digest: 9a4b36dd3bd54839db1a497f23b103bf43bae22189bfa9af9e079ba513fa4a2b
-  label: '1'
-  change: same
-  reason: merge of origin/develop into the orchestration run branch; no computation changed by this run,
-    computed values are unchanged
 - digest: 41799713b01c394f88f1774ccde432921a8e9960bfb8ec642087a33b0c78f278
   label: '1'
   change: same
@@ -105,7 +90,8 @@ shared:
 - digest: 3b552445d6adc52b072563664aa54f80de50ee5c15ac0af1bc795bf83cfd3aa6
   label: '1'
   change: same
-  reason: merge of the SWMM delivery landing and the orchestration run branch; computed values are unchanged
+  reason: snakemake and its SLURM plugin are orchestration dependencies that compute no stored value;
+    computed values are unchanged
 options:
   delivery_clock.zone:
   - digest: f97f34807f393e26b946900193ead95a8d7ebe2ee7d7ff2d45be545f13d5c43b
