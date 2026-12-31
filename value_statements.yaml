@@ -132,6 +132,11 @@ shared:
   change: same
   reason: writes the stated unit as an attribute of each numeric variable, joins the pieces of a series
     and lists the stored products of given days; computed values are unchanged
+- digest: 932290c0c04e20bc25c1294fce0cf86e6f5e4bd270c3a7f28376074b673cf994
+  label: '1'
+  change: same
+  reason: a joined series drops the storage encoding of its pieces, which changed values when it was written;
+    values of pieces stored alike are unchanged
 options:
   delivery_clock.zone:
   - digest: f97f34807f393e26b946900193ead95a8d7ebe2ee7d7ff2d45be545f13d5c43b
