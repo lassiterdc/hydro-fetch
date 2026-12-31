@@ -102,7 +102,3 @@ testpaths = ["tests"]
 norecursedirs = [".git", "build", "dist", "*.egg-info", "corpus", "locked"]
 # Corpus modules carry no test_ prefix and are collected through this pattern.
 python_files = ["test_*.py", "*_test.py", "corpus/*.py"]
-
-[tool.uv]
-# uv.lock records this limit, so it stands here and not in the settings of one user.
-exclude-newer = "3 days"
