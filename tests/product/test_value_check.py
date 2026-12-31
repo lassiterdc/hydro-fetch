@@ -631,9 +631,8 @@ def test_publish_needs_the_value_version_job_and_the_workflow_runs_on_pushes_and
     assert "value-versions" in jobs["publish-to-pypi"]["needs"]
     runs = [str(step.get("run", "")) for step in jobs["value-versions"]["steps"]]
     assert any("scripts/check_value_versions.py" in run for run in runs)
-    workflow = _load_yaml(ROOT / ".github/workflows/value-versions.yml")
-    triggers = workflow.get("on", workflow.get(True))
+    checks = _load_yaml(ROOT / ".github/workflows/checks.yml")
+    triggers = checks.get("on", checks.get(True))
     assert "push" in triggers
     assert "pull_request" in triggers
-    runs = [str(step.get("run", "")) for step in workflow["jobs"]["value-versions"]["steps"]]
-    assert any("scripts/check_value_versions.py" in run for run in runs)
+    assert "forms" in checks["jobs"]["check"]["strategy"]["matrix"]["step"]
