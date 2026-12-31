@@ -1,15 +1,15 @@
 {
-  "archive": null,
+  "archive": "npz-bytes:1:09da4bac3184cfc2c9839f8c0fd14a3cb8f0cb9dc7a95d8fe7a1a64f5e6bd9d6",
   "digests": {
     "case": "e6fb2747b7b9042b5bc68de59432d3800283e55defdca4f3a5205d9a117f1346",
-    "environment": "13383562d82b31ca01674931e62ddc5e298f89ce714ffbb2cc54149a814b070b",
+    "environment": "0c47cdf65c7a3bd82a9fcc23a1252ffee68b4fec7ea7019492a4a0fca4727d89",
     "picker": "c5270e91a1956b24227feb888816b0dd1e9e499127dd5cbd587b93aefdcf1dc3",
     "prepare": "1ddfbcbd9c97104d504a2a40ee7763681ee654d32f5a53e1f44b3e81b15e4427",
     "texts": "96e6fd558bb4b928b5cf89f6924571177fe73862614c59df25031611f7eaf764"
   },
-  "error": "AttributeError: module 'fiona' has no attribute 'path'",
+  "error": null,
   "identity": {
-    "lock_digest": "73fc9feda1e1a8c92573c675dd8e9cf6187e707128e1185c71887739cfbc913a",
+    "lock_digest": "ddef23cbadcc164718878a789d495fdee3496b26f9cbc4d04eba212c792bb180",
     "machine": "x86_64",
     "python_version": "3.11.15",
     "settings_digest": "2b9345ad40ccaef01f6757efd93c2776f27677f1ec3dfcc8d6bbd5455438be33"

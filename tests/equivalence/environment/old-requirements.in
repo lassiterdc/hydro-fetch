@@ -17,7 +17,9 @@
 #   scipy 1.9.3 (recorded 1.7.3, 1.9.0, 1.9.1),
 #   dask 2022.9.0 (recorded 2022.3.0, 2022.7.0, 2022.8.0),
 #   rasterio 1.3.11 (recorded 1.2.10, 1.3.2),
-#   h5py 3.8.0 (recorded 3.7.0)
+#   h5py 3.8.0 (recorded 3.7.0),
+#   fiona 1.8.22 (recorded 1.8.13.post1 and 1.8.21; geopandas 0.9.0 cannot read a
+#     file with fiona 1.9 or later)
 # Asked for by an old text and recorded in no legacy environment file:
 #   h5netcdf 1.0.2 (the netCDF writer's engine)
 # Guessed versions (no legacy environment file records them):
@@ -57,3 +59,4 @@ pytest
 tzdata
 h5netcdf==1.0.2
 h5py==3.8.0
+fiona==1.8.22
