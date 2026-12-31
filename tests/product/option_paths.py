@@ -49,6 +49,7 @@ class ResultPath:
 
 
 CHANGE_DECISIONS = (
+    "delivery_form",
     "delivery_missing_inside",
     "delivery_missing_ends",
     "delivery_units",

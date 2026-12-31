@@ -212,6 +212,7 @@ def test_a_gap_is_refused_without_a_treatment_and_delivered_with_interpolate(tmp
         ["01/01/2024", "02:00:00", "3.0"],
     ]
     assert [step["decision"] for step in steps(target)] == [
+        "delivery_form",
         "delivery_missing_inside",
         "delivery_units",
         "delivery_clock",
@@ -442,6 +443,7 @@ def test_steps_record_both_treatments_units_and_clock_in_order(tmp_path):
     target = tmp_path / "out"
     deliver(source, "swmm_time_series", target, request, run_context=products.RUN)
     assert [step["decision"] for step in steps(target)] == [
+        "delivery_form",
         "delivery_missing_inside",
         "delivery_missing_ends",
         "delivery_units",
@@ -459,7 +461,7 @@ def test_a_treatment_that_changes_nothing_is_not_recorded(tmp_path):
         settings(missing_inside="interpolate", missing_ends="hold"),
         run_context=products.RUN,
     )
-    assert [step["decision"] for step in steps(target)] == ["delivery_units", "delivery_clock"]
+    assert [step["decision"] for step in steps(target)] == ["delivery_form", "delivery_units", "delivery_clock"]
 
 
 def test_the_source_payload_and_sidecar_are_unchanged(tmp_path):

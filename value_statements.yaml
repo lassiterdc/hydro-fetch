@@ -9,7 +9,8 @@
 # `not_numerical` lists runtime dependencies that compute no stored value. `computes_no_value`
 # lists paths of the package that compute no stored value, each with its reason; an option or
 # `emit.py` that imports one is refused. `computed_imports` names, for an option whose code
-# imports by a name computed at run time, the modules that import reaches.
+# imports by a name computed at run time, the modules that import reaches; there
+# `profile.yaml:formats` stands for the module of every writer and reader the profile states.
 #
 # Write an entry with `python scripts/check_value_versions.py --restate OWNER --change
 # new|same|removed --reason TEXT` so nobody types a digest.
@@ -21,18 +22,6 @@ not_numerical:
 - urllib3
 - tenacity
 computes_no_value:
-- path: src/hydro_fetch/delivery/deliver.py
-  reason: writer of delivery files; no request reuses a delivery file
-- path: src/hydro_fetch/delivery/form.py
-  reason: declarations of delivery forms; no request reuses a delivery file
-- path: src/hydro_fetch/delivery/header.py
-  reason: reader and writer of delivery headers; no request reuses a delivery file
-- path: src/hydro_fetch/delivery/shapes.py
-  reason: reader and writer of shapefiles; no request reuses a delivery file
-- path: src/hydro_fetch/delivery/swmm_series.py
-  reason: reader and writer of SWMM time series; no request reuses a delivery file
-- path: src/hydro_fetch/delivery/tables.py
-  reason: reader and writer of CSV and JSON tables; no request reuses a delivery file
 - path: src/hydro_fetch/equivalence
   reason: equivalence harness compares and registers corpus records; it computes no stored value
 - path: src/hydro_fetch/acquisition/claim.py
@@ -45,7 +34,10 @@ computes_no_value:
   reason: transfers source files without changing their values
 - path: src/hydro_fetch/product/name_check.py
   reason: runs the name holding test from two machines; it computes no stored value
-computed_imports: {}
+computed_imports:
+  delivery_form.registered:
+  - hydro_fetch.delivery.deliver
+  - profile.yaml:formats
 shared:
 - digest: 363644487a1b10cb758193835fe5cc43ed516145274f2e89c7683fcaf5c13b49
   label: '1'
@@ -99,6 +91,11 @@ options:
     label: '1'
     change: same
     reason: a delivery step states which input variable each output reads; computed values are unchanged
+  delivery_form.registered:
+  - digest: e374eeadfb8d4caa56acd430f90ee101fe5ef0b23dc984bacf1f6640e42d3cc9
+    label: '1'
+    change: new
+    reason: first recorded state of the code that writes the delivery forms
   delivery_missing_ends.dry:
   - digest: 97e19fe23e5c5163c13eb7c8ad137ab93173a37795a2a4578ce275e11916acc0
     label: '1'

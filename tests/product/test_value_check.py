@@ -17,6 +17,7 @@ OPTIONS = Path("src/hydro_fetch/product/options.yaml")
 STATEMENTS = Path("value_statements.yaml")
 OWNERS = (
     "delivery_clock.zone",
+    "delivery_form.registered",
     "delivery_missing_ends.dry",
     "delivery_missing_ends.hold",
     "delivery_missing_inside.dry",
@@ -302,7 +303,10 @@ def test_a_computed_import_in_option_code_is_refused_unless_named(tmp_path, caps
     assert "computed at run time" in output
     assert "delivery_units.linear" in output
     statements = _load_yaml(repo / STATEMENTS)
-    statements["computed_imports"] = {owner: ["hydro_fetch.product.identity"] for owner in OWNERS}
+    named = statements["computed_imports"]
+    statements["computed_imports"] = {
+        owner: [*named.get(owner, ()), "hydro_fetch.product.identity"] for owner in OWNERS
+    }
     _write_yaml(repo / STATEMENTS, statements)
     for owner in OWNERS:
         code, output = _run(capsys, repo, "--restate", owner, "--change", "same", "--reason", "import helper")
@@ -327,6 +331,32 @@ def test_naming_an_imported_module_as_computing_no_value_is_refused(tmp_path, ca
     assert code == 1
     assert target in output
     assert expected in output
+
+
+def test_a_new_form_needs_its_profile_entry_and_module_and_no_name_elsewhere(tmp_path, capsys):
+    repo = _copy_tree(tmp_path)
+    named = _load_yaml(repo / STATEMENTS)["computed_imports"]
+    module = repo / "src/hydro_fetch/delivery/plain.py"
+    module.write_text("def write(): ...\n\n\ndef read(): ...\n", encoding="utf-8")
+    profile_path = repo / "src/hydro_fetch/product/profile.yaml"
+    profile = _load_yaml(profile_path)
+    profile["formats"]["plain"] = {
+        "channel_class": "sidecar_only",
+        "writer": "hydro_fetch.delivery.plain:write",
+        "reader": "hydro_fetch.delivery.plain:read",
+    }
+    _write_yaml(profile_path, profile)
+    for owner in ("shared", "delivery_form.registered"):
+        code, output = _run(capsys, repo, "--restate", owner, "--change", "same", "--reason", "adds a form")
+        assert code == 0, output
+    code, output = _run(capsys, repo)
+    assert code == 0, output
+    assert _load_yaml(repo / STATEMENTS)["computed_imports"] == named
+    module.write_text("def write(): return 1\n\n\ndef read(): ...\n", encoding="utf-8")
+    code, output = _run(capsys, repo)
+    assert code == 1
+    assert "delivery_form.registered: the digest" in output
+    assert "shared: the digest" not in output
 
 
 def test_a_module_named_as_computing_no_value_needs_a_reason(tmp_path, capsys):

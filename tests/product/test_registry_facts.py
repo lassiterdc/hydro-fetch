@@ -945,7 +945,7 @@ def test_the_shipped_delivery_options_state_their_facts():
         for option in decision.options.values()
         if option.state == "supported"
     ]
-    assert len(supported) == 7
+    assert len(supported) == 8
     for option in supported:
         assert option.gives == "product"
         assert option.value_version == "1"

@@ -36,10 +36,10 @@ deliver(
 ```
 
 The call writes the directory `out/sewells_point` with one `.dat` file for each variable and
-feature, and the sidecar `out/sewells_point.provenance.json` that records the source product, each
-change made for the consumer with its settings, and the run period in UTC in the clock step. A
-treatment appears only where it changed something, so the raw request is not copied into the record.
-The source product is not changed.
+feature, and the sidecar `out/sewells_point.provenance.json` that records the source product, the
+form and the request, and each change made for the consumer with its settings. The request is the
+first step, `delivery_form`, with the run period in UTC and the version of each option used. The step of a treatment appears only where
+it changed something. The source product is not changed.
 
 `units` and `clock` are required in every form and have no default: they are the consumer model's,
 not the product's. `clock` is a zone name such as `America/New_York` or `UTC`, or an offset such as
@@ -66,6 +66,32 @@ refusal and nothing is left on disk.
 SWMM has no marker for a missing value and raises a level below the outfall's invert to the invert
 without a message. Each delivered `.dat` file therefore states the lowest value in it, and the
 model's outfall invert must not lie above that value.
+
+### Asking whether a delivery still fits
+
+`misfits` takes the arguments of `deliver`, without the run, and says why the delivery at the target
+no longer fits them:
+
+```python
+from hydro_fetch.delivery.deliver import misfits
+
+reasons = misfits("sewells_point.nc", "swmm_time_series", "out/sewells_point", settings)
+if reasons:
+    ...  # deliver again
+```
+
+It gives no reason when the record beside the delivery names the same product, form, settings and
+product class, and the code that wrote it has the same version. A product made again with other
+values or another record is another product. A record that is absent, cannot be read or states no
+request is a reason too. The delivered files themselves are not read, so a file changed by hand or
+deleted is not noticed. Ask once the product is finished, because one that is still to be made again
+is compared as it stands. A wanted request with a key left out or unknown raises `DeliveryError`.
+
+The version is the `value_version` of each option the delivery used, as its first step states it. The one of `delivery_form`
+stands for the code that writes every form, found through the writers in `profile.yaml`: a change to
+it that gives other files needs a new version, and `scripts/check_value_versions.py` refuses a change
+that does not say which it is. A new form is such a change too. It alters no file that exists, so it
+is stated as `same`, for `delivery_form.registered` and, because the profile changed, for `shared`.
 
 ## Extending Hydro Fetch
 
