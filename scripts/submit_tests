@@ -18,7 +18,7 @@ run_job() {
     local run=$1 purpose=$2 status=0 tmp
     # On the node: the tests write many small files, which is slow on a shared disk.
     tmp=$(mktemp -d) && cd "$run/work/code" || exit 1
-    env -i PATH="$PWD/.venv/bin:/usr/local/bin:/usr/bin:/bin" HOME="$run/work/home" TMPDIR="$tmp" LANG=C.UTF-8 \
+    env -i PATH="$PWD/.venv/bin:$run/work/bin:/usr/local/bin:/usr/bin:/bin" HOME="$run/work/home" TMPDIR="$tmp" LANG=C.UTF-8 \
         python -m pytest --junitxml="$run/record.xml" ${purpose:+"--purpose=$purpose"} || status=$?
     cd "$run" && rm -rf work "$tmp" || exit 1
     exit "$status"
@@ -52,7 +52,9 @@ main() {
     run=$(mktemp -d "$root/test-${commit:0:10}-XXXXXX")
     trap 'rm -rf "$run"' EXIT
     local work=$run/work
-    mkdir -p "$work/home" "$work/tmp"
+    mkdir -p "$work/bin" "$work/home" "$work/tmp"
+    # Some tests call uv. The job gets a copy, which nobody can change while it waits.
+    cp "$(command -v uv)" "$work/bin/uv"
     local clean=(env -i PATH="$PATH" HOME="$work/home" TMPDIR="$work/tmp" LANG=C.UTF-8)
     # A Python of its own: one of a module or of the home folder can change while the job waits.
     local tools=("${clean[@]}" UV_PYTHON_INSTALL_DIR="$work/python" UV_PYTHON_PREFERENCE=only-managed)
