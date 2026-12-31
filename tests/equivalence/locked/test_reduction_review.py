@@ -1,6 +1,6 @@
 """Review tests: each reduction and delivery picker returns everything its legacy item produces.
 
-A picker's named outputs are all that the new code is compared on (DR-3), so two results that
+A picker's named outputs are all that the new code is compared on, so two results that
 differ in what a consumer reads must give different outputs. Each test hands a picker two such
 results and requires a difference.
 """

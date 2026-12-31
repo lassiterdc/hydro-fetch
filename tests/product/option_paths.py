@@ -54,6 +54,7 @@ CHANGE_DECISIONS = (
     "delivery_missing_ends",
     "delivery_units",
     "delivery_clock",
+    "delivery_stamps",
     "delivery_names",
 )
 

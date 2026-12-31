@@ -22,7 +22,7 @@ ROOT = Path(__file__).resolve().parents[3]
     ],
 )
 def test_the_gage_text_has_an_old_value(case):
-    """DR-4: the gage text runs in the old environment, so each part's old record holds a value."""
+    """The gage text runs in the old environment, so each part's old record holds a value."""
     stored = rv.load(ROOT, corpus.DWLD_KEY, case, "old")
 
     assert not stored.unverified, stored
@@ -30,7 +30,7 @@ def test_the_gage_text_has_an_old_value(case):
 
 @pytest.mark.parametrize("side", ["old", "today"])
 def test_the_cut_drops_the_cells_outside_the_box(side):
-    """DR-16: the added case has a row and a column outside the box, and neither side keeps them."""
+    """The added case has a row and a column outside the box, and neither side keeps them."""
     values = corpus.at_gages_cut.cases["outside_cut"].values()
     west, south, east, north = values["bounds"]
     latitude = values["latitude"]

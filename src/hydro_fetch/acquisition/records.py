@@ -30,6 +30,7 @@ from pathlib import Path
 from typing import Any
 
 from hydro_fetch.acquisition.claim import Claim, InvalidNameError, check_name, require, write_new
+from hydro_fetch.failures import RetrievalError
 from hydro_fetch.product.canonical import canonical_bytes
 
 __all__ = [
@@ -47,6 +48,7 @@ __all__ = [
     "UnitPublished",
     "Withdrawal",
     "append",
+    "clear_unit",
     "compare",
     "current_state",
     "current_states",
@@ -94,12 +96,14 @@ class ChangeListError(ValueError):
     """A list of changes is absent, does not match its digest, or is not the form the store writes."""
 
 
-class SourceChanged(Exception):  # noqa: N818
+class SourceChanged(RetrievalError):  # noqa: N818
     """A file changed against the earlier records and no accepted list names that transition.
 
     ``digest`` is the digest of the list of changes that was written and ``path`` its file under
-    ``changes/``.
+    ``changes/``. Nothing further is made in a run that meets it.
     """
+
+    halts = True
 
     def __init__(self, digest: str, path: str | Path) -> None:
         self.digest = digest
@@ -1037,6 +1041,55 @@ def withdraw(
         written.append(withdrawal)
         pending.remove(transition.name)
     return written
+
+
+def clear_unit(claim: Claim, archive: str, unit: str, names: Iterable[str]) -> Path:
+    """Remove what an interrupted try of ``unit`` left without a record, and return its empty folder.
+
+    The folder is ``runs/{run}/incoming/{archive}/{unit}``, where the new downloads of the unit go.
+    Every whole or unfinished file in it that no record names is removed, and so is every file of
+    ``names`` that an interrupted move left in ``runs/{run}/files``; a file named by a record stays.
+    """
+    if not isinstance(claim, Claim):
+        raise TypeError(f"not a claim: {type(claim).__name__}")
+    require(claim)
+    root = claim.root
+    folder = root / "runs" / claim.run / "incoming" / check_name(archive, "archive") / check_name(unit, "unit")
+    recorded: set[str] = set()
+    archives = root / "records"
+    if archives.is_dir():
+        for archive_dir in sorted(archives.iterdir()):
+            if archive_dir.is_dir():
+                recorded.update(
+                    item.path
+                    for entry in history(root, archive_dir.name)
+                    if isinstance(entry, RetrievalRecord)
+                    for item in entry.files
+                )
+    with contextlib.suppress(FileNotFoundError):
+        for path in sorted(folder.rglob("*"), key=lambda found: len(found.parts), reverse=True):
+            if path.relative_to(root).as_posix() in recorded:
+                continue
+            if path.is_dir():
+                with contextlib.suppress(OSError):
+                    path.rmdir()
+            else:
+                path.unlink()
+        if folder.relative_to(root).as_posix() not in recorded:
+            with contextlib.suppress(OSError):
+                folder.rmdir()
+    folder.mkdir(parents=True, exist_ok=True)
+    wanted = set(names)
+    placed = root / "runs" / claim.run / "files"
+    if placed.is_dir():
+        for path in placed.rglob("*"):
+            if not path.is_file():
+                continue
+            if path.relative_to(root).as_posix() in recorded:
+                continue
+            if path.relative_to(placed).as_posix().partition("-")[2] in wanted:
+                path.unlink()
+    return folder
 
 
 def remove_run_files(claim: Claim) -> None:

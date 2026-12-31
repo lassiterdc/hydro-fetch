@@ -30,3 +30,4 @@ s3fs
 pytz
 geodatasets
 tzdata
+pint

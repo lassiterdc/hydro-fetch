@@ -14,7 +14,8 @@ import pytest
 import xarray as xr
 
 from hydro_fetch.equivalence import divergence_ledger, method_pairs
-from hydro_fetch.equivalence.method_pairs import Pair, replaces
+from hydro_fetch.equivalence.method_pairs import Pair
+from hydro_fetch.markers import replaces
 from hydro_fetch.product import options as option_registry
 from hydro_fetch.product.container import FIELD_PREFIX, open_artifact
 from hydro_fetch.product.emit import Artifact, FromRequest, RunContext, emit

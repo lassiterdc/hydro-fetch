@@ -119,8 +119,8 @@ def test_all_missing_and_unknown_keys_are_named_in_one_refusal(tmp_path):
     with pytest.raises(DeliveryError) as caught:
         deliver(tmp_path / "absent.nc", "swmm_time_series", target, request, run_context=products.RUN)
     message = str(caught.value)
-    for key in REQUIRED:
-        assert key in message
+    # Without a use, only the keys that every use requires are known to be missing.
+    assert "missing units, clock, run_period, use;" in message
     assert "colour" in message and "size" in message
     assert "absent.nc" not in message
     assert not target.exists()

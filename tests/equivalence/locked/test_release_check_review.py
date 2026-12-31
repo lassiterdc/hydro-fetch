@@ -1,4 +1,4 @@
-"""Reviewer's tests of the release check (DR-17): attribution, inventory, planning folder, history."""
+"""Reviewer's tests of the release check: attribution, inventory, planning folder, history."""
 
 from __future__ import annotations
 

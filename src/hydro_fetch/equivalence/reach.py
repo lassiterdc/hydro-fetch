@@ -1,4 +1,4 @@
-"""Report the legacy Python lines that no declared case reaches (DR-15).
+"""Report the legacy Python lines that no declared case reaches.
 
 ``reach`` runs every case of the declared corpus tests, traces the lines executed in the legacy
 texts, and compares them with the lines that can run: the line numbers carrying bytecode in the
@@ -755,7 +755,7 @@ def report(
 
 @promotable("equivalence")
 def check(root: Path, system: str | None = None, declarations: Iterable[Declared] | None = None) -> Result:
-    """Report every DR-15 finding for one system or all of the repository at ``root``."""
+    """Report every reach finding for one system or all of the repository at ``root``."""
     outcome = report(root, system, declarations)
     if outcome.findings:
         return Findings(outcome.findings)

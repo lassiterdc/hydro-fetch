@@ -1128,7 +1128,7 @@
           "SearchRescueOrganization": "http://schema.org/SearchRescueOrganization",
           "SearchResultsPage": "http://schema.org/SearchResultsPage",
           "Season": "http://schema.org/Season",
-          "Seat": "http://schema.org/Seat", "planning-ref-ok: a schema.org class name": null,
+          "Seat": "http://schema.org/Seat",
           "SeatingMap": "http://schema.org/SeatingMap",
           "SeeDoctorHealthAspect": "http://schema.org/SeeDoctorHealthAspect",
           "SeekToAction": "http://schema.org/SeekToAction",

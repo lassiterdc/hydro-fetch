@@ -1,4 +1,4 @@
-"""Reviewer's tests of the reach report (DR-15)."""
+"""Reviewer's tests of the reach report."""
 
 from __future__ import annotations
 
@@ -45,7 +45,7 @@ def _module(root, items, supporting=()):
 
 
 def test_a_case_that_cannot_run_is_a_finding(tmp_path):
-    # DR-15 lists only shell scripts and child processes as not measured.
+    # The report lists only shell scripts and child processes as not measured.
     root = _repo(tmp_path)
     _choose_module(root, {"yes": True}, picker='return {"out": namespace["missing"]}')
     es.write(root)
@@ -143,7 +143,7 @@ def test_unreached_lines_are_numbered_as_in_the_legacy_file(tmp_path):
 
 
 def test_an_unreached_line_of_a_text_that_starts_a_process_is_reported(tmp_path):
-    # DR-15 lists the child process apart; the parent's own lines are still measured.
+    # The report lists the child process apart; the parent's own lines are still measured.
     text = (
         "import subprocess\n"
         "flag = True\n"

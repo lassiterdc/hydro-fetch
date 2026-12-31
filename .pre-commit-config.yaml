@@ -8,23 +8,8 @@ repos:
       - id: ruff-format
         exclude: ^_old_code_to_refactor/
 
-  # Planning-reference guard (scripts/check_planning_references.py). Fails if any
-  # file outside the legacy code names something in the private planning record
-  # or the process behind it: a decision number, a task or package identifier,
-  # a constraint label, a path into that record, or a word only that process
-  # uses. It scans the whole tree on every run, so a reference fails the next
-  # commit whoever wrote it. Stdlib only.
-  - repo: local
-    hooks:
-      - id: planning-reference-guard
-        name: planning-reference guard
-        entry: python3 scripts/check_planning_references.py
-        language: system
-        pass_filenames: false
-        always_run: true
-
-  # The divergence ledger check. It rests while no pair exists: manual only until the first
-  # pair lands, then the change that adds the first pair makes it run on every commit.
+  # The divergence ledger check, on every commit. The workflow of the same name is the gate; this
+  # hook only tells sooner.
   - repo: local
     hooks:
       - id: divergence-ledger
@@ -33,4 +18,3 @@ repos:
         language: system
         pass_filenames: false
         always_run: true
-        stages: [manual]

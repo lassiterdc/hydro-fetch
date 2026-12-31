@@ -1,4 +1,4 @@
-"""Table of new code for the product system (DR-10).
+"""Table of new code for the product system.
 
 The compression setting and the container writers already exist in
 ``hydro_fetch.product.container``, so those entries are marked ``retrofit=True``. The other three

@@ -1,5 +1,5 @@
 # Registry of methodological decisions, their options, and the datasets that supply each quantity.
-# Entries: 6 decisions, 0 datasets. Completeness is unmeasured.
+# Entries: 7 decisions, 0 datasets. Completeness is unmeasured.
 #
 # decisions:
 #   <decision>:
@@ -292,6 +292,31 @@ decisions:
           clock:
             type: str
             contested: {values: [UTC, "-05:00", America/New_York]}
+  delivery_stamps:
+    owner: delivery
+    policy: selection_required
+    options:
+      interval_start:
+        state: supported
+        gives: product
+        value_version: "1"
+        implementation: hydro_fetch.delivery.rain_gage:interval_start
+        window_dependence: {temporal: independent, spatial: independent}
+        datum_from: input
+        margins:
+          input: {cells: 0, days_before: 0, days_after: 0}
+        result_grid: {input: input}
+        kinds:
+          - accepts: {input: {kind: rate, time: period}}
+            gives: {kind: rate, time: period}
+          - accepts: {input: {kind: amount, time: period}}
+            gives: {kind: amount, time: period}
+          - accepts: {input: {kind: level, time: period}}
+            gives: {kind: level, time: period}
+        settings:
+          timestep:
+            type: str
+            contested: {values: [P0DT0H2M0S, P0DT1H0M0S]}
   delivery_names:
     owner: delivery
     policy: selection_required

@@ -1,4 +1,4 @@
-"""Tests of the release check (DR-17): inventory, evidence, planning fields and tagged checks."""
+"""Tests of the release check: inventory, evidence, planning fields and tagged checks."""
 
 from __future__ import annotations
 
@@ -713,7 +713,6 @@ def test_both_publishing_jobs_need_the_equivalence_check():
     for name in ("publish-to-testpypi", "publish-to-pypi"):
         assert "equivalence" in jobs[name]["needs"], jobs[name]["needs"]
     assert "equivalence" in jobs
-    equivalence = yaml.safe_load((ROOT / ".github/workflows/equivalence.yml").read_text(encoding="utf-8"))
-    assert "tests" in equivalence["jobs"]
-    assert "corpus" in equivalence["jobs"]
-    assert "release-check" in equivalence["jobs"]
+    checks = yaml.safe_load((ROOT / ".github/workflows/checks.yml").read_text(encoding="utf-8"))
+    assert "tests" in checks["jobs"]
+    assert "corpus" in checks["jobs"]

@@ -39,6 +39,7 @@ __all__ = [
     "build_result_record",
     "day_of",
     "deterministic_record",
+    "lasting_digest",
     "retrievals_from_selection",
     "source_files",
     "volatile_place",
@@ -372,6 +373,15 @@ def deterministic_record(document: Mapping[str, Any]) -> dict[str, Any]:
     return {"@context": [ROCRATE_CONTEXT, terms], "@graph": [entities[key] for key in sorted(entities)]}
 
 
+def lasting_digest(sidecar: Path) -> str:
+    """The digest of the record in ``sidecar`` without the volatile facts of the run that wrote it.
+
+    A run writes its end into the sidecars of its products after others may have read them, so the
+    digest of the file does not tell whether the record still says the same about the product.
+    """
+    return hashlib.sha256(canonical_bytes(deterministic_record(json.loads(sidecar.read_bytes())))).hexdigest()
+
+
 def _add_parent(graph: dict[str, dict[str, Any]], terms: dict[str, str], parent: ParentRecord) -> str:
     """Add one parent and everything its record holds; return the id of its input entity."""
     name = Path(parent.path).name
@@ -463,6 +473,16 @@ def source_files(retrievals: Sequence[Retrieval] = (), roots: Sequence[Mapping[s
     ]
 
 
+def _software() -> dict[str, str]:
+    """Return the entity that names this software; a record needs a known version."""
+    if __version__ == "unknown":
+        raise RecordError(
+            "the version of hydro-fetch is unknown because it is not installed; "
+            "install it, for example with `uv sync` or `pip install -e .` in the repository"
+        )
+    return {"@type": "SoftwareApplication", "name": "hydro-fetch", "softwareVersion": __version__}
+
+
 def build_record(
     artifact_name: str,
     *,
@@ -515,7 +535,7 @@ def build_record(
         }
     )
 
-    software = {"@type": "SoftwareApplication", "name": "hydro-fetch", "softwareVersion": __version__}
+    software = _software()
     software_id = _add(graph, {"@id": _digest_id("software", software), **software})
     _add(
         graph,
@@ -660,7 +680,7 @@ def build_result_record(
     terms |= {name: f"hf:{name}" for name in ("parentDigestScope", "dataset", "mark")}
 
     graph: dict[str, dict[str, Any]] = {}
-    software = {"@type": "SoftwareApplication", "name": "hydro-fetch", "softwareVersion": __version__}
+    software = _software()
     software_id = _add(graph, {"@id": _digest_id("software", software), **software})
     _add(
         graph,

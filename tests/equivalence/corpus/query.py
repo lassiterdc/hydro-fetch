@@ -1,4 +1,4 @@
-"""Equivalence tests of the query rows: clipping a grid to another extent (chunk K1, DR-15).
+"""Equivalence tests of the query rows: clipping a grid to another extent.
 
 Each legacy function clips a grid and never returns its bounds, so the grid it reads is a small
 recorder that notes the number each ``>=`` and ``<=`` compares its coordinates with. The picker

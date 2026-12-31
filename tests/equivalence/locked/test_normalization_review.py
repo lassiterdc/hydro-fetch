@@ -24,7 +24,7 @@ def _item_tests() -> dict:
 
 
 def test_a_bad_stored_value_fails_a_corpus_test(monkeypatch):
-    """DR-4: the check of the stored values is its own test and fails the run."""
+    """The check of the stored values is its own test and fails the run."""
     seen = []
 
     def check(_root, expected):
@@ -72,7 +72,7 @@ def _changed_process(values):
     ],
 )
 def test_the_old_side_runs_on_the_declared_case(declaration, picker, case, change):
-    """DR-3: each side gets a build of the case, so changed case values change the old value."""
+    """Each side gets a build of the case, so changed case values change the old value."""
     declared = getattr(corpus, declaration)
     pick = getattr(corpus, picker)
     chosen = declared.cases[case]

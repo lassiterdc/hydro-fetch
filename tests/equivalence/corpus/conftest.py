@@ -1,13 +1,13 @@
 """Hooks over the corpus tests: the environment check, waiting marks, and the run report.
 
 Before any corpus test runs, the interpreter's packages, Python, machine type and process settings
-are compared with the lock and ``settings.toml`` of the environment it names (DR-1). On a
+are compared with the lock and ``settings.toml`` of the environment it names. On a
 difference the selected corpus tests are replaced by one item that fails with VOID and names the
 differences. Every table under ``tests/equivalence/new_code`` is read, not only the tables of
 systems with a selected test, so a broken table or an entry in the wrong system's table fails the
 run. A test whose legacy item has no entry in ``tests/equivalence/new_code/{system}.py``
 gets a strict expected-failure mark that accepts only ``NotRegisteredError``, so one entry leaves
-the other items waiting (DR-10). Every test applies the calculation settings and restores the
+the other items waiting. Every test applies the calculation settings and restores the
 earlier ones; a setting that does not read back gives VOID. The outcomes are counted per system in
 ``.equivalence/report.json``.
 """
@@ -22,10 +22,21 @@ import pytest
 from hydro_fetch.equivalence import environment, reference_values, register
 from hydro_fetch.equivalence import failure_report as report
 from hydro_fetch.equivalence import red_on_arrival as red
+from hydro_fetch.product import record as product_record
 
 ROOT = Path(__file__).resolve().parents[3]
 CORPUS = Path(__file__).resolve().parent
 _STATE: dict[str, Any] = {}
+
+
+@pytest.fixture(autouse=True)
+def _version_of_the_source_tree(monkeypatch: pytest.MonkeyPatch) -> None:
+    """The comparison environments run the source without installing it, so no version is known.
+
+    A record refuses an unknown version, and the values compared do not depend on it.
+    """
+    if product_record.__version__ == "unknown":
+        monkeypatch.setattr(product_record, "__version__", "0+comparison")
 
 
 class CorpusErrorItem(pytest.Item):
