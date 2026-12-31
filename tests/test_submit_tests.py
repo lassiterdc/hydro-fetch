@@ -254,7 +254,8 @@ def test_uv_gets_the_limit_of_the_lock_file(cluster: Cluster, lock: str, limit: 
     if lock != LOCK:
         (cluster.root / "uv.lock").write_text(lock)
         cluster.commit()
-    cluster.submitted(UV_EXCLUDE_NEWER="P9D")
+    job = cluster.submitted(UV_EXCLUDE_NEWER="P9D")
+    assert cluster.run(job, UV_EXCLUDE_NEWER="P9D") == 0, (job.folder / "output.txt").read_text()
     assert (cluster.log / "uv-sync").read_text() == f"{limit}\n"
 
 
@@ -297,10 +298,37 @@ def test_two_submissions_of_one_commit_stay_apart(cluster: Cluster) -> None:
     assert cluster.run(second) == 0
 
 
-@pytest.mark.parametrize("step", ["run", "sync", "sbatch"])
+@pytest.mark.parametrize("step", ["run", "sbatch"])
 def test_a_failed_step_leaves_no_run_folder(cluster: Cluster, step: str) -> None:
     (cluster.log / f"fail-{step}").touch()
     assert "stand-in" in cluster.refused()
+
+
+@pytest.mark.parametrize(
+    ("step", "cause"), [("copy", "code could not be copied"), ("sync", "libraries could not be installed")]
+)
+def test_a_job_that_cannot_install_fails_and_leaves_only_the_output(cluster: Cluster, step: str, cause: str) -> None:
+    job = cluster.submitted()
+    if step == "copy":
+        shutil.rmtree(job.folder / "work" / "code")
+    else:
+        (cluster.log / "fail-sync").touch()
+    assert cluster.run(job) == 1
+    assert job.files() == ["output.txt"]
+    assert cause in (job.folder / "output.txt").read_text()
+
+
+def test_the_tested_code_lies_on_the_node_not_in_the_run_folder(cluster: Cluster) -> None:
+    seen = cluster.log / "tested"
+    cluster.write_suite(
+        "from pathlib import Path\nimport hydro_fetch\n"
+        f"def test_one(): Path({str(seen)!r}).write_text(f'{{__file__}}\\n{{hydro_fetch.__file__}}')\n"
+    )
+    cluster.commit()
+    job = cluster.submitted()
+    assert cluster.run(job) == 0, (job.folder / "output.txt").read_text()
+    for path in seen.read_text().splitlines():
+        assert Path(path).is_relative_to(cluster.temporary)
 
 
 BAD_MACHINES = {

@@ -5,7 +5,8 @@
 #
 # COMMIT is the last commit of this checkout unless given. Needs git, uv, sbatch and a machine file with a
 # `slurm` entry, named by HYDRO_FETCH_PROJECTS and HYDRO_FETCH_MACHINE. Everything is written in a new run
-# folder below the `outputs_root` of that file. After the job the folder holds record.xml and output.txt.
+# folder below the `outputs_root` of that file, except that the job installs the libraries and runs the tests
+# on the local disk of its node. After the job the folder holds output.txt and, if tests ran, record.xml.
 set -euo pipefail
 
 fail() {
@@ -13,27 +14,48 @@ fail() {
     exit 1
 }
 
-# The job. It gets this text and no file of the checkout, and ends with the status of the suite.
+# The job. It gets this text and no file of the checkout, and ends with the status of the suite, or with 1
+# when the suite could not be started.
 run_job() {
     local run=$1 purpose=$2 status=0 tmp
-    # On the node: the tests write many small files, which is slow on a shared disk.
-    tmp=$(mktemp -d) && cd "$run/work/code" || exit 1
-    # One thread for each process: the cores are for the test processes.
-    local clean=(env -i PATH="$PWD/.venv/bin:$run/work/bin:/usr/local/bin:/usr/bin:/bin" HOME="$run/work/home"
-        TMPDIR="$tmp" LANG=C.UTF-8 OMP_NUM_THREADS=1)
-    # One test process for each core of the job. A commit whose lock file has no pytest-xdist runs in one.
-    local cores=${SLURM_CPUS_PER_TASK:-1} parallel=() limit=()
-    if ((cores > 1)) && "${clean[@]}" python -c 'import xdist' 2>/dev/null; then
-        # loadgroup keeps the tests of one xdist_group mark in one process.
-        parallel=(-n "$cores" --dist loadgroup)
-    fi
-    # A test that hangs is named and fails, long before the job reaches its time limit.
-    if "${clean[@]}" python -c 'import pytest_timeout' 2>/dev/null; then
-        limit=(--timeout=900)
-    fi
-    "${clean[@]}" python -m pytest "${parallel[@]}" "${limit[@]}" --junitxml="$run/record.xml" ${purpose:+"--purpose=$purpose"} ||
-        status=$?
-    cd "$run" && rm -rf work "$tmp" || exit 1
+    # On the node: the libraries and the tests are many small files, which are slow on a shared disk.
+    tmp=$(mktemp -d) || {
+        rm -rf "$run/work"
+        exit 1
+    }
+    # A subshell, so that whatever ends it, the folders are removed below.
+    (
+        code=$tmp/code
+        { mkdir "$tmp/home" "$tmp/tmp" && cp -a "$run/work/code" "$code"; } || {
+            echo "submit_tests: the code could not be copied to the node, so no test ran" >&2
+            exit 1
+        }
+        # The lock was made under a limit on the age of releases, and uv accepts it only under the same limit.
+        age=$(sed -n 's/^exclude-newer-span = "\(.*\)"$/\1/p' "$code/uv.lock")
+        env -i PATH="$run/work/bin:/usr/local/bin:/usr/bin:/bin" HOME="$tmp/home" TMPDIR="$tmp/tmp" LANG=C.UTF-8 \
+            UV_PYTHON_INSTALL_DIR="$tmp/python" UV_PYTHON_PREFERENCE=only-managed ${age:+"UV_EXCLUDE_NEWER=$age"} \
+            "$run/work/bin/uv" sync --quiet --no-cache --locked --extra test --project "$code" || {
+            echo "submit_tests: the libraries could not be installed on the node, so no test ran" >&2
+            exit 1
+        }
+        cd "$code" || exit 1
+        # One thread for each process: the cores are for the test processes.
+        clean=(env -i PATH="$code/.venv/bin:$run/work/bin:/usr/local/bin:/usr/bin:/bin" HOME="$run/work/home"
+            TMPDIR="$tmp" LANG=C.UTF-8 OMP_NUM_THREADS=1)
+        # One test process for each core of the job. A commit whose lock file has no pytest-xdist runs in one.
+        cores=${SLURM_CPUS_PER_TASK:-1} parallel=() limit=()
+        if ((cores > 1)) && "${clean[@]}" python -c 'import xdist' 2>/dev/null; then
+            # loadgroup keeps the tests of one xdist_group mark in one process.
+            parallel=(-n "$cores" --dist loadgroup)
+        fi
+        # A test that hangs is named and fails, long before the job reaches its time limit.
+        if "${clean[@]}" python -c 'import pytest_timeout' 2>/dev/null; then
+            limit=(--timeout=900)
+        fi
+        "${clean[@]}" python -m pytest "${parallel[@]}" "${limit[@]}" --junitxml="$run/record.xml" \
+            ${purpose:+"--purpose=$purpose"}
+    ) || status=$?
+    rm -rf "$run/work" "$tmp" || exit 1
     exit "$status"
 }
 
@@ -84,11 +106,6 @@ print(machine["slurm"]["account"], machine["slurm"]["partition"])
 ' "$machine" "$root")
     "${clean[@]}" git clone --quiet --no-hardlinks --no-checkout "$checkout" "$work/code"
     "${clean[@]}" git -C "$work/code" checkout --quiet --detach "$commit"
-    # The lock was made under a limit on the age of releases, and uv accepts it only under the same limit.
-    local limit
-    limit=$(sed -n 's/^exclude-newer-span = "\(.*\)"$/\1/p' "$work/code/uv.lock")
-    "${tools[@]}" ${limit:+"UV_EXCLUDE_NEWER=$limit"} \
-        uv sync --quiet --no-cache --locked --extra test --project "$work/code"
 
     # Memory: the suite in one process peaks at 1.9 GB, and 8 processes of that size need 15.2 GB.
     local job

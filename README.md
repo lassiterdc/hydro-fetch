@@ -44,7 +44,9 @@ This submits the whole suite of one commit as a Slurm job, the last commit of th
 
 The job reserves 8 cores and 16 GB and runs the tests in 8 processes with `pytest-xdist`. A commit whose lock file has no `pytest-xdist` is tested in one process. A test whose process crashes, or that runs longer than 15 minutes, counts as failed.
 
-The command prints the job and its run folder, below the `outputs_root` of the machine file. After the job the folder holds the record, `record.xml`, and the output, `output.txt`. The command ends with 0 as soon as the job is queued, so read the verdict in the record. A job that is cancelled or killed leaves its folder; remove it by hand.
+The job installs the libraries on the local disk of its node, because an environment on a shared disk makes the tests slow. If the installation fails, no test runs and `output.txt` says so.
+
+The command prints the job and its run folder, below the `outputs_root` of the machine file. After the job the folder holds the output, `output.txt`, and, if tests ran, the record, `record.xml`. The command ends with 0 as soon as the job is queued, so read the verdict in the record. A job that is cancelled or killed leaves its folder; remove it by hand.
 
 ## License
 
