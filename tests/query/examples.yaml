@@ -167,6 +167,36 @@ examples:
       retain_raw: true
       stores_file: stores.yaml
 
+  - name: accepted_role_lists_and_named_settings
+    expect: accepted
+    data:
+      extent: full_domain
+      products:
+        rain:
+          quantity: rain
+          datasets: [radar]
+          class: rainfall
+          timestep: PT1H
+          steps: []
+      wanted_results:
+        - products: {of: [rain, rain]}
+          periods: each_month
+          smallest_share: 0.9
+          options:
+            - option: sum
+      comparisons:
+        - name: study
+          baseline: rain
+          variants: [rain]
+          periods: {first: "2024-06-01", last: "2024-06-30"}
+          measures: [{measure: bias, settings: {}}]
+          matching:
+            method: {name: nearest, settings: {distance: 1}}
+            reducer: {name: mean}
+            smallest_share: 0.5
+      raw_store: null
+      retain_raw: false
+
   - name: refused_form_missing_retain_raw
     expect: refused-form
     data:

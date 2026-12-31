@@ -2,6 +2,30 @@
 # The version is the digest of this file and changes with every edit.
 
 [[row]]
+pair_id = "transposition_domain_rectangle"
+pre_refactor_location = "_old_code_to_refactor/hpc/_da2_resampling_to_same_tstep.py:208-214"
+current_side_location = "hydro_fetch.query.region:location_from"
+current_side_ast_digest = "sha256:cc0be7de1dd4e8792f41b690c6cb1c263800d4ff054004ff4eb6b89850a88e12"
+pre_refactor_ast_digest = "sha256:6755f26f63a1344e3b5c07397bad43a062daa8df3fe131b2d15022638d80caaa"
+departure = "the current method takes every shape of the location; the legacy code takes the bounds of the first shape only"
+reason = "bounds taken from the first shape alone leave the other shapes of the transposition domain outside the clip"
+assumption_set = "a polygon location in longitude and latitude with several shapes, longitudes from -180 to 180, the same total buffer of 0.2 degree on both sides"
+measured_consequence = "with two shapes the legacy rectangle is [279.8, 28.8, 281.2, 31.2] and keeps 3 rows by 2 columns; the corrected rectangle is [279.8, 28.8, 283.2, 32.2] and keeps 4 rows by 3 columns"
+date = "2026-12-30"
+
+[[row]]
+pair_id = "transposition_domain_rectangle"
+pre_refactor_location = "_old_code_to_refactor/hpc/_da2_resampling_to_same_tstep.py:208-214"
+current_side_location = "hydro_fetch.query.region:location_from"
+current_side_ast_digest = "sha256:cc0be7de1dd4e8792f41b690c6cb1c263800d4ff054004ff4eb6b89850a88e12"
+pre_refactor_ast_digest = "sha256:6755f26f63a1344e3b5c07397bad43a062daa8df3fe131b2d15022638d80caaa"
+departure = "the current method moves longitudes by whole turns into one form; the legacy code adds 360 to the longitudes as written"
+reason = "a location written in longitudes from 0 to 360 is moved off the grid by the added turn and clips to nothing"
+assumption_set = "a polygon location in longitude and latitude written from 0 to 360, a grid written from 0 to 360, the same total buffer of 0.2 degree on both sides"
+measured_consequence = "with longitudes 280 to 281 the legacy rectangle is [639.8, 28.8, 641.2, 31.2] and keeps no cell; the corrected rectangle is [279.8, 28.8, 281.2, 31.2] and keeps 3 rows by 2 columns"
+date = "2026-12-30"
+
+[[row]]
 pair_id = "swmm-dry-rows"
 pre_refactor_location = "_old_code_to_refactor/from_multidriver_swg/_b_gen_wshed-precip-tseries-from-mrms.py:308-335"
 current_side_location = "hydro_fetch.delivery.swmm_series:write"

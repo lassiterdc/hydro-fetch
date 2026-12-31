@@ -37,6 +37,10 @@
 #               <role>: {kind: rate, time: period}   # kind: rate | amount | level; time: instant | period
 #             gives: {kind: amount, time: period}
 #         datum_from: input               # a role or none; required when a row gives a level
+#         features:                       # optional, supported only, product: for an option that takes features
+#           cells: holds_point            # holds_point (the one cell that holds the point of a feature) or
+#                                         # shares_ground (every cell that shares ground with it)
+#           setting: <supplied setting>   # the setting of this option that the request fills in
 #         settings:                       # supported only, optional
 #           <contested setting>:
 #             type: float                 # float | int | str | bool
@@ -46,6 +50,10 @@
 #             type: int
 #             default: 1
 #             ground: <why this one value>
+#           <supplied setting>:
+#             type: str                   # only str
+#             supplied: true              # the request fills it in; there is no default and no list of
+#                                         # values, and a step where it is not given leaves it out
 #
 # A supported option states `margins`, `result_grid` and `kinds`; an option that is not supported
 # has none of them. The input roles are those of the step that runs the option. For the single

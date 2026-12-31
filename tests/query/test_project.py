@@ -390,7 +390,7 @@ products:
     datasets: [radar]
     class: rainfall
     timestep: PT2M
-    steps: []
+    steps: [{decision: feature_value, option: point}]
     features: {file: features.geojson, name_column: name, named_by: USGS}
 raw_store: null
 retain_raw: false

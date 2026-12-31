@@ -360,19 +360,35 @@
       "additionalProperties": false,
       "properties": {
         "method": {
-          "description": "Method that brings a variant to the baseline.",
-          "minLength": 1,
-          "title": "Method",
-          "type": "string"
+          "anyOf": [
+            {
+              "minLength": 1,
+              "type": "string"
+            },
+            {
+              "$ref": "#/$defs/Choice"
+            }
+          ],
+          "description": "Method that brings a variant to the baseline, alone or with settings.",
+          "title": "Method"
         },
         "reducer": {
-          "description": "Reducer over the matched places and times.",
-          "minLength": 1,
-          "title": "Reducer",
-          "type": "string"
+          "anyOf": [
+            {
+              "minLength": 1,
+              "type": "string"
+            },
+            {
+              "$ref": "#/$defs/Choice"
+            }
+          ],
+          "description": "Reducer over the matched places and times, alone or with settings.",
+          "title": "Reducer"
         },
         "smallest_share": {
           "description": "Smallest share of matched values a row must rest on.",
+          "maximum": 1,
+          "minimum": 0,
           "title": "Smallest Share",
           "type": "number"
         }
@@ -673,10 +689,22 @@
         },
         "products": {
           "additionalProperties": {
-            "minLength": 1,
-            "type": "string"
+            "anyOf": [
+              {
+                "minLength": 1,
+                "type": "string"
+              },
+              {
+                "items": {
+                  "minLength": 1,
+                  "type": "string"
+                },
+                "minItems": 1,
+                "type": "array"
+              }
+            ]
           },
-          "description": "Each role mapped to the label of an entry.",
+          "description": "Each role mapped to the label of an entry, or to a list of labels.",
           "minProperties": 1,
           "propertyNames": {
             "minLength": 1

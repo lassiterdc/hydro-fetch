@@ -1,4 +1,4 @@
-# A small registry for the configuration tests: two decisions and three datasets.
+# A small registry for the configuration tests: five decisions and three datasets.
 decisions:
   estimator:
     owner: correction
@@ -9,12 +9,17 @@ decisions:
         gives: product
         value_version: "1"
         implementation: json:dumps
+        datum_from: input
         margins:
           input: {cells: 0, days_before: 0, days_after: 0}
         result_grid: {input: input}
         kinds:
           - accepts: {input: {kind: amount, time: period}}
             gives: {kind: amount, time: period}
+          - accepts: {input: {kind: rate, time: period}}
+            gives: {kind: rate, time: period}
+          - accepts: {input: {kind: level, time: instant}}
+            gives: {kind: level, time: instant}
         window_dependence: {temporal: independent, spatial: independent}
         known_issues: [unstable near zero]
         settings:
@@ -44,10 +49,87 @@ decisions:
         kinds:
           - accepts: {input: {kind: amount, time: period}}
             gives: {kind: amount, time: period}
+          - accepts: {input: {kind: rate, time: period}}
+            gives: {kind: rate, time: period}
         window_dependence: {temporal: independent, spatial: independent}
       zero:
         state: ruled_out
         reason: missing would read as zero
+  merge:
+    owner: correction
+    policy: selection_required
+    options:
+      pair:
+        state: supported
+        gives: product
+        value_version: "1"
+        implementation: json:dumps
+        margins:
+          input: {cells: 0, days_before: 0, days_after: 0}
+          second: {cells: 0, days_before: 0, days_after: 0}
+        result_grid: {input: input}
+        kinds:
+          - accepts:
+              input: {kind: rate, time: period}
+              second: {kind: rate, time: period}
+            gives: {kind: rate, time: period}
+          - accepts:
+              input: {kind: rate, time: period}
+              second: {kind: amount, time: period}
+            gives: {kind: rate, time: period}
+          - accepts:
+              input: {kind: amount, time: period}
+              second: {kind: rate, time: period}
+            gives: {kind: amount, time: period}
+          - accepts:
+              input: {kind: amount, time: period}
+              second: {kind: amount, time: period}
+            gives: {kind: amount, time: period}
+        window_dependence: {temporal: independent, spatial: independent}
+  feature_value:
+    owner: reduction
+    policy: selection_required
+    options:
+      point:
+        state: supported
+        gives: product
+        value_version: "1"
+        implementation: json:dumps
+        margins:
+          input: {cells: 0, days_before: 0, days_after: 0}
+        result_grid: none
+        features: {cells: holds_point, setting: digest}
+        settings:
+          digest: {type: str, supplied: true}
+        kinds:
+          - accepts: {input: {kind: rate, time: period}}
+            gives: {kind: rate, time: period}
+        window_dependence: {temporal: independent, spatial: independent}
+  description:
+    owner: fitness
+    policy: selection_required
+    options:
+      check: &any_input
+        state: supported
+        gives: result
+        value_version: "1"
+        implementation: json:dumps
+        roles: {input: one}
+        kinds:
+          - accepts: {input: any}
+      sum: &any_of
+        state: supported
+        gives: result
+        value_version: "1"
+        implementation: json:dumps
+        roles: {of: one}
+        kinds:
+          - accepts: {of: any}
+      wet_days:
+        <<: *any_of
+        settings:
+          threshold: {type: float, default: 1.0, ground: one millimetre is a wet day}
+      dry_spell: *any_of
 datasets:
   gauges:
     state: supported
