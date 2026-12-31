@@ -132,6 +132,11 @@ def test_a_locked_library_under_a_licence_that_is_not_listed_is_refused(repo, ca
     ]
 
 
+def test_a_trial_may_state_the_identifier_of_the_software(repo, capsys):
+    edit(repo, "README.md", "# Hydro Fetch", f"# Hydro Fetch {statements.SOFTWARE_IDENTIFIER}")
+    assert refused(capsys) == []
+
+
 def test_a_release_without_its_identifier_is_refused_and_a_trial_is_not(repo, tmp_path, capsys):
     assert refused(capsys, "--files", str(packages(repo, tmp_path / "trial", "0.2.0rc1"))) == []
     release(repo)

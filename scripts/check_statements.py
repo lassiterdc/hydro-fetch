@@ -41,6 +41,8 @@ LICENCE = "AGPL-3.0-or-later"
 TRIAL_MESSAGE = "This is a trial release. Do not cite it."
 FIRST_RELEASE = "0.1.0 was published under the MIT licence"
 IDENTIFIER = re.compile(r"10\.5281/zenodo\.\d+")
+# The identifier of the software as a whole. It names no version, so a trial may state it.
+SOFTWARE_IDENTIFIER = "10.5281/zenodo.25849674"
 HEADING = re.compile(r"## (\S+) - (\d{4}-\d{2}-\d{2})")
 
 # Licences of a library that may be used together with ours.
@@ -231,7 +233,8 @@ def judge(rev: str | None, tag: str | None, files: Path | None, as_release: bool
         if metadata["License-Expression"] != LICENCE:
             problems.append(f"licence: the {label} states {metadata['License-Expression']}, not {LICENCE}")
 
-    # Identifier: in all places or in none.
+    # Identifier: a release states it in all places. A trial may state the identifier of the
+    # software as a whole, which names no version, and no other.
     identifier = citation.get("doi")
     wanted = {identifier} if identifier else set()
     stated = {CITATION: wanted} | {path: set(IDENTIFIER.findall(text)) for path, text in pages.items()}
@@ -240,8 +243,9 @@ def judge(rev: str | None, tag: str | None, files: Path | None, as_release: bool
         for label, metadata in packages
     }
     for place, found in stated.items():
-        if trial and found:
-            problems.append(f"identifier: a trial has none, {place} states {', '.join(sorted(found))}")
+        if trial and found - {SOFTWARE_IDENTIFIER}:
+            other = ", ".join(sorted(found - {SOFTWARE_IDENTIFIER}))
+            problems.append(f"identifier: a trial states none but that of the software, {place} states {other}")
         elif not trial and not found:
             problems.append("identifier: missing")
         elif not trial and wanted and found != wanted:

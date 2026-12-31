@@ -57,8 +57,8 @@ from hydro_fetch.query.entries import Preserved, find_option, follow_entries, re
 from hydro_fetch.query.extent import Extent, resolve_extent, widen
 from hydro_fetch.query.project import (
     Project,
-    _duplicate_problems,
-    _StrictLoader,
+    StrictLoader,
+    duplicate_problems,
     load_project,
     lookups,
 )
@@ -788,10 +788,10 @@ def _read_table(path: Path) -> tuple[str, NamedPeriodTable]:
     where = "wanted_results.periods"
     try:
         data = path.read_bytes()
-        loader = _StrictLoader(data.decode("utf-8"))
+        loader = StrictLoader(data.decode("utf-8"))
         try:
             node = loader.get_single_node()
-            twice = [] if node is None else _duplicate_problems(loader, node, (where,))
+            twice = [] if node is None else duplicate_problems(loader, node, (where,))
             if twice:
                 raise ConfigurationError(
                     [Problem(item.where, f"{item.message} in {path.name}", item.value) for item in twice]
@@ -1053,6 +1053,13 @@ class Request:
 
     def _entry(self, label: str) -> Mapping[str, Any]:
         return self.document["products"]["entries"][label]
+
+    def needs(self, label: str) -> dict[str, Any] | None:
+        """Return the region and the days other entries read of `label`, or None."""
+        # The verdict reads requests, so it is imported here.
+        from hydro_fetch.query.verdict import input_need
+
+        return input_need(self, label)
 
     def requested_extent(self, label: str, position: str) -> dict[str, Any]:
         """Return what was asked of an entry, per axis role, with time stamps at `position`."""

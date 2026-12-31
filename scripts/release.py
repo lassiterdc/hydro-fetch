@@ -25,6 +25,7 @@ import shutil
 import subprocess
 import sys
 import tempfile
+import time
 import tomllib
 import urllib.error
 import urllib.request
@@ -144,8 +145,13 @@ def compare(site: str, version: str, files: Path, upload: Path) -> None:
     output("upload", "true" if missing else "false")
 
 
-def install(version: str, files: Path) -> None:
+def install(version: str, files: Path, attempts: int = 20, pause: float = 30.0) -> None:
     """Install from the test site, once with the newest libraries and once with the locked ones."""
+    # The site lists a new upload only after a moment, so ask again before giving up.
+    for _ in range(attempts - 1):
+        if not missing_files("testpypi", version, files):
+            break
+        time.sleep(pause)
     if missing := missing_files("testpypi", version, files):
         raise ReleaseError(f"testpypi does not list {', '.join(missing)}")
     wanted = f"{PROJECT}=={version}"

@@ -48,6 +48,10 @@ The job installs the libraries on the local disk of its node, because an environ
 
 The command prints the job and its run folder, below the `outputs_root` of the machine file. After the job the folder holds the output, `output.txt`, and, if tests ran, the record, `record.xml`. The command ends with 0 as soon as the job is queued, so read the verdict in the record. A job that is cancelled or killed leaves its folder; remove it by hand.
 
+## Citing
+
+Cite Hydro Fetch with the metadata in [CITATION.cff](CITATION.cff). The DOI of the software as a whole, across its versions, is [10.5281/zenodo.25849674](https://doi.org/10.5281/zenodo.25849674).
+
 ## License
 
 Licensed under the [GNU Affero General Public License v3.0 or later](LICENSE)

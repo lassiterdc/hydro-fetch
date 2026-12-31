@@ -29,12 +29,12 @@ sources:
     resource: repo://_old_code_to_refactor/hpc/g_mrms_delete_raw_data.sh
   - id: openwiki-source-ec88b79dda2c33f1a0d0e090
     resource: repo://_old_code_to_refactor/local/__filepaths.py
-  - id: openwiki-source-790678b0228405d401f13444
-    resource: repo://environment.yaml
   - id: openwiki-source-05ccef8d4cf1698187f20464
     resource: repo://pyproject.toml
   - id: openwiki-source-fb74be8ef3d312ff1555014b
     resource: repo://src/hydro_fetch/acquisition/claim_check.py
+  - id: openwiki-source-84321598744d84dbee2318e6
+    resource: repo://uv.lock
 generated: { by: "omp", at: "2026-12-30T05:28:50.428Z" }
 ---
 
@@ -42,7 +42,7 @@ generated: { by: "omp", at: "2026-12-30T05:28:50.428Z" }
 
 ## Environment boundaries
 
-The current root `environment.yaml` defines `hydro_fetch` on Python 3.11 with scientific, geospatial and developer tools. It installs the package editable with the `test` extra (`-e .[test]`), which adds pytest, rocrate, pyld and swmm-toolkit through package metadata. The environment also includes Snakemake and a SLURM executor plugin; those dependencies do not establish an implemented Snakemake workflow.
+The current project environment is built from `pyproject.toml` and `uv.lock` with `uv`; the root `environment.yaml` was removed. Snakemake and a SLURM executor plugin are dependencies, which does not establish an implemented Snakemake workflow.
 
 Historical cluster exports are different environments: `__env-mrms_analysis.yml` pins Python 3.8.13 and `__env-mrms_processing.yml` pins Python 3.10.5, including platform-specific build strings. Do not equate them with the current environment. The resampling wrapper loads `gcc openmpi eccodes miniforge`, activates `mrms_processing`, and manually sets executable/library/Python search paths, including a Python 3.11 site-packages path. That mismatch with the historical processing export requires attention before execution. The wrapper also constructs `LD_LIBRARY_PATH` and `PYTHONPATH` using the current `PATH`, not their respective previous values.
 

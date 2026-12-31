@@ -1187,20 +1187,27 @@ def _cell_boxes(grid: Grid, columns: np.ndarray, rows: np.ndarray) -> np.ndarray
     )
 
 
+_CELL_BLOCK = 100_000
+
+
 def _cells_sharing_ground(shape: BaseGeometry, grid: Grid) -> tuple[np.ndarray, np.ndarray]:
     """Return the columns and rows of the cells of the grid that share ground with a shape."""
     cell_x = (grid.x[1] - grid.x[0]) / grid.nx
     cell_y = (grid.y[1] - grid.y[0]) / grid.ny
     min_x, min_y, max_x, max_y = shape.bounds
-    columns, rows = np.meshgrid(
-        np.arange(
-            max(math.floor((min_x - grid.x[0]) / cell_x), 0), min(math.ceil((max_x - grid.x[0]) / cell_x), grid.nx)
-        ),
-        np.arange(
-            max(math.floor((min_y - grid.y[0]) / cell_y), 0), min(math.ceil((max_y - grid.y[0]) / cell_y), grid.ny)
-        ),
+    across = np.arange(
+        max(math.floor((min_x - grid.x[0]) / cell_x), 0), min(math.ceil((max_x - grid.x[0]) / cell_x), grid.nx)
     )
-    columns, rows = columns.ravel(), rows.ravel()
+    down = np.arange(
+        max(math.floor((min_y - grid.y[0]) / cell_y), 0), min(math.ceil((max_y - grid.y[0]) / cell_y), grid.ny)
+    )
     shapely.prepare(shape)
-    shares = shapely.intersects(shape, _cell_boxes(grid, columns, rows))
-    return columns[shares], rows[shares]
+    # A block of rows at a time, so the boxes of a large feature are never all held at once.
+    step = max(_CELL_BLOCK // max(across.size, 1), 1)
+    found_columns, found_rows = [across[:0]], [down[:0]]
+    for start in range(0, down.size, step):
+        columns, rows = (values.ravel() for values in np.meshgrid(across, down[start : start + step]))
+        shares = shapely.intersects(shape, _cell_boxes(grid, columns, rows))
+        found_columns.append(columns[shares])
+        found_rows.append(rows[shares])
+    return np.concatenate(found_columns), np.concatenate(found_rows)
