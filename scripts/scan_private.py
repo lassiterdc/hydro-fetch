@@ -38,7 +38,7 @@ SETTINGS = REPO_ROOT / ".gitleaks.toml"
 
 # The daily scan, the hook and the check command pass over the commits up to this one, whose
 # findings are recorded elsewhere. Files and names are always scanned whole.
-RECORDED_UNTIL = "62aa1ba634d6856cfe28ebfac169b26c12b4471a"
+RECORDED_UNTIL = "8795d7976148926d02156359d792d971208e3245"
 
 # The release v0.1.0 and `main` as published, which cannot be unpublished. The daily scan takes
 # them and the commits leading to them as seen: their files, file names and messages are not

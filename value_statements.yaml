@@ -103,18 +103,15 @@ shared:
   label: '1'
   change: same
   reason: the marker that names replaced old code stands with the other markers; computed values are unchanged
-<<<<<<< HEAD
-- digest: ce90b86da99de71c4988e13af3965c4bc5fe7edd32947d7544464f7dde1c2722
-  label: '1'
-  change: same
-  reason: the version is read from the installed package and a record needs a known version; computed
-    values are unchanged
-=======
 - digest: 3b552445d6adc52b072563664aa54f80de50ee5c15ac0af1bc795bf83cfd3aa6
   label: '1'
   change: same
   reason: merge of the SWMM delivery landing and the orchestration run branch; computed values are unchanged
->>>>>>> origin/develop
+- digest: 02bb0dc17091281a41cec5bfce7df4839f436a6b88c7c19966bfa279389a5834
+  label: '1'
+  change: same
+  reason: the version is read from the installed package and a record needs a known version; computed
+    values are unchanged
 options:
   delivery_clock.zone:
   - digest: f97f34807f393e26b946900193ead95a8d7ebe2ee7d7ff2d45be545f13d5c43b
