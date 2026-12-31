@@ -16,6 +16,8 @@ from pathlib import Path
 import pytest
 import urllib3
 
+from hydro_fetch.acquisition.claim import claim_store
+from hydro_fetch.acquisition.records import clear_unit
 from hydro_fetch.acquisition.transfer import (
     Fetched,
     Lacking,
@@ -23,10 +25,13 @@ from hydro_fetch.acquisition.transfer import (
     LocalSource,
     Repetition,
     S3Source,
+    TooLarge,
+    TransferError,
     TransferFailed,
     WebSource,
     fetch_files,
 )
+from hydro_fetch.failures import RetrievalError
 from tests.acquisition._server import Answer, Clock, Request, S3View, Server, s3_error
 
 
@@ -960,3 +965,119 @@ def test_local_prefix_limits_the_listing(tmp_path):
     (root / "skip.txt").write_bytes(b"s")
     entries = list(LocalSource(root).list("keep"))
     assert [entry.name for entry in entries] == ["keep.txt"]
+
+
+# --- the bytes a call may write ------------------------------------------------------------
+
+
+def test_transfer_errors_are_retrieval_errors_of_status_two_and_do_not_halt():
+    for cls in (TransferError, TransferFailed, TooLarge):
+        assert issubclass(cls, RetrievalError)
+        assert cls.exit_status == 2
+        assert cls.halts is False
+
+
+def test_most_bytes_counts_every_file_of_one_call(tmp_path):
+    clock = Clock()
+    root = tmp_path / "source"
+    root.mkdir()
+    (root / "a.bin").write_bytes(b"a" * 6)
+    (root / "b.bin").write_bytes(b"b" * 6)
+    source = LocalSource(root)
+    entries = list(source.list())
+    with pytest.raises(TransferFailed) as caught:
+        fetch_files(
+            source,
+            entries,
+            tmp_path / "refused",
+            repetition=Repetition(),
+            most_bytes=10,
+            sleep=clock.sleep,
+            clock=clock,
+        )
+    assert [item.name for item in caught.value.lacking] == ["b.bin"]
+    assert "TooLarge" in caught.value.lacking[0].reason
+    assert clock.pauses == []
+    assert [path.name for path in (tmp_path / "refused").iterdir()] == ["a.bin"]
+    fetched = fetch_files(
+        source,
+        entries,
+        tmp_path / "fits",
+        repetition=Repetition(),
+        most_bytes=12,
+        sleep=clock.sleep,
+        clock=clock,
+    )
+    assert [item.name for item in fetched] == ["a.bin", "b.bin"]
+
+
+def test_most_bytes_removes_the_part_and_gives_its_bytes_back(tmp_path, monkeypatch):
+    clock = Clock()
+    root = tmp_path / "source"
+    root.mkdir()
+    (root / "a.bin").write_bytes(b"a" * 100_000)
+    (root / "b.bin").write_bytes(b"b" * 70_000)
+    source = LocalSource(root)
+    calls = []
+    real = source._attempt
+
+    def counting(listed, part, **kwargs):
+        calls.append(listed.name)
+        return real(listed, part, **kwargs)
+
+    monkeypatch.setattr(source, "_attempt", counting)
+    entries = list(source.list())
+    with pytest.raises(TransferFailed) as caught:
+        fetch_files(
+            source,
+            entries,
+            tmp_path / "out",
+            repetition=Repetition(),
+            most_bytes=70_000,
+            sleep=clock.sleep,
+            clock=clock,
+        )
+    assert [item.name for item in caught.value.lacking] == ["a.bin"]
+    assert "TooLarge" in caught.value.lacking[0].reason
+    assert calls == ["a.bin", "b.bin"]
+    assert [path.name for path in (tmp_path / "out").iterdir()] == ["b.bin"]
+    assert (tmp_path / "out" / "b.bin").stat().st_size == 70_000
+
+
+def test_most_bytes_counts_what_stands_in_the_folder_and_clear_unit_empties_it(tmp_path):
+    store = tmp_path / "store"
+    claim = claim_store(store, "run-1")
+    folder = clear_unit(claim, "mrms", "u1", ["a.bin"])
+    (folder / "left.bin").write_bytes(b"x" * 6)
+    clock = Clock()
+    root = tmp_path / "source"
+    root.mkdir()
+    (root / "a.bin").write_bytes(b"a" * 6)
+    source = LocalSource(root)
+    entries = list(source.list())
+    with pytest.raises(TransferFailed) as caught:
+        fetch_files(
+            source,
+            entries,
+            folder,
+            repetition=Repetition(),
+            most_bytes=10,
+            sleep=clock.sleep,
+            clock=clock,
+        )
+    assert "TooLarge" in caught.value.lacking[0].reason
+    assert not (folder / "a.bin").exists()
+    assert (folder / "left.bin").read_bytes() == b"x" * 6
+    folder = clear_unit(claim, "mrms", "u1", ["a.bin"])
+    assert list(folder.iterdir()) == []
+    fetched = fetch_files(
+        source,
+        entries,
+        folder,
+        repetition=Repetition(),
+        most_bytes=10,
+        sleep=clock.sleep,
+        clock=clock,
+    )
+    assert [item.name for item in fetched] == ["a.bin"]
+    assert (folder / "a.bin").read_bytes() == b"a" * 6

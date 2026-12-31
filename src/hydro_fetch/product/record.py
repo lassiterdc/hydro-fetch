@@ -39,6 +39,7 @@ __all__ = [
     "build_result_record",
     "day_of",
     "deterministic_record",
+    "lasting_digest",
     "retrievals_from_selection",
     "source_files",
     "volatile_place",
@@ -370,6 +371,15 @@ def deterministic_record(document: Mapping[str, Any]) -> dict[str, Any]:
     """Return a record document without the volatile facts of the run that wrote it."""
     terms, entities = _stripped(document)
     return {"@context": [ROCRATE_CONTEXT, terms], "@graph": [entities[key] for key in sorted(entities)]}
+
+
+def lasting_digest(sidecar: Path) -> str:
+    """The digest of the record in ``sidecar`` without the volatile facts of the run that wrote it.
+
+    A run writes its end into the sidecars of its products after others may have read them, so the
+    digest of the file does not tell whether the record still says the same about the product.
+    """
+    return hashlib.sha256(canonical_bytes(deterministic_record(json.loads(sidecar.read_bytes())))).hexdigest()
 
 
 def _add_parent(graph: dict[str, dict[str, Any]], terms: dict[str, str], parent: ParentRecord) -> str:
