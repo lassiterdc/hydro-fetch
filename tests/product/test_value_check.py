@@ -275,8 +275,8 @@ def test_a_not_numerical_dependency_change_needs_no_label(tmp_path, capsys):
     repo = _copy_tree(tmp_path)
     pyproject = repo / "pyproject.toml"
     text = pyproject.read_text(encoding="utf-8")
-    assert '"tenacity",' in text
-    pyproject.write_text(text.replace('"tenacity",', '"tenacity>=8.2",'), encoding="utf-8")
+    assert '"tenacity>=9.0",' in text
+    pyproject.write_text(text.replace('"tenacity>=9.0",', '"tenacity>=9.1",'), encoding="utf-8")
     code, output = _run(capsys, repo)
     assert code == 0, output
 
@@ -285,7 +285,7 @@ def test_a_runtime_dependency_in_neither_list_is_refused(tmp_path, capsys):
     repo = _copy_tree(tmp_path)
     pyproject = repo / "pyproject.toml"
     text = pyproject.read_text(encoding="utf-8")
-    pyproject.write_text(text.replace('"tenacity",', '"tenacity",\n    "some-new-lib",'), encoding="utf-8")
+    pyproject.write_text(text.replace('"tenacity>=9.0",', '"tenacity>=9.0",\n    "some-new-lib",'), encoding="utf-8")
     code, output = _run(capsys, repo)
     assert code == 1
     assert "some-new-lib" in output
@@ -632,9 +632,8 @@ def test_publish_needs_the_value_version_job_and_the_workflow_runs_on_pushes_and
     assert "value-versions" in jobs["publish-to-pypi"]["needs"]
     runs = [str(step.get("run", "")) for step in jobs["value-versions"]["steps"]]
     assert any("scripts/check_value_versions.py" in run for run in runs)
-    workflow = _load_yaml(ROOT / ".github/workflows/value-versions.yml")
-    triggers = workflow.get("on", workflow.get(True))
+    checks = _load_yaml(ROOT / ".github/workflows/checks.yml")
+    triggers = checks.get("on", checks.get(True))
     assert "push" in triggers
     assert "pull_request" in triggers
-    runs = [str(step.get("run", "")) for step in workflow["jobs"]["value-versions"]["steps"]]
-    assert any("scripts/check_value_versions.py" in run for run in runs)
+    assert "forms" in checks["jobs"]["check"]["strategy"]["matrix"]["step"]

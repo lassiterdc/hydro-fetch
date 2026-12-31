@@ -1,4 +1,4 @@
-"""Reviewer's tests of the two CSV tables in the export comparison (DR-6)."""
+"""Reviewer's tests of the two CSV tables in the export comparison."""
 
 from __future__ import annotations
 
@@ -20,7 +20,7 @@ ROOT = Path(__file__).resolve().parents[3]
 
 @pytest.mark.parametrize("case", ["default_export", "duplicates_export"])
 def test_both_sides_store_the_same_tables(case):
-    """DR-6: every name the reading list adds is stored for both environments, with one value."""
+    """Every name the reading list adds is stored for both environments, with one value."""
     reading = tomllib.loads((ROOT / "tests/equivalence/reading/delivery.toml").read_text(encoding="utf-8"))
     names = [
         output for row in reading["row"] for name in row["added"] for head, output in [name.split("/")] if head == case

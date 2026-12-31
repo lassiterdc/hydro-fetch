@@ -1,4 +1,4 @@
-"""Decide a release from the released systems' corpus tests and evidence (DR-17).
+"""Decide a release from the released systems' corpus tests and evidence.
 
 A system is released when it has at least one plan and all its plans are complete. That state is
 the ``complete`` field of ``tests/equivalence/register/systems.toml``; a person preparing a release

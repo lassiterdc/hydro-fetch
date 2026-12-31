@@ -172,7 +172,7 @@ def test_a_named_default_applies_when_the_option_is_left_out():
     assert config.products["rain"].steps[0].option is None
 
 
-# The datum rule (DR-4) and the facts of a quantity from the registry.
+# The datum rule and the facts of a quantity from the registry.
 
 
 def _level_project(**entry_overrides: Any) -> dict[str, Any]:

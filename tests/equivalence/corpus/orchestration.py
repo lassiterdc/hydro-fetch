@@ -870,6 +870,6 @@ EXPECTED = [
 
 
 def test_stored_records_are_valid():
-    """DR-4: the stored values check is its own test and fails a corpus run when a record is bad."""
+    """The stored values check is its own test and fails a corpus run when a record is bad."""
     result = reference_values.check(_ROOT, EXPECTED)
     assert isinstance(result, corpus_record.Clean), result

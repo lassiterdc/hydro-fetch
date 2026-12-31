@@ -20,7 +20,7 @@ def _corpus(name: str):
 
 @pytest.mark.parametrize("declaration", ["_prepare_a1_month", "_prepare_a1_day"])
 def test_the_gap_case_hands_a_missing_time_to_both_sides(declaration: str, tmp_path: Path):
-    """DR-8: the inputs a defect affects get their own case.
+    """The inputs a defect affects get their own case.
 
     The built inputs are all that the old text and the new side receive, so a series whose gap was
     averaged away while building cannot tell a kept gap filling from any other treatment.
@@ -38,7 +38,7 @@ def test_the_gap_case_hands_a_missing_time_to_both_sides(declaration: str, tmp_p
     ["filled_rainrate", "correction_factor_mean", "daily_total", "ref_fill_total", "hours_of_ref_fill"],
 )
 def test_the_pipeline_hand_worked_case_refuses_a_wrong_output(output: str):
-    """DR-8 and DR-11: the right value of an adapted text is worked out by hand."""
+    """The right value of an adapted text is worked out by hand."""
     hand_worked = _corpus("correction")._hand_worked_pipeline
     stored = reference_values.load(
         ROOT,

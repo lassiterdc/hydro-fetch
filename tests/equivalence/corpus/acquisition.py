@@ -3,7 +3,7 @@
 Every row of the register's acquisition system is cited here with named cases, stored values and a
 hand-worked answer. A script row runs with ``run_script`` against the stand-in programs; a Python
 row runs through ``run_lift`` with stand-ins for the outside service, the S3 store, the clock and the
-local path module. No test imports or reaches a real server (DR-12).
+local path module. No test imports or reaches a real server.
 """
 
 from __future__ import annotations
@@ -1514,6 +1514,6 @@ EXPECTED = [
 
 
 def test_stored_records_are_valid():
-    """DR-4: the stored values check is its own test and fails a corpus run when a record is bad."""
+    """The stored values check is its own test and fails a corpus run when a record is bad."""
     result = reference_values.check(_ROOT, EXPECTED)
     assert isinstance(result, corpus_record.Clean), result

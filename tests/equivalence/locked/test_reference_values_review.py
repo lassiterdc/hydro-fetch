@@ -1,4 +1,4 @@
-"""Reviewer's tests of stored reference values (DR-4)."""
+"""Reviewer's tests of stored reference values."""
 
 from __future__ import annotations
 

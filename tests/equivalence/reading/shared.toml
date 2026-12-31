@@ -1,11 +1,11 @@
-# The reading of the five rows that chunk D1 moved to corpus/shared.py (DR-17).
+# The reading of the five rows that were moved to corpus/shared.py.
 #
 # One [[row]] for each row: the item, what changed and why, and the case/output names
 # added, removed or moved by the change. The recapture command reads these names.
 
 [[row]]
 item = "_old_code_to_refactor/from_multidriver_swg/_a_dwnld_and_process_water-level-data.py:207-273"
-result = "DR-16: the kept lines are normalization (deduplicate and EST to UTC); lines 220-223 and 231-234 (surge_ft and hourly_surge_ft) are correction; lines 246-272 (gage point, metadata, csv, shapefile and SWMM) are delivery. Every output kept its name and stored value on both sides; the tests moved to corpus/shared.py with each part's case name. The ruling on gage_point_coordinates follows it to default_export and duplicates_export."
+result = "The kept lines are normalization (deduplicate and EST to UTC); lines 220-223 and 231-234 (surge_ft and hourly_surge_ft) are correction; lines 246-272 (gage point, metadata, csv, shapefile and SWMM) are delivery. Every output kept its name and stored value on both sides; the tests moved to corpus/shared.py with each part's case name. The ruling on gage_point_coordinates follows it to default_export and duplicates_export."
 added = []
 removed = []
 moved = [
@@ -41,7 +41,7 @@ moved = [
 
 [[row]]
 item = "_old_code_to_refactor/hpc/_i_extract_mrms_at_gages.py:39-52"
-result = "DR-16: the kept lines are acquisition (the MRMS file listing by year or all, excluding QAQC files); lines 50-51 (the buffered gage bounds) are query. The files kept their name and stored value on both sides; the bounds moved to year_bounds and all_bounds. The old side still fails at gpd.read_file with the same fiona error."
+result = "The kept lines are acquisition (the MRMS file listing by year or all, excluding QAQC files); lines 50-51 (the buffered gage bounds) are query. The files kept their name and stored value on both sides; the bounds moved to year_bounds and all_bounds. The old side still fails at gpd.read_file with the same fiona error."
 added = [
   "year_bounds/*",
   "all_bounds/*",
@@ -56,7 +56,7 @@ moved = [
 
 [[row]]
 item = "_old_code_to_refactor/hpc/_i_extract_mrms_at_gages.py:69-145"
-result = "DR-16: the kept lines are normalization (the duplicate check, the reference coordinates and the coordinate repair); lines 98-99 (the cut to the buffered box) are acquisition and gain cut_latitude and cut_longitude on default_cut and the added outside_cut case, whose one row and one column outside the box are cut and checked by hand; lines 101-117 and 138-142 (the QAQC statistics) are fitness; lines 120-136 (the rain store) are product. Every output that stays kept its name and stored value on both sides."
+result = "The kept lines are normalization (the duplicate check, the reference coordinates and the coordinate repair); lines 98-99 (the cut to the buffered box) are acquisition and gain cut_latitude and cut_longitude on default_cut and the added outside_cut case, whose one row and one column outside the box are cut and checked by hand; lines 101-117 and 138-142 (the QAQC statistics) are fitness; lines 120-136 (the rain store) are product. Every output that stays kept its name and stored value on both sides."
 added = [
   "default_cut/cut_latitude",
   "default_cut/cut_longitude",
@@ -83,7 +83,7 @@ moved = [
 
 [[row]]
 item = "_old_code_to_refactor/hpc/__utils.py:19-34"
-result = "DR-16: the kept lines are fitness (the quantized-data-off choice and the 2013-2014 exclusion from the annual mean); lines 26-27 (the gage id attribute name) are query. The kept outputs stayed on default; gage_id_attribute_in_shapefile moved to default_gage_names."
+result = "The kept lines are fitness (the quantized-data-off choice and the 2013-2014 exclusion from the annual mean); lines 26-27 (the gage id attribute name) are query. The kept outputs stayed on default; gage_id_attribute_in_shapefile moved to default_gage_names."
 added = []
 removed = []
 moved = [
@@ -93,7 +93,7 @@ moved = [
 
 [[row]]
 item = "_old_code_to_refactor/local/d_compare_gaga_vs_mrms_events_vs_stageIV.py:151-168"
-result = "DR-16: the row is resampling. The factor to inches is 1, so the converted value is the event sum in mm and takes the new output name event_sum_mm, checked by hand; times kept its name and stored value on both sides."
+result = "The row is resampling. The factor to inches is 1, so the converted value is the event sum in mm and takes the new output name event_sum_mm, checked by hand; times kept its name and stored value on both sides."
 added = [
   "hourly/event_sum_mm",
   "quarter_hourly/event_sum_mm",

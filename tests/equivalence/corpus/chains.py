@@ -1,4 +1,4 @@
-"""Equivalence tests of the three legacy chains (chunk C7, DR-14).
+"""Equivalence tests of the three legacy chains.
 
 Each chain runs the legacy pieces of one script in their file order, on small invented inputs,
 up to the file the script writes. The written file is opened and its time, grid, missing values
@@ -757,7 +757,7 @@ EXPECTED: list[Expected] = (
 
 
 def test_each_chain_names_the_systems_of_its_pieces():
-    """DR-14: each chain names its systems, derived from the register rows of its pieces."""
+    """Each chain names its systems, derived from the register rows of its pieces."""
     known = {record.name for record in register.system_records(ROOT)}
     for name, chain in CHAINS.items():
         systems = chain["systems"]
@@ -767,7 +767,7 @@ def test_each_chain_names_the_systems_of_its_pieces():
 
 
 def test_a_chain_counts_for_a_release_only_when_all_its_systems_are_released(tmp_path):
-    """DR-14: every named system must be complete for the chain to count."""
+    """Every named system must be complete for the chain to count."""
     register_dir = tmp_path / "tests" / "equivalence" / "register"
     register_dir.mkdir(parents=True)
     (register_dir / "systems.toml").write_text(
@@ -781,6 +781,6 @@ def test_a_chain_counts_for_a_release_only_when_all_its_systems_are_released(tmp
 
 
 def test_stored_records_are_valid():
-    """DR-4: the stored values check is its own test and fails a corpus run when a record is bad."""
+    """The stored values check is its own test and fails a corpus run when a record is bad."""
     result = reference_values.check(ROOT, EXPECTED)
     assert isinstance(result, Clean), result

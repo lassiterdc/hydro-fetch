@@ -1,4 +1,4 @@
-"""Reviewer's tests of the delivery comparisons, the pairs and the gate of the ledger (DR-5, DR-7, DR-8)."""
+"""Reviewer's tests of the delivery comparisons, the pairs and the gate of the ledger."""
 
 from __future__ import annotations
 
@@ -41,7 +41,7 @@ def _new_side(item, inputs, lines=()):
 
 
 def test_wet_rows_of_a_new_case_match_the_old_rule():
-    """DR-5: through `deliver`, two-minute rates keep the positive readings, in inches per hour."""
+    """Through `deliver`, two-minute rates keep the positive readings, in inches per hour."""
     frame = pd.DataFrame(
         {"7": [0.0, 50.8, np.nan, 0.254], "8": [-1.0, 0.0, 12.7, 0.0], "9": [0.0, 0.0, 0.0, 0.0]},
         index=pd.date_range("2020-03-01 23:56", periods=4, freq="2min", name="time"),
@@ -56,7 +56,7 @@ def test_wet_rows_of_a_new_case_match_the_old_rule():
 
 
 def test_a_dry_gage_gets_a_file_and_the_mean_gets_none():
-    """DR-5: the set of files is that of the gages, and a gage without rain holds the two header lines."""
+    """The set of files is that of the gages, and a gage without rain holds the two header lines."""
     table = pd.DataFrame(
         {
             "station_id": ["7", "7", "rain_mean"],
@@ -74,7 +74,7 @@ def test_a_dry_gage_gets_a_file_and_the_mean_gets_none():
 
 
 def test_filled_levels_are_taken_away_and_read_ones_stay():
-    """DR-5: two missing readings in a row are treated, and only the rows that were read are compared."""
+    """Two missing readings in a row are treated, and only the rows that were read are compared."""
 
     def frames(values):
         index = pd.date_range("2020-06-01 22:00", periods=len(values), freq="6min")
@@ -100,7 +100,7 @@ def test_filled_levels_are_taken_away_and_read_ones_stay():
 
 
 def test_every_delivery_pair_is_listed_marked_and_measured():
-    """DR-7: the ten pairs stand in the committed list and the ledger, and no row of them is unmeasured."""
+    """The ten pairs stand in the committed list and the ledger, and no row of them is unmeasured."""
     listed = {pair.pair_id: pair.current for pair in method_pairs.load_pairs()}
     ledger = tomllib.loads((ROOT / "src/hydro_fetch/equivalence/divergence_ledger.toml").read_text(encoding="utf-8"))
 
@@ -113,7 +113,7 @@ def test_every_delivery_pair_is_listed_marked_and_measured():
 
 @pytest.mark.parametrize("trigger", ["push", "pull_request"])
 def test_the_workflow_runs_on_every_branch(trigger):
-    """DR-8: no filter narrows the trigger, so a commit can pass its check before it reaches `develop`."""
+    """No filter narrows the trigger, so a commit can pass its check before it reaches `develop`."""
     workflow = yaml.safe_load((ROOT / ".github/workflows/divergence-ledger.yml").read_text(encoding="utf-8"))
     triggers = workflow[True]  # YAML 1.1 reads the key `on` as a boolean.
 
@@ -122,7 +122,7 @@ def test_the_workflow_runs_on_every_branch(trigger):
 
 
 def test_the_ruleset_requires_the_job_and_the_hook_runs_on_commit():
-    """DR-8: the required check is the job's name on both branches, and the hook has no manual stage."""
+    """The required check is the job's name on both branches, and the hook has no manual stage."""
     workflow = yaml.safe_load((ROOT / ".github/workflows/divergence-ledger.yml").read_text(encoding="utf-8"))
     ruleset = json.loads((ROOT / ".github/rulesets/divergence-ledger.json").read_text(encoding="utf-8"))
     hooks = yaml.safe_load((ROOT / ".pre-commit-config.yaml").read_text(encoding="utf-8"))

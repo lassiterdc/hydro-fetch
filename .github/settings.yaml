@@ -1,0 +1,89 @@
+# The settings of this project that no other file of the repository holds.
+# `scripts/check_settings.py` compares them with GitHub, and `--apply NAME` sets one entry of
+# `rules` or `environments`. `set_when` says from when an entry has to hold.
+
+public_repository:
+  name: lassiterdc/hydro-fetch
+
+  # Rulesets, in the form of GitHub's REST interface.
+  rules:
+    main:
+      set_when: once the check `checks-passed` has landed
+      # The ruleset that becomes this one, so that no second one stays behind.
+      replaces: planning-reference-guard-required
+      target: branch
+      enforcement: active
+      conditions:
+        ref_name: {include: [refs/heads/main], exclude: []}
+      bypass_actors: []
+      rules: &protected_branch
+        - type: deletion
+        - type: non_fast_forward
+        - type: pull_request
+          parameters:
+            required_approving_review_count: 0
+            dismiss_stale_reviews_on_push: false
+            require_code_owner_review: false
+            require_last_push_approval: false
+            required_review_thread_resolution: false
+        - type: required_status_checks
+          parameters:
+            strict_required_status_checks_policy: true
+            required_status_checks:
+              # 15368 is GitHub Actions.
+              - {context: checks-passed, integration_id: 15368}
+    develop:
+      set_when: once the image recipe and the release path have landed
+      target: branch
+      enforcement: active
+      conditions:
+        ref_name: {include: [refs/heads/develop], exclude: []}
+      bypass_actors: []
+      rules: *protected_branch
+    version-tags-create:
+      set_when: before the trial release
+      target: tag
+      enforcement: active
+      conditions:
+        ref_name: {include: ["refs/tags/v*"], exclude: []}
+      bypass_actors:
+        # Repository role 5 is the administrator.
+        - {actor_type: RepositoryRole, actor_id: 5, bypass_mode: always}
+      rules:
+        - type: creation
+    version-tags-fixed:
+      set_when: before the trial release
+      target: tag
+      enforcement: active
+      conditions:
+        ref_name: {include: ["refs/tags/v*"], exclude: []}
+      bypass_actors: []
+      rules:
+        - type: update
+        - type: deletion
+
+  # `tags` are the only refs that may deploy to the environment.
+  environments:
+    testpypi:
+      set_when: before the trial release
+      reviewers: [lassiterdc]
+      tags: ["v*"]
+    pypi:
+      set_when: before the trial release
+      reviewers: [lassiterdc]
+      tags: ["v*.[0-9]", "v*.[0-9][0-9]"]
+
+# GitHub offers no rules for a private repository on this plan.
+private_repository:
+  name: lassiterdc/hydro-fetch_projects
+  set_when: now
+  visibility: private
+  default_branch: main
+
+by_hand:
+  - setting: link to Zenodo
+    has_to_be: switched on for the repository
+    set_when: before the trial release
+  - setting: publisher link at PyPI and at its test site
+    has_to_be: workflow `publish.yml` with the environments `pypi` and `testpypi`
+    set_when: before the trial release

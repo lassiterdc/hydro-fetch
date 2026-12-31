@@ -1,4 +1,4 @@
-"""Equivalence tests of the five rows that span systems (DR-16).
+"""Equivalence tests of the five rows that span systems.
 
 The five rows each name parts of more than one system. One item keeps one builder and one
 ``prepare`` here; each part has its own comparison with its own picker, case name and lines.
