@@ -1,0 +1,19 @@
+# What changed when the old environment gained h5netcdf and h5py.
+#
+# One [[row]] for each item: a text that runs now names every new output under added, and a text
+# that fails otherwise gives its new error under errors. The recapture command reads these names.
+
+[[row]]
+item = "_old_code_to_refactor/hpc/_da3b_qaqc_preprocessing.py:27-37"
+result = "The text asks for h5netcdf, which the old environment now has, so it runs."
+added = ["default/dates", "default/month", "default/values", "default/year", "default/year_month"]
+
+[[row]]
+item = "_old_code_to_refactor/hpc/_da3b_qaqc_preprocessing.py:38-70"
+result = "The text writes with h5netcdf, which the old environment now has, so both cases run."
+added = ["plain/rainrate", "plain/zlib", "plain/complevel", "plain/shuffle", "through_zarr/rainrate", "through_zarr/zlib", "through_zarr/complevel", "through_zarr/shuffle"]
+
+[[row]]
+item = "_old_code_to_refactor/hpc/_da3b_qaqc_preprocessing.py:71-128"
+result = "With h5netcdf present the text gets past the import and fails on a missing argument."
+errors = { default = "TypeError: process_dans_stageiv() missing 1 required positional argument: 'ds_to_match'" }

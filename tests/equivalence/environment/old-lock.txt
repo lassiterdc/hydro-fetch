@@ -10,7 +10,10 @@
 # wheel, and table T5):
 #   matplotlib 3.6.1 (recorded 3.6.0), cartopy 0.22.0 (recorded 0.21.0),
 #   shapely 1.8.5.post1 (recorded 1.8.4),
-#   numpy 1.23.5, pandas 1.5.3, scipy 1.9.3, dask 2022.9.0, rasterio 1.3.11
+#   numpy 1.23.5, pandas 1.5.3, scipy 1.9.3, dask 2022.9.0, rasterio 1.3.11,
+#   h5py 3.8.0 (recorded 3.7.0)
+# Asked for by an old text and recorded in no legacy environment file:
+#   h5netcdf 1.0.2 (the netCDF writer's engine)
 # Guessed versions (no legacy environment file records them):
 #   rioxarray 0.12.0, flox 0.5.10, noaa-coops 0.3.2, s3fs 2022.8.2,
 #   geodatasets, pytest
@@ -991,6 +994,39 @@ geopandas==0.9.0 \
     --hash=sha256:63972ab4dc44c4029f340600dcb83264eb8132dd22b104da0b654bef7f42630a \
     --hash=sha256:79f6e557ba0dba76eec44f8351b1c6b42a17c38f5f08fef347e98fe4dae563c7
     # via -r tests/equivalence/environment/old-requirements.in
+h5netcdf==1.0.2 \
+    --hash=sha256:4a4c277e18a906ab66e78ae2d95d27de4eec3519b87871adfd137974265bc250 \
+    --hash=sha256:8808a1e095f0122b4fb408cc98c60adf399bd57fef48d1ca7cdf4cda1d0a6b4a
+    # via -r tests/equivalence/environment/old-requirements.in
+h5py==3.8.0 \
+    --hash=sha256:03890b1c123d024fb0239a3279737d5432498c1901c354f8b10d8221d1d16235 \
+    --hash=sha256:0fef76e10b9216657fa37e7edff6d8be0709b25bd5066474c229b56cf0098df9 \
+    --hash=sha256:26ffc344ec9984d2cd3ca0265007299a8bac8d85c1ad48f4639d8d3aed2af171 \
+    --hash=sha256:290e00fa2de74a10688d1bac98d5a9cdd43f14f58e562c580b5b3dfbd358ecae \
+    --hash=sha256:33b15aae79e9147aebe1d0e54099cbcde8d65e3e227cd5b59e49b1272aa0e09d \
+    --hash=sha256:36761693efbe53df179627a775476dcbc37727d6e920958277a7efbc18f1fb73 \
+    --hash=sha256:377865821fe80ad984d003723d6f8890bd54ceeb5981b43c0313b9df95411b30 \
+    --hash=sha256:49bc857635f935fa30e92e61ac1e87496df8f260a6945a3235e43a9890426866 \
+    --hash=sha256:4a506fc223def428f4329e7e1f9fe1c8c593eab226e7c0942c8d75308ad49950 \
+    --hash=sha256:533d7dad466ddb7e3b30af274b630eb7c1a6e4ddf01d1c373a0334dc2152110a \
+    --hash=sha256:5fd2252d1fc364ba0e93dd0b7089f4906b66805cb4e6aca7fa8874ac08649647 \
+    --hash=sha256:6fead82f0c4000cf38d53f9c030780d81bfa0220218aee13b90b7701c937d95f \
+    --hash=sha256:7f3350fc0a8407d668b13247861c2acd23f7f5fe7d060a3ad9b0820f5fcbcae0 \
+    --hash=sha256:8f55d9c6c84d7d09c79fb85979e97b81ec6071cc776a97eb6b96f8f6ec767323 \
+    --hash=sha256:98a240cd4c1bfd568aaa52ec42d263131a2582dab82d74d3d42a0d954cac12be \
+    --hash=sha256:9f6f6ffadd6bfa9b2c5b334805eb4b19ca0a5620433659d8f7fb86692c40a359 \
+    --hash=sha256:b685453e538b2b5934c58a644ac3f3b3d0cec1a01b6fb26d57388e9f9b674ad0 \
+    --hash=sha256:b7865de06779b14d98068da387333ad9bf2756b5b579cc887fac169bc08f87c3 \
+    --hash=sha256:bacaa1c16810dd2b3e4417f8e730971b7c4d53d234de61fe4a918db78e80e1e4 \
+    --hash=sha256:bae730580ae928de409d63cbe4fdca4c82c3ad2bed30511d19d34e995d63c77e \
+    --hash=sha256:c3389b63222b1c7a158bb7fe69d11ca00066740ec5574596d47a2fe5317f563a \
+    --hash=sha256:c873ba9fd4fa875ad62ce0e4891725e257a8fe7f5abdbc17e51a5d54819be55c \
+    --hash=sha256:db03e3f2c716205fbdabb34d0848459840585225eb97b4f08998c743821ca323 \
+    --hash=sha256:f47f757d1b76f0ecb8aa0508ec8d1b390df67a8b67ee2515dc1b046f3a1596ea \
+    --hash=sha256:f891b17e3a3e974e93f9e34e7cca9f530806543571ce078998676a555837d91d
+    # via
+    #   -r tests/equivalence/environment/old-requirements.in
+    #   h5netcdf
 idna==3.22 \
     --hash=sha256:136575f565152762663bf6bd8c7f11b78fc2e31c9b7bc2305c5a7bc61b7788ed \
     --hash=sha256:31a31af1332d71003834bba75d6ace36b5c68932a27e803d745d3fb0e78988e4
@@ -1613,6 +1649,7 @@ numpy==1.23.5 \
     #   contourpy
     #   eccodes
     #   flox
+    #   h5py
     #   matplotlib
     #   netcdf4
     #   numcodecs
@@ -1633,6 +1670,7 @@ packaging==26.4 \
     # via
     #   cartopy
     #   dask
+    #   h5netcdf
     #   matplotlib
     #   pooch
     #   pytest

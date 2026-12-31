@@ -127,6 +127,11 @@ shared:
   label: '1'
   change: same
   reason: messages and fault reports changed; computed values are unchanged
+- digest: d9a8f56b6eb901727c42d3371bd5e7c322f78ad1eeeb933194d687044eae0220
+  label: '1'
+  change: same
+  reason: writes the stated unit as an attribute of each numeric variable, joins the pieces of a series
+    and lists the stored products of given days; computed values are unchanged
 options:
   delivery_clock.zone:
   - digest: f97f34807f393e26b946900193ead95a8d7ebe2ee7d7ff2d45be545f13d5c43b

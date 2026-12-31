@@ -179,7 +179,7 @@ def test_the_notes_name_what_is_left_out_and_need_a_whole_run_that_passed(tmp_pa
     arguments = ["notes", "--tag", "v0.2.0rc1", "--output", str(target), "--reports"]
     assert release.main([*arguments, str(tmp_path / "good")]) == 0
     text = target.read_text(encoding="utf-8")
-    assert "trial" in text and "- delivery: " in text and "- `tests/a.py::test_c: why`" in text
+    assert "trial" in text and "- acquisition: " in text and "- `tests/a.py::test_c: why`" in text
     assert "- estate: " not in text
     for verdict, whole in (("fail", "yes"), ("pass", "no")):
         report(tmp_path / f"{verdict}-{whole}", verdict, whole)

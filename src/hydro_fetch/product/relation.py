@@ -9,11 +9,13 @@ from __future__ import annotations
 import json
 from collections.abc import Iterable, Mapping, Sequence
 from dataclasses import dataclass, field
+from datetime import date
 from pathlib import Path
 from types import MappingProxyType
 from typing import Any
 
 from hydro_fetch.product.container import FIELD_PREFIX
+from hydro_fetch.product.emit import recorded_days
 from hydro_fetch.product.identity import Identity, MethodStep
 from hydro_fetch.product.names import SIDECAR_SUFFIX
 from hydro_fetch.product.options import (
@@ -221,8 +223,22 @@ def _sidecar_is_result(path: Path) -> bool:
     return is_result_record(document)
 
 
-def stored_files(folder: str | Path) -> list[Path]:
+def _meets(path: Path, days: tuple[date, date], profile: Profile) -> bool:
+    """Whether the span that the record beside `path` states meets `days`."""
+    try:
+        document = json.loads((path.parent / (path.name + SIDECAR_SUFFIX)).read_text(encoding="utf-8"))
+        root = _root(document)
+    except (OSError, ValueError, TypeError, KeyError) as exc:
+        raise ProjectionError(f"{path}: cannot read its record: {exc}") from exc
+    span = recorded_days(root, path, profile=profile)
+    return span is not None and span[0] <= days[1] and span[1] >= days[0]
+
+
+def stored_files(folder: str | Path, *, days: tuple[date, date] | None = None) -> list[Path]:
     """Return the finished products of `folder`, in name order.
+
+    Given `days`, a first and a last UTC day, only the products whose recorded span meets them
+    are returned; a product whose record names no day is then left out.
 
     A product is finished when its record stands beside it. Names beginning with a dot are
     passed over, so a temporary name and a product kept aside under ``.hydro-fetch`` are never
@@ -240,4 +256,7 @@ def stored_files(folder: str | Path) -> list[Path]:
             continue
         if entry.with_name(name + SIDECAR_SUFFIX).exists() and not _sidecar_is_result(entry):
             finished.append(entry)
-    return finished
+    if days is None:
+        return finished
+    profile = load_profile()
+    return [entry for entry in finished if _meets(entry, days, profile)]

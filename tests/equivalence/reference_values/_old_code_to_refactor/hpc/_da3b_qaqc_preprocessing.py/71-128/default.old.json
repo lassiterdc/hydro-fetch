@@ -2,14 +2,14 @@
   "archive": null,
   "digests": {
     "case": "9178bc475be36a91a04fd28d30b138387a5f0287be704fe21606bdf3d5e5c94e",
-    "environment": "8c99fcb689ed74b7ea9f90d72dbf223fbe3aef0ee09d7095d85489eb3ff1cb3f",
+    "environment": "13383562d82b31ca01674931e62ddc5e298f89ce714ffbb2cc54149a814b070b",
     "picker": "498d7e948cc85ac96db6d826a26c4b4f26f3023e357af437f9e53f37ed794137",
     "prepare": "9e4899e8d7a640b1674fe21ee5137cd895fed1d02421b631131ef9961bccb938",
     "texts": "8567b87ebc4c3c4fd6db455475d00561bc2f5b32a1b15d1f5530b07dc6e129ee"
   },
-  "error": "ValueError: unrecognized engine h5netcdf must be one of: ['netcdf4', 'scipy', 'cfgrib', 'rasterio', 'store', 'zarr']",
+  "error": "TypeError: process_dans_stageiv() missing 1 required positional argument: 'ds_to_match'",
   "identity": {
-    "lock_digest": "456b7007c66066c8b7c81fa549bff153f7f1df799e80c902b8dc18941a129e99",
+    "lock_digest": "73fc9feda1e1a8c92573c675dd8e9cf6187e707128e1185c71887739cfbc913a",
     "machine": "x86_64",
     "python_version": "3.11.15",
     "settings_digest": "2b9345ad40ccaef01f6757efd93c2776f27677f1ec3dfcc8d6bbd5455438be33"

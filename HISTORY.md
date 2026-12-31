@@ -11,9 +11,7 @@ Not part of this version:
 - resampling
 - correction
 - reduction
-- query
 - orchestration
-- delivery
 - approach-comparison
 - fitness
 - documentation-and-examples

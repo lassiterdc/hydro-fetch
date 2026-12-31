@@ -803,15 +803,9 @@ def _pick_a1_attributes(namespace):
 
     loaded = vars(builtins)["_hydro_fetch_case"]
     result = namespace["add_attributes"](loaded["new_ds"], loaded["tstep"], loaded["desc"], loaded["units"])
-    attrs = result.rainrate.attrs
-    dataset_attrs = np.array([f"{key}={value}" for key, value in sorted(result.attrs.items())], dtype=str)
     return {
-        "rainrate": result.rainrate.load(),
-        "long_name": np.array([str(attrs["long_name"])], dtype=str),
-        "short_name": np.array([str(attrs["short_name"])], dtype=str),
-        "units": np.array([str(attrs["units"])], dtype=str),
-        "description": np.array([str(attrs["description"])], dtype=str),
-        "dataset_attrs": dataset_attrs,
+        "rain": np.asarray(result.rainrate.values),
+        "units": np.array([str(result.rainrate.attrs["units"])], dtype=str),
     }
 
 

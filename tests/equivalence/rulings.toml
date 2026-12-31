@@ -133,3 +133,12 @@ cases = ["east_longitudes"]
 decision = "corrected"
 date = 2026-12-29
 words = "agreed on all"
+
+[[ruling]]
+kind = "renewal"
+item = "_old_code_to_refactor/hpc/_da3b_qaqc_preprocessing.py:38-70"
+output = "shuffle"
+cases = ["plain", "through_zarr"]
+decision = "new files are written with shuffle, which the old script did not use; the rain values are the same"
+date = 2026-12-31
+words = "agreed on all"
