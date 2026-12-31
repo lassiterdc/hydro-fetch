@@ -247,6 +247,9 @@ def _choice(
     except ValueError as exc:
         problems.append(Problem(where, str(exc), name))
         return None
+    if part == "reducer" and len(registry.decisions[found[0]].options[found[1]].margins) != 1:
+        problems.append(Problem(where, "a reducer takes one input", name))
+        return None
     return found
 
 
@@ -889,7 +892,7 @@ def check_sets(
     stored: dict[tuple[str, str], Facts | None] = {}
     absent: list[tuple[str, str]] = []
 
-    def read(store: str, product: str) -> Facts | None:
+    def read(store: str, product: str, where: str) -> Facts | None:
         key = store, product
         if key not in stored:
             stored[key] = None
@@ -902,7 +905,10 @@ def check_sets(
                 else:
                     stored[key] = facts_of_files(f"{product} of store {store}", files)
             except ConfigurationError as error:
-                problems.extend(error.problems)
+                problems.extend(
+                    Problem(item.where, f"{item.message} ({where}, product {product} of store {store})", item.value)
+                    for item in error.problems
+                )
         return stored[key]
 
     for index, stated in enumerate(request.document["results"]["sets"]):
@@ -910,7 +916,9 @@ def check_sets(
         references = [stated["baseline"], *stated["variants"], *yardstick]
         # Each product of a store is looked up, so every absent one is named.
         found = [
-            facts_of_request(item, entries, contents) if isinstance(item, str) else read(item["store"], item["product"])
+            facts_of_request(item, entries, contents)
+            if isinstance(item, str)
+            else read(item["store"], item["product"], f"results.sets.{index}")
             for item in references
         ]
         baseline = found[0]

@@ -9,14 +9,17 @@ from typing import Any
 
 import numpy as np
 import pytest
+import shapely
 import xarray as xr
 
 from hydro_fetch.failures import ConfigurationError, ProcessingError
 from hydro_fetch.product import options
 from hydro_fetch.product.emit import Artifact, FromParents, FromRequest, ParentArtifact, RunContext, emit
+from hydro_fetch.product.grid import Grid
 from hydro_fetch.product.identity import MethodStep, SourceEntry
 from hydro_fetch.product.options import load_registry
 from hydro_fetch.product.record import ROOT_ID, SIDECAR_SUFFIX, Retrieval
+from hydro_fetch.query import region
 from hydro_fetch.query.results import (
     Alignment,
     Facts,
@@ -350,6 +353,8 @@ def test_an_alignment_is_needed_for_two_and_unused_for_one():
 
     assert "needed" in messages(check({"first": first, "second": second}))
     assert "unused" in messages(check({"value": first}, "wet_days", alignment=aligned(first)))
+    unused = check({"value": first}, "wet_days", alignment=aligned(first)).problems
+    assert [item.value for item in unused if "unused" in item.message] == [{"method": "nearest", "reducer": "sum"}]
 
 
 @pytest.mark.parametrize("part", ["to", "method", "reducer"])
@@ -415,3 +420,13 @@ def test_a_named_time_zone_is_refused_by_name(tmp_path):
 
     with pytest.raises(ConfigurationError, match="local.*time zone"):
         facts_of_files("local", [path])
+
+
+def test_the_cells_of_a_shape_are_the_same_in_blocks(monkeypatch):
+    grid = Grid("EPSG:4326", (0.0, 10.0), (0.0, 10.0), 10, 10)
+    shape = shapely.Polygon([(0.5, 0.5), (9.5, 0.5), (0.5, 9.5)])
+    whole = region._cells_sharing_ground(shape, grid)
+    monkeypatch.setattr(region, "_CELL_BLOCK", 7)
+
+    for together, blocked in zip(whole, region._cells_sharing_ground(shape, grid), strict=True):
+        assert together.tolist() == blocked.tolist()

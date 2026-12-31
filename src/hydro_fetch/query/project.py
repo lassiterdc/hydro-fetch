@@ -46,7 +46,7 @@ _NO_TIMESTAMP_RESOLVERS = {
 }
 
 
-class _StrictLoader(yaml.SafeLoader):
+class StrictLoader(yaml.SafeLoader):
     """A safe loader that leaves dates as text, so the model parses every one of them."""
 
     yaml_implicit_resolvers = _NO_TIMESTAMP_RESOLVERS
@@ -105,7 +105,7 @@ def _key_path(path: tuple[str, ...], key: str) -> str:
     return ".".join((*path, key)) if path else key
 
 
-def _duplicate_problems(
+def duplicate_problems(
     loader: yaml.SafeLoader,
     node: yaml.Node,
     path: tuple[str, ...],
@@ -140,10 +140,10 @@ def _duplicate_problems(
                 else:
                     with contextlib.suppress(TypeError):
                         seen.add(key)
-            problems.extend(_duplicate_problems(loader, value_node, (*path, text), file_suffix))
+            problems.extend(duplicate_problems(loader, value_node, (*path, text), file_suffix))
     elif isinstance(node, yaml.SequenceNode):
         for index, item in enumerate(node.value):
-            problems.extend(_duplicate_problems(loader, item, (*path, str(index)), file_suffix))
+            problems.extend(duplicate_problems(loader, item, (*path, str(index)), file_suffix))
     return problems
 
 
@@ -162,13 +162,13 @@ def _load_yaml(
         problems.append(Problem(where, f"the file could not be read: {exc}", str(path)))
         return False, None
     try:
-        loader = _StrictLoader(text)
+        loader = StrictLoader(text)
         try:
             node = loader.get_single_node()
             if node is None:
                 return True, None
             file_suffix = f" in {path}" if name_file else ""
-            problems.extend(_duplicate_problems(loader, node, key_prefix, file_suffix))
+            problems.extend(duplicate_problems(loader, node, key_prefix, file_suffix))
             return True, loader.construct_document(node)
         finally:
             loader.dispose()
