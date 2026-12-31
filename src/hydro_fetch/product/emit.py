@@ -11,7 +11,7 @@ from __future__ import annotations
 import json
 import os
 from collections.abc import Callable, Iterable, Mapping, Sequence
-from dataclasses import dataclass, field
+from dataclasses import dataclass, field, replace
 from datetime import UTC, date, datetime, timedelta
 from functools import cache
 from importlib import import_module
@@ -95,6 +95,7 @@ __all__ = [
     "RunContext",
     "emit",
     "origin_from_records",
+    "recorded_days",
     "span_days",
     "stamp_run_end",
 ]
@@ -656,6 +657,29 @@ def _stated_days(origin: FromParents | FromRequest) -> dict[str, set[date]]:
     return {dataset: days for dataset, days in stated.items() if days}
 
 
+def recorded_days(root: Mapping[str, Any], path: str | Path, *, profile: Profile) -> tuple[date, date] | None:
+    """Return the first and last UTC day the record of the product at `path` spans, or None.
+
+    `root` holds the fields of that record.
+    """
+    span = root.get("retrieved_span")
+    if span is None:
+        return None
+    try:
+        extent = json.loads(span)
+    except (TypeError, ValueError) as exc:
+        raise EmitError(f"{path}: its record holds no readable retrieved span: {exc}") from exc
+    try:
+        return span_days(
+            extent,
+            position=_root_fact(root, "time_stamp_position"),
+            timestep=_root_fact(root, "timestep"),
+            profile=profile,
+        )
+    except (TypeError, ValueError) as exc:
+        raise EmitError(f"{path}: its record holds no readable span: {exc}") from exc
+
+
 @dataclass(frozen=True)
 class _ParentFacts:
     datasets: frozenset[str]
@@ -675,22 +699,7 @@ def _parent_facts(record: ParentRecord, profile: Profile) -> _ParentFacts | None
             datasets = {entry["dataset"] for entry in json.loads(text)}
         except (TypeError, ValueError, KeyError) as exc:
             raise EmitError(f"{record.path}: its record holds no readable source list: {exc}") from exc
-    days = None
-    span = root.get("retrieved_span")
-    if span is not None:
-        try:
-            extent = json.loads(span)
-        except (TypeError, ValueError) as exc:
-            raise EmitError(f"{record.path}: its record holds no readable retrieved span: {exc}") from exc
-        try:
-            days = span_days(
-                extent,
-                position=_root_fact(root, "time_stamp_position"),
-                timestep=_root_fact(root, "timestep"),
-                profile=profile,
-            )
-        except (TypeError, ValueError) as exc:
-            raise EmitError(f"{record.path}: its record holds no readable span: {exc}") from exc
+    days = recorded_days(root, record.path, profile=profile)
     lost: set[tuple[str, date]] = set()
     text = root.get("lost_days")
     if text is not None:
@@ -786,6 +795,22 @@ def origin_from_records(
         lost_days=lost_days,
         quantities={} if quantities is None else dict(quantities),
     )
+
+
+def _with_units(data: xr.Dataset, variables: Sequence[str], declared: Mapping[str, str]) -> xr.Dataset:
+    """Return `data` with the stated unit as the attribute `units` of each numeric variable.
+
+    `declare` has already refused an attribute that states another unit than the record.
+    """
+    stated = json.loads(declared["units"]) if "units" in declared else NOT_APPLICABLE
+    if stated == NOT_APPLICABLE:
+        return data
+    out = data.copy(deep=False)
+    for name, unit in _per_variable(stated, variables).items():
+        variable = out.variables[name]
+        if variable.dtype.kind in "iuf":
+            variable.attrs = {**variable.attrs, "units": unit}
+    return out
 
 
 def _write_under(
@@ -1044,6 +1069,7 @@ def emit(
     except REFUSALS as exc:
         raise EmitError(f"{path}: {exc}") from exc
 
+    artifact = replace(artifact, data=_with_units(artifact.data, artifact.variables, declared))
     if held_name is not None:
         return _write_under(artifact, path, held_name, record, writer)
     with hold_name(path, "emit", replace=False) as held:

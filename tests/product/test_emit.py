@@ -4,13 +4,15 @@ from __future__ import annotations
 
 import json
 import os
+from dataclasses import replace
+from importlib import import_module
 
 import numpy as np
 import pytest
 import xarray as xr
 
 from hydro_fetch.product import options
-from hydro_fetch.product.container import payload_digest
+from hydro_fetch.product.container import open_artifact, payload_digest
 from hydro_fetch.product.emit import (
     Artifact,
     EmitError,
@@ -21,6 +23,7 @@ from hydro_fetch.product.emit import (
     emit,
 )
 from hydro_fetch.product.identity import MethodStep, SourceEntry, reconstruct_identity
+from hydro_fetch.product.profile import load_profile
 from hydro_fetch.product.record import ROOT_ID, SIDECAR_SUFFIX, Retrieval
 
 REGISTRY = """
@@ -70,6 +73,8 @@ units:
   amount: mm
   level: m
 """
+# `hydro_fetch.product` exports the function `emit`, which hides the module of that name.
+emit_module = import_module("hydro_fetch.product.emit")
 SPAN = {"valid_time": ["2026-01-01T00:00Z", "2026-02-01T00:00Z"]}
 RUN = RunContext("abc123", "def456", {"host": "node-1"})
 RETRIEVAL = Retrieval(
@@ -198,3 +203,39 @@ def test_atomic_failure_between_the_renames_leaves_a_sidecar_and_no_artifact(tmp
     visible = [p.name for p in tmp_path.iterdir() if not p.name.startswith(".")]
     assert visible == ["a" + SIDECAR_SUFFIX]
     assert not (tmp_path / ".hydro-fetch" / "a" / "new").exists()
+
+
+@pytest.mark.parametrize("format", ["netcdf", "zarr"])
+@pytest.mark.parametrize("units", ["mm/h", {"rain": "mm/h", "more": "mm/h"}], ids=["one", "per-variable"])
+def test_each_numeric_variable_carries_its_stated_unit(tmp_path, format, units):
+    data = xr.Dataset({"rain": ("x", np.ones(3)), "more": ("x", np.zeros(3))})
+    made = Artifact(
+        data, tmp_path / "a", "grid", format, SPAN, SPAN, ["rain", "more"], physical={**PHYSICAL, "units": units}
+    )
+    origin = FromRequest(SourceEntry("gauges", "1", "observed"), [RETRIEVAL], (), {}, {"more": "rain"})
+    path = emit(made, origin=origin, run_context=RUN)
+
+    with open_artifact(path) as written:
+        assert [written[name].attrs.get("units") for name in ("rain", "more")] == ["mm/h", "mm/h"]
+    assert data["rain"].attrs == {} and data["more"].attrs == {}
+
+
+def test_refuses_data_whose_attribute_states_another_unit(tmp_path):
+    made = artifact(tmp_path / "a.nc")
+    made.data["rain"].attrs["units"] = "mm"
+    with pytest.raises(EmitError, match="contradicts"):
+        emit(made, origin=request(), run_context=RUN)
+    assert list(tmp_path.iterdir()) == []
+
+
+def test_a_product_without_a_unit_gets_no_attribute(tmp_path, monkeypatch):
+    profile = load_profile()
+    grid = profile.classes["grid"]
+    optional = replace(grid, physical={**grid.physical, "units": "optional"})
+    monkeypatch.setattr(emit_module, "load_profile", lambda: replace(profile, classes={"grid": optional}))
+    physical = {name: value for name, value in PHYSICAL.items() if name != "units"}
+
+    path = emit(artifact(tmp_path / "a.nc", physical=physical), origin=request(), run_context=RUN)
+
+    with open_artifact(path) as written:
+        assert "units" not in written["rain"].attrs

@@ -8,6 +8,8 @@ import subprocess
 import sys
 import threading
 import time
+from dataclasses import replace
+from datetime import date
 from pathlib import Path
 
 import numpy as np
@@ -626,3 +628,27 @@ def test_a_killed_holder_gives_a_result_name_free_and_keeps_the_lock_file(tmp_pa
     with open_file(target) as opened:
         assert opened.sort == "result"
         assert is_result_file(opened.values)
+
+
+def test_stored_files_of_given_days_are_those_whose_recorded_span_meets_them(tmp_path):
+    """The record decides, not the file name; a result meets no days."""
+    store = tmp_path / "store"
+    store.mkdir()
+    spans = {
+        "a_around": ("2026-01-01T00:00Z", "2026-01-09T00:00Z", "interval_start"),
+        "b_20260101_inside": ("2026-01-03T05:00Z", "2026-01-03T06:00Z", "interval_start"),
+        "c_into": ("2026-01-02T23:00Z", "2026-01-03T00:00Z", "interval_start"),
+        "d_ends_before": ("2026-01-02T00:00Z", "2026-01-03T00:00Z", "interval_end"),
+        "e_after": ("2026-01-05T00:00Z", "2026-01-05T01:00Z", "interval_start"),
+    }
+    paths = {}
+    for name, (first, last, position) in spans.items():
+        span = {"valid_time": [first, last]}
+        made = artifact(store / f"{name}.nc", physical={**PHYSICAL, "time_stamp_position": position})
+        paths[name] = emit(replace(made, extent=span, requested_extent=span), origin=request(), run_context=RUN)
+    emit(result_payload(store / "f_result.nc"), origin=result_origin(tmp_path), run_context=RUN)
+
+    days = (date(2026, 1, 3), date(2026, 1, 4))
+
+    assert stored_files(store, days=days) == [paths["a_around"], paths["b_20260101_inside"], paths["c_into"]]
+    assert stored_files(store) == list(paths.values())

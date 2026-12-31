@@ -1,0 +1,32 @@
+# The two comparisons of the product system that ask for something else than before.
+#
+# One [[row]] for each row: the item, what changed and why, and the case/output names
+# added, removed or moved by the change. The recapture command reads these names.
+
+[[row]]
+item = "_old_code_to_refactor/local/a1_created_daily_and_monthly_local_mrms_netcdfs.py:36-45"
+result = "The comparison asks for the rain values, now the output rain, and their unit. The long name, the short name, the description and the attributes copied from the source file are no longer asked for (2026-12-31: 'agreed on all')."
+added = ["default/rain"]
+removed = [
+  "default/rainrate",
+  "default/long_name",
+  "default/short_name",
+  "default/description",
+  "default/dataset_attrs",
+]
+moved = []
+
+[[row]]
+item = "_old_code_to_refactor/hpc/_i_extract_mrms_at_gages.py:69-145"
+result = "The store lines 120-136 get a case days_store of their own, with one day for each file and one grid, in place of default_store: the made-up input gave three files the same two times and one of them a broken latitude, while these lines run after the repair of the latitude and each real file holds other times. The other cases keep their input."
+added = [
+  "days_store/rain_times",
+  "days_store/rain_bias_corrected",
+  "days_store/rainrate",
+]
+removed = [
+  "default_store/rain_times",
+  "default_store/rain_bias_corrected",
+  "default_store/rainrate",
+]
+moved = []
