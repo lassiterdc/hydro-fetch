@@ -142,3 +142,12 @@ cases = ["plain", "through_zarr"]
 decision = "new files are written with shuffle, which the old script did not use; the rain values are the same"
 date = 2026-12-31
 words = "agreed on all"
+
+[[ruling]]
+kind = "defect"
+item = "_old_code_to_refactor/hpc/_i_extract_mrms_at_gages.py:39-52"
+output = "bounds"
+cases = ["metres_year_bounds", "metres_all_bounds"]
+decision = "corrected"
+date = 2026-12-31
+words = "agreed on all"
