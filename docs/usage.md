@@ -48,12 +48,12 @@ delivery and the run period; a clock whose offset changes, including one that ch
 between two stamps, is refused. `run_period` is two times on that clock without an offset, as the
 model reads them; the record holds them in UTC.
 
-A form states which request keys it requires. For `swmm_time_series` the request also gives `use`
-(`water_level` only) and `vertical_datum` (the model's datum, which must equal the datum recorded on
-the product; a product on another datum or with none is refused). A form whose reader supplies
-values of its own, as SWMM does, also requires `run_period` and accepts the two treatments
-`missing_inside` (`interpolate` or `dry`) and `missing_ends` (`hold` or `dry`). `dry` is refused for
-a water level, where zero is a real elevation. A gap or a product shorter than the run is refused
+A form states which request keys it requires. For `swmm_time_series` the request also gives `use`,
+`water_level` or `rainfall`, and for a water level `vertical_datum` (the model's datum, which must
+equal the datum recorded on the product; a product on another datum or with none is refused). A form
+whose reader supplies values of its own, as SWMM does, also requires `run_period` and accepts the two
+treatments `missing_inside` (`interpolate` or `dry`) and `missing_ends` (`hold` or `dry`). `dry` is
+refused for a water level, where zero is a real elevation, and `hold` for rainfall. A gap or a product shorter than the run is refused
 until a treatment covers it, and the record then lists the affected times in UTC as pairs. A
 reading that is still missing stops the delivery and names the variable, the feature, the times and
 the key to set. A form that can show a missing reading, such as CSV, needs neither a run period nor
@@ -66,6 +66,42 @@ refusal and nothing is left on disk.
 SWMM has no marker for a missing value and raises a level below the outfall's invert to the invert
 without a message. Each delivered `.dat` file therefore states the lowest value in it, and the
 model's outfall invert must not lie above that value.
+
+### Rainfall for a SWMM rain gage
+
+```python
+deliver(
+    "rain_at_gages.nc",
+    "swmm_time_series",
+    "out/rain",
+    {
+        "units": "in/h",
+        "clock": "-05:00",
+        "run_period": ["2024-01-01 00:00", "2024-01-08 00:00"],
+        "use": "rainfall",
+        "missing_inside": "dry",
+        "missing_ends": "dry",
+    },
+    run_context=run,
+)
+```
+
+A rate is delivered in `in/h` or `mm/h` and an amount in `in` or `mm`. Every dry step is a row with
+the value zero. SWMM cannot read the settings of the rain gage from the file, so the header of each
+file states them under `SWMM rain gage`: enter the rainfall type, the recording interval and a flow
+unit of the stated unit system in the model, with the file as its time series.
+
+SWMM applies a value from its stamp for one recording interval. Stamps that mark the end of an
+interval are therefore moved to its start, which the record states as the step `delivery_stamps`,
+and the last row covers one interval after its stamp. A product is refused when its stamps mark
+moments and no intervals (`instantaneous`): resample it to intervals first. A negative value is
+refused too, because rain cannot be negative.
+
+SWMM can be one second off. It looks up the rate one second ahead of its clock, so in a model with
+time steps of one second each rate begins one second early. For some start and end times it also ends
+the run one second early, whatever the time steps. A rate inside the run still lasts its whole
+interval, but up to one second of rain can be missing or added at each end of the run. An interval
+shorter than one minute is refused for that reason.
 
 ### Asking whether a delivery still fits
 

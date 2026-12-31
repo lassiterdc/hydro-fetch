@@ -1,9 +1,10 @@
 """Deliver a canonical product in the form a consumer's model reads.
 
-``deliver`` reads the product and its record, runs the form's own check, treats missing readings,
-converts units, sets the clock and shortens names where the form asks, and writes the artifact
-through ``emit``. The first step it records states the form, the request and the versions used. ``misfits`` compares
-that record with a wanted delivery. A form states its own facts in the module of its writer
+``deliver`` reads the product and its record, runs the form's own check, moves stamps to the start
+of their interval where the form's reader needs it, treats missing readings, converts units, sets
+the clock and shortens names where the form asks, and writes the artifact through ``emit``. The
+first step it records states the form, the request and the versions used. ``misfits`` compares that
+record with a wanted delivery. A form states its own facts in the module of its writer
 (``FORMS`` in the module the profile names), so a new form is one profile entry and one module.
 A refusal raises ``DeliveryError`` and leaves nothing on disk.
 """
@@ -24,6 +25,7 @@ import xarray as xr
 
 from hydro_fetch.delivery.changes import FEATURE, TIME, DeliveryError, apply, spans
 from hydro_fetch.delivery.form import Form, load_form
+from hydro_fetch.markers import replaces
 from hydro_fetch.product.canonical import CanonicalJSONError, canonical_json
 from hydro_fetch.product.container import FIELD_PREFIX, RECORD_NAME, ContainerError, open_artifact
 from hydro_fetch.product.emit import Artifact, EmitError, FromParents, ParentArtifact, emit, span_days
@@ -36,6 +38,8 @@ __all__ = ["DeliveryError", "deliver", "load", "misfits"]
 
 # The decision whose step states the form and the request.
 FORM_DECISION = "delivery_form"
+# The request keys that select a treatment of missing readings.
+TREATMENTS = ("missing_inside", "missing_ends")
 
 _OFFSET = re.compile(r"^[+-](?:[01]\d|2[0-3]):[0-5]\d$")
 _DURATION = re.compile(
@@ -68,8 +72,13 @@ def deliver(
 
     data, form_step = _apply(data, FORM_DECISION, "registered")
     steps: list[MethodStep] = [replace(form_step, settings=request.stated)]
+    if form_spec.holds_intervals and _one_fact(fields.get("time_stamp_position")) == "interval_end":
+        step = _time_step(fields)
+        data, stamp_step = _apply(data, "delivery_stamps", "interval_start", {"timestep": step.isoformat()})
+        steps.append(stamp_step)
+        fields = _at_interval_start(fields, step)
     if period is not None:
-        expected = _expected_times(data.indexes[TIME], _time_step(fields), period)
+        expected = _expected_times(data.indexes[TIME], _time_step(fields), period, held=form_spec.holds_intervals)
         data = data.reindex({TIME: expected})
         for key, decision in (
             ("missing_inside", "delivery_missing_inside"),
@@ -353,10 +362,11 @@ def _read_request(form: str, settings: Mapping[str, Any]) -> _Request:
     """
     if not isinstance(settings, Mapping):
         raise DeliveryError("settings: must be a mapping of the request's keys")
-    form_spec = load_form(form)
-    _check_keys(form_spec, settings)
-    if form_spec.fills_gaps:
-        _refuse_dry(settings)
+    form_spec = _form_of_request(form, settings)
+    for key in TREATMENTS:
+        reason = form_spec.refuses.get(settings.get(key)) if isinstance(settings.get(key), str) else None
+        if reason is not None:
+            raise DeliveryError(f"{key}: {reason}")
     clock = _clock(settings["clock"])
     period = _run_period(settings["run_period"], clock) if form_spec.fills_gaps else None
     kept = {name: value for name, value in settings.items() if value is not None}
@@ -369,32 +379,33 @@ def _read_request(form: str, settings: Mapping[str, Any]) -> _Request:
     return _Request(form_spec, clock, period, stated)
 
 
-def _check_keys(form_spec: Form, settings: Mapping[str, Any]) -> None:
-    """Refuse every missing and every unknown key of the request in one message."""
-    required = ["units", "clock"]
-    if form_spec.fills_gaps:
-        required.append("run_period")
-    required.extend(form_spec.settings)
-    required = list(dict.fromkeys(required))
-    optional = ("missing_inside", "missing_ends") if form_spec.fills_gaps else ()
-    missing = [name for name in required if settings.get(name) is None]
-    unknown = sorted(name for name in settings if name not in required and name not in optional)
-    if missing or unknown:
-        parts = []
-        if missing:
-            parts.append("missing " + ", ".join(missing))
-        if unknown:
-            parts.append("unknown " + ", ".join(map(str, unknown)))
+def _required_keys(form_spec: Form) -> tuple[str, ...]:
+    """Return the request keys the form requires, the shared ones first."""
+    period = ("run_period",) if form_spec.fills_gaps else ()
+    return tuple(dict.fromkeys(("units", "clock", *period, *form_spec.settings)))
+
+
+def _form_of_request(name: str, settings: Mapping[str, Any]) -> Form:
+    """Return the facts of the form for this request, refusing every missing and unknown key at once.
+
+    A form with several uses gives the facts of the one the request names. While none is named,
+    the keys every use requires are missing and those no use knows are unknown.
+    """
+    form_spec = load_form(name)
+    use = settings.get("use")
+    if form_spec.uses and use is not None:
+        if not isinstance(use, str) or use not in form_spec.uses:
+            raise DeliveryError(f"use {use!r}: the form {name} accepts only {', '.join(form_spec.uses)}")
+        form_spec = form_spec.uses[use]
+    forms = list(form_spec.uses.values()) or [form_spec]
+    keys = [_required_keys(one) for one in forms]
+    known = {*(key for one in keys for key in one), *(TREATMENTS if any(one.fills_gaps for one in forms) else ())}
+    missing = [key for key in keys[0] if all(key in one for one in keys) and settings.get(key) is None]
+    unknown = sorted(str(key) for key in settings if key not in known)
+    parts = [f"{label} {', '.join(found)}" for label, found in (("missing", missing), ("unknown", unknown)) if found]
+    if parts:
         raise DeliveryError("settings: " + "; ".join(parts))
-
-
-def _refuse_dry(settings: Mapping[str, Any]) -> None:
-    """Refuse `dry` for a water level, where zero is a real elevation."""
-    if settings.get("use") != "water_level":
-        return
-    for key in ("missing_inside", "missing_ends"):
-        if settings.get(key) == "dry":
-            raise DeliveryError(f"{key}: dry does not suit a water level, because zero is a real elevation")
+    return form_spec
 
 
 def _clock(clock: Any) -> str:
@@ -481,13 +492,40 @@ def _fixed_step(value: Any) -> pd.Timedelta:
     return step
 
 
-def _expected_times(index: pd.DatetimeIndex, step: pd.Timedelta, period: pd.DatetimeIndex) -> pd.DatetimeIndex:
-    """Return every expected time: the product's stamps, continued by its step to the run's ends."""
+def _at_interval_start(fields: Mapping[str, Any], step: pd.Timedelta) -> dict[str, Any]:
+    """Return the record fields of a product whose stamps moved from the end of an interval to its start."""
+    moved = dict(fields)
+    moved["time_stamp_position"] = "interval_start"
+    for name in ("requested_span", "retrieved_span"):
+        span = fields.get(name)
+        if not isinstance(span, Mapping) or "valid_time" not in span:
+            raise DeliveryError(f"{name}: the product's record states no readable span of time")
+        try:
+            bounds = [pd.Timestamp(bound).tz_convert("UTC").tz_localize(None) - step for bound in span["valid_time"]]
+        except (TypeError, ValueError) as exc:
+            raise DeliveryError(f"{name}: the product's record states no readable span of time: {exc}") from exc
+        moved[name] = {**span, "valid_time": [_iso(bound) for bound in bounds]}
+    return moved
+
+
+def _expected_times(
+    index: pd.DatetimeIndex, step: pd.Timedelta, period: pd.DatetimeIndex, *, held: bool = False
+) -> pd.DatetimeIndex:
+    """Return every expected time: the product's stamps, continued by its step to the run's ends.
+
+    With `held`, a value applies from its stamp for one step: the first time is the start of the
+    interval that holds the start of the run, and the last interval reaches the end of the run.
+    Otherwise the two ends of the run are times of their own.
+    """
     if bool(((index - index[0]) % step != pd.Timedelta(0)).any()):
         raise DeliveryError("timestep: a product stamp does not lie on the time step")
     base, last = index[0], index[-1]
     try:
         period = period.as_unit(index.unit)
+        if held:
+            before = max(-((period[0] - base) // step), 0)
+            after = max(-((last - period[1]) // step) - 1, 0)
+            return pd.date_range(base - before * step, last + after * step, freq=step)
         start = min(base, period[0])
         end = max(last, period[1])
         first = base - ((base - start) // step) * step
@@ -501,6 +539,14 @@ def _expected_times(index: pd.DatetimeIndex, step: pd.Timedelta, period: pd.Date
         ) from exc
 
 
+@replaces(
+    "_old_code_to_refactor/from_multidriver_swg/_b_gen_wshed-precip-tseries-from-mrms.py:308-335",
+    pair_id="swmm-missing-rain",
+)
+@replaces(
+    "_old_code_to_refactor/from_multidriver_swg/_a_dwnld_and_process_water-level-data.py:207-273",
+    pair_id="swmm-missing-level",
+)
 def _check_missing(data: xr.Dataset) -> None:
     """Refuse every reading still missing after the treatments, naming what is missing and where."""
     index = data.indexes[TIME]

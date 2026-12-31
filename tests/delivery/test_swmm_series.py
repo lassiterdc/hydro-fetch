@@ -252,19 +252,24 @@ def test_header_reduces_a_fact_stated_per_variable(tmp_path):
 
 
 def test_form_contract_and_profile_entry():
-    form = FORMS[FORMAT]
+    assert set(FORMS[FORMAT].uses) == {"water_level", "rainfall"}
+    form = FORMS[FORMAT].uses["water_level"]
     assert {field.name for field in dataclasses.fields(Form)} == {
         "fills_gaps",
         "fixed_offset",
         "name_length",
         "settings",
+        "holds_intervals",
+        "refuses",
         "check",
+        "uses",
     }
     assert dataclasses.is_dataclass(Form)
     assert Form.__dataclass_params__.frozen is True
     assert form.fills_gaps is True
     assert form.fixed_offset is True
     assert form.name_length is None
+    assert form.holds_intervals is False
     assert form.settings == ("use", "vertical_datum")
     assert form.check is check
     entry = load_profile().formats[FORMAT]
@@ -277,8 +282,6 @@ def test_form_check_accepts_a_matching_datum_and_refuses_others():
     source = make({"water": [[1.0], [2.0], [3.0]]})
     fields = record_fields(["water"])
     check(source, fields, SETTINGS)
-    with pytest.raises(DeliveryError, match="use"):
-        check(source, fields, {**SETTINGS, "use": "rainfall"})
     with pytest.raises(DeliveryError, match="units"):
         check(source, fields, {**SETTINGS, "units": "mm/h"})
     with pytest.raises(DeliveryError, match="datum"):

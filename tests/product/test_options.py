@@ -203,6 +203,7 @@ def test_shipped_registry_loads_with_the_delivery_decisions():
         "delivery_missing_ends",
         "delivery_units",
         "delivery_clock",
+        "delivery_stamps",
         "delivery_names",
     }
     assert dict(shipped.datasets) == {}

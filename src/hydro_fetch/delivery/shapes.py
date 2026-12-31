@@ -25,6 +25,7 @@ import xarray as xr
 from hydro_fetch.delivery import tables
 from hydro_fetch.delivery.changes import FEATURE, TIME, DeliveryError, marks
 from hydro_fetch.delivery.form import Form
+from hydro_fetch.markers import replaces
 from hydro_fetch.product.identity import STEP_LIST
 from hydro_fetch.product.record import ROOT_ID, SIDECAR_SUFFIX
 
@@ -210,6 +211,10 @@ def _verify(target: Path, asked: list[str], table: pd.DataFrame, variables: list
             _verify_numbers(name, table[name], back[name].to_numpy())
 
 
+@replaces(
+    "_old_code_to_refactor/from_multidriver_swg/_a_dwnld_and_process_water-level-data.py:207-273",
+    pair_id="shapefile-gage-point",
+)
 def write_shapefile(data: xr.Dataset, path: str | Path, *, fields: Mapping[str, Any], record: str) -> None:
     """Write the table as a shapefile: one point for each row, each value as a number and as text."""
     target = Path(path)
