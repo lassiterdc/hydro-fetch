@@ -46,7 +46,7 @@ KILLED_OUTCOMES = ("holder", "freed", "stuck", "not-held")
 _POLL = 0.002
 _WAIT = 1800.0
 _KILL_WAIT = 60.0
-_HOLD = 0.05
+_HOLD = 1.0
 _KILL_MARGIN = 1.0
 
 
