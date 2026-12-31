@@ -26,7 +26,8 @@ MACHINE = "outputs_root: {root}\nslurm:\n  account: made-up-account\n  partition
 
 # `uv run ... python ARGS` starts the Python of this test. `uv sync` writes an environment
 # whose Python is that one too, with the package of the project on its path. A lock
-# file without pytest-xdist gives an environment in which it cannot be imported.
+# file without pytest-xdist gives an environment in which neither it nor pytest-timeout
+# can be imported.
 UV = """
 import os, shlex, sys
 from pathlib import Path
@@ -46,8 +47,9 @@ source = shlex.quote(str(project / "src"))
 settings = f"PYTHONPATH={{source}}"
 if 'name = "pytest-xdist"' not in (project / "uv.lock").read_text():
     hidden = project / ".venv" / "hidden"
-    (hidden / "xdist").mkdir(parents=True)
-    (hidden / "xdist" / "__init__.py").write_text("raise ImportError('not in the lock file')")
+    for plugin in ("xdist", "pytest_timeout"):
+        (hidden / plugin).mkdir(parents=True)
+        (hidden / plugin / "__init__.py").write_text("raise ImportError('not in the lock file')")
     settings = f"PYTEST_DISABLE_PLUGIN_AUTOLOAD=1 PYTHONPATH={{shlex.quote(str(hidden))}}:{{source}}"
 python.write_text(f'#!/bin/sh\\n{{settings}} exec {{shlex.quote(sys.executable)}} "$@"\\n')
 python.chmod(0o755)
@@ -252,7 +254,8 @@ def test_uv_gets_the_limit_of_the_lock_file(cluster: Cluster, lock: str, limit: 
     if lock != LOCK:
         (cluster.root / "uv.lock").write_text(lock)
         cluster.commit()
-    cluster.submitted(UV_EXCLUDE_NEWER="P9D")
+    job = cluster.submitted(UV_EXCLUDE_NEWER="P9D")
+    assert cluster.run(job, UV_EXCLUDE_NEWER="P9D") == 0, (job.folder / "output.txt").read_text()
     assert (cluster.log / "uv-sync").read_text() == f"{limit}\n"
 
 
@@ -295,10 +298,37 @@ def test_two_submissions_of_one_commit_stay_apart(cluster: Cluster) -> None:
     assert cluster.run(second) == 0
 
 
-@pytest.mark.parametrize("step", ["run", "sync", "sbatch"])
+@pytest.mark.parametrize("step", ["run", "sbatch"])
 def test_a_failed_step_leaves_no_run_folder(cluster: Cluster, step: str) -> None:
     (cluster.log / f"fail-{step}").touch()
     assert "stand-in" in cluster.refused()
+
+
+@pytest.mark.parametrize(
+    ("step", "cause"), [("copy", "code could not be copied"), ("sync", "libraries could not be installed")]
+)
+def test_a_job_that_cannot_install_fails_and_leaves_only_the_output(cluster: Cluster, step: str, cause: str) -> None:
+    job = cluster.submitted()
+    if step == "copy":
+        shutil.rmtree(job.folder / "work" / "code")
+    else:
+        (cluster.log / "fail-sync").touch()
+    assert cluster.run(job) == 1
+    assert job.files() == ["output.txt"]
+    assert cause in (job.folder / "output.txt").read_text()
+
+
+def test_the_tested_code_lies_on_the_node_not_in_the_run_folder(cluster: Cluster) -> None:
+    seen = cluster.log / "tested"
+    cluster.write_suite(
+        "from pathlib import Path\nimport hydro_fetch\n"
+        f"def test_one(): Path({str(seen)!r}).write_text(f'{{__file__}}\\n{{hydro_fetch.__file__}}')\n"
+    )
+    cluster.commit()
+    job = cluster.submitted()
+    assert cluster.run(job) == 0, (job.folder / "output.txt").read_text()
+    for path in seen.read_text().splitlines():
+        assert Path(path).is_relative_to(cluster.temporary)
 
 
 BAD_MACHINES = {
@@ -356,3 +386,4 @@ def test_the_job_uses_its_cores_only_with_xdist_in_the_lock_file(cluster: Cluste
     record = job.record()
     assert record["verdict"] == "pass"
     assert record["arguments"].startswith("-n 2 " if processes else "--junitxml")
+    assert ("--timeout=900" in record["arguments"]) == bool(processes)
