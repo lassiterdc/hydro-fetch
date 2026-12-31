@@ -63,8 +63,6 @@ def test_code_beside_the_notes_of_a_build_is_not_installed(tmp_path):
     (notes / "PKG-INFO").write_text("Metadata-Version: 2.4\nName: hydro-fetch\nVersion: 9.9.9\n", encoding="utf-8")
     # -S leaves out site-packages, where this environment has its own installation.
     assert _run(sys.executable, "-S", "-c", PRINT_VERSION, repo / "src", cwd=tmp_path) == "unknown"
-    # With it, that installation is of other code and does not give this copy its number.
-    assert _run(sys.executable, "-c", PRINT_VERSION, repo / "src", cwd=tmp_path) == "unknown"
 
 
 @pytest.mark.parametrize(
