@@ -40,6 +40,10 @@ SETTINGS = REPO_ROOT / ".gitleaks.toml"
 # findings are recorded elsewhere. Files and names are always scanned whole.
 RECORDED_UNTIL = "62aa1ba634d6856cfe28ebfac169b26c12b4471a"
 
+# The release v0.1.0 and `main` as published. The daily scan passes over the files they hold, which
+# cannot be unpublished; their names and messages, and everything committed later, are scanned.
+PUBLISHED_FILES = ("9e3524c138e08f4af87bcc1a272dcae97208760e", "b83d398d24498228f07fdff62aefdbe4e65a01f6")
+
 VERSION = "8.30.1"
 ARCHIVE_SHA256 = {
     "darwin_arm64": "b40ab0ae55c505963e365f271a8d3846efbc170aa17f2607f13df610a9aeb6a5",
@@ -105,8 +109,8 @@ def blobs(root: Path, shas: list[str]) -> dict[str, bytes]:
     return found
 
 
-def add_trees(root: Path, target: Target, commits: list[str]) -> None:
-    """The whole tree of each commit."""
+def add_trees(root: Path, target: Target, commits: list[str], names_only: tuple[str, ...] = ()) -> None:
+    """The whole tree of each commit; of a commit in `names_only` the file names alone."""
     entries: dict[tuple[str, str], str] = {}  # (path, blob) -> first commit that holds it
     for commit in commits:
         for record in git(root, "ls-tree", "-r", "-z", "--full-tree", commit).split(b"\0"):
@@ -116,15 +120,20 @@ def add_trees(root: Path, target: Target, commits: list[str]) -> None:
             _, kind, sha = meta.decode().split()
             path = os.fsdecode(raw_path)
             target.add_path(commit, path)
-            if kind == "blob":  # a submodule has a name here and no content
+            if kind == "blob" and commit not in names_only:  # a submodule has a name here and no content
                 entries.setdefault((path, sha), commit)
     content = blobs(root, list({sha for _, sha in entries}))
     for (path, sha), commit in entries.items():
         target.add_file(commit, path, content[sha])
 
 
-def add_history(root: Path, target: Target, tips: list[str], passed_over: str | None) -> None:
-    """Message, new file names and added lines of every commit that leads to `tips`."""
+def add_history(
+    root: Path, target: Target, tips: list[str], passed_over: str | None, names_only: tuple[str, ...] = ()
+) -> None:
+    """Message, new file names and added lines of every commit that leads to `tips`.
+
+    Of the commits that lead to one in `names_only` the added lines are left out.
+    """
     if not tips:
         return
     revisions = list(tips)
@@ -134,6 +143,9 @@ def add_history(root: Path, target: Target, tips: list[str], passed_over: str | 
     for commit, message in zip(fields[::2], fields[1::2], strict=False):
         sha = commit.decode().strip()
         target.add_name(MESSAGES, message.decode(errors="replace"), f"{sha} message")
+
+    known = [c for c in names_only if git(root, "rev-parse", "-q", "--verify", f"{c}^{{commit}}", check=False)]
+    lines_passed = set(git(root, "rev-list", *known, "--").decode().split()) if known else set()
 
     # A merge shows only the files that differ from every parent.
     raw = git(
@@ -155,6 +167,8 @@ def add_history(root: Path, target: Target, tips: list[str], passed_over: str | 
             continue  # removed, or a submodule
         if any(set(old) == {"0"} for old in shas[:-1]):
             target.add_path(commit, path)
+        if commit in lines_passed:
+            continue
         changes.append((commit, path, shas[-1], [old for old in shas[:-1] if set(old) != {"0"}]))
 
     wanted = {sha for _, _, new, olds in changes for sha in (new, *olds)}
@@ -231,7 +245,7 @@ def pushed(root: Path, lines: list[str]) -> Target:
     return target
 
 
-def published(root: Path, passed_over: str | None) -> Target:
+def published(root: Path, passed_over: str | None, names_only: tuple[str, ...] = ()) -> Target:
     """Every branch and tag as `origin` has it now."""
     refs = {}
     for line in lines_of(git(root, "ls-remote", "--heads", "--tags", "origin")):
@@ -247,8 +261,8 @@ def published(root: Path, passed_over: str | None) -> Target:
         kind = "tag" if ref.startswith("refs/tags/") else "branch"
         name = ref.removeprefix("refs/tags/").removeprefix("refs/heads/")
         tips.append(add_ref(root, target, kind, name, sha))
-    add_trees(root, target, tips)
-    add_history(root, target, tips, passed_over)
+    add_trees(root, target, tips, names_only)
+    add_history(root, target, tips, passed_over, names_only)
     return target
 
 
@@ -391,7 +405,7 @@ def scan(args: argparse.Namespace, root: Path) -> int:
     if args.hook:
         target = pushed(root, sys.stdin.read().splitlines())
     elif args.daily:
-        target = published(root, RECORDED_UNTIL)
+        target = published(root, RECORDED_UNTIL, PUBLISHED_FILES)
     elif args.published:
         target = published(root, None)
     else:
