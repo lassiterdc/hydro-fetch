@@ -80,6 +80,9 @@ exclude = ["hydro_fetch.equivalence*"]
 [tool.uv]
 # Build the package again after a commit or a new tag, so that the installed version follows.
 cache-keys = [{ file = "pyproject.toml" }, { git = { commit = true, tags = true } }]
+# The same waiting time for new releases on every machine, so that the lock file does not depend
+# on a personal setting.
+exclude-newer = "3 days"
 
 [tool.ruff]
 line-length = 120
