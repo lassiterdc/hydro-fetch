@@ -463,6 +463,16 @@ def source_files(retrievals: Sequence[Retrieval] = (), roots: Sequence[Mapping[s
     ]
 
 
+def _software() -> dict[str, str]:
+    """Return the entity that names this software; a record needs a known version."""
+    if __version__ == "unknown":
+        raise RecordError(
+            "the version of hydro-fetch is unknown because it is not installed; "
+            "install it, for example with `uv sync` or `pip install -e .` in the repository"
+        )
+    return {"@type": "SoftwareApplication", "name": "hydro-fetch", "softwareVersion": __version__}
+
+
 def build_record(
     artifact_name: str,
     *,
@@ -515,7 +525,7 @@ def build_record(
         }
     )
 
-    software = {"@type": "SoftwareApplication", "name": "hydro-fetch", "softwareVersion": __version__}
+    software = _software()
     software_id = _add(graph, {"@id": _digest_id("software", software), **software})
     _add(
         graph,
@@ -660,7 +670,7 @@ def build_result_record(
     terms |= {name: f"hf:{name}" for name in ("parentDigestScope", "dataset", "mark")}
 
     graph: dict[str, dict[str, Any]] = {}
-    software = {"@type": "SoftwareApplication", "name": "hydro-fetch", "softwareVersion": __version__}
+    software = _software()
     software_id = _add(graph, {"@id": _digest_id("software", software), **software})
     _add(
         graph,
