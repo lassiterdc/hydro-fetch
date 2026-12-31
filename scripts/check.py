@@ -2,7 +2,7 @@
 """Run the checks of this repository, on a laptop and on GitHub.
 
     check.py               every step
-    check.py STEP ...      the named steps: style, tests, corpus, docs, scan, package, forms, history
+    check.py STEP ...      the named steps: style, tests, corpus, docs, scan, package, forms, history, statements
 
 It needs only Python and `uv`; the libraries of a step come from `uv.lock`. Test reports are left
 in `build/reports/`. To run the tests on another Python, set `UV_PYTHON`.
@@ -157,7 +157,11 @@ def history(args: argparse.Namespace) -> None:
         raise StepError(f"the release {releases[0]} is not part of this history; merge `main` into `develop`")
 
 
-STEPS = {step.__name__: step for step in (style, tests, corpus, docs, scan, package, forms, history)}
+def statements(args: argparse.Namespace) -> None:
+    uv("--extra", "check", "python", "scripts/check_statements.py")
+
+
+STEPS = {step.__name__: step for step in (style, tests, corpus, docs, scan, package, forms, history, statements)}
 
 
 def report_missing_hook() -> None:
