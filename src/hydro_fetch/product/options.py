@@ -30,6 +30,7 @@ from hydro_fetch.product.profile import IMPORT_PATH_PATTERN, RELATIONS
 __all__ = [
     "CLOSING_FILES",
     "DATUM_NONE",
+    "FEATURE_CELLS",
     "GIVES",
     "GIVES_PRODUCT",
     "GIVES_RESULT",
@@ -41,6 +42,7 @@ __all__ = [
     "WHOLE_PERIODS",
     "Dataset",
     "Decision",
+    "Features",
     "Kind",
     "KindRow",
     "KnownIssueWarning",
@@ -61,6 +63,8 @@ __all__ = [
     "implementation",
     "known_issue_report",
     "load_registry",
+    "margin_cells",
+    "margin_days",
     "resolve",
     "resolve_source",
 ]
@@ -89,6 +93,7 @@ GIVES_RESULT = "result"
 # How many products a role of a result option takes.
 ROLE_COUNTS = ("one", "at_most_one", "one_or_more", "any_number")
 VERTICAL_DATUM = ("accepted", "refused")
+FEATURE_CELLS = ("holds_point", "shares_ground")
 # The value of a role's `accepts` that is matched against no kind, and the datum `none`.
 ANY_ROLE = "any"
 DATUM_NONE = "none"
@@ -129,8 +134,9 @@ warnings.simplefilter("always", ValueVersionWarning, append=True)
 class Setting:
     """One numeric or named setting of an option.
 
-    A contested setting has no default and lists its contending `values` or `bounds`. A settled
-    one has a `default` and the `ground` for it.
+    A contested setting has no default and lists its contending `values` or `bounds`. A supplied
+    one is a text that the request fills in; it has neither and may be left out. Any other one is
+    settled and has a `default` and the `ground` for it.
     """
 
     type: str
@@ -140,6 +146,20 @@ class Setting:
     values: tuple[Any, ...] = ()
     bounds: tuple[Any, ...] = ()
     relation: str = "exact"
+    supplied: bool = False
+
+
+@dataclass(frozen=True)
+class Features:
+    """What an option that takes features needs of them.
+
+    `cells` is ``holds_point`` (the one cell that holds the point of a feature) or
+    ``shares_ground`` (every cell that shares ground with it). `setting` names the supplied
+    setting of the option.
+    """
+
+    cells: str
+    setting: str
 
 
 @dataclass(frozen=True)
@@ -215,6 +235,7 @@ class Option:
     roles: Mapping[str, str] = field(default_factory=lambda: MappingProxyType({}))
     vertical_datum: str | None = None
     datum_from: str | None = None
+    features: Features | None = None
 
 
 @dataclass(frozen=True)
@@ -366,9 +387,17 @@ def _declared(value: Any, type_name: str, entry: str) -> Any:
 def _parse_setting(raw: Any, entry: str) -> Setting:
     body = _mapping(raw, entry)
     contested = "contested" in body
-    _keys(body, ("type", "contested") if contested else ("type", "default", "ground"), ("relation",), entry)
+    supplied = "supplied" in body
+    if supplied:
+        _keys(body, ("type", "supplied"), ("relation",), entry)
+    else:
+        _keys(body, ("type", "contested") if contested else ("type", "default", "ground"), ("relation",), entry)
     type_name = _member(body["type"], SETTING_TYPES, "type", entry)
     relation = _member(body.get("relation", "exact"), RELATIONS, "relation", entry)
+    if supplied:
+        if body["supplied"] is not True or type_name != "str":
+            raise RegistryError(f"{entry}: a supplied setting is stated as type str with supplied true")
+        return Setting(type=type_name, contested=False, relation=relation, supplied=True)
     if not contested:
         return Setting(
             type=type_name,
@@ -574,6 +603,17 @@ def _parse_settings(body: Mapping[str, Any], entry: str) -> Mapping[str, Setting
     )
 
 
+def _parse_features(raw: Any, settings: Mapping[str, Setting], entry: str) -> Features:
+    body = _mapping(raw, entry)
+    _keys(body, ("cells", "setting"), (), entry)
+    cells = _member(body["cells"], FEATURE_CELLS, "cells", entry)
+    name = _text(body["setting"], "setting", entry)
+    setting = settings.get(name)
+    if setting is None or not setting.supplied:
+        raise RegistryError(f"{entry}.setting: {name!r} is not a supplied setting of the option")
+    return Features(cells, name)
+
+
 def _parse_product_option(body: Mapping[str, Any], entry: str, state: str, gives: str) -> Option:
     _keys(
         body,
@@ -587,7 +627,7 @@ def _parse_product_option(body: Mapping[str, Any], entry: str, state: str, gives
             "result_grid",
             "kinds",
         ),
-        ("settings", "known_issues", "datum_from"),
+        ("settings", "known_issues", "datum_from", "features"),
         entry,
     )
     path = _text(body["implementation"], "implementation", entry)
@@ -617,6 +657,7 @@ def _parse_product_option(body: Mapping[str, Any], entry: str, state: str, gives
         result_grid=result_grid,
         kinds=kinds,
         datum_from=datum_from,
+        features=_parse_features(body["features"], settings, f"{entry}.features") if "features" in body else None,
     )
 
 
@@ -856,7 +897,10 @@ def _supported_option(registry: Registry, decision: str, selection: Any) -> tupl
 
 
 def _resolve_settings(decision: str, declared: Mapping[str, Setting], received: Any) -> dict[str, Any]:
-    """Return every declared setting of an option with its value converted to the declared type."""
+    """Return every declared setting of an option with its value converted to the declared type.
+
+    A supplied setting that is not given is left out.
+    """
     given = {} if received is None else received
     if not isinstance(given, Mapping):
         raise OptionRefused(decision, received, "settings must be a mapping")
@@ -868,7 +912,8 @@ def _resolve_settings(decision: str, declared: Mapping[str, Setting], received: 
         if name not in given:
             if setting.contested:
                 raise OptionRefused(decision, received, f"contested setting {name!r} is missing")
-            out[name] = setting.default
+            if not setting.supplied:
+                out[name] = setting.default
             continue
         try:
             out[name] = _convert(given[name], setting.type)
@@ -1142,7 +1187,7 @@ def _margin_setting(option: Option, step: MethodStep, name: str) -> Any:
     if name in step.settings:
         return step.settings[name]
     declared = option.settings.get(name)
-    if declared is not None and not declared.contested:
+    if declared is not None and not declared.contested and not declared.supplied:
         return declared.default
     raise OptionRefused(
         step.decision,
@@ -1151,7 +1196,7 @@ def _margin_setting(option: Option, step: MethodStep, name: str) -> Any:
     )
 
 
-def _margin_days(value: Any, option: Option, step: MethodStep) -> int:
+def _margin_count(value: Any, option: Option, step: MethodStep) -> int:
     if isinstance(value, bool):
         raise RegistryError(f"{step.decision}={step.option}: margin number {value!r} is not a whole number")
     if isinstance(value, Integral):
@@ -1193,9 +1238,54 @@ def _widen(margin: Margin, option: Option, step: MethodStep, first: date, last: 
         if period == "P1Y":
             return date(first.year, 1, 1), date(last.year, 12, 31)
         return first, last
-    before = _margin_days(margin.days_before, option, step)
-    after = _margin_days(margin.days_after, option, step)
+    before = _margin_count(margin.days_before, option, step)
+    after = _margin_count(margin.days_after, option, step)
     return first - timedelta(days=before), last + timedelta(days=after)
+
+
+def _span(days: Sequence[Any]) -> tuple[date, date]:
+    """Return the first and last UTC day of `days`, or raise RegistryError."""
+    try:
+        first_raw, last_raw = days
+    except (TypeError, ValueError) as exc:
+        raise RegistryError(f"days must be a first and a last day, got {days!r}") from exc
+    first = _as_day(first_raw, days)
+    last = _as_day(last_raw, days)
+    if last < first:
+        raise RegistryError(f"days {days!r} end before they start")
+    return first, last
+
+
+def _role_margin(registry: Registry | None, step: MethodStep, role: str) -> tuple[Option, Margin]:
+    """Return the option of `step` and its margin for `role`, or raise OptionRefused."""
+    _, option = _supported_option(registry or load_registry(), step.decision, step.option)
+    if role == SOURCE_ROLE and role not in option.margins:
+        role = INPUT_ROLE
+    margin = option.margins.get(role)
+    if margin is None:
+        raise OptionRefused(step.decision, role, f"option {step.option!r} states no margin for this role")
+    return option, margin
+
+
+def margin_days(
+    step: MethodStep,
+    role: str,
+    days: Sequence[Any],
+    *,
+    registry: Registry | None = None,
+) -> tuple[date, date]:
+    """Return the span of days that `step` reads of the input in `role` for the span `days`.
+
+    `days` is the first and last day of the span, each a date, a timestamp or an ISO text.
+    """
+    option, margin = _role_margin(registry, step, role)
+    return _widen(margin, option, step, *_span(days))
+
+
+def margin_cells(step: MethodStep, role: str, *, registry: Registry | None = None) -> int:
+    """Return the number of cells that `step` reads of the input in `role` around the result."""
+    option, margin = _role_margin(registry, step, role)
+    return _margin_count(margin.cells, option, step)
 
 
 def days_read(
@@ -1209,22 +1299,12 @@ def days_read(
     `days` is the first and last day of the span, each a date, a timestamp or an ISO text.
     """
     registry = registry or load_registry()
-    try:
-        first_raw, last_raw = days
-    except (TypeError, ValueError) as exc:
-        raise RegistryError(f"days must be a first and a last day, got {days!r}") from exc
-    first = _as_day(first_raw, days)
-    last = _as_day(last_raw, days)
-    if last < first:
-        raise RegistryError(f"days {days!r} end before they start")
+    first, last = _span(days)
     for step in reversed(list(steps)):
         _, option = _supported_option(registry, step.decision, step.option)
-        widened_first, widened_last = first, last
-        for margin in option.margins.values():
-            start, end = _widen(margin, option, step, first, last)
-            widened_first = min(widened_first, start)
-            widened_last = max(widened_last, end)
-        first, last = widened_first, widened_last
+        spans = [margin_days(step, role, (first, last), registry=registry) for role in option.margins]
+        first = min([first, *(start for start, _ in spans)])
+        last = max([last, *(end for _, end in spans)])
     return first, last
 
 

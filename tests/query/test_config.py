@@ -310,7 +310,9 @@ def test_x4_first_equal_to_last_is_accepted():
     "mutate",
     [
         lambda d: d.update(products={"rain": _entry(), "copy": _input_entry("ghost")}),
-        lambda d: d.update(products={"rain": _entry(steps=[{"decision": "fill", "inputs": {"second": "ghost"}}])}),
+        lambda d: d.update(
+            products={"rain": _entry(steps=[{"decision": "merge", "option": "pair", "inputs": {"second": "ghost"}}])}
+        ),
         lambda d: d.update(excluded_periods=[{"product": "ghost", "first": "2024-06-01", "last": "2024-06-02"}]),
         lambda d: d.update(deliveries=[{"product": "ghost", "form": "csv", "settings": {}}]),
         lambda d: d.update(comparisons=[_comparison(baseline="ghost")]),
@@ -470,7 +472,7 @@ def test_a_step_names_a_decision_and_may_leave_out_option_settings_and_inputs():
 
 def test_a_step_input_maps_a_role_to_a_label():
     products = {
-        "rain": _entry(steps=[{"decision": "fill", "inputs": {"second": "extra"}}]),
+        "rain": _entry(steps=[{"decision": "merge", "option": "pair", "inputs": {"second": "extra"}}]),
         "extra": _entry(quantity="rain", datasets=["gauges"], steps=[], stations=[{"agency": "noaa_coops", "id": "1"}]),
     }
     data = _project(products=products)
@@ -487,7 +489,12 @@ def test_a_station_needs_an_agency_and_an_id():
 
 def test_features_are_optional_and_need_all_three_fields():
     with_features = _project(
-        products={"rain": _entry(features={"file": "f.geojson", "name_column": "name", "named_by": "USGS"})}
+        products={
+            "rain": _entry(
+                steps=[{"decision": "feature_value", "option": "point"}],
+                features={"file": "f.geojson", "name_column": "name", "named_by": "USGS"},
+            )
+        }
     )
     assert _validate(with_features).products["rain"].features is not None
 

@@ -1,0 +1,213 @@
+# A registry for the checks of kinds, roles, stations and features: the rows of the first reducers
+# (the reducer table of `resampling`), a step that gives a period to a rate at an instant, a step of
+# two inputs, a step for features, and a step that writes its own grid.
+decisions:
+  reducer:
+    owner: resampling
+    policy: selection_required
+    options:
+      sum:
+        state: supported
+        gives: product
+        value_version: "1"
+        implementation: json:dumps
+        margins:
+          input: {cells: 0, days_before: 0, days_after: 0}
+        result_grid: {input: input}
+        kinds:
+          - accepts: {input: {kind: rate, time: period}}
+            gives: {kind: amount, time: period}
+          - accepts: {input: {kind: amount, time: period}}
+            gives: {kind: amount, time: period}
+        window_dependence: {temporal: independent, spatial: independent}
+      mean:
+        state: supported
+        gives: product
+        value_version: "1"
+        implementation: json:dumps
+        margins:
+          input: {cells: 0, days_before: 0, days_after: 0}
+        result_grid: {input: input}
+        datum_from: input
+        kinds:
+          - accepts: {input: {kind: rate, time: period}}
+            gives: {kind: rate, time: period}
+          - accepts: {input: {kind: amount, time: period}}
+            gives: {kind: rate, time: period}
+          - accepts: {input: {kind: level, time: instant}}
+            gives: {kind: level, time: period}
+          - accepts: {input: {kind: level, time: period}}
+            gives: {kind: level, time: period}
+        window_dependence: {temporal: independent, spatial: independent}
+      max:
+        state: supported
+        gives: product
+        value_version: "1"
+        implementation: json:dumps
+        margins:
+          input: {cells: 0, days_before: 0, days_after: 0}
+        result_grid: {input: input}
+        datum_from: input
+        kinds:
+          - accepts: {input: {kind: rate, time: period}}
+            gives: {kind: rate, time: period}
+          - accepts: {input: {kind: level, time: instant}}
+            gives: {kind: level, time: period}
+          - accepts: {input: {kind: level, time: period}}
+            gives: {kind: level, time: period}
+        window_dependence: {temporal: independent, spatial: independent}
+      instantaneous:
+        state: supported
+        gives: product
+        value_version: "1"
+        implementation: json:dumps
+        margins:
+          input: {cells: 0, days_before: 0, days_after: 0}
+        result_grid: {input: input}
+        datum_from: input
+        kinds:
+          - accepts: {input: {kind: level, time: instant}}
+            gives: {kind: level, time: instant}
+        window_dependence: {temporal: independent, spatial: independent}
+  instant_rate:
+    owner: resampling
+    policy: selection_required
+    options:
+      hold:
+        state: supported
+        gives: product
+        value_version: "1"
+        implementation: json:dumps
+        margins:
+          input: {cells: 0, days_before: 0, days_after: 0}
+        result_grid: {input: input}
+        kinds:
+          - accepts: {input: {kind: rate, time: instant}}
+            gives: {kind: rate, time: period}
+        window_dependence: {temporal: independent, spatial: independent}
+  correction:
+    owner: correction
+    policy: selection_required
+    options:
+      difference:
+        state: supported
+        gives: product
+        value_version: "1"
+        implementation: json:dumps
+        margins:
+          input: {cells: 0, days_before: 0, days_after: 0}
+          reference: {cells: 0, days_before: 0, days_after: 1}
+        result_grid: {input: reference}
+        datum_from: reference
+        kinds:
+          - accepts:
+              input: {kind: level, time: instant}
+              reference: {kind: level, time: instant}
+            gives: {kind: level, time: instant}
+          - accepts:
+              input: {kind: amount, time: period}
+              reference: {kind: amount, time: period}
+            gives: {kind: amount, time: period}
+        window_dependence: {temporal: independent, spatial: independent}
+  feature_value:
+    owner: reduction
+    policy: selection_required
+    options:
+      area_mean:
+        state: supported
+        gives: product
+        value_version: "1"
+        implementation: json:dumps
+        margins:
+          input: {cells: 0, days_before: 0, days_after: 0}
+        result_grid: none
+        datum_from: input
+        features: {cells: shares_ground, setting: digest}
+        settings:
+          digest: {type: str, supplied: true}
+        kinds:
+          - accepts: {input: {kind: amount, time: period}}
+            gives: {kind: amount, time: period}
+          - accepts: {input: {kind: level, time: instant}}
+            gives: {kind: level, time: instant}
+        window_dependence: {temporal: independent, spatial: independent}
+  regrid:
+    owner: resampling
+    policy: selection_required
+    options:
+      coarse:
+        state: supported
+        gives: product
+        value_version: "1"
+        implementation: json:dumps
+        margins:
+          input: {cells: 0, days_before: 0, days_after: 0}
+        result_grid:
+          grid: {crs: EPSG:4326, x: [-130, -60], y: [20, 55], nx: 70, ny: 35}
+        datum_from: input
+        kinds:
+          - accepts: {input: {kind: amount, time: period}}
+            gives: {kind: amount, time: period}
+          - accepts: {input: {kind: level, time: instant}}
+            gives: {kind: level, time: instant}
+        window_dependence: {temporal: independent, spatial: independent}
+datasets:
+  radar:
+    state: supported
+    quantities:
+      rain: {kind: rate, time: period, closing_file: same_day}
+    classes: [time_series, grid]
+    axes: [valid_time, horizontal]
+    arose: observed
+    version: "1"
+    first_day: "2024-01-01"
+    grid: {crs: EPSG:4326, x: [-130, -60], y: [20, 55], nx: 7000, ny: 3500}
+  totals:
+    state: supported
+    quantities:
+      rain: {kind: amount, time: period, closing_file: same_day}
+    classes: [grid]
+    axes: [valid_time, horizontal]
+    arose: observed
+    version: "1"
+    first_day: "2024-01-01"
+    grid: {crs: EPSG:4326, x: [-130, -60], y: [20, 55], nx: 700, ny: 350}
+  disdrometer:
+    state: supported
+    quantities:
+      rain: {kind: rate, time: instant}
+    classes: [time_series]
+    axes: [valid_time, horizontal]
+    arose: observed
+    version: "1"
+    first_day: "2024-01-01"
+    grid: none
+    full_domain:
+      crs: EPSG:4326
+      geometry: {type: Polygon, coordinates: [[[-130, 20], [-60, 20], [-60, 55], [-130, 55], [-130, 20]]]}
+  tide_gauges:
+    state: supported
+    quantities:
+      stage: {kind: level, time: instant}
+    classes: [time_series]
+    axes: [valid_time, horizontal]
+    arose: observed
+    version: "1"
+    first_day: "2024-01-01"
+    grid: none
+    full_domain:
+      crs: EPSG:4326
+      geometry: {type: Polygon, coordinates: [[[-130, 20], [-60, 20], [-60, 55], [-130, 55], [-130, 20]]]}
+shared:
+  value_version: "1"
+  libraries:
+    numpy: ["1"]
+    xarray: ["1"]
+    zarr: ["1"]
+    netcdf4: ["1"]
+    shapely: ["1"]
+    rioxarray: ["1"]
+    pandas: ["1"]
+    pint: ["1"]
+    geopandas: ["1"]
+units: {rate: mm/h, amount: mm, level: m}

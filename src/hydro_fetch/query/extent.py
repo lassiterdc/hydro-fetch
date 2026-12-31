@@ -1,4 +1,4 @@
-"""The three extents a project can state, the fill of a region, and the extent it resolves to.
+"""The three extents a project can state, the fill of a region, the extent it resolves to, and a margin.
 
 The names are written here once so the model and the resolver read the same values.
 """
@@ -19,12 +19,14 @@ from hydro_fetch.failures import ConfigurationError, Problem
 from hydro_fetch.product.grid import Grid
 from hydro_fetch.query.region import Region
 
-__all__ = ["FILL_THRESHOLD", "Extent", "ResolvedExtent", "resolve_extent"]
+__all__ = ["FILL_THRESHOLD", "Extent", "ResolvedExtent", "resolve_extent", "widen"]
 
 FILL_THRESHOLD = 0.70
 
 # A millionth of a cell, the package's border tolerance: a position that close to a cell border is on it.
 _CELL_EPSILON = 1e-6
+# Corners in a quarter of each rounded corner of a widened shape.
+_QUARTER_SEGMENTS = 16
 
 
 class Extent(StrEnum):
@@ -65,6 +67,25 @@ def resolve_extent(stated: Extent | str | None, region: Region | None, grid: Gri
         choice = Extent.rectangle
     geometry = region.geometry if choice is Extent.shape else box(*region.rectangle)
     return ResolvedExtent(geometry, choice, fill)
+
+
+def widen(geometry: BaseGeometry, grid: Grid, cells: int) -> BaseGeometry:
+    """Widen a geometry on a grid by a margin of cells, never less than the margin.
+
+    A rectangle grows by `cells` whole cells on each side. A shape grows by at least the diagonal of
+    `cells` by `cells` cells.
+    """
+    if cells == 0:
+        return geometry
+    cell_x = (grid.x[1] - grid.x[0]) / grid.nx
+    cell_y = (grid.y[1] - grid.y[0]) / grid.ny
+    min_x, min_y, max_x, max_y = geometry.bounds
+    if geometry.geom_type == "Polygon" and math.isclose(geometry.area, (max_x - min_x) * (max_y - min_y), rel_tol=1e-9):
+        across, up = cells * cell_x, cells * cell_y
+        return box(min_x - across, min_y - up, max_x + across, max_y + up)
+    # The sides of a rounded corner are chords inside its circle: draw it around the true circle.
+    distance = cells * math.hypot(cell_x, cell_y) / math.cos(math.pi / (4 * _QUARTER_SEGMENTS))
+    return geometry.buffer(distance, quad_segs=_QUARTER_SEGMENTS)
 
 
 def _stated(stated: Extent | str | None) -> Extent | None:

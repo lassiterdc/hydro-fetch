@@ -37,6 +37,23 @@ computes_no_value:
   reason: transfers source files without changing their values
 - path: src/hydro_fetch/product/name_check.py
   reason: runs the name holding test from two machines; it computes no stored value
+- path: src/hydro_fetch/query/span.py
+  reason: says which days and files a request needs; it computes no stored value
+- path: src/hydro_fetch/query/config.py
+  reason: checks the form and choices of a project file; it computes no stored value
+- path: src/hydro_fetch/query/entries.py
+  reason: checks and expands the product entries of a project; it computes no stored value
+- path: src/hydro_fetch/query/project.py
+  reason: reads the files of a project into one checked configuration; it computes no stored value
+- path: src/hydro_fetch/query/command.py
+  reason: resolves, saves and prints a request; it computes no stored value
+- path: src/hydro_fetch/query/request.py
+  reason: states what a project asks for, with its days and regions; a product records what it decides
+- path: src/hydro_fetch/query/results.py
+  reason: checks whether products fit the results a project wants; it computes no stored value
+- path: src/hydro_fetch/query/verdict.py
+  reason: says what a store can supply of a request from the records of its products; it computes no stored
+    value
 computed_imports:
   delivery_form.registered:
   - hydro_fetch.delivery.deliver
@@ -102,6 +119,10 @@ shared:
   label: '1'
   change: same
   reason: the check of the release statements joins the check libraries; computed values are unchanged
+- digest: a69e8a4add3073f77f49421d7858ccb4ed043a76dac1af28b9268e294b89c720
+  label: '1'
+  change: same
+  reason: the request, store verdict and wanted results are added; computed values are unchanged
 options:
   delivery_clock.zone:
   - digest: f97f34807f393e26b946900193ead95a8d7ebe2ee7d7ff2d45be545f13d5c43b
