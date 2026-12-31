@@ -105,7 +105,7 @@ def _verdict_report(store: Store, verdict: Verdict) -> str:
         f"  days not published: {_runs(verdict.not_published)}",
         f"  days accepted as lost: {_runs(verdict.accepted_as_lost)}",
         "  pieces of work: " + ("; ".join(_runs(piece) for piece in verdict.pieces) or "none"),
-        *(f"  differs in {row.field}: {row.advice}" for row in advised if row.matches is False),
+        *(f"  closest stored product differs in {row.field}: {row.advice}" for row in advised if row.matches is False),
     ]
     return "\n".join(lines)
 
@@ -119,14 +119,22 @@ def _check_stores(request: Request, stores: Sequence[Store], registry: Registry)
     kept = request.document["handling"]["retain_raw"]
     if not stores:
         print("stores: none")
+    unreadable: ProcessingError | None = None
     for store in stores:
         for label, need in needs.items():
-            if store.store_class == "raw-retrieval":
-                # Its records belong to `acquisition`, which this package cannot import.
-                verdict = judge_raw(request, label, None, kept, need=need, registry=registry)
-            else:
-                verdict = judge(request, label, store.root, need=need, registry=registry)
+            try:
+                if store.store_class == "raw-retrieval":
+                    # Its records belong to `acquisition`, which this package cannot import.
+                    verdict = judge_raw(request, label, None, kept, need=need, registry=registry)
+                else:
+                    verdict = judge(request, label, store.root, need=need, registry=registry)
+            except ProcessingError as error:
+                print(f"store {store.name}, product {label}: no verdict")
+                unreadable = error
+                continue
             print(_verdict_report(store, verdict))
+    if unreadable is not None:
+        raise unreadable
     roots = {store.name: store.root for store in stores}
     for name, product in check_sets(request, roots, registry=registry):
         print(f"set product absent: {product} of store {name}")
@@ -173,7 +181,7 @@ def main(argv: Sequence[str] | None = None) -> int:
             request = resolve_project(args.domain, args.project, listings, estate=args.estate, machine=args.machine)
         try:
             request.save(args.output)
-        except OSError as exc:
+        except (OSError, ValueError) as exc:
             problem = Problem("output", f"the request cannot be saved: {exc}", str(args.output))
             raise ConfigurationError([problem]) from exc
         print(report(request))

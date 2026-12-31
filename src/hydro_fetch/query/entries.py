@@ -15,6 +15,7 @@ import warnings
 from collections.abc import Callable, Mapping
 from typing import Any, NamedTuple
 
+from hydro_fetch.failures import ProcessingError
 from hydro_fetch.product.grid import Grid
 from hydro_fetch.product.identity import MethodStep
 from hydro_fetch.product.options import (
@@ -476,7 +477,10 @@ class Preserved:
     """
 
     def __init__(self, settings: Mapping[str, Mapping[str, Any]] | None, *, registry: Registry) -> None:
-        from hydro_fetch.equivalence import divergence_ledger, method_pairs
+        try:
+            from hydro_fetch.equivalence import divergence_ledger, method_pairs
+        except ModuleNotFoundError as exc:
+            raise ProcessingError("the preserved methods run only from a source checkout of hydro-fetch") from exc
 
         self.registry = registry
         self.settings = settings

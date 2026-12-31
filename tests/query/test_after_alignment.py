@@ -31,7 +31,7 @@ PAIRS = {
     "amounts-averaged": (("amount", "PT1H"), ("rate", "P1D"), "mean", ("rate", "mm/h", True)),
     "rate-stays-by-sum": (("rate", "P1D"), ("amount", "PT1H"), "sum", "kind"),
     "rate-stays-by-mean": (("rate", "P1D"), ("amount", "PT1H"), "mean", "kind"),
-    "two-kinds": (("rate", "PT3M"), ("amount", "PT2M"), "sum", "a rate and a amount"),
+    "two-kinds": (("rate", "PT3M"), ("amount", "PT2M"), "sum", "two kinds, rate and amount"),
 }
 
 

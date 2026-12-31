@@ -38,6 +38,7 @@ from hydro_fetch.product.options import (
     OptionRefused,
     Registry,
     check_products,
+    check_role_counts,
     follow_kind,
     load_registry,
     resolve,
@@ -320,7 +321,9 @@ def _after(facts: Facts, plan: _Plan, registry: Registry) -> Facts:
         return replace(facts, **on_leader)
     reduced = _reduced(facts, plan, registry)
     if len(found) > 1 and reduced.kind != facts.kind:
-        raise ValueError(f"over the periods of {leader.name!r} it would be a {facts.kind} and a {reduced.kind}")
+        raise ValueError(
+            f"over the periods of {leader.name!r} it would hold two kinds, {facts.kind} and {reduced.kind}"
+        )
     return replace(reduced, **on_leader)
 
 
@@ -503,6 +506,12 @@ def check_result(
         except OptionRefused as exc:
             names = ", ".join(facts.name for role in asked for facts in by_role[role])
             problems.append(Problem(names or f"{decision}={name}", str(exc), name))
+    else:
+        # A wrong number of products is reported beside the refused product, not only after it.
+        try:
+            check_role_counts(decision, name, {role: len(by_role[role]) for role in by_role}, registry=registry)
+        except OptionRefused as exc:
+            problems.append(Problem(f"{decision}={name}", str(exc), name))
     return answer(aligned_roles, listed)
 
 
