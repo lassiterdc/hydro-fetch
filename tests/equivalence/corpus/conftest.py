@@ -22,10 +22,21 @@ import pytest
 from hydro_fetch.equivalence import environment, reference_values, register
 from hydro_fetch.equivalence import failure_report as report
 from hydro_fetch.equivalence import red_on_arrival as red
+from hydro_fetch.product import record as product_record
 
 ROOT = Path(__file__).resolve().parents[3]
 CORPUS = Path(__file__).resolve().parent
 _STATE: dict[str, Any] = {}
+
+
+@pytest.fixture(autouse=True)
+def _version_of_the_source_tree(monkeypatch: pytest.MonkeyPatch) -> None:
+    """The comparison environments run the source without installing it, so no version is known.
+
+    A record refuses an unknown version, and the values compared do not depend on it.
+    """
+    if product_record.__version__ == "unknown":
+        monkeypatch.setattr(product_record, "__version__", "0+comparison")
 
 
 class CorpusErrorItem(pytest.Item):
