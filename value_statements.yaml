@@ -102,6 +102,11 @@ shared:
   label: '1'
   change: same
   reason: the check of the release statements joins the check libraries; computed values are unchanged
+- digest: 4510f9439428e725142e1736954b9bb8eda734905c7f8d23ad18474503a94d50
+  label: '1'
+  change: same
+  reason: writes the stated unit as an attribute of each numeric variable, joins the pieces of a series
+    and lists the stored products of given days; computed values are unchanged
 options:
   delivery_clock.zone:
   - digest: f97f34807f393e26b946900193ead95a8d7ebe2ee7d7ff2d45be545f13d5c43b

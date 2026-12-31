@@ -19,7 +19,7 @@ gate = {date = "2026-12-23", quote = "q5 agreed, at least as a functionality"}
 lines = [36, 45]
 digest = "lines-inclusive:1:3b6dc10a970dec6459b864c6c26a4dfc2453080d96b6a9663be6741edec5c71d"
 verdict = "scope-in"
-reason = "Sets units, names and descriptions on resampled rainfall."
+reason = "Sets the unit on resampled rainfall. Only the unit is asked of new code, on each variable: the old names, description and attributes copied from the source file are not kept (2026-12-31: 'agreed on all')."
 system = "product"
 gate = {date = "2026-12-23", quote = "q5 agreed, at least as a functionality"}
 

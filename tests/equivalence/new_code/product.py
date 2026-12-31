@@ -1,8 +1,9 @@
 """Table of new code for the product system.
 
 The compression setting and the container writers already exist in
-``hydro_fetch.product.container``, so those entries are marked ``retrofit=True``. The other three
-product rows wait for new code.
+``hydro_fetch.product.container``, so those entries are marked ``retrofit=True``. The other entries
+call code written after their tests: joining pieces of a series, listing the stored products of
+given days, and the unit on each variable of a product.
 """
 
 from __future__ import annotations
@@ -120,3 +121,93 @@ def _dacomb_write(inputs):
         "level": np.array([clevel], dtype=np.int64),
         "shuffle": np.array([shuffle], dtype=str),
     }
+
+
+DC_FILES = "_old_code_to_refactor/hpc/_dc_combining_daily_totals_in_annual_netcdfs.py:23-35"
+DC_LOAD = "_old_code_to_refactor/hpc/_dc_combining_daily_totals_in_annual_netcdfs.py:36-54"
+AT_GAGES = "_old_code_to_refactor/hpc/_i_extract_mrms_at_gages.py:69-145"
+
+
+@entry(DC_LOAD)
+def _dc_load(inputs):
+    from hydro_fetch.product import container
+    from hydro_fetch.product.series import join_in_time
+
+    joined = join_in_time([container.read_netcdf(path) for path in inputs["files"]])
+    attrs = np.array([f"{key}={value}" for key, value in sorted(joined.attrs.items())], dtype=str)
+    return {"rainrate": joined["rainrate"].load(), "dataset_attrs": attrs}
+
+
+@entry(AT_GAGES, lines=((120, 136),))
+def _at_gages_store(inputs):
+    import xarray as xr
+
+    from hydro_fetch.product import container
+    from hydro_fetch.product.series import join_in_time
+
+    rain = [xr.open_zarr(path)[["rainrate"]] for path in inputs["lst_f_mrms"]]
+    path = Path(inputs["fldr_out_zarr"]) / "joined.zarr"
+    container.write_zarr(join_in_time(rain, labels=("bias_corrected",)), path, fields={}, record="equivalence")
+    opened = container.read_zarr(path)
+    return {
+        "rain_times": np.datetime_as_string(opened["time"].values, unit="s"),
+        "rain_bias_corrected": opened["bias_corrected"].values,
+        "rainrate": opened["rainrate"].values,
+    }
+
+
+def _registry(home, options, products, mock):
+    """Let products of the made-up source be emitted while the block runs."""
+    return mock.patch.object(options, "REGISTRY_PATH", products.write_registry(home))
+
+
+@entry(DC_FILES)
+def _dc_files(inputs):
+    import tempfile
+    from datetime import date
+    from unittest import mock
+
+    from hydro_fetch.product import options
+    from hydro_fetch.product.relation import stored_files
+    from tests.delivery import products
+
+    in_date = inputs["argv"][1]
+    day = date.fromisoformat(in_date)
+    folder = Path(inputs["prefix"])
+    with tempfile.TemporaryDirectory() as home, _registry(home, options, products, mock):
+        # The old list is read from empty files; a product of each stands in their place.
+        for old in sorted(folder.glob("*.nc")):
+            stamp = f"{old.name[:4]}-{old.name[4:6]}-{old.name[6:8]}"
+            old.unlink()
+            if "qaqc" in old.name:
+                continue
+            products.source(old, times=[f"{stamp}T00:00:00"], rows={"rain": [1.0]}, features=None)
+        found = stored_files(folder, days=(day, day))
+    return {"in_date": np.array([in_date]), "file_list": np.array([f"<folder>/{path.name}" for path in found])}
+
+
+@entry("_old_code_to_refactor/local/a1_created_daily_and_monthly_local_mrms_netcdfs.py:36-45")
+def _a1_units(inputs):
+    import tempfile
+    from unittest import mock
+
+    from hydro_fetch.product import container, options
+    from tests.delivery import products
+
+    rain = inputs["new_ds"]["rainrate"]
+    with tempfile.TemporaryDirectory() as home, _registry(home, options, products, mock):
+        path = products.source(
+            Path(home) / "monthly.nc",
+            times=rain["time"].values,
+            rows={"rain": rain.values},
+            features=None,
+            units=inputs["units"],
+            quantity="rain",
+            quantity_kind="amount",
+            timestep="P1M",
+            time_stamp_position="interval_start",
+            datum=None,
+            extent={"valid_time": ["2015-01-01T00:00:00Z", "2015-02-01T00:00:00Z"]},
+        )
+        with container.read_netcdf(path) as stored:
+            return {"rain": stored["rain"].values, "units": np.array([stored["rain"].attrs["units"]])}

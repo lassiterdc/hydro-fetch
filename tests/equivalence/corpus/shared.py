@@ -554,6 +554,12 @@ def _at_gages_outside_values():
     }
 
 
+def _at_gages_days_values():
+    """One file for each day and one grid, as the store lines receive them after the repair."""
+    values = _at_gages_values()
+    return {**values, "c_latitude": values["latitude"], "days": [0, 1, 2]}
+
+
 def _at_gages_build(values, folder):
     import numpy as np
     import pandas as pd
@@ -570,11 +576,11 @@ def _at_gages_build(values, folder):
         ("2015_mrms_b.zarr", False, np.asarray(values["b_rain"], dtype="float64"), None),
         ("2015_mrms_c.zarr", False, np.asarray(values["c_rain"], dtype="float64"), None),
     ]
-    for name, flagged, rain, flag in specs:
+    for day, (name, flagged, rain, flag) in zip(values.get("days", [0, 0, 0]), specs, strict=True):
         lat = np.asarray(values["c_latitude"], dtype="float64") if name == "2015_mrms_c.zarr" else latitude
         coords: dict[str, Any] = {
             "bias_corrected": np.array([flagged], dtype=bool),
-            "time": times,
+            "time": times + pd.Timedelta(days=day),
             "latitude": lat,
             "longitude": longitude,
         }
@@ -656,7 +662,7 @@ at_gages_store = lift(
     supporting=(ZARR_ENCODING, CHECK_DUPLICATES),
     lines=((120, 136),),
     adapted=True,
-    cases={"default_store": Case(values=_at_gages_values, build=_at_gages_build)},
+    cases={"days_store": Case(values=_at_gages_days_values, build=_at_gages_build)},
 )(at_gages_prepare)
 
 
@@ -753,7 +759,7 @@ def _hand_at_gages_store(outputs):
     )
     flags = np.asarray(outputs["rain_bias_corrected"], dtype=bool)
     times = [str(item) for item in np.asarray(outputs["rain_times"])]
-    expected_times = ["2015-01-01T00:00:00", "2015-01-01T00:05:00"] * 3
+    expected_times = [f"2015-01-0{day}T00:0{minute}:00" for day in (1, 2, 3) for minute in (0, 5)]
     return bool(
         rain.shape == expected_rain.shape
         and np.allclose(rain, expected_rain, equal_nan=True)
@@ -798,7 +804,7 @@ test_at_gages_store = equivalence(
     _evidence(IEXT, 69, 145, "MRMS at-gage extraction and compression", "reduction"),
     declaration=at_gages_store,
     new=red.new_side(AT_GAGES, lines=((120, 136),)),
-    case="default_store",
+    case="days_store",
     hand_worked=_hand_at_gages_store,
 )(at_gages_pick_store)
 
@@ -1021,7 +1027,7 @@ EXPECTED = [
         (at_gages_reference, at_gages_pick_reference, ("default",)),
         (at_gages_cut, at_gages_pick_cut, ("default_cut", "outside_cut")),
         (at_gages_statistics, at_gages_pick_statistics, ("default_statistics",)),
-        (at_gages_store, at_gages_pick_store, ("default_store",)),
+        (at_gages_store, at_gages_pick_store, ("days_store",)),
         (options_fitness, options_pick_fitness, ("default",)),
         (options_gage_names, options_pick_gage_names, ("default_gage_names",)),
         (event_depth, depth_pick, ("hourly", "quarter_hourly")),

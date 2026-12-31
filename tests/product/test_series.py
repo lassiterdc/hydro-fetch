@@ -1,0 +1,73 @@
+"""Joining the pieces of one series."""
+
+from __future__ import annotations
+
+import numpy as np
+import pytest
+import xarray as xr
+
+from hydro_fetch.product.series import SeriesError, join_in_time
+
+
+def piece(day, *, latitude=(30.0, 31.0), label=None):
+    """One day of rain: two instants on a grid of two latitudes, with one reading missing."""
+    times = np.array([f"2024-01-0{day}T00:00", f"2024-01-0{day}T12:00"], dtype="datetime64[ns]")
+    data = xr.Dataset(
+        {"rain": (("time", "latitude"), np.array([[day, np.nan], [day + 0.5, day]]), {"units": "mm"})},
+        coords={"time": times, "latitude": list(latitude)},
+        attrs={"source": "made-up", "file": f"day{day}"},
+    )
+    return data if label is None else data.expand_dims(kind=[label])
+
+
+def test_three_days_in_order_give_one_series_with_values_and_gaps_unchanged():
+    pieces = [piece(day).assign_coords(hf_record=f"record {day}") for day in (1, 2, 3)]
+
+    joined = join_in_time(pieces)
+
+    np.testing.assert_array_equal(joined["time"].values, np.concatenate([p["time"].values for p in pieces]))
+    np.testing.assert_array_equal(joined["rain"].values, np.concatenate([p["rain"].values for p in pieces]))
+    assert joined["rain"].attrs == {"units": "mm"}
+    assert joined.attrs == {"source": "made-up"}
+    assert "hf_record" not in joined.variables
+
+
+@pytest.mark.parametrize("days", [(1, 1), (2, 1)], ids=["twice", "out-of-order"])
+def test_times_that_repeat_or_go_back_are_refused(days):
+    with pytest.raises(SeriesError, match="repeat or go back"):
+        join_in_time([piece(day) for day in days])
+
+
+def test_grids_that_differ_are_refused_by_the_name_of_the_coordinate():
+    with pytest.raises(SeriesError, match="'latitude'"):
+        join_in_time([piece(1), piece(2, latitude=(30.0, 31.5))])
+
+
+def test_labels_of_a_named_axis_are_united_with_gaps_where_a_piece_has_none():
+    first, second = piece(1, label="raw"), piece(2, label="corrected")
+
+    joined = join_in_time([first, second], labels=("kind",))
+
+    assert joined["kind"].values.tolist() == ["corrected", "raw"]
+    raw = joined["rain"].sel(kind="raw").values
+    corrected = joined["rain"].sel(kind="corrected").values
+    np.testing.assert_array_equal(raw[:2], first["rain"].values[0])
+    np.testing.assert_array_equal(corrected[2:], second["rain"].values[0])
+    assert np.isnan(raw[2:]).all() and np.isnan(corrected[:2]).all()
+
+
+def test_labels_that_differ_on_an_axis_not_named_are_refused():
+    with pytest.raises(SeriesError, match="'kind'"):
+        join_in_time([piece(1, label="raw"), piece(2, label="corrected")])
+
+
+def test_no_piece_is_refused():
+    with pytest.raises(SeriesError, match="no piece"):
+        join_in_time([])
+
+
+def test_pieces_in_different_units_are_refused():
+    other = piece(2)
+    other["rain"].attrs["units"] = "in"
+    with pytest.raises(SeriesError, match="units"):
+        join_in_time([piece(1), other])
