@@ -94,6 +94,18 @@ def test_one_job_builds_the_files_and_every_later_job_takes_them():
         assert "dist/*.whl dist/*.tar.gz dist/SHA256SUMS uv.lock" in commands(JOBS[name])
 
 
+def test_a_second_start_can_store_its_test_reports_but_not_other_package_files():
+    """A stored name is taken once, so a second start of a failed test job has to replace its report."""
+    uploads = {
+        step["with"]["name"]: step["with"].get("overwrite", False)
+        for job in workflow("checks.yml").values()
+        for step in job.get("steps", [])
+        if "upload-artifact" in step.get("uses", "")
+    }
+    assert uploads.pop("package-files") is False
+    assert uploads and all(uploads.values()), uploads
+
+
 def git(root: Path, *args: str) -> None:
     command = ["git", "-c", "user.name=t", "-c", "user.email=t@example.org", "-c", "commit.gpgsign=false", *args]
     subprocess.run(command, cwd=root, check=True, capture_output=True)
