@@ -13,7 +13,12 @@ from pathlib import Path
 import pytest
 
 ROOT = Path(__file__).resolve().parents[1]
-PASSING = "def test_one(): pass\n"
+PASSING = """
+import shutil
+
+def test_one():
+    assert shutil.which("uv").endswith("/work/bin/uv")
+"""
 FAILING = "def test_one(): assert False\n"
 LOCK = 'version = 1\n\n[options]\nexclude-newer-span = "P3D"\n'
 MACHINE = "outputs_root: {root}\nslurm:\n  account: made-up-account\n  partition: made-up-partition\n"
