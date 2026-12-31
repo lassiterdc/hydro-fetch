@@ -624,14 +624,12 @@ def test_missing_or_unreadable_accepted_state_exits_two(tmp_path, capsys):
     assert "value_statements.yaml" in output
 
 
-def test_publish_needs_the_value_version_job_and_the_workflow_runs_on_pushes_and_pull_requests():
+def test_publish_runs_the_checks_and_the_workflow_runs_on_pushes_and_pull_requests():
     publish = _load_yaml(ROOT / ".github/workflows/publish.yml")
     jobs = publish["jobs"]
-    assert "value-versions" in jobs
-    assert "value-versions" in jobs["publish-to-testpypi"]["needs"]
-    assert "value-versions" in jobs["publish-to-pypi"]["needs"]
-    runs = [str(step.get("run", "")) for step in jobs["value-versions"]["steps"]]
-    assert any("scripts/check_value_versions.py" in run for run in runs)
+    assert jobs["checks"]["uses"] == "./.github/workflows/checks.yml"
+    assert "checks" in jobs["testpypi"]["needs"]
+    assert "checks" in jobs["pypi"]["needs"]
     checks = _load_yaml(ROOT / ".github/workflows/checks.yml")
     triggers = checks.get("on", checks.get(True))
     assert "push" in triggers
