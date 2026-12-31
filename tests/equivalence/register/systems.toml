@@ -31,7 +31,7 @@ complete = false
 [[system]]
 name = "product"
 sentence = "Product identity, containers and records."
-complete = false
+complete = true
 
 [[system]]
 name = "orchestration"
@@ -46,12 +46,12 @@ complete = false
 [[system]]
 name = "estate"
 sentence = "Projects, locations and external data."
-complete = false
+complete = true
 
 [[system]]
 name = "equivalence"
 sentence = "Showing the new code computes what the old code did."
-complete = false
+complete = true
 
 [[system]]
 name = "approach-comparison"

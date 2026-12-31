@@ -1,0 +1,11 @@
+cff-version: 1.2.0
+message: This is a trial release. Do not cite it.
+title: Hydro Fetch
+type: software
+authors:
+  - family-names: Lassiter
+    given-names: Daniel
+version: 0.2.0rc1
+date-released: 2026-12-31
+license: AGPL-3.0-or-later
+repository-code: https://github.com/lassiterdc/hydro-fetch

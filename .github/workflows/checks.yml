@@ -23,7 +23,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        step: [style, docs, forms, history]
+        step: [style, docs, forms, history, statements]
     steps:
       - uses: actions/checkout@v6
         with:

@@ -61,6 +61,7 @@ test = [
 check = [
     "ruff",
     "pip-licenses",
+    "check-jsonschema",
 ]
 
 [tool.setuptools]
