@@ -8,8 +8,8 @@ repos:
       - id: ruff-format
         exclude: ^_old_code_to_refactor/
 
-  # The divergence ledger check, on every commit. The workflow of the same name is the gate; this
-  # hook only tells sooner.
+  # The divergence ledger check, on every commit. The job of the same name in `checks.yml` is the
+  # gate; this hook only tells sooner.
   - repo: local
     hooks:
       - id: divergence-ledger

@@ -15,7 +15,7 @@ from .ledger_package import git
 
 ROOT = Path(__file__).resolve().parents[2]
 METHODS = Path("src/smallpkg/methods.py")
-RULESET = Path(".github/rulesets/divergence-ledger.json")
+SETTINGS = Path(".github/settings.yaml")
 
 
 @pytest.fixture
@@ -36,12 +36,19 @@ def test_the_real_tree_is_consistent_whatever_it_holds():
     assert method_pairs.activation_gaps(ROOT) == []
 
 
-def test_a_ruleset_that_only_mentions_the_job_does_not_require_it(package):
-    ruleset = json.loads((package.root / RULESET).read_text(encoding="utf-8"))
-    ruleset["name"] = "divergence-ledger"
-    ruleset["rules"][0]["parameters"]["required_status_checks"][0]["context"] = "other"
-    (package.root / RULESET).write_text(json.dumps(ruleset), encoding="utf-8")
-    assert any("ruleset" in gap for gap in method_pairs.activation_gaps(package.root))
+def _change_main_ruleset(root, change):
+    settings = json.loads((root / SETTINGS).read_text(encoding="utf-8"))
+    change(settings["public_repository"]["rules"]["main"])
+    (root / SETTINGS).write_text(json.dumps(settings), encoding="utf-8")
+
+
+def test_a_ruleset_that_only_mentions_the_check_does_not_require_it(package):
+    def rename(ruleset):
+        ruleset["name"] = "checks-passed"
+        ruleset["rules"][0]["parameters"]["required_status_checks"][0]["context"] = "other"
+
+    _change_main_ruleset(package.root, rename)
+    assert any("on main" in gap for gap in method_pairs.activation_gaps(package.root))
 
 
 def test_a_preserved_method_defined_again_stops(package):
@@ -83,11 +90,9 @@ def test_a_stop_is_reported_when_the_history_holds_unparsable_source(package):
     ],
     ids=["disabled", "evaluate-only", "tag-ruleset", "main-excluded"],
 )
-def test_a_ruleset_that_does_not_block_a_merge_does_not_require_the_job(package, change):
-    ruleset = json.loads((package.root / RULESET).read_text(encoding="utf-8"))
-    change(ruleset)
-    (package.root / RULESET).write_text(json.dumps(ruleset), encoding="utf-8")
-    assert any("ruleset" in gap for gap in method_pairs.activation_gaps(package.root))
+def test_a_ruleset_that_does_not_block_a_merge_does_not_require_the_check(package, change):
+    _change_main_ruleset(package.root, change)
+    assert any("on main" in gap for gap in method_pairs.activation_gaps(package.root))
 
 
 def test_an_ignored_branch_is_not_a_push_trigger(package):

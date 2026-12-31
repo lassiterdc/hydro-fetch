@@ -46,11 +46,12 @@ ROOT = Path(__file__).resolve().parents[3]
 PAIRS_PATH = Path(__file__).with_name("method_pairs.json")
 PAIRS_RELATIVE = Path("src/hydro_fetch/equivalence/method_pairs.json")
 LEDGER_RELATIVE = Path("src/hydro_fetch/equivalence/divergence_ledger.toml")
-WORKFLOW = Path(".github/workflows/divergence-ledger.yml")
-RULESETS = Path(".github/rulesets")
+WORKFLOW = Path(".github/workflows/checks.yml")
+SETTINGS = Path(".github/settings.yaml")
 PRE_COMMIT = Path(".pre-commit-config.yaml")
 JOB_ID = "divergence-ledger"
 HOOK_ID = "divergence-ledger"
+REQUIRED_CHECK = "checks-passed"
 EXTRACTION_KEY = re.compile(r"^.+:\d+-\d+$")
 _MISSING = object()
 
@@ -276,42 +277,38 @@ def _push_branch_covered(
     branch: str,
     branches: Sequence[Any] | None,
     branches_ignore: Sequence[Any] | None,
-    has_branch_filter: bool,
     has_tag_filter: bool,
 ) -> bool:
-    if has_tag_filter and not has_branch_filter:
+    if has_tag_filter and branches is None and branches_ignore is None:
         return False
     if branches is not None and not _matched(branch, branches):
         return False
     return not (branches_ignore is not None and _matched(branch, branches_ignore))
 
 
-def _push_tag_covered(
-    tags: Sequence[Any] | None,
-    tags_ignore: Sequence[Any] | None,
-    has_branch_filter: bool,
-    has_tag_filter: bool,
-) -> bool:
-    if has_branch_filter and not has_tag_filter:
-        return False
-    if tags is not None and not _matched("v*", tags):
-        return False
-    return not (tags_ignore is not None and _matched("v*", tags_ignore))
-
-
 def _push_gaps(push: Mapping[str, Any]) -> list[str]:
-    gaps: list[str] = []
     branches = None if "branches" not in push else _as_list(push["branches"])
     branches_ignore = None if "branches-ignore" not in push else _as_list(push["branches-ignore"])
-    tags = None if "tags" not in push else _as_list(push["tags"])
-    tags_ignore = None if "tags-ignore" not in push else _as_list(push["tags-ignore"])
-    has_branch_filter = branches is not None or branches_ignore is not None
-    has_tag_filter = tags is not None or tags_ignore is not None
-    for branch in ("develop", "main"):
-        if not _push_branch_covered(branch, branches, branches_ignore, has_branch_filter, has_tag_filter):
-            gaps.append(f"workflow trigger push to {branch} is missing")
-    if not _push_tag_covered(tags, tags_ignore, has_branch_filter, has_tag_filter):
-        gaps.append("workflow trigger push of tags v* is missing")
+    has_tag_filter = "tags" in push or "tags-ignore" in push
+    return [
+        f"workflow trigger push to {branch} is missing"
+        for branch in ("develop", "main")
+        if not _push_branch_covered(branch, branches, branches_ignore, has_tag_filter)
+    ]
+
+
+def _required_check_job_gaps(jobs: Any) -> list[str]:
+    job = jobs.get(REQUIRED_CHECK) if isinstance(jobs, Mapping) else None
+    if not isinstance(job, Mapping):
+        return [f"workflow job {REQUIRED_CHECK} is missing"]
+    gaps: list[str] = []
+    if job.get("name") != REQUIRED_CHECK:
+        gaps.append(f"workflow job {REQUIRED_CHECK} name is {job.get('name')!r}, not {REQUIRED_CHECK!r}")
+    if JOB_ID not in _as_list(job.get("needs", [])):
+        gaps.append(f"workflow job {REQUIRED_CHECK} does not need {JOB_ID}")
+    # GitHub counts a skipped required check as passed, and a job whose need failed is skipped.
+    if job.get("if") != "always()":
+        gaps.append(f"workflow job {REQUIRED_CHECK} does not have if: always()")
     return gaps
 
 
@@ -347,6 +344,7 @@ def _workflow_gaps(root: Path) -> list[str]:
             if "if" in step or "continue-on-error" in step:
                 gaps.append(f"workflow step that starts ledger_check.py in job {JOB_ID} has if or continue-on-error")
                 break
+    gaps.extend(_required_check_job_gaps(jobs))
     triggers = _triggers(document)
     if isinstance(triggers, str):
         triggers = {triggers: None}
@@ -356,10 +354,12 @@ def _workflow_gaps(root: Path) -> list[str]:
         triggers = {}
     if "pull_request" not in triggers:
         gaps.append("workflow trigger pull_request is missing")
+    # A version tag is checked by the workflow that calls this one.
+    if "workflow_call" not in triggers:
+        gaps.append("workflow trigger workflow_call is missing")
     push = triggers.get("push", _MISSING)
     if push is _MISSING:
         gaps.extend(f"workflow trigger push to {branch} is missing" for branch in ("develop", "main"))
-        gaps.append("workflow trigger push of tags v* is missing")
     elif isinstance(push, Mapping):
         gaps.extend(_push_gaps(push))
     return gaps
@@ -369,32 +369,23 @@ def _branch_named(entry: str, branch: str) -> bool:
     return entry == branch or entry.endswith(f"/{branch}") or fnmatch.fnmatchcase(branch, entry)
 
 
-def _ruleset_requires_job(text: str) -> bool:
-    try:
-        document = yaml.safe_load(text)
-    except yaml.YAMLError:
+def _ruleset_requires_check(ruleset: Any, branch: str) -> bool:
+    """Whether `ruleset` blocks a merge into `branch` until the required check has passed."""
+    if not isinstance(ruleset, Mapping) or ruleset.get("enforcement") != "active":
         return False
-    if not isinstance(document, Mapping):
+    if ruleset.get("target") not in (None, "branch"):
         return False
-    if document.get("enforcement") != "active":
-        return False
-    target = document.get("target")
-    if target is not None and target != "branch":
-        return False
-    conditions = document.get("conditions")
+    conditions = ruleset.get("conditions")
     ref_name = conditions.get("ref_name") if isinstance(conditions, Mapping) else None
     include = ref_name.get("include") if isinstance(ref_name, Mapping) else None
-    exclude = ref_name.get("exclude") if isinstance(ref_name, Mapping) else None
-    if not isinstance(include, list):
+    if not isinstance(include, list) or not any(_branch_named(str(entry), branch) for entry in include):
         return False
-    included = [str(entry) for entry in include]
-    excluded = [str(entry) for entry in exclude] if isinstance(exclude, list) else []
-    for branch in ("develop", "main"):
-        if not any(_branch_named(entry, branch) for entry in included):
-            return False
-        if any(entry in ("~ALL", "~DEFAULT_BRANCH") or _branch_named(entry, branch) for entry in excluded):
-            return False
-    rules = document.get("rules")
+    exclude = ref_name.get("exclude")
+    if isinstance(exclude, list) and any(
+        str(entry) in ("~ALL", "~DEFAULT_BRANCH") or _branch_named(str(entry), branch) for entry in exclude
+    ):
+        return False
+    rules = ruleset.get("rules")
     if not isinstance(rules, list):
         return False
     for rule in rules:
@@ -402,26 +393,29 @@ def _ruleset_requires_job(text: str) -> bool:
             continue
         parameters = rule.get("parameters")
         checks = parameters.get("required_status_checks") if isinstance(parameters, Mapping) else None
-        if not isinstance(checks, list):
-            continue
-        if any(isinstance(check, Mapping) and check.get("context") == JOB_ID for check in checks):
+        if isinstance(checks, list) and any(
+            isinstance(check, Mapping) and check.get("context") == REQUIRED_CHECK for check in checks
+        ):
             return True
     return False
 
 
-def _ruleset_gaps(root: Path) -> list[str]:
-    folder = root / RULESETS
-    files = sorted(path for path in folder.rglob("*") if path.is_file()) if folder.is_dir() else []
-    for path in files:
-        try:
-            text = path.read_text(encoding="utf-8")
-        except (OSError, UnicodeDecodeError):
-            continue
-        if _ruleset_requires_job(text):
-            return []
+def _settings_gaps(root: Path) -> list[str]:
+    path = root / SETTINGS
+    if not path.is_file():
+        return [f"settings file {SETTINGS} is missing"]
+    try:
+        document = _load_yaml(path)
+    except (OSError, yaml.YAMLError) as exc:
+        return [f"settings file {SETTINGS} cannot be read: {exc}"]
+    repository = document.get("public_repository") if isinstance(document, Mapping) else None
+    rulesets = repository.get("rules") if isinstance(repository, Mapping) else None
+    found = list(rulesets.values()) if isinstance(rulesets, Mapping) else []
     return [
-        f"ruleset under {RULESETS}/ requiring {JOB_ID} on develop and main is missing"
-        " (once committed, also apply it to the GitHub repository; the file alone blocks no merge)"
+        f"required check {REQUIRED_CHECK} on {branch} is missing from {SETTINGS}"
+        " (once committed, also apply it with scripts/check_settings.py; the file alone blocks no merge)"
+        for branch in ("develop", "main")
+        if not any(_ruleset_requires_check(ruleset, branch) for ruleset in found)
     ]
 
 
@@ -474,7 +468,7 @@ def activation_gaps(root: str | Path | None = None) -> list[str]:
     has_row = any(line.strip() == "[[row]]" for line in ledger_text.splitlines())
     if not pairs and not committed and not has_row:
         return []
-    return [*_workflow_gaps(base), *_ruleset_gaps(base), *_hook_gaps(base)]
+    return [*_workflow_gaps(base), *_settings_gaps(base), *_hook_gaps(base)]
 
 
 def main(argv: list[str] | None = None) -> int:

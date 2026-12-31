@@ -208,14 +208,14 @@ shared: {shared}
 units: {{rate: mm/h, amount: mm, level: m}}
 """
 
-WORKFLOW = """name: divergence ledger
+WORKFLOW = """name: checks
 
 on:
   pull_request:
   push:
     branches: [develop, main]
-    tags: ["v*"]
-  workflow_dispatch:
+    tags-ignore: ["v*"]
+  workflow_call:
 
 jobs:
   divergence-ledger:
@@ -230,23 +230,35 @@ jobs:
           python-version: "3.13"
       - name: Check the divergence ledger
         run: python3 src/hydro_fetch/equivalence/ledger_check.py
+
+  checks-passed:
+    name: checks-passed
+    needs: [divergence-ledger]
+    if: always()
+    runs-on: ubuntu-latest
+    steps:
+      - run: test "${{ contains(needs.*.result, 'failure') }}" = false
 """
 
-RULESET = {
-    "name": "divergence ledger",
-    "target": "branch",
-    "enforcement": "active",
-    "conditions": {"ref_name": {"include": ["refs/heads/develop", "refs/heads/main"], "exclude": []}},
-    "rules": [
-        {
-            "type": "required_status_checks",
-            "parameters": {
-                "strict_required_status_checks_policy": True,
-                "required_status_checks": [{"context": "divergence-ledger"}],
-            },
-        }
-    ],
-}
+
+def _branch_rule(branch: str) -> dict[str, object]:
+    return {
+        "target": "branch",
+        "enforcement": "active",
+        "conditions": {"ref_name": {"include": [f"refs/heads/{branch}"], "exclude": []}},
+        "rules": [
+            {
+                "type": "required_status_checks",
+                "parameters": {
+                    "strict_required_status_checks_policy": True,
+                    "required_status_checks": [{"context": "checks-passed"}],
+                },
+            }
+        ],
+    }
+
+
+SETTINGS = {"public_repository": {"rules": {name: _branch_rule(name) for name in ("main", "develop")}}}
 
 PRE_COMMIT = """repos:
   - repo: local
@@ -415,11 +427,8 @@ def build(root: Path, *, pairs: bool = True, rows: bool = True) -> Package:
     generated = method_pairs.pairs_text(method_pairs.scan_pairs(root)) if pairs else "[]\n"
     (root / PAIRS_RELATIVE).write_text(generated, encoding="utf-8")
     (root / ".github/workflows").mkdir(parents=True, exist_ok=True)
-    (root / ".github/workflows/divergence-ledger.yml").write_text(WORKFLOW, encoding="utf-8")
-    (root / ".github/rulesets").mkdir(parents=True, exist_ok=True)
-    (root / ".github/rulesets/divergence-ledger.json").write_text(
-        json.dumps(RULESET, indent=2) + "\n", encoding="utf-8"
-    )
+    (root / ".github/workflows/checks.yml").write_text(WORKFLOW, encoding="utf-8")
+    (root / ".github/settings.yaml").write_text(json.dumps(SETTINGS, indent=2) + "\n", encoding="utf-8")
     (root / ".pre-commit-config.yaml").write_text(PRE_COMMIT, encoding="utf-8")
     git(root, "init", "-q")
     git(root, "add", "-A")
