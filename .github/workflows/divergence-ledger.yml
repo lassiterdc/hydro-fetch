@@ -1,6 +1,9 @@
 name: divergence ledger
 
 on:
+  # Every branch: a commit whose check passed on another branch can then be pushed to develop or main.
+  push:
+  pull_request:
   workflow_dispatch:
 
 jobs:

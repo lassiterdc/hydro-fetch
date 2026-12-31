@@ -23,6 +23,7 @@ OWNERS = (
     "delivery_missing_inside.dry",
     "delivery_missing_inside.interpolate",
     "delivery_names.shorten",
+    "delivery_stamps.interval_start",
     "delivery_units.linear",
 )
 

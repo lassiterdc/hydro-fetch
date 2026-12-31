@@ -2,8 +2,8 @@
 
 A directory holds one file per variable and feature, named ``{variable}@{feature}.dat`` with both
 parts percent-encoded. Each row is a tab-separated ``MM/DD/YYYY`` date, ``HH:MM:SS`` time and
-value. The header states every record field, the variable, the feature, the lowest value and the
-outfall rule so the file alone carries the facts a SWMM model needs.
+value. The header states every record field, the variable, the feature and what the user enters in
+the model: the rain gage settings for rainfall, the lowest value and the outfall rule for a level.
 """
 
 from __future__ import annotations
@@ -18,16 +18,16 @@ import numpy as np
 import pandas as pd
 import xarray as xr
 
-from hydro_fetch.delivery import header
+from hydro_fetch.delivery import header, rain_gage
 from hydro_fetch.delivery.changes import DeliveryError
 from hydro_fetch.delivery.form import Form
+from hydro_fetch.markers import replaces
 
 __all__ = ["EXTENSION", "FORMAT", "FORMS", "check", "read", "write"]
 
 FORMAT = "swmm_time_series"
 EXTENSION = ".dat"
 NAME_MAX = 255
-USE_VALUES = ("water_level",)
 UNITS = ("m", "ft")
 OUTFALL_FACT = (
     "outfall type TIMESERIES; its invert elevation must not lie above the lowest value, "
@@ -88,6 +88,18 @@ def _file_name(name: str, feature: str, target: Path) -> str:
     return file_name
 
 
+@replaces(
+    "_old_code_to_refactor/from_multidriver_swg/_b_gen_wshed-precip-tseries-from-mrms.py:308-335",
+    pair_id="swmm-dry-rows",
+)
+@replaces(
+    "_old_code_to_refactor/from_multidriver_swg/_b_gen_wshed-precip-tseries-from-mrms.py:336-346",
+    pair_id="swmm-rain-files",
+)
+@replaces(
+    "_old_code_to_refactor/from_multidriver_swg/_a_dwnld_and_process_water-level-data.py:207-273",
+    pair_id="swmm-level-file",
+)
 def write(data: xr.Dataset, path: str | Path, *, fields: Mapping[str, Any], record: str) -> None:
     """Write `data` as a new directory of ``variable@feature.dat`` files.
 
@@ -140,8 +152,12 @@ def write(data: xr.Dataset, path: str | Path, *, fields: Mapping[str, Any], reco
         facts: dict[str, Any] = {"variable": name, "feature": feature}
         for field_name, value in decoded.items():
             facts[field_name] = _per_variable(value, name, variables)
-        facts["lowest value"] = float(column.min())
-        facts["SWMM outfall"] = OUTFALL_FACT
+        kind = facts.get("quantity_kind")
+        if kind in rain_gage.RAINFALL_TYPES:
+            facts["SWMM rain gage"] = rain_gage.settings_of_gage(kind, facts["units"], facts["timestep"])
+        else:
+            facts["lowest value"] = float(column.min())
+            facts["SWMM outfall"] = OUTFALL_FACT
         rows = (f"{date}\t{time}\t{float(number)!r}" for date, time, number in zip(dates, clock, column, strict=True))
         text = "\n".join([*header.lines(facts), *rows]) + "\n"
         (target / file_name).write_text(text, encoding="utf-8")
@@ -230,14 +246,11 @@ def read(path: str | Path) -> xr.Dataset:
 
 
 def check(data: xr.Dataset, fields: Mapping[str, Any], settings: Mapping[str, Any]) -> None:
-    """Refuse a request the SWMM water level form does not suit.
+    """Refuse a request for a water level that does not suit the product or SWMM.
 
     `data` is the product with the dimensions time and feature, `fields` its record fields as
     canonical JSON text or decoded values, and `settings` the request mapping.
     """
-    use = settings.get("use")
-    if use not in USE_VALUES:
-        raise DeliveryError(f"use {use!r}: the SWMM form accepts only {', '.join(USE_VALUES)}")
     units = settings.get("units")
     if units not in UNITS:
         raise DeliveryError(f"units {units!r}: a SWMM water level must be in {', '.join(UNITS)}")
@@ -245,11 +258,15 @@ def check(data: xr.Dataset, fields: Mapping[str, Any], settings: Mapping[str, An
     if not isinstance(requested, str) or not requested:
         raise DeliveryError(f"vertical_datum {requested!r}: a SWMM water level needs the datum of the model")
     decoded = {str(name): _decoded(value) for name, value in fields.items()}
+    kinds = decoded.get("quantity_kind")
     datum = decoded.get("datum")
     if datum == "not applicable":
         datum = None
     for variable in data.data_vars:
         name = str(variable)
+        kind = kinds.get(name) if isinstance(kinds, Mapping) else kinds
+        if kind in rain_gage.RAINFALL_TYPES:
+            raise DeliveryError(f"{name}: its kind is {kind!r}; a water level is a level")
         recorded: Any = datum.get(name) if isinstance(datum, Mapping) else datum
         if recorded is None:
             raise DeliveryError(f"{name}: its recorded datum is absent; the model datum is {requested!r}")
@@ -259,10 +276,24 @@ def check(data: xr.Dataset, fields: Mapping[str, Any], settings: Mapping[str, An
 
 FORMS = {
     FORMAT: Form(
-        fills_gaps=True,
-        fixed_offset=True,
-        name_length=None,
-        settings=("use", "vertical_datum"),
-        check=check,
+        uses={
+            "water_level": Form(
+                fills_gaps=True,
+                fixed_offset=True,
+                settings=("use", "vertical_datum"),
+                refuses={"dry": "dry does not suit a water level, because zero is a real elevation"},
+                check=check,
+            ),
+            "rainfall": Form(
+                fills_gaps=True,
+                fixed_offset=True,
+                settings=("use",),
+                holds_intervals=True,
+                refuses={
+                    "hold": "hold does not suit rainfall, because the last interval says nothing about later ones"
+                },
+                check=rain_gage.check,
+            ),
+        }
     )
 }

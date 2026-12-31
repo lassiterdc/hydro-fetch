@@ -40,14 +40,20 @@ def _iso(stamp: Any) -> str:
     return pd.Timestamp(stamp).isoformat() + "Z"
 
 
-def write_registry(directory: str | Path) -> Path:
-    """Write the package's option registry with one supported source dataset, and return its path."""
+def write_registry(directory: str | Path, units: Mapping[str, str] | None = None) -> Path:
+    """Write the package's option registry with one supported source dataset, and return its path.
+
+    `units` replaces the unit a product holds for a kind of quantity.
+    """
     document = yaml.safe_load(OPTIONS.read_text(encoding="utf-8"))
+    document["units"].update(units or {})
     document["datasets"][DATASET] = {
         "state": "supported",
         "quantities": {
             "water_level": {"kind": "level", "time": "instant"},
             "rain": {"kind": "amount", "time": "period", "closing_file": "same_day"},
+            "rain_rate": {"kind": "rate", "time": "period", "closing_file": "same_day"},
+            "rain_moment": {"kind": "rate", "time": "instant"},
         },
         "classes": ["time_series"],
         "axes": ["valid_time"],
@@ -78,6 +84,8 @@ def source(
     datum: str | Mapping[str, str] | None = "NAVD88",
     timestep: str = "PT1H",
     time_stamp_position: str | Mapping[str, str] = "instantaneous",
+    quantity: str = "water_level",
+    quantity_kind: str | Mapping[str, str] = "level",
     timezone: str = "UTC",
     crs: str = "EPSG:4326",
     feature_id: Any = None,
@@ -92,7 +100,7 @@ def source(
     stamps = pd.DatetimeIndex(pd.date_range("2024-01-01 00:00", periods=3, freq="h") if times is None else times)
     defaults = {"water": [[1.0], [2.0], [3.0]] if features is not None else [1.0, 2.0, 3.0]}
     variables: dict[str, Any] = {}
-    for name, values in {**defaults, **(rows or {})}.items():
+    for name, values in (rows or defaults).items():
         dims = ("time",) if features is None else ("time", "feature")
         shape = (len(stamps),) if features is None else (len(stamps), len(features))
         variables[name] = (dims, np.asarray(values, dtype="float64").reshape(shape))
@@ -105,7 +113,7 @@ def source(
     ids = feature_id if feature_id is not None else ("A" if features is None else list(features))
     physical: dict[str, Any] = {
         "units": units,
-        "quantity_kind": "level",
+        "quantity_kind": quantity_kind,
         "timestep": timestep,
         "timezone": timezone,
         "crs": crs,
@@ -131,7 +139,7 @@ def source(
         SourceEntry(DATASET, "1", "observed"),
         [RETRIEVAL],
         lost_days=lost_days or {},
-        quantities=dict.fromkeys(variables, "water_level"),
+        quantities=dict.fromkeys(variables, quantity),
     )
     return emit(artifact, origin=origin, run_context=RUN)
 

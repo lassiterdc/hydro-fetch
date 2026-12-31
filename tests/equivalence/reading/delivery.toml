@@ -1,0 +1,20 @@
+# What the comparison of the delivered files added to the stored values. The recapture command
+# reads these names.
+
+[[row]]
+item = "_old_code_to_refactor/from_multidriver_swg/_a_dwnld_and_process_water-level-data.py:207-273"
+result = "Lines 249 and 250 write the two CSV tables, and no output of the exports read them. Each case gains the times and the levels of both tables and the tide of the first. Every other output keeps its name and stored value on both sides."
+added = [
+  "default_export/csv_time",
+  "default_export/csv_waterlevel",
+  "default_export/csv_tide",
+  "default_export/csv_hourly_time",
+  "default_export/csv_hourly_waterlevel",
+  "duplicates_export/csv_time",
+  "duplicates_export/csv_waterlevel",
+  "duplicates_export/csv_tide",
+  "duplicates_export/csv_hourly_time",
+  "duplicates_export/csv_hourly_waterlevel",
+]
+removed = []
+moved = []

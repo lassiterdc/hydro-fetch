@@ -21,6 +21,7 @@ import xarray as xr
 
 from hydro_fetch.delivery.changes import FEATURE, TIME, DeliveryError, marks
 from hydro_fetch.delivery.form import Form
+from hydro_fetch.markers import replaces
 from hydro_fetch.product.identity import SOURCE_LIST, STEP_LIST
 from hydro_fetch.product.record import ROOT_ID, SIDECAR_SUFFIX
 
@@ -146,6 +147,10 @@ def _install(path: str | Path, text: str) -> None:
     target.write_text(text, encoding="utf-8")
 
 
+@replaces(
+    "_old_code_to_refactor/from_multidriver_swg/_a_dwnld_and_process_water-level-data.py:207-273",
+    pair_id="csv-level-table",
+)
 def write_csv(data: xr.Dataset, path: str | Path, *, fields: Mapping[str, Any], record: str) -> None:
     """Write the table as CSV: one header row, no comment lines, a missing value as an empty cell."""
     target = Path(path)
@@ -162,6 +167,10 @@ def _scalar(value: Any) -> Any:
     raise TypeError(f"cannot write {value!r} as JSON")
 
 
+@replaces(
+    "_old_code_to_refactor/from_multidriver_swg/_a_dwnld_and_process_water-level-data.py:207-273",
+    pair_id="json-station",
+)
 def write_json(data: xr.Dataset, path: str | Path, *, fields: Mapping[str, Any], record: str) -> None:
     """Write the table as JSON: a list with one object per row, a missing value as null."""
     target = Path(path)
