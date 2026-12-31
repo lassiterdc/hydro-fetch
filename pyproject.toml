@@ -54,6 +54,7 @@ docs = [
 test = [
     "pytest",
     "pytest-xdist",
+    "pytest-timeout",
     "jsonschema",
     "rocrate",
     "pyld",

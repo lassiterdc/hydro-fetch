@@ -22,12 +22,16 @@ run_job() {
     local clean=(env -i PATH="$PWD/.venv/bin:$run/work/bin:/usr/local/bin:/usr/bin:/bin" HOME="$run/work/home"
         TMPDIR="$tmp" LANG=C.UTF-8 OMP_NUM_THREADS=1)
     # One test process for each core of the job. A commit whose lock file has no pytest-xdist runs in one.
-    local cores=${SLURM_CPUS_PER_TASK:-1} parallel=()
+    local cores=${SLURM_CPUS_PER_TASK:-1} parallel=() limit=()
     if ((cores > 1)) && "${clean[@]}" python -c 'import xdist' 2>/dev/null; then
         # loadgroup keeps the tests of one xdist_group mark in one process.
         parallel=(-n "$cores" --dist loadgroup)
     fi
-    "${clean[@]}" python -m pytest "${parallel[@]}" --junitxml="$run/record.xml" ${purpose:+"--purpose=$purpose"} ||
+    # A test that hangs is named and fails, long before the job reaches its time limit.
+    if "${clean[@]}" python -c 'import pytest_timeout' 2>/dev/null; then
+        limit=(--timeout=900)
+    fi
+    "${clean[@]}" python -m pytest "${parallel[@]}" "${limit[@]}" --junitxml="$run/record.xml" ${purpose:+"--purpose=$purpose"} ||
         status=$?
     cd "$run" && rm -rf work "$tmp" || exit 1
     exit "$status"

@@ -26,7 +26,8 @@ MACHINE = "outputs_root: {root}\nslurm:\n  account: made-up-account\n  partition
 
 # `uv run ... python ARGS` starts the Python of this test. `uv sync` writes an environment
 # whose Python is that one too, with the package of the project on its path. A lock
-# file without pytest-xdist gives an environment in which it cannot be imported.
+# file without pytest-xdist gives an environment in which neither it nor pytest-timeout
+# can be imported.
 UV = """
 import os, shlex, sys
 from pathlib import Path
@@ -46,8 +47,9 @@ source = shlex.quote(str(project / "src"))
 settings = f"PYTHONPATH={{source}}"
 if 'name = "pytest-xdist"' not in (project / "uv.lock").read_text():
     hidden = project / ".venv" / "hidden"
-    (hidden / "xdist").mkdir(parents=True)
-    (hidden / "xdist" / "__init__.py").write_text("raise ImportError('not in the lock file')")
+    for plugin in ("xdist", "pytest_timeout"):
+        (hidden / plugin).mkdir(parents=True)
+        (hidden / plugin / "__init__.py").write_text("raise ImportError('not in the lock file')")
     settings = f"PYTEST_DISABLE_PLUGIN_AUTOLOAD=1 PYTHONPATH={{shlex.quote(str(hidden))}}:{{source}}"
 python.write_text(f'#!/bin/sh\\n{{settings}} exec {{shlex.quote(sys.executable)}} "$@"\\n')
 python.chmod(0o755)
@@ -356,3 +358,4 @@ def test_the_job_uses_its_cores_only_with_xdist_in_the_lock_file(cluster: Cluste
     record = job.record()
     assert record["verdict"] == "pass"
     assert record["arguments"].startswith("-n 2 " if processes else "--junitxml")
+    assert ("--timeout=900" in record["arguments"]) == bool(processes)

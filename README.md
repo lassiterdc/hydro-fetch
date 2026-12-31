@@ -42,7 +42,7 @@ scripts/submit_tests [--purpose TEXT] [COMMIT]
 
 This submits the whole suite of one commit as a Slurm job, the last commit of the checkout unless one is named. Set `HYDRO_FETCH_PROJECTS` to your copy of the private projects repository and `HYDRO_FETCH_MACHINE` to the name of a machine file in it that has a `slurm` entry. Work has to be committed first: with a changed or untracked file nothing is submitted.
 
-The job reserves 8 cores and 16 GB and runs the tests in 8 processes with `pytest-xdist`. A commit whose lock file has no `pytest-xdist` is tested in one process. A test whose process crashes counts as failed.
+The job reserves 8 cores and 16 GB and runs the tests in 8 processes with `pytest-xdist`. A commit whose lock file has no `pytest-xdist` is tested in one process. A test whose process crashes, or that runs longer than 15 minutes, counts as failed.
 
 The command prints the job and its run folder, below the `outputs_root` of the machine file. After the job the folder holds the record, `record.xml`, and the output, `output.txt`. The command ends with 0 as soon as the job is queued, so read the verdict in the record. A job that is cancelled or killed leaves its folder; remove it by hand.
 
