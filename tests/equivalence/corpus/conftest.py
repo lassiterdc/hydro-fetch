@@ -1,13 +1,13 @@
 """Hooks over the corpus tests: the environment check, waiting marks, and the run report.
 
 Before any corpus test runs, the interpreter's packages, Python, machine type and process settings
-are compared with the lock and ``settings.toml`` of the environment it names (DR-1). On a
+are compared with the lock and ``settings.toml`` of the environment it names. On a
 difference the selected corpus tests are replaced by one item that fails with VOID and names the
 differences. Every table under ``tests/equivalence/new_code`` is read, not only the tables of
 systems with a selected test, so a broken table or an entry in the wrong system's table fails the
 run. A test whose legacy item has no entry in ``tests/equivalence/new_code/{system}.py``
 gets a strict expected-failure mark that accepts only ``NotRegisteredError``, so one entry leaves
-the other items waiting (DR-10). Every test applies the calculation settings and restores the
+the other items waiting. Every test applies the calculation settings and restores the
 earlier ones; a setting that does not read back gives VOID. The outcomes are counted per system in
 ``.equivalence/report.json``.
 """

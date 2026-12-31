@@ -1,4 +1,4 @@
-"""Reviewer's tests of the three chains (DR-14).
+"""Reviewer's tests of the three chains.
 
 The new half of a chain waits like any other test, and it is not the table entry of one of the
 chain's legacy items: that entry serves the item's own test, which builds other inputs and names
@@ -92,7 +92,7 @@ def test_the_daily_files_grid_is_an_output_of_the_totals_chain(tmp_path):
 
 
 def test_a_chain_table_file_is_accepted():
-    """DR-14: new code for the chains comes from new_code/chains.py, so that file must not be refused."""
+    """New code for the chains comes from new_code/chains.py, so that file must not be refused."""
     known = register.systems(ROOT)
 
     def check(folder):
@@ -106,7 +106,7 @@ def test_a_chain_table_file_is_accepted():
 
 
 def test_a_release_of_one_system_does_not_count_a_chain_that_names_unreleased_systems(monkeypatch):
-    """DR-14: a chain counts for a release only when every system it names is released."""
+    """A chain counts for a release only when every system it names is released."""
     released = "normalization"  # the system of the daily combination chain's cited item
     records = [dataclasses.replace(r, complete=r.name == released) for r in register.system_records(ROOT)]
     monkeypatch.setattr(register, "system_records", lambda root: records)

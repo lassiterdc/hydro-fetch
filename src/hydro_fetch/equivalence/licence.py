@@ -257,7 +257,7 @@ def _item(item: str | Item) -> Item:
 
 
 def new_code_registered(root: Path, item: str | Item) -> bool:
-    """True when a table under ``tests/equivalence/new_code/`` names the item (DR-10)."""
+    """True when a table under ``tests/equivalence/new_code/`` names the item."""
     folder = root / NEW_CODE
     if not folder.is_dir():
         return False

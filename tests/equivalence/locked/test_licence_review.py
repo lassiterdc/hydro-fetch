@@ -1,4 +1,4 @@
-"""Reviewer tests of DR-5 and DR-7: the paths the injected ``moved`` runner and ``renew()`` bypass."""
+"""Reviewer tests of renewal and the licence check: the paths the injected ``moved`` runner and ``renew()`` bypass."""
 
 from __future__ import annotations
 

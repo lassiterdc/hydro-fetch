@@ -1,4 +1,4 @@
-"""Table of new code for the query system (DR-15).
+"""Table of new code for the query system.
 
 Each entry takes the built inputs of one case and returns the two outputs of its item: ``bounds``,
 the four numbers of the new rectangle from ``query.region`` rounded to 1e-9 degree; and ``clipped``,

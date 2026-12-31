@@ -1,4 +1,4 @@
-"""Reviewer's tests of the reading of the other seven systems (DR-17).
+"""Reviewer's tests of the reading of the other seven systems.
 
 A test asks for what the row's reason keeps. The mutation tests copy the stored texts, put one
 error into a kept behaviour, and run every case of the row: some output must differ.

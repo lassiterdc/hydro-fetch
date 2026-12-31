@@ -1,12 +1,12 @@
 """Whole-corpus checks over the declared tests and stored records (chunk C7).
 
-- DR-11: the citation join closes the corpus in both directions; the capability census has no
+- The citation join closes the corpus in both directions; the capability census has no
   gap in either direction; and one test changes a value, a gap and a label of every declared
   comparison's legacy result and requires a refusal. The changes are made directly on the arrays,
   never by the comparator.
-- DR-4: every stored reference value of every corpus module is checked against its declaration,
+- Every stored reference value of every corpus module is checked against its declaration,
   picker, case and environment, and no stored record lies outside the declared tests.
-- DR-15: the reach report over every declared case is clean for every system.
+- The reach report over every declared case is clean for every system.
 
 These tests are not decorated by ``equivalence``: they check the corpus as a whole, not one
 legacy item, so the run report leaves them out of every system's counts.
@@ -123,7 +123,7 @@ def _stored_records() -> set[tuple[str, str, str]]:
 
 
 # ---------------------------------------------------------------------------
-# DR-11: citations, census and refusal of changed values
+# Citations, census and refusal of changed values
 
 
 def test_the_whole_corpus_citation_join_is_clean():
@@ -382,7 +382,7 @@ def test_every_declared_comparison_refuses_a_changed_value():
 
 
 # ---------------------------------------------------------------------------
-# DR-4: stored values
+# Stored values
 
 
 def test_every_stored_reference_value_is_valid():
@@ -395,7 +395,7 @@ def test_every_stored_reference_value_is_valid():
 
 
 # ---------------------------------------------------------------------------
-# DR-15: the reach report over the whole corpus
+# The reach report over the whole corpus
 
 
 def test_the_whole_corpus_reach_report_is_clean():

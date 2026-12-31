@@ -1,4 +1,4 @@
-"""Reviewer's cases for the citation join: random draws that ``values()`` reaches indirectly (DR-11)."""
+"""Reviewer's cases for the citation join: random draws that ``values()`` reaches indirectly."""
 
 from __future__ import annotations
 
