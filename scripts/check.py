@@ -25,7 +25,8 @@ REPORTS = "build/reports"
 OLD_CODE = "_old_code_to_refactor"
 # A command in a workflow that installs or adds libraries by name; they belong in `uv.lock`.
 NAMES_A_LIBRARY = re.compile(
-    r"\b(pip3?|pipx|conda|mamba|apt|apt-get)\s+install\b|\buv\s+(pip|add|tool)\b|\buvx\b|--with(-requirements)?[ =]"
+    r"\b(pip3?|pipx|conda|mamba|apt|apt-get)(\s+-\S+)*\s+install\b"  # options may stand before `install`
+    r"|\buv(\s+-\S+)*\s+(pip|add|tool)\b|\buvx\b|--with(-requirements)?[ =]"
 )
 
 
@@ -94,9 +95,11 @@ def corpus(args: argparse.Namespace) -> None:
         uv(*locked, "--", "-m", "pytest", "tests/equivalence/corpus", "-q", f"--junitxml={report}")
     finally:
         uv(*locked, "--", "scripts/list_test_outcomes.py", "--facts", *github, report)
-    time_zones = ("--", "-m", "pytest", "-q", "tests/equivalence/locked/test_time_zones.py")
-    uv(*locked, *time_zones)
-    uv(*locked, "--old", *time_zones)
+    pytest = ("--", "-m", "pytest", "-q")
+    # The old environment first: a test of the folder is skipped until that one is built.
+    old_report = f"--junitxml={REPORTS}/time-zones-old.xml"
+    uv(*locked, "--old", *pytest, "tests/equivalence/locked/test_time_zones.py", old_report)
+    uv(*locked, *pytest, "tests/equivalence/locked", f"--junitxml={REPORTS}/locked.xml")
     if current_branch() == "main":
         uv(*locked, "--", "-m", "hydro_fetch.equivalence.release_check")
 
@@ -115,6 +118,12 @@ def package(args: argparse.Namespace) -> None:
     run(sys.executable, "scripts/check_package.py", *output)
 
 
+def release_tags(*args: str, check: bool = True) -> list[str]:
+    """The release tags, the last version first; a trial is not a release."""
+    tags = git("tag", "--list", "v*", "--sort=-version:refname", *args, check=check).split()
+    return [tag for tag in tags if re.fullmatch(r"v\d+\.\d+\.\d+", tag)]
+
+
 def accepted_base() -> str | None:
     """The commit whose forms and value statements count as accepted, if there is one."""
     event_file = os.environ.get("GITHUB_EVENT_PATH")
@@ -124,8 +133,8 @@ def accepted_base() -> str | None:
     ref = os.environ.get("GITHUB_REF", "")
     if ref.startswith("refs/tags/"):
         tag = ref.removeprefix("refs/tags/")
-        earlier = git("describe", "--tags", "--abbrev=0", "--match", "v*", "--exclude", tag, f"{tag}^", check=False)
-        return earlier or None
+        earlier = release_tags("--merged", f"{tag}^", check=False)  # fails for a first commit
+        return earlier[0] if earlier else None
     if ref in ("refs/heads/develop", "refs/heads/main"):
         before = event.get("before", "")
         return before if before.strip("0") else None  # all zeros: the branch is new
@@ -145,8 +154,7 @@ def history(args: argparse.Namespace) -> None:
     if (os.environ.get("GITHUB_BASE_REF") or current_branch()) != "develop":
         print("this is not `develop`; nothing is asked of its history")
         return
-    tags = git("tag", "--list", "v*", "--sort=-version:refname").split()
-    releases = [tag for tag in tags if re.fullmatch(r"v\d+(\.\d+)*", tag)]  # a trial is not a release
+    releases = release_tags()
     if not releases:
         raise StepError("there is no release tag to look for; fetch the tags")
     if subprocess.run(["git", "merge-base", "--is-ancestor", releases[0], "HEAD"], cwd=ROOT).returncode:
