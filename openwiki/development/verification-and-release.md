@@ -107,7 +107,7 @@ The release check reruns the corpus and reads its report and JUnit evidence rath
 
 The upload jobs request `id-token: write` and use the PyPA publishing action. Trusted publishers on **both** package indexes and environment approvals are external prerequisites; the YAML alone cannot demonstrate that they exist.
 
-Current package metadata declares AGPL-3.0-or-later. The README identifies four absorbed scripts under MIT and separately records that the already published `v0.1.0` distribution predates relicensing and carries immutable PolyForm Noncommercial 1.0.0 metadata.
+Current package metadata declares AGPL-3.0-or-later. The README identifies four absorbed scripts under MIT and separately records that the already published `v0.1.0` distribution predates relicensing and carries immutable MIT metadata.
 
 ## Related pages
 

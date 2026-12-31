@@ -80,7 +80,7 @@
     },
     {
       "id": "claim_8a99ba9fd13a46fdbc259cab3bae5574",
-      "statement": "The package declares AGPL-3.0-or-later, with four MIT-licensed absorbed scripts identified in the README; the already published v0.1.0 artifact retains its immutable PolyForm Noncommercial 1.0.0 metadata.",
+      "statement": "The package declares AGPL-3.0-or-later, with four MIT-licensed absorbed scripts identified in the README; the already published v0.1.0 artifact retains its immutable MIT metadata.",
       "evidence": [
         {
           "resource": "repo://README.md#L37-L47",

@@ -80,7 +80,7 @@
     },
     {
       "id": "claim_2d283839b86c4419b42d6687733bd4fc",
-      "statement": "The current checkout declares AGPL-3.0-or-later with four absorbed multidriver-swg scripts carrying MIT notices; the published v0.1.0 metadata still declares PolyForm Noncommercial 1.0.0, and PyPI and TestPyPI require one-time trusted-publisher setup.",
+      "statement": "The current checkout declares AGPL-3.0-or-later with four absorbed multidriver-swg scripts carrying MIT notices; the published v0.1.0 metadata still declares MIT, and PyPI and TestPyPI require one-time trusted-publisher setup.",
       "evidence": [
         {
           "resource": "repo://README.md#L37-L47",
