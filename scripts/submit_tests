@@ -37,7 +37,7 @@ main() {
     commit=$(git -C "$checkout" rev-parse --quiet --verify "${1:-HEAD}^{commit}") || fail "no such commit: $1"
     git -C "$checkout" cat-file -e "$commit:uv.lock" 2>/dev/null ||
         fail "commit $commit has no uv.lock, so its libraries are unknown"
-    changes=$(git --no-optional-locks -C "$checkout" status --porcelain)
+    changes=$(git --no-optional-locks -C "$checkout" status --porcelain --untracked-files=normal)
     [[ -z $changes ]] || fail "commit these changes first, nothing was submitted:"$'\n'"$changes"
 
     local machine root

@@ -185,6 +185,7 @@ def test_the_job_leaves_the_record_and_the_output(cluster: Cluster, suite: str, 
         cluster.commit()
     commit = cluster.git("rev-parse", "HEAD")
     job = cluster.submitted()
+    assert {"--export=NIL", "--no-requeue"} <= set(job.arguments)
     assert cluster.run(job) == status
     assert job.files() == ["output.txt", "record.xml"]
     record = job.record()
@@ -194,6 +195,8 @@ def test_the_job_leaves_the_record_and_the_output(cluster: Cluster, suite: str, 
 
 @pytest.mark.parametrize("name", ["tests/test_a.py", "tests/test_new.py"])
 def test_uncommitted_work_is_refused_by_name(cluster: Cluster, name: str) -> None:
+    # A personal setting must not hide an untracked file.
+    cluster.git("config", "status.showUntrackedFiles", "no")
     (cluster.root / name).write_text(PASSING + "\n")
     message = cluster.refused()
     assert "commit these changes first" in message
