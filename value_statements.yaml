@@ -123,6 +123,10 @@ shared:
   label: '1'
   change: same
   reason: the request, store verdict and wanted results are added; computed values are unchanged
+- digest: d7cf37103e4f2248ea75d811dee7edbbd4c0df593ef7aafa22791b5d4601382c
+  label: '1'
+  change: same
+  reason: messages and fault reports changed; computed values are unchanged
 options:
   delivery_clock.zone:
   - digest: f97f34807f393e26b946900193ead95a8d7ebe2ee7d7ff2d45be545f13d5c43b
