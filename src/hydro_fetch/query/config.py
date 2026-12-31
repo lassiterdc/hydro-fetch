@@ -11,6 +11,7 @@ import json
 import math
 import re
 import sys
+import warnings
 from collections.abc import Callable, Mapping
 from dataclasses import dataclass
 from datetime import UTC, date, datetime
@@ -31,8 +32,8 @@ from pydantic import (
     model_validator,
 )
 
-from hydro_fetch.product.options import Registry
-from hydro_fetch.query import entries
+from hydro_fetch.product.options import KnownIssueWarning, Registry
+from hydro_fetch.query import entries, results
 from hydro_fetch.query.extent import Extent
 
 __all__ = [
@@ -50,7 +51,13 @@ def _registry_of(info: ValidationInfo) -> Registry | None:
         return None
     if isinstance(context, Registry):
         return context
+    if isinstance(context, entries.Preserved):
+        return context.registry
     raise TypeError("the validation context must be a registry from hydro_fetch.product.options")
+
+
+def _preserved_of(info: ValidationInfo) -> entries.Preserved | None:
+    return info.context if isinstance(info.context, entries.Preserved) else None
 
 
 _DATE_TEXT = re.compile(r"^\d{4}-\d{2}-\d{2}$")
@@ -101,20 +108,8 @@ Sha256 = Annotated[str, StringConstraints(pattern=SHA256_PATTERN)]
 STORES_PATTERN = r"^([^/]+/)*stores\.yaml$"
 StoresFile = Annotated[str, StringConstraints(pattern=STORES_PATTERN)]
 
-_NO_DATUM = {"", "none", "null", "unknown"}
 _NO_DATUM_WORDS = r"(?:[Nn][Oo][Nn][Ee]|[Nn][Uu][Ll][Ll]|[Uu][Nn][Kk][Nn][Oo][Ww][Nn])"
 DATUM_PATTERN = rf"^(?:[0-9A-Z]+|\s*{_NO_DATUM_WORDS}\s*|\s*)$"
-
-
-def _datum_text(value: Any) -> str | None:
-    """Return a stated datum, or None for a blank, null or the words none, null and unknown."""
-    if value is None:
-        return None
-    if not isinstance(value, str):
-        raise ValueError("must be a name of a vertical datum")
-    if value.strip().lower() in _NO_DATUM:
-        return None
-    return value
 
 
 Datum = Annotated[str, StringConstraints(pattern=DATUM_PATTERN)]
@@ -202,7 +197,8 @@ class Step(_Model):
     def _check_choice(cls, raw: Any, handler: Callable[[Any], Any], info: ValidationInfo) -> Any:
         errors, value = _form_errors(raw, handler)
         registry = _registry_of(info)
-        if registry is not None and isinstance(raw, Mapping):
+        # With preserved methods the choices are checked after the paired steps are replaced.
+        if registry is not None and _preserved_of(info) is None and isinstance(raw, Mapping):
             decision, option, settings = raw.get("decision"), raw.get("option"), raw.get("settings", {})
             if isinstance(decision, str) and isinstance(option, str | None) and isinstance(settings, Mapping):
                 try:
@@ -229,7 +225,7 @@ class ProductEntry(_Model):
         default=None,
         description="Stations the product is measured at; an entry with stations needs no location.",
     )
-    datum: Annotated[Datum | None, BeforeValidator(_datum_text)] = Field(
+    datum: Annotated[Datum | None, BeforeValidator(entries.datum_text)] = Field(
         default=None,
         validate_default=True,
         description="Name of the vertical datum, in capital letters and digits; none, null and unknown are no datum.",
@@ -308,10 +304,31 @@ class Period(_Model):
     last: Date_ = Field(description="Last UTC day of the period, inclusive.")
 
 
+class Choice(_Model):
+    name: Text = Field(description="Name of the method or reducer.")
+    settings: dict[str, Any] = Field(default_factory=dict, description="Its settings.")
+
+
+def _named_choice(value: Any) -> Any:
+    """Return the branch the raw value names, so one fault gives one refusal."""
+    if isinstance(value, Choice):
+        return value
+    if isinstance(value, str):
+        if not value:
+            raise ValueError("must be a non-empty string")
+        return value
+    if isinstance(value, Mapping):
+        return Choice.model_validate(value)
+    raise ValueError("must be a name or {name, settings}")
+
+
+NamedChoice = Annotated[Text | Choice, BeforeValidator(_named_choice)]
+
+
 class Matching(_Model):
-    method: Text = Field(description="Method that brings a variant to the baseline.")
-    reducer: Text = Field(description="Reducer over the matched places and times.")
-    smallest_share: Number = Field(description="Smallest share of matched values a row must rest on.")
+    method: NamedChoice = Field(description="Method that brings a variant to the baseline, alone or with settings.")
+    reducer: NamedChoice = Field(description="Reducer over the matched places and times, alone or with settings.")
+    smallest_share: Number = Field(ge=0, le=1, description="Smallest share of matched values a row must rest on.")
 
 
 class StoreProduct(_Model):
@@ -476,9 +493,19 @@ class ResultOption(_Model):
     limits: Limits | None = Field(default=None, description="Bounds; only with them does a result pass or fail.")
 
 
-class Choice(_Model):
-    name: Text = Field(description="Name of the method or reducer.")
-    settings: dict[str, Any] = Field(default_factory=dict, description="Its settings.")
+_ROLE_LIST = TypeAdapter(Annotated[list[Text], Field(min_length=1)])
+
+
+def _role_labels(value: Any) -> Any:
+    """Return the branch the raw value names, so one fault gives one refusal."""
+    if isinstance(value, list):
+        return _ROLE_LIST.validate_python(value)
+    if isinstance(value, str) and value:
+        return value
+    raise ValueError("must be a label or a list of labels")
+
+
+RoleLabels = Annotated[Text | Annotated[list[Text], Field(min_length=1)], BeforeValidator(_role_labels)]
 
 
 class Alignment(_Model):
@@ -488,19 +515,36 @@ class Alignment(_Model):
 
 
 class ResultGroup(_Model):
-    products: dict[Text, Text] = Field(min_length=1, description="Each role mapped to the label of an entry.")
+    products: dict[Text, RoleLabels] = Field(
+        min_length=1, description="Each role mapped to the label of an entry, or to a list of labels."
+    )
     periods: ResultPeriods = Field(description="A period rule or a table of named periods, or a list of them.")
     smallest_share: Number = Field(ge=0, le=1, description="Smallest share of values a result must rest on.")
     options: list[ResultOption] = Field(min_length=1, description="Results wanted of these products.")
     alignment: Alignment | None = Field(default=None, description="How the products of a comparison are aligned.")
+
+    def wanted(self) -> list[WantedResult]:
+        """The wanted results of this group, one per option."""
+        return [
+            WantedResult(
+                self.products,
+                self.periods,
+                self.smallest_share,
+                self.alignment,
+                item.option,
+                item.settings,
+                item.limits,
+            )
+            for item in self.options
+        ]
 
 
 @dataclass(frozen=True)
 class WantedResult:
     """One wanted result with everything its group states once."""
 
-    products: Mapping[str, str]
-    periods: str | PeriodTable | list[str | PeriodTable]
+    products: Mapping[str, str | list[str]]
+    periods: PeriodRule | PeriodTable | list[ResultPeriod]
     smallest_share: float
     alignment: Alignment | None
     option: str
@@ -576,7 +620,7 @@ def _cross_checks(raw: Mapping[str, Any]) -> list[dict[str, Any]]:
         if has_input:
             stated = entry.get("datum")
             try:
-                datum = _datum_text(stated) if stated is not None else None
+                datum = entries.datum_text(stated) if stated is not None else None
             except ValueError:
                 datum = None
             if datum is not None:
@@ -656,7 +700,11 @@ def _cross_checks(raw: Mapping[str, Any]) -> list[dict[str, Any]]:
             named: list[tuple[tuple[Any, ...], str, Any]] = []
             roles = group.get("products")
             if isinstance(roles, Mapping):
-                named += [(("products", role), f"role {role!r}", name) for role, name in roles.items()]
+                for role, value in roles.items():
+                    if isinstance(value, list):
+                        named += [(("products", role, i), f"role {role!r}", name) for i, name in enumerate(value)]
+                    else:
+                        named.append((("products", role), f"role {role!r}", value))
             alignment = group.get("alignment")
             if isinstance(alignment, Mapping):
                 named.append((("alignment", "to"), "alignment", alignment.get("to")))
@@ -737,6 +785,74 @@ def _cross_checks(raw: Mapping[str, Any]) -> list[dict[str, Any]]:
     return problems
 
 
+def _accepted(entry: Mapping[str, Any], registry: Registry) -> bool:
+    """Whether the form and the registry checks of an entry alone accept it."""
+    try:
+        with warnings.catch_warnings():
+            # The check of the file has shown them.
+            warnings.simplefilter("ignore", KnownIssueWarning)
+            ProductEntry.model_validate(entry, context=registry)
+    except ValidationError:
+        return False
+    return True
+
+
+def _checked_entries(raw: Mapping[str, Any], registry: Registry, preserved: entries.Preserved | None) -> dict[str, Any]:
+    """Return the entries a result can be checked against, with preserved steps in place."""
+    found = dict(_entry_mappings(raw))
+    if preserved is not None:
+        for (label, index), step in preserved.steps.items():
+            entry = found.get(label)
+            if entry is not None:
+                steps = list(entry["steps"])
+                steps[index] = {**steps[index], "option": step.option, "settings": dict(step.settings)}
+                found[label] = {**entry, "steps": steps}
+    return {label: entry for label, entry in found.items() if _accepted(entry, registry)}
+
+
+def _result_problems(
+    raw: Mapping[str, Any],
+    named: list[tuple[tuple[Any, ...], str, Any]],
+    registry: Registry,
+    preserved: entries.Preserved | None,
+) -> list[dict[str, Any]]:
+    """Check each wanted result against the entries of the file.
+
+    A result of a faulty group or entry, or with a name that several decisions share, is passed
+    over, since that problem is named already.
+    """
+    groups = raw.get("wanted_results")
+    if not isinstance(groups, list):
+        return []
+    # The places of the shared names: an option of a group, or the alignment of a group.
+    shared_options = {(loc[1], loc[3]) for loc, _, _ in named if loc[0] == "wanted_results" and loc[2] == "options"}
+    shared_groups = {loc[1] for loc, _, _ in named if loc[0] == "wanted_results" and loc[2] == "alignment"}
+    products = _checked_entries(raw, registry, preserved)
+    problems: list[dict[str, Any]] = []
+    for index, group in enumerate(groups):
+        options = group.get("options") if isinstance(group, Mapping) else None
+        if index in shared_groups or not isinstance(options, list):
+            continue
+        for position, item in enumerate(options):
+            if (index, position) in shared_options:
+                continue
+            try:
+                # One option at a time, so a faulty one does not hide the others.
+                [wanted] = ResultGroup.model_validate({**group, "options": [item]}).wanted()
+            except ValidationError:
+                continue
+            answer = results.check_wanted(wanted, products, registry=registry)
+            for found in answer.problems if answer is not None else ():
+                problems.append(
+                    _problem(
+                        ("wanted_results", index, "options", position),
+                        f"group {index}, option {wanted.option!r}: {found.where}: {found.message}",
+                        found.value,
+                    )
+                )
+    return problems
+
+
 class FetchConfig(_Model):
     """One project instance: its location, time span, product entries and accepted lists."""
 
@@ -791,23 +907,11 @@ class FetchConfig(_Model):
     @property
     def results(self) -> list[WantedResult]:
         """The wanted results, one per option of each group."""
-        return [
-            WantedResult(
-                group.products,
-                group.periods,
-                group.smallest_share,
-                group.alignment,
-                item.option,
-                item.settings,
-                item.limits,
-            )
-            for group in self.wanted_results
-            for item in group.options
-        ]
+        return [result for group in self.wanted_results for result in group.wanted()]
 
     @field_validator("products", mode="wrap")
     @classmethod
-    def _check_products(cls, raw: Any, handler: Callable[[Any], Any]) -> Any:
+    def _check_products(cls, raw: Any, handler: Callable[[Any], Any], info: ValidationInfo) -> Any:
         errors: list[Any] = []
         value: Any = None
         try:
@@ -816,10 +920,13 @@ class FetchConfig(_Model):
             errors.extend(exc.errors())
             value = None
         if isinstance(raw, Mapping):
-            for loc, message, item in [
-                *entries.input_problems(raw),
-                *entries.circle_problems(raw),
-            ]:
+            registry = _registry_of(info)
+            chosen = (
+                entries.choice_problems(raw, registry=registry, preserved=_preserved_of(info))
+                if registry is not None
+                else []
+            )
+            for loc, message, item in [*entries.input_problems(raw), *entries.circle_problems(raw), *chosen]:
                 errors.append(_problem(loc, message, item))
         if errors:
             raise ValidationError.from_exception_data(cls.__name__, errors)
@@ -827,7 +934,7 @@ class FetchConfig(_Model):
 
     @model_validator(mode="wrap")
     @classmethod
-    def _join_problems(cls, raw: Any, handler: Callable[[Any], Any]) -> Any:
+    def _join_problems(cls, raw: Any, handler: Callable[[Any], Any], info: ValidationInfo) -> Any:
         errors: list[Any] = []
         value: Any = None
         try:
@@ -837,6 +944,11 @@ class FetchConfig(_Model):
             value = None
         if isinstance(raw, Mapping):
             errors.extend(_cross_checks(raw))
+            registry = _registry_of(info)
+            if registry is not None:
+                named = entries.name_problems(raw, registry=registry)
+                errors.extend(_problem(*found) for found in named)
+                errors.extend(_result_problems(raw, named, registry, _preserved_of(info)))
         if errors:
             raise ValidationError.from_exception_data(cls.__name__, errors)
         return value

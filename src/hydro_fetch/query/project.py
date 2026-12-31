@@ -24,6 +24,7 @@ from pydantic import ValidationError
 from hydro_fetch.failures import ConfigurationError, Problem
 from hydro_fetch.product.options import Registry, load_registry
 from hydro_fetch.query.config import FetchConfig, NamedPeriodTable, PointsLocation, PolygonLocation, ProductEntry
+from hydro_fetch.query.entries import Preserved
 
 __all__ = [
     "Lookup",
@@ -69,12 +70,16 @@ class Paths(NamedTuple):
 
 
 class Project(NamedTuple):
-    """A checked project: its configuration, resolved paths, stores and tables of named periods by stated path."""
+    """A checked project: its configuration, resolved paths, stores and tables of named periods by stated path.
+
+    With `preserved`, the configuration holds the preserved steps in place of the paired ones.
+    """
 
     config: FetchConfig
     paths: Paths
     stores: tuple[Store, ...]
     period_tables: dict[str, NamedPeriodTable]
+    preserved: Preserved | None = None
 
     @property
     def location(self) -> Path | None:
@@ -312,8 +317,12 @@ def load_project(
     estate: str | Path | None = None,
     machine: str | None = None,
     registry: Registry | None = None,
+    preserved: Preserved | None = None,
 ) -> Project:
-    """Read a project's fetch.yaml, store list and machine file, or refuse with every problem named."""
+    """Read a project's fetch.yaml, store list and machine file, or refuse with every problem named.
+
+    `preserved` asks for the preserved methods: paired steps are replaced while the file is checked.
+    """
     problems: list[Problem] = []
 
     estate_value = estate if estate is not None else os.environ.get("HYDRO_FETCH_PROJECTS")
@@ -383,9 +392,8 @@ def load_project(
                 if isinstance(raw, Mapping):
                     raw_mapping = raw
                 try:
-                    config = FetchConfig.model_validate(
-                        raw, context=registry if registry is not None else load_registry()
-                    )
+                    context = preserved or (registry if registry is not None else load_registry())
+                    config = FetchConfig.model_validate(raw, context=context)
                 except ValidationError as exc:
                     problems.extend(_model_problems(exc))
 
@@ -440,6 +448,9 @@ def load_project(
     if folder is None or config is None or store_map is None and stores_path is not None:
         raise ConfigurationError([Problem("fetch.yaml", "the project could not be read", str(folder))])
 
+    if preserved is not None:
+        config = _with_preserved(config, preserved)
+
     location_path: Path | None = None
     if isinstance(config.location, PointsLocation):
         location_path = _resolve(folder, config.location.points)
@@ -455,7 +466,21 @@ def load_project(
         features=features,
         stores_file=_resolve(folder, config.stores_file) if config.stores_file is not None else None,
     )
-    return Project(config=config, paths=paths, stores=tuple(stores), period_tables=period_tables)
+    return Project(config=config, paths=paths, stores=tuple(stores), period_tables=period_tables, preserved=preserved)
+
+
+def _with_preserved(config: FetchConfig, preserved: Preserved) -> FetchConfig:
+    """Return the configuration with each replaced step in place of the one the file states."""
+    products: dict[str, ProductEntry] = {}
+    for label, entry in config.products.items():
+        steps = []
+        for index, step in enumerate(entry.steps):
+            new = preserved.steps.get((label, index))
+            if new is not None:
+                step = step.model_copy(update={"option": new.option, "settings": dict(new.settings)})
+            steps.append(step)
+        products[label] = entry.model_copy(update={"steps": steps})
+    return config.model_copy(update={"products": products})
 
 
 def _reachable_datasets(config: FetchConfig, label: str) -> list[tuple[str, ProductEntry]]:

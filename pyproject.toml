@@ -53,6 +53,7 @@ docs = [
 ]
 test = [
     "pytest",
+    "pytest-xdist",
     "jsonschema",
     "rocrate",
     "pyld",
