@@ -102,6 +102,10 @@ shared:
   label: '1'
   change: same
   reason: the check of the release statements joins the check libraries; computed values are unchanged
+- digest: 02bb0dc17091281a41cec5bfce7df4839f436a6b88c7c19966bfa279389a5834
+  label: '1'
+  change: same
+  reason: The notes on delivering a product moved from the package to the documentation; no code changed.
 options:
   delivery_clock.zone:
   - digest: f97f34807f393e26b946900193ead95a8d7ebe2ee7d7ff2d45be545f13d5c43b
