@@ -1,5 +1,5 @@
 # Registry of methodological decisions, their options, and the datasets that supply each quantity.
-# Entries: 5 decisions, 0 datasets. Completeness is unmeasured.
+# Entries: 6 decisions, 0 datasets. Completeness is unmeasured.
 #
 # decisions:
 #   <decision>:
@@ -117,6 +117,31 @@
 # leave these facts out, and may give `quantities` as a list of names.
 
 decisions:
+  delivery_form:
+    owner: delivery
+    policy: selection_required
+    options:
+      registered:
+        state: supported
+        gives: product
+        value_version: "1"
+        implementation: hydro_fetch.delivery.form:registered
+        window_dependence: {temporal: independent, spatial: independent}
+        datum_from: input
+        margins:
+          input: {cells: 0, days_before: 0, days_after: 0}
+        result_grid: {input: input}
+        kinds:
+          - accepts: {input: {kind: rate, time: instant}}
+            gives: {kind: rate, time: instant}
+          - accepts: {input: {kind: rate, time: period}}
+            gives: {kind: rate, time: period}
+          - accepts: {input: {kind: amount, time: period}}
+            gives: {kind: amount, time: period}
+          - accepts: {input: {kind: level, time: instant}}
+            gives: {kind: level, time: instant}
+          - accepts: {input: {kind: level, time: period}}
+            gives: {kind: level, time: period}
   delivery_missing_inside:
     owner: delivery
     policy: selection_required

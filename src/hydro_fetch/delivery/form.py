@@ -1,16 +1,26 @@
-"""The contract a delivery form states about itself.
+"""The contract a delivery form states about itself, and the step that records the form used.
 
 Each format whose writer is named in the profile may hold ``FORMS`` in the module of that writer:
-a mapping from the format name to a ``Form``. ``deliver`` reads the form there and refuses a
+a mapping from the format name to a ``Form``. ``load_form`` reads the form there and refuses a
 format whose module holds no ``FORMS``.
+
+``registered`` is the option of the decision ``delivery_form``. Its value version stands for the
+code that writes every form, so a change to that code is stated like a change to any other option.
 """
 
 from __future__ import annotations
 
-from collections.abc import Callable
+from collections.abc import Callable, Mapping
 from dataclasses import dataclass
+from importlib import import_module
+from typing import Any
 
-__all__ = ["Form"]
+import xarray as xr
+
+from hydro_fetch.delivery.changes import DeliveryError
+from hydro_fetch.product.profile import load_profile
+
+__all__ = ["Form", "load_form", "registered"]
 
 
 @dataclass(frozen=True)
@@ -33,3 +43,22 @@ class Form:
     name_length: int | None = None
     settings: tuple[str, ...] = ()
     check: Callable[..., None] | None = None
+
+
+def load_form(name: Any) -> Form:
+    """Return the form's own facts, found in the module of the profile's writer entry."""
+    if not isinstance(name, str) or not name:
+        raise DeliveryError(f"form {name!r}: not a named form")
+    entry = load_profile().formats.get(name)
+    if entry is None:
+        raise DeliveryError(f"form {name!r}: not a format of the profile")
+    module_name = entry.writer.split(":", 1)[0]
+    forms = getattr(import_module(module_name), "FORMS", None)
+    if not isinstance(forms, Mapping) or name not in forms:
+        raise DeliveryError(f"form {name!r}: the module {module_name} of its writer holds no FORMS entry")
+    return forms[name]
+
+
+def registered(data: xr.Dataset) -> tuple[xr.Dataset, dict[str, Any]]:
+    """Change nothing: the step stands for the form, and ``deliver`` states the request in it."""
+    return data, {}

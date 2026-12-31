@@ -162,6 +162,7 @@ def test_a_missing_reading_and_a_measured_zero_stay_apart_without_a_run_period(t
     values = back["water"].values[:, 0]
     assert values[0] == 0.0 and np.isnan(values[1]) and values[2] == 0.0
     assert [step["decision"] for step in json.loads(root(target)["step_list"])] == [
+        "delivery_form",
         "delivery_units",
         "delivery_clock",
     ]

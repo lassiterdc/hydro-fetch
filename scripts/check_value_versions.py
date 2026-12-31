@@ -18,7 +18,8 @@ The check refuses when:
 - a runtime dependency of `pyproject.toml` is in neither `shared.libraries` nor `not_numerical`;
 - a module named in `computes_no_value` is imported by an option or by `emit.py`;
 - an option's code imports by a name computed at run time and `computed_imports` does not name
-  what it reaches.
+  what it reaches. The name `profile.yaml:formats` there stands for the module of every writer
+  and reader the profile states, so a new format is an input without being named.
 
 The accepted state is the statement file at one commit. The caller passes it with `--base`:
 the base commit of a pull request, the commit before a push to `develop` or `main`, the common
@@ -66,6 +67,8 @@ PROFILE_REL = PACKAGE_REL / "product" / "profile.yaml"
 STATEMENTS_REL = Path("value_statements.yaml")
 PYPROJECT_REL = Path("pyproject.toml")
 SHARED_OWNER = "shared"
+# In `computed_imports`: the modules of every writer and reader under `formats` of the profile.
+PROFILE_FORMATS = "profile.yaml:formats"
 CHANGES = ("new", "same", "removed")
 STATEMENT_KEYS = ("not_numerical", "computes_no_value", "computed_imports", "shared", "options")
 REGISTRY_REL_TEXT = REGISTRY_REL.as_posix()
@@ -82,7 +85,8 @@ HEADER = """# Statements of the values this package computes.
 # `not_numerical` lists runtime dependencies that compute no stored value. `computes_no_value`
 # lists paths of the package that compute no stored value, each with its reason; an option or
 # `emit.py` that imports one is refused. `computed_imports` names, for an option whose code
-# imports by a name computed at run time, the modules that import reaches.
+# imports by a name computed at run time, the modules that import reaches; there
+# `profile.yaml:formats` stands for the module of every writer and reader the profile states.
 #
 # Write an entry with `python scripts/check_value_versions.py --restate OWNER --change
 # new|same|removed --reason TEXT` so nobody types a digest.
@@ -384,7 +388,16 @@ def _is_excluded(relative: str, excluded: list[str]) -> bool:
     return any(relative == entry or relative.startswith(entry + "/") for entry in excluded)
 
 
-def scan_package(root: Path, registry: Any, statements: Statements) -> PackageInputs:
+def _format_modules(profile: Any) -> list[str]:
+    """Return the module of every writer and reader the profile's formats state."""
+    try:
+        paths = [entry[key] for entry in profile["formats"].values() for key in ("writer", "reader")]
+        return sorted({path.split(":", 1)[0] for path in paths})
+    except (AttributeError, KeyError, TypeError) as exc:
+        raise UnreadableError(f"profile.yaml: formats state no writer and reader: {exc!r}") from exc
+
+
+def scan_package(root: Path, registry: Any, profile: Any, statements: Statements) -> PackageInputs:
     """Collect the input files of each owner and every structural refusal."""
     package_dir = root / PACKAGE_REL
     refusals: list[str] = []
@@ -453,7 +466,10 @@ def scan_package(root: Path, registry: Any, statements: Statements) -> PackageIn
             raw_closures[owner] = set()
             continue
         seeds = {module}
-        named = statements.computed_imports.get(owner, [])
+        named = list(statements.computed_imports.get(owner, []))
+        if PROFILE_FORMATS in named:
+            named.remove(PROFILE_FORMATS)
+            named.extend(_format_modules(profile))
         for name in named:
             if name not in module_rel:
                 refusals.append(f"{owner}: computed_imports names {name!r}, which is not a package module")
@@ -804,7 +820,7 @@ def restate(root: Path, owner: str, change: str, reason: str) -> int:
         print(f"value version check: {owner} is not a supported option or the shared code", file=sys.stderr)
         return 1
     try:
-        inputs = scan_package(root, registry, statements)
+        inputs = scan_package(root, registry, profile, statements)
     except UnreadableError as exc:
         print(f"value version check: cannot read: {exc}", file=sys.stderr)
         return 2
@@ -861,7 +877,7 @@ def check(root: Path, base: str | None) -> int:
                 raise UnreadableError("value_statements.yaml: absent while options.yaml has a shared entry")
             statements, structure_refusals = parse_statements({})
         accepted_raw = _accepted_state(root, base) if base else None
-        inputs = scan_package(root, registry, statements)
+        inputs = scan_package(root, registry, profile, statements)
         dependency_refusals = check_dependencies(root, registry, statements)
         log_refusals = check_logs(root, registry, profile, statements, inputs)
         prefix_refusals = check_prefix(statements, accepted_raw) if accepted_raw is not None else []

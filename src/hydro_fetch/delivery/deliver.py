@@ -1,8 +1,9 @@
 """Deliver a canonical product in the form a consumer's model reads.
 
-One entry point, ``deliver``, reads the product and its record, runs the form's own check, treats
-missing readings, converts units, sets the clock and shortens names where the form asks, and
-writes the artifact through ``emit``. A form states its own facts in the module of its writer
+``deliver`` reads the product and its record, runs the form's own check, treats missing readings,
+converts units, sets the clock and shortens names where the form asks, and writes the artifact
+through ``emit``. The first step it records states the form, the request and the versions used. ``misfits`` compares
+that record with a wanted delivery. A form states its own facts in the module of its writer
 (``FORMS`` in the module the profile names), so a new form is one profile entry and one module.
 A refusal raises ``DeliveryError`` and leaves nothing on disk.
 """
@@ -12,8 +13,7 @@ from __future__ import annotations
 import json
 import re
 from collections.abc import Mapping, Sequence
-from dataclasses import replace
-from importlib import import_module
+from dataclasses import dataclass, replace
 from pathlib import Path
 from typing import Any
 from zoneinfo import ZoneInfo, ZoneInfoNotFoundError
@@ -23,15 +23,19 @@ import pandas as pd
 import xarray as xr
 
 from hydro_fetch.delivery.changes import FEATURE, TIME, DeliveryError, apply, spans
-from hydro_fetch.delivery.form import Form
+from hydro_fetch.delivery.form import Form, load_form
+from hydro_fetch.product.canonical import CanonicalJSONError, canonical_json
 from hydro_fetch.product.container import FIELD_PREFIX, RECORD_NAME, ContainerError, open_artifact
 from hydro_fetch.product.emit import Artifact, EmitError, FromParents, ParentArtifact, emit, span_days
-from hydro_fetch.product.identity import MethodStep
-from hydro_fetch.product.options import OptionRefused
-from hydro_fetch.product.profile import load_profile
-from hydro_fetch.product.record import RecordError, day_of
+from hydro_fetch.product.identity import SOURCE_LIST, STEP_LIST, Identity, MethodStep
+from hydro_fetch.product.options import OptionRefused, load_registry
+from hydro_fetch.product.projection import ProjectionError, read_parent
+from hydro_fetch.product.record import ACTION_ID, ROOT_ID, SIDECAR_SUFFIX, RecordError, _add_parent, day_of
 
-__all__ = ["DeliveryError", "deliver", "load"]
+__all__ = ["DeliveryError", "deliver", "load", "misfits"]
+
+# The decision whose step states the form and the request.
+FORM_DECISION = "delivery_form"
 
 _OFFSET = re.compile(r"^[+-](?:[01]\d|2[0-3]):[0-5]\d$")
 _DURATION = re.compile(
@@ -56,20 +60,14 @@ def deliver(
     `missing_ends`. All missing and all unknown keys are named in one refusal, before the product
     is opened. A refusal raises `DeliveryError` and leaves nothing on disk.
     """
-    if not isinstance(settings, Mapping):
-        raise DeliveryError("settings: must be a mapping of the request's keys")
-    form_spec = _form_spec(form)
-    _check_keys(form_spec, settings)
+    request = _read_request(form, settings)
+    form_spec, clock, period = request.form, request.clock, request.period
     data, fields = load(product)
     if form_spec.check is not None:
         form_spec.check(data, fields, settings)
 
-    fills_gaps = form_spec.fills_gaps
-    if fills_gaps:
-        _refuse_dry(settings)
-    clock = _clock(settings["clock"])
-    period = _run_period(settings["run_period"], clock) if fills_gaps else None
-    steps: list[MethodStep] = []
+    data, form_step = _apply(data, FORM_DECISION, "registered")
+    steps: list[MethodStep] = [replace(form_step, settings=request.stated)]
     if period is not None:
         expected = _expected_times(data.indexes[TIME], _time_step(fields), period)
         data = data.reindex({TIME: expected})
@@ -103,6 +101,7 @@ def deliver(
     if form_spec.name_length is not None:
         data, name_step = _apply(data, "delivery_names", "shorten", {"length": form_spec.name_length})
         steps.append(name_step)
+    steps[0] = replace(form_step, settings={**request.stated, "versions": _versions(steps)})
 
     artifact = _artifact(
         data,
@@ -122,6 +121,88 @@ def deliver(
         )
     except EmitError as exc:
         raise DeliveryError(str(exc)) from exc
+
+
+def misfits(
+    product: str | Path,
+    form: str,
+    target: str | Path,
+    settings: Mapping[str, Any],
+    *,
+    product_class: str = "time_series",
+) -> tuple[str, ...]:
+    """Return why the delivery at `target` does not fit the wanted one, or nothing when it fits.
+
+    The arguments are those of `deliver`. The record beside `target` is compared with the product
+    as it is now (its values and its record), the form, the settings, the product class and the
+    value versions of the options the delivery itself used, `delivery_form` for the code that
+    writes the form among them; an option that is gone has none. A record that is absent or
+    unreadable, or that states no whole request or not one version for each step the delivery
+    took, is a reason. A wanted request that `deliver` would refuse before it opens the product,
+    and a product that cannot be read, raise `DeliveryError`. Only the record is read, never the delivered files.
+    Ask once the product is finished: one that is still to be made again is compared as it stands.
+    """
+    request = _read_request(form, settings)
+    try:
+        wanted = _add_parent({}, {}, read_parent(product))
+    except (ContainerError, ProjectionError, RecordError) as exc:
+        raise DeliveryError(f"{product}: cannot read the product: {exc}") from exc
+    path = Path(target)
+    sidecar = path.with_name(path.name + SIDECAR_SUFFIX)
+    try:
+        graph = {entity["@id"]: entity for entity in json.loads(sidecar.read_text(encoding="utf-8"))["@graph"]}
+        root = graph[ROOT_ID]
+        inputs = [reference["@id"] for reference in graph[ACTION_ID]["object"]]
+        inherited = {step["key"] for name in inputs for step in json.loads(graph[name].get(STEP_LIST, "[]"))}
+        recorded = Identity.from_fields(root[SOURCE_LIST], root[STEP_LIST]).steps
+        steps = [step for step in recorded if step.key not in inherited]
+        made_class = json.loads(root["product_class"])
+        stated = next(step.settings for step in steps if step.decision == FORM_DECISION)
+        versions = [(entry["decision"], entry["option"], entry["value_version"]) for entry in stated["versions"]]
+        if sorted((name, chosen) for name, chosen, _ in versions) != sorted((s.decision, s.option) for s in steps):
+            return (f"record: {sidecar.name} states no version for each step of the delivery",)
+        made = {"form": stated["form"], "product_class": made_class, **_labelled(stated["settings"])}
+    except StopIteration:
+        return (f"record: {sidecar.name} states no form and no request",)
+    except (OSError, ValueError, KeyError, TypeError, AttributeError) as exc:
+        return (f"record: {sidecar.name} cannot be read: {exc!r}",)
+
+    reasons: list[str] = []
+    if inputs != [wanted]:
+        reasons.append(f"product: the delivery was made from another product or record than {product} holds now")
+    asked = {"form": form, "product_class": product_class, **_labelled(request.stated["settings"])}
+    for name in sorted(made.keys() | asked.keys()):
+        if canonical_json(made.get(name)) != canonical_json(asked.get(name)):
+            reasons.append(f"{name}: was {made.get(name)!r}, now {asked.get(name)!r}")
+    decisions = load_registry().decisions
+    for name, chosen, used in versions:
+        option = decisions[name].options.get(chosen) if name in decisions else None
+        current = None if option is None else option.value_version
+        if current is None or used != current:
+            reasons.append(f"version of {name}={chosen}: was {used!r}, now {current!r}")
+    return tuple(reasons)
+
+
+def _versions(steps: Sequence[MethodStep]) -> list[dict[str, Any]]:
+    """Return the value version of the option of each step this delivery takes.
+
+    The record's own field of versions joins them with those of the product, so a version there
+    cannot be told to be the delivery's.
+    """
+    decisions = load_registry().decisions
+    return [
+        {
+            "decision": step.decision,
+            "option": step.option,
+            "value_version": decisions[step.decision].options[step.option].value_version,
+        }
+        for step in steps
+    ]
+
+
+def _labelled(settings: Mapping[str, Any]) -> dict[str, Any]:
+    """Return the settings under names that no other fact of a delivery has."""
+    return {f"settings.{name}": value for name, value in settings.items()}
 
 
 def load(product: str | Path) -> tuple[xr.Dataset, dict[str, Any]]:
@@ -254,18 +335,38 @@ def _lost_days_in_span(fields: Mapping[str, Any]) -> dict[str, list[str]]:
     return stated
 
 
-def _form_spec(form: Any) -> Form:
-    """Return the form's own facts, found in the module of the profile's writer entry."""
-    if not isinstance(form, str) or not form:
-        raise DeliveryError(f"form {form!r}: not a named form")
-    entry = load_profile().formats.get(form)
-    if entry is None:
-        raise DeliveryError(f"form {form!r}: not a format of the profile")
-    module_name = entry.writer.split(":", 1)[0]
-    forms = getattr(import_module(module_name), "FORMS", None)
-    if not isinstance(forms, Mapping) or form not in forms:
-        raise DeliveryError(f"form {form!r}: the module {module_name} of its writer holds no FORMS entry")
-    return forms[form]
+@dataclass(frozen=True)
+class _Request:
+    """A checked request: the form's facts, the clock, the run period in UTC and what is recorded."""
+
+    form: Form
+    clock: str
+    period: pd.DatetimeIndex | None
+    stated: Mapping[str, Any]
+
+
+def _read_request(form: str, settings: Mapping[str, Any]) -> _Request:
+    """Check the request and return it with the one text of it that is recorded and compared.
+
+    A key set to None is left out, as it is where the request is carried out, and the run period
+    is stated in UTC, so two spellings of the same time are one request.
+    """
+    if not isinstance(settings, Mapping):
+        raise DeliveryError("settings: must be a mapping of the request's keys")
+    form_spec = load_form(form)
+    _check_keys(form_spec, settings)
+    if form_spec.fills_gaps:
+        _refuse_dry(settings)
+    clock = _clock(settings["clock"])
+    period = _run_period(settings["run_period"], clock) if form_spec.fills_gaps else None
+    kept = {name: value for name, value in settings.items() if value is not None}
+    if period is not None:
+        kept["run_period"] = [_iso(stamp) for stamp in period]
+    try:
+        stated = json.loads(canonical_json({"form": form, "settings": kept}))
+    except CanonicalJSONError as exc:
+        raise DeliveryError(f"settings: cannot be recorded as plain data: {exc}") from exc
+    return _Request(form_spec, clock, period, stated)
 
 
 def _check_keys(form_spec: Form, settings: Mapping[str, Any]) -> None:

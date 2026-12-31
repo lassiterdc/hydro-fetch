@@ -195,9 +195,10 @@ def test_source_refusals(registry, quantity, datasets, value):
     assert (refused.value.decision, refused.value.value) == (quantity, value)
 
 
-def test_shipped_registry_loads_with_five_decisions():
+def test_shipped_registry_loads_with_the_delivery_decisions():
     shipped = load_registry()
     assert set(shipped.decisions) == {
+        "delivery_form",
         "delivery_missing_inside",
         "delivery_missing_ends",
         "delivery_units",
