@@ -1,20 +1,29 @@
 """Table of new code for the query system.
 
-Each entry takes the built inputs of one case and returns the two outputs of its item: ``bounds``,
-the four numbers of the new rectangle from ``query.region`` rounded to 1e-9 degree; and ``clipped``,
-the input grid cut by the legacy rule (the coordinate lies in the rectangle) applied to the new
-rectangle.
+Each entry takes the built inputs of one case and returns the named outputs of its item. ``bounds``
+is the four numbers of the new rectangle from ``query.region`` rounded to 1e-9 degree, and
+``clipped`` the input grid cut by the legacy rule (the coordinate lies in the rectangle) applied to
+the new rectangle. The column that names the gages is no constant of the package: a project states
+it, so its entry states the legacy name as a project would and reads a gage file that has that column.
 """
 
 from __future__ import annotations
 
+import tempfile
+from pathlib import Path
+
+import geopandas
 import numpy as np
+import shapely
 
 from hydro_fetch.equivalence.red_on_arrival import entry
+from hydro_fetch.product.grid import Grid
 from hydro_fetch.query import region as query_region
 
 CLIP_OTHER = "_old_code_to_refactor/hpc/__utils.py:94-104"
 CLIP_DOMAIN = "_old_code_to_refactor/hpc/_da2_resampling_to_same_tstep.py:208-214"
+
+OPTIONS = "_old_code_to_refactor/hpc/__utils.py:19-34"
 
 DECIMALS = 9
 
@@ -55,3 +64,19 @@ def _clip_domain(inputs):
         "bounds": _bounds(rectangle),
         "clipped": _clipped(inputs["dataset"], rectangle),
     }
+
+
+@entry(OPTIONS, lines=((26, 27),))
+def _gage_name_column(inputs):
+    name_column = "MONITORING"
+    with tempfile.TemporaryDirectory() as folder:
+        path = Path(folder) / "gages.geojson"
+        geopandas.GeoDataFrame(
+            {name_column: ["gage"]}, geometry=[shapely.Point(-76.33, 36.85)], crs="EPSG:4326"
+        ).to_file(path, driver="GeoJSON")
+        grid = Grid(crs="EPSG:4326", x=(-77.0, -76.0), y=(36.0, 37.0), nx=100, ny=100)
+        # Refuses a file without the stated column.
+        query_region.read_features(
+            path, name_column, "the gage network", "holds_point", grid, shapely.box(-77.0, 36.0, -76.0, 37.0)
+        )
+    return {"gage_id_attribute_in_shapefile": np.str_(name_column)}

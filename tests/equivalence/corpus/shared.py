@@ -406,6 +406,35 @@ def _listing_build(values, folder):
     return {"fldr_mrms": str(mrms) + "/", "shp_gages": str(gages), "year": str(values["year"])}
 
 
+def _gage_bounds_values(year):
+    def values():
+        return {
+            "year": year,
+            # two gages near Norfolk, longitude and latitude
+            "points": np.array([[-76.33, 36.85], [-76.22, 36.93]], dtype="float64"),
+        }
+
+    return values
+
+
+def _gage_bounds_build(values, folder):
+    """A gage shapefile in metres (UTM 18N), the unit the legacy 2500 is a distance in."""
+    import geopandas as gpd
+    import numpy as np
+    import shapely.geometry
+
+    mrms = folder / "mrms"
+    mrms.mkdir()
+    points = np.asarray(values["points"], dtype="float64")
+    gdf = gpd.GeoDataFrame(
+        geometry=[shapely.geometry.Point(float(point[0]), float(point[1])) for point in points],
+        crs="EPSG:4326",
+    ).to_crs("EPSG:32618")
+    gages = folder / "rain_gages.shp"
+    gdf.to_file(gages)
+    return {"fldr_mrms": str(mrms) + "/", "shp_gages": str(gages), "year": str(values["year"])}
+
+
 def mrms_listing_prepare(loaded):
     return (
         {
@@ -431,8 +460,8 @@ mrms_listing_bounds = lift(
     supporting=(IEXT_IMPORTS,),
     lines=((50, 51),),
     cases={
-        "year_bounds": Case(values=_listing_values("2015"), build=_listing_build),
-        "all_bounds": Case(values=_listing_values("all"), build=_listing_build),
+        "metres_year_bounds": Case(values=_gage_bounds_values("2015"), build=_gage_bounds_build),
+        "metres_all_bounds": Case(values=_gage_bounds_values("all"), build=_gage_bounds_build),
     },
 )(mrms_listing_prepare)
 
@@ -447,7 +476,7 @@ def mrms_listing_pick_bounds(namespace):
         [namespace["minx"], namespace["miny"], namespace["maxx"], namespace["maxy"]],
         dtype="float64",
     )
-    return {"bounds": bounds}
+    return {"bounds": np.round(bounds, 9)}
 
 
 def _hand_listing_year(outputs):
@@ -464,11 +493,33 @@ def _hand_listing_all(outputs):
     return files == ["2015_mrms_a.zarr", "2016_mrms_b.zarr"]
 
 
-def _hand_listing_bounds(outputs):
+def _gage_box_on_the_ground():
+    """The box 2500 m north, south, east and west of the two gages, measured on the ellipsoid."""
+    from pyproj import Geod
+
+    geod = Geod(ellps="WGS84")
+    reached = [
+        geod.fwd(lon, lat, azimuth, 2500.0)[:2]
+        for lon, lat in ((-76.33, 36.85), (-76.22, 36.93))
+        for azimuth in (0.0, 90.0, 180.0, 270.0)
+    ]
+    longitudes, latitudes = zip(*reached, strict=True)
+    return [min(longitudes), min(latitudes), max(longitudes), max(latitudes)]
+
+
+def _near_gage_box(value):
     import numpy as np
 
-    expected_bounds = np.array([260.0 - 2500.0, 30.0 - 2500.0, 260.0 + 2500.0, 30.0 + 2500.0], dtype="float64")
-    return bool(np.allclose(np.asarray(outputs["bounds"], dtype="float64"), expected_bounds, atol=1e-6))
+    # 1e-5 degrees is about 1 m; the metres of the UTM grid are shorter than ground metres by less than that
+    return bool(np.allclose(np.asarray(value, dtype="float64"), _gage_box_on_the_ground(), rtol=0.0, atol=1e-5))
+
+
+def _hand_listing_bounds(outputs):
+    return _near_gage_box(outputs["bounds"])
+
+
+def _right_listing_bounds(output, value):
+    return output == "bounds" and _near_gage_box(value)
 
 
 test_listing_year = equivalence(
@@ -491,16 +542,18 @@ test_listing_year_bounds = equivalence(
     _evidence(IEXT, 39, 52, "MRMS file listing and gage neighborhood bounds", "elementwise"),
     declaration=mrms_listing_bounds,
     new=red.new_side(MRMS_LISTING, lines=((50, 51),)),
-    case="year_bounds",
+    case="metres_year_bounds",
     hand_worked=_hand_listing_bounds,
+    right=_right_listing_bounds,
 )(mrms_listing_pick_bounds)
 
 test_listing_all_bounds = equivalence(
     _evidence(IEXT, 39, 52, "MRMS file listing and gage neighborhood bounds", "elementwise"),
     declaration=mrms_listing_bounds,
     new=red.new_side(MRMS_LISTING, lines=((50, 51),)),
-    case="all_bounds",
+    case="metres_all_bounds",
     hand_worked=_hand_listing_bounds,
+    right=_right_listing_bounds,
 )(mrms_listing_pick_bounds)
 
 
@@ -1023,7 +1076,7 @@ EXPECTED = [
         (dwld_hourly_surge, dwld_pick_hourly_surge, ("default_hourly_surge", "duplicates_hourly_surge")),
         (dwld_export, dwld_pick_export, ("default_export", "duplicates_export")),
         (mrms_listing_files, mrms_listing_pick_files, ("year", "all")),
-        (mrms_listing_bounds, mrms_listing_pick_bounds, ("year_bounds", "all_bounds")),
+        (mrms_listing_bounds, mrms_listing_pick_bounds, ("metres_year_bounds", "metres_all_bounds")),
         (at_gages_reference, at_gages_pick_reference, ("default",)),
         (at_gages_cut, at_gages_pick_cut, ("default_cut", "outside_cut")),
         (at_gages_statistics, at_gages_pick_statistics, ("default_statistics",)),

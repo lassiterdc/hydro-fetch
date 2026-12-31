@@ -1,0 +1,18 @@
+{
+  "archive": "npz-bytes:1:73dfc1f57cd54033f96b17dac46148d2e97f750ecd40fe186d1043c1dd1d640a",
+  "digests": {
+    "case": "da1f150355fd46c4bb6b84e69646412315f3da7691614b022d90315ac31aa7a4",
+    "environment": "0c47cdf65c7a3bd82a9fcc23a1252ffee68b4fec7ea7019492a4a0fca4727d89",
+    "picker": "109c17c0ad94ee6104114de91c3a1dbf50d24f23440e6c7b4420ab05cca24171",
+    "prepare": "1ddfbcbd9c97104d504a2a40ee7763681ee654d32f5a53e1f44b3e81b15e4427",
+    "texts": "96e6fd558bb4b928b5cf89f6924571177fe73862614c59df25031611f7eaf764"
+  },
+  "error": null,
+  "identity": {
+    "lock_digest": "ddef23cbadcc164718878a789d495fdee3496b26f9cbc4d04eba212c792bb180",
+    "machine": "x86_64",
+    "python_version": "3.11.15",
+    "settings_digest": "2b9345ad40ccaef01f6757efd93c2776f27677f1ec3dfcc8d6bbd5455438be33"
+  },
+  "source": "_old_code_to_refactor/hpc/_i_extract_mrms_at_gages.py:39-52"
+}
