@@ -2,13 +2,11 @@
 
 from __future__ import annotations
 
-import json
 import tomllib
 from pathlib import Path
 
 import numpy as np
 import pandas as pd
-import pytest
 import yaml
 
 from hydro_fetch.equivalence import method_pairs
@@ -111,26 +109,30 @@ def test_every_delivery_pair_is_listed_marked_and_measured():
         assert all(text.strip() and "unmeasured" not in text for text in measured), pair_id
 
 
-@pytest.mark.parametrize("trigger", ["push", "pull_request"])
-def test_the_workflow_runs_on_every_branch(trigger):
-    """No filter narrows the trigger, so a commit can pass its check before it reaches `develop`."""
-    workflow = yaml.safe_load((ROOT / ".github/workflows/divergence-ledger.yml").read_text(encoding="utf-8"))
+def test_the_workflow_runs_on_every_branch():
+    """No filter narrows the branches, so a commit can pass its checks before it reaches `develop`."""
+    workflow = yaml.safe_load((ROOT / ".github/workflows/checks.yml").read_text(encoding="utf-8"))
     triggers = workflow[True]  # YAML 1.1 reads the key `on` as a boolean.
 
-    assert trigger in triggers
-    assert triggers[trigger] is None
+    assert triggers["pull_request"] is None
+    assert triggers["push"]["branches"] == ["**"]
 
 
-def test_the_ruleset_requires_the_job_and_the_hook_runs_on_commit():
-    """The required check is the job's name on both branches, and the hook has no manual stage."""
-    workflow = yaml.safe_load((ROOT / ".github/workflows/divergence-ledger.yml").read_text(encoding="utf-8"))
-    ruleset = json.loads((ROOT / ".github/rulesets/divergence-ledger.json").read_text(encoding="utf-8"))
+def test_the_required_check_needs_the_job_and_the_hook_runs_on_commit():
+    """The one required check of both branches needs the job, and the hook has no manual stage."""
+    jobs = yaml.safe_load((ROOT / ".github/workflows/checks.yml").read_text(encoding="utf-8"))["jobs"]
+    settings = yaml.safe_load((ROOT / ".github/settings.yaml").read_text(encoding="utf-8"))
+    rulesets = settings["public_repository"]["rules"]
     hooks = yaml.safe_load((ROOT / ".pre-commit-config.yaml").read_text(encoding="utf-8"))
     hook = next(h for repo in hooks["repos"] for h in repo["hooks"] if h["id"] == "divergence-ledger")
 
-    checks = [c["context"] for rule in ruleset["rules"] for c in rule["parameters"]["required_status_checks"]]
-    assert checks == [workflow["jobs"]["divergence-ledger"]["name"]]
-    assert {"refs/heads/develop", "refs/heads/main"} <= set(ruleset["conditions"]["ref_name"]["include"])
-    assert ruleset["enforcement"] == "active"
+    assert "divergence-ledger" in jobs["checks-passed"]["needs"]
+    for branch in ("develop", "main"):
+        ruleset = rulesets[branch]
+        required = [rule["parameters"] for rule in ruleset["rules"] if rule["type"] == "required_status_checks"]
+        checks = [check["context"] for parameters in required for check in parameters["required_status_checks"]]
+        assert checks == [jobs["checks-passed"]["name"]]
+        assert ruleset["conditions"]["ref_name"]["include"] == [f"refs/heads/{branch}"]
+        assert ruleset["enforcement"] == "active"
     assert "stages" not in hook
     assert "default_stages" not in hooks

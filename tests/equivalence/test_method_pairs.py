@@ -345,9 +345,9 @@ def test_every_activation_gap_is_named_on_its_own(package, tmp_path):
         return method_pairs.activation_gaps(copy.root)
 
     def write_workflow(root: Path, text: str) -> None:
-        (root / ".github/workflows/divergence-ledger.yml").write_text(text, encoding="utf-8")
+        (root / method_pairs.WORKFLOW).write_text(text, encoding="utf-8")
 
-    found = gaps("workflow-file", lambda root: (root / ".github/workflows/divergence-ledger.yml").unlink())
+    found = gaps("workflow-file", lambda root: (root / method_pairs.WORKFLOW).unlink())
     assert any("workflow file" in gap for gap in found)
 
     found = gaps(
@@ -428,20 +428,29 @@ def test_every_activation_gap_is_named_on_its_own(package, tmp_path):
 
     found = gaps(
         "tags",
-        lambda root: write_workflow(root, ledger_package.WORKFLOW.replace('tags: ["v*"]', 'tags: ["docs-*"]')),
+        lambda root: write_workflow(root, ledger_package.WORKFLOW.replace("  workflow_call:\n", "")),
     )
-    assert any("tags v*" in gap for gap in found)
+    assert any("workflow_call" in gap for gap in found)
 
-    found = gaps("ruleset", lambda root: (root / ".github/rulesets/divergence-ledger.json").unlink())
-    assert any("ruleset" in gap for gap in found)
+    for name, old, new, expected in (
+        ("needs", "needs: [divergence-ledger]", "needs: []", "does not need divergence-ledger"),
+        ("always", "    if: always()\n", "", "if: always()"),
+        ("required-job", "  checks-passed:\n", "  other:\n", "job checks-passed is missing"),
+    ):
+        text = ledger_package.WORKFLOW.replace(old, new)
+        found = gaps(name, lambda root, text=text: write_workflow(root, text))
+        assert any(expected in gap for gap in found), name
 
-    def change_ruleset(root: Path) -> None:
-        ruleset = json.loads((root / ".github/rulesets/divergence-ledger.json").read_text(encoding="utf-8"))
-        ruleset["rules"][0]["parameters"]["required_status_checks"][0]["context"] = "other"
-        (root / ".github/rulesets/divergence-ledger.json").write_text(json.dumps(ruleset), encoding="utf-8")
+    found = gaps("settings", lambda root: (root / method_pairs.SETTINGS).unlink())
+    assert any("settings file" in gap for gap in found)
 
-    found = gaps("ruleset-job", change_ruleset)
-    assert any("ruleset" in gap for gap in found)
+    def drop_develop(root: Path) -> None:
+        settings = json.loads((root / method_pairs.SETTINGS).read_text(encoding="utf-8"))
+        del settings["public_repository"]["rules"]["develop"]
+        (root / method_pairs.SETTINGS).write_text(json.dumps(settings), encoding="utf-8")
+
+    found = gaps("settings-develop", drop_develop)
+    assert any("on develop" in gap for gap in found) and not any("on main" in gap for gap in found)
 
     found = gaps("hook-missing", lambda root: (root / ".pre-commit-config.yaml").unlink())
     assert any("pre-commit hook divergence-ledger is missing" in gap for gap in found)

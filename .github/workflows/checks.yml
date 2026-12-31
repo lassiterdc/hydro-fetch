@@ -1,6 +1,6 @@
-# Every check of the repository, as `scripts/check.py` runs it on a laptop. The job
-# `checks-passed` is the one check the branch rules ask for. Version tags are left to
-# `publish.yml`, which can call this workflow.
+# Every check of the repository, as `scripts/check.py` runs it on a laptop, and the check of the
+# divergence ledger. The job `checks-passed` is the one check the branch rules ask for. Version
+# tags are left to `publish.yml`, which can call this workflow.
 name: checks
 
 on:
@@ -100,9 +100,22 @@ jobs:
           retention-days: 90
           if-no-files-found: error
 
+  divergence-ledger:
+    name: divergence-ledger
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.13"
+      - name: Check the divergence ledger
+        run: python3 src/hydro_fetch/equivalence/ledger_check.py
+
   checks-passed:
     name: checks-passed
-    needs: [check, tests, corpus, scan, package]
+    needs: [check, tests, corpus, scan, package, divergence-ledger]
     # A skipped required check counts as passed, so this job runs whatever the others did.
     if: always()
     runs-on: ubuntu-latest

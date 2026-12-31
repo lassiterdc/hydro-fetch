@@ -27,7 +27,7 @@ A change reaches `develop` or `main` through a pull request whose check `checks-
 git push -u origin HEAD
 
 gh pr create --base develop --fill
-gh pr update-branch                  # brings the branch up to date with its target
+git fetch origin && git merge origin/develop && git push   # brings the branch up to date with its target
 gh pr checks --watch                 # waits for the checks; run it again if none are listed yet
 gh pr merge --merge
 ```
