@@ -8,7 +8,7 @@ You build it from a commit and copy it to the cluster.
 You need `git`, `uv` and Docker. Apptainer does not have to be installed.
 
 ```bash
-python3 scripts/build_image.py --commit v0.2.0 --output ~/images
+python3 scripts/build_image.py --commit HEAD --output ~/images
 ```
 
 `--commit` takes a commit, a tag or a branch of your checkout. The commit is cloned anew, so changes
@@ -32,11 +32,12 @@ command prints the same digest. The image file appears only when the whole build
 Copy the file to the cluster and run a command in it:
 
 ```bash
-apptainer exec --cleanenv hydro-fetch-0.2.0.sif python -c "import hydro_fetch; print(hydro_fetch.__version__)"
+apptainer exec hydro-fetch-{version}.sif python -c "import hydro_fetch; print(hydro_fetch.__version__)"
 ```
 
-Without `--cleanenv`, a variable that is already set on the host, for example `OMP_NUM_THREADS` set by
-a batch system, takes the place of the one in the image.
+A variable that is already set on the host, for example `OMP_NUM_THREADS` set by a batch system, does
+not replace the value in the image. To give one step another value, pass it with
+`--env OMP_NUM_THREADS=4`.
 
 ## Name the image in a run
 
