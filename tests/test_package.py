@@ -15,6 +15,9 @@ _spec = importlib.util.spec_from_file_location("check_package", ROOT / "scripts"
 check_package = importlib.util.module_from_spec(_spec)
 _spec.loader.exec_module(check_package)
 
+# A build stages files in the checkout, so under xdist one process does all the builds of this file.
+pytestmark = pytest.mark.xdist_group("build")
+
 
 @pytest.fixture(scope="module")
 def built(tmp_path_factory):

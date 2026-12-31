@@ -283,3 +283,94 @@ def test_this_checkout_is_void_with_a_second_copy_on_the_path(tmp_path: Path) ->
     done = subprocess.run([sys.executable, "-m", "pytest"], cwd=ROOT, env=env, capture_output=True, text=True)
     assert done.returncode == 7, done.stdout
     assert done.stdout.rstrip().endswith("verdict: VOID")
+
+
+# What differs between any two runs, and the arguments, which name the processes.
+OWN_TO_A_RUN = {"started", "duration", "arguments"}
+SKIPPING = """
+import pytest
+@pytest.mark.skip(reason='no key')
+def test_marked(): pass
+def test_inside(): pytest.skip('no data')
+@pytest.mark.xfail(reason='not built')
+def test_expected(): assert False
+"""
+NEEDS = "import pytest\ndef needs(): pytest.importorskip('no_such_module')\n"
+SKIPPED_FILE = "from tests.helper import needs\nneeds()\n"
+PARALLEL = {
+    "pass": ({"test_a": PASSING, "test_b": PASSING}, []),
+    "selection": ({"test_a": PASSING}, ["-k", "one"]),
+    "failure": (
+        {
+            "test_a": "import time\ndef test_slow(): time.sleep(0.5); assert False\ndef test_two(): pass\n",
+            "test_b": "def test_quick(): assert False\n",
+        },
+        [],
+    ),
+    "skips": ({"test_a": SKIPPING, "test_b": PASSING}, []),
+    # xdist passes on one of two reports with the same text.
+    "files skipped alike": ({"helper": NEEDS, "test_a": SKIPPED_FILE, "test_b": SKIPPED_FILE, "test_c": PASSING}, []),
+    "unreadable file": ({"test_a": PASSING, "test_b": "import no_such_module\n"}, []),
+    "nothing collected": ({}, []),
+}
+
+
+def both(checkout: Checkout, *args: str, source: Path | None = None) -> list[tuple[int, dict[str, str]]]:
+    """A serial run and one in two processes: their status and their record."""
+    runs = []
+    for processes in ([], ["-n", "2"]):
+        status, output, record = checkout.run(*processes, *args, source=source)
+        assert output.rstrip().endswith(f"verdict: {record['verdict']}"), output
+        assert output.count("run record") == 1
+        assert not list(checkout.temporary.iterdir())
+        runs.append((status, {name: value for name, value in record.items() if name not in OWN_TO_A_RUN}))
+    return runs
+
+
+@pytest.mark.parametrize("case", PARALLEL)
+def test_two_processes_give_the_record_of_a_serial_run(checkout: Checkout, case: str) -> None:
+    files, args = PARALLEL[case]
+    checkout.write(**files)
+    serial, parallel = both(checkout, *args)
+    assert parallel == serial
+
+
+def test_two_processes_on_another_copy_are_void_as_a_serial_run_is(checkout: Checkout, tmp_path: Path) -> None:
+    other = tmp_path / "other"
+    shutil.copytree(checkout.root / "src", other)
+    checkout.write(test_a=PASSING)
+    serial, parallel = both(checkout, source=other)
+    assert parallel == serial
+    assert (parallel[0], parallel[1]["verdict"]) == (7, "VOID")
+
+
+def test_another_copy_in_a_worker_alone_makes_the_run_void(checkout: Checkout, tmp_path: Path) -> None:
+    other = tmp_path / "other"
+    shutil.copytree(checkout.root / "src", other)
+    checkout.write(test_a="import pathlib\ndef test_one(): pathlib.Path('reached').touch()\n")
+    (checkout.root / "conftest.py").write_text(
+        f"import os, sys\nif os.environ.get('PYTEST_XDIST_WORKER') == 'gw1': sys.path.insert(0, {str(other)!r})\n"
+    )
+    status, output, record = checkout.run("-n", "2")
+    assert (status, record["verdict"], record["whole"], record["tests"]) == (7, "VOID", "no", ""), output
+    assert record["tested_code"] == str(other / "hydro_fetch" / "__init__.py")
+    assert record["expected_code"] == str(checkout.root / "src" / "hydro_fetch" / "__init__.py")
+    assert not (checkout.root / "reached").exists()
+    assert not list(checkout.temporary.iterdir())
+
+
+def test_a_crashed_worker_is_a_fail_that_names_the_test(checkout: Checkout) -> None:
+    checkout.write(test_a="import os\ndef test_dies(): os._exit(1)\n", test_b=PASSING)
+    status, output, record = checkout.run("-n", "2")
+    assert (status, record["verdict"]) == (1, "fail"), output
+    assert record["failed"] == "tests/test_a.py::test_dies: the worker running it crashed"
+    assert record["lost_workers"]
+    assert not record["not_reached"]
+    assert not list(checkout.temporary.iterdir())
+
+
+def test_an_interrupt_in_a_worker_does_not_count_as_a_failure(checkout: Checkout) -> None:
+    checkout.write(test_a="def test_stops(): raise KeyboardInterrupt\n")
+    status, output, record = checkout.run("-n", "2")
+    assert (status, record["verdict"], record["failed"]) == (2, "fail", ""), output
+    assert record["not_reached"] == "tests/test_a.py::test_stops: the run ended early"

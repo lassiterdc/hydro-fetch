@@ -20,11 +20,13 @@ def test_one():
     assert shutil.which("uv").endswith("/work/bin/uv")
 """
 FAILING = "def test_one(): assert False\n"
-LOCK = 'version = 1\n\n[options]\nexclude-newer-span = "P3D"\n'
+XDIST = '[[package]]\nname = "pytest-xdist"\n'
+LOCK = 'version = 1\n\n[options]\nexclude-newer-span = "P3D"\n\n' + XDIST
 MACHINE = "outputs_root: {root}\nslurm:\n  account: made-up-account\n  partition: made-up-partition\n"
 
 # `uv run ... python ARGS` starts the Python of this test. `uv sync` writes an environment
-# whose Python is that one too, with the package of the project on its path.
+# whose Python is that one too, with the package of the project on its path. A lock
+# file without pytest-xdist gives an environment in which it cannot be imported.
 UV = """
 import os, shlex, sys
 from pathlib import Path
@@ -41,7 +43,13 @@ project = Path(sys.argv[sys.argv.index("--project") + 1])
 python = project / ".venv" / "bin" / "python"
 python.parent.mkdir(parents=True)
 source = shlex.quote(str(project / "src"))
-python.write_text(f'#!/bin/sh\\nPYTHONPATH={{source}} exec {{shlex.quote(sys.executable)}} "$@"\\n')
+settings = f"PYTHONPATH={{source}}"
+if 'name = "pytest-xdist"' not in (project / "uv.lock").read_text():
+    hidden = project / ".venv" / "hidden"
+    (hidden / "xdist").mkdir(parents=True)
+    (hidden / "xdist" / "__init__.py").write_text("raise ImportError('not in the lock file')")
+    settings = f"PYTEST_DISABLE_PLUGIN_AUTOLOAD=1 PYTHONPATH={{shlex.quote(str(hidden))}}:{{source}}"
+python.write_text(f'#!/bin/sh\\n{{settings}} exec {{shlex.quote(sys.executable)}} "$@"\\n')
 python.chmod(0o755)
 """
 
@@ -157,11 +165,12 @@ class Cluster:
 
     def run(self, job: Job, **environment: str) -> int:
         """Run the job text as the cluster would: in the run folder, with its output in the named file."""
+        env = {key: value for key, value in self.environment.items() if key != "SLURM_CPUS_PER_TASK"}
         with open(job.option("output"), "w") as output:
             done = subprocess.run(
                 ["bash", str(job.text)],
                 cwd=job.folder,
-                env=self.environment | environment,
+                env=env | environment,
                 stdout=output,
                 stderr=subprocess.STDOUT,
                 timeout=60,
@@ -329,3 +338,21 @@ def test_sbatch_receives_what_the_machine_file_states(cluster: Cluster) -> None:
     assert job.option("partition") == "made-up-partition"
     assert job.folder.parent == cluster.outputs
     assert Path(job.option("output")) == job.folder / "output.txt"
+
+
+def test_sbatch_is_asked_for_the_cores_of_the_test_processes(cluster: Cluster) -> None:
+    job = cluster.submitted()
+    assert (job.option("cpus-per-task"), job.option("mem")) == ("8", "16G")
+
+
+@pytest.mark.parametrize(("lock", "processes"), [(LOCK, "-n 2 "), (LOCK.replace(XDIST, ""), "")])
+def test_the_job_uses_its_cores_only_with_xdist_in_the_lock_file(cluster: Cluster, lock: str, processes: str) -> None:
+    if lock != LOCK:
+        (cluster.root / "uv.lock").write_text(lock)
+        cluster.commit()
+    job = cluster.submitted()
+    # Slurm sets this in the job, to the number that sbatch was asked for.
+    assert cluster.run(job, SLURM_CPUS_PER_TASK="2") == 0, (job.folder / "output.txt").read_text()
+    record = job.record()
+    assert record["verdict"] == "pass"
+    assert record["arguments"].startswith("-n 2 " if processes else "--junitxml")

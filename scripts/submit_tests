@@ -18,8 +18,17 @@ run_job() {
     local run=$1 purpose=$2 status=0 tmp
     # On the node: the tests write many small files, which is slow on a shared disk.
     tmp=$(mktemp -d) && cd "$run/work/code" || exit 1
-    env -i PATH="$PWD/.venv/bin:$run/work/bin:/usr/local/bin:/usr/bin:/bin" HOME="$run/work/home" TMPDIR="$tmp" LANG=C.UTF-8 \
-        python -m pytest --junitxml="$run/record.xml" ${purpose:+"--purpose=$purpose"} || status=$?
+    # One thread for each process: the cores are for the test processes.
+    local clean=(env -i PATH="$PWD/.venv/bin:$run/work/bin:/usr/local/bin:/usr/bin:/bin" HOME="$run/work/home"
+        TMPDIR="$tmp" LANG=C.UTF-8 OMP_NUM_THREADS=1)
+    # One test process for each core of the job. A commit whose lock file has no pytest-xdist runs in one.
+    local cores=${SLURM_CPUS_PER_TASK:-1} parallel=()
+    if ((cores > 1)) && "${clean[@]}" python -c 'import xdist' 2>/dev/null; then
+        # loadgroup keeps the tests of one xdist_group mark in one process.
+        parallel=(-n "$cores" --dist loadgroup)
+    fi
+    "${clean[@]}" python -m pytest "${parallel[@]}" --junitxml="$run/record.xml" ${purpose:+"--purpose=$purpose"} ||
+        status=$?
     cd "$run" && rm -rf work "$tmp" || exit 1
     exit "$status"
 }
@@ -77,6 +86,7 @@ print(machine["slurm"]["account"], machine["slurm"]["partition"])
     "${tools[@]}" ${limit:+"UV_EXCLUDE_NEWER=$limit"} \
         uv sync --quiet --no-cache --locked --extra test --project "$work/code"
 
+    # Memory: the suite in one process peaks at 1.9 GB, and 8 processes of that size need 15.2 GB.
     local job
     job=$({
         echo '#!/bin/bash'
@@ -84,7 +94,7 @@ print(machine["slurm"]["account"], machine["slurm"]["partition"])
         printf 'run_job %q %q\n' "$run" "$purpose"
     } | "${clean[@]}" ${SLURM_CONF:+SLURM_CONF="$SLURM_CONF"} sbatch --parsable --export=NIL --no-requeue \
         --account="${slurm% *}" --partition="${slurm#* }" --job-name=hydro-fetch-tests \
-        --nodes=1 --ntasks=1 --cpus-per-task=1 --mem=8G --time=60 --chdir="$run" --output="$run/output.txt")
+        --nodes=1 --ntasks=1 --cpus-per-task=8 --mem=16G --time=60 --chdir="$run" --output="$run/output.txt")
     trap - EXIT
     echo "job $job tests $commit in $run"
 }
