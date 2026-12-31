@@ -23,8 +23,8 @@ repos:
         pass_filenames: false
         always_run: true
 
-  # The divergence ledger check. It rests while no pair exists: manual only until the first
-  # pair lands, then the change that adds the first pair makes it run on every commit.
+  # The divergence ledger check, on every commit. The workflow of the same name is the gate; this
+  # hook only tells sooner.
   - repo: local
     hooks:
       - id: divergence-ledger
@@ -33,4 +33,3 @@ repos:
         language: system
         pass_filenames: false
         always_run: true
-        stages: [manual]

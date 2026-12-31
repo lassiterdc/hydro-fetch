@@ -25,7 +25,7 @@ LEGACY_FILE = "_old_code_to_refactor/small.py"
 EXTRACTION_KEY = f"{LEGACY_FILE}:1-3"
 EXTRACTION_TEXT = "def legacy_c(text):\n    return text.strip()\n"
 
-METHODS = """from hydro_fetch.equivalence.method_pairs import replaces
+METHODS = """from hydro_fetch.markers import replaces
 
 
 @replaces("smallpkg.methods:legacy_a", pair_id="pair-a")

@@ -940,24 +940,21 @@ def test_days_read_applies_a_whole_period_margin(tmp_path):
 def test_the_shipped_delivery_options_state_their_facts():
     registry = load_registry()
     supported = [
-        option
-        for decision in registry.decisions.values()
+        (name, option)
+        for name, decision in registry.decisions.items()
         for option in decision.options.values()
         if option.state == "supported"
     ]
-    assert len(supported) == 8
-    for option in supported:
+    assert len(supported) == 9
+    periods = {Kind("rate", "period"), Kind("amount", "period"), Kind("level", "period")}
+    for name, option in supported:
         assert option.gives == "product"
         assert option.value_version == "1"
         assert option.datum_from == "input"
         assert option.margins == {"input": Margin(cells=0, days_before=0, days_after=0)}
         assert option.result_grid == ResultGrid("input", role="input")
-        assert len(option.kinds) == 5
-        gives = {row.gives for row in option.kinds}
-        assert gives == {
-            Kind("rate", "instant"),
-            Kind("rate", "period"),
-            Kind("amount", "period"),
-            Kind("level", "instant"),
-            Kind("level", "period"),
-        }
+        gives = [row.gives for row in option.kinds]
+        # Only an interval has an end to move a stamp from.
+        instants = set() if name == "delivery_stamps" else {Kind("rate", "instant"), Kind("level", "instant")}
+        assert len(gives) == len(set(gives))
+        assert set(gives) == periods | instants

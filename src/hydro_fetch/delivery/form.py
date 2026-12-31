@@ -11,7 +11,7 @@ code that writes every form, so a change to that code is stated like a change to
 from __future__ import annotations
 
 from collections.abc import Callable, Mapping
-from dataclasses import dataclass
+from dataclasses import dataclass, field
 from importlib import import_module
 from typing import Any
 
@@ -33,16 +33,24 @@ class Form:
     between the first and the last time of the delivery or the run is refused.
     ``name_length``: the byte limit of a name in this format, or None when names are kept whole.
     ``settings``: the request keys the form itself requires, beyond the shared keys.
+    ``holds_intervals``: the form's reader applies a value from its stamp for one time step, so
+    stamps at the end of an interval are moved to its start and the last row covers its interval.
+    ``refuses``: the treatments of missing readings that do not suit the form, each with the reason.
     ``check``: called by ``deliver`` as ``check(data, fields, settings)`` after the product is
     read and before any change; it raises ``DeliveryError`` when the request does not suit the
     form. ``fields`` holds the product's record fields, either canonical JSON text or decoded.
+    ``uses``: for a format whose reader treats several quantities differently, the facts of each
+    use by its name. The request then names one under ``use``, and the other facts here are not read.
     """
 
     fills_gaps: bool = False
     fixed_offset: bool = False
     name_length: int | None = None
     settings: tuple[str, ...] = ()
+    holds_intervals: bool = False
+    refuses: Mapping[str, str] = field(default_factory=dict)
     check: Callable[..., None] | None = None
+    uses: Mapping[str, Form] = field(default_factory=dict)
 
 
 def load_form(name: Any) -> Form:

@@ -211,7 +211,14 @@ def dwld_pick_export(namespace):
     shp = Path(namespace["f_out_a_shp"]).read_bytes()
     point = struct.unpack_from("<2d", shp, 112)
     lines = Path(namespace["f_out_swmm_waterlevel"]).read_text(encoding="utf-8").splitlines()
+    table = pd.read_csv(namespace["f_water_level_storm_surge"], parse_dates=["date_time"])
+    hourly = pd.read_csv(namespace["f_water_level_storm_surge_hrly"], parse_dates=["date_time"])
     return {
+        "csv_time": table["date_time"].to_numpy().astype("datetime64[s]"),
+        "csv_waterlevel": table["waterlevel_ft"].to_numpy().astype("f8"),
+        "csv_tide": table["tide_ft"].to_numpy().astype("f8"),
+        "csv_hourly_time": hourly["date_time"].to_numpy().astype("datetime64[s]"),
+        "csv_hourly_waterlevel": hourly["waterlevel_ft_hrly"].to_numpy().astype("f8"),
         "gage_point_coordinates": np.array([point[0], point[1]], dtype="f8"),
         "metadata_name": np.array([meta["name"]], dtype=str),
         "metadata_lat": np.array(meta["lat"], dtype="f8"),
@@ -248,6 +255,13 @@ _hand_dwld_default_hourly_surge = {"hourly_surge_ft": lambda value: list(value) 
 _hand_dwld_duplicates_hourly_surge = {"hourly_surge_ft": lambda value: list(value) == [3.0]}
 
 _hand_dwld_default_export = {
+    "csv_time": lambda value: (
+        list(value.astype("datetime64[s]").astype(str)) == ["2020-01-01T05:00:00", "2020-01-01T05:06:00"]
+    ),
+    "csv_waterlevel": lambda value: list(value) == [3.0, 3.5],
+    "csv_tide": lambda value: list(value) == [1.0, 1.5],
+    "csv_hourly_time": lambda value: list(value.astype("datetime64[s]").astype(str)) == ["2020-01-01T05:00:00"],
+    "csv_hourly_waterlevel": lambda value: list(value) == [2.0],
     "metadata_name": lambda value: list(value) == ["Sewells Point"],
     "metadata_lat": lambda value: float(value) == 36.9467,
     "metadata_lng": lambda value: float(value) == -76.3308,
@@ -263,6 +277,13 @@ _hand_dwld_default_export = {
 }
 
 _hand_dwld_duplicates_export = {
+    "csv_time": lambda value: (
+        list(value.astype("datetime64[s]").astype(str)) == ["2020-01-01T05:00:00", "2020-01-01T05:12:00"]
+    ),
+    "csv_waterlevel": lambda value: list(value) == [3.0, 5.0],
+    "csv_tide": lambda value: list(value) == [1.0, 1.0],
+    "csv_hourly_time": lambda value: list(value.astype("datetime64[s]").astype(str)) == ["2020-01-01T05:12:00"],
+    "csv_hourly_waterlevel": lambda value: list(value) == [4.0],
     "metadata_name": lambda value: list(value) == ["Sewells Point"],
     "metadata_lat": lambda value: float(value) == 36.9467,
     "metadata_lng": lambda value: float(value) == -76.3308,

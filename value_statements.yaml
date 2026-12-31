@@ -81,6 +81,10 @@ shared:
   change: same
   reason: records and forms gain a run identifier and a run end can be added to a sidecar; computed values
     are unchanged
+- digest: 41799713b01c394f88f1774ccde432921a8e9960bfb8ec642087a33b0c78f278
+  label: '1'
+  change: same
+  reason: the marker that names replaced old code stands with the other markers; computed values are unchanged
 options:
   delivery_clock.zone:
   - digest: f97f34807f393e26b946900193ead95a8d7ebe2ee7d7ff2d45be545f13d5c43b
@@ -96,6 +100,14 @@ options:
     label: '1'
     change: new
     reason: first recorded state of the code that writes the delivery forms
+  - digest: 64ae07850db3adbdf9e89ca6c1cb11c4c5f2a7365723fc8ec7f32ae8841a4a04
+    label: '1'
+    change: same
+    reason: adds rainfall to the SWMM form; the files of water levels, tables and shapefiles are unchanged
+  - digest: 9b140751a53bf35590ee6a2ecbf1c753091040c4318d9c82e74d99820ee848b3
+    label: '1'
+    change: same
+    reason: names the old code each writer replaces; the files are unchanged
   delivery_missing_ends.dry:
   - digest: 97e19fe23e5c5163c13eb7c8ad137ab93173a37795a2a4578ce275e11916acc0
     label: '1'
@@ -141,6 +153,15 @@ options:
     label: '1'
     change: same
     reason: a delivery step states which input variable each output reads; computed values are unchanged
+  delivery_stamps.interval_start:
+  - digest: 179f0471e1301252e54ef7114853a36dde8307a59e43b616c72d1103cdedc0cf
+    label: '1'
+    change: new
+    reason: first recorded state of the step that moves stamps to the start of their interval
+  - digest: b0f89c20fe21d37f05bb156df8368be2c408992ee368ddf4214c5c245ea0d137
+    label: '1'
+    change: same
+    reason: names the old code it replaces; computed values are unchanged
   delivery_units.linear:
   - digest: a6ba1bf1ec9ff3f097b0d9c5b670461dccdebb9cfaf0cd5f6fd59e9cdb2089b2
     label: '1'

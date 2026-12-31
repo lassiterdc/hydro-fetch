@@ -1,7 +1,8 @@
 """Pair a current method with its legacy side, and swap a product's paired steps.
 
-``@replaces(legacy, pair_id=...)`` marks a current method and returns it unchanged. The committed
-list of pairs, ``method_pairs.json``, is generated from the decorators by this module with
+``@replaces(legacy, pair_id=...)`` of ``hydro_fetch.markers`` marks a current method and returns it
+unchanged; it stands there because code that computes values may not import this package. The
+committed list of pairs, ``method_pairs.json``, is generated from the decorators by this module with
 ``python -m hydro_fetch.equivalence.method_pairs --write``. The ``ast`` scan it uses lives in
 ``ledger_check``, which may import nothing of the package.
 
@@ -35,7 +36,6 @@ __all__ = [
     "load_pairs",
     "pairs_text",
     "preserved_methods",
-    "replaces",
     "scan_pairs",
     "swap_preserved",
     "unpaired_methods",
@@ -78,24 +78,6 @@ class Swapped:
         if self.ledger_version is None:
             return None
         return {"ledger_version": self.ledger_version, "pairs": list(self.pairs or ())}
-
-
-def replaces(legacy: str, *, pair_id: str):
-    """Mark the current method as replacing `legacy` under `pair_id`; return the function unchanged.
-
-    `legacy` is ``module:function`` of a preserved method, or the key of a stored extraction such
-    as ``path:207-273``. The scan that builds the list of pairs reads this decorator from the
-    source with ``ast``.
-    """
-    if not isinstance(legacy, str) or not legacy:
-        raise ValueError("legacy must be a non-empty string")
-    if not isinstance(pair_id, str) or not pair_id:
-        raise ValueError("pair_id must be a non-empty string")
-
-    def mark(function):
-        return function
-
-    return mark
 
 
 # The list of pairs.
