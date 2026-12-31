@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "pageVersion": "sha256:169149db4d3657692f2a80884ba57247f09b5b9c71e5bca301bcb3bdf2a3fabb",
+  "pageVersion": "sha256:a68fcf61864f9812fd455247266f5b6d1dd34d47bd3e6dc9dd158695820b725a",
   "claims": [
     {
       "id": "claim_9d790cb28b444fe0815f0256a8ea15d5",
@@ -104,14 +104,18 @@
     },
     {
       "id": "claim_45e87bdb5dea44de9fd7638356903ebc",
-      "statement": "The equivalence workflow runs a frozen uv test matrix on Python 3.11–3.13, a separate locked Python 3.13 corpus job, and a locked release check for pushes to main. Default pytest collection excludes corpus and locked directories.",
+      "statement": "checks.yml runs the default tests on Python 3.11 and 3.14, a corpus job through scripts/check.py and a divergence-ledger job; default pytest collection excludes corpus and locked directories.",
       "evidence": [
         {
-          "resource": "repo://.github/workflows/equivalence.yml#L1-L41",
-          "version": "repo-lines-v1:sha256:49ea7ca640a9322ac66c5f3e14082d869007a667b897242583495fb285deddad:eyJzZWxlY3RlZExpbmVDb3VudCI6NDEsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjRjMTRmZWE5ZDE1YWFhMDdhNTUzYzY5ZGU0ZGJjMjg4MzdmOGQzY2Y5OTEzMjI5NjJhZWRjNTZlZmFmZDliZTAiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjA3M2VjMWYwYjFjYjkzYTgzYjE2MTlkYjMzYWZkZDZhYmE3MDExN2NjYTg4MDdhMDFmM2NiOTI4OTlmYzBmNmYiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjowLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjowLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUifQ"
+          "resource": "repo://.github/workflows/checks.yml#L1-L127",
+          "version": "repo-lines-v1:sha256:a9650b64501579c50d9be9e5bd4ca6ef9413e1dc6d361d80da87ee27b1707d12:eyJzZWxlY3RlZExpbmVDb3VudCI6MTI3LCJmaXJzdFNlbGVjdGVkTGluZUhhc2giOiI2ZjMyMjM5NmQzZDc1OTIzODdkMTUxZWYwZGY0Yzc2ZDUxY2Y5YzUxZjk0ZGIyN2VmNGIyMWYwZWUzNTAwYjM1IiwibGFzdFNlbGVjdGVkTGluZUhhc2giOiJjYjM4YjRiNGE1ZTM1ZDRhMWJkOTU5ODM5M2U5MTdjZjIyMjZlYjhkNzcxMmNmMWEyMTM2YzlkYmM1YmQzYTc2IiwicHJlY2VkaW5nQ29udGV4dExpbmVDb3VudCI6MCwicHJlY2VkaW5nQ29udGV4dEhhc2giOiJlM2IwYzQ0Mjk4ZmMxYzE0OWFmYmY0Yzg5OTZmYjkyNDI3YWU0MWU0NjQ5YjkzNGNhNDk1OTkxYjc4NTJiODU1IiwiZm9sbG93aW5nQ29udGV4dExpbmVDb3VudCI6MCwiZm9sbG93aW5nQ29udGV4dEhhc2giOiJlM2IwYzQ0Mjk4ZmMxYzE0OWFmYmY0Yzg5OTZmYjkyNDI3YWU0MWU0NjQ5YjkzNGNhNDk1OTkxYjc4NTJiODU1In0"
         },
         {
-          "resource": "repo://pyproject.toml#L57-L67",
+          "resource": "repo://scripts/check.py#L1-L203",
+          "version": "repo-lines-v1:sha256:2948817ac4c1eb819f06d1b38976502f2c888c6aa634a21b5ffd1c2826ed27d4:eyJzZWxlY3RlZExpbmVDb3VudCI6MjAzLCJmaXJzdFNlbGVjdGVkTGluZUhhc2giOiJkNjgyY2JkYjRjOGIwNzUxOGJmNDg2YzU4OTkwZmMzOTE3ODNhYTIwYTkxNmJmYjI3YWQyMTFlYjFkNWMzNjQyIiwibGFzdFNlbGVjdGVkTGluZUhhc2giOiI5NjM3MjZiMDVkMzg5ZWIwOTczOTUwYTA5NDljM2UwOGIwOWFjZmY0YjY4ODcxMWMwNWMyMjIzMjA4NGIyYzRlIiwicHJlY2VkaW5nQ29udGV4dExpbmVDb3VudCI6MCwicHJlY2VkaW5nQ29udGV4dEhhc2giOiJlM2IwYzQ0Mjk4ZmMxYzE0OWFmYmY0Yzg5OTZmYjkyNDI3YWU0MWU0NjQ5YjkzNGNhNDk1OTkxYjc4NTJiODU1IiwiZm9sbG93aW5nQ29udGV4dExpbmVDb3VudCI6MCwiZm9sbG93aW5nQ29udGV4dEhhc2giOiJlM2IwYzQ0Mjk4ZmMxYzE0OWFmYmY0Yzg5OTZmYjkyNDI3YWU0MWU0NjQ5YjkzNGNhNDk1OTkxYjc4NTJiODU1In0"
+        },
+        {
+          "resource": "repo://pyproject.toml#L96-L106",
           "version": "repo-lines-v1:sha256:753ba51eeb0a4500badafe0f5e7e57a0d906967d62f5230095ae5bcde4cd4b17:eyJzZWxlY3RlZExpbmVDb3VudCI6MTEsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6Ijg2NzZlNjQxNDY1YTY1NTFlOWU5Y2ZmZDdmYWExZTZhNDJmOWI3MjQ4MDk4MTNjOTAzZDdlZGNiNTJmMzAwNmYiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjE4YjYxZGY0ZjgwZjdjOTJhMGVlOGU2YmNlMDNiNzlkM2UzNmVjNTI1MzE2YTczM2ZhOTRmYjM1MzM0ODk0NjMiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjQ1OGEwMDFjNzIxMDRiYTA3ZjhhNzYxMzBiNDlhNzIzNmU3ZDkzNzIzYjA0MmQzZDdhOWM1ZjM3ZTE3NDk3MjQiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjowLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUifQ"
         }
       ]
