@@ -87,10 +87,7 @@ def convert(clone: Path, context: Path, sha: str, version: str, work: Path, name
     for folder in ("cache", "tmp"):
         (work / folder).mkdir()
     # Apptainer needs a known user, so it runs as root and hands what it wrote back to the owner of /work.
-    script = (
-        "trap 'chown -R --reference=/work /work' EXIT; "
-        'apptainer build "/work/$1" docker-archive:/work/image.tar'
-    )
+    script = "trap 'chown -R --reference=/work /work' EXIT; apptainer build \"/work/$1\" docker-archive:/work/image.tar"
     run(
         "docker", "run", "--rm", "--platform", PLATFORM, "--volume", f"{work}:/work",
         "--env", "APPTAINER_CACHEDIR=/work/cache", "--env", "APPTAINER_TMPDIR=/work/tmp",
