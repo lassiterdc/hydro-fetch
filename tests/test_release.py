@@ -187,12 +187,18 @@ def report(folder: Path, verdict: str, whole: str) -> None:
 
 def test_the_notes_name_what_is_left_out_and_need_a_whole_run_that_passed(tmp_path):
     report(tmp_path / "good/test-report-3.11", "pass", "yes")
+    (tmp_path / "good/test-report-corpus").mkdir()
+    (tmp_path / "good/test-report-corpus/locked.xml").write_text(
+        '<testsuites><testsuite><testcase classname="tests.d" name="test_e"><skipped message="no data"/>'
+        "</testcase></testsuite></testsuites>"
+    )
     target = tmp_path / "notes.md"
     arguments = ["notes", "--tag", "v0.2.0rc1", "--output", str(target), "--reports"]
     assert release.main([*arguments, str(tmp_path / "good")]) == 0
     text = target.read_text(encoding="utf-8")
     assert "trial" in text and "- acquisition: " in text and "- `tests/a.py::test_c: why`" in text
     assert "- estate: " not in text
+    assert "- `tests/d.py::test_e - no data`" in text
     for verdict, whole in (("fail", "yes"), ("pass", "no")):
         report(tmp_path / f"{verdict}-{whole}", verdict, whole)
         assert release.main([*arguments, str(tmp_path / f"{verdict}-{whole}")]) == 1

@@ -59,7 +59,7 @@ jobs:
           path: dist/
       - uses: actions/download-artifact@v6
         with:
-          pattern: test-report-3.*
+          pattern: test-report-*
           path: reports/
       - run: python3 scripts/release.py checksums --files dist
       - run: python3 scripts/release.py record --reports reports | tee -a "$GITHUB_STEP_SUMMARY"
@@ -145,7 +145,7 @@ jobs:
           path: dist/
       - uses: actions/download-artifact@v6
         with:
-          pattern: test-report-3.*
+          pattern: test-report-*
           path: reports/
       - run: python3 scripts/release.py checksums --files dist
       - run: python3 scripts/release.py notes --tag "$GITHUB_REF_NAME" --reports reports --output notes.md
@@ -169,7 +169,7 @@ jobs:
           path: dist/
       - uses: actions/download-artifact@v6
         with:
-          pattern: test-report-3.*
+          pattern: test-report-*
           path: reports/
       - run: python3 scripts/release.py checksums --files dist
       - run: python3 scripts/release.py notes --tag "$GITHUB_REF_NAME" --reports reports --output notes.md
