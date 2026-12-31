@@ -620,7 +620,7 @@ def _facts_of_file(name: str, path: str | Path) -> Facts:
         for value in json.loads(root["retrieved_span"])["valid_time"]:
             stamp = pandas.Timestamp(value)
             if stamp.tzinfo is None:
-                stamp = stamp.tz_localize(zone)
+                stamp = stamp.tz_localize("UTC")
             stamps.append(stamp.tz_convert("UTC").tz_localize(None))
         extent = {"valid_time": [stamp.isoformat() for stamp in stamps]}
         days = span_days(extent, position=position, timestep=timestep)

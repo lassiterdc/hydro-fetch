@@ -406,12 +406,12 @@ def test_an_entry_of_months_begins_with_its_first_month():
     assert (found.kind, found.unit) == ("amount", "mm")
 
 
-@pytest.mark.parametrize(("zone", "hour"), [("+00:00", 0), ("+02:00", 22)])
-def test_stamps_on_a_fixed_offset_clock_are_read_as_utc(tmp_path, zone, hour):
+@pytest.mark.parametrize("zone", ["+00:00", "+02:00"])
+def test_a_stamp_without_a_zone_is_utc_whatever_clock_the_file_states(tmp_path, zone):
     path = product(tmp_path / "clock.nc", "amount", span=("2026-01-01T00:00", "2026-01-31T00:00"))
     edit_sidecar(path, timezone=json.dumps(zone))
 
-    assert facts_of_files("clock", [path]).first.hour == hour
+    assert facts_of_files("clock", [path]).first.hour == 0
 
 
 def test_a_named_time_zone_is_refused_by_name(tmp_path):
