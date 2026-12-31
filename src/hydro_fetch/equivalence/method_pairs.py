@@ -437,7 +437,10 @@ def _ruleset_gaps(root: Path) -> list[str]:
             continue
         if _ruleset_requires_job(text):
             return []
-    return [f"ruleset under {RULESETS}/ requiring {JOB_ID} on develop and main is missing"]
+    return [
+        f"ruleset under {RULESETS}/ requiring {JOB_ID} on develop and main is missing"
+        " (once committed, also apply it to the GitHub repository; the file alone blocks no merge)"
+    ]
 
 
 def _hook_gaps(root: Path) -> list[str]:
