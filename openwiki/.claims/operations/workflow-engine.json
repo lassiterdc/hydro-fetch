@@ -1,0 +1,134 @@
+{
+  "schemaVersion": 1,
+  "pageVersion": "sha256:cd31fe0c1c93c77ec51ecbba287f92899742fcfb27a5053cc13772a21d5c5385",
+  "claims": [
+    {
+      "id": "claim_6d1d327a40e443dbaec0297535206325",
+      "statement": "The engine takes validated work units and ordered tasks, not project requests; retrieval units require a size or bound, and tasks may depend only on known units and earlier tasks.",
+      "evidence": [
+        {
+          "resource": "repo://docs/limits.md#L19-L26",
+          "version": "repo-lines-v1:sha256:370e2f981f8c661a52c30a380344ae5d677f09fcbad564386265fc727fa92de5:eyJzZWxlY3RlZExpbmVDb3VudCI6OCwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiNmIyNDAxOTU5OGQyYTYwYTkyNzEyMjY3Y2IxMGI0NjljOTYwNjZmNzU5NmMwZDQ0NzExOTZmNmY3MDI5NDc2MSIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiYjQ3N2RlZGFhYzE2YmYxY2E4ZGU5YzUwMjJmYzUyMjNlMWU5MDZjYjcwZTA0YzU2Mzk3N2E3MDViMGIwYjk1NyIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiMmFmYzdlNWY4ZDM0MjNiYzIyYjNhOTBjNTAwODgzZjE2ZTg3MWQ1YmZmYjNmNjBlYTYxM2JiZTJmNTFkZGJlYyIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiYzVkMTVjNjZjMDEyODgyYmRjOWZhNWJhMjg3NDJkZThlZjk1ZTMxZTQ0Mzg4Yzg4MWI5NmNhODM0NzI3MWM3MiJ9"
+        },
+        {
+          "resource": "repo://src/hydro_fetch/orchestration/graph.py#L54-L58",
+          "version": "repo-lines-v1:sha256:61c7c7bf669344bcabd4cad1e91f7732ac55cb8aff23b4e781db6af7a8115c2e:eyJzZWxlY3RlZExpbmVDb3VudCI6NSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiOTllNDAxOTkyOTllMDFiN2NiMTgzOGMyM2RlY2FkZWFhNGY3NTNlNjk1YzU5Y2I3ZjJhZmI0YzMwNThjNTU2YiIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiNDdlYjljYjg4YWU2YmU4NDZmYzJhOTBhZTUwNWFkY2Q2ZTIwMzUyN2FmNDQ4N2E4NDQwNWQ0M2M4NmYzOWVjOCIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiNjU0ZmYxNzUzYTk4NDg0ZmVkOTAxNzliNmUwOTI2NjU5NjAzMTNkMDgwYzgxMzk0OTc2NjI5MDRhMTM1NzRmNSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiNDM4MmE5MmQwM2VkZTgyYmVhZDZmZDEyMTVhODZkZTVjYTRkYTEyZjRiYzJjYzgyZDQ2NTIzMWVjNDRlNGQwMyJ9"
+        },
+        {
+          "resource": "repo://src/hydro_fetch/orchestration/work.py#L114-L135",
+          "version": "repo-lines-v1:sha256:8cb28dd64c43032d46eda58797ac05d5f80a17f4efbd2e87f79d92bcb0cb701d:eyJzZWxlY3RlZExpbmVDb3VudCI6MjIsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjNkNzNmNWJiZGIxNjY4Njg2YTY3ODVhMmI5OGFkZjUzYTMxMDBhMDFkNDY1MzRkZDM2NGFjNjMyNTJmOWNkMjgiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6Ijg4NmVjZmJmOTdiNTYzMGU5ZWNlZjNjZTMwN2Q0Y2ZiMjE3NTZhOWZlZDE3OTBiY2U0NmFhMzhjMzRjMGIzZGEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjRhMWQ3YzBlY2U0MWJmZjc3YTk2MzM2ODEyYzQ5ZGFiNTBlMmU4MjA1ODYwYTM0N2RkY2FjM2ZmN2QyOWY3ODMiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjowLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUifQ"
+        },
+        {
+          "resource": "repo://src/hydro_fetch/orchestration/work.py#L33-L89",
+          "version": "repo-lines-v1:sha256:478b0658a448ba1ca92d0d828155fdf90219e7178207eb2b24befb0350b3e8b3:eyJzZWxlY3RlZExpbmVDb3VudCI6NTcsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImY2OWExMzk3NWMyNTZlYzgzMjBlMjAxNjA4M2M5NmRmNjM3Y2EzZDM1YmViZGUyMzE0YmVlM2E0NzExYjU2Y2EiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjU1MTExMmQxNTQ0MDJhOGUzYjc0ZjA5MmE2YWIyNDczYTIxYmQzMGYyYTY5MzdjNmQzM2JlYTljNTI2N2VhMTMiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImFjNTIwZTJkY2YwYTM3NTIzNGRlZGM4YzJiNWYzZmUwZTYxZTdiOThlYTUwNWI4ZWM5MmE4OTFlZmFkYWY4ZGEiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImNiNTMyZGVkYjk4M2IwNjZjZDY3MWUzN2ZkZjljODI3NDdhMzhkMDUyYjE4YzY5NjI0MDA5NTZiMDFlYWRkZTcifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_21ad09f35ee8406d94abf45bb48195af",
+      "statement": "Held products are inputs without a generating rule: the runner checks that they still exist and their records match the digests used to judge them.",
+      "evidence": [
+        {
+          "resource": "repo://src/hydro_fetch/orchestration/graph.py#L1-L7",
+          "version": "repo-lines-v1:sha256:fc7eb74a1608f19066a966cb85bdf1649c419d572d402fc9f53d17dac58993ef:eyJzZWxlY3RlZExpbmVDb3VudCI6NywiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiZTRmMjgwYmMyNWQ5YzI5ZmZiNzJiNDMxMTczZjU2OGY4YTU0NzlhYzljYTM0MjM1NzNmN2JlYmNhMDI3YjQyZCIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiNTIwMDMwNTQxZjJhMzU5OWUxODc5YjUyMDJjZjQ0OTc0OGZjYzcxNmQ5Mzk3NGI3YzQzNTZkNzRkNjdkMmY4MiIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjAsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiZTNiMGM0NDI5OGZjMWMxNDlhZmJmNGM4OTk2ZmI5MjQyN2FlNDFlNDY0OWI5MzRjYTQ5NTk5MWI3ODUyYjg1NSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiMWFhZjc2MzdjYjZlN2U1ZGI4NWQ2MzQyNzQ2MDE0ZGYwNDFjY2Q1NThhOTIwYjI5ZWI2YWM3MTlkN2JhZjVjMiJ9"
+        },
+        {
+          "resource": "repo://src/hydro_fetch/orchestration/graph.py#L98-L111",
+          "version": "repo-lines-v1:sha256:b004a0f9b575ba70f72e7c6f41f8cc15924af596ba4cb169b1851ab034daca8e:eyJzZWxlY3RlZExpbmVDb3VudCI6MTQsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImRhZTdiMjE2ZDU3OGQ3ZmJmODA3MTI2ZDgyYjgxMTEwNGViYWM1MDhjMmI1ZGM0OTA5NzNiZDM2YTZhNWJmOTkiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQ4YjY1MjUyNzMyOGFiZjM4Mzg2MTlkZjM0OGE5MjM2MTYzNmI0ODkxYjEwN2RmMjA1NzZjNThkNzMwMGFmNGEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImViOTA1Y2EyZTlhMzc4YTZiZGM1MTBiYjdmZjc1NDJhZTQ0NDU4YWE1NGNlOWI1MTdlM2UzMTE1ZGI2NGViZjEiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImM5NzhkYWM1N2EzOTc3YTVjZWM4YzQ1ZDRlZmRmN2MzZWE5Y2FiYWJmYzBjMTUzNjYwZDk4NmI2YmNiMjZiNGUifQ"
+        },
+        {
+          "resource": "repo://src/hydro_fetch/orchestration/steps.py#L132-L145",
+          "version": "repo-lines-v1:sha256:4ba2abdb02407968d290092a8fd006fe364801f41e7a7b56e50fd9c91491624c:eyJzZWxlY3RlZExpbmVDb3VudCI6MTQsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImRhZDQ1OTAyYWE2ZWY3NjQ4ODgwYjc3MmE2NjczYWZkOGMyZGFlYmI5ZmE4YjUyMTc1ZjJiOGYwZjI1ZWRjNmQiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjVhZTM1NTAwNmNmZWYzMzBmYjYxMmVhZDE0ZmEyYjdmMjA4M2FkZTk3ZmFmODEwNjIwZDYzMGY2YWNkMDVkZWIiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImE1ZGRiMWE3YTMwMzcwODJlNjQyYzYwMzkyNjZiNGMzOTg4YmJlNTMwMWIwNzZjMjgxNDU2Mzg0NGE2YzMwNGUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImM2NmU3NjEzYjZkOTJmY2ViMzE2OGMwODY4M2RkODc3YjQ3MTY0ZDRhYTMwYmVjNzViOTdjZTNiNWZiMzY3MGQifQ"
+        },
+        {
+          "resource": "repo://src/hydro_fetch/orchestration/steps.py#L98-L108",
+          "version": "repo-lines-v1:sha256:f1b8a7af5a6559219195f415c31328a3e497df59952b4d12de40650633b38537:eyJzZWxlY3RlZExpbmVDb3VudCI6MTEsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImI4YmU3Y2Y4NTA2ZTVkNTVhODZmODFjYWE1OTUwM2VmZjUwZDdlMWE3ZDlhMGFhOTE3NWUwMDQzNTM2Zjk5Y2EiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjlkZWRlN2U5YTQxOTcyNmIzOGMyZTA3Mzg1YjFlNGJmNDI4YzViNjM2MTlhNmE0MzYwMTU4NTNlNjdhZDMzMDciLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjI1NTNiOTAyYTkzZWRkNGE1ZDE4ZWRhZjY1NTQxNjQzYjBkYTIzMjA2MDQ3NmM2YmIzMGMwYjBhMWU0MzdmNGYiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjUyNjBiM2RkYjMzNTQwZmY4MjJjMDYyYWY1ZDNhZDY0YWQ5OTA1ODY0NzMwZWU4MTg5NjQwMGNmOWY2YWE2MDgifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_48ff7bef22604c8fa41539c5ca16eb8d",
+      "statement": "The generated Snakefile uses ending files for compute prerequisites and separate space waits. Deletion follows the fetch and its direct readers without requiring successful computation; a fetch waits for successful deletions, and a make with an unsuccessful prerequisite ends as not_possible.",
+      "evidence": [
+        {
+          "resource": "repo://src/hydro_fetch/orchestration/graph.py#L23-L43",
+          "version": "repo-lines-v1:sha256:a4dc785f56949fdcefb993c11e8b7e124d082f75969ffefe3f1d77afba29071f:eyJzZWxlY3RlZExpbmVDb3VudCI6MjEsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImNmZDA2NzY3ODZiMGVkOGU2YmE5MWM1MTg5M2M1MDM4ZGI5M2QyYzhjNjE4ZGYxYzM1NjQ4NmQ2YWFkOGViYjAiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImEzMDNlY2RkNGE0ZDEwZjE5YzczZmQ0MmZkMTI0MzdmZDMzNTRhODI2ODE2MDVkYTUyNTVhOTdhMzkwNjhkYmIiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjY1ODViZjdkZDgwOTY5Y2ZkOTMyMGE1ZjBmZmIwZGJkZDcwN2RkYjRkM2ViMTYzYzMxZTYzN2MzYjk0MGQ5YzIiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjcwY2UzZjI0YWI0N2MyZjVhOWQzMzdmMzc3ZWQ4NTczZmE1NjU4NDA3NjQwMmYxYWYwNTRhM2RlZDYxOTQ2MmYifQ"
+        },
+        {
+          "resource": "repo://src/hydro_fetch/orchestration/graph.py#L85-L124",
+          "version": "repo-lines-v1:sha256:7be07cfc43218aaa0c2a6a290c576f1df19701bc8b2b4d0db0afd4e3e86a6dee:eyJzZWxlY3RlZExpbmVDb3VudCI6NDAsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjYwYjM4NWRkOGFjYTRlNDdjODgzZDM4OWE0NmE2MzkwNTRkNmIxYjhhMjA3NTZmZjM3NTc5NTRmMjBmNTg5NjAiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjMwYzFmMTg4ZjE0MmVkN2E4MjQ2ODBiMjA3MTcyYzU1MTliYzYxNGE0OGZkYTdjZjE2N2VkYjhkZGY3OTk1NmMiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjZiNjQ5NDA4MWNiNzAyZGVlMmYwY2UwNmYzN2FkZmZhMTkyOGE5YWVmOWUxYWJjODkzNjhlMTg3MjMxY2FlNDMiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImE3NTVmM2I2YTU0Yjc4OWI2YTgzYzc4YzUwNTNkZjQzYjcxZjIxNDQ0YTk5MWY3MTZlODUxMjRkZDQ3MWQ3N2EifQ"
+        },
+        {
+          "resource": "repo://src/hydro_fetch/orchestration/steps.py#L111-L145",
+          "version": "repo-lines-v1:sha256:1cb377915c15a43b148c0b493534766fbfce60ee84c09cc25555b4fa922c604a:eyJzZWxlY3RlZExpbmVDb3VudCI6MzUsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjBjOGEyZGRiMDViZTAxMjNmODRiNjYwMjIzMDI0ZjRlYzk2ZGUzNDMyZDhkYjExZGY1MWVlNDFlOTBiOTg2YjYiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjVhZTM1NTAwNmNmZWYzMzBmYjYxMmVhZDE0ZmEyYjdmMjA4M2FkZTk3ZmFmODEwNjIwZDYzMGY2YWNkMDVkZWIiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImE3NzQyNjI1MjdhZDAzNmMwYzljM2I2ZmUyZWJlODMzZTk4ZjlmNDMxNGQ1ZTZiYWJmNTJhNGJjMGMyODc4YTMiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImM2NmU3NjEzYjZkOTJmY2ViMzE2OGMwODY4M2RkODc3YjQ3MTY0ZDRhYTMwYmVjNzViOTdjZTNiNWZiMzY3MGQifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_228251118e57460bb92cf27140ad2f3e",
+      "statement": "With raw-file deletion enabled, the space planner accounts for already occupied bytes, tries wanted and greedy orderings for groups that share units, and emits deletion waits for a fitting order. Refusal does not prove no smaller limit can work; keeping raw files or omitting a limit results in no deletion waits.",
+      "evidence": [
+        {
+          "resource": "repo://src/hydro_fetch/orchestration/space.py#L127-L183",
+          "version": "repo-lines-v1:sha256:4cf49d1cb971abc6381714c14c20a31d9c5ffa794b6bd0da11c1da87c41698f6:eyJzZWxlY3RlZExpbmVDb3VudCI6NTcsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjhiZDE2YjgwMmVmYTRhODQxNmI2YjkxY2M3ZTgzNTE0ODJkNGZjYTdiOGZjNGM2OTllYmIyMGQwYThhNjY5ZmEiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjllM2FhN2ZjZjI5Y2Q3ZjMzMmE5NjYxYzYwYmJkODMzOGU0MDY3NDBhZTkzNDg4MTEzMGIxYWI3Mzg0N2E4YjUiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjBiNDY4YWQwYWJkNWRmODYyMGJiOTRiZGZmZTg1ZjQyMTEwZWNkYThhZjc2NGE0ZDVjM2JhMDZiYWE1Zjc3M2YiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjowLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_7903da9aa6414f169a8976f80e32346d",
+      "statement": "Internal machine profiles validate work demands, configure shared local resources or Slurm batch submission, and reserve resources for the main process in the single-allocation mode. The engine invokes Snakemake with only the run folder's profile and strips ambient SNAKEMAKE_* variables.",
+      "evidence": [
+        {
+          "resource": "repo://src/hydro_fetch/orchestration/machine.py#L136-L161",
+          "version": "repo-lines-v1:sha256:2d63b53f12cb8603787b02499fdc672d45669077f3c682b4c834a001787d50c3:eyJzZWxlY3RlZExpbmVDb3VudCI6MjYsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjRiNmYxM2NkZTkyNTgyZmRkZjczZGNmZGFhZTgwMmU2ZDE3MzY3ZjE2N2ExMjNhNmUzNGUxYmZhZjViN2Q5ZDciLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImY5MzU4YjljMjFhNWYwZjUxYjM3NmJiMDZjNjEyY2Q3YjBiYzljOWQ0ODU5NWEyOTk2NTRjMjJlZjMyODQyMWYiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjhiOTMwNGExM2YwYTE4Y2RkYWJkZDg4Yzk3NGQ0ZDdiMTIwMTNmZDY4YTFjM2FiMWMzNmZkMTcxZTNiODc2NTkiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjowLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUifQ"
+        },
+        {
+          "resource": "repo://src/hydro_fetch/orchestration/machine.py#L72-L133",
+          "version": "repo-lines-v1:sha256:a959ee66e5a099e2f824261f43e763a50d7473f4528e77f57c7595c59e707d17:eyJzZWxlY3RlZExpbmVDb3VudCI6NjIsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjVhNjg4NmIxYmI5ZDdmNTJlNTU0YzVhYzg0OTA2MTAxOWNkOGMwZGUxNGZkM2FiMjBkMWRkZGQ5YTg4Zjg0OTQiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6Ijk2ZTljZGRjYmIxYmRkYTg3NmJkYzk2YzBiNzJhNGI0OTExODA0ZDMyZjA2MGUwYWRmYzdlOTQyMDJmOGFkNGEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjUzMzU5ODQyOTkxMWRiM2IxYmI3ZjAxOWE2NzNjNmQ2NzMzNjQ1ODE3MjUxOTgzNmFjNDg5MjU1OWExMTg5YjUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjI4NmExZDAxMDk2NWUyMTAzYWQyZGFkYzhhZDJkOGIzNDkwNmExMjA2MGJlNDFhMzk2MWVlMGYzZDM4YTAyYTYifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_61ceb4e9f47c4d1cb1cfd5ca364d6b40",
+      "statement": "The Apptainer image runs package commands but does not expose a supported way to distribute a project across cluster jobs; the package request command saves a request rather than running it.",
+      "evidence": [
+        {
+          "resource": "repo://docs/cluster-image.md#L43-L69",
+          "version": "repo-lines-v1:sha256:de6ca2f433344a3194731c7e6779f9c7acfc0b806342c70c7f6cd2186973d98d:eyJzZWxlY3RlZExpbmVDb3VudCI6MjcsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImI4MTE2M2FiMTc0NGE0OGFiODM0ZWQ5YzBkZDE0MmMyMDg2NGQ1ZmZiZjM0MTE3MjYzMmI1MzNkNjBjMTkxMmEiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjdkYzZiMzZhYzEyODk5NjIzZGFjNjU5MmE0OTgwNmMxMDAxMDVjNTM4N2EyZjdkNWFjYTg3NDYwN2YzZmJjM2IiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjNlZWFhYmUwNjUyNDMyYTE4MmViZDk2NjU5NDRlOThjZjg0ZDRiZmI0NjEyMjEyOTMyODBiZjNmZDQ3MDRhY2UiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImYzZmZlOTVkOGI5ZDQwMmM5MTA4NDVjMWM1YWMyMzg2ZTcwZDU2ZmJlZDMyNTZhOWM1OTY3YmZkMmVjNzE4MjcifQ"
+        },
+        {
+          "resource": "repo://docs/limits.md#L19-L35",
+          "version": "repo-lines-v1:sha256:bd8efdbb0f9fd66587f8dd947dc6dbfb26f646a3478437159d304d0e5df4a3ec:eyJzZWxlY3RlZExpbmVDb3VudCI6MTcsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjZiMjQwMTk1OThkMmE2MGE5MjcxMjI2N2NiMTBiNDY5Yzk2MDY2Zjc1OTZjMGQ0NDcxMTk2ZjZmNzAyOTQ3NjEiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjhkYzZmOTIzNGM4NGE0ZGUyNjI0ZjRiYjg4YjRmMzllZWQ5YWNmOTIwNzJkMDI4MzFlMmFhNzNiM2U1NThmOWYiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjJhZmM3ZTVmOGQzNDIzYmMyMmIzYTkwYzUwMDg4M2YxNmU4NzFkNWJmZmIzZjYwZWE2MTNiYmUyZjUxZGRiZWMiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjMyYjUxYzk5ZTBmYmIwZTM1ZWVlMWY5ZjdmOWU4Y2YxNGE4MjRjMGFkYzVkZmE3NDE2OTRlY2ZiZmU5ZDFjZWEifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_d70f26f81b8245cc91ee80873bbc5926",
+      "statement": "Step retries return nonzero without a final ending; final outcomes are written atomically and can exit zero even when the step failed. A halting error also writes halt.json, which stops new work.",
+      "evidence": [
+        {
+          "resource": "repo://src/hydro_fetch/orchestration/steps.py#L111-L155",
+          "version": "repo-lines-v1:sha256:9dbeed2f432d95abd20c27ed8b2c293c8727ffd71b2cdc0a43bf2ad30919a895:eyJzZWxlY3RlZExpbmVDb3VudCI6NDUsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjBjOGEyZGRiMDViZTAxMjNmODRiNjYwMjIzMDI0ZjRlYzk2ZGUzNDMyZDhkYjExZGY1MWVlNDFlOTBiOTg2YjYiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjdhNzc2YmM2MzRhODdmZmY1NzRlNTYxOGJjZTIwN2VlODMxMTAyNDBlM2JlY2IxODY0NmRiNzM0MGYzOWYwNGIiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImE3NzQyNjI1MjdhZDAzNmMwYzljM2I2ZmUyZWJlODMzZTk4ZjlmNDMxNGQ1ZTZiYWJmNTJhNGJjMGMyODc4YTMiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjJiNTMxZjQ1NjRmODY4ZWE1MmNlZDdjZTQzM2Q0MGI0OTJjZWNkZjJjNzI3YmY5YzEyOTM3ODQ0MWU0NzMwZTUifQ"
+        },
+        {
+          "resource": "repo://src/hydro_fetch/orchestration/steps.py#L78-L82",
+          "version": "repo-lines-v1:sha256:95af7723d5df21b2b91a259a4123bdec40aad730521ebc237c9d81583e0ad9b7:eyJzZWxlY3RlZExpbmVDb3VudCI6NSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiZGQ2MGJhZDNhZDM0YjJkYjgxMTc2YjA1NGE1ZTA0MWI3MWM1MTYzZWNiMDc2ZTkyN2I1NDA5ZTNmMjk0YTJjMSIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiNWY0Yzc1MGZmMTU0ZTI0YmMwN2ViZTU2MjY3NTJiMWZjY2QwZjFjNzVmNjcwMjA3YmJlYjFjM2U0M2RjMDcyMiIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiYmNhMTU5OTdmOGUwMGEwNjAxOTJiMGU0MDI0NTNhOTM3MjQzMGFiNGY0ODgxMTcxMDEzOTVjZWFlNjdkMzRjMyIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiYWRlYWViNTcyN2RkYmFlYmQyZTcwNzRmNGI5OGI2ZjQyZGJkNGVmZTk2ZTA5ZmRjYzBhOGZmNGRmNzRlMGMxYyJ9"
+        }
+      ]
+    },
+    {
+      "id": "claim_6fd52de467344219b9e5fb14764d91bc",
+      "statement": "Settlement accounts for steps without endings, distinguishing an externally ended started or ready step from one that did not start. Run status is the lowest failed ending status or zero if no step failed.",
+      "evidence": [
+        {
+          "resource": "repo://src/hydro_fetch/orchestration/steps.py#L158-L192",
+          "version": "repo-lines-v1:sha256:b72af51590da1093414ddc7df32be0136cf7664dc2cfc31256789795e9b4161c:eyJzZWxlY3RlZExpbmVDb3VudCI6MzUsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImQzNDEzMGI0OTJlYTI3MTNlZDRmZjY0OTY5NWIxMzUxN2ZlMTIyZTM1N2I1YzI0MjVjMjAxZWMxZDM2YjljYzEiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImNjN2Q2ZWI1Mjg0MjA3MTBlMWUxNTVkNTkwMzYzN2EzNWZkOWFjNzY1ZmE2NmNkZjQ4MTQ5YzNhYTg4ZmQ1MTQiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImVmMDRjN2MzNzRjM2JkY2RkYzlmZGZiMWYwYjlkZWI2MGY3YTAyNTIzODkwNDljZDhiNzYwYjc2MDIxMjk1YzkiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImVkOTVmZTFkY2RhODZkY2JjMGIzMjJhYWY2YzNmZjVjN2Y5ZDA4NTBlY2JmYTUyYjhlZmQ0ZDZlMGM1MWZjMDcifQ"
+        }
+      ]
+    }
+  ],
+  "verification": {
+    "by": "openwiki/0.9.0",
+    "at": "2027-01-01T05:25:58.978Z"
+  }
+}

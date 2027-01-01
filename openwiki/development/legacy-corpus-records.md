@@ -5,7 +5,7 @@ description: Describes how hydro-fetch inventories legacy source, records migrat
 tags: [legacy, equivalence, migration, provenance]
 verified:
   - by: openwiki/0.9.0
-    at: 2026-12-30T05:28:50.428Z
+    at: 2027-01-01T05:25:58.978Z
 sources:
   - id: openwiki-source-58817e6c0ff9c86c20715d10
     resource: repo://src/hydro_fetch/equivalence/corpus_record.py
@@ -31,7 +31,7 @@ sources:
     resource: repo://src/hydro_fetch/markers.py
   - id: openwiki-source-2aee0d3ec729fdf1999ccc89
     resource: repo://THIRD_PARTY_NOTICES.md
-generated: { by: "omp", at: "2026-12-30T05:28:50.428Z" }
+generated: { by: "omp", at: "2027-01-01T05:25:58.978Z" }
 ---
 
 # Legacy corpus inventory and migration rulings
@@ -58,11 +58,13 @@ The verdicts are `scope-in`, `scope-out`, and `discard`. A row needs an approval
 
 A `discard` row may use `same_as` to point to an existing `scope-in` row; the checker rejects that field on other verdicts.
 
+A `scope-in` row can assign nonoverlapping `parts` to named systems without splitting the manifest item. Unassigned lines stay with the row's system. A comparison can cover one ownership unit or an exact union of units belonging to the same system; choosing only part of a unit does not count as covering it.
+
 Stored-text verification compares the current source cut, stored bytes, and recorded digests to distinguish which moved. It also reports unrecorded files and adapted copies missing a diff partner or a base text. The check runner marks dependent checks void when their prerequisite is not clean; both the register and stored-text checks depend on the corpus record check.
 
 ## Case-specific evidence
 
-Captured values are distinct from extracted text: each successful capture writes a JSON record with the case digests and environment identity alongside an NPZ archive of named outputs under `tests/equivalence/reference_values/`. The `old` side captures unedited text in the old environment; `today` captures the version the test runs in the locked test environment.
+Captured values are distinct from extracted text: each successful capture writes `{case}.{side}.json` with the case digests and environment identity alongside `{case}.{side}.npz` with the named outputs, under `tests/equivalence/reference_values/<legacy-path>/<first>-<last>/`. The `old` side captures unedited text in the old environment; `today` captures the version the test runs in the locked test environment. Successful capture requires agreement across two processes. Old text that cannot run is recorded as unverified with its error and no NPZ archive.
 
 `tests/equivalence/rulings.toml` governs a named output for named cases of one legacy item, not the scope of the whole item. A numerical tolerance is also output-specific: its record under `tests/equivalence/licences/` ties the allowance to a measured library-version difference, locked environment and case digests. Editing a lift's text or diff does not grant a tolerance.
 

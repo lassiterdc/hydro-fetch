@@ -5,7 +5,7 @@ description: Provider-specific legacy precipitation retrieval paths, their activ
 tags: [precipitation, mrms, aorc, acquisition, legacy]
 verified:
   - by: openwiki/0.9.0
-    at: 2026-12-30T05:28:50.428Z
+    at: 2027-01-01T05:25:58.978Z
 sources:
   - id: openwiki-source-8c9825890d580fe47036da2d
     resource: repo://_old_code_to_refactor/from_multidriver_swg/_a2_dwnld_aorc_pre_mrms.py
@@ -25,11 +25,17 @@ sources:
     resource: repo://_old_code_to_refactor/hpc/c_download_mrms_mesonet.sh
   - id: openwiki-source-ac728d16e9feea37bb9b4dad
     resource: repo://_old_code_to_refactor/hpc/d_download_AORC.sh
+  - id: openwiki-source-d564ae4c87d55c723425bd57
+    resource: repo://docs/limits.md
   - id: openwiki-source-6f3c3d24b9af0b446f8b20c5
     resource: repo://src/hydro_fetch/acquisition/input.py
   - id: openwiki-source-64eebaff0987414de4ff480d
     resource: repo://src/hydro_fetch/acquisition/transfer.py
-generated: { by: "omp", at: "2026-12-30T05:28:50.428Z" }
+  - id: openwiki-source-a576f0803fb85ccd624ace8e
+    resource: repo://src/hydro_fetch/product/options.yaml
+  - id: openwiki-source-9b6f15cd798abd8529225723
+    resource: repo://src/hydro_fetch/query/span.py
+generated: { by: "omp", at: "2027-01-01T05:25:58.978Z" }
 ---
 
 # Acquiring MRMS and AORC precipitation
@@ -39,6 +45,8 @@ generated: { by: "omp", at: "2026-12-30T05:28:50.428Z" }
 These scripts are legacy workflows, not a unified downloader API. HPC shell scripts share `__directories.sh` and `__utils.sh`; the absorbed multidriver script uses `_paths.py` and `_local_utils.py`. They produce different artifacts and do not provide a common integrity or retry contract.
 
 For a new Python workflow fetching known source files, use `hydro_fetch.acquisition.transfer`: its S3, HTTP, and local sources expose file listings, and `fetch_files` retrieves the listed files. To reopen a recorded input, `hydro_fetch.acquisition.input.open_input` takes a caller-supplied reader and can cut the dataset to a rectangle in grid coordinates. Use the legacy routes below for their provider-specific dates, archive handling, and AORC output layouts; the file API is not a drop-in replacement for those workflows.
+
+Coverage planning is separate from byte transfer. A coverage listing records the source's answer per UTC day: published, not published, or unknown. The query uses the dataset's first day, accepted losses and the quantity's closing-file rule to determine which files to await or read. A `next_day` closing file can be needed without adding a day to the requested product. These rules do not discover or download source data. The shipped registry has no datasets, so neither MRMS nor AORC is selectable in a stock project.
 
 | Path | Active selection | Local artifact |
 | --- | --- | --- |
@@ -54,7 +62,7 @@ For a new Python workflow fetching known source files, use `hydro_fetch.acquisit
 
 `c_download_mrms_mesonet.sh` constructs the Iowa State archive URL `<year>/<month>/<day>/mrms/ncep/PrecipRate/`, derives a sorted unique filename list from the fetched listing, and streams each missing `.grib2.gz` through `gunzip` into its uncompressed filename. Existence of the uncompressed file skips acquisition; no size, checksum, or GRIB parse check is performed here. A pipeline failure prints an error and continues, but does not remove the destination created by shell redirection. Consequently a failed/partial file can be skipped on the next run. The script does not enable `pipefail`, so pipeline status is not an independent check of each command.
 
-The quantized downloader requests `raster2netcdf.py` with `prod=mrms_a2m` at one-minute intervals, skips existing names, and deletes files smaller than 2 KiB after each attempt. This is a size heuristic, not validation or an immediate retry. Its working-directory construction concatenates `repo` with an already absolute `raw_mrms_quantized` path from `__directories.sh`; review that defect before use. Acquisition does not establish downstream support: daily preprocessing disables quantized data by default and its active non-GRIB branch aborts.
+The quantized downloader requests `raster2netcdf.py` with `prod=mrms_a2m` at one-minute intervals and skips existing names. After either branch it runs `find -size -2k -delete`, which tests size in rounded-up KiB units rather than validating the content or retrying immediately. Its working-directory construction concatenates `repo` with an already absolute `raw_mrms_quantized` path from `__directories.sh`; review that defect before use. Acquisition does not establish downstream support: daily preprocessing disables quantized data by default and its active non-GRIB branch aborts.
 
 ## Full-tree AORC on HPC
 
@@ -62,7 +70,7 @@ The quantized downloader requests `raster2netcdf.py` with `prod=mrms_a2m` at one
 
 ## AOI-clipped AORC from the absorbed workflow
 
-`_a2_dwnld_aorc_pre_mrms.py` opens anonymous S3 maps for an exclusive-end year range. With `current_year=2024`, the active call requests 1979–2023, not 2024 and not a dynamically current year. It selects `APCP_surface`, renames it `rainrate`, buffers the gage geometries by 2500 **in their existing CRS units**, then reprojects the buffered geometry to the raster CRS and clips its bounding box. This is a rectangular subset, not polygon masking; the buffer cannot be assumed to mean metres without checking the input CRS. Negative longitudes are shifted by 360.
+`_a2_dwnld_aorc_pre_mrms.py` opens anonymous S3 maps for an exclusive-end year range. With `current_year=2024`, the active call requests 1979–2023, not 2024 and not a dynamically current year. It selects `APCP_surface`, renames it `rainrate`, buffers the gage geometries by 2500 **in their existing CRS units**, then reprojects the buffered geometry to the raster CRS and clips its bounding box. This is a rectangular subset, not polygon masking; the buffer cannot be assumed to mean metres without checking the input CRS. If the minimum longitude is negative, the script adds 360 to the entire longitude coordinate.
 
 The active write uses overwrite mode, consolidated Zarr metadata, and chunks of 720 time records × 2 latitude × 3 longitude cells. Historical separate pre-MRMS and 2012–2014 writes are commented out, but final inspection statements still open those separate stores, so the script may fail after successfully writing the combined store if they are absent.
 

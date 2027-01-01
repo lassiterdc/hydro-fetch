@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "pageVersion": "sha256:71c68240017859161ce8a9e571bb56fa4e9443902954a5feabc6e947784cf641",
+  "pageVersion": "sha256:9290fb96b5be5c8d20f57f6556c53a1fbb6c3175ae1796680792dc759b9d03d2",
   "claims": [
     {
       "id": "claim_f3a07d40328b4e82b6caeb0bda431af7",
@@ -129,10 +129,60 @@
           "version": "repo-lines-v1:sha256:21b79e8e3e9cd9753d208c4c59ce811d45e7880289c71b54f4a75050c5537b8a:eyJzZWxlY3RlZExpbmVDb3VudCI6MjYsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImIwYjg3YmNhYzJkYzI0Mjc5NTViNzFhYWM4MjU1ZjQxYTliNTQ3MWFlOWY1YjE4MGI4MjBkNzExMWIxNzhjOWYiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImFiMjA0YjE2OGNiZTQ1ZDM5NTJjZWY1YzY3ZmFlMzc1OGM0M2NiYzA0NDYyZTM3NThjYzIxOGNhN2Q0YjI4MWQiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjdjNmZmMTI2Nzc3MTQ1MzY4Y2IxNWUzOGNmNTVkMDc5ZjJmODI1ODQ0MWExNGM0MTgyYjVjZTY3MjE3MjM2OWQiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImJkNjU5YzUxNmE0ODQ5MDgzYTU4ZWMzOWUzNzdkNGYzNGYxMTk1OGViODhkNTQzYmM3YzM0YzFjOGUyNGYzNGQifQ"
         }
       ]
+    },
+    {
+      "id": "claim_662482f964b54e6ea4796a6a4310c023",
+      "statement": "The legacy daily writer exports Zarr directly through xarray rather than emitting a canonical Hydro Fetch product with product identity and provenance.",
+      "evidence": [
+        {
+          "resource": "repo://_old_code_to_refactor/hpc/_da_cmbn_to_dly_ncs_frmtd_for_RainyDay.py#L652-L684",
+          "version": "repo-lines-v1:sha256:b21380875d093c613193456b7a06568e2388273b974ef88d69313c33235cc038:eyJzZWxlY3RlZExpbmVDb3VudCI6MzMsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjA0OTgwMmFmMDYwODE4YzAyNTU4MmI1YTM0MGExZWFiZjg1MjM5MDM0NGFkZDlhZmZjYWY1ODI3ZjIzZmNmYjYiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjFkYzczZDE1NzdlYTUzNzk0ZTU0MmE2ZGM4MzZlYjc2Y2FiY2E2NTkwZWExYmZiNGIyMThkOTc3MWFmNjZkY2QiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjI3YTQxYzA3MzdiZDNjMTA3NzQwM2IzMWJjZWJlZDIyMzA3YjE0ODFmNTcwODJlYjJmNjc4MTFlMjcxZTFlY2QiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6Ijg3M2YxNzkxMGRlYWY1MGMxZDhiYzQwMjMxNjFhZTdhMmUwNDFjZGMwNDZhY2ZjNmNjNmZhZjI2MjE4NDVjNGIifQ"
+        },
+        {
+          "resource": "repo://src/hydro_fetch/product/emit.py#L979-L993",
+          "version": "repo-lines-v1:sha256:607e408df9daa8a72f5f63461098f1364051f0eadc06de798e6581cbf5643391:eyJzZWxlY3RlZExpbmVDb3VudCI6MTUsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjgxNTRhMGYyZmYzMjcxOGEyZjY4ZTQzMTdiNDc5ZDQwYmU0OWVhODMwNmZjOTkxMjFlNzk2Y2JiMTc0OGMxMmUiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImE2YTcxNTI1NzJlZTg0ZjEwOTA2Yzc0YjlmMmE5MjQzNGRkYWIwZTNjNDI4MTNiMDRlNTk3ZWZjZWM5NTFiMjYiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjRjYjU4M2IyY2Y2NzY4NmFmYjUyMTk3MzkyNTM0MWYwNzQ5MDI2ZGZkNGE0YzQ2NTM1NjcwMGY3OTkzYWRiZmQiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjllMDZiZmVhNzJmY2EzZWFkNzY5OTMzMWUxODg4NDU2ZmQ3MTEwMTE5MzQ4NzM3Yjc1YTlkMmQ3NjI4MWMzNDEifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_f522341079e344a69b77d8027ecfb85a",
+      "statement": "The daily writer matches unpacked NSSL GRIB2 files; the separate NSSL unzip wrapper runs gunzip over matching archive dates for 2001–2011, not the daily wrapper's 2024–2025 range.",
+      "evidence": [
+        {
+          "resource": "repo://_old_code_to_refactor/hpc/_da_cmbn_to_dly_ncs_frmtd_for_RainyDay.py#L88-L96",
+          "version": "repo-lines-v1:sha256:8c02e7eca96bdb7924ae9c4b7c3afe314e2a68aacc1d4a4d09028c3edb5153e3:eyJzZWxlY3RlZExpbmVDb3VudCI6OSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiMDg4NTI2NGI3OGFjMzhmNWUzOTJmMzQyNmJhZTEyYWY4NTUzYTYxYjU1NDAzNjc4YzI2MTJkYzg0MDg0OTI5NyIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiNzRkZTUyZWRjNjIwYzI0MmM2YzIzODQ2Y2VkMzIwZjY1MmYwNzUzZDg0NzgwYWMxOWUxMDhhY2MxYmY4NTc3YSIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiZmMxODY2NTk5ZTllZTQ0OWRmN2NhYTJmOGMzMGI1YzA2NWZmYmFiZDZmN2JiNTQxMDAzNDAxOTdiYmQzMGEzOSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiNmEzY2Y1MTkyMzU0ZjcxNjE1YWM1MTAzNGIzZTk3YzIwZWRhOTk2NDNmY2FmNWJiZTZkNDFhZDU5YmQxMjE2NyJ9"
+        },
+        {
+          "resource": "repo://_old_code_to_refactor/hpc/ab_unzip_mrms_grib_nssl.sh#L23-L52",
+          "version": "repo-lines-v1:sha256:439162df8d3c9f389119d8f97616bba74127a0f3f299cc2e0ed9f7f0211ba2f4:eyJzZWxlY3RlZExpbmVDb3VudCI6MzAsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjczZTIxNjQ4NmRlZjQwZTU0ZmU4NGVlNmFiN2QxNjExYTdmNmEyNzgzNTQyOWViNjQwMDUxMGVlNmJmOWYzOGIiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImE0YzNlZDA0YTk1YTNkYTE0YTlkMjM1YzgzZDg2OGJlZDdjMGY0NWNmN2YzZmFhNzUxZWU4ZjUwNTk4ZDIyMTEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjliNjI2MTZkN2VjYzc5ZTIyNGFlMWE5NmE1YmVkODA4OGU5Yzg5OWM1OTJjZjljN2ZlNzA3M2FlNTIwZDM5ZTciLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjowLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUifQ"
+        },
+        {
+          "resource": "repo://_old_code_to_refactor/hpc/da_cmbn_to_dly_ncs_frmtd_for_RainyDay.sh#L61-L76",
+          "version": "repo-lines-v1:sha256:d4ed696ba80dc6d7a90b4562f98055629f4b91632891cb5f80895c71c052c269:eyJzZWxlY3RlZExpbmVDb3VudCI6MTYsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjBkOWU2NDQ4NzgyMTMwMDU3NmNkNmViMWEzM2UxNDk0NWJhOGI1Nzk5MDU2YmIxYjg4ZDgwYmM4OWYxZjNkMjAiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImZlMWYyYjM3MjE5OWRkMzgxYzZhYWQxNzI1ZWEyYzI4ODM0NmU5ZmIwYTJhMjdkYmM3NjcyYjUyZjJkN2ViMDQiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjMxNmRlNTUzMGRmNmEzMjBkYjU1NjUwZDJkNjgyODI5MzRjYWM3NDRjNWU3MDBlNDNiNWU5Yjk4MzIzZTllZmEiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6Ijc0M2EzN2I5NjQyNGRjYTFjNjExYzFjNTcyMDBkMjQzODA2ZTE1N2Q2ZTE1MzNlODM0OTRmMDE3NWM5YTIwNWYifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_35d6b9b357244b2a8345ee25f13ca1bb",
+      "statement": "The later legacy gage extraction expects bias-correction-aware daily stores, clips them to buffered gage bounds, and exports rainfall and QAQC to separate Zarr stores.",
+      "evidence": [
+        {
+          "resource": "repo://_old_code_to_refactor/hpc/_i_extract_mrms_at_gages.py#L127-L142",
+          "version": "repo-lines-v1:sha256:ff2e8fb9222828811f49c06293f3b98c4fa1c1cd7dcb38825e1c213aaf03b5a0:eyJzZWxlY3RlZExpbmVDb3VudCI6MTYsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImMxN2ViNmFkOThmN2IwNGM4ZDE3ZmJiM2RlMzRkMDNkYjNhYmU5MmNjOGQyN2U2MWJhMWM2Y2YxYjY2NzFmYjIiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImJlZWMxN2RiOThiMjE3M2E2NzU2YmNiODYxOGE5NTliYTdlYTZlM2Q5MWE0ZTEzNjIxMzNlOTY3YzgzYWQzMDAiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6Ijg0NDFiY2ZiMDBjNTJlOWM2YzMzMzVkNWI3OWU3Mjk3NDgwNzczZjhhNzgzODYyNmUyMGVhN2Q0NDk3MjcyZWYiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjI1ZDM3YjJkMTFhMmU0NTliZGI1Y2Y4MmZiNmYxYzZjMWYwODEzZDEzZGI1NzhmZjc5YjljOGExMTgwM2Y3MzEifQ"
+        },
+        {
+          "resource": "repo://_old_code_to_refactor/hpc/_i_extract_mrms_at_gages.py#L39-L51",
+          "version": "repo-lines-v1:sha256:c02c67eb7ebfdda6e660412ac0fa6c42d6dc8ac3bcf271e4feae96a6de990ddd:eyJzZWxlY3RlZExpbmVDb3VudCI6MTMsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjE3MDA5MzBhMjRmOTk2MTAxYzJiY2NmMWFiODYwYThhNDdiOWZkMDU3MmE2MGUwZTIyNWY4ZTcxNzg1NzlkYWQiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjE5NzFlMzU3NjA5ZWM4ZDAzYWM5ODQ0MDk2YjQ3YzQ0MWFkZDMyNWYwYjEwODU2YzM5NmRiMDBiNjlhNjQ5ZGUiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6Ijk5MmMzZmI3ZTE5MzE1MTM1YTJlYjk3NzY0MzI2NDZjZDNkNjE3MDA3YWI4ZWZkZDc3ZTUyNTA4NzcxYWYwOTkiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImZmNjU0NjJkOTA4ZmY4Yjk5NTFlNzgyNmE1YzRmYzFkZWEyZjVhOWI0MzJlZjQwNjdlNTc5NzZkOGMyMTczOTcifQ"
+        },
+        {
+          "resource": "repo://_old_code_to_refactor/hpc/_i_extract_mrms_at_gages.py#L69-L117",
+          "version": "repo-lines-v1:sha256:267374096761b7cbf09cba30765225d11dd93f8498b1c1541b182690dbf5851f:eyJzZWxlY3RlZExpbmVDb3VudCI6NDksImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjgzYTNjNzk0NjU1N2ZhYzVmODJmYzRmMmM1NDVkNzVmNmUyYzIzZDM4YzY0OTkzOGM3NWUxYjcwM2QyMDQyZjgiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImE2OWUzMTA3NzJiYzZlYTdmZWY0OTBmZjQ1NDg3M2IzMGVjMzg3NGRmNWMwMzI1ZjVjYWJjODJiMTkyN2JhMTMiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImE4OTEzMzVhN2E4Mzg3OWQxOTM1OTMzMTFjNjdlZTM3OGQwYTJkMDc5ZTI5Nzg2YWUwYzRjMDNmODg5YmY0M2IiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjJjMTg1OWE3NjYwZGJiOWZkMzY4MmM4NGJjOGE3NzBmNTZmNzA2NTEzY2U1ZDkwNmI1NmFhN2JlZWEyYTcyNGMifQ"
+        }
+      ]
     }
   ],
   "verification": {
     "by": "openwiki/0.9.0",
-    "at": "2026-11-20T07:39:11.002Z"
+    "at": "2027-01-01T05:25:58.978Z"
   }
 }

@@ -5,7 +5,7 @@ description: Explains cluster-specific SLURM launchers, competing path systems, 
 tags: [operations, hpc, slurm, storage, legacy]
 verified:
   - by: openwiki/0.9.0
-    at: 2026-12-30T05:28:50.428Z
+    at: 2027-01-01T05:25:58.978Z
 sources:
   - id: openwiki-source-44430ab12e80984d026cc27f
     resource: repo://_old_code_to_refactor/from_multidriver_swg/_paths.py
@@ -29,20 +29,24 @@ sources:
     resource: repo://_old_code_to_refactor/hpc/g_mrms_delete_raw_data.sh
   - id: openwiki-source-ec88b79dda2c33f1a0d0e090
     resource: repo://_old_code_to_refactor/local/__filepaths.py
-  - id: openwiki-source-05ccef8d4cf1698187f20464
-    resource: repo://pyproject.toml
+  - id: openwiki-source-18e5e34cd35e574fb3b26052
+    resource: repo://docs/cluster-image.md
+  - id: openwiki-source-14586213345f63fc2ffbcb43
+    resource: repo://docs/installation.md
+  - id: openwiki-source-d564ae4c87d55c723425bd57
+    resource: repo://docs/limits.md
   - id: openwiki-source-fb74be8ef3d312ff1555014b
     resource: repo://src/hydro_fetch/acquisition/claim_check.py
-  - id: openwiki-source-84321598744d84dbee2318e6
-    resource: repo://uv.lock
-generated: { by: "omp", at: "2026-12-30T05:28:50.428Z" }
+  - id: openwiki-source-e9b6389bb02a516ff45acbcb
+    resource: repo://src/hydro_fetch/orchestration/graph.py
+generated: { by: "omp", at: "2027-01-01T05:25:58.978Z" }
 ---
 
 # Legacy execution environments and data lifecycle
 
 ## Environment boundaries
 
-The current project environment is built from `pyproject.toml` and `uv.lock` with `uv`; the root `environment.yaml` was removed. Snakemake and a SLURM executor plugin are dependencies, which does not establish an implemented Snakemake workflow.
+For package development, `uv sync --locked --extra test` installs the checkout's locked dependencies. The current package can generate a Snakemake workflow from a work specification and dependency order, but does not yet support distributing a user project across cluster jobs. The [cluster image](../../docs/cluster-image.md) packages the wheel and locked libraries from a named commit for Apptainer; it is not a scheduler or a port of the legacy wrappers. Neither installing the package nor building its image supplies the wrappers' site modules, paths or data layout.
 
 Historical cluster exports are different environments: `__env-mrms_analysis.yml` pins Python 3.8.13 and `__env-mrms_processing.yml` pins Python 3.10.5, including platform-specific build strings. Do not equate them with the current environment. The resampling wrapper loads `gcc openmpi eccodes miniforge`, activates `mrms_processing`, and manually sets executable/library/Python search paths, including a Python 3.11 site-packages path. That mismatch with the historical processing export requires attention before execution. The wrapper also constructs `LD_LIBRARY_PATH` and `PYTHONPATH` using the current `PATH`, not their respective previous values.
 
@@ -51,7 +55,7 @@ Historical cluster exports are different environments: `__env-mrms_analysis.yml`
 | Surface | Path ownership | Operational consequence |
 |---|---|---|
 | HPC scripts | `hpc/__directories.sh` associative array | Site-specific project and scratch roots; script paths still point into `scripts/hpc/` under the historical repository layout. |
-| Local analysis | `local/__filepaths.py` | Hard-coded Windows drive paths and local data/plot holdings; not portable cluster configuration. |
+| Local analysis | `local/__filepaths.py` | Relative `data/` roots for data, plots and geospatial files; paths depend on the launch directory and expected local tree. |
 | Absorbed scripts | `from_multidriver_swg/_paths.py` | Root override via `MULTIDRIVER_SWG_LEGACY_ROOT`, otherwise two directories above launch CWD; gage-directory override via `HRSD_GAGE_DIR`. |
 
 Shell wrappers source `__directories.sh` and `__utils.sh` by relative name. Their working directory must resolve these helpers; moving a wrapper without the associated files changes behavior. Paths frequently rely on trailing separators and unquoted shell concatenation.

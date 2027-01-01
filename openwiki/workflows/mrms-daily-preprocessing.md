@@ -5,7 +5,7 @@ description: Legacy MRMS GRIB preprocessing into daily Zarr stores, with grid al
 tags: [mrms, precipitation, preprocessing, zarr, legacy]
 verified:
   - by: openwiki/0.9.0
-    at: 2026-11-20T07:39:11.002Z
+    at: 2027-01-01T05:25:58.978Z
 sources:
   - id: openwiki-source-e66fd2a8108f9006728c7231
     resource: repo://_old_code_to_refactor/hpc/__directories.sh
@@ -15,9 +15,15 @@ sources:
     resource: repo://_old_code_to_refactor/hpc/_da_cmbn_to_dly_ncs_frmtd_for_RainyDay.py
   - id: openwiki-source-65e24ca074df0569b928bae1
     resource: repo://_old_code_to_refactor/hpc/_da2_resampling_to_same_tstep.py
+  - id: openwiki-source-ad23a55cea0b69e88c721eaf
+    resource: repo://_old_code_to_refactor/hpc/_i_extract_mrms_at_gages.py
+  - id: openwiki-source-dbf2297042fa43b1d2a26338
+    resource: repo://_old_code_to_refactor/hpc/ab_unzip_mrms_grib_nssl.sh
   - id: openwiki-source-174450642d1137d72cf66546
     resource: repo://_old_code_to_refactor/hpc/da_cmbn_to_dly_ncs_frmtd_for_RainyDay.sh
-generated: { by: "omp", at: "2026-11-20T07:39:11.002Z" }
+  - id: openwiki-source-2e674159b17d0309113e2e99
+    resource: repo://src/hydro_fetch/product/emit.py
+generated: { by: "omp", at: "2027-01-01T05:25:58.978Z" }
 ---
 
 # Building daily MRMS products
@@ -28,10 +34,13 @@ This is the legacy HPC pipeline under `_old_code_to_refactor/hpc`, not an instal
 
 Despite the NetCDF-oriented filename, active export writes `<YYYYMMDD>.zarr` with `mode="w"`, automatic dimension chunks, and Blosc Zstandard level 5 with shuffle for `rainrate`. The NetCDF export is commented out. `__directories.sh` currently routes full-resolution daily stores to scratch, while consolidated downstream products live under project data.
 
+This is a direct xarray export, not a canonical product emitted by `hydro_fetch.product.emit`. The `.zarr` suffix alone does not imply the package's product identity or provenance record.
+
 ## Input and restart decisions
 
 - Dates containing `NULL` exit successfully, covering day 366 in non-leap years. An empty input list also exits successfully without a product.
 - Inputs combine date-matching Mesonet and NSSL GRIB files. `__utils.use_quantized_data` defaults to false. Enabling it only adds NetCDF filenames: the active non-GRIB branch aborts rather than processing the historical quantized data.
+- The daily writer matches unpacked `.grib2`, not `.gz`. `ab_unzip_mrms_grib_nssl.sh` is a separate array wrapper that runs `gunzip` in the raw NSSL directory for each matching date; its configured years are 2001–2011, not those of the daily-writer wrapper.
 - `overwrite_all=False` skips dates recorded as processed. The lookup matches the same month/day across existing years; `reprocess_last_existing_indate=True` removes the latest matching date from the skip list. Thus the default reprocesses the most recent existing year for each month/day, not simply the newest store globally.
 - The script requires at least one Mesonet GRIB somewhere in its input directory even for an NSSL-only processing date: the lexicographically last Mesonet file supplies the modern reference grid before data are opened.
 
@@ -52,6 +61,8 @@ The final spatial conversion shifts modern cell centers half a cell north and we
 ## Downstream boundary and prerequisites
 
 Temporal normalization reads `time_step_min`, derives duration from time count and interval, and resamples to its target cadence. Preserve that metadata when moving or rebuilding daily products; file existence alone does not prove a complete or usable day.
+
+The later gage-area extraction is not a direct reader of these raw daily outputs: it expects daily stores with a `bias_corrected` coordinate, clips to the buffered gage bounds, and writes separate precipitation and QAQC Zarr stores.
 
 Before operational use, reconcile the hard-coded project/scratch roots and historical `scripts/hpc/` layout with this repository's `_old_code_to_refactor/hpc/` location, supply the external GRIB archive and compatible legacy environment, and review scheduler/account/date settings. These pages document source behavior, not an executed cluster deployment.
 

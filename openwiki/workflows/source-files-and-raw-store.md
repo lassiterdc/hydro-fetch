@@ -5,7 +5,7 @@ description: How to stage transfers, publish numbered raw-store records, approve
 tags: [acquisition, raw-store, provenance, transfer, spatial-subsetting]
 verified:
   - by: openwiki/0.9.0
-    at: 2026-12-30T05:28:50.428Z
+    at: 2027-01-01T05:25:58.978Z
 sources:
   - id: openwiki-source-fb74be8ef3d312ff1555014b
     resource: repo://src/hydro_fetch/acquisition/claim_check.py
@@ -17,7 +17,9 @@ sources:
     resource: repo://src/hydro_fetch/acquisition/records.py
   - id: openwiki-source-64eebaff0987414de4ff480d
     resource: repo://src/hydro_fetch/acquisition/transfer.py
-generated: { by: "omp", at: "2026-12-30T05:28:50.428Z" }
+  - id: openwiki-source-71bd46582d49a73174bf788b
+    resource: repo://src/hydro_fetch/query/verdict.py
+generated: { by: "omp", at: "2027-01-01T05:25:58.978Z" }
 ---
 
 # Fetch, record, and open source files
@@ -30,6 +32,8 @@ Use `S3Source`, `WebSource`, or `LocalSource` to obtain `Listed` entries with a 
 
 Use `fetch_files` with a staging directory under `runs/{run}/incoming/` for new raw-store downloads. It writes a `.part` file, computes length and SHA-256, and renames a completed file to its staging name. Only transient failures are retried; a changed source mark, refused request, or unrecognized reply is not. `TransferFailed` reports all lacking files after the batch is attempted. Completed files stay in staging even when the batch fails; staging does not publish a retrieval record.
 
+Set `most_bytes` to cap the bytes in staging for a batch. Existing files and in-progress parts count against the same allowance, including with parallel transfers. When a write would exceed it, that file is reported as lacking with a `TooLarge` reason; removing a failed part returns its allowance.
+
 A caller can skip fetching via `records.held`: it returns an existing file only if the current record in that archive has the same non-null mark and the bytes still match the recorded length and digest. The caller supplies coverage and a store-relative path when constructing each `RetrievedFile`.
 
 ## Hold the raw-store claim and publish
@@ -41,6 +45,8 @@ A caller can skip fetching via `records.held`: it returns an existing file only 
 ## Approve a change to the historical source
 
 The archive's latest entry for each name determines its state: a content digest or `withdrawn`. A changed digest, withdrawal, or return after withdrawal is separate from a transfer failure. If a transition is not accepted, the record API writes `changes/{digest}.json` and raises `SourceChanged` with the digest and path. Review the list, then explicitly pass its digest as `accepted` under a later claim. A matching list must name the same archive, file, previous entry number, and before/after states. `withdraw` appends a withdrawal rather than rewriting the earlier retrieval.
+
+`judge_raw` is a [request coverage check](project-requests-and-store-verdicts.md), not a retrieval or disk-integrity check. It compares requested source facts and marks against the records supplied in write order. For each archive and file, the latest entry wins: a withdrawal or run-only retrieval removes the file from the kept set. A period is held only if the kept set supplies all needed source files with matching marks.
 
 ## Open a recorded input and cut it to a rectangle
 

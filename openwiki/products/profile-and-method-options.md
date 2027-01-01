@@ -5,12 +5,18 @@ description: How the product profile and option registry govern artifact declara
 tags: [products, profile, options, reuse, compatibility]
 verified:
   - by: openwiki/0.9.0
-    at: 2026-12-30T05:28:50.428Z
+    at: 2027-01-01T05:25:58.978Z
 sources:
+  - id: openwiki-source-cd9ba4e69e55e460553a85cc
+    resource: repo://.github/workflows/checks.yml
+  - id: openwiki-source-a22f98fc06ad84d8c23bf6e0
+    resource: repo://docs/extending.md
   - id: openwiki-source-bb09a76cd68531380aeea585
     resource: repo://scripts/check_profile_diff.py
-  - id: openwiki-source-93e6971d9eb68b6074840b4d
-    resource: repo://src/hydro_fetch/delivery/deliver.py
+  - id: openwiki-source-90fcb889628f0389686755f3
+    resource: repo://scripts/check_value_versions.py
+  - id: openwiki-source-998f86849be36c8415518127
+    resource: repo://scripts/check.py
   - id: openwiki-source-13b99d839b3ac4673cd31672
     resource: repo://src/hydro_fetch/delivery/form.py
   - id: openwiki-source-2e674159b17d0309113e2e99
@@ -27,13 +33,9 @@ sources:
     resource: repo://src/hydro_fetch/product/projection.py
   - id: openwiki-source-1206da53e0533eb1e7ce8301
     resource: repo://src/hydro_fetch/product/relation.py
-  - id: openwiki-source-6b07817d7ac51b780b83a166
-    resource: repo://src/hydro_fetch/product/schema.py
-  - id: openwiki-source-3ea54af4839eb75404d71b28
-    resource: repo://.github/workflows/checks.yml
-  - id: openwiki-source-478b34fb642ff04710119d26
-    resource: repo://scripts/check.py
-generated: { by: "omp", at: "2026-12-30T05:28:50.428Z" }
+  - id: openwiki-source-8f0e567ba70735306a99d6a8
+    resource: repo://src/hydro_fetch/product/result.yaml
+generated: { by: "omp", at: "2027-01-01T05:25:58.978Z" }
 ---
 
 # Product profile, method options, and reuse declarations
@@ -48,18 +50,22 @@ New classes and axis roles can use the existing field and extent vocabularies wi
 
 ## The registry decides what can be selected
 
-[`options.yaml`](../../src/hydro_fetch/product/options.yaml) ships five delivery decisions: treatment of missing readings inside and at the ends of a series, unit conversion, clock conversion, and name shortening. The `datasets` map is still empty, so no dataset can be selected from the stock registry. `enabled_future`, `blocked`, and `ruled_out` document unavailable choices; only `supported` entries can be resolved. Declaring a supported option names an implementation and its temporal and spatial window dependence. Declaring a dataset describes its quantities, classes, axes, and how the data arose; it does not implement retrieval.
+[`options.yaml`](../../src/hydro_fetch/product/options.yaml) ships seven delivery decisions: output form, treatment of missing readings inside and at the ends of a series, unit conversion, clock conversion, timestamp placement, and name shortening. The `datasets` map is empty, so no dataset can be selected from the stock registry. `enabled_future`, `blocked`, and `ruled_out` document unavailable choices; only `supported` entries can be resolved. A dataset entry describes its quantities, classes, axes, and how the data arose; it does not implement retrieval.
 
-`resolve` accepts an explicit option or uses the decision's named default when permitted. It normalizes settings to their declared types, fills in settled defaults, and refuses missing contested settings and unknown keys. Contested values or ranges are declarations; resolution checks the supplied type, not membership in that list or range. It warns on known issues and returns a `MethodStep`, not a result of running the method. The caller imports the implementation separately and supplies the step's inputs and produced variables. `resolve_source` requires explicitly named, supported datasets that provide the quantity and removes repeats in selection order. `emit` separately rejects unsupported new steps or retrieved sources; it does not run either resolver for the caller.
+`resolve` accepts an explicit option or uses its named default when permitted. It normalizes typed settings, fills in settled defaults, and refuses missing contested settings or unknown keys. It does not enforce the declared contested list or range, but it separately refuses negative numeric settings used by margins. It warns on known issues and returns a `MethodStep` without running the implementation; the caller supplies the inputs and produced variables. `resolve_source` requires explicitly named, supported datasets that provide the quantity and removes repeats in selection order. `emit` separately checks new steps and checks a retrieved source's registry support and version; it does not run either resolver for the caller.
+
+An option that gives a `product` declares input margins, result grid, quantity kinds, and time and space window dependence. An option that gives a `result` describes or judges products instead: it declares input roles and counts, accepted kinds, and datum handling where applicable. Product emission refuses result options; result emission takes `FromProducts` and requires at least one result option. The stock registry declares no result options. [`result.yaml`](../../src/hydro_fetch/product/result.yaml) defines the result record separately, with its own version and no product identity.
 
 ## Reuse is declared, not performed
 
-[`declare_relation`](../../src/hydro_fetch/product/relation.py) gives a store query the field, axis, and setting relations, the class exceptions (none currently), and the strongest window dependence across selected steps for each arm. If any step is dependent in an arm, the declaration calls for equal extents on that arm's axes: roles with standard name `time` for the temporal arm and area roles for the spatial arm. An unknown or unsupported step is refused. This API declares the comparison rules; it neither finds a matching artifact nor decides whether a candidate satisfies a request.
+[`declare_relation`](../../src/hydro_fetch/product/relation.py) gives a store query the field, axis, and setting relations, the class exceptions (none currently), and the strongest window dependence across selected steps for each arm. If any step is dependent in an arm, the declaration calls for equal extents on that arm's axes: roles with standard name `time` for the temporal arm and area roles for the spatial arm. An unknown, unsupported, or result-producing step is refused. This API declares the comparison rules; it neither finds a matching artifact nor decides whether a candidate satisfies a request.
 
 `describe_store` sorts supplied `StoreRecord` entries by path. The description is a non-authoritative index that can be stale. It is not a provenance record; confirm what a candidate holds from the artifact and its record, not the index.
 
 ## Profile compatibility
 
-The `forms` step of `python3 scripts/check.py`, which `checks.yml` runs, runs `scripts/check_profile_diff.py` against the accepted base (for a pull request, its base commit). It checks field classifications and compares entries in all four profile mappings: adding an entry requires at least a minor increase, changing or removing one requires a major increase, and the version cannot go backwards. Adding a role and also modifying an existing class to use it is therefore a major change. At read time, parent provenance from the hydro-fetch profile family is refused if its major version differs from the reader's profile.
+The `forms` step of `python3 scripts/check.py`, which `checks.yml` runs, checks the product profile and result form against the accepted base (for a pull request, its base commit). The check enforces field classifications; an added entry needs at least a minor increase, and a changed or removed entry needs a major increase. Changes to an entry's explanatory `text` do not require a bump. Adding a role and modifying an existing class to use it is therefore a major change. At read time, parent provenance from the Hydro Fetch profile family is refused if its major version differs from the reader's profile.
+
+The same step checks value versions separately. `value_statements.yaml` holds an append-only log for shared code and each supported option. A change to an owner's tracked inputs requires a fresh statement: `same` keeps the label, `new` requires an unused label, and a removed option retains its log with a final `removed` entry. The current label must agree with the registry. Editing explanatory text alone changes neither the form nor the value version.
 
 Related: [Artifact identity, emission, and provenance](artifact-identity-and-provenance.md) and [Verification and release](../development/verification-and-release.md).

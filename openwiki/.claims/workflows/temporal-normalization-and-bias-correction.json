@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "pageVersion": "sha256:0539247e29ae606714cb744611f6f798d49db2cc4f9b77984bb50e0d39d9e446",
+  "pageVersion": "sha256:797a832662e563f2aab00c466fb4d1440c77d0dc5c28b0fde9d760e9f525cfca",
   "claims": [
     {
       "id": "claim_cab2d51263464e2d9f56c668472710bf",
@@ -121,10 +121,56 @@
           "version": "repo-lines-v1:sha256:7b07f9307cd488f97ffcc03b967f12f8cf3d69315baf8523cc8874babbe32e60:eyJzZWxlY3RlZExpbmVDb3VudCI6MjAsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImRlZDZiMDIyYjVmZjU5ODYwZGE3ZGIyMjY1ZDQwMzUxMjlmMzI3OGJiNzY5MzYzMGM3ZjAyOWIwNjliN2Y0ZmEiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjVjYzlhMjc3YjJiZDljMjhkYWY5NjUxOTEzZDE5ZGZjY2Y4NTM2Njc4NjExMTMyNDE3YmNmMmE0ZTZhODk1MDQiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImYyZmM1YjVmYzMxNDU2Y2Y2YThmYmQ4ZjNlNTRjNDE3ZmJhNmQwNDYxNTFhNGQ1ZDIxOGNmMWNiZmQ4Yzg3NDkiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjoxLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjE1N2ExMDkzNmQ5ZmYyMjgyYzBiMmVhMWE0OGUwNTI1YzBkYTJlYzJmOTdlZDZhOWUxYjk3M2UzZjY3ZTU0MWYifQ"
         }
       ]
+    },
+    {
+      "id": "claim_c3b1a30b4d26431aa5b0b469f51d48e0",
+      "statement": "The legacy correction factor and reference fill are reindexed to exact MRMS timestamp labels before forward fill, so unmatched reference times are not snapped to the nearest sample and leading gaps can remain missing.",
+      "evidence": [
+        {
+          "resource": "repo://_old_code_to_refactor/hpc/_da2_resampling_to_same_tstep.py#L343-L355",
+          "version": "repo-lines-v1:sha256:042f51c75734c1b4de86b9be050bf8f6118d679c38b94bcc4dd71bb11bb446ff:eyJzZWxlY3RlZExpbmVDb3VudCI6MTMsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImQxYjExZjZmZDIzZDU2YmMxMTYyZGMyZWIzZTU1MzVmMzBhZjIwZTExNDk4OWUzZWMxZjY2OTIwNDZlMjdjMmEiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImQ3OTU4ZDkxYTI5NzUwODk1YjI3ZmJjYTMwNTQzMzQyNTczZDdlMzc3ZDU2YjM1NjExNzgxZGM3NDMyMDczN2IiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6Ijk0YmVmNGM3NWE1YjQ5MTFhNDMwNmVkNTNlOTdkMjJmNzA1YzY0MzNiODBiYzBlNTJkMjQ0ZTFjYmVlN2YwYzEiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjA3OTgxNjg4NDZjMTI4NTIyYTQxZTJjZmI4MGZjYzU5OWMwNmMzMzJmMGI3ZTYyMTc1ZTdlODA0YTRiYzA0NTgifQ"
+        },
+        {
+          "resource": "repo://_old_code_to_refactor/hpc/_da2_resampling_to_same_tstep.py#L359-L374",
+          "version": "repo-lines-v1:sha256:11793fbcdc9098715635b2ae3f905d39bdd7ddd8e48219d0d87ff0259c8a9e92:eyJzZWxlY3RlZExpbmVDb3VudCI6MTYsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImFmZmRjYWY5ZmE5OTNiYzE0OWY5OTk4YjJiMjY1YjliOTEyODBiZTEwYTQwODIwYTMzYmRhYjlkOWI1YWRlZGQiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImIzZWI1MjFkNGRlNDVhYjEwYmRjNGZjZWIyNDFhODdkMWNjMDU2Yzc1ZGMzMzFhMTI3ZDdkODEwNjM3OTc4NWUiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjA3OTgxNjg4NDZjMTI4NTIyYTQxZTJjZmI4MGZjYzU5OWMwNmMzMzJmMGI3ZTYyMTc1ZTdlODA0YTRiYzA0NTgiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImYzNTkwYjA1MTIxZDU3NjgwNWIwYWFhZWM3ZjZiNGE2NThhODNhZGVjMTQxZTVlN2Q2OGNjMWMzY2VhOWNiMDEifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_33efa559e1334433ad8e7e07edbef5ee",
+      "statement": "The downstream hourly/daily aggregation command expects a dated NetCDF rather than the correction script's default consolidated Zarr, so the default output requires an explicit format handoff.",
+      "evidence": [
+        {
+          "resource": "repo://_old_code_to_refactor/hpc/_da2_resampling_to_same_tstep.py#L801-L835",
+          "version": "repo-lines-v1:sha256:9c67ad3654c001b568e7c4b9f882567e70d87afd844cfb225badc84ba908e33b:eyJzZWxlY3RlZExpbmVDb3VudCI6MzUsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImI5ZjNhOGNkZGMwYjdjNTY4YjUxOTIwYjMzM2RlYzliMDhlZmFmYjJjNTkyY2E0Mjc2MmU0ODBlNDdjZWU1ZGUiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjM1OTBhZmE2M2Y2YWNhMGY0NDhkNGI3NWVjZDk4Mzg2NzIwYmI0OTRiNWFiMmJkNTk3MTExODliMDYzNWIyZjUiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjFjMjg3ZmRkNmU5N2Q2ODY1MzYxY2ZlOWUxNThmYzg1MDdiOThjYTZlODdmNjM2ZDQ3MWU5MDBmNzUzNGMxNmEiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImM0YjQwMDMwMDI0NTQ1OTNhOGI1MjY3YWRiYWJkN2E1MmYzYmI2OTQxNTYzNWEzMDA0MzI5N2JiODkwYjBmZjAifQ"
+        },
+        {
+          "resource": "repo://_old_code_to_refactor/hpc/_db_resampling_to_hourly_and_daily_timesteps.py#L30-L49",
+          "version": "repo-lines-v1:sha256:5787da82be27c828af18d175717386c9967b2e934d88173c7e6516008f11658c:eyJzZWxlY3RlZExpbmVDb3VudCI6MjAsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjMwZWMxNWVlZWYxNDAwZWM1MTYyYmJmMDRlZDNmZmZkY2QwMWY3YmM4YmUyYzE5NDdkZGNlN2Y2NjI2MDRiMTkiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjUyM2Y1OTU0OTA5YWUxZDU4MWYwYzQzODAyZjM3NTcwYTg2MThiZjFjOWE1YjNmYTExZWFmODljNTZmYWU5ZmMiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjAwNjI0NDg0NzgwNGU5MWM3ZDQwMzJlMmY4NDc4OTRmNmFhOTM0ZmM3MzY2ODllMmYyZGNjMjMyNGRiMmQ2NDkiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImVlM2U2ODE3ZDFkMWU0NmMxYzM0YjI1NzE5Njg2N2Q4NDJiZTg0YzJiNGFmYzg4MWU2OTAwOWM3OTZlZTNlY2EifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_e448fa5e355e4c049a01411c1f96d72b",
+      "statement": "The installed registry has no reference-based correction method; the supported delivery gap treatments use only the input series to interpolate or zero interior gaps and hold or zero the ends.",
+      "evidence": [
+        {
+          "resource": "repo://docs/limits.md#L37-L43",
+          "version": "repo-lines-v1:sha256:07da257e03a0b12f7170d343d223e3e8d67507f23afb74fb4231fddeac517b71:eyJzZWxlY3RlZExpbmVDb3VudCI6NywiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiM2RlZWNmNDAxNGY2NThmYmZjNjRkMzVhYjk1YjI5ZGFmYjQ4MGM0YjA0MDI3YzMxNjE4M2MwNzU2YWZkZWQ0MCIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiNjA3MGU1ZjI4YjVkNzEwOGUyNGJiYWVhYzFlZmVhMmNlMmRjZmFiMTg5MjA0MjU1YzMwNTM0ZTIyNWEyYTJjNyIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiMjQ2NTQ4Nzg4NGJhMGRmZDY0MjFhMDI2NjAxZDlmYTFjMTZlMGY5YmU5ODVkZGI1NGM5ZDA4YTg0OTUwOThkNSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiMTRjNjNlNWY4ODg1OTBiYTIzZTIyNzcxNTYwMDgwMDI0ZWFkZTc5OTU1NWEzZDFkNzQ3NmJhZTVkNTVmYWE3OCJ9"
+        },
+        {
+          "resource": "repo://src/hydro_fetch/delivery/changes.py#L122-L175",
+          "version": "repo-lines-v1:sha256:895eabebb1073f717c387539781021f93994d5f668fd47149fba1d31f8278262:eyJzZWxlY3RlZExpbmVDb3VudCI6NTQsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImZiYjliNDg0NGRiOTcyODJhZGU1YmQzYTJhZDBjMjdmYTk0NjZmNzVlY2IxZjJmMjIxYTdhNzIwNzFkZDg3ODYiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjFmNzAyYTYyNGUyMjU0YmMzYTRkYjJlMThhMWZjZTViNTA4ZTE1Y2MxZDVjOWM1MjRjMGI4MTcwNjk2ZGE4MGMiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImM4YmJiOWRiY2E2YjRhNTEwZGE5Mzc0MzM0Mzg0OGRhNzNhZWI0ODA3ZTVjODUzN2YwNjBkMWFmNDhiZmJmMGMiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjdhODU0Mjk4YmZkMWVhOWFiZmE5MTEzYmY3ZjEzZjUxMjI4MWU5NzNhNWU1MTQ1NDg2ZjVhMTA3YzlhOWJhMzkifQ"
+        },
+        {
+          "resource": "repo://src/hydro_fetch/product/options.yaml#L164-L261",
+          "version": "repo-lines-v1:sha256:6c2ce7e02c661af1be85e77e0578347073d72fb0978397fd18fe70f75166bc52:eyJzZWxlY3RlZExpbmVDb3VudCI6OTgsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImI4NjQ4ODgxZWMyMzRjMzk2MjAwMjE5OTcxYTBhYmI3MmZiNGMxZGM4ZTIyYTU4YTdmMTFhMWY5NGM1ZjZkOWMiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImM3ZTM4NzQzZmNiN2I0ZTgwNTIxMGMwZjNhOTExYjZkYmRlYjQzZjdlNzgyYzA5MzFmZjNmNmNlODdkNTFlODQiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjAzMDQ5ZjMyYjc4YzU2NTIyMjE1N2MxN2I4NzgwZmYzNzMwMzAzY2VkMWE4NDMzZWVhYTEyZGJhNTFmMzhiMDMiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImVjOGYzNjE3YjdlZDU1NWQ2YTFhZDA1YTNmZTVhODFhNmUyZDllMDBkOWQxOWY2MWE2YTA0NmFmNmVlMWExNDAifQ"
+        }
+      ]
     }
   ],
   "verification": {
     "by": "openwiki/0.9.0",
-    "at": "2026-11-20T07:39:11.002Z"
+    "at": "2027-01-01T05:25:58.978Z"
   }
 }
