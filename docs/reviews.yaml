@@ -2862,12 +2862,12 @@ confirmations:
     uses:
       hydro_fetch.markers.replaces: d9cb67d8d7c1ce48
       hydro_fetch.resampling.grids.Window: 5ca2509a46da4b28
-      hydro_fetch.resampling.grids._regrid: c8e492bae46c9e15
+      hydro_fetch.resampling.grids._regrid: b55dcea1debcf2a8
       hydro_fetch.resampling.share.Sampled: 0eda48da2fa41aa5
   change_by: writer
   by: editor
-  looked_at: read the passage against the new refusal of a method or reducer of another decision; no statement
-    in it differs
+  looked_at: 'read the passage against the diff of _regrid: one task per block and run of time steps;
+    still lazy, nothing the passage says differs'
   editor: editor
   led_to: unchanged
 - passage:
@@ -2884,12 +2884,12 @@ confirmations:
       hydro_fetch.resampling.grids.bilinear: 5176db346c38e8b5
     uses:
       hydro_fetch.resampling.grids.Window: 5ca2509a46da4b28
-      hydro_fetch.resampling.grids._regrid: c8e492bae46c9e15
+      hydro_fetch.resampling.grids._regrid: b55dcea1debcf2a8
       hydro_fetch.resampling.share.Sampled: 0eda48da2fa41aa5
   change_by: writer
   by: editor
-  looked_at: read the passage against the new refusal of a method or reducer of another decision; no statement
-    in it differs
+  looked_at: 'read the passage against the diff of _regrid: one task per block and run of time steps;
+    still lazy, nothing the passage says differs'
   editor: editor
   led_to: unchanged
 - passage:
@@ -2906,12 +2906,12 @@ confirmations:
       hydro_fetch.resampling.grids.nearest: 4ba750fc5bf67f61
     uses:
       hydro_fetch.resampling.grids.Window: 5ca2509a46da4b28
-      hydro_fetch.resampling.grids._regrid: c8e492bae46c9e15
+      hydro_fetch.resampling.grids._regrid: b55dcea1debcf2a8
       hydro_fetch.resampling.share.Sampled: 0eda48da2fa41aa5
   change_by: writer
   by: editor
-  looked_at: read the passage against the new refusal of a method or reducer of another decision; no statement
-    in it differs
+  looked_at: 'read the passage against the diff of _regrid: one task per block and run of time steps;
+    still lazy, nothing the passage says differs'
   editor: editor
   led_to: unchanged
 - passage:
@@ -5285,6 +5285,7 @@ below:
   hydro_fetch.resampling.grids._TOUCH: aa9064ad1aae7b0b
   hydro_fetch.resampling.grids._axis_parts: d0330c10b57268f9
   hydro_fetch.resampling.grids._block: d3f7ae91835a2304
+  hydro_fetch.resampling.grids._blocks: cc1c0f97c0f8024a
   hydro_fetch.resampling.grids._filled: dded1c3fe62a7329
   hydro_fetch.resampling.grids._indices: a38d1a113b4b5e03
   hydro_fetch.resampling.grids._run: da206eae066b2884
@@ -5463,6 +5464,20 @@ decisions:
   evidence: 'git diff of src/hydro_fetch/query/results.py: an alignment method that is not of spatial_method,
     or a reducer that is not of temporal_reducer (the new DECISION_OF_PART), is now refused'
   passages_above: 38
+  open: []
+  became_wrong: 0
+  change_by: writer
+  by: editor
+  editor: editor
+  date: '2027-01-01'
+- functions:
+  - function: hydro_fetch.resampling.grids._blocks
+    before: null
+    after: cc1c0f97c0f8024a
+  behaviour: same
+  evidence: 'git diff of grids.py: _blocks calls the unchanged _block for each time step of a run; values
+    of average, nearest and bilinear measured bit-identical (measurement reported by Main)'
+  passages_above: 1
   open: []
   became_wrong: 0
   change_by: writer

@@ -10,8 +10,8 @@ The share of area of a target cell is the overlap with the input cells that coun
 along rows and columns and multiplied. An input cell covered in part counts with its measured
 area where it lies whole in one target cell or may be divided.
 
-The result is lazy: one block is one time slice of one block of cells, and each is its own call
-of `rioxarray`.
+The result is lazy. Each time slice of each block of cells is its own call of `rioxarray`; one
+task of the graph holds the calls of one block over one run of time steps.
 """
 
 from __future__ import annotations
@@ -242,6 +242,14 @@ def _block(values: np.ndarray, *shares: np.ndarray, job: _Job, timed: bool) -> n
     return np.stack([np.where(kept, result, np.nan)[chosen], time_kept[chosen], share[chosen]])
 
 
+def _blocks(values: np.ndarray, *shares: np.ndarray, job: _Job, timed: bool) -> np.ndarray:
+    """Return `_block` of each time step of one run, each step computed on its own."""
+    return np.stack(
+        [_block(values[at], *(share[at] for share in shares), job=job, timed=timed) for at in range(values.shape[0])],
+        axis=1,
+    )
+
+
 def _regrid(given: Sampled, wanted: Window, how: Resampling, smallest_share: float, block: int, most: int) -> Sampled:
     """Put `given` on the wanted cells; `most` is the extra cells the margin of the method covers."""
     source, target = given.grid, wanted.grid
@@ -335,35 +343,34 @@ def _regrid(given: Sampled, wanted: Window, how: Resampling, smallest_share: flo
         for array in (given.values, given.time_share, given.area_share)
         if array is not None
     ]
-    values, times, areas = [], [], []
-    for at in range(given.values.sizes["time"]):
-        grids = ([], [], [])
-        for line in jobs:
-            cells = ([], [], [])
-            for (height, width), task, row, column in line:
-                if task is None:
-                    empty = da.zeros((height, width))
-                    made = (da.full((height, width), np.nan), empty, empty)
-                else:
-                    # One task of the graph, which shares what lies before it with the other blocks.
-                    windows = [array[at, row.held, column.held].rechunk(-1) for array in arrays]
-                    made = da.map_blocks(
-                        _block,
-                        *windows,
-                        job=task,
-                        timed=timed,
-                        new_axis=0,
-                        chunks=((3,), (height,), (width,)),
-                        meta=np.empty((0, 0, 0)),
-                    )
-                for item, found in zip(made, cells, strict=True):
-                    found.append(item)
-            for found, grid in zip(cells, grids, strict=True):
-                grid.append(found)
-        values.append(da.block(grids[0]))
-        if timed:
-            times.append(da.block(grids[1]))
-        areas.append(da.block(grids[2]))
+    # The graph has one task for each block and run of time steps, however long a run is.
+    steps = arrays[0].chunks[0]
+    arrays = [array.rechunk({0: steps}) for array in arrays]
+    grids = ([], [], [])
+    for line in jobs:
+        cells = ([], [], [])
+        for (height, width), task, row, column in line:
+            if task is None:
+                shape, chunks = (given.values.sizes["time"], height, width), (steps, height, width)
+                empty = da.zeros(shape, chunks=chunks)
+                made = (da.full(shape, np.nan, chunks=chunks), empty, empty)
+            else:
+                # Shares what lies before it with the other blocks.
+                windows = [array[:, row.held, column.held].rechunk({1: -1, 2: -1}) for array in arrays]
+                made = da.map_blocks(
+                    _blocks,
+                    *windows,
+                    job=task,
+                    timed=timed,
+                    new_axis=0,
+                    chunks=((3,), steps, (height,), (width,)),
+                    meta=np.empty((0, 0, 0, 0)),
+                )
+            for item, found in zip(made, cells, strict=True):
+                found.append(item)
+        for found, grid in zip(cells, grids, strict=True):
+            grid.append(found)
+    values, times, areas = (da.block(grid) for grid in grids)
 
     coords = {
         name: coord
@@ -372,8 +379,8 @@ def _regrid(given: Sampled, wanted: Window, how: Resampling, smallest_share: flo
     }
     coords |= {y_dim: (y_dim, y, given.values[y_dim].attrs), x_dim: (x_dim, x, given.values[x_dim].attrs)}
 
-    def array(slices: list) -> xr.DataArray:
-        return xr.DataArray(da.stack(slices), coords=coords, dims=("time", y_dim, x_dim), name=given.values.name)
+    def array(cells: da.Array) -> xr.DataArray:
+        return xr.DataArray(cells, coords=coords, dims=("time", y_dim, x_dim), name=given.values.name)
 
     return replace(
         given,
