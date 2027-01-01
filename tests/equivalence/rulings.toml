@@ -111,7 +111,7 @@ words = "agreed on all"
 kind = "defect"
 item = "_old_code_to_refactor/hpc/_da2_resampling_to_same_tstep.py:208-214"
 output = "clipped"
-cases = ["two_shapes"]
+cases = ["two_shapes_cut"]
 decision = "corrected"
 date = 2026-12-29
 words = "agreed on all"
@@ -129,7 +129,7 @@ words = "agreed on all"
 kind = "defect"
 item = "_old_code_to_refactor/hpc/_da2_resampling_to_same_tstep.py:208-214"
 output = "clipped"
-cases = ["east_longitudes"]
+cases = ["east_longitudes_cut"]
 decision = "corrected"
 date = 2026-12-29
 words = "agreed on all"
@@ -148,6 +148,87 @@ kind = "defect"
 item = "_old_code_to_refactor/hpc/_i_extract_mrms_at_gages.py:39-52"
 output = "bounds"
 cases = ["metres_year_bounds", "metres_all_bounds"]
+decision = "corrected"
+date = 2026-12-31
+words = "agreed on all"
+
+[[ruling]]
+kind = "defect"
+item = "_old_code_to_refactor/from_multidriver_swg/_a_dwnld_and_process_water-level-data.py:10-74"
+output = "prods"
+cases = ["january", "december"]
+decision = "corrected"
+date = 2026-12-31
+words = "agreed on all"
+
+[[ruling]]
+kind = "defect"
+item = "_old_code_to_refactor/from_multidriver_swg/_a_dwnld_and_process_water-level-data.py:75-122"
+output = "requests"
+cases = ["all_ok", "all_fail"]
+decision = "corrected"
+date = 2026-12-31
+words = "agreed on all"
+
+[[ruling]]
+kind = "defect"
+item = "_old_code_to_refactor/from_multidriver_swg/_a_dwnld_and_process_water-level-data.py:75-122"
+output = "high_low_values"
+cases = ["all_ok"]
+decision = "corrected"
+date = 2026-12-31
+words = "agreed on all"
+
+[[ruling]]
+kind = "defect"
+item = "_old_code_to_refactor/from_multidriver_swg/_a_dwnld_and_process_water-level-data.py:75-122"
+output = "high_low_index"
+cases = ["all_ok"]
+decision = "corrected"
+date = 2026-12-31
+words = "agreed on all"
+
+[[ruling]]
+kind = "defect"
+item = "_old_code_to_refactor/from_multidriver_swg/_a_dwnld_and_process_water-level-data.py:75-122"
+output = "errors"
+cases = ["all_fail"]
+decision = "corrected"
+date = 2026-12-31
+words = "agreed on all"
+
+[[ruling]]
+kind = "defect"
+item = "_old_code_to_refactor/from_multidriver_swg/_a_dwnld_and_process_water-level-data.py:123-206"
+output = "requests"
+cases = ["two_years_ok", "one_year_three_errors", "one_year_one_error"]
+decision = "corrected"
+date = 2026-12-31
+words = "agreed on all"
+
+[[ruling]]
+kind = "defect"
+item = "_old_code_to_refactor/from_multidriver_swg/_a_dwnld_and_process_water-level-data.py:123-206"
+output = "high_low_values"
+cases = ["two_years_ok", "one_year_one_error"]
+decision = "corrected"
+date = 2026-12-31
+words = "agreed on all"
+
+[[ruling]]
+kind = "defect"
+item = "_old_code_to_refactor/from_multidriver_swg/_a_dwnld_and_process_water-level-data.py:123-206"
+output = "counts"
+cases = ["two_years_ok", "one_year_one_error"]
+decision = "corrected"
+date = 2026-12-31
+words = "agreed on all"
+
+[[ruling]]
+kind = "defect"
+item = "_old_code_to_refactor/hpc/_i_extract_mrms_at_gages.py:39-52"
+output = "files"
+cases = ["year"]
 decision = "corrected"
 date = 2026-12-31
 words = "agreed on all"

@@ -1,5 +1,5 @@
 # Registry of methodological decisions, their options, and the datasets that supply each quantity.
-# Entries: 11 decisions, 0 datasets. Completeness is unmeasured.
+# Entries: 11 decisions, 9 datasets. Completeness is unmeasured.
 #
 # Every decision, option, setting and dataset states `text`, whatever its state: one or two
 # sentences that say what it is. A text is no value: changing it changes no version.
@@ -449,7 +449,7 @@ decisions:
           ledger_version:
             text: "Version of the divergence ledger."
             type: str
-            default: "sha256:89ab1388fb83dee7"
+            default: "sha256:f0020c4bb3352e2d"
             ground: "the ledger that states the departures of this method"
             relation: not_compared
       fill_backward:
@@ -480,7 +480,7 @@ decisions:
           ledger_version:
             text: "Version of the divergence ledger."
             type: str
-            default: "sha256:89ab1388fb83dee7"
+            default: "sha256:f0020c4bb3352e2d"
             ground: "the ledger that states the departures of this method"
             relation: not_compared
   temporal_reducer:
@@ -649,7 +649,7 @@ decisions:
           ledger_version:
             text: "Version of the divergence ledger."
             type: str
-            default: "sha256:89ab1388fb83dee7"
+            default: "sha256:f0020c4bb3352e2d"
             ground: "the ledger that states the departures of this method"
             relation: not_compared
   time_axis:
@@ -757,7 +757,7 @@ decisions:
           ledger_version:
             text: "Version of the divergence ledger."
             type: str
-            default: "sha256:89ab1388fb83dee7"
+            default: "sha256:f0020c4bb3352e2d"
             ground: "the ledger that states the departures of this method"
             relation: not_compared
       nearest:
@@ -852,4 +852,101 @@ units:
   amount: mm
   level: m
 
-datasets: {}
+datasets:
+  mrms_v12:
+    text: "Radar rainfall rate of the Multi-Radar Multi-Sensor system, version 12, every two minutes over the CONUS."
+    state: supported
+    quantities:
+      rainfall_rate: {kind: rate, time: instant}
+    classes: [grid]
+    axes: [valid_time, horizontal]
+    arose: observed
+    version: "12"
+    first_day: 2020-10-15
+    grid: {crs: EPSG:4326, x: [-130, -60], y: [20, 55], nx: 7000, ny: 3500}
+  mrms_pass2_1hr:
+    text: "Hourly rainfall of the Multi-Radar Multi-Sensor system, corrected with gauges in its second pass, over the CONUS."
+    state: supported
+    quantities:
+      rainfall: {kind: amount, time: period, closing_file: next_day}
+    classes: [grid]
+    axes: [valid_time, horizontal]
+    arose: analysis
+    version: "12"
+    first_day: 2020-10-15
+    grid: {crs: EPSG:4326, x: [-130, -60], y: [20, 55], nx: 7000, ny: 3500}
+  aorc:
+    text: "Hourly rainfall of the Analysis of Record for Calibration, version 1.1, over the CONUS."
+    state: supported
+    quantities:
+      rainfall: {kind: amount, time: period, closing_file: next_day}
+    classes: [grid]
+    axes: [valid_time, horizontal]
+    arose: analysis
+    version: "1.1"
+    first_day: 1979-02-01
+    grid: {crs: EPSG:4326, x: [-130.00416666666666, -59.99583333333333], y: [19.995833333333334, 55.00416666666667], nx: 8401, ny: 4201}
+  mrms_v11:
+    text: "Radar rainfall rate of the Multi-Radar Multi-Sensor system before version 12, from the archive of Iowa State."
+    state: enabled_future
+    quantities: [rainfall_rate]
+    classes: [grid]
+    axes: [valid_time, horizontal]
+    arose: observed
+    version: "11"
+  mrms_reanalysis:
+    text: "Radar rainfall rate of the Multi-Radar Multi-Sensor reanalysis of 2001 to 2011, in one file for each year."
+    state: enabled_future
+    quantities: [rainfall_rate]
+    classes: [grid]
+    axes: [valid_time, horizontal]
+    arose: observed
+  tide_gage_level_6min:
+    text: "Water level of a NOAA tide gage every six minutes, above the vertical datum the request names."
+    state: supported
+    quantities:
+      water_surface_elevation: {kind: level, time: instant}
+    classes: [time_series]
+    axes: [valid_time, horizontal]
+    arose: observed
+    version: "CO-OPS data API"
+    first_day: 1990-01-01
+    grid: none
+    full_domain:
+      crs: EPSG:4326
+      geometry: {type: Polygon, coordinates: [[[-180, -90], [180, -90], [180, 90], [-180, 90], [-180, -90]]]}
+  tide_gage_level_1hr:
+    text: "Hourly height of the water at a NOAA tide gage, above the vertical datum the request names."
+    state: supported
+    quantities:
+      water_surface_elevation: {kind: level, time: instant}
+    classes: [time_series]
+    axes: [valid_time, horizontal]
+    arose: observed
+    version: "CO-OPS data API"
+    first_day: 1854-01-01
+    grid: none
+    full_domain:
+      crs: EPSG:4326
+      geometry: {type: Polygon, coordinates: [[[-180, -90], [180, -90], [180, 90], [-180, 90], [-180, -90]]]}
+  tide_gage_prediction_6min:
+    text: "Astronomical tide that NOAA predicts for a tide gage every six minutes, above the vertical datum the request names."
+    state: supported
+    quantities:
+      astronomical_tide: {kind: level, time: instant}
+    classes: [time_series]
+    axes: [valid_time, horizontal]
+    arose: predicted
+    version: "CO-OPS data API"
+    first_day: 1854-01-01
+    grid: none
+    full_domain:
+      crs: EPSG:4326
+      geometry: {type: Polygon, coordinates: [[[-180, -90], [180, -90], [180, 90], [-180, 90], [-180, -90]]]}
+  tide_gage_high_low:
+    text: "High and low waters of a NOAA tide gage."
+    state: enabled_future
+    quantities: [water_surface_elevation]
+    classes: [time_series]
+    axes: [valid_time, horizontal]
+    arose: observed

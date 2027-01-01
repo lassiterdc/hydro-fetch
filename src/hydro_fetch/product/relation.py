@@ -14,6 +14,7 @@ from pathlib import Path
 from types import MappingProxyType
 from typing import Any
 
+from hydro_fetch.markers import replaces
 from hydro_fetch.product.container import FIELD_PREFIX
 from hydro_fetch.product.emit import recorded_days
 from hydro_fetch.product.identity import Identity, MethodStep
@@ -234,6 +235,10 @@ def _meets(path: Path, days: tuple[date, date], profile: Profile) -> bool:
     return span is not None and span[0] <= days[1] and span[1] >= days[0]
 
 
+@replaces(
+    "_old_code_to_refactor/hpc/_i_extract_mrms_at_gages.py:39-52",
+    pair_id="stored-year-listing",
+)
 def stored_files(folder: str | Path, *, days: tuple[date, date] | None = None) -> list[Path]:
     """Return the finished products of `folder`, in name order.
 

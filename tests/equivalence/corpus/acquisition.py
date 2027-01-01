@@ -9,13 +9,23 @@ local path module. No test imports or reaches a real server.
 from __future__ import annotations
 
 import datetime
+import gc
+import gzip
+import hashlib
 import io
 import json
+import os
+import re
+import shutil
+import sys
+import time
 import types
+import urllib.request
 from pathlib import Path
 
 import geopandas as gpd
 import numpy as np
+import pandas as pd
 import rioxarray  # noqa: F401  (registers the .rio accessor used by the lifted text)
 import xarray as xr
 
@@ -25,6 +35,7 @@ from hydro_fetch.equivalence.decorator import Evidence, equivalence
 from hydro_fetch.equivalence.licence import Exact
 from hydro_fetch.equivalence.lift_runner import Case, lift
 from hydro_fetch.equivalence.range_cutter import RULE, cut_range, label
+from tests.equivalence.corpus import query as _q
 from tests.equivalence.stand_ins import (  # noqa: F401
     Clock,
     StandIns,
@@ -131,12 +142,25 @@ def _expected_rainrate(
     )
 
 
-def _co_ops_requests(calls: list[tuple[str, str]]) -> np.str_:
+_SUPPORTED = ("water_level", "predictions", "hourly_height")
+"""The products the package retrieves: the legacy four without the high and low waters (DQ-2)."""
+
+
+def _co_ops_requests(calls: list[tuple[str, str]], products: tuple[str, ...] = (*_SUPPORTED, "high_low")) -> np.str_:
     lines = []
     for begin, end in calls:
-        for product in ("water_level", "predictions", "hourly_height", "high_low"):
+        for product in products:
             lines.append(f"8638610|{product}|{begin}|{end}|NAVD|english|lst")
     return np.str_("\n".join(lines))
+
+
+def _right(expected: dict):
+    """The corrected value of each named output, compared whole."""
+
+    def right(output, value):
+        return output in expected and np.array_equal(value, expected[output])
+
+    return right
 
 
 def _tide_values(begin_text: str, product: str) -> np.ndarray:
@@ -552,7 +576,7 @@ def _pick_wl_params_january(namespace):
         "end_year": namespace["end_year"],
         "end_md": np.str_(namespace["end_md"]),
         "years": np.asarray(namespace["years"], dtype=np.int64),
-        "prods": np.asarray([str(item) for item in namespace["prods"]], dtype=str),
+        "prods": np.asarray([str(item) for item in namespace["prods"][:4]], dtype=str),
         "datum": np.str_(namespace["datum"]),
         "units": np.str_(namespace["units"]),
         "time_zone": np.str_(namespace["time_zone"]),
@@ -569,7 +593,7 @@ def _pick_wl_params_december(namespace):
         "end_year": namespace["end_year"],
         "end_md": np.str_(namespace["end_md"]),
         "years": np.asarray(namespace["years"], dtype=np.int64),
-        "prods": np.asarray([str(item) for item in namespace["prods"]], dtype=str),
+        "prods": np.asarray([str(item) for item in namespace["prods"][:4]], dtype=str),
         "datum": np.str_(namespace["datum"]),
         "units": np.str_(namespace["units"]),
         "time_zone": np.str_(namespace["time_zone"]),
@@ -578,19 +602,8 @@ def _pick_wl_params_december(namespace):
     }
 
 
-_PRODS = np.asarray(
-    [
-        "water_level",
-        "predictions",
-        "hourly_height",
-        "high_low",
-        "wind",
-        "air_pressure",
-        "one_minute_water_level",
-        "datums",
-    ],
-    dtype=str,
-)
+# The script lists eight products and requests the first four.
+_PRODS = np.asarray(["water_level", "predictions", "hourly_height", "high_low"], dtype=str)
 
 
 def _wl_params_expected(end_year: int, end_md: str):
@@ -639,6 +652,7 @@ test_wl_params_january = equivalence(
     case="january",
     licences=dict.fromkeys(_WL_PARAM_OUTPUTS, Exact()),
     hand_worked=_wl_params_expected(2025, "0102"),
+    right=_right({"prods": np.asarray(_SUPPORTED, dtype=str)}),
 )(_pick_wl_params_january)
 test_wl_params_december = equivalence(
     evidence=_evidence(_A_WL, 10, 74, "CO-OPS station parameters and year window", "mixed"),
@@ -647,6 +661,7 @@ test_wl_params_december = equivalence(
     case="december",
     licences=dict.fromkeys(_WL_PARAM_OUTPUTS, Exact()),
     hand_worked=_wl_params_expected(2024, "1231"),
+    right=_right({"prods": np.asarray(_SUPPORTED, dtype=str)}),
 )(_pick_wl_params_december)
 
 
@@ -767,6 +782,22 @@ def _wl_data_expected_fail():
     }
 
 
+def _wl_data_right_ok():
+    return {
+        "high_low_values": np.array([], dtype=np.float64),
+        "high_low_index": np.array([], dtype="datetime64[ns]"),
+        "requests": _co_ops_requests([("19270701", "20250102")], _SUPPORTED),
+    }
+
+
+def _wl_data_right_fail():
+    messages = [f"{product} failed to download. Error: stand-in refused {product}" for product in _SUPPORTED]
+    return {
+        "errors": np.str_("; ".join(messages)),
+        "requests": _co_ops_requests([("19270701", "20250102")], _SUPPORTED),
+    }
+
+
 _WL_DATA_OK_OUTPUTS = tuple(name for product in _WL_PRODUCTS for name in (product + "_values", product + "_index")) + (
     "errors",
     "requests",
@@ -790,6 +821,7 @@ test_wl_data_ok = equivalence(
     case="all_ok",
     licences=dict.fromkeys(_WL_DATA_OK_OUTPUTS, Exact()),
     hand_worked=_wl_data_expected_ok(["1927-07-01"]),
+    right=_right(_wl_data_right_ok()),
 )(_pick_wl_data_ok)
 test_wl_data_fail = equivalence(
     evidence=_evidence(_A_WL, 75, 122, "four independent CO-OPS product reads", "mixed"),
@@ -798,6 +830,7 @@ test_wl_data_fail = equivalence(
     case="all_fail",
     licences=dict.fromkeys(_WL_DATA_FAIL_OUTPUTS, Exact()),
     hand_worked=_wl_data_expected_fail(),
+    right=_right(_wl_data_right_fail()),
 )(_pick_wl_data_fail)
 
 
@@ -912,6 +945,14 @@ def _wl_loop_expected_one_error(begins: list[str]):
     }
 
 
+def _wl_loop_right(calls: list[tuple[str, str]], counts: list[int]):
+    return {
+        "high_low_values": np.array([], dtype=np.float64),
+        "counts": np.asarray(counts, dtype=np.int64),
+        "requests": _co_ops_requests(calls, _SUPPORTED),
+    }
+
+
 _WL_LOOP_TWO_OUTPUTS = (
     "water_level_values",
     "predictions_values",
@@ -968,6 +1009,9 @@ test_wl_loop_two_years = equivalence(
     case="two_years_ok",
     licences=dict.fromkeys(_WL_LOOP_TWO_OUTPUTS, Exact()),
     hand_worked=_wl_loop_expected_two_years(["1926-12-31", "1927-07-01", "1928-01-01"]),
+    right=_right(
+        _wl_loop_right([("19261231", "19270101"), ("19270701", "19271231"), ("19280101", "19280102")], [3, 3, 3, 0])
+    ),
 )(_pick_wl_loop_two_years)
 test_wl_loop_three_errors = equivalence(
     evidence=_evidence(_A_WL, 123, 206, "CO-OPS year-by-year download loop", "mixed"),
@@ -976,6 +1020,7 @@ test_wl_loop_three_errors = equivalence(
     case="one_year_three_errors",
     licences=dict.fromkeys(_WL_LOOP_FAIL_OUTPUTS, Exact()),
     hand_worked=_wl_loop_expected_three_errors(["1926-12-31", "1927-07-01"]),
+    right=_right(_wl_loop_right([("19261231", "19270101"), ("19270701", "19271231")], [0, 2, 0, 0])),
 )(_pick_wl_loop_three_errors)
 test_wl_loop_one_error = equivalence(
     evidence=_evidence(_A_WL, 123, 206, "CO-OPS year-by-year download loop", "mixed"),
@@ -984,6 +1029,7 @@ test_wl_loop_one_error = equivalence(
     case="one_year_one_error",
     licences=dict.fromkeys(_WL_LOOP_ONE_OUTPUTS, Exact()),
     hand_worked=_wl_loop_expected_one_error(["1926-12-31", "1927-07-01"]),
+    right=_right(_wl_loop_right([("19261231", "19270101"), ("19270701", "19271231")], [0, 2, 2, 0])),
 )(_pick_wl_loop_one_error)
 
 
@@ -1121,7 +1167,8 @@ def _ab_build(values, folder):
     raw = folder / "repo" / "data" / "raw_data" / "raw_data" / "mrms_grib_nssl"
     raw.mkdir(parents=True, exist_ok=True)
     for name in values["files"]:
-        (raw / str(name)).write_bytes(b"stand-in grib payload\n")
+        # A real packed file, with no time in its header, so that the two builds hold equal bytes.
+        (raw / str(name)).write_bytes(gzip.compress(f"stand-in grib payload of {name}\n".encode(), mtime=0))
     stand_ins = StandIns(folder / "_stand_ins")
     return {"folder": folder, "si": stand_ins, "array_task": int(values["array_task"])}
 
@@ -1142,10 +1189,30 @@ def _pick_ab(namespace):
             arguments = request.get("arguments") or []
             if arguments:
                 gunzipped.append(str(arguments[0]))
+    content = [f"{name}:{hashlib.sha256((raw / name).read_bytes()).hexdigest()}" for name in files]
     return {
         "files": np.str_("\n".join(files)),
         "gunzipped": np.str_("\n".join(gunzipped)),
+        "content": np.str_("\n".join(content)),
     }
+
+
+def _ab_content(*unpacked: str):
+    lines = []
+    for name in (
+        "MRMS_PrecipRate_20010415-000000.grib2",
+        "MRMS_PrecipRate_20010416-000000.grib2",
+        "MRMS_PrecipRate_20040414-000000.grib2",
+        "MRMS_PrecipRate_20040415-000000.grib2",
+        "MRMS_PrecipRate_20110415-010000.grib2",
+    ):
+        payload = f"stand-in grib payload of {name}.gz\n".encode()
+        if name in unpacked:
+            lines.append(f"{name}:{hashlib.sha256(payload).hexdigest()}")
+        else:
+            packed = gzip.compress(payload, mtime=0)
+            lines.append(f"{name}.gz:{hashlib.sha256(packed).hexdigest()}")
+    return np.str_("\n".join(lines))
 
 
 _decl_ab = lift(
@@ -1153,7 +1220,7 @@ _decl_ab = lift(
     supporting=(_UTILS,),
     cases={"day_105": Case(values=_ab_values, build=_ab_build)},
 )(_prepare_shell_task)
-_AB_OUTPUTS = ("files", "gunzipped")
+_AB_OUTPUTS = ("files", "gunzipped", "content")
 
 test_ab_unzip = _script_test(
     _pick_ab,
@@ -1174,6 +1241,11 @@ test_ab_unzip = _script_test(
             "MRMS_PrecipRate_20010415-000000.grib2.gz\n"
             "MRMS_PrecipRate_20040414-000000.grib2.gz\n"
             "MRMS_PrecipRate_20110415-010000.grib2.gz"
+        ),
+        "content": _ab_content(
+            "MRMS_PrecipRate_20010415-000000.grib2",
+            "MRMS_PrecipRate_20040414-000000.grib2",
+            "MRMS_PrecipRate_20110415-010000.grib2",
         ),
     },
 )
@@ -1378,6 +1450,26 @@ def _d_second_values():
 
 
 def _d_build(values, folder):
+    def _d_year(year: int) -> dict[str, bytes]:
+        """Two days of a year store: descriptions, coordinates, rainfall parts and one other variable."""
+
+        def array(shape, chunks):
+            return {"shape": shape, "chunks": chunks}
+
+        metadata = {
+            "time/.zattrs": {"reference_date": f"{year}.01.01 00:00:00 UTC"},
+            "time/.zarray": array([48], [48]),
+            "latitude/.zarray": array([4], [4]),
+            "longitude/.zarray": array([4], [4]),
+            "APCP_surface/.zarray": array([48, 4, 4], [24, 2, 4]),
+        }
+        names = [".zattrs", ".zgroup", "latitude/.zarray", "latitude/0", "longitude/0", "time/0"]
+        names += ["APCP_surface/.zarray", "APCP_surface/.zattrs", "TMP_2maboveground/0.0.0"]
+        names += [f"APCP_surface/{time}.{row}.0" for time in (0, 1) for row in (0, 1)]
+        files = dict.fromkeys(names, b'{"stand-in": true}')
+        files[".zmetadata"] = json.dumps({"metadata": metadata}).encode("utf-8")
+        return files
+
     text = (
         "#!/bin/bash\n"
         "declare -A assar_dirs\n"
@@ -1390,8 +1482,8 @@ def _d_build(values, folder):
     (folder / "__directories.sh").write_text(text, encoding="utf-8")
     year = int(values["year"])
     stand_ins = StandIns(folder / "_stand_ins")
-    for name in ("APCP_surface/.zarray", "APCP_surface/.zattrs"):
-        stand_ins.s3.put(f"noaa-nws-aorc-v1-1-1km/{year}.zarr/{name}", b'{"stand-in": true}')
+    for name, content in _d_year(year).items():
+        stand_ins.s3.put(f"noaa-nws-aorc-v1-1-1km/{year}.zarr/{name}", content)
     outputs = folder / "_outputs" / "aorc"
     outputs.mkdir(parents=True, exist_ok=True)
     (outputs / "old.out").write_text("old\n", encoding="utf-8")
@@ -1420,9 +1512,10 @@ def _pick_d_first(namespace):
     addresses = [str(r["address"]) for r in requests if r.get("program") == "aws" and r.get("address") is not None]
     raw = folder / "repo" / "data" / "raw_data" / "raw_data" / "aorc"
     files = sorted(p.relative_to(raw).as_posix() for p in raw.rglob("*") if p.is_file()) if raw.is_dir() else []
+    # Compared: the stores asked and the rainfall parts. The script also takes the rest of the year.
     return {
-        "addresses": np.str_("\n".join(addresses)),
-        "files": np.str_("\n".join(files)),
+        "addresses": np.str_("\n".join(dict.fromkeys(addresses))),
+        "files": np.str_("\n".join(name for name in files if re.search(r"/APCP_surface/\d+\.\d+\.\d+$", name))),
     }
 
 
@@ -1437,9 +1530,10 @@ def _pick_d_second(namespace):
     addresses = [str(r["address"]) for r in requests if r.get("program") == "aws" and r.get("address") is not None]
     raw = folder / "repo" / "data" / "raw_data" / "raw_data" / "aorc"
     files = sorted(p.relative_to(raw).as_posix() for p in raw.rglob("*") if p.is_file()) if raw.is_dir() else []
+    # Compared: the stores asked and the rainfall parts. The script also takes the rest of the year.
     return {
-        "addresses": np.str_("\n".join(addresses)),
-        "files": np.str_("\n".join(files)),
+        "addresses": np.str_("\n".join(dict.fromkeys(addresses))),
+        "files": np.str_("\n".join(name for name in files if re.search(r"/APCP_surface/\d+\.\d+\.\d+$", name))),
     }
 
 
@@ -1459,8 +1553,10 @@ _D_OUTPUTS = ("addresses", "files")
 def _d_expected(year: int):
     uri = f"s3://noaa-nws-aorc-v1-1-1km/{year}.zarr/"
     return {
-        "addresses": np.str_(uri + "\n" + uri),
-        "files": np.str_(f"data/{year}.zarr/APCP_surface/.zarray\ndata/{year}.zarr/APCP_surface/.zattrs"),
+        "addresses": np.str_(uri),
+        "files": np.str_(
+            "\n".join(f"data/{year}.zarr/APCP_surface/{time}.{row}.0" for time in (0, 1) for row in (0, 1))
+        ),
     }
 
 
@@ -1481,6 +1577,211 @@ test_d_download_second = _script_test(
     case="year_2025",
     licences=dict.fromkeys(_D_OUTPUTS, Exact()),
     hand_worked=_d_expected(2025),
+)
+
+
+# ---------------------------------------------------------------------------
+# A damaged file is fetched again (_da_cmbn lines 257-284)
+
+_CMBN = f"{_LEGACY}/hpc/_da_cmbn_to_dly_ncs_frmtd_for_RainyDay.py"
+_CMBN_KEY = f"{_CMBN}:182-410"
+
+
+def _redownload_values():
+    return {"in_date": "20200101"}
+
+
+def _redownload_build(values, folder):
+    damaged = folder / "MRMS_PrecipRate_20200101-000000.grib2"
+    damaged.write_bytes(b"cut")
+    frame = xr.Dataset(
+        {"unknown": (("time", "latitude", "longitude"), np.zeros((1, 2, 2)))},
+        coords={
+            "time": [np.datetime64("2020-01-01T00:00:00", "ns")],
+            "latitude": np.array([35.0, 36.0]),
+            "longitude": np.array([-80.0, -79.0]),
+        },
+    )
+    packed = gzip.compress(b"GRIB a whole file of two minutes\n", mtime=0)
+
+    def retrieve(address, target):
+        with open(folder / "asked.txt", "a", encoding="utf-8") as log:
+            log.write(address + "\n")
+        Path(target).write_bytes(packed)
+        return target, None
+
+    return {
+        "files": [str(damaged)],
+        "in_date": str(values["in_date"]),
+        "damaged": damaged,
+        "packed": packed,
+        "dataset": frame,
+        "retrieve": retrieve,
+    }
+
+
+@lift(
+    _CMBN_KEY,
+    supporting=(f"{_CMBN}:169-181",),
+    cases={"damaged_file": Case(values=_redownload_values, build=_redownload_build)},
+    adapted=True,
+    lines=((257, 284),),
+)
+def _redownload_prepare(loaded):
+    import cfgrib
+
+    def open_file(path, **kwargs):
+        # Only the damaged bytes: the legacy text opens the new file before it has closed it.
+        if Path(path).read_bytes() == b"cut":
+            raise EOFError(path)
+        return types.SimpleNamespace()
+
+    names = {
+        "Path": Path,
+        "files": loaded["files"],
+        "in_date": loaded["in_date"],
+        "urllib": urllib,
+        "gzip": gzip,
+        "shutil": shutil,
+        "cfgrib": cfgrib,
+        "gc": gc,
+        "sys": sys,
+        "time": time,
+        "os": os,
+        "xr": xr,
+        "np": np,
+        "pd": pd,
+        "v_lats_most_recent": loaded["dataset"].latitude,
+        "v_lons_most_recent": loaded["dataset"].longitude,
+    }
+    return names, {
+        "xarray.open_dataset": lambda path, **kwargs: loaded["dataset"],
+        "cfgrib.open_file": open_file,
+        "urllib.request.urlretrieve": loaded["retrieve"],
+    }
+
+
+def _pick_redownload(namespace):
+    [path] = namespace["files"]
+    asked = (Path(path).parent / "asked.txt").read_text(encoding="utf-8").splitlines()
+    return {
+        "address": np.str_("\n".join(asked)),
+        "content": np.str_(Path(path).read_bytes().decode()),
+    }
+
+
+test_redownload_damaged_file = equivalence(
+    evidence=_evidence(_CMBN, 182, 410, "fetch a damaged GRIB file again", "mixed"),
+    declaration=_redownload_prepare,
+    new=red_on_arrival.new_side(_CMBN_KEY, lines=((257, 284),)),
+    case="damaged_file",
+    licences=dict.fromkeys(("address", "content"), Exact()),
+    hand_worked={
+        "address": np.str_(
+            "https://mtarchive.geol.iastate.edu/2020/01/01/mrms/ncep/PrecipRate/MRMS_PrecipRate_20200101-000000.grib2.gz"
+        ),
+        "content": np.str_("GRIB a whole file of two minutes\n"),
+    },
+)(_pick_redownload)
+
+
+# ---------------------------------------------------------------------------
+# The cut of a grid to a rectangle (__utils lines 101-103, _da2_resampling_to_same_tstep lines 212-213)
+
+
+def _prepare_cut(loaded):
+    return {}, {"builtins._hydro_fetch_case": loaded}
+
+
+_decl_cut_other = lift(
+    _q.CLIP_OTHER,
+    lines=((101, 103),),
+    cases={
+        "default_cut": Case(values=_q._clip_other_values, build=_q._build_clip_other),
+        "uneven_cut": Case(values=_q._clip_other_uneven_values, build=_q._build_clip_other),
+    },
+)(_prepare_cut)
+_decl_cut_domain = lift(
+    _q.CLIP_DOMAIN,
+    lines=((212, 213),),
+    cases={
+        "default_cut": Case(values=_q._clip_domain_values, build=_q._build_clip_domain),
+        "uneven_cut": Case(values=_q._clip_domain_uneven_values, build=_q._build_clip_domain),
+        "two_shapes_cut": Case(values=_q._clip_domain_two_shapes_values, build=_q._build_clip_domain),
+        "east_longitudes_cut": Case(values=_q._clip_domain_east_longitudes_values, build=_q._build_clip_domain),
+    },
+)(_prepare_cut)
+
+
+def _pick_cut_other(namespace):
+    import builtins
+
+    loaded = vars(builtins)["_hydro_fetch_case"]
+    return {"clipped": namespace["clip_ds_to_another_ds"](loaded["clip"], loaded["target"]).rainrate}
+
+
+def _pick_cut_domain(namespace):
+    import builtins
+
+    loaded = vars(builtins)["_hydro_fetch_case"]
+    return {"clipped": namespace["clip_ds_to_transposition_domain"](loaded["ds"], loaded["gdf"]).rainrate}
+
+
+def _cut_test(declaration, picker, path, first, last, lines, case, **checks):
+    item = f"{path}:{first}-{last}"
+    return equivalence(
+        evidence=_evidence(path, first, last, "clip a grid to a rectangle", "resampling"),
+        declaration=declaration,
+        new=red_on_arrival.new_side(item, lines=lines),
+        case=case,
+        licences={"clipped": Exact()},
+        **checks,
+    )(picker)
+
+
+def _hand_cut_two_shapes(outputs):
+    return _q._check_clipped(
+        outputs["clipped"], [29.0, 30.0, 31.0], [280.0, 281.0], [[7.0, 8.0], [12.0, 13.0], [17.0, 18.0]]
+    )
+
+
+def _hand_cut_east_longitudes(outputs):
+    return getattr(outputs["clipped"], "shape", None) == (0, 0)
+
+
+test_cut_to_another_dataset = _cut_test(
+    _decl_cut_other, _pick_cut_other, _q.UTILS, 94, 104, ((101, 103),), "default_cut"
+)
+test_cut_to_another_dataset_uneven = _cut_test(
+    _decl_cut_other, _pick_cut_other, _q.UTILS, 94, 104, ((101, 103),), "uneven_cut"
+)
+test_cut_to_transposition_domain = _cut_test(
+    _decl_cut_domain, _pick_cut_domain, _q.DA2, 208, 214, ((212, 213),), "default_cut"
+)
+test_cut_to_transposition_domain_uneven = _cut_test(
+    _decl_cut_domain, _pick_cut_domain, _q.DA2, 208, 214, ((212, 213),), "uneven_cut"
+)
+test_cut_to_transposition_domain_two_shapes = _cut_test(
+    _decl_cut_domain,
+    _pick_cut_domain,
+    _q.DA2,
+    208,
+    214,
+    ((212, 213),),
+    "two_shapes_cut",
+    hand_worked=_hand_cut_two_shapes,
+    right=_q._right_domain_two_shapes,
+)
+test_cut_to_transposition_domain_east_longitudes = _cut_test(
+    _decl_cut_domain,
+    _pick_cut_domain,
+    _q.DA2,
+    208,
+    214,
+    ((212, 213),),
+    "east_longitudes_cut",
+    hand_worked=_hand_cut_east_longitudes,
+    right=_q._right_domain_east_longitudes,
 )
 
 
@@ -1506,8 +1807,15 @@ EXPECTED = [
         (_decl_c_processed, _pick_c_processed, "processed_with_existing", lift_runner.run_script),
         (_decl_c_first_day, _pick_c_processed, "first_download_day", lift_runner.run_script),
         (_decl_c_today, _pick_c_before, "today_excluded", lift_runner.run_script),
+        (_redownload_prepare, _pick_redownload, "damaged_file", None),
         (_decl_d_first, _pick_d_first, "year_2024", lift_runner.run_script),
         (_decl_d_second, _pick_d_second, "year_2025", lift_runner.run_script),
+        (_decl_cut_other, _pick_cut_other, "default_cut", None),
+        (_decl_cut_other, _pick_cut_other, "uneven_cut", None),
+        (_decl_cut_domain, _pick_cut_domain, "default_cut", None),
+        (_decl_cut_domain, _pick_cut_domain, "uneven_cut", None),
+        (_decl_cut_domain, _pick_cut_domain, "two_shapes_cut", None),
+        (_decl_cut_domain, _pick_cut_domain, "east_longitudes_cut", None),
     )
     for side in ("old", "today")
 ]

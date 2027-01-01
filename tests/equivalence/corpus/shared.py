@@ -486,6 +486,13 @@ def _hand_listing_year(outputs):
     return files == ["2015_mrms_a.zarr", "2015_mrms_qaqc.zarr"]
 
 
+def _right_listing_year(output, value):
+    import numpy as np
+
+    # The quality file is no product (DQ-2).
+    return output == "files" and [str(item) for item in np.asarray(value)] == ["2015_mrms_a.zarr"]
+
+
 def _hand_listing_all(outputs):
     import numpy as np
 
@@ -528,6 +535,7 @@ test_listing_year = equivalence(
     new=red.new_side(MRMS_LISTING),
     case="year",
     hand_worked=_hand_listing_year,
+    right=_right_listing_year,
 )(mrms_listing_pick_files)
 
 test_listing_all = equivalence(
@@ -605,6 +613,18 @@ def _at_gages_outside_values():
         "bounds": np.array([-100.25, 29.0, -98.5, 31.0], dtype="float64"),
         "year": "2015",
     }
+
+
+def _at_gages_cut_values():
+    """The default case on an even grid: the cut refuses rows that are no grid."""
+    latitude = np.array([29.8, 30.0, 30.2], dtype="float64")
+    return {**_at_gages_values(), "latitude": latitude, "c_latitude": latitude}
+
+
+def _at_gages_cut_outside_values():
+    """Rows and a column outside the box, on an even grid."""
+    latitude = np.array([28.5, 29.5, 30.5, 31.5], dtype="float64")
+    return {**_at_gages_outside_values(), "latitude": latitude, "c_latitude": latitude}
 
 
 def _at_gages_days_values():
@@ -697,8 +717,8 @@ at_gages_cut = lift(
     lines=((98, 99),),
     adapted=True,
     cases={
-        "default_cut": Case(values=_at_gages_values, build=_at_gages_build),
-        "outside_cut": Case(values=_at_gages_outside_values, build=_at_gages_build),
+        "default_cut": Case(values=_at_gages_cut_values, build=_at_gages_build),
+        "outside_cut": Case(values=_at_gages_cut_outside_values, build=_at_gages_build),
     },
 )(at_gages_prepare)
 
@@ -774,11 +794,19 @@ def _hand_at_gages_reference(outputs):
     )
 
 
-def _hand_at_gages_cut(outputs):
+def _cut_to(outputs, latitude):
     return bool(
-        np.allclose(np.asarray(outputs["cut_latitude"], dtype="float64"), np.array([29.9, 30.0, 30.2]))
-        and np.allclose(np.asarray(outputs["cut_longitude"], dtype="float64"), np.array([260.0, 261.0]))
+        np.array_equal(np.asarray(outputs["cut_latitude"], dtype="float64"), np.array(latitude))
+        and np.array_equal(np.asarray(outputs["cut_longitude"], dtype="float64"), np.array([260.0, 261.0]))
     )
+
+
+def _hand_at_gages_cut(outputs):
+    return _cut_to(outputs, [29.8, 30.0, 30.2])
+
+
+def _hand_at_gages_cut_outside(outputs):
+    return _cut_to(outputs, [29.5, 30.5])
 
 
 def _hand_at_gages_statistics(outputs):
@@ -842,7 +870,7 @@ test_at_gages_cut_outside = equivalence(
     declaration=at_gages_cut,
     new=red.new_side(AT_GAGES, lines=((98, 99),)),
     case="outside_cut",
-    hand_worked=_hand_at_gages_cut,
+    hand_worked=_hand_at_gages_cut_outside,
 )(at_gages_pick_cut)
 
 test_at_gages_statistics = equivalence(

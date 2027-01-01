@@ -1,8 +1,28 @@
 [
   {
+    "pair_id": "aorc-box-cut",
+    "current": "hydro_fetch.acquisition.input:cut",
+    "legacy": "_old_code_to_refactor/from_multidriver_swg/_a2_dwnld_aorc_pre_mrms.py:50-68"
+  },
+  {
+    "pair_id": "aorc-year-files",
+    "current": "hydro_fetch.acquisition.sources.aorc:Aorc.look_up",
+    "legacy": "_old_code_to_refactor/hpc/d_download_AORC.sh:1-65"
+  },
+  {
     "pair_id": "csv-level-table",
     "current": "hydro_fetch.delivery.tables:write_csv",
     "legacy": "_old_code_to_refactor/from_multidriver_swg/_a_dwnld_and_process_water-level-data.py:207-273"
+  },
+  {
+    "pair_id": "domain-box-cut",
+    "current": "hydro_fetch.acquisition.input:cut",
+    "legacy": "_old_code_to_refactor/hpc/_da2_resampling_to_same_tstep.py:208-214"
+  },
+  {
+    "pair_id": "gage-box-cut",
+    "current": "hydro_fetch.acquisition.input:cut",
+    "legacy": "_old_code_to_refactor/hpc/_i_extract_mrms_at_gages.py:69-145"
   },
   {
     "pair_id": "grid-average-blocks",
@@ -10,9 +30,34 @@
     "legacy": "hydro_fetch.resampling.legacy:average_one_area"
   },
   {
+    "pair_id": "grid-box-cut",
+    "current": "hydro_fetch.acquisition.input:cut",
+    "legacy": "_old_code_to_refactor/hpc/__utils.py:94-104"
+  },
+  {
     "pair_id": "json-station",
     "current": "hydro_fetch.delivery.tables:write_json",
     "legacy": "_old_code_to_refactor/from_multidriver_swg/_a_dwnld_and_process_water-level-data.py:207-273"
+  },
+  {
+    "pair_id": "older-mrms-damaged-file",
+    "current": "hydro_fetch.acquisition.sources.older_mrms:MrmsIowaState.look_up",
+    "legacy": "_old_code_to_refactor/hpc/_da_cmbn_to_dly_ncs_frmtd_for_RainyDay.py:182-410"
+  },
+  {
+    "pair_id": "older-mrms-iowa-days",
+    "current": "hydro_fetch.acquisition.sources.older_mrms:MrmsIowaState.look_up",
+    "legacy": "_old_code_to_refactor/hpc/c_download_mrms_mesonet.sh:1-102"
+  },
+  {
+    "pair_id": "older-mrms-reanalysis-unzip",
+    "current": "hydro_fetch.acquisition.sources.older_mrms:MrmsReanalysis.look_up",
+    "legacy": "_old_code_to_refactor/hpc/ab_unzip_mrms_grib_nssl.sh:1-52"
+  },
+  {
+    "pair_id": "older-mrms-reanalysis-year",
+    "current": "hydro_fetch.acquisition.sources.older_mrms:MrmsReanalysis.look_up",
+    "legacy": "_old_code_to_refactor/hpc/aa_download_mrms_nssl.sh:1-36"
   },
   {
     "pair_id": "rate-from-stamp",
@@ -28,6 +73,11 @@
     "pair_id": "shapefile-gage-point",
     "current": "hydro_fetch.delivery.shapes:write_shapefile",
     "legacy": "_old_code_to_refactor/from_multidriver_swg/_a_dwnld_and_process_water-level-data.py:207-273"
+  },
+  {
+    "pair_id": "stored-year-listing",
+    "current": "hydro_fetch.product.relation:stored_files",
+    "legacy": "_old_code_to_refactor/hpc/_i_extract_mrms_at_gages.py:39-52"
   },
   {
     "pair_id": "swmm-dry-rows",
@@ -63,6 +113,21 @@
     "pair_id": "swmm-rain-stamps",
     "current": "hydro_fetch.delivery.rain_gage:interval_start",
     "legacy": "_old_code_to_refactor/from_multidriver_swg/_b_gen_wshed-precip-tseries-from-mrms.py:308-335"
+  },
+  {
+    "pair_id": "tide-product-reads",
+    "current": "hydro_fetch.acquisition.sources.tide_gages:_TideGage.look_up",
+    "legacy": "_old_code_to_refactor/from_multidriver_swg/_a_dwnld_and_process_water-level-data.py:75-122"
+  },
+  {
+    "pair_id": "tide-station-settings",
+    "current": "hydro_fetch.acquisition.sources.tide_gages:_TideGage.look_up",
+    "legacy": "_old_code_to_refactor/from_multidriver_swg/_a_dwnld_and_process_water-level-data.py:10-74"
+  },
+  {
+    "pair_id": "tide-year-loop",
+    "current": "hydro_fetch.acquisition.sources.tide_gages:_TideGage.look_up",
+    "legacy": "_old_code_to_refactor/from_multidriver_swg/_a_dwnld_and_process_water-level-data.py:123-206"
   },
   {
     "pair_id": "total-scaled-up",

@@ -115,11 +115,12 @@ class Fetched:
 
 @dataclass(frozen=True)
 class Lacking:
-    """One file that no whole copy could be fetched for, and why."""
+    """One file that no whole copy could be fetched for, and why; ``error`` names the class of the failure."""
 
     name: str
     address: str
     reason: str
+    error: str
 
 
 @dataclass(frozen=True)
@@ -605,20 +606,33 @@ class S3Source:
 class WebSource:
     """The web, through ``urllib3`` with parts, redirects and certificates in its care.
 
-    ``ask(address)`` returns the status, headers and unchanged content of any reply. ``list`` and
-    ``fetch`` decide what a reply means.
+    ``ask(address)`` returns the status, headers and unchanged content of any reply. ``list``,
+    ``head`` and ``fetch`` decide what a reply means. A fetch writes the content as it arrives.
+
+    ``mark_header`` names the header of a reply that carries the mark of a file, and ``mark_form``
+    brings its value to the form of the listed mark. Only an ``ETag`` is also sent as a condition.
     """
 
-    def __init__(self, *, timeout: float = 30.0) -> None:
+    def __init__(
+        self,
+        *,
+        timeout: float = 30.0,
+        mark_header: str = "ETag",
+        mark_form: Callable[[str], str] | None = None,
+    ) -> None:
         self.timeout = timeout
+        self.mark_header = mark_header
+        self.mark_form = mark_form
         self._pool = urllib3.PoolManager(
             retries=False,
             cert_reqs="CERT_REQUIRED",
             timeout=urllib3.Timeout(connect=timeout, read=timeout),
         )
 
-    def ask(self, address: str, headers: Mapping[str, str] | None = None) -> Reply:
-        """Return the status, headers and unchanged content of any reply, following five redirects."""
+    def _open(
+        self, method: str, address: str, headers: Mapping[str, str] | None = None
+    ) -> tuple[urllib3.BaseHTTPResponse, str]:
+        """Send a request, follow five redirects, and return the unread response and its address."""
         request_headers = {"Accept-Encoding": "identity"}
         if headers:
             request_headers.update(headers)
@@ -627,7 +641,7 @@ class WebSource:
         while True:
             try:
                 response = self._pool.request(
-                    "GET",
+                    method,
                     current,
                     headers=request_headers,
                     redirect=False,
@@ -636,30 +650,51 @@ class WebSource:
                 )
             except urllib3.exceptions.SSLError as exc:
                 raise _ssl_failure(exc, current) from exc
-            except urllib3.exceptions.HTTPError as exc:
+            except (urllib3.exceptions.HTTPError, OSError) as exc:
                 raise _PassingFault(f"{current}: {type(exc).__name__}: {exc}") from exc
-            except OSError as exc:
-                raise _PassingFault(f"{current}: {type(exc).__name__}: {exc}") from exc
-            try:
-                content = response.read(decode_content=False)
-            except urllib3.exceptions.HTTPError as exc:
-                raise _PassingFault(f"{current}: content broke off: {exc}") from exc
-            except OSError as exc:
-                raise _PassingFault(f"{current}: content broke off: {exc}") from exc
-            finally:
-                response.release_conn()
-            reply = Reply(response.status, response.headers, content)
-            location = _header(reply.headers, "Location") if reply.status in _REDIRECTS else None
-            if location is not None and followed < 5:
-                followed += 1
-                target = urljoin(current, location)
-                if _origin(target) != _origin(current):
-                    request_headers = {
-                        name: value for name, value in request_headers.items() if name.lower() not in _SENSITIVE_HEADERS
-                    }
-                current = target
-                continue
-            return reply
+            location = _header(response.headers, "Location") if response.status in _REDIRECTS else None
+            if location is None or followed >= 5:
+                return response, current
+            response.drain_conn()
+            response.release_conn()
+            followed += 1
+            target = urljoin(current, location)
+            if _origin(target) != _origin(current):
+                request_headers = {
+                    name: value for name, value in request_headers.items() if name.lower() not in _SENSITIVE_HEADERS
+                }
+            current = target
+
+    def ask(self, address: str, headers: Mapping[str, str] | None = None) -> Reply:
+        """Return the status, headers and unchanged content of any reply, following five redirects."""
+        response, current = self._open("GET", address, headers)
+        try:
+            content = response.read(decode_content=False)
+        except (urllib3.exceptions.HTTPError, OSError) as exc:
+            raise _PassingFault(f"{current}: content broke off: {exc}") from exc
+        finally:
+            response.release_conn()
+        return Reply(response.status, response.headers, content)
+
+    def head(
+        self,
+        address: str,
+        *,
+        repetition: Repetition = _DEFAULT_REPETITION,
+        sleep: Callable[[float], None] = time.sleep,
+        clock: Callable[[], datetime] = _utcnow,
+    ) -> Reply:
+        """Ask for the headers alone; return the reply of status 200 and raise for any other."""
+        gate = _PauseGate(sleep, clock)
+
+        def once() -> Reply:
+            gate.wait()
+            response, _ = self._open("HEAD", address)
+            response.release_conn()
+            _check_status(response.status, _header(response.headers, "Retry-After"), clock, address)
+            return Reply(response.status, response.headers, b"")
+
+        return _run(once, repetition, sleep, clock, gate)
 
     def list(
         self,
@@ -697,33 +732,53 @@ class WebSource:
         clock: Callable[[], datetime],
         room: _Room,
     ) -> _Attempt:
-        headers = {"If-Match": listed.mark} if listed.mark is not None else None
+        conditional = listed.mark is not None and self.mark_header.lower() == "etag"
         gate.wait()
-        reply = self.ask(listed.address, headers=headers)
-        _check_status(reply.status, _header(reply.headers, "Retry-After"), clock, listed.address)
-        etag = _header(reply.headers, "ETag")
+        response, _ = self._open("GET", listed.address, {"If-Match": listed.mark} if conditional else None)
+        whole = False
+        try:
+            _check_status(response.status, _header(response.headers, "Retry-After"), clock, listed.address)
+            declared = self._declared_length(listed, response.headers)
+            try:
+                length, digest = _write_part(part, response.stream(_CHUNK, decode_content=False), room)
+            except (urllib3.exceptions.HTTPError, OSError) as exc:
+                raise _PassingFault(f"{listed.address}: content broke off: {exc}") from exc
+            if declared is not None and length != declared:
+                raise _PassingFault(f"{listed.address}: received {length} of {declared} declared bytes")
+            whole = True
+        finally:
+            # A connection with unread content cannot be used again.
+            if not whole:
+                response.close()
+            response.release_conn()
+        return _Attempt(listed.mark, length, digest, _stamp(clock()))
+
+    def _declared_length(self, listed: Listed, headers: Mapping[str, str]) -> int | None:
+        """Check the headers of a reply against what was listed; return the length it declares."""
         if listed.mark is not None:
-            if etag is None:
+            mark = _header(headers, self.mark_header)
+            if mark is None:
                 raise UnknownReply(f"{listed.address}: the reply carries no mark though {listed.mark!r} was listed")
-            if etag != listed.mark:
-                raise MarkChanged(f"{listed.address}: the reply mark {etag!r} differs from the listed {listed.mark!r}")
-        declared_text = _header(reply.headers, "Content-Length")
-        declared: int | None
+            if self.mark_form is not None:
+                try:
+                    mark = self.mark_form(mark)
+                except (TypeError, ValueError) as exc:
+                    raise UnknownReply(f"{listed.address}: the mark {mark!r} cannot be read") from exc
+            if mark != listed.mark:
+                raise MarkChanged(f"{listed.address}: the reply mark {mark!r} differs from the listed {listed.mark!r}")
+        declared_text = _header(headers, "Content-Length")
         try:
             declared = int(declared_text) if declared_text is not None else None
         except ValueError as exc:
             raise UnknownReply(f"{listed.address}: the declared length {declared_text!r} is not a number") from exc
-        chunked = "chunked" in (_header(reply.headers, "Transfer-Encoding") or "").lower()
+        chunked = "chunked" in (_header(headers, "Transfer-Encoding") or "").lower()
         if declared is None and not chunked:
             raise UnknownReply(f"{listed.address}: the reply states no length and is not chunked")
         if declared is not None and listed.length is not None and declared != listed.length:
             raise MarkChanged(
                 f"{listed.address}: the declared length {declared} differs from the listed {listed.length}"
             )
-        if declared is not None and len(reply.content) != declared:
-            raise _PassingFault(f"{listed.address}: received {len(reply.content)} of {declared} declared bytes")
-        length, digest = _write_part(part, [reply.content], room)
-        return _Attempt(listed.mark, length, digest, _stamp(clock()))
+        return declared
 
 
 class LocalSource:
@@ -846,7 +901,7 @@ def _fetch_one(
         attempt = _run(attempt_once, repetition, sleep, clock, gate)
     except TransferError as exc:
         _remove(part)
-        return Lacking(listed.name, listed.address, _lacking_reason(exc, repetition))
+        return Lacking(listed.name, listed.address, _lacking_reason(exc, repetition), type(exc).__name__)
     except BaseException:
         _remove(part)
         raise
@@ -856,7 +911,7 @@ def _fetch_one(
     except OSError as exc:
         _remove(part)
         room.give_back(part)
-        return Lacking(listed.name, listed.address, f"cannot place the file at {final}: {exc}")
+        return Lacking(listed.name, listed.address, f"cannot place the file at {final}: {exc}", type(exc).__name__)
     return Fetched(
         name=listed.name,
         address=listed.address,

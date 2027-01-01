@@ -50,6 +50,7 @@ digest = "lines-inclusive:1:9a7b24509ec31f28ee5ca7011ba03017bae528a15e51cbfe843f
 verdict = "scope-in"
 reason = "Clips to the transposition domain with a 0.2 degree total buffer."
 system = "query"
+parts = [{lines = [212, 213], system = "acquisition", holds = "cut to the rectangle"}]
 obvious = "Clips to the transposition domain with a 0.2 degree total buffer."
 
 [[item]]

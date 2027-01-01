@@ -117,8 +117,8 @@ def test_the_rulings_name_the_two_cases_and_both_outputs():
     )
 
     assert found == [
-        (case, output, "defect", "corrected", "agreed on all")
+        (case + suffix, output, "defect", "corrected", "agreed on all")
         for case in ("east_longitudes", "two_shapes")
-        for output in ("bounds", "clipped")
+        for suffix, output in (("", "bounds"), ("_cut", "clipped"))
     ]
     assert entries.for_item(CLIP_OTHER) == ()

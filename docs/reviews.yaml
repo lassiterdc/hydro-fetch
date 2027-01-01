@@ -130,6 +130,7 @@ confirmations:
       hydro_fetch.query.machine_file._Part._stated: 300ae169538b68bd
       hydro_fetch.query.rules.cluster_mode_has_its_settings: a337b81ad4e663de
     uses:
+      hydro_fetch.acquisition.checked_store.CheckedStore: d3b5b610750f06c6
       hydro_fetch.equivalence.red_on_arrival.Table: 430f4f05f2ee0f5a
       hydro_fetch.equivalence.register.Row: 93815bb7c2d1b762
       hydro_fetch.query.rules.Reading: 01232248f8b382f9
@@ -140,8 +141,8 @@ confirmations:
       hydro_fetch.query.rules.validated: bca8f2738d1a85c1
   change_by: writer
   by: editor
-  looked_at: read the passage against the new refusal of a method or reducer of another decision; no statement
-    in it differs
+  looked_at: 'The passage read against the branch: options.yaml, the acquisition command and the changed
+    functions it reaches.'
   editor: editor
   led_to: unchanged
 - passage:
@@ -195,13 +196,14 @@ confirmations:
     code:
       scripts/scan_private.py: 925da5c44047abb6
     uses:
+      hydro_fetch.acquisition.checked_store.CheckedStore: d3b5b610750f06c6
       hydro_fetch.equivalence.red_on_arrival.RunReport: b8d31e283ea27eb0
       hydro_fetch.equivalence.red_on_arrival.Table: 430f4f05f2ee0f5a
       hydro_fetch.equivalence.register.Row: 93815bb7c2d1b762
   change_by: writer
   by: editor
-  looked_at: read the passage against the new refusal of a method or reducer of another decision; no statement
-    in it differs
+  looked_at: 'The passage read against the branch: options.yaml, the acquisition command and the changed
+    functions it reaches.'
   editor: editor
   led_to: unchanged
 - passage:
@@ -318,7 +320,7 @@ confirmations:
     page: README.md
     name: what-it-is
   thing: function:hydro_fetch.delivery.deliver.deliver
-  passage_is: 87e6a1055caff0c2
+  passage_is: ecb506e1514f7fb5
   thing_is:
     text: 622b341f218677a2
     allowed: f47d86d716232e79
@@ -327,6 +329,7 @@ confirmations:
     code:
       hydro_fetch.delivery.deliver.deliver: 693ceaa66849a4f4
     uses:
+      hydro_fetch.acquisition.checked_store.CheckedStore: d3b5b610750f06c6
       hydro_fetch.delivery.changes.DeliveryError: ad1b1c4c5302ad91
       hydro_fetch.delivery.changes.TIME: c7610bcfffb7d301
       hydro_fetch.delivery.deliver.FORM_DECISION: 14e00b1995fe2d00
@@ -355,15 +358,15 @@ confirmations:
       hydro_fetch.product.identity.MethodStep: a61c5b048bf09d34
   change_by: writer
   by: editor
-  looked_at: read the passage against the new refusal of a method or reducer of another decision; no statement
-    in it differs
+  looked_at: 'The passage read against the branch: options.yaml, the acquisition command and the changed
+    functions it reaches.'
   editor: editor
-  led_to: unchanged
+  led_to: corrected
 - passage:
     page: README.md
     name: what-it-is
   thing: function:hydro_fetch.product.container.payload_digest
-  passage_is: 87e6a1055caff0c2
+  passage_is: ecb506e1514f7fb5
   thing_is:
     text: 214b692ade68fe20
     allowed: d94cdd1786e11783
@@ -381,15 +384,15 @@ confirmations:
       hydro_fetch.product.profile.Profile: 156a53efd023ce54
   change_by: writer
   by: editor
-  looked_at: read the passage against the new refusal of a method or reducer of another decision; no statement
-    in it differs
+  looked_at: 'The passage read against the branch: options.yaml, the acquisition command and the changed
+    functions it reaches.'
   editor: editor
-  led_to: unchanged
+  led_to: corrected
 - passage:
     page: README.md
     name: what-it-is
   thing: function:hydro_fetch.product.identity.reconstruct_identity
-  passage_is: 87e6a1055caff0c2
+  passage_is: ecb506e1514f7fb5
   thing_is:
     text: 52d23881b45092b0
     allowed: 02c4cf1a3f46d870
@@ -408,10 +411,10 @@ confirmations:
       hydro_fetch.product.profile.Profile: 156a53efd023ce54
   change_by: writer
   by: editor
-  looked_at: read the passage against the new refusal of a method or reducer of another decision; no statement
-    in it differs
+  looked_at: 'The passage read against the branch: options.yaml, the acquisition command and the changed
+    functions it reaches.'
   editor: editor
-  led_to: unchanged
+  led_to: corrected
 - passage:
     page: docs/cluster-image.md
     name: build-the-image
@@ -465,6 +468,7 @@ confirmations:
       hydro_fetch.query.machine_file._Part._stated: 300ae169538b68bd
       hydro_fetch.query.rules.cluster_mode_has_its_settings: a337b81ad4e663de
     uses:
+      hydro_fetch.acquisition.checked_store.CheckedStore: d3b5b610750f06c6
       hydro_fetch.equivalence.red_on_arrival.Table: 430f4f05f2ee0f5a
       hydro_fetch.equivalence.register.Row: 93815bb7c2d1b762
       hydro_fetch.query.rules.Reading: 01232248f8b382f9
@@ -474,8 +478,8 @@ confirmations:
       hydro_fetch.query.rules.rule: 7e9081a12b21d864
   change_by: writer
   by: editor
-  looked_at: read the passage against the new refusal of a method or reducer of another decision; no statement
-    in it differs
+  looked_at: 'The passage read against the branch: options.yaml, the acquisition command and the changed
+    functions it reaches.'
   editor: editor
   led_to: unchanged
 - passage:
@@ -826,7 +830,7 @@ confirmations:
     page: docs/extending.md
     name: add-a-dataset
   thing: script:src/hydro_fetch/product/options.py
-  passage_is: a074bddb51c08c32
+  passage_is: d6b79475f98ab3b1
   thing_is:
     text: 9b2c6cd67921ffc8
     allowed: 74234e98afe7498f
@@ -835,6 +839,7 @@ confirmations:
     code:
       src/hydro_fetch/product/options.py: 5143e42ed1b3a983
     uses:
+      hydro_fetch.acquisition.checked_store.CheckedStore: d3b5b610750f06c6
       hydro_fetch.equivalence.divergence_ledger.Ledger: b5a4c233ea201633
       hydro_fetch.equivalence.red_on_arrival.Table: 430f4f05f2ee0f5a
       hydro_fetch.equivalence.register.Row: 93815bb7c2d1b762
@@ -846,10 +851,10 @@ confirmations:
       hydro_fetch.product.profile.RELATIONS: b5155b71c205f9ed
   change_by: writer
   by: editor
-  looked_at: read the passage against the new refusal of a method or reducer of another decision; no statement
-    in it differs
+  looked_at: 'The passage read against the branch: options.yaml, the acquisition command and the changed
+    functions it reaches.'
   editor: editor
-  led_to: unchanged
+  led_to: corrected
 - passage:
     page: docs/extending.md
     name: add-a-delivery-form
@@ -901,18 +906,21 @@ confirmations:
     code:
       scripts/check_value_versions.py: dd605a2746e33b59
     uses:
+      hydro_fetch.acquisition.checked_store.CheckedStore: d3b5b610750f06c6
+      hydro_fetch.acquisition.command._Parser: 844c7ebca499f7e2
       hydro_fetch.equivalence.citation_join._RowInfo: a86baadcf8a50b47
       hydro_fetch.equivalence.red_on_arrival.Table: 430f4f05f2ee0f5a
       hydro_fetch.equivalence.register.Row: 93815bb7c2d1b762
       hydro_fetch.equivalence.release_check._Row: 6c984f08282d6bbf
       hydro_fetch.product.record.ParentRecord: f00e81a3b63a56b3
       hydro_fetch.query.command._Parser: 25df50d98470cc9b
+      hydro_fetch.query.request._Days: 5bfe8fbd3822fb69
   change_by: writer
   by: editor
-  looked_at: read the passage against the new refusal of a method or reducer of another decision; no statement
-    in it differs
+  looked_at: 'The passage read against the branch: options.yaml, the acquisition command and the changed
+    functions it reaches.'
   editor: editor
-  led_to: unchanged
+  led_to: corrected
 - passage:
     page: docs/extending.md
     name: add-a-product-class
@@ -926,15 +934,16 @@ confirmations:
     code:
       src/hydro_fetch/product/profile.py: 52bb93a158c5062e
     uses:
+      hydro_fetch.acquisition.checked_store.CheckedStore: d3b5b610750f06c6
       hydro_fetch.equivalence.red_on_arrival.Table: 430f4f05f2ee0f5a
       hydro_fetch.equivalence.register.Row: 93815bb7c2d1b762
       hydro_fetch.product.identity.Identity: 8bd82613319c0dae
   change_by: writer
   by: editor
-  looked_at: read the passage against the new refusal of a method or reducer of another decision; no statement
-    in it differs
+  looked_at: 'The passage read against the branch: options.yaml, the acquisition command and the changed
+    functions it reaches.'
   editor: editor
-  led_to: unchanged
+  led_to: corrected
 - passage:
     page: docs/extending.md
     name: add-an-axis-role
@@ -948,15 +957,16 @@ confirmations:
     code:
       src/hydro_fetch/product/profile.py: 52bb93a158c5062e
     uses:
+      hydro_fetch.acquisition.checked_store.CheckedStore: d3b5b610750f06c6
       hydro_fetch.equivalence.red_on_arrival.Table: 430f4f05f2ee0f5a
       hydro_fetch.equivalence.register.Row: 93815bb7c2d1b762
       hydro_fetch.product.identity.Identity: 8bd82613319c0dae
   change_by: writer
   by: editor
-  looked_at: read the passage against the new refusal of a method or reducer of another decision; no statement
-    in it differs
+  looked_at: 'The passage read against the branch: options.yaml, the acquisition command and the changed
+    functions it reaches.'
   editor: editor
-  led_to: unchanged
+  led_to: corrected
 - passage:
     page: docs/extending.md
     name: add-an-option
@@ -988,6 +998,7 @@ confirmations:
     code:
       src/hydro_fetch/product/options.py: 5143e42ed1b3a983
     uses:
+      hydro_fetch.acquisition.checked_store.CheckedStore: d3b5b610750f06c6
       hydro_fetch.equivalence.divergence_ledger.Ledger: b5a4c233ea201633
       hydro_fetch.equivalence.red_on_arrival.Table: 430f4f05f2ee0f5a
       hydro_fetch.equivalence.register.Row: 93815bb7c2d1b762
@@ -999,10 +1010,10 @@ confirmations:
       hydro_fetch.product.profile.RELATIONS: b5155b71c205f9ed
   change_by: writer
   by: editor
-  looked_at: read the passage against the new refusal of a method or reducer of another decision; no statement
-    in it differs
+  looked_at: 'The passage read against the branch: options.yaml, the acquisition command and the changed
+    functions it reaches.'
   editor: editor
-  led_to: unchanged
+  led_to: corrected
 - passage:
     page: docs/extending.md
     name: extending
@@ -1035,6 +1046,7 @@ confirmations:
     code:
       src/hydro_fetch/product/options.py: 5143e42ed1b3a983
     uses:
+      hydro_fetch.acquisition.checked_store.CheckedStore: d3b5b610750f06c6
       hydro_fetch.equivalence.divergence_ledger.Ledger: b5a4c233ea201633
       hydro_fetch.equivalence.red_on_arrival.Table: 430f4f05f2ee0f5a
       hydro_fetch.equivalence.register.Row: 93815bb7c2d1b762
@@ -1046,10 +1058,10 @@ confirmations:
       hydro_fetch.product.profile.RELATIONS: b5155b71c205f9ed
   change_by: writer
   by: editor
-  looked_at: read the passage against the new refusal of a method or reducer of another decision; no statement
-    in it differs
+  looked_at: 'The passage read against the branch: options.yaml, the acquisition command and the changed
+    functions it reaches.'
   editor: editor
-  led_to: unchanged
+  led_to: corrected
 - passage:
     page: docs/extending.md
     name: extending
@@ -1063,15 +1075,16 @@ confirmations:
     code:
       src/hydro_fetch/product/profile.py: 52bb93a158c5062e
     uses:
+      hydro_fetch.acquisition.checked_store.CheckedStore: d3b5b610750f06c6
       hydro_fetch.equivalence.red_on_arrival.Table: 430f4f05f2ee0f5a
       hydro_fetch.equivalence.register.Row: 93815bb7c2d1b762
       hydro_fetch.product.identity.Identity: 8bd82613319c0dae
   change_by: writer
   by: editor
-  looked_at: read the passage against the new refusal of a method or reducer of another decision; no statement
-    in it differs
+  looked_at: 'The passage read against the branch: options.yaml, the acquisition command and the changed
+    functions it reaches.'
   editor: editor
-  led_to: unchanged
+  led_to: corrected
 - passage:
     page: docs/extending.md
     name: version-the-profile
@@ -1085,14 +1098,15 @@ confirmations:
     code:
       scripts/check_profile_diff.py: 0d51e4076428de23
     uses:
+      hydro_fetch.acquisition.checked_store.CheckedStore: d3b5b610750f06c6
       hydro_fetch.equivalence.red_on_arrival.Table: 430f4f05f2ee0f5a
       hydro_fetch.equivalence.register.Row: 93815bb7c2d1b762
   change_by: writer
   by: editor
-  looked_at: read the passage against the new refusal of a method or reducer of another decision; no statement
-    in it differs
+  looked_at: 'The passage read against the branch: options.yaml, the acquisition command and the changed
+    functions it reaches.'
   editor: editor
-  led_to: unchanged
+  led_to: corrected
 - passage:
     page: docs/extending.md
     name: what-still-needs-code
@@ -1106,15 +1120,16 @@ confirmations:
     code:
       src/hydro_fetch/product/profile.py: 52bb93a158c5062e
     uses:
+      hydro_fetch.acquisition.checked_store.CheckedStore: d3b5b610750f06c6
       hydro_fetch.equivalence.red_on_arrival.Table: 430f4f05f2ee0f5a
       hydro_fetch.equivalence.register.Row: 93815bb7c2d1b762
       hydro_fetch.product.identity.Identity: 8bd82613319c0dae
   change_by: writer
   by: editor
-  looked_at: read the passage against the new refusal of a method or reducer of another decision; no statement
-    in it differs
+  looked_at: 'The passage read against the branch: options.yaml, the acquisition command and the changed
+    functions it reaches.'
   editor: editor
-  led_to: unchanged
+  led_to: corrected
 - passage:
     page: docs/index.md
     name: from-python
@@ -1128,6 +1143,7 @@ confirmations:
     code:
       hydro_fetch.delivery.deliver.deliver: 693ceaa66849a4f4
     uses:
+      hydro_fetch.acquisition.checked_store.CheckedStore: d3b5b610750f06c6
       hydro_fetch.delivery.changes.DeliveryError: ad1b1c4c5302ad91
       hydro_fetch.delivery.changes.TIME: c7610bcfffb7d301
       hydro_fetch.delivery.deliver.FORM_DECISION: 14e00b1995fe2d00
@@ -1156,10 +1172,10 @@ confirmations:
       hydro_fetch.product.identity.MethodStep: a61c5b048bf09d34
   change_by: writer
   by: editor
-  looked_at: read the passage against the new refusal of a method or reducer of another decision; no statement
-    in it differs
+  looked_at: 'The passage read against the branch: options.yaml, the acquisition command and the changed
+    functions it reaches.'
   editor: editor
-  led_to: unchanged
+  led_to: corrected
 - passage:
     page: docs/index.md
     name: from-python
@@ -1220,7 +1236,7 @@ confirmations:
     page: docs/index.md
     name: start
   thing: file:CITATION.cff
-  passage_is: aead06803b1cabc1
+  passage_is: 3331077f3c142b42
   thing_is:
     text: 4cf22477f142c0c7
     allowed: 74234e98afe7498f
@@ -1228,17 +1244,17 @@ confirmations:
     value_version: 74234e98afe7498f
     code: {}
     uses: {}
-  change_by: claude-sonnet-5-6 page repair
-  by: claude-sonnet-5-6 editor, 2026-12-31
-  looked_at: judged the passage's changes in f55bc58 (unchanged sentences not rechecked); against the
-    registry and the delivery and projection modules; the Zenodo statement on version identifiers is unverified
-  editor: claude-sonnet-5-6 editor, 2026-12-31
-  led_to: unchanged
+  change_by: writer
+  by: editor
+  looked_at: 'The passage read against the branch: options.yaml, the acquisition command and the changed
+    functions it reaches.'
+  editor: editor
+  led_to: corrected
 - passage:
     page: docs/index.md
     name: start
   thing: file:LICENSE
-  passage_is: aead06803b1cabc1
+  passage_is: 3331077f3c142b42
   thing_is:
     text: ac586cc33b3068f4
     allowed: 74234e98afe7498f
@@ -1246,19 +1262,19 @@ confirmations:
     value_version: 74234e98afe7498f
     code: {}
     uses: {}
-  change_by: claude-sonnet-5-6 page repair
-  by: claude-sonnet-5-6 editor, 2026-12-31
-  looked_at: judged the passage's changes in f55bc58 (unchanged sentences not rechecked); against the
-    registry and the delivery and projection modules; the Zenodo statement on version identifiers is unverified
-  editor: claude-sonnet-5-6 editor, 2026-12-31
-  led_to: unchanged
+  change_by: writer
+  by: editor
+  looked_at: 'The passage read against the branch: options.yaml, the acquisition command and the changed
+    functions it reaches.'
+  editor: editor
+  led_to: corrected
 - passage:
     page: docs/index.md
     name: start
   thing: file:src/hydro_fetch/product/options.yaml
-  passage_is: aead06803b1cabc1
+  passage_is: 3331077f3c142b42
   thing_is:
-    text: 1ce9caca70da4176
+    text: 4b9a9f849c0a2a3e
     allowed: 74234e98afe7498f
     default: 74234e98afe7498f
     value_version: 74234e98afe7498f
@@ -1266,15 +1282,15 @@ confirmations:
     uses: {}
   change_by: writer
   by: editor
-  looked_at: 'Read the diff of options.yaml: only the default hash of ledger_version changed in four preserved
-    methods. No dataset or correction method was added, so the passage still holds.'
+  looked_at: 'The passage read against the branch: options.yaml, the acquisition command and the changed
+    functions it reaches.'
   editor: editor
-  led_to: unchanged
+  led_to: corrected
 - passage:
     page: docs/index.md
     name: start
   thing: function:hydro_fetch.delivery.deliver.deliver
-  passage_is: aead06803b1cabc1
+  passage_is: 3331077f3c142b42
   thing_is:
     text: 622b341f218677a2
     allowed: f47d86d716232e79
@@ -1283,6 +1299,7 @@ confirmations:
     code:
       hydro_fetch.delivery.deliver.deliver: 693ceaa66849a4f4
     uses:
+      hydro_fetch.acquisition.checked_store.CheckedStore: d3b5b610750f06c6
       hydro_fetch.delivery.changes.DeliveryError: ad1b1c4c5302ad91
       hydro_fetch.delivery.changes.TIME: c7610bcfffb7d301
       hydro_fetch.delivery.deliver.FORM_DECISION: 14e00b1995fe2d00
@@ -1311,15 +1328,15 @@ confirmations:
       hydro_fetch.product.identity.MethodStep: a61c5b048bf09d34
   change_by: writer
   by: editor
-  looked_at: read the passage against the new refusal of a method or reducer of another decision; no statement
-    in it differs
+  looked_at: 'The passage read against the branch: options.yaml, the acquisition command and the changed
+    functions it reaches.'
   editor: editor
-  led_to: unchanged
+  led_to: corrected
 - passage:
     page: docs/index.md
     name: start
   thing: function:hydro_fetch.product.projection.open_file
-  passage_is: aead06803b1cabc1
+  passage_is: 3331077f3c142b42
   thing_is:
     text: 3b51812faf7d333d
     allowed: e787f07bad869bb8
@@ -1341,10 +1358,10 @@ confirmations:
       hydro_fetch.product.result.is_result_record: faad0975f3bb9897
   change_by: writer
   by: editor
-  looked_at: read the passage against the new refusal of a method or reducer of another decision; no statement
-    in it differs
+  looked_at: 'The passage read against the branch: options.yaml, the acquisition command and the changed
+    functions it reaches.'
   editor: editor
-  led_to: unchanged
+  led_to: corrected
 - passage:
     page: docs/installation.md
     name: build-the-documentation
@@ -1376,6 +1393,7 @@ confirmations:
     code:
       scripts/docs/build.py: 73d88a9f271569ae
     uses:
+      hydro_fetch.acquisition.checked_store.CheckedStore: d3b5b610750f06c6
       hydro_fetch.equivalence.red_on_arrival.RunReport: b8d31e283ea27eb0
       hydro_fetch.equivalence.red_on_arrival.Table: 430f4f05f2ee0f5a
       hydro_fetch.equivalence.register.Row: 93815bb7c2d1b762
@@ -1384,8 +1402,8 @@ confirmations:
       hydro_fetch.product.identity.SourceEntry: 2bb2a117c841a0dd
   change_by: writer
   by: editor
-  looked_at: read the passage against the new refusal of a method or reducer of another decision; no statement
-    in it differs
+  looked_at: 'The passage read against the branch: options.yaml, the acquisition command and the changed
+    functions it reaches.'
   editor: editor
   led_to: unchanged
 - passage:
@@ -1482,7 +1500,7 @@ confirmations:
     page: docs/limits.md
     name: no-command
   thing: script:src/hydro_fetch/query/command.py
-  passage_is: 25c71020080f69e2
+  passage_is: e2ee86e8bac5041c
   thing_is:
     text: 4bd19b0c9b221ee8
     allowed: 74234e98afe7498f
@@ -1499,7 +1517,7 @@ confirmations:
       hydro_fetch.product.record.ParentRecord: f00e81a3b63a56b3
       hydro_fetch.query.project.Store: 22b1366647f6af7e
       hydro_fetch.query.project.load_project: 7a3cdaa408d5e4c4
-      hydro_fetch.query.request.Request: 1a8b670666467f7d
+      hydro_fetch.query.request.Request: db2803134db26f7b
       hydro_fetch.query.request.resolve_project: 4cc4366cfe2a7457
       hydro_fetch.query.request.resolve_request: 386b819a77b52104
       hydro_fetch.query.results.check_sets: b938b569bac45405
@@ -1509,17 +1527,17 @@ confirmations:
       hydro_fetch.query.verdict.judge_raw: 4fddb2f16b772c23
   change_by: writer
   by: editor
-  looked_at: read the passage against the new refusal of a method or reducer of another decision; no statement
-    in it differs
+  looked_at: 'The passage read against the branch: options.yaml, the acquisition command and the changed
+    functions it reaches.'
   editor: editor
-  led_to: unchanged
+  led_to: corrected
 - passage:
     page: docs/limits.md
     name: no-correction
   thing: file:src/hydro_fetch/product/options.yaml
   passage_is: 4c1a8ea4a1638090
   thing_is:
-    text: 1ce9caca70da4176
+    text: 4b9a9f849c0a2a3e
     allowed: 74234e98afe7498f
     default: 74234e98afe7498f
     value_version: 74234e98afe7498f
@@ -1527,17 +1545,125 @@ confirmations:
     uses: {}
   change_by: writer
   by: editor
-  looked_at: 'Read the diff of options.yaml: only the default hash of ledger_version changed in four preserved
-    methods. No dataset or correction method was added, so the passage still holds.'
+  looked_at: 'The passage read against the branch: options.yaml, the acquisition command and the changed
+    functions it reaches.'
   editor: editor
-  led_to: unchanged
+  led_to: corrected
+- passage:
+    page: docs/limits.md
+    name: no-download
+  thing: dataset:aorc
+  passage_is: af639d0e3acc3ec1
+  thing_is:
+    text: f3870ae43fec3cee
+    allowed: e985a710c987301c
+    default: 74234e98afe7498f
+    value_version: 74234e98afe7498f
+    code: {}
+    uses: {}
+  change_by: writer
+  by: editor
+  looked_at: 'The passage read against the branch: options.yaml, the acquisition command and the changed
+    functions it reaches.'
+  editor: editor
+  led_to: corrected
+- passage:
+    page: docs/limits.md
+    name: no-download
+  thing: dataset:mrms_pass2_1hr
+  passage_is: af639d0e3acc3ec1
+  thing_is:
+    text: 68d4dbf2179bb942
+    allowed: e985a710c987301c
+    default: 74234e98afe7498f
+    value_version: 74234e98afe7498f
+    code: {}
+    uses: {}
+  change_by: writer
+  by: editor
+  looked_at: 'The passage read against the branch: options.yaml, the acquisition command and the changed
+    functions it reaches.'
+  editor: editor
+  led_to: corrected
+- passage:
+    page: docs/limits.md
+    name: no-download
+  thing: dataset:mrms_v12
+  passage_is: af639d0e3acc3ec1
+  thing_is:
+    text: b48ca5e74e019964
+    allowed: e985a710c987301c
+    default: 74234e98afe7498f
+    value_version: 74234e98afe7498f
+    code: {}
+    uses: {}
+  change_by: writer
+  by: editor
+  looked_at: 'The passage read against the branch: options.yaml, the acquisition command and the changed
+    functions it reaches.'
+  editor: editor
+  led_to: corrected
+- passage:
+    page: docs/limits.md
+    name: no-download
+  thing: dataset:tide_gage_level_1hr
+  passage_is: af639d0e3acc3ec1
+  thing_is:
+    text: 2432e0e018d03d92
+    allowed: e985a710c987301c
+    default: 74234e98afe7498f
+    value_version: 74234e98afe7498f
+    code: {}
+    uses: {}
+  change_by: writer
+  by: editor
+  looked_at: 'The passage read against the branch: options.yaml, the acquisition command and the changed
+    functions it reaches.'
+  editor: editor
+  led_to: corrected
+- passage:
+    page: docs/limits.md
+    name: no-download
+  thing: dataset:tide_gage_level_6min
+  passage_is: af639d0e3acc3ec1
+  thing_is:
+    text: 5ad9e56d9bafa81a
+    allowed: e985a710c987301c
+    default: 74234e98afe7498f
+    value_version: 74234e98afe7498f
+    code: {}
+    uses: {}
+  change_by: writer
+  by: editor
+  looked_at: 'The passage read against the branch: options.yaml, the acquisition command and the changed
+    functions it reaches.'
+  editor: editor
+  led_to: corrected
+- passage:
+    page: docs/limits.md
+    name: no-download
+  thing: dataset:tide_gage_prediction_6min
+  passage_is: af639d0e3acc3ec1
+  thing_is:
+    text: 9be9cbd012fa2394
+    allowed: e985a710c987301c
+    default: 74234e98afe7498f
+    value_version: 74234e98afe7498f
+    code: {}
+    uses: {}
+  change_by: writer
+  by: editor
+  looked_at: 'The passage read against the branch: options.yaml, the acquisition command and the changed
+    functions it reaches.'
+  editor: editor
+  led_to: corrected
 - passage:
     page: docs/limits.md
     name: no-download
   thing: file:src/hydro_fetch/product/options.yaml
-  passage_is: 2c6c76fedcba4921
+  passage_is: af639d0e3acc3ec1
   thing_is:
-    text: 1ce9caca70da4176
+    text: 4b9a9f849c0a2a3e
     allowed: 74234e98afe7498f
     default: 74234e98afe7498f
     value_version: 74234e98afe7498f
@@ -1545,17 +1671,17 @@ confirmations:
     uses: {}
   change_by: writer
   by: editor
-  looked_at: 'Read the diff of options.yaml: only the default hash of ledger_version changed in four preserved
-    methods. No dataset or correction method was added, so the passage still holds.'
+  looked_at: 'The passage read against the branch: options.yaml, the acquisition command and the changed
+    functions it reaches.'
   editor: editor
-  led_to: unchanged
+  led_to: corrected
 - passage:
     page: docs/limits.md
     name: what-is-missing
   thing: file:src/hydro_fetch/product/options.yaml
   passage_is: 7593d0d0413aa836
   thing_is:
-    text: 1ce9caca70da4176
+    text: 4b9a9f849c0a2a3e
     allowed: 74234e98afe7498f
     default: 74234e98afe7498f
     value_version: 74234e98afe7498f
@@ -1563,15 +1689,15 @@ confirmations:
     uses: {}
   change_by: writer
   by: editor
-  looked_at: 'Read the diff of options.yaml: only the default hash of ledger_version changed in four preserved
-    methods. No dataset or correction method was added, so the passage still holds.'
+  looked_at: 'The passage read against the branch: options.yaml, the acquisition command and the changed
+    functions it reaches.'
   editor: editor
-  led_to: unchanged
+  led_to: corrected
 - passage:
     page: docs/projects.md
     name: coverage-listing
   thing: script:src/hydro_fetch/query/span.py
-  passage_is: c0f8763b4d266128
+  passage_is: 169e313273494484
   thing_is:
     text: 6fb8ec19b98482fc
     allowed: 74234e98afe7498f
@@ -1580,19 +1706,20 @@ confirmations:
     code:
       src/hydro_fetch/query/span.py: 278359268d781e57
     uses:
+      hydro_fetch.acquisition.checked_store.CheckedStore: d3b5b610750f06c6
       hydro_fetch.equivalence.red_on_arrival.Table: 430f4f05f2ee0f5a
       hydro_fetch.equivalence.register.Row: 93815bb7c2d1b762
   change_by: writer
   by: editor
-  looked_at: read the passage against the new refusal of a method or reducer of another decision; no statement
-    in it differs
+  looked_at: 'The passage read against the branch: options.yaml, the acquisition command and the changed
+    functions it reaches.'
   editor: editor
-  led_to: unchanged
+  led_to: corrected
 - passage:
     page: docs/projects.md
     name: projects-and-requests
   thing: project-file:products
-  passage_is: 79ef6d1a68168a9a
+  passage_is: d8d27cfea2f22845
   thing_is:
     text: 715051a6659bd1d5
     allowed: f6bb0fc6b172ba16
@@ -1607,6 +1734,7 @@ confirmations:
       hydro_fetch.query.rules.input_names_an_entry: 702198183471b21e
       hydro_fetch.query.rules.wanted_result_fits_its_products: 3f649896d625f135
     uses:
+      hydro_fetch.acquisition.checked_store.CheckedStore: d3b5b610750f06c6
       hydro_fetch.equivalence.citation_join.Declared: e9e21fb0f40e99d6
       hydro_fetch.equivalence.red_on_arrival.Table: 430f4f05f2ee0f5a
       hydro_fetch.equivalence.register.Row: 93815bb7c2d1b762
@@ -1628,15 +1756,15 @@ confirmations:
       hydro_fetch.query.rules.validated: bca8f2738d1a85c1
   change_by: writer
   by: editor
-  looked_at: read the passage against the new refusal of a method or reducer of another decision; no statement
-    in it differs
+  looked_at: 'The passage read against the branch: options.yaml, the acquisition command and the changed
+    functions it reaches.'
   editor: editor
-  led_to: unchanged
+  led_to: corrected
 - passage:
     page: docs/projects.md
     name: projects-and-requests
   thing: script:src/hydro_fetch/query/command.py
-  passage_is: 79ef6d1a68168a9a
+  passage_is: d8d27cfea2f22845
   thing_is:
     text: 4bd19b0c9b221ee8
     allowed: 74234e98afe7498f
@@ -1653,7 +1781,7 @@ confirmations:
       hydro_fetch.product.record.ParentRecord: f00e81a3b63a56b3
       hydro_fetch.query.project.Store: 22b1366647f6af7e
       hydro_fetch.query.project.load_project: 7a3cdaa408d5e4c4
-      hydro_fetch.query.request.Request: 1a8b670666467f7d
+      hydro_fetch.query.request.Request: db2803134db26f7b
       hydro_fetch.query.request.resolve_project: 4cc4366cfe2a7457
       hydro_fetch.query.request.resolve_request: 386b819a77b52104
       hydro_fetch.query.results.check_sets: b938b569bac45405
@@ -1663,10 +1791,10 @@ confirmations:
       hydro_fetch.query.verdict.judge_raw: 4fddb2f16b772c23
   change_by: writer
   by: editor
-  looked_at: read the passage against the new refusal of a method or reducer of another decision; no statement
-    in it differs
+  looked_at: 'The passage read against the branch: options.yaml, the acquisition command and the changed
+    functions it reaches.'
   editor: editor
-  led_to: unchanged
+  led_to: corrected
 - passage:
     page: docs/projects.md
     name: read-a-verdict
@@ -1755,7 +1883,7 @@ confirmations:
     page: docs/projects.md
     name: the-command
   thing: script:src/hydro_fetch/query/command.py
-  passage_is: e169d000466590ae
+  passage_is: 05615998e0609102
   thing_is:
     text: 4bd19b0c9b221ee8
     allowed: 74234e98afe7498f
@@ -1772,7 +1900,7 @@ confirmations:
       hydro_fetch.product.record.ParentRecord: f00e81a3b63a56b3
       hydro_fetch.query.project.Store: 22b1366647f6af7e
       hydro_fetch.query.project.load_project: 7a3cdaa408d5e4c4
-      hydro_fetch.query.request.Request: 1a8b670666467f7d
+      hydro_fetch.query.request.Request: db2803134db26f7b
       hydro_fetch.query.request.resolve_project: 4cc4366cfe2a7457
       hydro_fetch.query.request.resolve_request: 386b819a77b52104
       hydro_fetch.query.results.check_sets: b938b569bac45405
@@ -1782,23 +1910,25 @@ confirmations:
       hydro_fetch.query.verdict.judge_raw: 4fddb2f16b772c23
   change_by: writer
   by: editor
-  looked_at: read the passage against the new refusal of a method or reducer of another decision; no statement
-    in it differs
+  looked_at: 'The passage read against the branch: options.yaml, the acquisition command and the changed
+    functions it reaches.'
   editor: editor
-  led_to: unchanged
+  led_to: corrected
 - passage:
     page: docs/projects.md
     name: the-command
   thing: script:src/hydro_fetch/query/request.py
-  passage_is: e169d000466590ae
+  passage_is: 05615998e0609102
   thing_is:
     text: 744e5f39545e1885
     allowed: 74234e98afe7498f
     default: 74234e98afe7498f
     value_version: 74234e98afe7498f
     code:
-      src/hydro_fetch/query/request.py: d98f67ef069e40e4
+      src/hydro_fetch/query/request.py: 48df9b4fd7f9ec66
     uses:
+      hydro_fetch.acquisition.checked_store.CheckedStore: d3b5b610750f06c6
+      hydro_fetch.acquisition.source.Found: fd2a978eef747ea8
       hydro_fetch.equivalence.citation_join.Declared: e9e21fb0f40e99d6
       hydro_fetch.equivalence.corpus_record.Item: 20466a6f24d96a19
       hydro_fetch.equivalence.decorator.Evidence: eb3ad03ec04ddb16
@@ -1853,8 +1983,8 @@ confirmations:
       hydro_fetch.query.region.read_features: 85c0136beda5343d
       hydro_fetch.query.region.read_location: 25f8834f2d412959
       hydro_fetch.query.region.region_on: 02ef9437251920f9
-      hydro_fetch.query.request.Request: 1a8b670666467f7d
-      hydro_fetch.query.request._Days: 29e184d02bbf72de
+      hydro_fetch.query.request.Request: db2803134db26f7b
+      hydro_fetch.query.request._Days: 5bfe8fbd3822fb69
       hydro_fetch.query.request._FirstPart: 8af52006054ac7fb
       hydro_fetch.query.results.check_choices: 6d63aedc8743fcf3
       hydro_fetch.query.results.check_pair: 41701fda52e192d2
@@ -1869,10 +1999,10 @@ confirmations:
       hydro_fetch.query.verdict.input_need: 9bc1b12aa9657a21
   change_by: writer
   by: editor
-  looked_at: read the passage against the new refusal of a method or reducer of another decision; no statement
-    in it differs
+  looked_at: 'The passage read against the branch: options.yaml, the acquisition command and the changed
+    functions it reaches.'
   editor: editor
-  led_to: unchanged
+  led_to: corrected
 - passage:
     page: docs/projects.md
     name: the-folder-for-projects
@@ -1934,6 +2064,7 @@ confirmations:
       hydro_fetch.query.rules.raw_store_is_a_listed_raw_store: dad5e0404e4503db
       hydro_fetch.query.rules.compared_store_is_listed: 919745876a485001
     uses:
+      hydro_fetch.acquisition.checked_store.CheckedStore: d3b5b610750f06c6
       hydro_fetch.equivalence.red_on_arrival.Table: 430f4f05f2ee0f5a
       hydro_fetch.equivalence.register.Row: 93815bb7c2d1b762
       hydro_fetch.query.config._preserved_of: 7c530514e12135e3
@@ -1947,10 +2078,10 @@ confirmations:
       hydro_fetch.query.rules.validated: bca8f2738d1a85c1
   change_by: writer
   by: editor
-  looked_at: read the passage against the new refusal of a method or reducer of another decision; no statement
-    in it differs
+  looked_at: 'The passage read against the branch: options.yaml, the acquisition command and the changed
+    functions it reaches.'
   editor: editor
-  led_to: unchanged
+  led_to: corrected
 - passage:
     page: docs/projects.md
     name: the-folder-for-projects
@@ -1964,6 +2095,7 @@ confirmations:
     code:
       src/hydro_fetch/query/project.py: 9dfdd817b4648bed
     uses:
+      hydro_fetch.acquisition.checked_store.CheckedStore: d3b5b610750f06c6
       hydro_fetch.equivalence.citation_join.Declared: e9e21fb0f40e99d6
       hydro_fetch.equivalence.red_on_arrival.Table: 430f4f05f2ee0f5a
       hydro_fetch.equivalence.register.Row: 93815bb7c2d1b762
@@ -1980,18 +2112,18 @@ confirmations:
       hydro_fetch.query.entries.StepUse: e99140e22dae5e46
       hydro_fetch.query.machine_file.MachineFile: 0ab11bef9ebb235b
       hydro_fetch.query.project.Project: c99e61e53a0e33c4
-      hydro_fetch.query.request.Request: 1a8b670666467f7d
-      hydro_fetch.query.request._Days: 29e184d02bbf72de
+      hydro_fetch.query.request.Request: db2803134db26f7b
+      hydro_fetch.query.request._Days: 5bfe8fbd3822fb69
       hydro_fetch.query.rules.Reading: 01232248f8b382f9
       hydro_fetch.query.rules.run: d8d5754ef61c7e11
       hydro_fetch.query.store_list.NAME_PATTERN: 37bed0f3177ccd79
       hydro_fetch.query.store_list.StoreList: a6c496d0a540f45b
   change_by: writer
   by: editor
-  looked_at: read the passage against the new refusal of a method or reducer of another decision; no statement
-    in it differs
+  looked_at: 'The passage read against the branch: options.yaml, the acquisition command and the changed
+    functions it reaches.'
   editor: editor
-  led_to: unchanged
+  led_to: corrected
 - passage:
     page: docs/projects.md
     name: the-folder-for-projects
@@ -2062,6 +2194,7 @@ confirmations:
       hydro_fetch.query.config._Model._run_rules: d56cc94f95d95dd2
       hydro_fetch.query.rules.period_names_differ: 30cfe986060d813d
     uses:
+      hydro_fetch.acquisition.checked_store.CheckedStore: d3b5b610750f06c6
       hydro_fetch.equivalence.red_on_arrival.Table: 430f4f05f2ee0f5a
       hydro_fetch.equivalence.register.Row: 93815bb7c2d1b762
       hydro_fetch.query.config._preserved_of: 7c530514e12135e3
@@ -2073,10 +2206,10 @@ confirmations:
       hydro_fetch.query.rules.validated: bca8f2738d1a85c1
   change_by: writer
   by: editor
-  looked_at: read the passage against the new refusal of a method or reducer of another decision; no statement
-    in it differs
+  looked_at: 'The passage read against the branch: options.yaml, the acquisition command and the changed
+    functions it reaches.'
   editor: editor
-  led_to: unchanged
+  led_to: corrected
 - passage:
     page: docs/projects.md
     name: wanted-results
@@ -2120,6 +2253,7 @@ confirmations:
       hydro_fetch.query.config._Model._run_rules: d56cc94f95d95dd2
       hydro_fetch.query.rules.wanted_result_fits_its_products: 3f649896d625f135
     uses:
+      hydro_fetch.acquisition.checked_store.CheckedStore: d3b5b610750f06c6
       hydro_fetch.equivalence.citation_join.Declared: e9e21fb0f40e99d6
       hydro_fetch.equivalence.red_on_arrival.Table: 430f4f05f2ee0f5a
       hydro_fetch.equivalence.register.Row: 93815bb7c2d1b762
@@ -2137,10 +2271,10 @@ confirmations:
       hydro_fetch.query.rules.validated: bca8f2738d1a85c1
   change_by: writer
   by: editor
-  looked_at: read the passage against the new refusal of a method or reducer of another decision; no statement
-    in it differs
+  looked_at: 'The passage read against the branch: options.yaml, the acquisition command and the changed
+    functions it reaches.'
   editor: editor
-  led_to: unchanged
+  led_to: corrected
 - passage:
     page: docs/projects.md
     name: wanted-results
@@ -2155,6 +2289,7 @@ confirmations:
       hydro_fetch.query.config._Model._run_rules: d56cc94f95d95dd2
       hydro_fetch.query.rules.wanted_result_fits_its_products: 3f649896d625f135
     uses:
+      hydro_fetch.acquisition.checked_store.CheckedStore: d3b5b610750f06c6
       hydro_fetch.equivalence.citation_join.Declared: e9e21fb0f40e99d6
       hydro_fetch.equivalence.red_on_arrival.Table: 430f4f05f2ee0f5a
       hydro_fetch.equivalence.register.Row: 93815bb7c2d1b762
@@ -2172,10 +2307,10 @@ confirmations:
       hydro_fetch.query.rules.validated: bca8f2738d1a85c1
   change_by: writer
   by: editor
-  looked_at: read the passage against the new refusal of a method or reducer of another decision; no statement
-    in it differs
+  looked_at: 'The passage read against the branch: options.yaml, the acquisition command and the changed
+    functions it reaches.'
   editor: editor
-  led_to: unchanged
+  led_to: corrected
 - passage:
     page: docs/projects.md
     name: wanted-results
@@ -2214,6 +2349,7 @@ confirmations:
       hydro_fetch.query.config._Model._run_rules: d56cc94f95d95dd2
       hydro_fetch.query.rules.wanted_result_fits_its_products: 3f649896d625f135
     uses:
+      hydro_fetch.acquisition.checked_store.CheckedStore: d3b5b610750f06c6
       hydro_fetch.equivalence.citation_join.Declared: e9e21fb0f40e99d6
       hydro_fetch.equivalence.red_on_arrival.Table: 430f4f05f2ee0f5a
       hydro_fetch.equivalence.register.Row: 93815bb7c2d1b762
@@ -2234,10 +2370,10 @@ confirmations:
       hydro_fetch.query.rules.validated: bca8f2738d1a85c1
   change_by: writer
   by: editor
-  looked_at: read the passage against the new refusal of a method or reducer of another decision; no statement
-    in it differs
+  looked_at: 'The passage read against the branch: options.yaml, the acquisition command and the changed
+    functions it reaches.'
   editor: editor
-  led_to: unchanged
+  led_to: corrected
 - passage:
     page: docs/projects.md
     name: wanted-results
@@ -2254,6 +2390,7 @@ confirmations:
       hydro_fetch.query.rules.wanted_result_names_a_product: 6de484cf5020f662
       hydro_fetch.query.rules.wanted_result_fits_its_products: 3f649896d625f135
     uses:
+      hydro_fetch.acquisition.checked_store.CheckedStore: d3b5b610750f06c6
       hydro_fetch.equivalence.citation_join.Declared: e9e21fb0f40e99d6
       hydro_fetch.equivalence.red_on_arrival.Table: 430f4f05f2ee0f5a
       hydro_fetch.equivalence.register.Row: 93815bb7c2d1b762
@@ -2274,10 +2411,10 @@ confirmations:
       hydro_fetch.query.rules.validated: bca8f2738d1a85c1
   change_by: writer
   by: editor
-  looked_at: read the passage against the new refusal of a method or reducer of another decision; no statement
-    in it differs
+  looked_at: 'The passage read against the branch: options.yaml, the acquisition command and the changed
+    functions it reaches.'
   editor: editor
-  led_to: unchanged
+  led_to: corrected
 - passage:
     page: docs/projects.md
     name: wanted-results
@@ -2314,6 +2451,7 @@ confirmations:
     code:
       hydro_fetch.query.rules.step_choice_fits_the_registry: 2ea98de288be71e1
     uses:
+      hydro_fetch.acquisition.checked_store.CheckedStore: d3b5b610750f06c6
       hydro_fetch.equivalence.red_on_arrival.Table: 430f4f05f2ee0f5a
       hydro_fetch.equivalence.register.Row: 93815bb7c2d1b762
       hydro_fetch.query.entries.resolve_step: 4043dc430d45df45
@@ -2323,10 +2461,10 @@ confirmations:
       hydro_fetch.query.rules.rule: 7e9081a12b21d864
   change_by: writer
   by: editor
-  looked_at: read the passage against the new refusal of a method or reducer of another decision; no statement
-    in it differs
+  looked_at: 'The passage read against the branch: options.yaml, the acquisition command and the changed
+    functions it reaches.'
   editor: editor
-  led_to: unchanged
+  led_to: corrected
 - passage:
     page: docs/projects.md
     name: wanted-results
@@ -2340,6 +2478,7 @@ confirmations:
     code:
       hydro_fetch.query.rules.wanted_result_fits_its_products: 3f649896d625f135
     uses:
+      hydro_fetch.acquisition.checked_store.CheckedStore: d3b5b610750f06c6
       hydro_fetch.equivalence.citation_join.Declared: e9e21fb0f40e99d6
       hydro_fetch.equivalence.red_on_arrival.Table: 430f4f05f2ee0f5a
       hydro_fetch.equivalence.register.Row: 93815bb7c2d1b762
@@ -2354,15 +2493,15 @@ confirmations:
       hydro_fetch.query.rules.rule: 7e9081a12b21d864
   change_by: writer
   by: editor
-  looked_at: read the passage against the new refusal of a method or reducer of another decision; no statement
-    in it differs
+  looked_at: 'The passage read against the branch: options.yaml, the acquisition command and the changed
+    functions it reaches.'
   editor: editor
-  led_to: unchanged
+  led_to: corrected
 - passage:
     page: docs/projects.md
     name: worked-example
   thing: machine-file:outputs_root
-  passage_is: 312744ee9ed5712b
+  passage_is: a186cc1c7b3ed1f6
   thing_is:
     text: 54b9645319356f81
     allowed: 12ad3ec3d9e6b420
@@ -2375,15 +2514,15 @@ confirmations:
       hydro_fetch.query.rules.validated: bca8f2738d1a85c1
   change_by: writer
   by: editor
-  looked_at: read the passage against the new refusal of a method or reducer of another decision; no statement
-    in it differs
+  looked_at: 'The passage read against the branch: options.yaml, the acquisition command and the changed
+    functions it reaches.'
   editor: editor
-  led_to: unchanged
+  led_to: corrected
 - passage:
     page: docs/projects.md
     name: worked-example
   thing: machine-file:stores
-  passage_is: 312744ee9ed5712b
+  passage_is: a186cc1c7b3ed1f6
   thing_is:
     text: 09a7f23026dd6c9d
     allowed: 5da42c5869d2df9f
@@ -2399,15 +2538,15 @@ confirmations:
       hydro_fetch.query.store_list.NAME_PATTERN: 37bed0f3177ccd79
   change_by: writer
   by: editor
-  looked_at: read the passage against the new refusal of a method or reducer of another decision; no statement
-    in it differs
+  looked_at: 'The passage read against the branch: options.yaml, the acquisition command and the changed
+    functions it reaches.'
   editor: editor
-  led_to: unchanged
+  led_to: corrected
 - passage:
     page: docs/projects.md
     name: worked-example
   thing: project-file:excluded_periods
-  passage_is: 312744ee9ed5712b
+  passage_is: a186cc1c7b3ed1f6
   thing_is:
     text: caf7269681dc06a3
     allowed: fe32e18dc4308bc5
@@ -2421,15 +2560,15 @@ confirmations:
       hydro_fetch.query.rules.validated: bca8f2738d1a85c1
   change_by: writer
   by: editor
-  looked_at: read the passage against the new refusal of a method or reducer of another decision; no statement
-    in it differs
+  looked_at: 'The passage read against the branch: options.yaml, the acquisition command and the changed
+    functions it reaches.'
   editor: editor
-  led_to: unchanged
+  led_to: corrected
 - passage:
     page: docs/projects.md
     name: worked-example
   thing: project-file:extent
-  passage_is: 312744ee9ed5712b
+  passage_is: a186cc1c7b3ed1f6
   thing_is:
     text: cb003ef5cd87310b
     allowed: 22b4e39f7422a6b5
@@ -2439,6 +2578,7 @@ confirmations:
       hydro_fetch.query.config._Model._run_rules: d56cc94f95d95dd2
       hydro_fetch.query.rules.entry_without_stations_needs_a_location: ad2dec5ee31bce53
     uses:
+      hydro_fetch.acquisition.checked_store.CheckedStore: d3b5b610750f06c6
       hydro_fetch.equivalence.red_on_arrival.Table: 430f4f05f2ee0f5a
       hydro_fetch.equivalence.register.Row: 93815bb7c2d1b762
       hydro_fetch.query.config._preserved_of: 7c530514e12135e3
@@ -2452,15 +2592,15 @@ confirmations:
       hydro_fetch.query.rules.validated: bca8f2738d1a85c1
   change_by: writer
   by: editor
-  looked_at: read the passage against the new refusal of a method or reducer of another decision; no statement
-    in it differs
+  looked_at: 'The passage read against the branch: options.yaml, the acquisition command and the changed
+    functions it reaches.'
   editor: editor
-  led_to: unchanged
+  led_to: corrected
 - passage:
     page: docs/projects.md
     name: worked-example
   thing: project-file:location.buffer
-  passage_is: 312744ee9ed5712b
+  passage_is: a186cc1c7b3ed1f6
   thing_is:
     text: c4f2c9274315377d
     allowed: 5124646c8e9401dc
@@ -2474,15 +2614,15 @@ confirmations:
       hydro_fetch.query.rules.validated: bca8f2738d1a85c1
   change_by: writer
   by: editor
-  looked_at: read the passage against the new refusal of a method or reducer of another decision; no statement
-    in it differs
+  looked_at: 'The passage read against the branch: options.yaml, the acquisition command and the changed
+    functions it reaches.'
   editor: editor
-  led_to: unchanged
+  led_to: corrected
 - passage:
     page: docs/projects.md
     name: worked-example
   thing: project-file:location.points
-  passage_is: 312744ee9ed5712b
+  passage_is: a186cc1c7b3ed1f6
   thing_is:
     text: 4c1b252b411414f2
     allowed: 74264ac62e868e5d
@@ -2496,15 +2636,15 @@ confirmations:
       hydro_fetch.query.rules.validated: bca8f2738d1a85c1
   change_by: writer
   by: editor
-  looked_at: read the passage against the new refusal of a method or reducer of another decision; no statement
-    in it differs
+  looked_at: 'The passage read against the branch: options.yaml, the acquisition command and the changed
+    functions it reaches.'
   editor: editor
-  led_to: unchanged
+  led_to: corrected
 - passage:
     page: docs/projects.md
     name: worked-example
   thing: project-file:location.polygon
-  passage_is: 312744ee9ed5712b
+  passage_is: a186cc1c7b3ed1f6
   thing_is:
     text: 112ebeca82f55394
     allowed: 74264ac62e868e5d
@@ -2518,15 +2658,15 @@ confirmations:
       hydro_fetch.query.rules.validated: bca8f2738d1a85c1
   change_by: writer
   by: editor
-  looked_at: read the passage against the new refusal of a method or reducer of another decision; no statement
-    in it differs
+  looked_at: 'The passage read against the branch: options.yaml, the acquisition command and the changed
+    functions it reaches.'
   editor: editor
-  led_to: unchanged
+  led_to: corrected
 - passage:
     page: docs/projects.md
     name: worked-example
   thing: project-file:lost_days
-  passage_is: 312744ee9ed5712b
+  passage_is: a186cc1c7b3ed1f6
   thing_is:
     text: d41ddab249743cec
     allowed: fe32e18dc4308bc5
@@ -2540,15 +2680,15 @@ confirmations:
       hydro_fetch.query.rules.validated: bca8f2738d1a85c1
   change_by: writer
   by: editor
-  looked_at: read the passage against the new refusal of a method or reducer of another decision; no statement
-    in it differs
+  looked_at: 'The passage read against the branch: options.yaml, the acquisition command and the changed
+    functions it reaches.'
   editor: editor
-  led_to: unchanged
+  led_to: corrected
 - passage:
     page: docs/projects.md
     name: worked-example
   thing: project-file:products.*.datasets
-  passage_is: 312744ee9ed5712b
+  passage_is: a186cc1c7b3ed1f6
   thing_is:
     text: 8a1b7934be4822f5
     allowed: 2b8bb2c3485032ed
@@ -2561,8 +2701,10 @@ confirmations:
       hydro_fetch.query.rules.datasets_supply_the_quantity: e5a5cbb106c2c7b2
       hydro_fetch.query.rules.datum_only_for_a_level: 7028ca70d7fbb696
       hydro_fetch.query.rules.dataset_without_a_grid_needs_a_station: e8891b09ec7f5fa1
+      hydro_fetch.query.rules.one_datum_for_a_station: e49aa38bb832ad0d
       hydro_fetch.query.rules.step_kinds_fit_the_option: 32345f8174ebd61a
     uses:
+      hydro_fetch.acquisition.checked_store.CheckedStore: d3b5b610750f06c6
       hydro_fetch.equivalence.citation_join.Declared: e9e21fb0f40e99d6
       hydro_fetch.equivalence.red_on_arrival.Table: 430f4f05f2ee0f5a
       hydro_fetch.equivalence.register.Row: 93815bb7c2d1b762
@@ -2576,25 +2718,27 @@ confirmations:
       hydro_fetch.query.entries.check_datum: e0eefc3af18fb6d9
       hydro_fetch.query.entries.datum_text: b76e79ac20996946
       hydro_fetch.query.entries.resolve_datasets: 187ae87f4bc53fd2
-      hydro_fetch.query.request._Days: 29e184d02bbf72de
+      hydro_fetch.query.request._Days: 5bfe8fbd3822fb69
       hydro_fetch.query.rules.Reading: 01232248f8b382f9
       hydro_fetch.query.rules._FETCH: 559e01b95cbbe179
       hydro_fetch.query.rules._Problem: 539b69df8212106a
       hydro_fetch.query.rules._entry_mappings: 967017f65c794cd9
+      hydro_fetch.query.rules._items: 9010ffa8e5200f66
       hydro_fetch.query.rules._names: 600cd4632c2a667e
+      hydro_fetch.query.rules._reached: 7e3a5b08f0513ff4
       hydro_fetch.query.rules.rule: 7e9081a12b21d864
       hydro_fetch.query.rules.validated: bca8f2738d1a85c1
   change_by: writer
   by: editor
-  looked_at: read the passage against the new refusal of a method or reducer of another decision; no statement
-    in it differs
+  looked_at: 'The passage read against the branch: options.yaml, the acquisition command and the changed
+    functions it reaches.'
   editor: editor
-  led_to: unchanged
+  led_to: corrected
 - passage:
     page: docs/projects.md
     name: worked-example
   thing: project-file:products.*.input
-  passage_is: 312744ee9ed5712b
+  passage_is: a186cc1c7b3ed1f6
   thing_is:
     text: 1004e43b4d7aa20a
     allowed: 74264ac62e868e5d
@@ -2607,6 +2751,7 @@ confirmations:
       hydro_fetch.query.rules.input_names_an_entry: 702198183471b21e
       hydro_fetch.query.rules.inputs_make_no_circle: 04c0e106fa49ab9c
     uses:
+      hydro_fetch.acquisition.checked_store.CheckedStore: d3b5b610750f06c6
       hydro_fetch.equivalence.red_on_arrival.Table: 430f4f05f2ee0f5a
       hydro_fetch.equivalence.register.Row: 93815bb7c2d1b762
       hydro_fetch.query.config._preserved_of: 7c530514e12135e3
@@ -2623,15 +2768,15 @@ confirmations:
       hydro_fetch.query.rules.validated: bca8f2738d1a85c1
   change_by: writer
   by: editor
-  looked_at: read the passage against the new refusal of a method or reducer of another decision; no statement
-    in it differs
+  looked_at: 'The passage read against the branch: options.yaml, the acquisition command and the changed
+    functions it reaches.'
   editor: editor
-  led_to: unchanged
+  led_to: corrected
 - passage:
     page: docs/projects.md
     name: worked-example
   thing: project-file:products.*.steps
-  passage_is: 312744ee9ed5712b
+  passage_is: a186cc1c7b3ed1f6
   thing_is:
     text: d8cc77cbc3ef0b3a
     allowed: fe32e18dc4308bc5
@@ -2645,15 +2790,15 @@ confirmations:
       hydro_fetch.query.rules.validated: bca8f2738d1a85c1
   change_by: writer
   by: editor
-  looked_at: read the passage against the new refusal of a method or reducer of another decision; no statement
-    in it differs
+  looked_at: 'The passage read against the branch: options.yaml, the acquisition command and the changed
+    functions it reaches.'
   editor: editor
-  led_to: unchanged
+  led_to: corrected
 - passage:
     page: docs/projects.md
     name: worked-example
   thing: project-file:raw_store
-  passage_is: 312744ee9ed5712b
+  passage_is: a186cc1c7b3ed1f6
   thing_is:
     text: 4750c6ef72e65a52
     allowed: 74264ac62e868e5d
@@ -2665,6 +2810,7 @@ confirmations:
       hydro_fetch.query.rules.stores_file_is_stated_for_stores: 4b1e4f3a9e24d2b5
       hydro_fetch.query.rules.raw_store_is_a_listed_raw_store: dad5e0404e4503db
     uses:
+      hydro_fetch.acquisition.checked_store.CheckedStore: d3b5b610750f06c6
       hydro_fetch.equivalence.red_on_arrival.Table: 430f4f05f2ee0f5a
       hydro_fetch.equivalence.register.Row: 93815bb7c2d1b762
       hydro_fetch.query.config._preserved_of: 7c530514e12135e3
@@ -2679,15 +2825,15 @@ confirmations:
       hydro_fetch.query.rules.validated: bca8f2738d1a85c1
   change_by: writer
   by: editor
-  looked_at: read the passage against the new refusal of a method or reducer of another decision; no statement
-    in it differs
+  looked_at: 'The passage read against the branch: options.yaml, the acquisition command and the changed
+    functions it reaches.'
   editor: editor
-  led_to: unchanged
+  led_to: corrected
 - passage:
     page: docs/projects.md
     name: worked-example
   thing: project-file:retain_raw
-  passage_is: 312744ee9ed5712b
+  passage_is: a186cc1c7b3ed1f6
   thing_is:
     text: 3c4b6da777bd1bfb
     allowed: a5b031ab62bc416d
@@ -2701,15 +2847,15 @@ confirmations:
       hydro_fetch.query.rules.validated: bca8f2738d1a85c1
   change_by: writer
   by: editor
-  looked_at: read the passage against the new refusal of a method or reducer of another decision; no statement
-    in it differs
+  looked_at: 'The passage read against the branch: options.yaml, the acquisition command and the changed
+    functions it reaches.'
   editor: editor
-  led_to: unchanged
+  led_to: corrected
 - passage:
     page: docs/projects.md
     name: worked-example
   thing: project-file:stores_file
-  passage_is: 312744ee9ed5712b
+  passage_is: a186cc1c7b3ed1f6
   thing_is:
     text: 8ca0ac36edd373c1
     allowed: 25fd27275185d7fb
@@ -2721,6 +2867,7 @@ confirmations:
       hydro_fetch.query.rules.raw_store_is_a_listed_raw_store: dad5e0404e4503db
       hydro_fetch.query.rules.compared_store_is_listed: 919745876a485001
     uses:
+      hydro_fetch.acquisition.checked_store.CheckedStore: d3b5b610750f06c6
       hydro_fetch.equivalence.red_on_arrival.Table: 430f4f05f2ee0f5a
       hydro_fetch.equivalence.register.Row: 93815bb7c2d1b762
       hydro_fetch.query.config._preserved_of: 7c530514e12135e3
@@ -2734,15 +2881,15 @@ confirmations:
       hydro_fetch.query.rules.validated: bca8f2738d1a85c1
   change_by: writer
   by: editor
-  looked_at: read the passage against the new refusal of a method or reducer of another decision; no statement
-    in it differs
+  looked_at: 'The passage read against the branch: options.yaml, the acquisition command and the changed
+    functions it reaches.'
   editor: editor
-  led_to: unchanged
+  led_to: corrected
 - passage:
     page: docs/projects.md
     name: worked-example
   thing: project-file:time.first
-  passage_is: 312744ee9ed5712b
+  passage_is: a186cc1c7b3ed1f6
   thing_is:
     text: a6c453a68128011c
     allowed: e9e5c1c9e4f62773
@@ -2753,6 +2900,7 @@ confirmations:
       hydro_fetch.query.config._Model._run_rules: d56cc94f95d95dd2
       hydro_fetch.query.rules.time_in_order: c40090668d39f5a6
     uses:
+      hydro_fetch.acquisition.checked_store.CheckedStore: d3b5b610750f06c6
       hydro_fetch.equivalence.red_on_arrival.Table: 430f4f05f2ee0f5a
       hydro_fetch.equivalence.register.Row: 93815bb7c2d1b762
       hydro_fetch.query.config._preserved_of: 7c530514e12135e3
@@ -2766,15 +2914,15 @@ confirmations:
       hydro_fetch.query.rules.validated: bca8f2738d1a85c1
   change_by: writer
   by: editor
-  looked_at: read the passage against the new refusal of a method or reducer of another decision; no statement
-    in it differs
+  looked_at: 'The passage read against the branch: options.yaml, the acquisition command and the changed
+    functions it reaches.'
   editor: editor
-  led_to: unchanged
+  led_to: corrected
 - passage:
     page: docs/projects.md
     name: worked-example
   thing: project-file:time.last
-  passage_is: 312744ee9ed5712b
+  passage_is: a186cc1c7b3ed1f6
   thing_is:
     text: 4df83bc87905ca10
     allowed: e9e5c1c9e4f62773
@@ -2785,6 +2933,7 @@ confirmations:
       hydro_fetch.query.config._Model._run_rules: d56cc94f95d95dd2
       hydro_fetch.query.rules.time_in_order: c40090668d39f5a6
     uses:
+      hydro_fetch.acquisition.checked_store.CheckedStore: d3b5b610750f06c6
       hydro_fetch.equivalence.red_on_arrival.Table: 430f4f05f2ee0f5a
       hydro_fetch.equivalence.register.Row: 93815bb7c2d1b762
       hydro_fetch.query.config._preserved_of: 7c530514e12135e3
@@ -2798,15 +2947,15 @@ confirmations:
       hydro_fetch.query.rules.validated: bca8f2738d1a85c1
   change_by: writer
   by: editor
-  looked_at: read the passage against the new refusal of a method or reducer of another decision; no statement
-    in it differs
+  looked_at: 'The passage read against the branch: options.yaml, the acquisition command and the changed
+    functions it reaches.'
   editor: editor
-  led_to: unchanged
+  led_to: corrected
 - passage:
     page: docs/projects.md
     name: worked-example
   thing: store-list:stores
-  passage_is: 312744ee9ed5712b
+  passage_is: a186cc1c7b3ed1f6
   thing_is:
     text: d2af952c6ee071d6
     allowed: b3edd08c65f8a0c0
@@ -2825,10 +2974,10 @@ confirmations:
       hydro_fetch.query.store_list.STORE_CLASSES: 868f2683b5a82cae
   change_by: writer
   by: editor
-  looked_at: read the passage against the new refusal of a method or reducer of another decision; no statement
-    in it differs
+  looked_at: 'The passage read against the branch: options.yaml, the acquisition command and the changed
+    functions it reaches.'
   editor: editor
-  led_to: unchanged
+  led_to: corrected
 - passage:
     page: docs/python/change-time-step.md
     name: another-grid-and-time-axis
@@ -3460,6 +3609,7 @@ confirmations:
       hydro_fetch.delivery.shapes.write_shapefile: c96c4dd1058e816f
       hydro_fetch.delivery.shapes.read_shapefile: 2f8298a44c52cbac
     uses:
+      hydro_fetch.acquisition.checked_store.CheckedStore: d3b5b610750f06c6
       hydro_fetch.delivery.changes.DeliveryError: ad1b1c4c5302ad91
       hydro_fetch.delivery.changes.FEATURE: d9e7bafa54ca1a23
       hydro_fetch.delivery.changes.TIME: c7610bcfffb7d301
@@ -3485,8 +3635,8 @@ confirmations:
       hydro_fetch.query.results._Steps: d9476d8693e4e39d
   change_by: writer
   by: editor
-  looked_at: read the passage against the new refusal of a method or reducer of another decision; no statement
-    in it differs
+  looked_at: 'The passage read against the branch: options.yaml, the acquisition command and the changed
+    functions it reaches.'
   editor: editor
   led_to: unchanged
 - passage:
@@ -3503,6 +3653,7 @@ confirmations:
       hydro_fetch.delivery.swmm_series.write: 874f17ee3439cd34
       hydro_fetch.delivery.swmm_series.read: bd92f4eb34a82315
     uses:
+      hydro_fetch.acquisition.checked_store.CheckedStore: d3b5b610750f06c6
       hydro_fetch.delivery.changes.DeliveryError: ad1b1c4c5302ad91
       hydro_fetch.delivery.header.lines: 1e07874fa002cd52
       hydro_fetch.delivery.rain_gage.RAINFALL_TYPES: e24af5d50e82c5a4
@@ -3522,8 +3673,8 @@ confirmations:
       hydro_fetch.markers.replaces: d9cb67d8d7c1ce48
   change_by: writer
   by: editor
-  looked_at: read the passage against the new refusal of a method or reducer of another decision; no statement
-    in it differs
+  looked_at: 'The passage read against the branch: options.yaml, the acquisition command and the changed
+    functions it reaches.'
   editor: editor
   led_to: unchanged
 - passage:
@@ -3539,6 +3690,7 @@ confirmations:
     code:
       hydro_fetch.delivery.deliver.deliver: 693ceaa66849a4f4
     uses:
+      hydro_fetch.acquisition.checked_store.CheckedStore: d3b5b610750f06c6
       hydro_fetch.delivery.changes.DeliveryError: ad1b1c4c5302ad91
       hydro_fetch.delivery.changes.TIME: c7610bcfffb7d301
       hydro_fetch.delivery.deliver.FORM_DECISION: 14e00b1995fe2d00
@@ -3567,8 +3719,8 @@ confirmations:
       hydro_fetch.product.identity.MethodStep: a61c5b048bf09d34
   change_by: writer
   by: editor
-  looked_at: read the passage against the new refusal of a method or reducer of another decision; no statement
-    in it differs
+  looked_at: 'The passage read against the branch: options.yaml, the acquisition command and the changed
+    functions it reaches.'
   editor: editor
   led_to: unchanged
 - passage:
@@ -3738,14 +3890,15 @@ confirmations:
     code:
       hydro_fetch.delivery.changes.linear: 9dd95ca8d17a1ac3
     uses:
+      hydro_fetch.acquisition.checked_store.CheckedStore: d3b5b610750f06c6
       hydro_fetch.delivery.changes.DeliveryError: ad1b1c4c5302ad91
       hydro_fetch.delivery.changes._scale: 5e85844e3e02796f
       hydro_fetch.equivalence.red_on_arrival.Table: 430f4f05f2ee0f5a
       hydro_fetch.equivalence.register.Row: 93815bb7c2d1b762
   change_by: writer
   by: editor
-  looked_at: read the passage against the new refusal of a method or reducer of another decision; no statement
-    in it differs
+  looked_at: 'The passage read against the branch: options.yaml, the acquisition command and the changed
+    functions it reaches.'
   editor: editor
   led_to: unchanged
 - passage:
@@ -3762,6 +3915,7 @@ confirmations:
       hydro_fetch.delivery.swmm_series.write: 874f17ee3439cd34
       hydro_fetch.delivery.swmm_series.read: bd92f4eb34a82315
     uses:
+      hydro_fetch.acquisition.checked_store.CheckedStore: d3b5b610750f06c6
       hydro_fetch.delivery.changes.DeliveryError: ad1b1c4c5302ad91
       hydro_fetch.delivery.header.lines: 1e07874fa002cd52
       hydro_fetch.delivery.rain_gage.RAINFALL_TYPES: e24af5d50e82c5a4
@@ -3781,8 +3935,8 @@ confirmations:
       hydro_fetch.markers.replaces: d9cb67d8d7c1ce48
   change_by: writer
   by: editor
-  looked_at: read the passage against the new refusal of a method or reducer of another decision; no statement
-    in it differs
+  looked_at: 'The passage read against the branch: options.yaml, the acquisition command and the changed
+    functions it reaches.'
   editor: editor
   led_to: unchanged
 - passage:
@@ -3798,6 +3952,7 @@ confirmations:
     code:
       hydro_fetch.delivery.deliver.deliver: 693ceaa66849a4f4
     uses:
+      hydro_fetch.acquisition.checked_store.CheckedStore: d3b5b610750f06c6
       hydro_fetch.delivery.changes.DeliveryError: ad1b1c4c5302ad91
       hydro_fetch.delivery.changes.TIME: c7610bcfffb7d301
       hydro_fetch.delivery.deliver.FORM_DECISION: 14e00b1995fe2d00
@@ -3826,8 +3981,8 @@ confirmations:
       hydro_fetch.product.identity.MethodStep: a61c5b048bf09d34
   change_by: writer
   by: editor
-  looked_at: read the passage against the new refusal of a method or reducer of another decision; no statement
-    in it differs
+  looked_at: 'The passage read against the branch: options.yaml, the acquisition command and the changed
+    functions it reaches.'
   editor: editor
   led_to: unchanged
 - passage:
@@ -3864,6 +4019,7 @@ confirmations:
     code:
       hydro_fetch.delivery.deliver.misfits: 162b62963bd4558d
     uses:
+      hydro_fetch.acquisition.checked_store.CheckedStore: d3b5b610750f06c6
       hydro_fetch.delivery.changes.DeliveryError: ad1b1c4c5302ad91
       hydro_fetch.delivery.deliver.FORM_DECISION: 14e00b1995fe2d00
       hydro_fetch.delivery.deliver._labelled: c7e1a4b9c6c7c7f7
@@ -3887,11 +4043,11 @@ confirmations:
       hydro_fetch.product.record.ROOT_ID: 536b5069bf028eb0
       hydro_fetch.product.record.RecordError: f53f1c12ec1242ca
       hydro_fetch.product.record._add_parent: 43e9f8881342ff86
-      hydro_fetch.query.request.Request: 1a8b670666467f7d
+      hydro_fetch.query.request.Request: db2803134db26f7b
   change_by: writer
   by: editor
-  looked_at: read the passage against the new refusal of a method or reducer of another decision; no statement
-    in it differs
+  looked_at: 'The passage read against the branch: options.yaml, the acquisition command and the changed
+    functions it reaches.'
   editor: editor
   led_to: unchanged
 - passage:
@@ -3907,16 +4063,19 @@ confirmations:
     code:
       scripts/check_value_versions.py: dd605a2746e33b59
     uses:
+      hydro_fetch.acquisition.checked_store.CheckedStore: d3b5b610750f06c6
+      hydro_fetch.acquisition.command._Parser: 844c7ebca499f7e2
       hydro_fetch.equivalence.citation_join._RowInfo: a86baadcf8a50b47
       hydro_fetch.equivalence.red_on_arrival.Table: 430f4f05f2ee0f5a
       hydro_fetch.equivalence.register.Row: 93815bb7c2d1b762
       hydro_fetch.equivalence.release_check._Row: 6c984f08282d6bbf
       hydro_fetch.product.record.ParentRecord: f00e81a3b63a56b3
       hydro_fetch.query.command._Parser: 25df50d98470cc9b
+      hydro_fetch.query.request._Days: 5bfe8fbd3822fb69
   change_by: writer
   by: editor
-  looked_at: read the passage against the new refusal of a method or reducer of another decision; no statement
-    in it differs
+  looked_at: 'The passage read against the branch: options.yaml, the acquisition command and the changed
+    functions it reaches.'
   editor: editor
   led_to: unchanged
 - passage:
@@ -4172,13 +4331,14 @@ confirmations:
     code:
       scripts/check_statements.py: f27dd787e22cf2d3
     uses:
+      hydro_fetch.acquisition.checked_store.CheckedStore: d3b5b610750f06c6
       hydro_fetch.equivalence.red_on_arrival.RunReport: b8d31e283ea27eb0
       hydro_fetch.equivalence.red_on_arrival.Table: 430f4f05f2ee0f5a
       hydro_fetch.equivalence.register.Row: 93815bb7c2d1b762
   change_by: writer
   by: editor
-  looked_at: read the passage against the new refusal of a method or reducer of another decision; no statement
-    in it differs
+  looked_at: 'The passage read against the branch: options.yaml, the acquisition command and the changed
+    functions it reaches.'
   editor: editor
   led_to: unchanged
 - passage:
@@ -4194,13 +4354,14 @@ confirmations:
     code:
       scripts/docs/reading.py: dffece28d1b2fcf3
     uses:
+      hydro_fetch.acquisition.checked_store.CheckedStore: d3b5b610750f06c6
       hydro_fetch.equivalence.red_on_arrival.RunReport: b8d31e283ea27eb0
       hydro_fetch.equivalence.red_on_arrival.Table: 430f4f05f2ee0f5a
       hydro_fetch.equivalence.register.Row: 93815bb7c2d1b762
   change_by: writer
   by: editor
-  looked_at: read the passage against the new refusal of a method or reducer of another decision; no statement
-    in it differs
+  looked_at: 'The passage read against the branch: options.yaml, the acquisition command and the changed
+    functions it reaches.'
   editor: editor
   led_to: unchanged
 - passage:
@@ -4234,14 +4395,16 @@ confirmations:
     code:
       scripts/release.py: 898bc7a2d315c180
     uses:
+      hydro_fetch.acquisition.checked_store.CheckedStore: d3b5b610750f06c6
+      hydro_fetch.acquisition.command._Parser: 844c7ebca499f7e2
       hydro_fetch.equivalence.red_on_arrival.RunReport: b8d31e283ea27eb0
       hydro_fetch.equivalence.red_on_arrival.Table: 430f4f05f2ee0f5a
       hydro_fetch.equivalence.register.Row: 93815bb7c2d1b762
       hydro_fetch.query.command._Parser: 25df50d98470cc9b
   change_by: writer
   by: editor
-  looked_at: read the passage against the new refusal of a method or reducer of another decision; no statement
-    in it differs
+  looked_at: 'The passage read against the branch: options.yaml, the acquisition command and the changed
+    functions it reaches.'
   editor: editor
   led_to: unchanged
 - passage:
@@ -4299,21 +4462,55 @@ confirmations:
   editor: claude-sonnet-5-6 editor, 2026-12-31
   led_to: unchanged
 below:
+  hydro_fetch.acquisition.checked_store.CheckedStore: d3b5b610750f06c6
+  hydro_fetch.acquisition.checked_store.MissingPart: 28573e483784afbf
+  hydro_fetch.acquisition.checked_store.UnplannedPart: fc554e611af8014f
+  hydro_fetch.acquisition.checked_store._OTHER_FORMAT: ec90acfa49dbf4ef
+  hydro_fetch.acquisition.input.InputError: bf28e12c35c7972f
+  hydro_fetch.acquisition.input.OutsideGrid: ad7141055b3f94c8
   hydro_fetch.acquisition.input._Axis: 90aed79a01b5e61a
   hydro_fetch.acquisition.input._HALF: 6e01dd89f2ccb60d
+  hydro_fetch.acquisition.input._LIMIT: 11bd52495d59ea92
   hydro_fetch.acquisition.input._QUARTER: cbf8a903787acf86
+  hydro_fetch.acquisition.input._check_rectangle: b66323a6272c803b
   hydro_fetch.acquisition.input._first_true: f15908e7d0d94a91
   hydro_fetch.acquisition.input._last_true: b1b83706d67b4dd9
+  hydro_fetch.acquisition.input._registered_axis: 087f89637ce6487a
+  hydro_fetch.acquisition.input.cell_bounds: 882bdcf6290dcf32
+  hydro_fetch.acquisition.input.touched_cells: 46c71b98fcd7de82
+  hydro_fetch.acquisition.source.Adapter: 8f957d1bbdabd085
+  hydro_fetch.acquisition.source.Answer: fd2c0200e063ed39
+  hydro_fetch.acquisition.source.Asked: 36c4d39901ff2979
+  hydro_fetch.acquisition.source.Found: fd2a978eef747ea8
+  hydro_fetch.acquisition.source.FoundFile: 8de396450e2f8b68
+  hydro_fetch.acquisition.source.KeptReply: ad8c2f4c7f6024d7
+  hydro_fetch.acquisition.source._SCHEMA: b6310b2996f5c2a8
+  hydro_fetch.acquisition.sources.aorc.Aorc: dfeb76a49d1bbbad
+  hydro_fetch.acquisition.sources.aorc._BUCKET: b06d1afc6c73d0ec
+  hydro_fetch.acquisition.sources.aorc._COORDINATES: 37169e6628533e0c
+  hydro_fetch.acquisition.sources.aorc._DESCRIPTIONS: 58ce4a4ab5f1577c
+  hydro_fetch.acquisition.sources.aorc._PART: c920928eae0a0638
+  hydro_fetch.acquisition.sources.aorc._REGION: aade73f5d8fe5dab
+  hydro_fetch.acquisition.sources.aorc._VARIABLE: 1e6abee97b8197c6
+  hydro_fetch.acquisition.sources.aorc._days: a802e3b46967282b
+  hydro_fetch.acquisition.sources.aorc._divisions: 2c5e22159e3fe2cc
+  hydro_fetch.acquisition.sources.aorc._hours: 49d5b19a0a5c5eb1
+  hydro_fetch.acquisition.sources.aorc._year_facts: 1b9632e069a75ca4
+  hydro_fetch.acquisition.transfer.Fetched: ac284aca265b2ff6
+  hydro_fetch.acquisition.transfer.Lacking: 2642af96bda9e723
   hydro_fetch.acquisition.transfer.Listed: df95a2c738aa77d1
   hydro_fetch.acquisition.transfer.LocalSource: 9a9f1b645f38a736
   hydro_fetch.acquisition.transfer.MarkChanged: 9957ab49342208b7
   hydro_fetch.acquisition.transfer.Refused: d9f0ac9de66fff4a
   hydro_fetch.acquisition.transfer.Repetition: 5ec750328441d7c8
+  hydro_fetch.acquisition.transfer.Reply: e64b0806dba4c674
   hydro_fetch.acquisition.transfer.S3Source: c43a7282c60de598
   hydro_fetch.acquisition.transfer.T: 815c446c36ead823
   hydro_fetch.acquisition.transfer.TooLarge: 88e2b092943850df
   hydro_fetch.acquisition.transfer.TransferError: 1e8a16595a3f9ad8
+  hydro_fetch.acquisition.transfer.TransferFailed: a6cb1339a4efb74e
   hydro_fetch.acquisition.transfer.UnknownReply: 3011f7ad65aefb91
+  hydro_fetch.acquisition.transfer.WebSource: c9603220d8749443
   hydro_fetch.acquisition.transfer._Attempt: 8368aba64f485ed4
   hydro_fetch.acquisition.transfer._CHUNK: e8125091af3196f4
   hydro_fetch.acquisition.transfer._DEFAULT_REPETITION: 0657702b9a276e5a
@@ -4322,20 +4519,29 @@ below:
   hydro_fetch.acquisition.transfer._PartWriteError: c29265ed6813b801
   hydro_fetch.acquisition.transfer._PassingFault: 7953e7dfd672b582
   hydro_fetch.acquisition.transfer._PauseGate: 89036df34729d0d4
+  hydro_fetch.acquisition.transfer._REDIRECTS: 2ab5c8d401828bf8
   hydro_fetch.acquisition.transfer._Room: f1baf5eace1747d3
   hydro_fetch.acquisition.transfer._S3_TRANSPORT_ERRORS: baa686fbacd856bf
+  hydro_fetch.acquisition.transfer._SENSITIVE_HEADERS: e560fbde30b75756
   hydro_fetch.acquisition.transfer._certificate_failure: 40c327c58afbc99a
+  hydro_fetch.acquisition.transfer._check_status: d01c80219143d3ff
   hydro_fetch.acquisition.transfer._classify_client_error: c53fdf63eae9e653
   hydro_fetch.acquisition.transfer._connection_lost_in_handshake: eff162a61093af81
+  hydro_fetch.acquisition.transfer._fetch_one: b635916a87468fbf
+  hydro_fetch.acquisition.transfer._final_path: a7befd1476f2ad0b
   hydro_fetch.acquisition.transfer._header: 6ffadb2a19e3d111
+  hydro_fetch.acquisition.transfer._lacking_reason: 12a7fa8f5a983fc2
+  hydro_fetch.acquisition.transfer._origin: dc0d10c0e7d207ee
   hydro_fetch.acquisition.transfer._parse_retry_after: c3780a3c0d83d96f
   hydro_fetch.acquisition.transfer._plus: 6eacfbcdbd4f2499
+  hydro_fetch.acquisition.transfer._remove: 4942ea39df25c684
   hydro_fetch.acquisition.transfer._retry_wait: b07bfd24c4e1a068
   hydro_fetch.acquisition.transfer._run: 31361afc3a4e5f97
   hydro_fetch.acquisition.transfer._ssl_failure: a3e9aaa891d4b68a
   hydro_fetch.acquisition.transfer._stamp: 27b4a051aa3835db
   hydro_fetch.acquisition.transfer._utcnow: d5909edc24bfb122
   hydro_fetch.acquisition.transfer._write_part: 88522361d8e83bd4
+  hydro_fetch.acquisition.transfer.fetch_files: 4846dd4a1e2dd1dc
   hydro_fetch.delivery.changes.DeliveryError: ad1b1c4c5302ad91
   hydro_fetch.delivery.changes.FEATURE: d9e7bafa54ca1a23
   hydro_fetch.delivery.changes.TIME: c7610bcfffb7d301
@@ -4827,7 +5033,7 @@ below:
   hydro_fetch.product.relation._sidecar_is_result: 0521493972cc9428
   hydro_fetch.product.relation._window_dependence: 5bf8729744e715ec
   hydro_fetch.product.relation.declare_relation: 90bf78b337d8ffcc
-  hydro_fetch.product.relation.stored_files: 5aa0596ab5e02382
+  hydro_fetch.product.relation.stored_files: 50d6c3c8b42d1ae3
   hydro_fetch.product.result.FromProducts: a5faff52870ebb2e
   hydro_fetch.product.result.OPTIONAL_PHYSICAL: 3567258d81f62574
   hydro_fetch.product.result.ORIGIN_REQUIRED: a31edbcf378aa5a0
@@ -5092,10 +5298,11 @@ below:
   hydro_fetch.query.region.read_features: 85c0136beda5343d
   hydro_fetch.query.region.read_location: 25f8834f2d412959
   hydro_fetch.query.region.region_on: 02ef9437251920f9
-  hydro_fetch.query.request.Request: 1a8b670666467f7d
+  hydro_fetch.query.request.Reads: fcee30450bb9f73c
+  hydro_fetch.query.request.Request: db2803134db26f7b
   hydro_fetch.query.request._CALENDAR: bd0592d1011d2db8
   hydro_fetch.query.request._DAY: f4cdb397f266dfa6
-  hydro_fetch.query.request._Days: 29e184d02bbf72de
+  hydro_fetch.query.request._Days: 5bfe8fbd3822fb69
   hydro_fetch.query.request._FirstPart: 8af52006054ac7fb
   hydro_fetch.query.request._Listings: 6a66e233c2b1180f
   hydro_fetch.query.request._Lost: 5defef3ff932b7fa
@@ -5106,6 +5313,7 @@ below:
   hydro_fetch.query.request._choice: 7eb0807edaaccd10
   hydro_fetch.query.request._digest: b6b7cca7f01863cc
   hydro_fetch.query.request._duration: 5e9ac19080129d88
+  hydro_fetch.query.request._extended: 3a0fb86b15b06c08
   hydro_fetch.query.request._grid_record: d649f8f516369ec0
   hydro_fetch.query.request._left_out: b589e22fb3c2d4aa
   hydro_fetch.query.request._listings_for: 7db44abeb4aa8fb9
@@ -5114,11 +5322,13 @@ below:
   hydro_fetch.query.request._one_grid: 46141a3a900f4ee3
   hydro_fetch.query.request._periods: 6bdb79de915758ee
   hydro_fetch.query.request._plain: cdbe687bb8f989fc
+  hydro_fetch.query.request._read_area: b1d12a0db6393d06
   hydro_fetch.query.request._read_table: 3cba3e93d7208cdf
   hydro_fetch.query.request._run: 3feab6b232d4bdbb
   hydro_fetch.query.request._sets: 6dd154516fd5f00c
   hydro_fetch.query.request._table_periods: 21b4eadf8d24662f
   hydro_fetch.query.request._texts: d6973900cdb95d9c
+  hydro_fetch.query.request._union: e8ed892c940d757d
   hydro_fetch.query.request._wanted_results: 68451c97ccf5506e
   hydro_fetch.query.request._whole: 57ff31d145248d9f
   hydro_fetch.query.request._widened: 3012e73d0229d8a0
@@ -5180,6 +5390,7 @@ below:
   hydro_fetch.query.rules._names: 600cd4632c2a667e
   hydro_fetch.query.rules._order_problem: 2677ec4ee52c4952
   hydro_fetch.query.rules._raw_edges: 3d1254fa46dcc86e
+  hydro_fetch.query.rules._reached: 7e3a5b08f0513ff4
   hydro_fetch.query.rules._replaced_step: 84c886ce29574297
   hydro_fetch.query.rules._try_date: 6b87a9c8786a5f36
   hydro_fetch.query.rules._walk: 2a752ea610503381
@@ -5206,6 +5417,7 @@ below:
   hydro_fetch.query.rules.limit_has_a_bound: b603c0d6264748b5
   hydro_fetch.query.rules.listed_store_has_a_root: d815bbd943cd9cd0
   hydro_fetch.query.rules.machine_names_a_mode: 956c618bd686704a
+  hydro_fetch.query.rules.one_datum_for_a_station: e49aa38bb832ad0d
   hydro_fetch.query.rules.one_source_for_an_entry: a8cc2b2b9add0d41
   hydro_fetch.query.rules.period_ends_after_it_starts: a1ecf397b3e99e9d
   hydro_fetch.query.rules.period_names_differ: 30cfe986060d813d
@@ -5484,6 +5696,173 @@ decisions:
   by: editor
   editor: editor
   date: '2027-01-01'
+- functions:
+  - function: hydro_fetch.acquisition.checked_store.CheckedStore
+    before: null
+    after: d3b5b610750f06c6
+  - function: hydro_fetch.acquisition.checked_store.MissingPart
+    before: null
+    after: 28573e483784afbf
+  - function: hydro_fetch.acquisition.checked_store.UnplannedPart
+    before: null
+    after: fc554e611af8014f
+  - function: hydro_fetch.acquisition.checked_store._OTHER_FORMAT
+    before: null
+    after: ec90acfa49dbf4ef
+  - function: hydro_fetch.acquisition.input.InputError
+    before: null
+    after: bf28e12c35c7972f
+  - function: hydro_fetch.acquisition.input.OutsideGrid
+    before: null
+    after: ad7141055b3f94c8
+  - function: hydro_fetch.acquisition.input._LIMIT
+    before: null
+    after: 11bd52495d59ea92
+  - function: hydro_fetch.acquisition.input._check_rectangle
+    before: null
+    after: b66323a6272c803b
+  - function: hydro_fetch.acquisition.input._registered_axis
+    before: null
+    after: 087f89637ce6487a
+  - function: hydro_fetch.acquisition.input.cell_bounds
+    before: null
+    after: 882bdcf6290dcf32
+  - function: hydro_fetch.acquisition.input.touched_cells
+    before: null
+    after: 46c71b98fcd7de82
+  - function: hydro_fetch.acquisition.source.Adapter
+    before: null
+    after: 8f957d1bbdabd085
+  - function: hydro_fetch.acquisition.source.Answer
+    before: null
+    after: fd2c0200e063ed39
+  - function: hydro_fetch.acquisition.source.Asked
+    before: null
+    after: 36c4d39901ff2979
+  - function: hydro_fetch.acquisition.source.Found
+    before: null
+    after: fd2a978eef747ea8
+  - function: hydro_fetch.acquisition.source.FoundFile
+    before: null
+    after: 8de396450e2f8b68
+  - function: hydro_fetch.acquisition.source.KeptReply
+    before: null
+    after: ad8c2f4c7f6024d7
+  - function: hydro_fetch.acquisition.source._SCHEMA
+    before: null
+    after: b6310b2996f5c2a8
+  - function: hydro_fetch.acquisition.sources.aorc.Aorc
+    before: null
+    after: dfeb76a49d1bbbad
+  - function: hydro_fetch.acquisition.sources.aorc._BUCKET
+    before: null
+    after: b06d1afc6c73d0ec
+  - function: hydro_fetch.acquisition.sources.aorc._COORDINATES
+    before: null
+    after: 37169e6628533e0c
+  - function: hydro_fetch.acquisition.sources.aorc._DESCRIPTIONS
+    before: null
+    after: 58ce4a4ab5f1577c
+  - function: hydro_fetch.acquisition.sources.aorc._PART
+    before: null
+    after: c920928eae0a0638
+  - function: hydro_fetch.acquisition.sources.aorc._REGION
+    before: null
+    after: aade73f5d8fe5dab
+  - function: hydro_fetch.acquisition.sources.aorc._VARIABLE
+    before: null
+    after: 1e6abee97b8197c6
+  - function: hydro_fetch.acquisition.sources.aorc._days
+    before: null
+    after: a802e3b46967282b
+  - function: hydro_fetch.acquisition.sources.aorc._divisions
+    before: null
+    after: 2c5e22159e3fe2cc
+  - function: hydro_fetch.acquisition.sources.aorc._hours
+    before: null
+    after: 49d5b19a0a5c5eb1
+  - function: hydro_fetch.acquisition.sources.aorc._year_facts
+    before: null
+    after: 1b9632e069a75ca4
+  - function: hydro_fetch.acquisition.transfer.Fetched
+    before: null
+    after: ac284aca265b2ff6
+  - function: hydro_fetch.acquisition.transfer.Lacking
+    before: null
+    after: 2642af96bda9e723
+  - function: hydro_fetch.acquisition.transfer.Reply
+    before: null
+    after: e64b0806dba4c674
+  - function: hydro_fetch.acquisition.transfer.TransferFailed
+    before: null
+    after: a6cb1339a4efb74e
+  - function: hydro_fetch.acquisition.transfer.WebSource
+    before: null
+    after: c9603220d8749443
+  - function: hydro_fetch.acquisition.transfer._REDIRECTS
+    before: null
+    after: 2ab5c8d401828bf8
+  - function: hydro_fetch.acquisition.transfer._SENSITIVE_HEADERS
+    before: null
+    after: e560fbde30b75756
+  - function: hydro_fetch.acquisition.transfer._check_status
+    before: null
+    after: d01c80219143d3ff
+  - function: hydro_fetch.acquisition.transfer._fetch_one
+    before: null
+    after: b635916a87468fbf
+  - function: hydro_fetch.acquisition.transfer._final_path
+    before: null
+    after: a7befd1476f2ad0b
+  - function: hydro_fetch.acquisition.transfer._lacking_reason
+    before: null
+    after: 12a7fa8f5a983fc2
+  - function: hydro_fetch.acquisition.transfer._origin
+    before: null
+    after: dc0d10c0e7d207ee
+  - function: hydro_fetch.acquisition.transfer._remove
+    before: null
+    after: 4942ea39df25c684
+  - function: hydro_fetch.acquisition.transfer.fetch_files
+    before: null
+    after: 4846dd4a1e2dd1dc
+  - function: hydro_fetch.product.relation.stored_files
+    before: 5aa0596ab5e02382
+    after: 50d6c3c8b42d1ae3
+  - function: hydro_fetch.query.request.Reads
+    before: null
+    after: fcee30450bb9f73c
+  - function: hydro_fetch.query.request.Request
+    before: 1a8b670666467f7d
+    after: db2803134db26f7b
+  - function: hydro_fetch.query.request._Days
+    before: 29e184d02bbf72de
+    after: 5bfe8fbd3822fb69
+  - function: hydro_fetch.query.request._extended
+    before: null
+    after: 3a0fb86b15b06c08
+  - function: hydro_fetch.query.request._read_area
+    before: null
+    after: b1d12a0db6393d06
+  - function: hydro_fetch.query.request._union
+    before: null
+    after: e8ed892c940d757d
+  - function: hydro_fetch.query.rules._reached
+    before: null
+    after: 7e3a5b08f0513ff4
+  - function: hydro_fetch.query.rules.one_datum_for_a_station
+    before: null
+    after: e49aa38bb832ad0d
+  behaviour: same
+  evidence: The functions serve downloads, reading derived stores and one new request rule, which no page
+    describes; the documentation tests, with the worked example output, pass.
+  passages_above: 38
+  open: []
+  became_wrong: 0
+  change_by: writer
+  by: writer
+  editor: editor
+  date: '2027-01-01'
 agreements:
 - page: CONTRIBUTING.md
   page_is: 365334c2afd13cf4
@@ -5491,10 +5870,10 @@ agreements:
   editor: 2026-12-31_1948_hydro-fetch-specialist_build-reviewer_1b0c25
   date: '2026-12-31'
 - page: README.md
-  page_is: c1c1bf710d89ee10
-  change_by: claude-sonnet-5-6 page repair
-  editor: claude-sonnet-5-6 editor, 2026-12-31
-  date: '2026-12-31'
+  page_is: 3dfa9f39e994fd48
+  change_by: writer
+  editor: editor
+  date: '2027-01-01'
 - page: docs/cluster-image.md
   page_is: b9e8046c85a79856
   change_by: claude-sonnet-5-6 page repair
@@ -5511,14 +5890,14 @@ agreements:
   editor: claude-sonnet-5-6 editor, 2026-12-31
   date: '2026-12-31'
 - page: docs/extending.md
-  page_is: db4e8fb5f00f8a76
-  change_by: claude-sonnet-5-6 page repair
-  editor: claude-sonnet-5-6 editor, 2026-12-31
-  date: '2026-12-31'
+  page_is: 098d653baf875f19
+  change_by: writer
+  editor: editor
+  date: '2027-01-01'
 - page: docs/index.md
-  page_is: 0ec28085aa2023b7
-  change_by: hydro-fetch-builder-sonnet-5-6-bg
-  editor: 2027-01-01_0124_hydro-fetch-specialist_build-reviewer_c46427
+  page_is: ea6286f42753ca13
+  change_by: writer
+  editor: editor
   date: '2027-01-01'
 - page: docs/installation.md
   page_is: e49ea01abdafbf96
@@ -5526,14 +5905,14 @@ agreements:
   editor: claude-sonnet-5-6 editor, 2026-12-31
   date: '2026-12-31'
 - page: docs/limits.md
-  page_is: 5b8df97446ddd975
-  change_by: claude-sonnet-5-6 page repair
-  editor: claude-sonnet-5-6 editor, 2026-12-31
-  date: '2026-12-31'
+  page_is: 96621c9e66f2651f
+  change_by: writer
+  editor: editor
+  date: '2027-01-01'
 - page: docs/projects.md
-  page_is: ed49e3edc788725d
-  change_by: hydro-fetch-builder-sonnet-5-6-bg
-  editor: 2027-01-01_0124_hydro-fetch-specialist_build-reviewer_c46427
+  page_is: 700db8f9477413cd
+  change_by: writer
+  editor: editor
   date: '2027-01-01'
 - page: docs/python/change-time-step.md
   page_is: 80259f837bd97d75

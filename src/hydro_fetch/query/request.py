@@ -21,12 +21,13 @@ from collections.abc import Iterable, Iterator, Mapping, Sequence
 from dataclasses import dataclass, replace
 from datetime import UTC, date, datetime, time, timedelta
 from pathlib import Path
-from typing import Any
+from typing import Any, NamedTuple
 
 import pandas
 import shapely
 import yaml
 from pydantic import ValidationError
+from pyproj import CRS
 from shapely.geometry import mapping, shape
 
 from hydro_fetch.failures import ConfigurationError, Problem, ProcessingError
@@ -66,7 +67,15 @@ from hydro_fetch.query.region import Location, carry, read_features, read_locati
 from hydro_fetch.query.results import check_choices, check_pair, check_wanted, facts_of_request
 from hydro_fetch.query.span import CoverageListing, DayState, InputDays, NeedState, input_days, product_day_state
 
-__all__ = ["Request", "first_part", "read_request", "resolve_project", "resolve_request"]
+__all__ = [
+    "Reads",
+    "Request",
+    "first_part",
+    "lookup_areas",
+    "read_request",
+    "resolve_project",
+    "resolve_request",
+]
 
 _BLOCKS = ("contents", "handling", "products", "results")
 _CALENDAR = ("P1M", "P1Y")
@@ -154,12 +163,38 @@ class _Days:
         self, label: str, top: str, first: date, last: date
     ) -> Iterator[tuple[str, str | None, date, InputDays]]:
         """Yield what each dataset and station behind `label` needs, when `top` asks for first to last."""
+        for _, dataset, station, record, need, _ in self.walk(label, top, first, last):
+            yield dataset, station, date.fromisoformat(record["first_day"]), self._needs(dataset, station, record, need)
+
+    def walk(
+        self,
+        label: str,
+        top: str,
+        first: date,
+        last: date,
+        path: tuple[tuple[str, Mapping[str, Any]], ...] = (),
+    ) -> Iterator[
+        tuple[str, str, str | None, Mapping[str, Any], list[date], tuple[tuple[str, Mapping[str, Any]], ...]]
+    ]:
+        """Yield each entry, dataset and station behind `label` with its record and its needed days.
+
+        The last item is the way from `top` to that entry: each reading entry with its record of the
+        entry it reads.
+        """
         for record in self.entries[label]["inputs"]:
             if "label" in record:
-                yield from self.leaves(record["label"], top, *_widened(record["margins"], first, last))
-        yield from self._own(label, top, first, last)
+                yield from self.walk(
+                    record["label"],
+                    top,
+                    *_widened(record["margins"], first, last),
+                    (*path, (label, record)),
+                )
+        for found in self._own(label, top, first, last):
+            yield label, *found, path
 
-    def _own(self, label: str, top: str, first: date, last: date) -> Iterator[tuple[str, str | None, date, InputDays]]:
+    def _own(
+        self, label: str, top: str, first: date, last: date
+    ) -> Iterator[tuple[str, str | None, Mapping[str, Any], list[date]]]:
         """Yield what the datasets `label` names itself need."""
         outer = self.entries[top]["stations"]
         datasets: dict[str, list[Mapping[str, Any]]] = {}
@@ -169,18 +204,20 @@ class _Days:
         for dataset, records in datasets.items():
             record = records[0]
             need = _run(*_widened(record["margins"], first, last))
-            first_day = date.fromisoformat(record["first_day"])
             own = [item["station"] for item in records if item["station"] is not None]
             stations: list[str | None] = list(dict.fromkeys([*own, *(item["id"] for item in outer)])) or [None]
             for station in stations:
-                needs = input_days(
-                    self.listings[dataset, station],
-                    need,
-                    self.lost.get(dataset, set()),
-                    record["closing_file"],
-                    first_day,
-                )
-                yield dataset, station, first_day, needs
+                yield dataset, station, record, need
+
+    def _needs(self, dataset: str, station: str | None, record: Mapping[str, Any], need: list[date]) -> InputDays:
+        """Say which files of one dataset and station are waited for and read for the needed days."""
+        return input_days(
+            self.listings[dataset, station],
+            need,
+            self.lost.get(dataset, set()),
+            record["closing_file"],
+            date.fromisoformat(record["first_day"]),
+        )
 
     def _state(
         self, label: str, period: tuple[date, date]
@@ -274,7 +311,7 @@ class _Days:
     def inputs(self, label: str) -> list[dict[str, Any]]:
         """Return the inputs of one entry with the days they are read over."""
         first, last = (date.fromisoformat(text) for text in self.entries[label]["days"]["covered"])
-        found = {(d, s): needs for d, s, _, needs in self._own(label, label, first, last)}
+        found = {(d, s): self._needs(d, s, r, need) for d, s, r, need in self._own(label, label, first, last)}
         records = []
         for record in self.entries[label]["inputs"]:
             record = {**record, "days": _texts(_widened(record["margins"], first, last))}
@@ -327,6 +364,13 @@ def _name(dataset: str, station: str | None) -> str:
 def _nothing(where: str, first: date | None, last: date | None) -> Problem:
     stated = f"{first.isoformat() if first else 'open'} to {last.isoformat() if last else 'open'}"
     return Problem(where, "no day of the span can be made", stated)
+
+
+class Reads(NamedTuple):
+    """The days whose files of one dataset and station are read, and the region on the grid of the dataset."""
+
+    days: tuple[date, ...]
+    region: Mapping[str, Any]
 
 
 # ---------------------------------------------------------------- the choices and regions of the entries
@@ -1114,6 +1158,43 @@ class Request:
         entries = {label: dict(entry) for label, entry in products["entries"].items()}
         return _Days(entries, listings, lost)
 
+    def reads(self, label: str, days: Iterable[date]) -> dict[tuple[str, str | None], Reads]:
+        """Return what is read of each dataset and station behind `label` to make `days` of it.
+
+        A day stands for the whole product period that holds it. The days read include margins and
+        closing days and leave out the files of days accepted as lost. The region also holds what the
+        entries from `label` to the dataset read of each other beyond their own regions.
+        """
+        entry = self._entry(label)
+        days = sorted(set(days))
+        low, high = (date.fromisoformat(text) for text in entry["days"]["covered"])
+        if days and (days[0] < low or days[-1] > high):
+            raise ConfigurationError(
+                [Problem(f"products.{label}.time", f"days outside the saved span {low} to {high}", days)]
+            )
+        work = self._days()
+        read: dict[tuple[str, str | None], set[date]] = {}
+        areas: dict[tuple[str, str | None], list[Mapping[str, Any]]] = {}
+        for first, last in sorted({period for day in days for period in _periods(day, day, entry["timestep"])}):
+            for owner, dataset, station, record, need, path in work.walk(label, label, first, last):
+                # Nothing is lost to `input_days` here: a lost day has no file of its own to read, but
+                # its file is still read when it closes a needed day.
+                lost = work.lost.get(dataset, set())
+                listing = work.listings[dataset, station]
+                found = input_days(
+                    listing, set(need) - lost, (), record["closing_file"], date.fromisoformat(record["first_day"])
+                )
+                # A lost closing day that is not published has no file to read unless the listing holds
+                # one, which `judge_raw` counts.
+                absent = {day for day in lost if listing.days.get(day) is not DayState.published}
+                absent.difference_update(*(file.days for file in listing.files))
+                read.setdefault((dataset, station), set()).update(set(found.read) - absent)
+                known = areas.setdefault((dataset, station), [])
+                area = _read_area(work.entries, owner, record, path)
+                if area not in known:
+                    known.append(area)
+        return {key: Reads(tuple(sorted(found)), _union(areas[key])) for key, found in read.items() if found}
+
     def for_days(self, first: date, last: date) -> Request:
         """Return the same request for some of its days, without a new look-up."""
         if last < first:
@@ -1132,6 +1213,98 @@ class Request:
         products = {key: value for key, value in self.document["products"].items() if key != "digest"}
         products = _plain({**products, "entries": work.entries, **listed})
         return Request({**self.document, "products": {**products, "digest": _digest(products)}})
+
+
+def _read_area(
+    entries: Mapping[str, Any],
+    owner: str,
+    record: Mapping[str, Any],
+    path: Sequence[tuple[str, Mapping[str, Any]]],
+) -> Mapping[str, Any]:
+    """Return the area a dataset record of `owner` is read over when the entries of `path` lead to it.
+
+    An entry asked for more than its own region reads its inputs over that much more.
+    """
+    asked: Mapping[str, Any] | None = None
+    for reader, step in path:
+        own = entries[reader]
+        asked = _extended(step.get("region", own["region"]), asked, own)
+    own = entries[owner]
+    return _extended(record.get("region", own["region"]), asked, own)
+
+
+def _extended(area: Mapping[str, Any], asked: Mapping[str, Any] | None, entry: Mapping[str, Any]) -> Mapping[str, Any]:
+    """Return `area`, which `entry` reads for its own region, grown by how far `asked` of the entry lies beyond it.
+
+    The distance is measured in the coordinates of `area`, so it does not depend on the cells of any grid.
+    """
+    if asked is None or entry["extent"] == Extent.full_domain:
+        return area
+    # A grid around the area, which tells `carry` the longitudes in use.
+    west, south, east, north = shape(area["geometry"]).bounds
+    around = Grid(area["crs"], (west - 10, east + 10), (south - 10, north + 10), 1, 1)
+
+    def bounds(other: Mapping[str, Any]) -> tuple[float, ...]:
+        geometry = shape(other["geometry"])
+        if other["crs"] != around.crs:
+            geometry = carry(geometry, other["crs"], around)
+        return geometry.bounds
+
+    inner, outer = bounds(entry["region"]), bounds(asked)
+    beyond = max(0.0, inner[0] - outer[0], inner[1] - outer[1], outer[2] - inner[2], outer[3] - inner[3])
+    if not beyond:
+        return area
+    return _area(shape(area["geometry"]).buffer(beyond, join_style="mitre"), area["crs"])
+
+
+def _union(areas: Sequence[Mapping[str, Any]]) -> Mapping[str, Any]:
+    """Return the one area, or the union of several areas of one coordinate system."""
+    if len(areas) == 1:
+        return areas[0]
+    return _area(shapely.union_all([shape(area["geometry"]) for area in areas]), areas[0]["crs"])
+
+
+def lookup_areas(
+    project: Project, *, registry: Registry | None = None
+) -> dict[str, tuple[float, float, float, float] | None]:
+    """Return for each dataset a rectangle that holds all the project can read of it, before any look-up.
+
+    It is the bounds of the regions of all entries, widened by the sum of all margins in cells of the
+    dataset. None means the whole domain: a full-domain project, a dataset without a grid, or any
+    region that is not in degrees.
+    """
+    registry = registry or load_registry()
+    builder = _FirstPart(project, registry)
+    for label in project.config.products:
+        builder.build(label)
+    if builder.problems:
+        raise ConfigurationError(builder.problems)
+    if builder.outside is not None:
+        raise builder.outside
+    entries = builder.entries
+    work = _Days(entries, {}, {})
+    probe = date(2001, 1, 1)
+    areas: dict[str, list[Mapping[str, Any]]] = {}
+    for label, entry in entries.items():
+        through = [record["region"] for record in entry["inputs"] if "label" in record and "region" in record]
+        for owner, dataset, _, record, _, path in work.walk(label, label, probe, probe):
+            found = areas.setdefault(dataset, [])
+            found += [_read_area(entries, owner, record, path), entry["region"], *through]
+    cells = sum(max((record["cells"] for record in entry["inputs"]), default=0) for entry in entries.values())
+    degrees = all(CRS.from_user_input(entry["region"]["crs"]).is_geographic for entry in entries.values())
+
+    rectangles: dict[str, tuple[float, float, float, float] | None] = {}
+    for dataset, found in sorted(areas.items()):
+        grid = registry.datasets[dataset].grid
+        if builder.full or not degrees or grid is None or not CRS.from_user_input(grid.crs).is_geographic:
+            rectangles[dataset] = None
+            continue
+        west, south, east, north = shapely.total_bounds(
+            [carry(shape(area["geometry"]), area["crs"], grid) for area in found]
+        ).tolist()
+        across, up = cells * (grid.x[1] - grid.x[0]) / grid.nx, cells * (grid.y[1] - grid.y[0]) / grid.ny
+        rectangles[dataset] = (west - across, south - up, east + across, north + up)
+    return rectangles
 
 
 def read_request(path: str | Path) -> Request:

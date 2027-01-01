@@ -44,3 +44,28 @@ reason = "the duplicate-coordinate check catches a read error; every case builds
 path = "_old_code_to_refactor/hpc/_i_extract_mrms_at_gages.py"
 line = 67
 reason = "the duplicate-coordinate check catches a read error; every case builds a readable Zarr store, so no read raises"
+
+[[line]]
+path = "_old_code_to_refactor/hpc/_da_cmbn_to_dly_ncs_frmtd_for_RainyDay.py"
+line = 280
+reason = "the branch for a second download that is not a gz file; the damaged-file case serves a valid file, and the new code finds damage by digest"
+
+[[line]]
+path = "_old_code_to_refactor/hpc/_da_cmbn_to_dly_ncs_frmtd_for_RainyDay.py"
+line = 281
+reason = "the branch for a second download that is not a gz file; the damaged-file case serves a valid file, and the new code finds damage by digest"
+
+[[line]]
+path = "_old_code_to_refactor/hpc/_da_cmbn_to_dly_ncs_frmtd_for_RainyDay.py"
+line = 282
+reason = "the branch for a second download that is not a gz file; the damaged-file case serves a valid file, and the new code finds damage by digest"
+
+[[line]]
+path = "_old_code_to_refactor/hpc/_da_cmbn_to_dly_ncs_frmtd_for_RainyDay.py"
+line = 283
+reason = "the branch for a second download that is not a gz file; the damaged-file case serves a valid file, and the new code finds damage by digest"
+
+[[line]]
+path = "_old_code_to_refactor/hpc/_da_cmbn_to_dly_ncs_frmtd_for_RainyDay.py"
+line = 284
+reason = "the branch for a second download that is not a gz file; the damaged-file case serves a valid file, and the new code finds damage by digest"

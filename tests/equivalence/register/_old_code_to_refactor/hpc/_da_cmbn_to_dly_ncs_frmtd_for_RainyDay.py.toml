@@ -48,6 +48,7 @@ verdict = "scope-in"
 reason = "Keep GRIB combining, grid snapping, corrupt-file re-download (acquisition), metadata; quantized branch is dead."
 system = "normalization"
 obvious = "Keep GRIB combining, grid snapping, corrupt-file re-download (acquisition), metadata; quantized branch is dead."
+parts = [{lines = [257, 284], system = "acquisition", holds = "a damaged file is fetched again"}]
 commented = [{lines = [199, 199], treatment = "dropped"}, {lines = [203, 210], treatment = "dropped"}, {lines = [212, 212], treatment = "dropped"}, {lines = [227, 227], treatment = "dropped"}, {lines = [229, 229], treatment = "dropped"}, {lines = [232, 232], treatment = "dropped"}, {lines = [236, 236], treatment = "dropped"}, {lines = [242, 242], treatment = "dropped"}, {lines = [308, 308], treatment = "dropped"}, {lines = [313, 313], treatment = "dropped"}, {lines = [321, 321], treatment = "dropped"}, {lines = [323, 324], treatment = "dropped"}, {lines = [326, 326], treatment = "dropped"}, {lines = [375, 375], treatment = "dropped"}, {lines = [377, 377], treatment = "dropped"}, {lines = [379, 384], treatment = "dropped"}, {lines = [389, 394], treatment = "dropped"}, {lines = [396, 396], treatment = "dropped"}, {lines = [398, 399], treatment = "dropped"}, {lines = [402, 410], treatment = "dropped"}]
 
 [[item]]

@@ -38,6 +38,20 @@ computes_no_value:
   reason: runs the store claim test; it computes no stored value
 - path: src/hydro_fetch/acquisition/records.py
   reason: writes and reads retrieval records; it computes no stored value
+- path: src/hydro_fetch/acquisition/checked_store.py
+  reason: hands the bytes of source files to zarr unchanged; it computes no stored value
+- path: src/hydro_fetch/acquisition/source.py
+  reason: finds the adapters and holds what they found; it computes no stored value
+- path: src/hydro_fetch/acquisition/sources
+  reason: adapters say which source files there are and which are needed; they compute no stored value
+- path: src/hydro_fetch/acquisition/look_up.py
+  reason: states which days a source has published; it computes no stored value
+- path: src/hydro_fetch/acquisition/plan.py
+  reason: groups source files into units of transfer; it computes no stored value
+- path: src/hydro_fetch/acquisition/retrieve.py
+  reason: retrieves and deletes units of source files without changing their values
+- path: src/hydro_fetch/acquisition/command.py
+  reason: runs the commands of the acquisition; it computes no stored value
 - path: src/hydro_fetch/acquisition/transfer.py
   reason: transfers source files without changing their values
 - path: src/hydro_fetch/product/name_check.py
@@ -202,6 +216,76 @@ shared:
   change: same
   reason: rasterio joins the numerical libraries and the rule of two time axes becomes a function; computed
     values are unchanged
+- digest: 23f0c67dc809ddd75f2b7ba3fc84a3f66b383e94063f9477b4756df191e4ccc9
+  label: '1'
+  change: same
+  reason: the registry lists the two MRMS version 12 datasets of the Amazon bucket; computed values are
+    unchanged
+- digest: de01bec83822c2a727fc55b985fc008b030ae90f672296d27365ec32c48a37e9
+  label: '1'
+  change: same
+  reason: 'merge of develop: the MRMS version 12 datasets and the resampling additions are listed together;
+    computed values are unchanged'
+- digest: c112850b6636a928363781fb83f14193ee244631339242c73a2f123a0b3b7ed0
+  label: '1'
+  change: same
+  reason: reads derived stores by verdict; computed values are unchanged
+- digest: 7357c92e78ad1c8dcadaa48071f1c62c8cac1dc05f16f6182cd2ccaa21cb3e88
+  label: '1'
+  change: same
+  reason: merge of the run branch into the store-read change; computed values are unchanged
+- digest: 170cecca6180063ef206d6549e5f7c7a11c3e58f667c86d7d9723f1c4aae6bcc
+  label: '1'
+  change: same
+  reason: registers the three tide gage datasets and the high and low waters; no computed value changes
+- digest: 73e1dd8e3ebc72762bc38488c2d78fe7472a5108393c50a81a3dd6f9c2cb8b0e
+  label: '1'
+  change: same
+  reason: merge of the run branch into the tide gage change; computed values are unchanged
+- digest: 5edd1e3ca2eeb61695d830732e7d746d4115d420ff1979c66121be5f487fa39e
+  label: '1'
+  change: same
+  reason: the aorc dataset and inputs of several records; computed values are unchanged
+- digest: bcf471ed81f3a34bcc7760acfd679126bbcc137ad150d6e9e711efd7c3241378
+  label: '1'
+  change: same
+  reason: the edges of a block of cells of a registered grid; computed values are unchanged
+- digest: 1d493aeff1eeb0aad36c658545a875cf6061082b1914a1f859c486323a0b34ef
+  label: '1'
+  change: same
+  reason: merge of the run branch into the AORC change; computed values are unchanged
+- digest: 1d493aeff1eeb0aad36c658545a875cf6061082b1914a1f859c486323a0b34ef
+  label: '1'
+  change: same
+  reason: the checked store takes the byte range read only where zarr's Store has it, so it loads on zarr
+    3.1; computed values are unchanged
+- digest: 8b5806313fb3a7c13e16ee952df77d745a076b6d067a408f21395851b2c99911
+  label: '1'
+  change: same
+  reason: merge of the run branch into the AORC change after the tide gage datasets; computed values are
+    unchanged
+- digest: 765fd29da0f8454bc2f6be46e06f1d8b3db5606de4019cadf461f798f1a92db8
+  label: '1'
+  change: same
+  reason: the registry lists the two older MRMS datasets as enabled_future; computed values are unchanged
+- digest: 975f84374f8dfd193c92391808afd5aa4c22ddb6f900f693baf34ed443e3d3bf
+  label: '1'
+  change: same
+  reason: the older MRMS entries state their classes, axes and how the data arose; computed values are
+    unchanged
+- digest: 5e314ea33fb5cedddedbc1a2770ce12a6dbec5ef14ad1ddc857091013b36cabb
+  label: '1'
+  change: same
+  reason: merge of the run branch into the older MRMS change; computed values are unchanged
+- digest: 1f21b4a45df9ac2cbdf71487ed4bed2182305e1415c2419aa5e9a8958f8eb104
+  label: '1'
+  change: same
+  reason: merge of the run branch into the older MRMS change after AORC; computed values are unchanged
+- digest: b50c9653c315fc264e0dcce447790d69d8bcd74bded171ed7d33b5a1be4c89c4
+  label: '1'
+  change: same
+  reason: the cut, the adapters and the listing name the legacy lines they replace; computed values are
+    unchanged
 options:
   delivery_clock.zone:
   - digest: f97f34807f393e26b946900193ead95a8d7ebe2ee7d7ff2d45be545f13d5c43b
@@ -345,6 +429,20 @@ options:
     label: '1'
     change: same
     reason: formatting and a docstring; values are unchanged
+  - digest: 882a329676dc79fe9c57e3295ee63ad053a7c8a9489ac1b0c213fae0662e97ef
+    label: '1'
+    change: same
+    reason: Only the default ledger_version moved, to the ledger that joins the rows of both merged sides;
+      ledger_version is not compared and no stored value changes.
+  - digest: 34554140008139aaca697dfaec9f0c6c983252f7e1ef4a4530cf41a7b0ba9f7b
+    label: '1'
+    change: same
+    reason: the divergence ledger gained the rows of the older MRMS comparisons; computed values are unchanged
+  - digest: 76736993c65e04f28040acba1ee900bdbf959f093f506313a1fa502c38b10eb8
+    label: '1'
+    change: same
+    reason: only the ledger version moved, to the ledger that joins the rows of both merged sides; no
+      value changes
   instant_rate_period.fill_forward:
   - digest: 6020d1961d47b7012286a03eaeaa094bc88a6f44004f59ac6cf54402390c31de
     label: '1'
@@ -366,6 +464,20 @@ options:
     label: '1'
     change: same
     reason: formatting and a docstring; values are unchanged
+  - digest: 9b782be1aa745fc5691adac7c688c08ef875bad07071eea27e8644e9af12fece
+    label: '1'
+    change: same
+    reason: Only the default ledger_version moved, to the ledger that joins the rows of both merged sides;
+      ledger_version is not compared and no stored value changes.
+  - digest: 8d1f4a6da0b3cbc4cfe4e93f8aa420194162e30a6d253c292a61c8130c271214
+    label: '1'
+    change: same
+    reason: the divergence ledger gained the rows of the older MRMS comparisons; computed values are unchanged
+  - digest: b5c8f1b2f0754cc6ed18a358f52ed3376b6f6544ddd40da94bca721fed66003a
+    label: '1'
+    change: same
+    reason: only the ledger version moved, to the ledger that joins the rows of both merged sides; no
+      value changes
   instant_rate_period.from_stamp:
   - digest: df5b19c0306a0d3f9ba52a12d37156e8c663ecb9629e8d40b5e249f2faecc1d6
     label: '1'
@@ -440,6 +552,20 @@ options:
     label: '1'
     change: same
     reason: formatting and a docstring; values are unchanged
+  - digest: 62ff88a4fefbcf0d937a9c78c0a8805c900acfbc839b142b8d8116c5a969cf95
+    label: '1'
+    change: same
+    reason: Only the default ledger_version moved, to the ledger that joins the rows of both merged sides;
+      ledger_version is not compared and no stored value changes.
+  - digest: c5d09fa0fe1251e04f18c664f74dddbf4dfe799a26fcf9ce458b3f4a52e2045d
+    label: '1'
+    change: same
+    reason: the divergence ledger gained the rows of the older MRMS comparisons; computed values are unchanged
+  - digest: c09f7e8d0cda25b894feb1055b9e1c1f79f264d04d1ce250e9d1ca14d0f52cba
+    label: '1'
+    change: same
+    reason: only the ledger version moved, to the ledger that joins the rows of both merged sides; no
+      value changes
   spatial_method.bilinear:
   - digest: c940c3070624a4331854b8c90cf61d444fdfa4664f932996593a90fc86b97821
     label: '1'
@@ -636,6 +762,20 @@ options:
     label: '1'
     change: same
     reason: formatting and a docstring; values are unchanged
+  - digest: 305fee93c3d39b8b76e18896cf8b63f0be905a1a95d2c55bbfc38d60f65e7b73
+    label: '1'
+    change: same
+    reason: Only the default ledger_version moved, to the ledger that joins the rows of both merged sides;
+      ledger_version is not compared and no stored value changes.
+  - digest: 19c3045c7125f8a424fdc552ddd0e284265f1c1ac312646498f01ce81fc2297a
+    label: '1'
+    change: same
+    reason: the divergence ledger gained the rows of the older MRMS comparisons; computed values are unchanged
+  - digest: 7f8226b779a58145a77687dad449fc6f0790c6c5b6dc32d57619ff361497ce7f
+    label: '1'
+    change: same
+    reason: only the ledger version moved, to the ledger that joins the rows of both merged sides; no
+      value changes
   time_axis.within_period:
   - digest: f5601dda49126e01bea3c1e7e444895a5495aeb10f4b0acf578594d6760d27a4
     label: '1'

@@ -27,7 +27,7 @@ relies: [project-file:products, script:src/hydro_fetch/query/command.py]
 A project says which products are wanted, for which place and days, and how they are made. The
 command reads it with the [listings](#the-coverage-listing) of its sources, which say on which days
 each source has data, and saves a request: one complete statement of what will be retrieved and made.
-Nothing is downloaded.
+This command downloads nothing.
 
 ### A worked example
 <!-- passage: worked-example
@@ -41,7 +41,7 @@ relies: [
   store-list:stores, machine-file:stores, machine-file:outputs_root]
 -->
 
-The package's registry lists no dataset yet, so it refuses every dataset a project names. The
+The package's registry lists no dataset named `mrms`, so it refuses a project that names it. The
 example assumes the two entries below have been added to it, in
 `src/hydro_fetch/product/options.yaml` of a checkout (see [Add a dataset](extending.md#add-a-dataset)).
 Their facts are only for the example. The first entry is a dataset. The second is an option for
@@ -176,8 +176,7 @@ is a JSON file:
 `days` holds a state for every day from `first` to `last`: `published`, `not_published` or
 `unanswered`. An unanswered day, or a day outside the run, is unknown. `station` is added for a
 listing of one station. `files` lists the source files with their days, the `area` each covers and a
-`mark`, any text that changes when the file does. `looked_up_at` carries a time zone. No command of
-the package writes a listing: you write it from what the source says it has.
+`mark`, any text that changes when the file does. `looked_up_at` carries a time zone. You write the listing from what the source says it has; no page of this site shows how to obtain one yet.
 
 Each dataset and station of the project needs exactly one listing. A listing nothing asks for is
 left out. A span with an unknown day is refused, and the message names the days to look up.
@@ -247,8 +246,7 @@ A run refused before the request is saved leaves no file. A store that cannot be
 that does not fit the records of another store, are found after it, so the request is there.
 
 A saved request holds no path. `hydro_fetch.query.request.read_request` reads it and checks its
-digests, and `for_days(first, last)` narrows it to some of its days without a new look-up. No command
-takes a request further yet.
+digests, and `for_days(first, last)` narrows it to some of its days without a new look-up. No page of this site shows a request taken further yet.
 
 ### Read a verdict
 <!-- passage: read-a-verdict
