@@ -212,10 +212,12 @@ def test_a_result_option_is_checked_like_a_product_option(tmp_path, capsys):
     repo = _copy_tree(tmp_path)
     options = _load_yaml(repo / OPTIONS)
     options["decisions"]["scoring"] = {
+        "text": "an entry of a test",
         "owner": "fitness",
         "policy": "selection_required",
         "options": {
             "share": {
+                "text": "an entry of a test",
                 "state": "supported",
                 "gives": "result",
                 "implementation": "hydro_fetch.delivery.changes:hold",
@@ -342,6 +344,7 @@ def test_a_new_form_needs_its_profile_entry_and_module_and_no_name_elsewhere(tmp
     profile_path = repo / "src/hydro_fetch/product/profile.yaml"
     profile = _load_yaml(profile_path)
     profile["formats"]["plain"] = {
+        "text": "an entry of a test",
         "channel_class": "sidecar_only",
         "writer": "hydro_fetch.delivery.plain:write",
         "reader": "hydro_fetch.delivery.plain:read",

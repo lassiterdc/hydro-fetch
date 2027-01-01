@@ -217,7 +217,6 @@ def _scale(source: str, target: str) -> tuple[str, float]:
 
 def linear(data: xr.Dataset, target: str) -> tuple[xr.Dataset, dict[str, Any]]:
     """Convert each variable from its recorded unit to `target` by an exact factor."""
-
     out = data.copy()
     factors: dict[str, dict[str, Any]] = {}
     for name in data.data_vars:

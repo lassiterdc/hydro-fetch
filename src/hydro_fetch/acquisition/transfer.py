@@ -507,6 +507,7 @@ class S3Source:
         )
 
     def address(self, key: str) -> str:
+        """The `s3://` address of the object `key` in the bucket."""
         return f"s3://{self.bucket}/{key}"
 
     def list(

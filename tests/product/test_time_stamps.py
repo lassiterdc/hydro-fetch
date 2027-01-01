@@ -29,10 +29,12 @@ from hydro_fetch.product.schema import SchemaError, declare
 REGISTRY = """
 decisions:
   estimator:
+    text: an entry of a test
     owner: correction
     policy: selection_required
     options:
       ratio:
+        text: an entry of a test
         state: supported
         gives: product
         value_version: "1"
@@ -44,9 +46,10 @@ decisions:
         kinds:
           - accepts: {input: {kind: amount, time: period}}
             gives: {kind: amount, time: period}
-      quantile: {state: enabled_future}
+      quantile: {text: an entry of a test, state: enabled_future}
 datasets:
   gauges:
+    text: an entry of a test
     state: supported
     quantities:
       rain: {kind: amount, time: period, closing_file: same_day}

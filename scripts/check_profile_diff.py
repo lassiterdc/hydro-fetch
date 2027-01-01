@@ -2,8 +2,8 @@
 """Gate the versioned forms: classify every field and refuse a careless change.
 
 Compares the product profile ``src/hydro_fetch/product/profile.yaml`` and the result form
-``src/hydro_fetch/product/result.yaml`` with their versions at ``--base``. Exit 0 means clean, 1
-means the change is refused, 2 means a file cannot be read. With no earlier file at the base
+``src/hydro_fetch/product/result.yaml`` with their versions at ``--base``. The ``text`` of an entry is not
+compared. Exit 0 means clean, 1 means the change is refused, 2 means a file cannot be read. With no earlier file at the base
 revision it checks the field classification only. ``--profile`` and ``--result`` select the files
 to check; with neither, both shipped files are checked.
 """
@@ -124,6 +124,11 @@ def _part_mapping(document: dict[str, Any], part: str, label: str) -> dict[str, 
     return value
 
 
+def _without_text(entry: Any) -> Any:
+    """Return an entry without its `text`, which says what it is and is no part of the form."""
+    return {key: value for key, value in entry.items() if key != "text"} if isinstance(entry, dict) else entry
+
+
 def compare(old: dict[str, Any], new: dict[str, Any], parts: tuple[str, ...] = PART_NAMES) -> list[str]:
     """Return the refusal messages for changing `old` into `new`."""
     errors = classification_errors(new)
@@ -140,7 +145,7 @@ def compare(old: dict[str, Any], new: dict[str, Any], parts: tuple[str, ...] = P
             if name not in after:
                 if not major:
                     errors.append(f"{part}.{name}: removed without a MAJOR version increase")
-            elif before[name] != after[name] and not major:
+            elif _without_text(before[name]) != _without_text(after[name]) and not major:
                 errors.append(f"{part}.{name}: changed without a MAJOR version increase")
         for name in after:
             if name not in before and not minor:

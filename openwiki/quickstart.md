@@ -20,7 +20,7 @@ sources:
   - id: openwiki-source-14586213345f63fc2ffbcb43
     resource: repo://docs/installation.md
   - id: openwiki-source-642add6b4a8bd8436dd0bc71
-    resource: repo://docs/usage.md
+    resource: repo://docs/projects.md
   - id: openwiki-source-05ccef8d4cf1698187f20464
     resource: repo://pyproject.toml
   - id: openwiki-source-23775c3de52f3ab95a13cb8b
@@ -56,7 +56,7 @@ generated: { by: "omp", at: "2026-12-30T05:28:50.428Z" }
 
 ## What works as a package today
 
-The top-level `hydro_fetch` module exposes `hello(name)` and `__version__`, which is read from the installed package; the version number comes from git tags. The installable package also contains `hydro_fetch.product` for artifact identity, validation, emission, and provenance. The `hydro_fetch.equivalence` tooling for recording and comparing legacy behavior lives in the source tree and is left out of the built package. The project declares no CLI entrypoint; these tools do not provide an end-to-end MRMS, AORC, or water-level pipeline.
+The top-level `hydro_fetch` module exposes `__version__`, which is read from the installed package; the version number comes from git tags. The installable package also contains `hydro_fetch.product` for artifact identity, validation, emission, and provenance. The `hydro_fetch.equivalence` tooling for recording and comparing legacy behavior lives in the source tree and is left out of the built package. The project declares no CLI entrypoint; these tools do not provide an end-to-end MRMS, AORC, or water-level pipeline.
 
 For new Python workflows, use `hydro_fetch.acquisition` to fetch, record, and reopen source files. A raw-store retrieval record tracks source bytes; it is not a canonical product or its provenance sidecar. Use `hydro_fetch.product` to emit the canonical artifact, then `hydro_fetch.delivery` to render an existing canonical point time series for a model without changing the source product.
 
@@ -70,16 +70,15 @@ From the repository root, with `uv`:
 uv sync --locked
 ```
 
-Add `--extra docs` for the documentation libraries. The package requires Python 3.11 or newer. `docs/installation.md` still shows a `conda` and `pip` route.
+Add `--group docs --python 3.13` for the documentation libraries. The package requires Python 3.11 or newer. `docs/installation.md` shows how to install a release and how to set up a checkout.
 
 ```python
 import hydro_fetch
 
-print(hydro_fetch.hello("world"))  # Hello, world!
 print(hydro_fetch.__version__)
 ```
 
-The greeting exercises the import; it does not fetch data. The usage guide separately shows model delivery from an existing product. The README also advertises `pip install hydro-fetch`, but a source checkout and a published artifact are not interchangeable evidence of current behavior.
+The import does not fetch data. `docs/python/deliver.md` shows model delivery from an existing product. The README also advertises `pip install hydro-fetch`, but a source checkout and a published artifact are not interchangeable evidence of current behavior.
 
 ## Scientific environment versus implementation
 

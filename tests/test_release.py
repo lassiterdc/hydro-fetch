@@ -80,6 +80,10 @@ def test_every_job_states_what_it_waits_for_and_runs_only_after_success():
     assert 'check_statements.py --tag "$GITHUB_REF_NAME" --files dist' in commands(JOBS["files"])
 
 
+def test_the_reading_of_the_pages_stands_before_any_approval():
+    assert 'reading.py check --tag "$GITHUB_REF_NAME"' in commands(JOBS["conditions"])
+
+
 def test_one_job_builds_the_files_and_every_later_job_takes_them():
     every = {**JOBS, **{f"checks/{name}": job for name, job in workflow("checks.yml").items()}}
     builds = ("check.py package", "check_package.py", "uv build", "-m build")

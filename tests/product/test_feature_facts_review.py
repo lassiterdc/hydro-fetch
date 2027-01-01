@@ -23,6 +23,7 @@ def test_days_read_widens_the_span_of_a_later_step_by_the_margins_of_an_earlier_
 
 def test_an_option_that_is_not_supported_cannot_state_features(tmp_path):
     option = {
+        "text": "an entry of a test",
         "state": "ruled_out",
         "reason": "not wanted",
         "features": {"cells": "holds_point", "setting": "digest"},

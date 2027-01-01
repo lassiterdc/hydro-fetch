@@ -157,6 +157,7 @@ def _edit_yaml(path: Path, change: Callable[[dict[str, Any]], None]) -> None:
 
 def _dataset_entry() -> dict[str, Any]:
     return {
+        "text": "an entry of a test",
         "state": "supported",
         "quantities": {
             QUANTITY: {"kind": "amount", "time": "period", "closing_file": "same_day"},
@@ -173,6 +174,7 @@ def _dataset_entry() -> dict[str, Any]:
 
 def _option_entry(module: str) -> dict[str, Any]:
     return {
+        "text": "an entry of a test",
         "state": "supported",
         "gives": "product",
         "value_version": "1",
@@ -280,9 +282,15 @@ def _add_class(root: Path, name: str) -> None:
         major, minor = profile["version"].split(".")
         profile["version"] = f"{major}.{int(minor) + 1}"
         for field in extension:
-            profile["fields"][field] = {"group": "extension", "determinism": "deterministic", "subsumption": "exact"}
+            profile["fields"][field] = {
+                "text": "an entry of a test",
+                "group": "extension",
+                "determinism": "deterministic",
+                "subsumption": "exact",
+            }
         profile["axis_roles"].update(case.get("axis_roles", {}))
         profile["classes"][name] = {
+            "text": "an entry of a test",
             "geometry": name,
             "axes": case["axes"],
             "extension_fields": list(extension),
@@ -306,6 +314,7 @@ def _result_entry(package: Path, decision: str, module: str) -> dict[str, Any]:
     options = document["decisions"][decision]["options"]
     first = next(entry for entry in options.values() if entry["state"] == "supported")
     entry: dict[str, Any] = {
+        "text": "an entry of a test",
         "state": "supported",
         "gives": "result",
         "value_version": "1",
@@ -354,6 +363,7 @@ def test_a_second_option_is_added_by_its_entry_and_module(tmp_path):
     root = _copy_package(tmp_path)
     (root / "hydro_fetch" / "made_up_first.py").write_text(TEST_PATH.module_source, encoding="utf-8")
     first = {
+        "text": "an entry of a test",
         "owner": "test",
         "policy": "selection_required",
         "options": {"first": _option_entry("made_up_first")},

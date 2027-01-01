@@ -1,0 +1,9 @@
+# A link to our own code names a version tag: a branch moves on.
+extends: existence
+message: "a link to our code names no version tag: %s"
+level: error
+nonword: true
+scope: raw
+vocab: false
+raw:
+  - '(?i:lassiterdc/hydro-fetch)/(?:blob|blame|tree|raw|edit)/(?!v\d+(?:\.\d+)*(?:(?:a|b|rc)\d+)?(?![\w.-]))[\w.-]+|(?i:raw\.githubusercontent\.com/lassiterdc/hydro-fetch)/(?!(?:refs/tags/)?v\d+(?:\.\d+)*(?:(?:a|b|rc)\d+)?/)[\w.-]+'

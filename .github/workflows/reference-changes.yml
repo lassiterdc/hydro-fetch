@@ -1,0 +1,39 @@
+# What a pull request changes in the made pages of the site, kept in a comment on it. A pull request
+# from a stranger's copy cannot write a comment, so there the list stands in the summary of the run.
+name: reference changes
+
+on:
+  pull_request:
+
+permissions:
+  contents: read
+  pull-requests: write
+
+jobs:
+  reference-changes:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          fetch-depth: 0
+      - uses: astral-sh/setup-uv@v6
+      - run: >-
+          uv run --locked --group docs --python 3.13 python scripts/docs/changes.py
+          --base ${{ github.event.pull_request.base.sha }}
+      # A comment holds 65536 characters and the summary of a run far more, so a long list is cut in
+      # the comment only, at the end of a line.
+      - run: |
+          report=$(echo build/reports/reference-changes-*.md)
+          cat "$report" >> "$GITHUB_STEP_SUMMARY"
+          if [ "$(wc -c < "$report")" -le 60000 ]; then
+            cp "$report" build/reports/comment.md
+          else
+            head -c 60000 "$report" | sed '$d' > build/reports/comment.md
+            printf '\nThe list is cut here. The whole list is in the summary of this run: %s\n' \
+              "$GITHUB_SERVER_URL/$GITHUB_REPOSITORY/actions/runs/$GITHUB_RUN_ID" >> build/reports/comment.md
+          fi
+      - if: github.event.pull_request.head.repo.full_name == github.repository && github.actor != 'dependabot[bot]'
+        run: gh pr comment "$NUMBER" --body-file build/reports/comment.md --edit-last --create-if-none
+        env:
+          GH_TOKEN: ${{ github.token }}
+          NUMBER: ${{ github.event.pull_request.number }}

@@ -14,7 +14,7 @@ def test_every_profile_field_has_a_disposition_for_every_class():
 
 def test_a_core_field_without_a_rule_is_refused_by_name():
     profile = load_profile()
-    added = Field("vintage", "core", "deterministic", "exact")
+    added = Field("vintage", "core", "deterministic", "exact", "an entry of a test")
     with pytest.raises(TransformError, match="vintage"):
         identity_map("grid", profile=replace(profile, fields={**profile.fields, "vintage": added}))
 
@@ -39,7 +39,7 @@ def test_a_field_the_profile_does_not_carry_is_always_updated():
     assert load_profile().fields["quantity_kind"].carried is False
     assert identity_map("grid")["quantity_kind"] is Disposition.UPDATE
     profile = load_profile()
-    field = Field("unfetched", "extension", "deterministic", "exact", carried=False)
+    field = Field("unfetched", "extension", "deterministic", "exact", "an entry of a test", carried=False)
     grid = replace(profile.classes["grid"], extension_fields=("unfetched",))
     patched = replace(profile, fields={**profile.fields, "unfetched": field}, classes={**profile.classes, "grid": grid})
     assert identity_map("grid", profile=patched)["unfetched"] is Disposition.UPDATE

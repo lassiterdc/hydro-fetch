@@ -282,10 +282,12 @@ class Held:
 
     @property
     def new_dir(self) -> Path:
+        """The folder in which the new pair is written."""
         return self.name_dir / "new"
 
     @property
     def replacing_dir(self) -> Path:
+        """The folder that takes the standing pair while it is replaced."""
         return self.name_dir / "replacing"
 
     def clear_staging(self) -> None:

@@ -201,6 +201,7 @@ class InputFile:
 
     @property
     def local_path(self) -> Path:
+        """The path of the file on this machine."""
         return self.path
 
 

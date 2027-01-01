@@ -1,0 +1,8 @@
+# The findings of the text check that stand, each with its reason. A row names the `rule`
+# (`HydroFetch.Terms`, `Docstring`), the `place` as the check prints it, the exact `text` found,
+# the number of `matches` and the `reason`. A row that matches less or more often fails.
+- rule: HydroFetch.Spelling
+  place: CITATION.cff
+  text: doi
+  matches: 1
+  reason: The key `doi` is fixed by the Citation File Format; it is a field name, not prose.

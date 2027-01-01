@@ -23,8 +23,11 @@ from pydantic import ValidationError
 
 from hydro_fetch.failures import ConfigurationError, Problem
 from hydro_fetch.product.options import Registry, load_registry
+from hydro_fetch.query import rules
 from hydro_fetch.query.config import FetchConfig, NamedPeriodTable, PointsLocation, PolygonLocation, ProductEntry
 from hydro_fetch.query.entries import Preserved
+from hydro_fetch.query.machine_file import MachineFile
+from hydro_fetch.query.store_list import NAME_PATTERN, StoreList
 
 __all__ = [
     "Lookup",
@@ -35,9 +38,7 @@ __all__ = [
     "lookups",
 ]
 
-_NAME = re.compile(r"^[a-z][a-z0-9_]*$")
-_RAW_CLASS = "raw-retrieval"
-_STORE_CLASSES = ("raw-retrieval", "derived")
+_NAME = re.compile(NAME_PATTERN)
 _TIMESTAMP_TAG = "tag:yaml.org,2002:timestamp"
 
 _NO_TIMESTAMP_RESOLVERS = {
@@ -177,15 +178,20 @@ def _load_yaml(
         return False, None
 
 
-def _model_problems(error: ValidationError) -> list[Problem]:
+def _model_problems(
+    error: ValidationError, *, prefix: tuple[str, ...] = (), whole: str = "fetch.yaml", suffix: str = ""
+) -> list[Problem]:
     """Turn the model's validation errors into problems at their places."""
     problems: list[Problem] = []
     for item in error.errors():
-        loc = ".".join(str(part) for part in item["loc"])
+        parts = item["loc"]
+        if parts and parts[-1] == "[key]":
+            parts = parts[:-2]  # a faulty name is a problem of the mapping that holds it
+        loc = ".".join(str(part) for part in (*prefix, *parts))
         message = item["msg"]
         if message.startswith("Value error, "):
             message = message[len("Value error, ") :]
-        problems.append(Problem(loc or "fetch.yaml", message, item.get("input")))
+        problems.append(Problem(loc or whole, message + suffix, item.get("input")))
     return problems
 
 
@@ -219,65 +225,6 @@ def _file_problems(raw: Mapping[str, Any], folder: Path, problems: list[Problem]
                         problems.append(
                             Problem(f"products.{label}.features.file", "the file does not exist", str(resolved))
                         )
-
-
-def _store_list_problems(stores_part: Mapping[Any, Any], problems: list[Problem]) -> dict[str, Any]:
-    """Return the string-named store entries and name each faulty name or class of the store list.
-
-    A listed store with a faulty class stays in the map, so membership and machine-root checks
-    still see it and do not report it as unlisted.
-    """
-    store_map: dict[str, Any] = {}
-    for name, store_class in stores_part.items():
-        if not isinstance(name, str):
-            problems.append(Problem("stores_file.stores", "each store name must be a plain lower-case word", name))
-            continue
-        if not _NAME.match(name):
-            problems.append(Problem("stores_file.stores", "each store name must be a plain lower-case word", name))
-        if not isinstance(store_class, str) or store_class not in _STORE_CLASSES:
-            problems.append(
-                Problem(
-                    f"stores_file.stores.{name}",
-                    f"the store class must be one of {', '.join(_STORE_CLASSES)}",
-                    store_class,
-                )
-            )
-        store_map[name] = store_class
-    return store_map
-
-
-def _store_ref_problem(reference: Any, where: str, store_map: Mapping[str, Any], problems: list[Problem]) -> None:
-    if isinstance(reference, Mapping):
-        name = reference.get("store")
-        if isinstance(name, str) and name not in store_map:
-            problems.append(Problem(where, f"store {name!r} is not in the store list", name))
-
-
-def _store_problems(raw: Mapping[str, Any], store_map: Mapping[str, Any], problems: list[Problem]) -> None:
-    """Check the raw store and the stores named by the comparison sets against the store list."""
-    raw_store = raw.get("raw_store")
-    if isinstance(raw_store, str):
-        if raw_store not in store_map:
-            problems.append(Problem("raw_store", f"store {raw_store!r} is not in the store list", raw_store))
-        elif store_map[raw_store] != _RAW_CLASS:
-            problems.append(
-                Problem(
-                    "raw_store",
-                    f"store {raw_store!r} has class {store_map[raw_store]!r}, not {_RAW_CLASS!r}",
-                    raw_store,
-                )
-            )
-    comparisons = raw.get("comparisons")
-    if isinstance(comparisons, list):
-        for index, item in enumerate(comparisons):
-            if not isinstance(item, Mapping):
-                continue
-            for key in ("baseline", "yardstick"):
-                _store_ref_problem(item.get(key), f"comparisons.{index}.{key}", store_map, problems)
-            variants = item.get("variants")
-            if isinstance(variants, list):
-                for position, reference in enumerate(variants):
-                    _store_ref_problem(reference, f"comparisons.{index}.variants.{position}", store_map, problems)
 
 
 def _period_tables(raw: Mapping[str, Any], folder: Path, problems: list[Problem]) -> dict[str, NamedPeriodTable]:
@@ -355,6 +302,7 @@ def load_project(
     if estate_path is not None and domain_ok and project_ok:
         folder = estate_path / domain / project
 
+    machine_file: MachineFile | None = None
     machine_roots: Mapping[str, Any] | None = None
     if estate_path is not None and machine_name is not None:
         machine_path = estate_path / "machines" / f"{machine_name}.yaml"
@@ -369,11 +317,13 @@ def load_project(
                 name_file=True,
             )
             if parsed:
+                try:
+                    machine_file = MachineFile.model_validate(raw_machine)
+                except ValidationError as exc:
+                    problems.extend(_model_problems(exc, whole="machine", suffix=f" in {machine_path}"))
                 stores_part = raw_machine.get("stores") if isinstance(raw_machine, Mapping) else None
                 if isinstance(stores_part, Mapping):
                     machine_roots = stores_part
-                else:
-                    problems.append(Problem("machine", "the file must hold a stores mapping", str(machine_path)))
 
     config: FetchConfig | None = None
     raw: Any = None
@@ -412,41 +362,30 @@ def load_project(
                     name_file=True,
                 )
                 if parsed:
+                    try:
+                        StoreList.model_validate(stores_raw)
+                    except ValidationError as exc:
+                        problems.extend(_model_problems(exc, prefix=("stores_file",), suffix=f" in {stores_path}"))
                     stores_part = stores_raw.get("stores") if isinstance(stores_raw, Mapping) else None
                     if isinstance(stores_part, Mapping):
-                        store_map = _store_list_problems(stores_part, problems)
-                    else:
-                        problems.append(Problem("stores_file", "the file must hold a stores mapping", str(stores_path)))
+                        # A store with a faulty class stays listed, so no rule reports it as unlisted.
+                        store_map = {name: value for name, value in stores_part.items() if isinstance(name, str)}
         _file_problems(raw_mapping, folder, problems)
         period_tables = _period_tables(raw_mapping, folder, problems)
-        if store_map is not None:
-            _store_problems(raw_mapping, store_map, problems)
-
-    stores: list[Store] = []
-    if store_map is not None:
-        for name, store_class in store_map.items():
-            if machine_roots is not None:
-                if name not in machine_roots:
-                    problems.append(
-                        Problem(
-                            f"stores.{name}",
-                            f"the machine file {machine_name!r} does not name store {name!r}",
-                            name,
-                        )
-                    )
-                    continue
-                root = machine_roots[name]
-                if not isinstance(root, str) or not root or not Path(root).is_absolute():
-                    problems.append(Problem(f"stores.{name}", "the root must be an absolute path", root))
-                    continue
-                if isinstance(store_class, str) and store_class in _STORE_CLASSES:
-                    stores.append(Store(name, store_class, Path(root)))
+        reading = rules.Reading(raw_mapping, stores=store_map, machine_stores=machine_roots, machine=machine_name)
+        problems.extend(
+            Problem(".".join(map(str, loc)), message, value) for loc, message, value in rules.run("project", reading)
+        )
 
     if problems:
         raise ConfigurationError(problems)
 
-    if folder is None or config is None or store_map is None and stores_path is not None:
+    if folder is None or config is None or machine_file is None or store_map is None and stores_path is not None:
         raise ConfigurationError([Problem("fetch.yaml", "the project could not be read", str(folder))])
+
+    stores = tuple(
+        Store(name, store_class, Path(machine_file.stores[name])) for name, store_class in (store_map or {}).items()
+    )
 
     if preserved is not None:
         config = _with_preserved(config, preserved)
@@ -466,7 +405,7 @@ def load_project(
         features=features,
         stores_file=_resolve(folder, config.stores_file) if config.stores_file is not None else None,
     )
-    return Project(config=config, paths=paths, stores=tuple(stores), period_tables=period_tables, preserved=preserved)
+    return Project(config=config, paths=paths, stores=stores, period_tables=period_tables, preserved=preserved)
 
 
 def _with_preserved(config: FetchConfig, preserved: Preserved) -> FetchConfig:

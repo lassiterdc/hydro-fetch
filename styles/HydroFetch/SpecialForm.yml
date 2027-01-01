@@ -1,0 +1,9 @@
+# Written pages hold ordinary Markdown only: these are forms of one site program.
+extends: existence
+message: "a form of one site program: %s"
+level: error
+nonword: true
+scope: raw
+vocab: false
+raw:
+  - '(?m)^[ \t]*(?:<p>)?(?:!!!|:::|(?:```|~~~)[`~]*[ \t]*\{)'

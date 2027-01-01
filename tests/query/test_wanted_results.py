@@ -42,7 +42,9 @@ def _registry_data() -> dict[str, Any]:
         {"accepts": {"input": {"kind": "level", "time": "instant"}}, "gives": {"kind": "level", "time": "period"}}
     ]
     reducers["residual"] = {**copy.deepcopy(reducers["mean"]), "datum_from": "none", "kinds": level_row}
-    reducers["sum"]["settings"] = {"missing": {"type": "int", "default": 0, "ground": "nothing may be missing"}}
+    reducers["sum"]["settings"] = {
+        "missing": {"text": "an entry of a test", "type": "int", "default": 0, "ground": "nothing may be missing"}
+    }
     gauges = raw["datasets"]["gauges"]
     raw["datasets"]["radar"] = {
         **gauges,

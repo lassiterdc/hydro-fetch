@@ -20,13 +20,14 @@ from hydro_fetch.product.options import (
     resolve,
 )
 
-DIGEST = {"type": "str", "supplied": True}
+DIGEST = {"text": "an entry of a test", "type": "str", "supplied": True}
 SPAN = (date(2024, 7, 10), date(2024, 7, 20))
 
 
 def _option(**changes: Any) -> dict[str, Any]:
     fact = {"kind": "amount", "time": "period"}
     option: dict[str, Any] = {
+        "text": "an entry of a test",
         "state": "supported",
         "gives": "product",
         "value_version": "1",
@@ -53,8 +54,8 @@ def _two_roles() -> dict[str, Any]:
         },
         kinds=[{"accepts": {"main": fact, "reference": fact}, "gives": fact}],
         settings={
-            "width": {"type": "int", "default": 2, "ground": "a count"},
-            "after": {"type": "int", "contested": {"values": [2, 3]}},
+            "width": {"text": "an entry of a test", "type": "int", "default": 2, "ground": "a count"},
+            "after": {"text": "an entry of a test", "type": "int", "contested": {"values": [2, 3]}},
         },
     )
 
@@ -62,7 +63,14 @@ def _two_roles() -> dict[str, Any]:
 def _load(tmp_path: Path, **options: dict[str, Any]) -> Any:
     shipped = load_registry()
     document = {
-        "decisions": {"reducer": {"owner": "test", "policy": "selection_required", "options": options}},
+        "decisions": {
+            "reducer": {
+                "text": "an entry of a test",
+                "owner": "test",
+                "policy": "selection_required",
+                "options": options,
+            }
+        },
         "datasets": {},
         "shared": {
             "value_version": "1",
@@ -88,14 +96,16 @@ def test_the_features_fact_and_the_supplied_setting_read_back(tmp_path, cells):
     "option",
     [
         _featured(settings={}),
-        _featured(settings={"digest": {"type": "str", "default": "a", "ground": "settled"}}),
-        _featured(settings={"digest": {"type": "str", "contested": {"values": ["a"]}}}),
+        _featured(
+            settings={"digest": {"text": "an entry of a test", "type": "str", "default": "a", "ground": "settled"}}
+        ),
+        _featured(settings={"digest": {"text": "an entry of a test", "type": "str", "contested": {"values": ["a"]}}}),
         _featured("touches"),
         _featured(features={"cells": "holds_point"}),
         _featured(settings={"digest": {**DIGEST, "default": "a"}}),
         _featured(settings={"digest": {**DIGEST, "contested": {"values": ["a"]}}}),
-        _featured(settings={"digest": {"type": "int", "supplied": True}}),
-        _featured(settings={"digest": {"type": "str", "supplied": False}}),
+        _featured(settings={"digest": {"text": "an entry of a test", "type": "int", "supplied": True}}),
+        _featured(settings={"digest": {"text": "an entry of a test", "type": "str", "supplied": False}}),
     ],
     ids=[
         "no-setting",

@@ -85,7 +85,9 @@ def project(
         frame.to_file(project_folder / name, driver="GeoJSON")
     machines = estate / "machines"
     machines.mkdir(exist_ok=True)
-    (machines / "desk.yaml").write_text(f"stores: {{}}\ndescription: {folder.name}\n", encoding="utf-8")
+    (machines / "desk.yaml").write_text(
+        f"stores: {{}}\ndescription: m {folder.name}\noutputs_root: /out\n", encoding="utf-8"
+    )
     return load_project("demo", "demo", estate=estate, machine="desk", registry=registry)
 
 

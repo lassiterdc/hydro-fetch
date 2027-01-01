@@ -28,10 +28,12 @@ SHIPPED = Path(__file__).resolve().parents[2] / "src" / "hydro_fetch" / "product
 REGISTRY = """
 decisions:
   estimator:
+    text: an entry of a test
     owner: correction
     policy: selection_required
     options:
       ratio:
+        text: an entry of a test
         state: supported
         gives: product
         value_version: "ratio-1"
@@ -44,6 +46,7 @@ decisions:
           - accepts: {input: {kind: amount, time: period}}
             gives: {kind: amount, time: period}
       fill:
+        text: an entry of a test
         state: supported
         gives: product
         value_version: "fill-1"
@@ -57,12 +60,15 @@ decisions:
             gives: {kind: level, time: instant}
         datum_from: input
       unused:
+        text: an entry of a test
         state: enabled_future
   resample:
+    text: an entry of a test
     owner: resampling
     policy: selection_required
     options:
       ratio:
+        text: an entry of a test
         state: supported
         gives: product
         value_version: "resample-ratio-1"
@@ -215,6 +221,7 @@ def test_a_supported_option_without_a_value_version_is_refused(tmp_path):
 def test_a_supported_result_option_without_a_value_version_is_refused(tmp_path):
     def change(doc: dict[str, Any]) -> None:
         doc["decisions"]["estimator"]["options"]["score"] = {
+            "text": "an entry of a test",
             "state": "supported",
             "gives": "result",
             "implementation": "json:dumps",

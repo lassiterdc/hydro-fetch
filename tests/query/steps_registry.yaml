@@ -3,10 +3,12 @@
 # two inputs, a step for features, and a step that writes its own grid.
 decisions:
   reducer:
+    text: an entry of a test
     owner: resampling
     policy: selection_required
     options:
       sum:
+        text: an entry of a test
         state: supported
         gives: product
         value_version: "1"
@@ -21,6 +23,7 @@ decisions:
             gives: {kind: amount, time: period}
         window_dependence: {temporal: independent, spatial: independent}
       mean:
+        text: an entry of a test
         state: supported
         gives: product
         value_version: "1"
@@ -40,6 +43,7 @@ decisions:
             gives: {kind: level, time: period}
         window_dependence: {temporal: independent, spatial: independent}
       max:
+        text: an entry of a test
         state: supported
         gives: product
         value_version: "1"
@@ -57,6 +61,7 @@ decisions:
             gives: {kind: level, time: period}
         window_dependence: {temporal: independent, spatial: independent}
       instantaneous:
+        text: an entry of a test
         state: supported
         gives: product
         value_version: "1"
@@ -70,10 +75,12 @@ decisions:
             gives: {kind: level, time: instant}
         window_dependence: {temporal: independent, spatial: independent}
   instant_rate:
+    text: an entry of a test
     owner: resampling
     policy: selection_required
     options:
       hold:
+        text: an entry of a test
         state: supported
         gives: product
         value_version: "1"
@@ -86,10 +93,12 @@ decisions:
             gives: {kind: rate, time: period}
         window_dependence: {temporal: independent, spatial: independent}
   correction:
+    text: an entry of a test
     owner: correction
     policy: selection_required
     options:
       difference:
+        text: an entry of a test
         state: supported
         gives: product
         value_version: "1"
@@ -110,10 +119,12 @@ decisions:
             gives: {kind: amount, time: period}
         window_dependence: {temporal: independent, spatial: independent}
   feature_value:
+    text: an entry of a test
     owner: reduction
     policy: selection_required
     options:
       area_mean:
+        text: an entry of a test
         state: supported
         gives: product
         value_version: "1"
@@ -124,7 +135,7 @@ decisions:
         datum_from: input
         features: {cells: shares_ground, setting: digest}
         settings:
-          digest: {type: str, supplied: true}
+          digest: {text: an entry of a test, type: str, supplied: true}
         kinds:
           - accepts: {input: {kind: amount, time: period}}
             gives: {kind: amount, time: period}
@@ -132,10 +143,12 @@ decisions:
             gives: {kind: level, time: instant}
         window_dependence: {temporal: independent, spatial: independent}
   regrid:
+    text: an entry of a test
     owner: resampling
     policy: selection_required
     options:
       coarse:
+        text: an entry of a test
         state: supported
         gives: product
         value_version: "1"
@@ -153,6 +166,7 @@ decisions:
         window_dependence: {temporal: independent, spatial: independent}
 datasets:
   radar:
+    text: an entry of a test
     state: supported
     quantities:
       rain: {kind: rate, time: period, closing_file: same_day}
@@ -163,6 +177,7 @@ datasets:
     first_day: "2024-01-01"
     grid: {crs: EPSG:4326, x: [-130, -60], y: [20, 55], nx: 7000, ny: 3500}
   totals:
+    text: an entry of a test
     state: supported
     quantities:
       rain: {kind: amount, time: period, closing_file: same_day}
@@ -173,6 +188,7 @@ datasets:
     first_day: "2024-01-01"
     grid: {crs: EPSG:4326, x: [-130, -60], y: [20, 55], nx: 700, ny: 350}
   disdrometer:
+    text: an entry of a test
     state: supported
     quantities:
       rain: {kind: rate, time: instant}
@@ -186,6 +202,7 @@ datasets:
       crs: EPSG:4326
       geometry: {type: Polygon, coordinates: [[[-130, 20], [-60, 20], [-60, 55], [-130, 55], [-130, 20]]]}
   tide_gauges:
+    text: an entry of a test
     state: supported
     quantities:
       stage: {kind: level, time: instant}

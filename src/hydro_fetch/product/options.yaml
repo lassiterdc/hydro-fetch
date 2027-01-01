@@ -1,14 +1,19 @@
 # Registry of methodological decisions, their options, and the datasets that supply each quantity.
 # Entries: 7 decisions, 0 datasets. Completeness is unmeasured.
 #
+# Every decision, option, setting and dataset states `text`, whatever its state: one or two
+# sentences that say what it is. A text is no value: changing it changes no version.
+#
 # decisions:
 #   <decision>:
+#     text: <what is decided>
 #     owner: <system that owns the choice>
 #     policy: selection_required          # or named_default, which also needs:
 #     default: <option>                   #   the option used when none is selected
 #     ground: <why it is right in nearly every case>
 #     options:
 #       <option>:
+#         text: <what the option does>
 #         state: supported                # supported | enabled_future | blocked | ruled_out
 #         gives: product                  # supported only: product | result
 #         implementation: <module>:<function>                       # supported only
@@ -43,14 +48,17 @@
 #           setting: <supplied setting>   # the setting of this option that the request fills in
 #         settings:                       # supported only, optional
 #           <contested setting>:
+#             text: <what the setting is>
 #             type: float                 # float | int | str | bool
 #             contested: {range: [0.01, 0.05]}       # or {values: [...]}; there is no default
 #             relation: exact             # optional: exact | contains | not_compared
 #           <settled setting>:
+#             text: <what the setting is>
 #             type: int
 #             default: 1
 #             ground: <why this one value>
 #           <supplied setting>:
+#             text: <what the setting is>
 #             type: str                   # only str
 #             supplied: true              # the request fills it in; there is no default and no list of
 #                                         # values, and a step where it is not given leaves it out
@@ -95,6 +103,7 @@
 #
 # datasets:
 #   <dataset>:
+#     text: <what the dataset is>
 #     state: supported                    # same states, with interface_change or reason as above
 #     quantities:                         # mapping from each quantity to its facts
 #       <quantity>:
@@ -126,10 +135,12 @@
 
 decisions:
   delivery_form:
+    text: "Which form a product is delivered in."
     owner: delivery
     policy: selection_required
     options:
       registered:
+        text: "Write the product in one of the forms the package registers."
         state: supported
         gives: product
         value_version: "1"
@@ -151,10 +162,12 @@ decisions:
           - accepts: {input: {kind: level, time: period}}
             gives: {kind: level, time: period}
   delivery_missing_inside:
+    text: "What a delivery writes for a missing time between the first and the last reading."
     owner: delivery
     policy: selection_required
     options:
       interpolate:
+        text: "Fill the gap by linear interpolation in time."
         state: supported
         gives: product
         value_version: "1"
@@ -176,6 +189,7 @@ decisions:
           - accepts: {input: {kind: level, time: period}}
             gives: {kind: level, time: period}
       dry:
+        text: "Write a zero."
         state: supported
         gives: product
         value_version: "1"
@@ -197,10 +211,12 @@ decisions:
           - accepts: {input: {kind: level, time: period}}
             gives: {kind: level, time: period}
   delivery_missing_ends:
+    text: "What a delivery writes for a missing time before the first reading or after the last."
     owner: delivery
     policy: selection_required
     options:
       hold:
+        text: "Repeat the first reading back to the start, and the last reading on to the end."
         state: supported
         gives: product
         value_version: "1"
@@ -222,6 +238,7 @@ decisions:
           - accepts: {input: {kind: level, time: period}}
             gives: {kind: level, time: period}
       dry:
+        text: "Write a zero."
         state: supported
         gives: product
         value_version: "1"
@@ -243,10 +260,12 @@ decisions:
           - accepts: {input: {kind: level, time: period}}
             gives: {kind: level, time: period}
   delivery_units:
+    text: "Which unit a delivery writes the values in."
     owner: delivery
     policy: selection_required
     options:
       linear:
+        text: "Convert the values by an exact factor to the unit you name."
         state: supported
         gives: product
         value_version: "1"
@@ -269,13 +288,16 @@ decisions:
             gives: {kind: level, time: period}
         settings:
           target:
+            text: "Unit to convert the values to."
             type: str
             contested: {values: [m, ft]}
   delivery_clock:
+    text: "Which clock a delivery reads the time stamps on."
     owner: delivery
     policy: selection_required
     options:
       zone:
+        text: "Record the offsets from UTC that occur on the clock you name."
         state: supported
         gives: product
         value_version: "1"
@@ -298,13 +320,16 @@ decisions:
             gives: {kind: level, time: period}
         settings:
           clock:
+            text: "Offset from UTC or name of a time zone."
             type: str
             contested: {values: [UTC, "-05:00", America/New_York]}
   delivery_stamps:
+    text: "Where in its interval a delivery puts a time stamp."
     owner: delivery
     policy: selection_required
     options:
       interval_start:
+        text: "Move each time stamp from the end of its interval to the start."
         state: supported
         gives: product
         value_version: "1"
@@ -323,13 +348,16 @@ decisions:
             gives: {kind: level, time: period}
         settings:
           timestep:
+            text: "Time step of the data, which is how far each time stamp moves."
             type: str
             contested: {values: [P0DT0H2M0S, P0DT1H0M0S]}
   delivery_names:
+    text: "How a delivery handles names that are too long for its form."
     owner: delivery
     policy: selection_required
     options:
       shorten:
+        text: "Shorten the names and record which short name stands for which full one."
         state: supported
         gives: product
         value_version: "1"
@@ -352,10 +380,12 @@ decisions:
             gives: {kind: level, time: period}
         settings:
           length:
+            text: "Largest number of bytes a name may have."
             type: int
             default: 10
             ground: a DBF column name holds 10 bytes in UTF-8
           suffix:
+            text: "Ending of the name of the column that holds the exact value as text."
             type: str
             default: _t
             ground: the column with this ending holds the exact value as text

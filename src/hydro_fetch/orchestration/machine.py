@@ -3,132 +3,23 @@
 from __future__ import annotations
 
 import os
-import re
 import subprocess
 import sys
 from collections.abc import Collection, Mapping
 from pathlib import Path
-from typing import Annotated, Any, Literal, get_args
+from typing import Any, Literal, get_args
 
 import yaml
-from pydantic import BaseModel, BeforeValidator, ConfigDict, Field, ValidationError, field_validator, model_validator
+from pydantic import ValidationError
 
 from hydro_fetch.failures import ConfigurationError, Problem
 from hydro_fetch.orchestration.work import Work, megabytes, requests_of
+from hydro_fetch.query import rules
+from hydro_fetch.query.machine_file import BatchJob, LargeJob, Local, Modes, Settings
 
 __all__ = ["Settings", "engine_command", "engine_environment", "read_settings", "run_engine", "write_profile"]
 
 Mode = Literal["local", "batch_job", "1_job_many_srun_tasks"]
-_MEGABYTES = {"MB": 1, "GB": 10**3, "TB": 10**6}
-_SIZE = re.compile(r"([1-9][0-9]*) (MB|GB|TB)")
-_TIME = re.compile(r"P(?:([1-9][0-9]*)D|T([1-9][0-9]*)H|T([1-9][0-9]*)M)")
-
-
-def _size(value: Any) -> int:
-    match = _SIZE.fullmatch(value) if isinstance(value, str) else None
-    if match is None:
-        raise ValueError("must be a whole number, a space and MB, GB or TB, such as '48 GB'")
-    return int(match[1]) * _MEGABYTES[match[2]]
-
-
-def _time(value: Any) -> int:
-    match = _TIME.fullmatch(value) if isinstance(value, str) else None
-    if match is None:
-        raise ValueError("must be whole days, hours or minutes, such as 'P3D', 'PT8H' or 'PT30M'")
-    return sum(int(number or 0) * minutes for number, minutes in zip(match.groups(), (1440, 60, 1), strict=True))
-
-
-def _image(value: Any) -> str:
-    if (
-        not isinstance(value, str)
-        or not value.startswith("/")
-        or value.endswith("/")
-        or "//" in value
-        or any(ord(char) < 32 or ord(char) == 127 for char in value)
-        or any(part in (".", "..") for part in value.split("/"))
-    ):
-        raise ValueError("must be an absolute path with no '.', '..' or control character, and no slash at the end")
-    return value
-
-
-Megabytes = Annotated[int, BeforeValidator(_size)]
-Minutes = Annotated[int, BeforeValidator(_time)]
-Count = Annotated[int, Field(ge=1, strict=True)]
-Image = Annotated[str, BeforeValidator(_image)]
-
-
-class _Part(BaseModel):
-    model_config = ConfigDict(extra="forbid", frozen=True)
-
-    @field_validator("*", mode="before")
-    @classmethod
-    def _stated(cls, value: Any) -> Any:
-        if value is None:
-            raise ValueError("must have a value or be left out")
-        return value
-
-
-class Share(_Part):
-    """The memory kept for the main process inside the one large job."""
-
-    memory: Megabytes
-
-
-class Job(_Part):
-    time: Minutes
-    memory: Megabytes
-
-
-class Local(_Part):
-    cores: Count
-    memory: Megabytes
-
-
-class BatchJob(_Part):
-    simultaneous_jobs: Count | None = None
-    main_process: Job
-
-
-class LargeJob(Job):
-    cores: Count
-    main_process: Share
-
-
-class Modes(_Part):
-    local: Local | None = None
-    batch_job: BatchJob | None = None
-    large_job: LargeJob | None = Field(default=None, alias="1_job_many_srun_tasks")
-
-    @model_validator(mode="after")
-    def _at_least_one(self) -> Modes:
-        if self.local is None and self.batch_job is None and self.large_job is None:
-            raise ValueError("must name at least one mode")
-        return self
-
-
-class Run(_Part):
-    modes: Modes
-    raw_limit: Megabytes | None = None
-    requests_per_source: dict[str, Count] | None = None
-    image: Image | None = None
-    step: Job | None = None
-
-
-class Slurm(_Part):
-    account: str = Field(min_length=1)
-    partition: str = Field(min_length=1)
-
-
-class Settings(_Part):
-    """The part of a machine file that says how to run there."""
-
-    run: Run
-    slurm: Slurm | None = None
-
-    @property
-    def raw_bytes(self) -> int | None:
-        """The limit on raw files on disk, in bytes, or None where the machine states none."""
-        return None if self.run.raw_limit is None else self.run.raw_limit * 10**6
 
 
 def _supported(modes: Modes) -> list[str]:
@@ -167,15 +58,12 @@ def read_settings(path: Path, mode: Mode, sources: Collection[str]) -> Settings:
     supported = _supported(run.modes)
     if mode not in supported:
         problems.append(Problem("mode", f"this machine supports {', '.join(supported) or 'no mode'}", mode))
-    requests = run.requests_per_source
-    if requests is not None and "default" not in requests:
-        problems.append(Problem(f"{path}: run.requests_per_source.default", "must be stated", None))
-    for name in sorted((requests or {}).keys() - {"default", *sources}):
+    problems.extend(
+        Problem(f"{path}: {'.'.join(loc)}", message, value)
+        for loc, message, value in rules.run("machine", rules.Reading(part))
+    )
+    for name in sorted((run.requests_per_source or {}).keys() - {"default", *sources}):
         problems.append(Problem(f"{path}: run.requests_per_source.{name}", "no source has this name", name))
-    if set(supported) - {"local"}:
-        for where, value in (("run.image", run.image), ("run.step", run.step), ("slurm", settings.slurm)):
-            if value is None:
-                problems.append(Problem(f"{path}: {where}", "a cluster mode needs it", None))
     if problems:
         raise ConfigurationError(problems)
     return settings
@@ -191,15 +79,8 @@ def write_profile(settings: Settings, mode: Mode, work: Work) -> str:
     if chosen is None:
         supported = _supported(run.modes)
         raise ConfigurationError([Problem("mode", f"this machine supports {', '.join(supported) or 'no mode'}", mode)])
+    # `read_settings` has refused a cluster mode without its settings.
     step, slurm = run.step, settings.slurm
-    missing = []
-    if not isinstance(chosen, Local):
-        if step is None:
-            missing.append(Problem("run.step", "a cluster mode needs it", None))
-        if isinstance(chosen, BatchJob) and slurm is None:
-            missing.append(Problem("slurm", "a cluster mode needs it", None))
-    if missing:
-        raise ConfigurationError(missing)
     if isinstance(chosen, Local):
         cores, shared = chosen.cores, chosen.memory
         most = shared
@@ -214,11 +95,8 @@ def write_profile(settings: Settings, mode: Mode, work: Work) -> str:
     asked: dict[str, int] = {}
     problems = []
     if run.requests_per_source is not None:
-        default = run.requests_per_source.get("default")
-        if default is None:
-            problems.append(Problem("run.requests_per_source.default", "must be stated", None))
-        else:
-            asked = {unit.source: run.requests_per_source.get(unit.source, default) for unit in work.units}
+        default = run.requests_per_source["default"]
+        asked = {unit.source: run.requests_per_source.get(unit.source, default) for unit in work.units}
     for kind, items in (("units", work.units), ("tasks", work.tasks)):
         for item in items:
             if cores is not None and item.cores > cores:

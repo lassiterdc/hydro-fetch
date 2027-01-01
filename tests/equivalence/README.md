@@ -63,8 +63,12 @@ or damaged stored value, an old-against-today difference without a ruling, and a
 ran and has no ruling. Problems in another system are printed with its waiting and evidence counts
 and do not stop the release. A wrong environment always stops it.
 
-With `--tag TAG`, `HISTORY.md` must name every unreleased system under that version's heading and
-user documentation (`docs/` and `README.md`) must not describe one:
+With `--tag TAG`, `HISTORY.md` must name every unreleased system under that version's heading, and
+no passage of the user documentation (`docs/` and `README.md`) may be about an unreleased system or
+need one. The check reads this from the mark of each passage, through `scripts/docs/passages.py`, and
+a passage with an absent or wrong mark stops the release too. The README is part of the package, so its
+text is searched for the names of the systems as well. A trial version (`rc`) only reports what it
+finds in `docs/` and in the marks; what the README says of an unreleased system stops it too:
 
 ```bash
 PYTHONPATH=src python -m hydro_fetch.equivalence.release_check --tag v0.1.0

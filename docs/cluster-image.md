@@ -1,11 +1,20 @@
 # Cluster image
+<!-- passage: cluster-image
+system: packaging-and-release
+relies: [script:scripts/build_image.py]
+-->
 
 A cluster runs the package from an Apptainer image, which is one file. No release carries such a file.
 You build it from a commit and copy it to the cluster.
 
 ## Build
+<!-- passage: build-the-image
+system: packaging-and-release
+relies: [script:scripts/build_image.py]
+-->
 
-You need `git`, `uv` and Docker. Apptainer does not have to be installed.
+You need `git`, `uv` and Docker. Apptainer does not have to be installed. Run the command at the top
+of a [checkout](installation.md#set-up-a-checkout-for-development):
 
 ```bash
 python3 scripts/build_image.py --commit HEAD --output ~/images
@@ -19,6 +28,10 @@ The folder receives `hydro-fetch-{version}.sif` and a file of the same name endi
 command prints the same digest. The image file appears only when the whole build has passed.
 
 ## What the image holds
+<!-- passage: what-the-image-holds
+system: packaging-and-release
+relies: [file:container/Dockerfile, script:scripts/build_image.py]
+-->
 
 - Python 3.13 on a slim base image named by its digest.
 - The libraries in the versions of `uv.lock`, installed with their checksums.
@@ -28,6 +41,10 @@ command prints the same digest. The image file appears only when the whole build
 - `/opt/hydro-fetch/uv.lock`, and labels with the commit and the version.
 
 ## Run
+<!-- passage: run-in-the-image
+system: packaging-and-release
+relies: [file:container/Dockerfile]
+-->
 
 Copy the file to the cluster and run a command in it:
 
@@ -40,6 +57,16 @@ not replace the value in the image. To give one step another value, pass it with
 `--env OMP_NUM_THREADS=4`.
 
 ## Name the image in a run
+<!-- passage: name-the-image
+system: packaging-and-release
+needs: [estate]
+relies: [machine-file:run.image, script:scripts/build_image.py]
+-->
+
+A run is one execution of a project on a machine, made of steps. The
+[machine file](reference/machine-file.md) names the image that every step of a run on a cluster uses,
+as `run.image`: the absolute path of the image file. The package
+[cannot run your project on a cluster yet](limits.md#run-on-a-cluster).
 
 The digest of an image is the SHA-256 of its file. Inside a running image, Apptainer gives the path of
 the file in the variable `APPTAINER_CONTAINER`, so a step can compute the digest of the image it runs in:
@@ -49,4 +76,4 @@ sha256sum "$APPTAINER_CONTAINER"
 ```
 
 Two builds of one commit give two files with two digests. Build once and copy that file; do not build it
-again on the cluster.
+again on the cluster. To add to the package, see [Extending Hydro Fetch](extending.md).

@@ -94,6 +94,7 @@ class SourceEntry:
 
     @property
     def key(self) -> str:
+        """The key of the entry, computed from its keyed content."""
         return _key(self.content())
 
 
@@ -137,6 +138,7 @@ class MethodStep:
 
     @property
     def key(self) -> str:
+        """The key of the step, computed from its keyed content."""
         return _key(self.content())
 
 
@@ -191,6 +193,7 @@ class Identity:
 
     @property
     def entries(self) -> tuple[Entry, ...]:
+        """The source entries followed by the method steps."""
         return (*self.sources, *self.steps)
 
     def fields(self) -> dict[str, str]:
@@ -220,6 +223,7 @@ class History:
 
     @property
     def covered(self) -> bool:
+        """Whether the entries cover the whole request."""
         return self.uncovered is None
 
 

@@ -1,10 +1,10 @@
-"""Comment headers that state every fact exactly, in short words and lines.
+r"""Comment headers that state every fact exactly, in short words and lines.
 
 A fact is one line ``;; name: value`` with the value as ASCII JSON text. A line that goes on
 starts with ``;;`` and three spaces. The text is broken only at its spaces: a word longer than
 40 characters is cut, each piece that goes on ends in one backslash, a backslash of the text is
 written twice, and a space beside another space or at an end of the text is written as its JSON
-code ``\\u0020``. No word is longer than 40 characters and no line longer than 100.
+code ``\u0020``. No word is longer than 40 characters and no line longer than 100.
 """
 
 from __future__ import annotations

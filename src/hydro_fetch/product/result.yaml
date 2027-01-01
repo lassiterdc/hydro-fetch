@@ -5,66 +5,82 @@ version: "1.1"
 
 fields:
   conforms_to:
+    text: "Version of the form that the record follows."
     group: core
     determinism: deterministic
     subsumption: exact
   chain_complete:
+    text: "Whether every input has a record, so that the history reaches back to each retrieval."
     group: core
     determinism: deterministic
     subsumption: exact
   code_identity:
+    text: "Which code wrote the artifact."
     group: core
     determinism: deterministic
     subsumption: not_compared
   config_identity:
+    text: "Which configuration the run used."
     group: core
     determinism: deterministic
     subsumption: not_compared
   value_versions:
+    text: "Labels of the values that the method choices and the shared code give."
     group: core
     determinism: deterministic
     subsumption: exact
   products:
+    text: "Products the result was made from, by role."
     group: core
     determinism: deterministic
     subsumption: contains
   methods:
+    text: "Methods applied to the products, in order."
     group: core
     determinism: deterministic
     subsumption: exact
   periods:
+    text: "Periods the result covers."
     group: core
     determinism: deterministic
     subsumption: contains
   left_out_periods:
+    text: "Periods left out of the result."
     group: core
     determinism: deterministic
     subsumption: contains
   limits:
+    text: "Bounds that the result is held against."
     group: core
     determinism: deterministic
     subsumption: exact
   units:
+    text: "Unit of the values."
     group: physical
     determinism: deterministic
     subsumption: exact
   timestep:
+    text: "Time step of the values, as an ISO 8601 duration."
     group: physical
     determinism: deterministic
     subsumption: exact
   timezone:
+    text: "Time zone of the time stamps."
     group: physical
     determinism: deterministic
     subsumption: exact
   crs:
+    text: "Coordinate reference system of the coordinates."
     group: physical
     determinism: deterministic
     subsumption: exact
   datum:
+    text: "Vertical datum of the levels."
     group: physical
     determinism: deterministic
     subsumption: exact
   time_stamp_position:
+    text: "Whether a time stamp marks the start of its interval, its end or an instant."
     group: physical
     determinism: deterministic
     subsumption: exact
@@ -73,38 +89,47 @@ fields:
       - interval_end
       - instantaneous
   run_id:
+    text: "Identifier of the run that wrote the files."
     group: volatile
     determinism: volatile
     subsumption: not_compared
   run_start:
+    text: "Time the run started."
     group: volatile
     determinism: volatile
     subsumption: not_compared
   run_end:
+    text: "Time the run ended."
     group: volatile
     determinism: volatile
     subsumption: not_compared
   run_duration:
+    text: "How long the run took."
     group: volatile
     determinism: volatile
     subsumption: not_compared
   host:
+    text: "Name of the computer that ran the run."
     group: volatile
     determinism: volatile
     subsumption: not_compared
   scheduler_job_id:
+    text: "Identifier that the job scheduler gave the run."
     group: volatile
     determinism: volatile
     subsumption: not_compared
   published:
+    text: "Time the artifact was first published."
     group: volatile
     determinism: volatile
     subsumption: not_compared
   modified:
+    text: "Time the artifact was last changed."
     group: volatile
     determinism: volatile
     subsumption: not_compared
   acting_agent:
+    text: "Person or program that started the run."
     group: volatile
     determinism: volatile
     subsumption: not_compared

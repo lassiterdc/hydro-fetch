@@ -46,7 +46,7 @@ def old_b(values: list[float | None]) -> list[float]:
 
 
 def _number(**changes: Any) -> dict[str, Any]:
-    return {"type": "float", **changes}
+    return {"text": "an entry of a test", "type": "float", **changes}
 
 
 def _contested(low: float, high: float) -> dict[str, Any]:

@@ -232,6 +232,7 @@ def _shared_name_registry(tmp_path: Path):
     reducer = data["decisions"]["reducer"]
     data["decisions"]["other_reducer"] = {**reducer, "options": {"mean": reducer["options"]["mean"]}}
     result = {
+        "text": "an entry of a test",
         "state": "supported",
         "gives": "result",
         "value_version": "1",
@@ -240,7 +241,12 @@ def _shared_name_registry(tmp_path: Path):
         "kinds": [{"accepts": {"of": "any"}}],
     }
     for name in ("check", "statistic"):
-        data["decisions"][name] = {"owner": "fitness", "policy": "selection_required", "options": {"bias": result}}
+        data["decisions"][name] = {
+            "text": "an entry of a test",
+            "owner": "fitness",
+            "policy": "selection_required",
+            "options": {"bias": result},
+        }
     path = tmp_path / "registry.yaml"
     path.write_text(yaml.safe_dump(data), encoding="utf-8")
     return load_registry(path)
