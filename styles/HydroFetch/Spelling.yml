@@ -1,0 +1,4 @@
+# The American dictionary of Vale and the words of styles/config/vocabularies/HydroFetch.
+extends: spelling
+message: "spelling: %s"
+level: error

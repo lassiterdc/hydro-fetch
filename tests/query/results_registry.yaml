@@ -2,10 +2,12 @@
 # two reducers and two datasets.
 decisions:
   check:
+    text: an entry of a test
     owner: fitness
     policy: selection_required
     options:
       difference:
+        text: an entry of a test
         state: supported
         gives: result
         value_version: "1"
@@ -18,6 +20,7 @@ decisions:
           - accepts: {first: {kind: level, time: period}, second: {kind: level, time: period}}
           - accepts: {first: {kind: level, time: instant}, second: {kind: level, time: instant}}
       wet_days:
+        text: an entry of a test
         state: supported
         gives: result
         value_version: "1"
@@ -29,6 +32,7 @@ decisions:
           - accepts: {value: {kind: rate, time: period}}
           - accepts: {value: {kind: level, time: period}}
       on_grid:
+        text: an entry of a test
         state: supported
         gives: result
         value_version: "1"
@@ -39,13 +43,16 @@ decisions:
           - accepts: {value: {kind: amount, time: period}, grid: any}
         settings:
           threshold:
+            text: an entry of a test
             type: float
             contested: {range: [0, 10]}
   method:
+    text: an entry of a test
     owner: resampling
     policy: selection_required
     options:
       nearest:
+        text: an entry of a test
         state: supported
         gives: product
         value_version: "1"
@@ -65,10 +72,12 @@ decisions:
           - accepts: {input: {kind: level, time: instant}}
             gives: {kind: level, time: instant}
   reducer:
+    text: an entry of a test
     owner: resampling
     policy: selection_required
     options:
       sum:
+        text: an entry of a test
         state: supported
         gives: product
         value_version: "1"
@@ -83,6 +92,7 @@ decisions:
           - accepts: {input: {kind: amount, time: period}}
             gives: {kind: amount, time: period}
       mean:
+        text: an entry of a test
         state: supported
         gives: product
         value_version: "1"
@@ -103,6 +113,7 @@ decisions:
             gives: {kind: level, time: period}
 datasets:
   gauges:
+    text: an entry of a test
     state: supported
     quantities:
       rain: {kind: amount, time: period, closing_file: same_day}

@@ -124,10 +124,12 @@ def test_the_env_variables_choose_the_estate_and_the_machine(tmp_path: Path, mon
     assert [store.name for store in project.stores] == ["mrms_raw", "mrms_daily"]
 
 
-def test_a_machine_file_gives_its_stores_alone(tmp_path: Path):
+def test_a_machine_file_without_description_or_outputs_root_is_refused(tmp_path: Path):
     estate = _write_estate(tmp_path, machine="stores:\n  mrms_raw: /data/mrms_raw\n  mrms_daily: /data/mrms_daily\n")
-    project = load_project("norfolk", "norfolk", estate=estate, machine="desktop", registry=REGISTRY)
-    assert [store.root for store in project.stores] == [Path("/data/mrms_raw"), Path("/data/mrms_daily")]
+
+    error = _refused(lambda: load_project("norfolk", "norfolk", estate=estate, machine="desktop", registry=REGISTRY))
+
+    assert {problem.where for problem in error.problems} == {"description", "outputs_root"}
 
 
 def test_a_project_without_a_store_list_loads_with_no_stores(tmp_path: Path):
@@ -242,7 +244,7 @@ retain_raw: false
 stores_file: stores.yaml
 """
     stores = "stores:\n  mrms_raw: raw-retrieval\n  missing_store: derived\n"
-    machine = "stores:\n  mrms_raw: /data/mrms_raw\n"
+    machine = "description: m\noutputs_root: /out\nstores:\n  mrms_raw: /data/mrms_raw\n"
     estate = _write_estate(tmp_path, fetch=fetch, stores=stores, machine=machine, make_files=())
 
     error = _refused(lambda: load_project("norfolk", "norfolk", estate=estate, machine="desktop", registry=REGISTRY))
@@ -301,7 +303,7 @@ def test_names_that_are_not_plain_lower_case_words_are_refused(tmp_path: Path):
 
 
 def test_a_store_the_machine_file_does_not_name_names_both_store_and_machine(tmp_path: Path):
-    machine = "stores:\n  mrms_raw: /data/mrms_raw\n"
+    machine = "description: m\noutputs_root: /out\nstores:\n  mrms_raw: /data/mrms_raw\n"
     estate = _write_estate(tmp_path, machine=machine)
 
     error = _refused(lambda: load_project("norfolk", "norfolk", estate=estate, machine="desktop", registry=REGISTRY))

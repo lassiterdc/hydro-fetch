@@ -68,10 +68,12 @@ def _registry_text() -> str:
     document = {
         "decisions": {
             "reducer": {
+                "text": "an entry of a test",
                 "owner": "test",
                 "policy": "selection_required",
                 "options": {
                     "mean": {
+                        "text": "an entry of a test",
                         "state": "supported",
                         "gives": "product",
                         "value_version": "1",
@@ -89,10 +91,12 @@ def _registry_text() -> str:
                 },
             },
             "compare": {
+                "text": "an entry of a test",
                 "owner": "test",
                 "policy": "selection_required",
                 "options": {
                     "agreement": {
+                        "text": "an entry of a test",
                         "state": "supported",
                         "gives": "result",
                         "value_version": "agreement-1",
@@ -108,8 +112,13 @@ def _registry_text() -> str:
                         ],
                         "vertical_datum": "refused",
                         "settings": {
-                            "threshold": {"type": "float", "default": 0.1, "ground": "a small amount"},
-                            "share": {"type": "float", "contested": {"range": [0, 1]}},
+                            "threshold": {
+                                "text": "an entry of a test",
+                                "type": "float",
+                                "default": 0.1,
+                                "ground": "a small amount",
+                            },
+                            "share": {"text": "an entry of a test", "type": "float", "contested": {"range": [0, 1]}},
                         },
                     }
                 },
@@ -117,6 +126,7 @@ def _registry_text() -> str:
         },
         "datasets": {
             "gauges": {
+                "text": "an entry of a test",
                 "state": "supported",
                 "quantities": {"rain": {"kind": "rate", "time": "period", "closing_file": "same_day"}},
                 "classes": ["grid"],

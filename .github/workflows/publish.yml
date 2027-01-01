@@ -27,6 +27,8 @@ jobs:
       - id: tag
         run: python3 scripts/release.py conditions --tag "$GITHUB_REF_NAME"
       - run: uv run --locked --extra check python scripts/check_statements.py --tag "$GITHUB_REF_NAME"
+      # A release needs a reading of the pages as they are; for a trial it is only reported.
+      - run: uv run --locked --group docs --python 3.13 python scripts/docs/reading.py check --tag "$GITHUB_REF_NAME"
 
   checks:
     uses: ./.github/workflows/checks.yml

@@ -1,0 +1,12 @@
+# What the rulings of each system ask a page to say: `system`, `statement` and, once a passage says
+# it, `said_by: {page: PAGE, passage: NAME}`. A row without a passage fails once its system is on the
+# list of finished systems. That the way back to the old methods is not mentioned is no statement of
+# a page: `never_shown` of scripts/docs/kinds.yaml keeps it.
+- {system: correction, statement: "0.01 and 20 are the old bounds"}
+- {system: correction, statement: "the two recommended options, with the reason for them"}
+- {system: fitness, statement: "the old limits, as examples"}
+- {system: approach-comparison, statement: "one comparison from Python"}
+- {system: approach-comparison, statement: "nothing on rain gages before they work"}
+- {system: orchestration, statement: "what the check of a bundle does not show"}
+- {system: orchestration, statement: "the first real case of a bundle, as an example"}
+- {system: packaging-and-release, statement: "a release describes no unfinished system", said_by: {page: docs/releasing.md, passage: prepare-the-version}}

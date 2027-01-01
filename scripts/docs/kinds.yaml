@@ -1,0 +1,186 @@
+# The kinds of public text, and what is left out of them. `kinds.py` reads this list, finds every
+# candidate by itself and hands each check its texts; no other script looks for texts.
+#
+# The candidates are: the tracked files that match `prose` or a `files` pattern of a row, the
+# description of the package, the entries of the code, and every file of the finished site.
+# A candidate of no kind and not left out fails. So does a row that finds nothing, unless its
+# `may_be_empty` says why it may.
+#
+# `found` says how the texts of a row are found; the ways of one row add up.
+#   files        patterns for tracked files: `*` stays inside a folder, `**` crosses folders
+#   description  `true`: the description in pyproject.toml
+#   entries      beginnings of names of `reference.entries()`, which gives (name, text) for every
+#                entry of the code
+#   commands     `true`: the commands of `[project.scripts]`, with their entries `command:...`
+#   pages        `listed`: the pages of contents.json; `made`: those of them that hold entries
+#   site         patterns for files of the finished site
+
+# `text_check.py` reads the finished site without `theme_parts`, the words the theme writes by
+# itself, and finds the text of a page under `article`. Each selector has to match something.
+article: article.bd-article
+theme_parts:
+  - "#pst-skip-link"
+  - "#pst-back-to-top"
+  - "#pst-search-dialog"
+  - ".search-button__kbd-shortcut"
+  - ".theme-switch-container"
+  - ".pst-sidebar-collapse"
+  - "p.bd-links__title"
+  - ".onthispage"
+  - ".prev-next-footer"
+  - "footer.bd-footer"
+  - "a.headerlink"
+# `never_shown` lists the words that no file of the finished site holds, its index of the search included.
+
+never_shown: [pre_refactor_method]
+
+prose: ["**/*.md", "**/*.rst", "**/*.txt", "**/*.cff", "**/LICENSE"]
+
+kinds:
+  - name: guide page
+    owner: documentation-and-examples
+    source: the pages written in docs/
+    checks: [form, links, vale, repeats, passages, agreement]
+    found: {files: ["docs/**/*.md"]}
+
+  - name: made page
+    owner: the system whose code it shows
+    source: the pages that reference.py writes from the code
+    checks: [complete, links, vale]
+    found: {pages: made}
+
+  - name: text of an entry
+    owner: the system whose code holds it
+    source: the code and its data files
+    checks: [present, vale, repeats]
+    found:
+      entries:
+        - "project-file:"
+        - "store-list:"
+        - "machine-file:"
+        - "rule:"
+        - "decision:"
+        - "option:"
+        - "setting:"
+        - "dataset:"
+        - "class:"
+        - "form:"
+        - "record:"
+        - "result-record:"
+
+  - name: docstring that is shown
+    owner: the system whose code holds it
+    source: the functions and classes of functions.yaml
+    checks: [ruff, griffe, vale]
+    found: {entries: ["function:"]}
+
+  - name: README, also the description on PyPI
+    owner: documentation-and-examples
+    source: README.md
+    checks: [links, vale, repeats, passages, agreement]
+    found: {files: ["README.md"]}
+
+  - name: list of changes
+    owner: packaging-and-release
+    source: HISTORY.md
+    checks: [vale]
+    found: {files: ["HISTORY.md"]}
+
+  - name: file for contributors
+    owner: packaging-and-release
+    source: CONTRIBUTING.md
+    checks: [links, vale, repeats, passages, agreement]
+    found: {files: ["CONTRIBUTING.md"]}
+
+  - name: help of the commands
+    owner: orchestration
+    source: the parsers and exit statuses of the commands
+    checks: [present, vale]
+    found: {commands: true}
+    may_be_empty: the package has no command yet
+
+  - name: example files with their data
+    owner: documentation-and-examples
+    source: src/hydro_fetch/examples/
+    checks: [source, version, terms]
+    found: {files: ["src/hydro_fetch/examples/**"]}
+    may_be_empty: no example is built yet
+
+  - name: package description and citation
+    owner: packaging-and-release
+    source: "`description` in pyproject.toml, CITATION.cff"
+    checks: [vale, repeats, statements]
+    found: {description: true, files: ["CITATION.cff"]}
+
+  - name: menus and notices of ours
+    owner: documentation-and-examples
+    source: every page of the site, outside the article
+    checks: [vale]
+    found: {pages: listed}
+
+  - name: page the site program adds
+    owner: documentation-and-examples
+    source: the search page, the index of names and the page for an absent address
+    checks: [links, vale]
+    found: {site: ["search/index.html", "genindex/index.html", "404.html", "404/index.html"]}
+
+left_out:
+  - name: openwiki/
+    reason: generated notes for people who work on the code; they are no part of what is published
+    found: {files: ["openwiki/**"]}
+
+  - name: _old_code_to_refactor/
+    reason: code of before, which nothing imports and which goes when it is replaced
+    found: {files: ["_old_code_to_refactor/**"]}
+
+  - name: tests/
+    reason: notes and data of the tests; they address whoever changes a test
+    found: {files: ["tests/**"]}
+
+  - name: LICENSE
+    reason: the wording of the licence is not ours to change
+    found: {files: ["LICENSE"]}
+
+  - name: THIRD_PARTY_NOTICES.md
+    reason: the notices of other projects are quoted as they give them
+    found: {files: ["THIRD_PARTY_NOTICES.md"]}
+
+  - name: src/hydro_fetch/delivery/README.md
+    reason: its text moves to the guide page on delivery, and the file is deleted then
+    found: {files: ["src/hydro_fetch/delivery/README.md"]}
+    may_be_empty: the file is deleted once its text is in the guide
+
+  - name: entries for scripts and files
+    reason: what a passage can rely on; they hold no text that is published
+    found: {entries: ["script:", "file:"]}
+    may_be_empty: reference.py lists no script or file as an entry; a passage names them
+
+  - name: word list of the spelling rule
+    reason: the words that Vale accepts; the file is read by the check and is not published
+    found: {files: ["styles/**/*.txt"]}
+    may_be_empty: there is no list when the dictionary holds every word
+
+  - name: scripts and icons of the theme
+    reason: made by the theme and by Sphinx, not written by us
+    found:
+      site:
+        - "_static/**/*.js"
+        - "_static/**/*.map"
+        - "_static/**/*.css"
+        - "_static/**/*.png"
+        - "_static/**/*.svg"
+        - "_static/**/*.woff2"
+        - "_static/**/*.txt"
+
+  - name: unused template of the theme
+    reason: it holds links that lead nowhere
+    found: {site: ["_static/webpack-macros.html"]}
+    may_be_empty: the build removes it
+
+  - name: copies of the pages as written
+    reason: Sphinx puts them beside the pages; their text is read at its source
+    found: {site: ["_sources/**"]}
+
+  - name: indexes that Sphinx makes
+    reason: the index of the search, the list of link targets and the record of the build hold no text of their own
+    found: {site: ["searchindex.js", "objects.inv", ".buildinfo"]}

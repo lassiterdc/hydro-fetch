@@ -1,0 +1,128 @@
+# Calls that cannot be followed from the source: a function held in a variable, or fetched by a
+# name worked out at run time. Each row gives the function the call stands in, the call, and one of:
+#   functions: [NAME, ...]   the functions it can be
+#   options_of: [SYSTEM]     every option of that owner in the registry
+#   formats: reader|writer   that function of every delivery form
+#   from_caller: REASON      the function comes from the caller, which names it
+- in: hydro_fetch.acquisition.transfer.LocalSource._attempt
+  call: clock()
+  functions: [hydro_fetch.acquisition.transfer._utcnow]
+- in: hydro_fetch.acquisition.transfer.S3Source._attempt
+  call: clock()
+  functions: [hydro_fetch.acquisition.transfer._utcnow]
+- in: hydro_fetch.acquisition.transfer._PauseGate.wait
+  call: self._clock()
+  functions: [hydro_fetch.acquisition.transfer._utcnow]
+- in: hydro_fetch.acquisition.transfer._PauseGate.wait
+  call: self._sleep(remaining)
+  from_caller: "each source hands in its own sleep"
+- in: hydro_fetch.acquisition.transfer._parse_retry_after
+  call: clock()
+  functions: [hydro_fetch.acquisition.transfer._utcnow]
+- in: hydro_fetch.acquisition.transfer._run
+  call: clock()
+  functions: [hydro_fetch.acquisition.transfer._utcnow]
+- in: hydro_fetch.acquisition.transfer._run
+  call: action()
+  from_caller: "each source hands in its own page or file reading"
+- in: hydro_fetch.acquisition.transfer._run
+  call: retrying(guarded)
+  from_caller: "tenacity runs `guarded`, a function written inside this one"
+- in: hydro_fetch.delivery.changes._filled
+  call: "fill(index, changed[:, position])"
+  from_caller: "each option that fills gaps writes `fill` in its own code"
+- in: hydro_fetch.delivery.changes.apply
+  call: "implementation(step)(data, **step.settings)"
+  options_of: [delivery]
+- in: hydro_fetch.delivery.deliver.deliver
+  call: "form_spec.check(data, fields, settings)"
+  functions: [hydro_fetch.delivery.rain_gage.check, hydro_fetch.delivery.shapes.check, hydro_fetch.delivery.swmm_series.check]
+- in: hydro_fetch.product.container.open_artifact
+  call: "getattr(import_module(module), attribute)(path, decode=decode)"
+  formats: reader
+- in: hydro_fetch.product.emit._write_under
+  call: "writer(artifact.data, staged, fields=record.fields if fields is None else fields, record=record.in_band())"
+  formats: writer
+- in: hydro_fetch.product.emit._writes_directory
+  call: "writer(xr.Dataset(), probe, fields={}, record='{}')"
+  formats: writer
+- in: hydro_fetch.product.identity._parse_entry
+  call: "kind(**body, final=None if final is None else Final(**final))"
+  functions: [hydro_fetch.product.identity.SourceEntry, hydro_fetch.product.identity.MethodStep]
+- in: hydro_fetch.query.entries._dataset_facts
+  call: "report('followed.dataset', DatasetUse(label, entry, name, dataset))"
+  from_caller: "`follow_entries` writes `report` in its own code"
+- in: hydro_fetch.query.entries._follow_step
+  call: "report('followed.kind', KindRefusal(use, str(exc)))"
+  from_caller: "`follow_entries` writes `report` in its own code"
+- in: hydro_fetch.query.entries._follow_step
+  call: "report('followed.step', use)"
+  from_caller: "`follow_entries` writes `report` in its own code"
+- in: hydro_fetch.query.entries._follow_step
+  call: visit(target)
+  from_caller: "`follow_entries` writes `visit` in its own code"
+- in: hydro_fetch.query.entries.follow_entries
+  call: "check(scope, fact)"
+  functions: [hydro_fetch.query.rules.run]
+- in: hydro_fetch.query.rules.run
+  call: item.check(reading)
+  # Every function that `@rule` registers.
+  functions:
+    - hydro_fetch.query.rules.one_source_for_an_entry
+    - hydro_fetch.query.rules.input_entry_states_no_datum
+    - hydro_fetch.query.rules.entry_without_stations_needs_a_location
+    - hydro_fetch.query.rules.raw_store_is_stated_for_datasets
+    - hydro_fetch.query.rules.time_in_order
+    - hydro_fetch.query.rules.excluded_period_in_order
+    - hydro_fetch.query.rules.excluded_period_names_one_thing
+    - hydro_fetch.query.rules.excluded_period_names_a_product
+    - hydro_fetch.query.rules.wanted_result_names_a_product
+    - hydro_fetch.query.rules.delivery_names_a_product
+    - hydro_fetch.query.rules.comparison_names_differ
+    - hydro_fetch.query.rules.comparison_period_in_order
+    - hydro_fetch.query.rules.comparison_names_a_product
+    - hydro_fetch.query.rules.stores_file_is_stated_for_stores
+    - hydro_fetch.query.rules.input_names_an_entry
+    - hydro_fetch.query.rules.inputs_make_no_circle
+    - hydro_fetch.query.rules.datasets_supply_the_quantity
+    - hydro_fetch.query.rules.datum_only_for_a_level
+    - hydro_fetch.query.rules.step_choice_fits_the_registry
+    - hydro_fetch.query.rules.preserved_step_is_accepted
+    - hydro_fetch.query.rules.dataset_without_a_grid_needs_a_station
+    - hydro_fetch.query.rules.step_gives_a_product
+    - hydro_fetch.query.rules.step_has_its_feature_file
+    - hydro_fetch.query.rules.feature_file_is_used
+    - hydro_fetch.query.rules.file_leaves_supplied_settings_out
+    - hydro_fetch.query.rules.step_inputs_name_roles_of_the_option
+    - hydro_fetch.query.rules.step_leaves_one_role_for_the_main_input
+    - hydro_fetch.query.rules.step_kinds_fit_the_option
+    - hydro_fetch.query.rules.shared_name_is_qualified
+    - hydro_fetch.query.rules.wanted_result_fits_its_products
+    - hydro_fetch.query.rules.limit_has_a_bound
+    - hydro_fetch.query.rules.limit_bounds_in_order
+    - hydro_fetch.query.rules.period_ends_after_it_starts
+    - hydro_fetch.query.rules.period_names_differ
+    - hydro_fetch.query.rules.raw_store_is_a_listed_raw_store
+    - hydro_fetch.query.rules.compared_store_is_listed
+    - hydro_fetch.query.rules.listed_store_has_a_root
+    - hydro_fetch.query.rules.machine_names_a_mode
+    - hydro_fetch.query.rules.cluster_mode_has_its_settings
+    - hydro_fetch.query.rules.requests_state_a_default
+- in: hydro_fetch.query.rules.validated
+  call: handler(raw)
+  from_caller: "Pydantic hands in its own validation of the model"
+- in: hydro_fetch.query.verdict._area_shape
+  call: read(text)
+  from_caller: "the two readers are written in this function"
+- in: hydro_fetch.acquisition.input._first_true
+  call: predicate(mid)
+  from_caller: "each caller writes the test of the search in its own code"
+- in: hydro_fetch.acquisition.input._last_true
+  call: predicate(mid)
+  from_caller: "each caller writes the test of the search in its own code"
+- in: hydro_fetch.query.region.read_features
+  call: "_frame_reader(source, 'features.file')()"
+  from_caller: "`_frame_reader` gives back a reader written in it"
+- in: hydro_fetch.query.region.read_location
+  call: frame_of()
+  from_caller: "`_frame_reader` gives back a reader written in it"

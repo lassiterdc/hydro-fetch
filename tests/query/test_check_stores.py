@@ -49,7 +49,9 @@ def write_estate(
     frame.to_file(project / name, driver="GeoJSON")
     (estate / "machines").mkdir()
     roots = {name: str(root) for name, (_, root) in stores.items()}
-    (estate / "machines" / "desk.yaml").write_text(yaml.safe_dump({"stores": roots}), encoding="utf-8")
+    (estate / "machines" / "desk.yaml").write_text(
+        yaml.safe_dump({"description": "m", "outputs_root": "/out", "stores": roots}), encoding="utf-8"
+    )
     return estate
 
 

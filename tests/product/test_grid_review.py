@@ -28,7 +28,7 @@ def test_a_dataset_without_a_quantity_is_refused_with_its_entry(tmp_path):
     path = tmp_path / "options.yaml"
     path.write_text(
         "decisions: {}\ndatasets:\n"
-        "  z: {state: supported, quantities: {}, classes: [grid], axes: [valid_time], arose: observed,\n"
+        "  z: {text: an entry of a test, state: supported, quantities: {}, classes: [grid], axes: [valid_time], arose: observed,\n"
         "      version: '1', first_day: '2024-01-01', grid: {crs: EPSG:4326, x: [0, 1], y: [0, 1], nx: 1, ny: 1}}\n"
         "shared:\n"
         "  value_version: '1'\n"

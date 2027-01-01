@@ -105,7 +105,31 @@ def corpus(args: argparse.Namespace) -> None:
 
 
 def docs(args: argparse.Namespace) -> None:
-    uv("--extra", "docs", "mkdocs", "build", "--strict")
+    """Every part of the documentation checks. All of them run; a failed one fails the step."""
+    group = ("--group", "docs", "--python", "3.13")
+    parts = (
+        (*group, "--extra", "test", "python", "-m", "pytest", "-q", "tests/documentation"),
+        (*group, "python", "scripts/docs/kinds.py"),
+        (*group, "python", "scripts/docs/build.py"),
+        (*group, "python", "scripts/docs/text_check.py"),
+        (*group, "python", "scripts/docs/repeats.py"),
+        (*group, "python", "scripts/docs/review.py", "check"),
+    )
+    failed = []
+    try:
+        base = accepted_base()
+    except StepError as reason:
+        failed.append(str(reason))
+    else:
+        against = ("--base", base) if base else ()
+        parts += ((*group, "python", "scripts/docs/changes.py", *against),)
+    for part in parts:
+        try:
+            uv(*part)
+        except StepError as reason:
+            failed.append(str(reason))
+    if failed:
+        raise StepError("\n".join(failed))
 
 
 def scan(args: argparse.Namespace) -> None:

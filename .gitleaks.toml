@@ -9,6 +9,10 @@ title = "references into private records"
 id = "decision-or-record-number"
 regex = '''\b(?:ADR|DR|D|U|UC|UG|TO|OD|OI|O)-\d+[a-z]?\b'''
 
+  [[rules.allowlists]]
+  description = "the stored name lists of other libraries are compressed and hold these bytes by chance"
+  paths = ['''(?:^|/)scripts/docs/inventories/[a-z]+\.inv$''']
+
 [[rules]]
 id = "letter-named-decision"
 regex = '''\bADR-[a-z]\b'''
@@ -17,9 +21,23 @@ regex = '''\bADR-[a-z]\b'''
 id = "constraint-or-review-label"
 regex = '''\b(?:C-[UDE]\d+|R\d{2,})\b'''
 
+  [[rules.allowlists]]
+  description = "the stored name lists of other libraries are compressed and hold these bytes by chance"
+  paths = ['''(?:^|/)scripts/docs/inventories/[a-z]+\.inv$''']
+
 [[rules]]
 id = "two-or-three-digit-decision"
 regex = '''\bD\d{2,3}\b'''
+
+  [[rules.allowlists]]
+  description = "the stored name lists of other libraries are compressed and hold these bytes by chance"
+  paths = ['''(?:^|/)scripts/docs/inventories/[a-z]+\.inv$''']
+
+  [[rules.allowlists]]
+  description = "pyproject.toml names two rules of Ruff"
+  condition = "AND"
+  paths = ['''(?:^|/)pyproject\.toml$''']
+  regexes = ['''^D1(05|07)$''']
 
 [[rules]]
 id = "chunk-number"

@@ -1,4 +1,4 @@
-"""Hydro Fetch: Retrieve and process hydrologic datasets including MRMS radar rainfall and AORC precipitation data."""
+"""Rainfall and water-level data for hydrologic models."""
 
 from importlib.metadata import distributions
 
@@ -16,15 +16,3 @@ def _installed_version() -> str:
 
 
 __version__ = _installed_version()
-
-
-def hello(name: str) -> str:
-    """Return a greeting string.
-
-    Args:
-        name: The name to greet.
-
-    Returns:
-        A greeting string.
-    """
-    return f"Hello, {name}!"

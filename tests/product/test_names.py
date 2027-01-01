@@ -48,10 +48,12 @@ from hydro_fetch.product.result import is_result_file
 REGISTRY = """
 decisions:
   estimator:
+    text: an entry of a test
     owner: correction
     policy: selection_required
     options:
       ratio:
+        text: an entry of a test
         state: supported
         gives: product
         value_version: "1"
@@ -64,10 +66,12 @@ decisions:
           - accepts: {input: {kind: rate, time: period}}
             gives: {kind: rate, time: period}
   compare:
+    text: an entry of a test
     owner: test
     policy: selection_required
     options:
       agreement:
+        text: an entry of a test
         state: supported
         gives: result
         value_version: "1"
@@ -78,6 +82,7 @@ decisions:
         vertical_datum: refused
 datasets:
   gauges:
+    text: an entry of a test
     state: supported
     quantities:
       rain: {kind: rate, time: period, closing_file: same_day}

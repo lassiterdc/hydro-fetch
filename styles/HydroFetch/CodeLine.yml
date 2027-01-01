@@ -1,0 +1,10 @@
+# A line number of our code goes stale with the next change. The source is looked at, because
+# the reference stands in code or in the address of a link.
+extends: existence
+message: "a line number of our code is no reference: %s"
+level: error
+nonword: true
+scope: raw
+vocab: false
+raw:
+  - '(?:[\w.-]+/)*[\w-]+\.py:\d+|[Ll]ines? \d+(?:\s*(?:-|to|and)\s*\d+)? of (?:<[^>]*>|`)*(?:[\w.-]+/)*[\w-]+\.py|#L\d+(?:-L\d+)?'

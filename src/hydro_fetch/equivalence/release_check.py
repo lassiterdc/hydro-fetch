@@ -10,8 +10,10 @@ pytest's exit code. For each released system it checks the whole inventory (ever
 and all its declared cases) against the tests that ran, and four kinds of evidence: a VOID, a
 missing, outdated or damaged stored value, an old-against-today difference without a ruling, and
 an old text that never ran and has no ruling. Every other system is printed with its waiting and
-evidence counts. With ``--tag``, HISTORY.md must name every unreleased system for that version and
-user documentation must not describe one.
+evidence counts. With ``--tag``, HISTORY.md must name every unreleased system for that version, and
+no passage of the user documentation may be about one or need one; the marks of the passages say
+which. A trial version (``rc``) only reports the passages of ``docs/``. The README is part of the
+package: its words are searched for the names too, and it stops a trial version as well.
 """
 
 from __future__ import annotations
@@ -40,6 +42,8 @@ _SKIPPED = {"__init__.py", "conftest.py"}
 _HISTORY = "HISTORY.md"
 _DOC_FILE = "README.md"
 _DOC_FOLDER = "docs"
+_PASSAGES = Path("scripts", "docs", "passages.py")
+_TRIAL_TAG = re.compile(r"rc\d+$")
 _COUNTS = ("passed", "waiting", "retrofit", "skipped", "VOID", "failed", "accepted_corrections")
 
 
@@ -485,22 +489,48 @@ def _doc_files(root: Path) -> list[Path]:
     return found
 
 
-def _docs_problems(root: Path, systems: Iterable[str]) -> list[str]:
-    problems: list[str] = []
-    names = list(systems)
+def _passage_reader() -> Any:
+    """The one reader of the marks of passages, of the checkout this module is run from."""
+    path = Path(__file__).resolve().parents[3] / _PASSAGES
+    return reference_values.load_module_file(path, prefix="_release_check")
+
+
+def _docs_problems(
+    root: Path, unreleased: Sequence[str], systems: Sequence[str], *, trial: bool
+) -> tuple[list[str], list[str]]:
+    """What the user documentation says about unreleased systems: the stops and the reports."""
+    passages = _passage_reader()
+    stops: list[str] = []
+    reports: list[str] = []
     for path in _doc_files(root):
-        try:
-            lines = path.read_text(encoding="utf-8", errors="replace").splitlines()
-        except OSError as error:
-            problems.append(f"{path.relative_to(root).as_posix()}: cannot be read: {error}")
-            continue
         relative = path.relative_to(root).as_posix()
-        for name in names:
+        try:
+            text = path.read_text(encoding="utf-8", errors="replace")
+        except OSError as error:
+            stops.append(f"{relative}: cannot be read: {error}")
+            continue
+        readme = relative == _DOC_FILE
+        found, wrong = passages.read(relative, text, systems)
+        # A mark that is absent or wrong hides what its passage is about.
+        (reports if trial else stops).extend(wrong)
+        judged = reports if trial and not readme else stops
+        for passage in found:
+            for name in unreleased:
+                if name == passage.system or name in passage.needs:
+                    verb = "describes" if name == passage.system else "needs"
+                    judged.append(
+                        f"{relative}:{passage.line}: passage `{passage.name}`: "
+                        f"user documentation {verb} unreleased system {name}"
+                    )
+        if not readme:
+            continue
+        lines = passages.without_marks(text).splitlines()
+        for name in unreleased:
             for number, line in enumerate(lines, 1):
                 if _mentions(line, name):
-                    problems.append(f"{relative}:{number}: user documentation describes unreleased system {name}")
+                    stops.append(f"{relative}:{number}: user documentation describes unreleased system {name}")
                     break
-    return problems
+    return stops, reports
 
 
 def decide(root: Path, report: RunReport, *, tag: str | None = None) -> Decision:
@@ -568,7 +598,10 @@ def decide(root: Path, report: RunReport, *, tag: str | None = None) -> Decision
             reports.extend(f"{system.name}: {problem}" for problem in gaps)
     if tag is not None and unreleased:
         stops.extend(_history_problems(root, tag, unreleased))
-        stops.extend(_docs_problems(root, unreleased))
+        trial = _TRIAL_TAG.search(tag) is not None
+        held, told = _docs_problems(root, unreleased, [system.name for system in systems], trial=trial)
+        stops.extend(held)
+        reports.extend(told)
     return Decision(tuple(stops), tuple(reports), tuple(outcomes))
 
 

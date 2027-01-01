@@ -29,10 +29,12 @@ from hydro_fetch.product.transform import Disposition, identity_map
 REGISTRY = """
 decisions:
   reducer:
+    text: an entry of a test
     owner: resampling
     policy: selection_required
     options:
       total:
+        text: an entry of a test
         state: supported
         gives: product
         value_version: "1"
@@ -45,6 +47,7 @@ decisions:
           - accepts: {input: {kind: rate, time: period}}
             gives: {kind: amount, time: period}
       smooth:
+        text: an entry of a test
         state: supported
         gives: product
         value_version: "1"
@@ -63,9 +66,10 @@ decisions:
             gives: {kind: level, time: instant}
           - accepts: {input: {kind: level, time: period}}
             gives: {kind: level, time: period}
-      quantile: {state: enabled_future}
+      quantile: {text: an entry of a test, state: enabled_future}
 datasets:
   mixed:
+    text: an entry of a test
     state: supported
     quantities:
       rain: {kind: rate, time: period, closing_file: same_day}
@@ -379,7 +383,8 @@ def test_an_option_no_longer_in_the_registry_lets_the_statement_stand(tmp_path, 
         run_context=RUN,
     )
     changed = REGISTRY.replace(
-        "      total:\n        state: supported", "      total:\n        state: enabled_future"
+        "      total:\n        text: an entry of a test\n        state: supported",
+        "      total:\n        text: an entry of a test\n        state: enabled_future",
     ).replace(
         '        gives: product\n        value_version: "1"\n        implementation: "m:f"\n'
         "        window_dependence: {temporal: dependent, spatial: independent}\n"

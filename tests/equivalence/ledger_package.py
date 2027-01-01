@@ -57,10 +57,12 @@ def plain_step(value):
 
 REGISTRY = """decisions:
   choose_a:
+    text: an entry of a test
     owner: small
     policy: selection_required
     options:
       current:
+        text: an entry of a test
         state: supported
         gives: product
         value_version: "1"
@@ -74,14 +76,17 @@ REGISTRY = """decisions:
             gives: {{kind: amount, time: period}}
         settings:
           scale:
+            text: an entry of a test
             type: float
             default: 1.0
             ground: the default scale
           flavour:
+            text: an entry of a test
             type: str
             default: plain
             ground: the current side only
       legacy_a:
+        text: an entry of a test
         state: supported
         gives: product
         value_version: "1"
@@ -96,27 +101,33 @@ REGISTRY = """decisions:
         known_issues: [differs from the old code]
         settings:
           scale:
+            text: an entry of a test
             type: float
             default: 1.0
             ground: the default scale
           extra:
+            text: an entry of a test
             type: str
             contested: {{values: [one, two]}}
           pair_id:
+            text: an entry of a test
             type: str
             default: pair-a
             ground: names the pair
             relation: not_compared
           ledger_version:
+            text: an entry of a test
             type: str
             default: "{version}"
             ground: the version of the ledger
             relation: not_compared
   choose_b:
+    text: an entry of a test
     owner: small
     policy: selection_required
     options:
       current:
+        text: an entry of a test
         state: supported
         gives: product
         value_version: "1"
@@ -130,10 +141,12 @@ REGISTRY = """decisions:
             gives: {{kind: amount, time: period}}
         settings:
           span:
+            text: an entry of a test
             type: int
             default: 1
             ground: one step
       legacy_b:
+        text: an entry of a test
         state: supported
         gives: product
         value_version: "1"
@@ -148,24 +161,29 @@ REGISTRY = """decisions:
         known_issues: [sorts differently with a tie]
         settings:
           span:
+            text: an entry of a test
             type: int
             default: 1
             ground: one step
           pair_id:
+            text: an entry of a test
             type: str
             default: pair-b
             ground: names the pair
             relation: not_compared
           ledger_version:
+            text: an entry of a test
             type: str
             default: "{version}"
             ground: the version of the ledger
             relation: not_compared
   choose_c:
+    text: an entry of a test
     owner: small
     policy: selection_required
     options:
       current:
+        text: an entry of a test
         state: supported
         gives: product
         value_version: "1"
@@ -178,10 +196,12 @@ REGISTRY = """decisions:
           - accepts: {{input: {{kind: amount, time: period}}}}
             gives: {{kind: amount, time: period}}
   choose_plain:
+    text: an entry of a test
     owner: small
     policy: selection_required
     options:
       fixed:
+        text: an entry of a test
         state: supported
         gives: product
         value_version: "1"
@@ -195,6 +215,7 @@ REGISTRY = """decisions:
             gives: {{kind: amount, time: period}}
 datasets:
   gauges:
+    text: an entry of a test
     state: supported
     quantities:
       rain: {{kind: amount, time: period, closing_file: next_day}}

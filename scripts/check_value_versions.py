@@ -34,7 +34,8 @@ other state that cannot be read.
 Owners are `shared` for the code all products share and `<decision>.<option>` for one
 supported option. An option's inputs are its registry entry without `value_version` and
 `known_issues`, its implementation module, and every package module that module imports,
-unless `emit.py` reaches that module too. The shared inputs are `profile.yaml`, the
+unless `emit.py` reaches that module too. The `text` of an entry is no input: it says what the
+entry is. The shared inputs are `profile.yaml`, `result.yaml`, the
 `shared.libraries`, `units` and `datasets` of `options.yaml` as parsed data, and every package
 file that belongs to no option and is not named in `computes_no_value`.
 
@@ -64,6 +65,7 @@ DEFAULT_ROOT = Path(__file__).resolve().parent.parent
 PACKAGE_REL = Path("src/hydro_fetch")
 REGISTRY_REL = PACKAGE_REL / "product" / "options.yaml"
 PROFILE_REL = PACKAGE_REL / "product" / "profile.yaml"
+RESULT_REL = PACKAGE_REL / "product" / "result.yaml"
 STATEMENTS_REL = Path("value_statements.yaml")
 PYPROJECT_REL = Path("pyproject.toml")
 SHARED_OWNER = "shared"
@@ -73,6 +75,7 @@ CHANGES = ("new", "same", "removed")
 STATEMENT_KEYS = ("not_numerical", "computes_no_value", "computed_imports", "shared", "options")
 REGISTRY_REL_TEXT = REGISTRY_REL.as_posix()
 PROFILE_REL_TEXT = PROFILE_REL.as_posix()
+RESULT_REL_TEXT = RESULT_REL.as_posix()
 
 HEADER = """# Statements of the values this package computes.
 #
@@ -528,7 +531,7 @@ def scan_package(root: Path, registry: Any, profile: Any, statements: Statements
         for relative in files
         if relative not in owned_by_option
         and relative not in excluded_files
-        and relative not in (REGISTRY_REL_TEXT, PROFILE_REL_TEXT)
+        and relative not in (REGISTRY_REL_TEXT, PROFILE_REL_TEXT, RESULT_REL_TEXT)
     )
     return PackageInputs(root=root, option_files=option_files, shared_files=shared_files, refusals=refusals)
 
@@ -553,10 +556,31 @@ def _file_part(root: Path, relative: str) -> dict[str, Any]:
     return {"kind": "file", "path": relative, "sha256": hashlib.sha256(data).hexdigest()}
 
 
+def _without_text(entry: Any) -> Any:
+    """Return an entry without its `text`, which says what it is and computes no value."""
+    return {key: value for key, value in entry.items() if key != "text"} if isinstance(entry, dict) else entry
+
+
+def _entries_without_text(entries: Any) -> Any:
+    """Apply `_without_text` to each entry of a mapping of named entries."""
+    if not isinstance(entries, dict):
+        return entries
+    return {name: _without_text(entry) for name, entry in entries.items()}
+
+
+def _form_without_text(form: Any) -> Any:
+    """Return `profile.yaml` or `result.yaml` without the texts of its entries."""
+    if not isinstance(form, dict):
+        return form
+    return {name: _entries_without_text(part) for name, part in form.items()}
+
+
 def option_digest(root: Path, owner: str, registry: Any, inputs: PackageInputs) -> str:
-    entry = dict(registry_options(registry)[owner])
+    entry = dict(_without_text(registry_options(registry)[owner]))
     entry.pop("value_version", None)
     entry.pop("known_issues", None)
+    if "settings" in entry:
+        entry["settings"] = _entries_without_text(entry["settings"])
     parts: list[dict[str, Any]] = [{"kind": "entry", "entry": entry}]
     for relative in inputs.option_files.get(owner, []):
         parts.append(_file_part(root, relative))
@@ -566,11 +590,17 @@ def option_digest(root: Path, owner: str, registry: Any, inputs: PackageInputs) 
 def shared_digest(root: Path, registry: Any, profile: Any, inputs: PackageInputs) -> str:
     shared = _shared_entry(registry) or {}
     parts: list[dict[str, Any]] = [
-        {"kind": "profile", "data": profile},
+        {"kind": "profile", "data": _form_without_text(profile)},
         {"kind": "shared_libraries", "data": shared.get("libraries")},
         {"kind": "units", "data": registry.get("units") if isinstance(registry, dict) else None},
-        {"kind": "datasets", "data": registry.get("datasets") if isinstance(registry, dict) else None},
+        {
+            "kind": "datasets",
+            "data": _entries_without_text(registry.get("datasets") if isinstance(registry, dict) else None),
+        },
     ]
+    if (root / RESULT_REL).exists():
+        result = _read_yaml(root / RESULT_REL, "result.yaml")
+        parts.append({"kind": "result", "data": _form_without_text(result)})
     for relative in inputs.shared_files:
         parts.append(_file_part(root, relative))
     return _digest(parts)

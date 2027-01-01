@@ -1,4 +1,4 @@
-"""The worked example of the usage page resolves and prints what the page says."""
+"""The worked example of the page on the project folder resolves and prints what the page says."""
 
 from __future__ import annotations
 
@@ -13,7 +13,7 @@ from hydro_fetch.query import command, request
 
 pytestmark = pytest.mark.filterwarnings("ignore::hydro_fetch.product.options.KnownIssueWarning")
 
-PAGE = Path(__file__).resolve().parents[2] / "docs" / "usage.md"
+PAGE = Path(__file__).resolve().parents[2] / "docs" / "projects.md"
 _BLOCK = re.compile(r"<!-- example: (.+?) -->\n```\w+\n(.*?)\n```", re.DOTALL)
 _DIGEST = re.compile(r"[0-9a-f]{64}")
 

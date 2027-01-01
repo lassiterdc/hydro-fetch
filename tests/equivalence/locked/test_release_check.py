@@ -517,6 +517,12 @@ def test_the_outcome_list_can_print_the_facts_and_one_github_notice(tmp_path):
     assert "1 tests" in notice and "digest " in notice
 
 
+def _page(system: str, text: str, needs: str = "") -> str:
+    return (
+        f"# Usage\n<!-- passage: usage\nsystem: {system}\nneeds: [{needs}]\nrelies: nothing\nbecause: x\n-->\n{text}\n"
+    )
+
+
 def test_the_tag_check_requires_history_and_no_user_documentation(tmp_path, monkeypatch):
     root, _ = _repository(tmp_path, monkeypatch, {"fitness": True, "normalization": False}, [])
     report = _report(["fitness", "normalization"], {"fitness": {"passed": 1}})
@@ -526,7 +532,7 @@ def test_the_tag_check_requires_history_and_no_user_documentation(tmp_path, monk
     )
     docs = root / "docs"
     docs.mkdir()
-    (docs / "usage.md").write_text("# Usage\n\nThe acquisition system downloads data.\n", encoding="utf-8")
+    (docs / "usage.md").write_text(_page("fitness", "The acquisition system downloads data."), encoding="utf-8")
     decision = _decision(root, report, tag="v1.0.0")
     assert decision.passes, decision.stops
     (root / "HISTORY.md").write_text("# Changelog\n\n## v1.0.0\n\n- nothing to report.\n", encoding="utf-8")
@@ -537,10 +543,47 @@ def test_the_tag_check_requires_history_and_no_user_documentation(tmp_path, monk
         "# Changelog\n\n## v1.0.0\n\n- normalization.\n",
         encoding="utf-8",
     )
-    (docs / "usage.md").write_text("# Usage\n\nThe normalization system is documented here.\n", encoding="utf-8")
+    (docs / "usage.md").write_text(_page("normalization", "Text."), encoding="utf-8")
     decision = _decision(root, report, tag="v1.0.0")
     assert not decision.passes
     assert any("user documentation describes unreleased system normalization" in stop for stop in decision.stops)
+
+
+@pytest.mark.parametrize(
+    ("page", "told"),
+    [
+        (_page("normalization", "Text."), "describes unreleased system normalization"),
+        (_page("fitness", "Text.", "normalization"), "needs unreleased system normalization"),
+        ("# Usage\n\nNo mark.\n", "docs/usage.md:1: the passage has no mark"),
+        (_page("normalisation", "Text."), "there is no system `normalisation`"),
+    ],
+)
+def test_a_passage_stops_a_release_and_is_only_reported_for_a_trial(tmp_path, monkeypatch, page, told):
+    root, _ = _repository(tmp_path, monkeypatch, {"fitness": True, "normalization": False}, [])
+    report = _report(["fitness", "normalization"], {"fitness": {"passed": 1}})
+    (root / "HISTORY.md").write_text("## 1.0.0\n\nnormalization\n\n## 1.0.0rc1\n\nnormalization\n", encoding="utf-8")
+    (root / "docs").mkdir()
+    (root / "docs" / "usage.md").write_text(page, encoding="utf-8")
+    release = _decision(root, report, tag="v1.0.0")
+    assert any(told in stop for stop in release.stops), release.stops
+    trial = _decision(root, report, tag="v1.0.0rc1")
+    assert trial.passes, trial.stops
+    assert any(told in line for line in trial.reports), trial.reports
+
+
+def test_the_readme_stops_a_release_and_a_trial_by_its_words_and_its_marks(tmp_path, monkeypatch):
+    root, _ = _repository(tmp_path, monkeypatch, {"fitness": True, "normalization": False}, [])
+    report = _report(["fitness", "normalization"], {"fitness": {"passed": 1}})
+    (root / "HISTORY.md").write_text("## 1.0.0\n\nnormalization\n\n## 1.0.0rc1\n\nnormalization\n", encoding="utf-8")
+    readme = root / "README.md"
+    # The names in a mark are no words of the README.
+    readme.write_text(_page("fitness", "Text."), encoding="utf-8")
+    assert _decision(root, report, tag="v1.0.0").passes
+    for text in (_page("fitness", "See normalization."), _page("normalization", "Text.")):
+        readme.write_text(text, encoding="utf-8")
+        for tag in ("v1.0.0", "v1.0.0rc1"):
+            stops = _decision(root, report, tag=tag).stops
+            assert any("unreleased system normalization" in stop for stop in stops), (tag, stops)
 
 
 def test_the_main_command_reads_the_report_not_an_exit_code(tmp_path, monkeypatch):

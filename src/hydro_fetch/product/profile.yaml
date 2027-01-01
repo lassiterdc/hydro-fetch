@@ -2,58 +2,72 @@ version: "3.1"
 
 fields:
   conforms_to:
+    text: "Version of the form that the record follows."
     group: core
     determinism: deterministic
     subsumption: exact
   source_list:
+    text: "Datasets the product was made from."
     group: core
     determinism: deterministic
     subsumption: contains
   step_list:
+    text: "Method choices applied to the data, in order."
     group: core
     determinism: deterministic
     subsumption: exact
   requested_span:
+    text: "Extent that was asked for, along each axis."
     group: core
     determinism: deterministic
     subsumption: contains
   retrieved_span:
+    text: "Extent that the data covers, along each axis."
     group: core
     determinism: deterministic
     subsumption: contains
   chain_complete:
+    text: "Whether every input has a record, so that the history reaches back to each retrieval."
     group: core
     determinism: deterministic
     subsumption: exact
   code_identity:
+    text: "Which code wrote the artifact."
     group: core
     determinism: deterministic
     subsumption: not_compared
   config_identity:
+    text: "Which configuration the run used."
     group: core
     determinism: deterministic
     subsumption: not_compared
   value_versions:
+    text: "Labels of the values that the method choices and the shared code give."
     group: core
     determinism: deterministic
     subsumption: exact
   source_files:
+    text: "Source files the values were read from."
     group: core
     determinism: deterministic
     subsumption: contains
   lost_days:
+    text: "Days accepted as lost, for which there are no values."
     group: core
     determinism: deterministic
     subsumption: exact
   product_class:
+    text: "Class of the product."
     group: core
     determinism: deterministic
     subsumption: not_compared
   units:
+    text: "Unit of the values."
     group: physical
     determinism: deterministic
     subsumption: exact
   quantity_kind:
+    text: "Whether the values are a rate, an amount, a level or none of these."
     group: physical
     determinism: deterministic
     subsumption: exact
@@ -64,22 +78,27 @@ fields:
       - level
       - none
   timestep:
+    text: "Time step of the values, as an ISO 8601 duration."
     group: physical
     determinism: deterministic
     subsumption: exact
   timezone:
+    text: "Time zone of the time stamps."
     group: physical
     determinism: deterministic
     subsumption: exact
   crs:
+    text: "Coordinate reference system of the coordinates."
     group: physical
     determinism: deterministic
     subsumption: exact
   datum:
+    text: "Vertical datum of the levels."
     group: physical
     determinism: deterministic
     subsumption: exact
   time_stamp_position:
+    text: "Whether a time stamp marks the start of its interval, its end or an instant."
     group: physical
     determinism: deterministic
     subsumption: exact
@@ -88,46 +107,57 @@ fields:
       - interval_end
       - instantaneous
   feature_id:
+    text: "Name of the feature, such as a station, that each series belongs to."
     group: extension
     determinism: deterministic
     subsumption: exact
   feature_authority:
+    text: "Who gave the features their names."
     group: extension
     determinism: deterministic
     subsumption: exact
   run_id:
+    text: "Identifier of the run that wrote the files."
     group: volatile
     determinism: volatile
     subsumption: not_compared
   run_start:
+    text: "Time the run started."
     group: volatile
     determinism: volatile
     subsumption: not_compared
   run_end:
+    text: "Time the run ended."
     group: volatile
     determinism: volatile
     subsumption: not_compared
   run_duration:
+    text: "How long the run took."
     group: volatile
     determinism: volatile
     subsumption: not_compared
   host:
+    text: "Name of the computer that ran the run."
     group: volatile
     determinism: volatile
     subsumption: not_compared
   scheduler_job_id:
+    text: "Identifier that the job scheduler gave the run."
     group: volatile
     determinism: volatile
     subsumption: not_compared
   published:
+    text: "Time the artifact was first published."
     group: volatile
     determinism: volatile
     subsumption: not_compared
   modified:
+    text: "Time the artifact was last changed."
     group: volatile
     determinism: volatile
     subsumption: not_compared
   acting_agent:
+    text: "Person or program that started the run."
     group: volatile
     determinism: volatile
     subsumption: not_compared
@@ -160,6 +190,7 @@ axis_roles:
 
 classes:
   grid:
+    text: "Values on a regular grid of cells."
     geometry: grid
     axes:
       - valid_time
@@ -175,6 +206,7 @@ classes:
       datum: not_applicable
       time_stamp_position: required
   time_series:
+    text: "One series of values for each point or feature."
     geometry: points
     axes:
       - valid_time
@@ -193,26 +225,32 @@ classes:
 
 formats:
   netcdf:
+    text: "A netCDF file that holds the values and the record."
     channel_class: container
     writer: hydro_fetch.product.container:write_netcdf
     reader: hydro_fetch.product.container:read_netcdf
   zarr:
+    text: "A Zarr store that holds the values and the record."
     channel_class: container
     writer: hydro_fetch.product.container:write_zarr
     reader: hydro_fetch.product.container:read_zarr
   swmm_time_series:
+    text: "Time series files that SWMM reads, one for each variable and feature."
     channel_class: comment
     writer: hydro_fetch.delivery.swmm_series:write
     reader: hydro_fetch.delivery.swmm_series:read
   csv:
+    text: "A comma-separated table with one row for each time and feature."
     channel_class: sidecar_only
     writer: hydro_fetch.delivery.tables:write_csv
     reader: hydro_fetch.delivery.tables:read_csv
   json:
+    text: "A JSON table with one row for each time and feature."
     channel_class: sidecar_only
     writer: hydro_fetch.delivery.tables:write_json
     reader: hydro_fetch.delivery.tables:read_json
   shapefile:
+    text: "A shapefile with one point for each time and feature."
     channel_class: sidecar_only
     writer: hydro_fetch.delivery.shapes:write_shapefile
     reader: hydro_fetch.delivery.shapes:read_shapefile

@@ -33,7 +33,9 @@ def write_estate(folder: Path, data: Mapping[str, Any], *, point: tuple[float, f
         project / "gages.geojson", driver="GeoJSON"
     )
     (estate / "machines").mkdir()
-    (estate / "machines" / "desk.yaml").write_text(f"stores: {{mrms_raw: {folder / 'absent'}}}\n", encoding="utf-8")
+    (estate / "machines" / "desk.yaml").write_text(
+        f"description: m\noutputs_root: /out\nstores: {{mrms_raw: {folder / 'absent'}}}\n", encoding="utf-8"
+    )
     return estate
 
 

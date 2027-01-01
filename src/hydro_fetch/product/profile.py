@@ -65,6 +65,7 @@ class Field:
     group: str
     determinism: str
     subsumption: str
+    text: str
     values: tuple[str, ...] = ()
     carried: bool = True
 
@@ -88,6 +89,7 @@ class ClassEntry:
     axes: tuple[str, ...]
     extension_fields: tuple[str, ...]
     physical: Mapping[str, str]
+    text: str
 
 
 @dataclass(frozen=True)
@@ -98,6 +100,7 @@ class FormatEntry:
     channel_class: str
     writer: str
     reader: str
+    text: str
 
 
 @dataclass(frozen=True)
@@ -166,7 +169,7 @@ def _parse_fields(raw: Any) -> Mapping[str, Field]:
     for name, value in mapping.items():
         entry = f"fields.{name}"
         body = _require_mapping(value, entry)
-        _require_keys(body, ("group", "determinism", "subsumption"), entry, optional=("values", "carried"))
+        _require_keys(body, ("text", "group", "determinism", "subsumption"), entry, optional=("values", "carried"))
         values: tuple[str, ...] = ()
         if "values" in body:
             values = _parse_name_list(body["values"], "values", entry)
@@ -180,6 +183,7 @@ def _parse_fields(raw: Any) -> Mapping[str, Field]:
             group=_require_member(body["group"], GROUPS, "group", entry),
             determinism=_require_member(body["determinism"], DETERMINISM, "determinism", entry),
             subsumption=_require_member(body["subsumption"], SUBSUMPTION, "subsumption", entry),
+            text=_require_text(body["text"], "text", entry),
             values=values,
             carried=carried,
         )
@@ -225,7 +229,7 @@ def _parse_classes(
     for name, value in mapping.items():
         entry = f"classes.{name}"
         body = _require_mapping(value, entry)
-        _require_keys(body, ("geometry", "axes", "extension_fields", "physical"), entry)
+        _require_keys(body, ("text", "geometry", "axes", "extension_fields", "physical"), entry)
         geometry = _require_text(body["geometry"], "geometry", entry)
         axes = _parse_name_list(body["axes"], "axes", entry)
         for axis in axes:
@@ -256,6 +260,7 @@ def _parse_classes(
             axes=axes,
             extension_fields=extensions,
             physical=MappingProxyType(statuses),
+            text=_require_text(body["text"], "text", entry),
         )
     return MappingProxyType(out)
 
@@ -266,7 +271,7 @@ def _parse_formats(raw: Any) -> Mapping[str, FormatEntry]:
     for name, value in mapping.items():
         entry = f"formats.{name}"
         body = _require_mapping(value, entry)
-        _require_keys(body, ("channel_class", "writer", "reader"), entry)
+        _require_keys(body, ("text", "channel_class", "writer", "reader"), entry)
         writer = _require_text(body["writer"], "writer import path", entry)
         reader = _require_text(body["reader"], "reader import path", entry)
         for label, path in (("writer", writer), ("reader", reader)):
@@ -277,6 +282,7 @@ def _parse_formats(raw: Any) -> Mapping[str, FormatEntry]:
             channel_class=_require_member(body["channel_class"], CHANNEL_CLASSES, "channel class", entry),
             writer=writer,
             reader=reader,
+            text=_require_text(body["text"], "text", entry),
         )
     return MappingProxyType(out)
 
