@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "pageVersion": "sha256:1d5359fa492dc1c6509b00f825ca6d56d0b51bc86e84b5810bdbbc3dc441359f",
+  "pageVersion": "sha256:3be957806d88138240986ced3e15278cf798a868fa464373cbfc6128b471e675",
   "claims": [
     {
       "id": "claim_9d11e41ae6344e9da47ce1c5950831f6",
@@ -115,10 +115,76 @@
           "version": "repo-lines-v1:sha256:67b557e23aa7d831cff3f64c6547727fd27df49c41e2188e062a7742a75bbae6:eyJzZWxlY3RlZExpbmVDb3VudCI6MjAsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjgwOTAzZjA1NjA4MzViMzM0YzY2ZTVkMWZhYzllOTAxMzY2ZmQ4ZDgyMzkwNDkyNGNiMTVhMDFiYmRhYTYyMjQiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjliYzk4NWIwOWE0NTJjODBlYWEwZWY2MTFkNjIzMThlZDE3ZTRhYjQyNmI0NjdkNjg3ZmUxYmY1ZjYzN2VmZWEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjQ2ZDU4OGQ1OThlZGU4NjRlNjEzNTllMGQzOTE1YThhNjdiNGIxYzQ1NjJiNGU5NThmYTFlN2UxZGJlNzlkNmQiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjI0YmEyZTg1MTMyNjdiMTJjNDdkOTJkNTRmOWIyNzdjNjZiZDcxNzE5MTYwNGZiYmI0MzRiNGZlYjYwMjY2ODEifQ"
         }
       ]
+    },
+    {
+      "id": "claim_0803b2f1be3448e6b9deae2a70af2c25",
+      "statement": "The local bias-correction plotter discovers diagnostic Zarrs under the relative data/highres-radar-rainfall-processing/data tree.",
+      "evidence": [
+        {
+          "resource": "repo://_old_code_to_refactor/local/a0_qaqc_bias_corrected_mrms_data.py#L10-L13",
+          "version": "repo-lines-v1:sha256:0273f833e304624446e67c81d0dbd3d47ffecce479a35747e005a315466e1f8e:eyJzZWxlY3RlZExpbmVDb3VudCI6NCwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiMmM5YjVhZTZkNzlhMDRmODg2ZjI4NTllZGY1OGVlYmI2MjA3Y2Y4MTExMzNiMTFhMDA0OWY1MWVhMjg4MzkyNiIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiOTQyNDliN2ZiYjM0YjNiNzdkY2FhZjc3YWMyZDYwYjYxMzE4MWM1N2EyOWU4NGJiZjlhZjg3YjlhNjA4N2ZmMCIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiNzY3YzFhMzlkNmQ2OTU4ZDJlYTg4MDA0OGRhMGYzZDZkNDhjMWQyNTBmNzczZTFmMjgxMTFlMTZjY2I2MGE5NyIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiZDUwMWIzNjVjMzE3MmVkMTY5M2FlODdmN2FiZTkxNzllYTFiMzkyNmQ3ZjdmNDlkMDdiOGUyMTkzMDQxZDI5NiJ9"
+        }
+      ]
+    },
+    {
+      "id": "claim_a540220cc1c64b4ea6ce2c828a4b5425",
+      "statement": "The legacy aggregation report consolidator concatenates matching per-date CSVs without checking coverage of dates or opening the underlying rain products.",
+      "evidence": [
+        {
+          "resource": "repo://_old_code_to_refactor/hpc/_db2_consolidating_qaqc.py#L6-L18",
+          "version": "repo-lines-v1:sha256:212a8e212fcc4885f1164fae9c6f97044351c0900012ceadef9964446cdcfcea:eyJzZWxlY3RlZExpbmVDb3VudCI6MTMsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjMwZWMxNWVlZWYxNDAwZWM1MTYyYmJmMDRlZDNmZmZkY2QwMWY3YmM4YmUyYzE5NDdkZGNlN2Y2NjI2MDRiMTkiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImFiMjJjMzc2YTliNTM2YjBlNjhkMzRjY2M2M2UzZTAzZTRjMDI3MGI4YzNlZGViYzg2OGE5MWIzOTBiNDk3ZDIiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6Ijg4NWVmNzMyZDY1M2E5MmUwZTc4ZTg0YTcxNzI3YzdlNzkyMzk5YWVkYzBhZjYzZWY0YmI2NmI2MTRmYjM3MGMiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjowLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUifQ"
+        },
+        {
+          "resource": "repo://_old_code_to_refactor/hpc/_db_resampling_to_hourly_and_daily_timesteps.py#L23-L37",
+          "version": "repo-lines-v1:sha256:eadb3238b52c965c7a48f36488aa0e68c07860fab92a8ff8ffba4f54a5f86c1d:eyJzZWxlY3RlZExpbmVDb3VudCI6MTUsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjIzODUxMjhhOWZjYTJlZTc4NzNkMDRlMzBmYzRiYzk4MzQ3OGQyM2M5Y2FlNjdkZjBiNTI3M2NlNDk4NTI4YzMiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjAxYmE0NzE5YzgwYjZmZTkxMWIwOTFhN2MwNTEyNGI2NGVlZWNlOTY0ZTA5YzA1OGVmOGY5ODA1ZGFjYTU0NmIiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjM2ZjQyODNhMzE0ODgzYjk3YjI3YWRhMjg1Y2IwZmJlYTNmZDQyM2U3YzY0YzlmYjViNDE4ZTc1ZjZiY2E2YjIiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImMwYTEwODViMjE3MmQzZTcxMTM5ZTk5Y2I0YjIzY2YxOGRmZDU5MzA5ZDQ5MWQyNDAwMDZiMmU5NzQ1NWQ3MTkifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_230863e66bf046d2b84fc1ea2ec16c6b",
+      "statement": "The local MRMS/gage plotter uses prepared NetCDFs and an event CSV, omits 2012–2014 by default, masks readings at or above 10 inches and requires four valid readings per series for event/gage totals.",
+      "evidence": [
+        {
+          "resource": "repo://_old_code_to_refactor/local/__filepaths.py#L118-L119",
+          "version": "repo-lines-v1:sha256:ce57a50bec77556fc1367948c1b7f4d5920922a4486dfcf59602120b93615db6:eyJzZWxlY3RlZExpbmVDb3VudCI6MiwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiM2M5ODczYTRlZDgwYjkwMTA5ZTE0YzUwYTUzMTZmYTMyYWVlNTM4NDA0NDBmNjA2ODQyZTBkZGI0NTMwMTMwOSIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiYjllNzc3M2VjYzExYmViNGQyMDY2OTFiYzYwMDY3MzliYWQ2ZDU0Nzg1YTJhZjUwMWFiYzRlNWVjYWFhNGVmNyIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiZTliNDdjYThjY2JlYWQ5ODRlNDJlYjBjMzkzNThiZmU5NjJmNDcxODhhMjY3NGYxZGFmYmFjOGNlMjFkZjM0NSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiNWE3NjE3NjU2YjAxMjUyYjc4MzZlZWQ1Y2U5MjEwMjgyN2YxNDc3NmU1MjA1OGNkZDM0NGRhYjZkYzNhNzJkNCJ9"
+        },
+        {
+          "resource": "repo://_old_code_to_refactor/local/b_generate_visualizations_of_gaga_vs_mrms_events.py#L148-L161",
+          "version": "repo-lines-v1:sha256:8a4c7caa5f558ccce2daaebe6582b11385245637c39a2f1a401e9fb082a27ff7:eyJzZWxlY3RlZExpbmVDb3VudCI6MTQsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjE1YWVjODQ0MDIyN2U5OWYxOWE0NDhhOTlkYTI3Y2Y2YTEyZDEzMzNjZGZkNDJmM2M3YzY3ZWZkYmVkMzg4MDUiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImQ5NmMzNzk1YWQ3NTBiOGIzMzNmZmY3Mjk3NjEyODYyZjFiNGMwMGM2NGVmMGY0NDcwZTczNjg1Y2Q5MjkxMzYiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjNlZmJjNGJiNzNhYzIzNjcwNDMxZGVjYmNjNzc0MTc3NzY4NDMwMmUyYjVhMzk2OWNmNjYyM2NhZDViNmY3Y2QiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6Ijk4ZTM1NDJiNDJjNzgwNTk2M2JlZjEzN2M4NjM0OTFkYjI4Y2EyNDc2NGQ0YTY0NDc2YWIwOGYyOWU3ODM0MTYifQ"
+        },
+        {
+          "resource": "repo://_old_code_to_refactor/local/b_generate_visualizations_of_gaga_vs_mrms_events.py#L16-L53",
+          "version": "repo-lines-v1:sha256:e3d7b7370e6e62d2271cbab1058c73e7474fe7bcfee9319b3af917ad773d3508:eyJzZWxlY3RlZExpbmVDb3VudCI6MzgsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjE3MmFjNzdmZjU3M2E4ZWE1OTIyMjg5NTlkYjZmMmRkMzZkZWFiNTllNzI0NThmNTgwNGJiN2E3NzFhMDUxN2QiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjEzOGI0MDgwYWI5NTQyZWVhNDJmMTI3OWRlMGRjMGQzZjM2NmE3Yzc1ZDJlOWNlYWM3MmZmN2Q0MDA4ZjQwMTQiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjkyMTQzNTZhYjkzM2JjYWFmYzNiNzU2OTAxZTczMGFiOTJkZTg0ZGQ2ZTRmY2EyODVjMDIxMWUyZjQzNDE3OTMiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjA2ODcyNWY2ZDY4NzJmYjY5M2UzNmY3YjZlZmNkZDhlNWQ3MzA3YzdlMWFlZjJlNmExMTU2NzI4MWZmYjRiZDkifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_305754d41de440b6a6a34d939c2cc4f4",
+      "statement": "The installed payload digest covers stored variable metadata and values, including coordinates, but excludes record fields, file-level attributes, chunking and compression; reconstructing identity instead reads the recorded sources and steps.",
+      "evidence": [
+        {
+          "resource": "repo://src/hydro_fetch/product/container.py#L211-L239",
+          "version": "repo-lines-v1:sha256:d46bb1a47bf3fefc99197700fa437f1f71442852df8e2f3290e82ad9b6031414:eyJzZWxlY3RlZExpbmVDb3VudCI6MjksImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjRhNGRmNDc5ZjE0YTY5NDQ0NDJjMjNkMzE0NGY1MDMyOTk4OTIwN2UwMjY5ZjkxZGZjNDYzODRlNTE5NWFjODgiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjJiMGM0NDA5MjQ5YTUyZTY3ZDE5ODZlZDk4NzQ4OTBjNjE0NTNjZmVhNzE0YmI2YjRmY2JkOTMyODc3MTRlMjkiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjRiOTAzODIxZjIxNmY0ZWE2NDI0ZDJkZjczOTIxNGRmYjM3NDAzYjkyYThlYWQ0ODNlOGU5ZDk5ZjI1YmRjY2MiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjhkOTE5M2FlNjlmMDdiN2Y5Yzg2ZmRhYWY4YmFiMzljMDZlNTJmYzRlZmE0Y2E0NWYyZWM3NDdkYTljNmRlYWQifQ"
+        },
+        {
+          "resource": "repo://src/hydro_fetch/product/identity.py#L639-L651",
+          "version": "repo-lines-v1:sha256:2f709c4cae861cc30326a5751bf56225c584e84f94fecaf8eeb44a9456b25076:eyJzZWxlY3RlZExpbmVDb3VudCI6MTMsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImMwMTMwZjhhZDNiNWIyOTIyZmM2MTU3N2FkNjRiODU0M2YxNjBlNDlkNmFkNmIzZjU2MTc3MzlmMzJkNDJhNTYiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImJiNWEzNWU4NDVjMTUyOThjZjBjMDlmZGUxZTdjOGQyN2QxZTRkM2M0ODg5NGRjNDkxMGM5NzI2N2RmOWZmYTQiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjhjYzRhN2QxY2M3OTZhYmEzZTQ2NzIzMzI3ZjUxN2U5ZjgxMTk4MmQyNTBmMDcwMjk4NmU0YjU3NjRhZDk1ODkiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjowLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_fd807e74fa7f48eabdac54cd63d25da9",
+      "statement": "The comparison guide's decoded-value subtraction only compares matching coordinate labels, so coordinate coverage should be checked separately.",
+      "evidence": [
+        {
+          "resource": "repo://docs/python/compare-products.md#L32-L54",
+          "version": "repo-lines-v1:sha256:902833c9b948db6be3b008a848cc287a97606889f13e3baec37fe07f572a2b64:eyJzZWxlY3RlZExpbmVDb3VudCI6MjMsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjRlNjU0ZGE1ZDk5Mzk0ZDVjNTczMjZkYTFlODFjMjc5MzFlNjlhZDRkNzYzOGNjZDFiZTE4NWNmZDQ4YTk4OGMiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjY5OTllY2EzZDBlNGUxMGE0MDIwNmU3ZDlhMjAyNTJlNDY5N2Y2YTBhMWE4MTM0ZjUyNjI2MDIyMmM4MzlhZTYiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjA3MDIxMjE4YjQ3ZjQ2Yjg5YWE0MWE5YWQ1ZTc2MGI3OTMyZDU1OTI1ZDBkMmM1MDBiMjM1YmYwNjAxYjkwN2UiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjowLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUifQ"
+        }
+      ]
     }
   ],
   "verification": {
     "by": "openwiki/0.9.0",
-    "at": "2026-11-20T07:39:11.002Z"
+    "at": "2027-01-01T05:25:58.978Z"
   }
 }

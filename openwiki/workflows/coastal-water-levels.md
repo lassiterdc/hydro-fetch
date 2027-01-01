@@ -5,7 +5,7 @@ description: Describes the historical Sewells Point CO-OPS downloader, partial r
 tags: [coastal, water-level, tides, surge, noaa, qaqc]
 verified:
   - by: openwiki/0.9.0
-    at: 2026-12-30T05:28:50.428Z
+    at: 2027-01-01T05:25:58.978Z
 sources:
   - id: openwiki-source-be2bb014ab8f008d5bce1a23
     resource: repo://_old_code_to_refactor/from_multidriver_swg/_a_dwnld_and_process_water-level-data.py
@@ -13,15 +13,17 @@ sources:
     resource: repo://_old_code_to_refactor/from_multidriver_swg/_paths.py
   - id: openwiki-source-5b2014db34bf61e6cec33af3
     resource: repo://_old_code_to_refactor/from_multidriver_swg/README.md
-  - id: openwiki-source-642add6b4a8bd8436dd0bc71
-    resource: repo://docs/usage.md
+  - id: openwiki-source-d564ae4c87d55c723425bd57
+    resource: repo://docs/limits.md
+  - id: openwiki-source-04c24cab9b3799448fda83a0
+    resource: repo://docs/python/deliver.md
   - id: openwiki-source-93e6971d9eb68b6074840b4d
     resource: repo://src/hydro_fetch/delivery/deliver.py
   - id: openwiki-source-914226a9eab443e01dbd49e9
     resource: repo://src/hydro_fetch/delivery/swmm_series.py
   - id: openwiki-source-87a038027795c9171eee9772
     resource: repo://src/hydro_fetch/product/profile.yaml
-generated: { by: "omp", at: "2026-12-30T05:28:50.428Z" }
+generated: { by: "omp", at: "2027-01-01T05:25:58.978Z" }
 ---
 
 # Coastal water levels, tides, and surge characterization
@@ -68,7 +70,9 @@ The shapefile call uses `points_from_xy(df.lat, df.lng)`, reversing longitude/x 
 
 ## Deliver an existing water-level product to SWMM
 
-Use [`deliver`](../integrations/model-product-delivery.md) with `swmm_time_series` when you already have a canonical netCDF or Zarr water-level product. It reads that product, not the legacy CSV or `.dat`, and does not download CO-OPS observations or compute surge. Supply the model's vertical datum; it must match the product's recorded datum. The delivery writes one `.dat` per variable and feature plus a provenance sidecar, leaving the source product unchanged.
+Use [`deliver`](../integrations/model-product-delivery.md) with `swmm_time_series` and `use: water_level` when you already have a canonical netCDF or Zarr water-level product. It reads that product, not the legacy CSV or `.dat`, and does not download CO-OPS observations or compute surge. Supply the model's `vertical_datum`; it must match the recorded datum for every variable. The delivery writes one `{variable}@{feature}.dat` per variable and feature plus an adjacent `.provenance.json` sidecar, leaving the source product unchanged.
+
+The [Python delivery guide](../../docs/python/deliver.md) shows the Sewells Point request. Give the model's units (`m` or `ft`), a clock with a fixed offset over the delivery and run, and the run bounds on that clock. If data are missing, choose `interpolate` for interior gaps and `hold` for uncovered run ends as appropriate; SWMM water-level delivery refuses `dry` because zero is an elevation. Keep the model's outfall invert at or below the minimum stated in the file header: SWMM silently raises lower levels to the invert.
 
 ## Characterization is exploratory QAQC
 

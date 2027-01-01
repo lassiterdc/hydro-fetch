@@ -5,7 +5,7 @@ description: Install Hydro Fetch, choose acquisition, product, and delivery APIs
 tags: [quickstart, installation, navigation, products, legacy]
 verified:
   - by: openwiki/0.9.0
-    at: 2026-12-30T05:28:50.428Z
+    at: 2027-01-01T05:25:58.978Z
 sources:
   - id: openwiki-source-e66fd2a8108f9006728c7231
     resource: repo://_old_code_to_refactor/hpc/__directories.sh
@@ -17,60 +17,68 @@ sources:
     resource: repo://_old_code_to_refactor/hpc/_db_resampling_to_hourly_and_daily_timesteps.py
   - id: openwiki-source-174450642d1137d72cf66546
     resource: repo://_old_code_to_refactor/hpc/da_cmbn_to_dly_ncs_frmtd_for_RainyDay.sh
+  - id: openwiki-source-f317ee207e1653d2033c81a4
+    resource: repo://CONTRIBUTING.md
+  - id: openwiki-source-3ec2ec210b257aa5c573d15b
+    resource: repo://docs/index.md
   - id: openwiki-source-14586213345f63fc2ffbcb43
     resource: repo://docs/installation.md
-  - id: openwiki-source-642add6b4a8bd8436dd0bc71
-    resource: repo://docs/projects.md
+  - id: openwiki-source-d564ae4c87d55c723425bd57
+    resource: repo://docs/limits.md
+  - id: openwiki-source-04c24cab9b3799448fda83a0
+    resource: repo://docs/python/deliver.md
+  - id: openwiki-source-578be1dc5f53b796e8783a2c
+    resource: repo://docs/releasing.md
   - id: openwiki-source-05ccef8d4cf1698187f20464
     resource: repo://pyproject.toml
   - id: openwiki-source-23775c3de52f3ab95a13cb8b
     resource: repo://README.md
+  - id: openwiki-source-998f86849be36c8415518127
+    resource: repo://scripts/check.py
   - id: openwiki-source-8afb032ee298bf179ecece39
     resource: repo://src/hydro_fetch/__init__.py
   - id: openwiki-source-6f3c3d24b9af0b446f8b20c5
     resource: repo://src/hydro_fetch/acquisition/input.py
   - id: openwiki-source-f2391ed19aa5b23d95612bc6
     resource: repo://src/hydro_fetch/acquisition/records.py
-  - id: openwiki-source-64eebaff0987414de4ff480d
-    resource: repo://src/hydro_fetch/acquisition/transfer.py
-  - id: openwiki-source-5d4b309b850b64f5d71bec1a
-    resource: repo://src/hydro_fetch/equivalence/__init__.py
+  - id: openwiki-source-e9b6389bb02a516ff45acbcb
+    resource: repo://src/hydro_fetch/orchestration/graph.py
+  - id: openwiki-source-8d68b3790dd4504059828aed
+    resource: repo://src/hydro_fetch/orchestration/machine.py
   - id: openwiki-source-2e674159b17d0309113e2e99
     resource: repo://src/hydro_fetch/product/emit.py
-  - id: openwiki-source-87a038027795c9171eee9772
-    resource: repo://src/hydro_fetch/product/profile.yaml
+  - id: openwiki-source-a576f0803fb85ccd624ace8e
+    resource: repo://src/hydro_fetch/product/options.yaml
+  - id: openwiki-source-c8c163641d8259a23babb8e2
+    resource: repo://src/hydro_fetch/query/command.py
   - id: openwiki-source-2aee0d3ec729fdf1999ccc89
     resource: repo://THIRD_PARTY_NOTICES.md
-  - id: openwiki-source-3ea54af4839eb75404d71b28
-    resource: repo://.github/workflows/checks.yml
-  - id: openwiki-source-478b34fb642ff04710119d26
-    resource: repo://scripts/check.py
-  - id: openwiki-source-84321598744d84dbee2318e6
+  - id: openwiki-source-1eb6a61d042052ba1402c2eb
     resource: repo://uv.lock
-  - id: openwiki-source-89ac84c97886f707ff4ca7d1
-    resource: repo://.github/settings.yaml
-generated: { by: "omp", at: "2026-12-30T05:28:50.428Z" }
+generated: { by: "omp", at: "2027-01-01T05:25:58.978Z" }
 ---
 
 # Quickstart and task routing
 
 ## What works as a package today
 
-The top-level `hydro_fetch` module exposes `__version__`, which is read from the installed package; the version number comes from git tags. The installable package also contains `hydro_fetch.product` for artifact identity, validation, emission, and provenance. The `hydro_fetch.equivalence` tooling for recording and comparing legacy behavior lives in the source tree and is left out of the built package. The project declares no CLI entrypoint; these tools do not provide an end-to-end MRMS, AORC, or water-level pipeline.
+The top-level `hydro_fetch.__version__` reads the installed distribution's version, which is built from Git tags, and returns `unknown` when it finds no installation. The installable package contains `hydro_fetch.product` for artifact identity, validation, emission, and provenance. The `hydro_fetch.equivalence` tooling for comparing legacy behavior is checkout-only.
 
-For new Python workflows, use `hydro_fetch.acquisition` to fetch, record, and reopen source files. A raw-store retrieval record tracks source bytes; it is not a canonical product or its provenance sidecar. Use `hydro_fetch.product` to emit the canonical artifact, then `hydro_fetch.delivery` to render an existing canonical point time series for a model without changing the source product.
+Use `hydro_fetch.acquisition` to fetch, record, and reopen source files with a caller-supplied reader. A numbered raw-store retrieval record tracks source bytes; it is not a canonical product or its provenance sidecar. Use `hydro_fetch.product` to emit the artifact and its sidecar. Use `hydro_fetch.delivery` to render an existing canonical point time series without changing the source product.
+
+There is no packaged console script. `python -m hydro_fetch.query.command` resolves and saves a request from project configuration and caller-supplied coverage; it can check stores, but does not fetch data or make products. The internal workflow engine takes a separate work specification; it is not a supported project-to-cluster launcher. The stock registry has no datasets, so none of these entrypoints supplies an end-to-end MRMS, AORC, or water-level pipeline.
 
 The hydrologic processing corpus lives under `_old_code_to_refactor/`. Those research scripts require external datasets, project-specific geographic inputs, adapted filesystem paths, and sometimes cluster modules and scheduler allocations. Installing the package does not make them portable or automatically runnable.
 
 ## Minimal source installation and import
 
-From the repository root, with `uv`:
+For a published release, use `pip install hydro-fetch` with Python 3.11 or newer. From a source checkout, install the locked development dependencies with `uv`:
 
 ```bash
-uv sync --locked
+uv sync --locked --extra test
 ```
 
-Add `--group docs --python 3.13` for the documentation libraries. The package requires Python 3.11 or newer. `docs/installation.md` shows how to install a release and how to set up a checkout.
+The documentation libraries are a separate dependency group, not an install extra. See [Installation](../docs/installation.md) for the locked Python 3.13 site build.
 
 ```python
 import hydro_fetch
@@ -78,7 +86,7 @@ import hydro_fetch
 print(hydro_fetch.__version__)
 ```
 
-The import does not fetch data. `docs/python/deliver.md` shows model delivery from an existing product. The README also advertises `pip install hydro-fetch`, but a source checkout and a published artifact are not interchangeable evidence of current behavior.
+The import does not fetch data. The [Python guide](../docs/index.md#from-python) starts with an existing product and shows how to open, compare, and deliver it. The package does not ship a sample product. Check the installed version before following checkout documentation: release 0.1.0 predates the APIs shown there.
 
 ## Scientific environment versus implementation
 
@@ -89,9 +97,11 @@ Dependencies are locked in `uv.lock`; the root `environment.yaml` was removed. I
 | Task | Start here |
 | --- | --- |
 | Understand package versus research-code ownership and downstream consumers | [System scope and data flow](architecture/scope-and-data-flow.md) |
+| Resolve a project into a request, supply coverage, or interpret a store verdict | [Project requests, coverage, and store verdicts](workflows/project-requests-and-store-verdicts.md) |
+| Trace internal resource planning, Snakemake steps, or recorded run outcomes | [Workflow engine](operations/workflow-engine.md) |
 | Fetch, record, and reopen source files, optionally cutting to a grid rectangle | [Fetch, record, and open source files](workflows/source-files-and-raw-store.md) |
 | Emit a canonical retrieved or derived product with identity and provenance | [Artifact identity, emission, and provenance](products/artifact-identity-and-provenance.md) |
-| Deliver a canonical point time series as SWMM water-level files, CSV, JSON, or shapefile | [Deliver canonical products to models](integrations/model-product-delivery.md) |
+| Deliver a canonical point time series as SWMM rainfall or water-level files, CSV, JSON, or shapefile | [Deliver canonical products to models](integrations/model-product-delivery.md) |
 | Register a dataset or method, extend the profile, or declare reuse rules | [Product profile, method options, and reuse declarations](products/profile-and-method-options.md) |
 | Locate frozen legacy ranges, stored text, or migration rulings | [Legacy corpus records](development/legacy-corpus-records.md) |
 | Compare replacement behavior with legacy behavior or interpret a failure | [Legacy equivalence tests](development/equivalence-testing.md) |
@@ -103,6 +113,7 @@ Dependencies are locked in `uv.lock`; the root `environment.yaml` was removed. I
 | Retrieve coastal water levels/tides and characterize surge | [Coastal water levels](workflows/coastal-water-levels.md) |
 | Adapt cluster launch settings, paths, environments, and scratch/log lifecycle | [Legacy HPC execution](operations/legacy-hpc-execution.md) |
 | Check package behavior, documentation, CI, or release mechanics | [Verification and release](development/verification-and-release.md) |
+| Build the published Sphinx site, trace reference generation, or review a guide page | [Documentation build and review](development/documentation-build-and-review.md) |
 
 ## Check the source checkout
 
@@ -114,4 +125,4 @@ Read the acquisition, processing, and consumer pages together. Active daily prep
 
 ## License context
 
-The current checkout declares AGPL-3.0-or-later, including the legacy corpus except for four scripts absorbed from `multidriver-swg` under `_old_code_to_refactor/from_multidriver_swg/`. Those scripts carry MIT notices documented in `THIRD_PARTY_NOTICES.md`. The README records that the published `v0.1.0` distribution predates relicensing and carries immutable MIT metadata. Use the relevant checkout or distribution's license information rather than inferring it solely from the version string. Publishing requires one-time trusted-publisher setup for both PyPI and TestPyPI.
+The current checkout declares AGPL-3.0-or-later, including the legacy corpus except for four scripts absorbed from `multidriver-swg` under `_old_code_to_refactor/from_multidriver_swg/`. Those scripts carry MIT notices documented in [`THIRD_PARTY_NOTICES.md`](../THIRD_PARTY_NOTICES.md). Version 0.1.0 was published under MIT. Use the relevant checkout or distribution's license information rather than inferring it solely from the version string. The [release instructions](../docs/releasing.md) cover the one-time trusted-publisher setup for PyPI and TestPyPI.

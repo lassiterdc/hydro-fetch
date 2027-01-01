@@ -5,15 +5,23 @@ description: Legacy daily MRMS cadence normalization, hourly reference correctio
 tags: [mrms, aorc, stageiv, bias-correction, legacy]
 verified:
   - by: openwiki/0.9.0
-    at: 2026-11-20T07:39:11.002Z
+    at: 2027-01-01T05:25:58.978Z
 sources:
   - id: openwiki-source-1c9a863a881fb1372313da4f
     resource: repo://_old_code_to_refactor/hpc/__utils.py
   - id: openwiki-source-65e24ca074df0569b928bae1
     resource: repo://_old_code_to_refactor/hpc/_da2_resampling_to_same_tstep.py
+  - id: openwiki-source-b6a2f56aed9a4077efb09069
+    resource: repo://_old_code_to_refactor/hpc/_db_resampling_to_hourly_and_daily_timesteps.py
   - id: openwiki-source-5c2b8dc9912f3e52d9841c64
     resource: repo://_old_code_to_refactor/hpc/da2_resampling_to_same_tstep.sh
-generated: { by: "omp", at: "2026-11-20T07:39:11.002Z" }
+  - id: openwiki-source-d564ae4c87d55c723425bd57
+    resource: repo://docs/limits.md
+  - id: openwiki-source-070780080ced50ed7e1cd15c
+    resource: repo://src/hydro_fetch/delivery/changes.py
+  - id: openwiki-source-a576f0803fb85ccd624ace8e
+    resource: repo://src/hydro_fetch/product/options.yaml
+generated: { by: "omp", at: "2027-01-01T05:25:58.978Z" }
 ---
 
 # Temporal normalization and reference-based correction
@@ -49,14 +57,22 @@ Available reference data are clipped if requested, sorted, filled with zero for 
 
 Thus a zero individual native timestep inside a nonzero hourly MRMS interval is not independently filled. Multiple intermediate Zarr writes materialize fill fields, factors, and corrected rainfall; correction is not just an in-memory expression.
 
+Both upsampling steps reindex by exact timestamp before forward-filling. A reference hour whose label is not on the normalized MRMS time axis is not matched to the nearest sample; a leading gap with no matched hour to carry forward can remain missing.
+
 ## Diagnostics and product state
 
 Corrected products include factor quantiles (0.1/0.5/0.9), daily factor mean/min/max, corrected/uncorrected/reference daily depths, reference-fill depth and fraction, fill hours, and differences from reference. Factor summaries exclude native MRMS zeros. Daily depth uses mean rate × 24; domain-wide attributes use a spatial-and-temporal mean × 24, not a sum of grid-cell depths. Reference-total ratios become NaN when the reference domain total is nonpositive.
 
 The intended export branch adds a singleton `bias_corrected=True` dimension to corrected products, or false to normalized uncorrected products. Final Zarr export uses overwrite mode, consolidated metadata, and Blosc zstd compression. Optional NetCDF export follows successful Zarr writing; selecting NetCDF removes the Zarr afterward. The NetCDF exception branch incorrectly sets `problem_exporting_nc=False`, so inspect error text as well as flags.
 
+The downstream `_db_resampling_to_hourly_and_daily_timesteps.py` opens a dated NetCDF, not the default Zarr. Provide that format explicitly before handing off corrected rates for aggregation.
+
 ## Failure boundary and records
 
 The intended uncorrected fallback is **not reliable when reference loading fails**: after the loading try/except, the script sorts `ds_ref` outside the availability guard. Missing references can leave `ds_ref` undefined; partial failures can leave it malformed. This can abort before fallback, scratch cleanup, or CSV emission. Several intermediate writes also occur outside final-export exception handling.
 
 On reaching the end, the script attempts to delete tracked scratch stores, then writes `da2_resampling_<date>.csv` with performance/export fields and `qaqc_of_daily_fullres_data_<date>.csv` with captured input attributes. These files are not transactional completion markers. [QAQC and aggregates](quality-control-and-aggregates.md) explains their consumers and the legacy format boundaries; [HPC execution](../operations/legacy-hpc-execution.md) covers deployment prerequisites. No external-data correction job was executed for this documentation.
+
+## Installed delivery is not reference correction
+
+The installed registry has [no method that corrects one product by another](../../docs/limits.md#correct-rainfall). Its delivery options work on a single input series: interpolate interior gaps in time or write zeros, and hold the first/last value or write zeros at the ends. They do not read a reference rainfall grid or estimate correction factors. See [profile and method options](../products/profile-and-method-options.md).

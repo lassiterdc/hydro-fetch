@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "pageVersion": "sha256:00d745d40e2428521018c63dc926ceaa21c7d5934e715320ea967c7675181bf5",
+  "pageVersion": "sha256:fe89e985a4cd96bd35eb26e67fdc1e2cd933ef7e0f6db9a34dde0ad52e5becd5",
   "claims": [
     {
       "id": "claim_83334226410c450f9c4a89fc9df33e7c",
@@ -32,7 +32,7 @@
     },
     {
       "id": "claim_a132c0fbe63f4d678dec00ad06ee5715",
-      "statement": "Quantized acquisition requests every minute of 2012–2014, skips existing filenames, removes sub-2-KiB files, and concatenates repo with an already absolute configured raw directory; daily preprocessing does not support its active non-GRIB path.",
+      "statement": "Quantized acquisition requests every minute of 2012–2014, skips existing filenames, applies a find -size -2k cleanup, and concatenates repo with an already absolute configured raw directory; daily preprocessing does not support its active non-GRIB path.",
       "evidence": [
         {
           "resource": "repo://_old_code_to_refactor/hpc/__directories.sh#L15-L38",
@@ -60,7 +60,7 @@
     },
     {
       "id": "claim_1b7e9099bc7f48bb838b159ed7e4aa49",
-      "statement": "The absorbed AORC downloader requests the exclusive-end range 1979–2023, selects APCP_surface as rainrate, buffers gages by 2500 source-CRS units before reprojection, clips a bounding box, and shifts negative longitude labels by 360.",
+      "statement": "The absorbed AORC downloader requests the exclusive-end range 1979–2023, selects APCP_surface as rainrate, buffers gages by 2500 source-CRS units before reprojection, clips a bounding box, and adds 360 to the whole longitude coordinate if its minimum is negative.",
       "evidence": [
         {
           "resource": "repo://_old_code_to_refactor/from_multidriver_swg/_a2_dwnld_aorc_pre_mrms.py#L27-L29",
@@ -131,10 +131,38 @@
           "version": "repo-lines-v1:sha256:e8ee7b0009ff5360752f64dac9a1e1311f23fcada1eab859ec6d8d5b48e2bcf7:eyJzZWxlY3RlZExpbmVDb3VudCI6MTQsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjNkYmQ3MjIwYzNiM2FiODkyZTc2MDlmMjk5MzQyZmViNGExYjE2YTAxZmE0MTdkZWUzMzUxN2ZmZGE4MzEwYWEiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjExZjg3NjE0MmUwMDFhZTMyODVmZGRkZDMwMWRkNzllNWI1NTM5YzQzNzAzOGVmMDk3MTQ4YjFlZGUzMTlhNzUiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjowLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjFhYWY3NjM3Y2I2ZTdlNWRiODVkNjM0Mjc0NjAxNGRmMDQxY2NkNTU4YTkyMGIyOWViNmFjNzE5ZDdiYWY1YzIifQ"
         }
       ]
+    },
+    {
+      "id": "claim_f4264da68d84407fa047edd527583734",
+      "statement": "Coverage planning derives what files to await or read from per-day source answers, the registered first day, accepted losses and the closing-file rule, without transferring bytes or expanding the requested product days.",
+      "evidence": [
+        {
+          "resource": "repo://src/hydro_fetch/query/span.py#L1-L8",
+          "version": "repo-lines-v1:sha256:2aa2f8db542a80d61ae3251d7b75b350c0f393ac5bb3d5d894c23f160e7c5d6c:eyJzZWxlY3RlZExpbmVDb3VudCI6OCwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiZWJjODNjZGE3NDJkNGIyNGZkNzFhZTk2ZTAyMThmZmNmY2UxYmM1MmM1Nzc0NDdlMzg1NGRjOTk3ZmI2ZTcyYSIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiYTMwM2VjZGQ0YTRkMTBmMTljNzNmZDQyZmQxMjQzN2ZkMzM1NGE4MjY4MTYwNWRhNTI1NWE5N2EzOTA2OGRiYiIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjAsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiZTNiMGM0NDI5OGZjMWMxNDlhZmJmNGM4OTk2ZmI5MjQyN2FlNDFlNDY0OWI5MzRjYTQ5NTk5MWI3ODUyYjg1NSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiNTViNmU4NzA2YjQzMDQ3ZjJhNmRiNjdmMTMyNjM4NTk1NjA0ZTY3ZjM2OTY2ODc2Y2UwMTU4ZjAwNTNlNmJkMSJ9"
+        },
+        {
+          "resource": "repo://src/hydro_fetch/query/span.py#L141-L181",
+          "version": "repo-lines-v1:sha256:31efe5643b16b33905ee52c8c33466d7d0453274022e9c5500b7083475ec2dea:eyJzZWxlY3RlZExpbmVDb3VudCI6NDEsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImUwYTkyZDI1NTc5MGRhZmEyNDRjNjk2OTdjYmEzMWFhMmRhYzdjNjEzYjA5NGY5MDVkM2E3M2RkYjM4NWE0YjUiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjMwYzFmMTg4ZjE0MmVkN2E4MjQ2ODBiMjA3MTcyYzU1MTliYzYxNGE0OGZkYTdjZjE2N2VkYjhkZGY3OTk1NmMiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImEzZWQyNDQyZDgwZGNkYmFlY2I4N2NhN2MwMTY2MTIxMjYzY2U4MmJiMTk0YWIyYjMwM2Y0OGM1NTE1ODM4YjUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjY1YjBmOTcwZmUzYTAxODMzZmJhODJlOTA3ZDg3Y2YzNmFhZWQ0Yzc3N2JlNGEyNDJmMzI4OGNhYTM4Zjc1YTEifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_4bc63689f8674e109be6e8dba0028853",
+      "statement": "The stock registry has no datasets, so a stock project cannot use a packaged MRMS or AORC downloader.",
+      "evidence": [
+        {
+          "resource": "repo://docs/limits.md#L9-L17",
+          "version": "repo-lines-v1:sha256:19d122fcb2100be322cfbf48632f421867a298979e769e9eecd24c98546bbeb4:eyJzZWxlY3RlZExpbmVDb3VudCI6OSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiZTRiMmY0ZWUyNjAzMWI0MmY5MDdjYmFhNWIwZGU5ZTg3M2VhZjE3YmMyYTY0ZWI1ZTg3NzcyNDMwNzdiN2NiYSIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiMjUzM2I0ZjQwZjUxZDVmN2NkOTRlMTczNjhkNzAzMWU2Mjk5YTliOTY3ZGJhYTg2ZTc2ODkzZGJmODhmMzM3MyIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiMDRjZDg3OGJiNTI2MGVhYTgwZjQyN2EyY2IzNzlmZWZlNjY3OTUwZWE4NzczY2IzZDNlYWI4ZjJiZDk0N2ZhYSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiMDVlNTkwYzRiOTYzMmZmMjFmMWU5YTlhYWNkMzhhZGFkOTM3NWY1ZWM5MzliMjJjMGMyNDlhNTFhMjZhY2YzMCJ9"
+        },
+        {
+          "resource": "repo://src/hydro_fetch/product/options.yaml#L406-L411",
+          "version": "repo-lines-v1:sha256:cf06c6cb4da5179ef806f8c8668becacdc5731372ec25f47671a7025a494b73b:eyJzZWxlY3RlZExpbmVDb3VudCI6NiwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiYmJmZjA0NjM5ZTM4NWU1ZWY2YzQxZmVlODQyOTE4YTlkN2E2Y2I3YTY1ZDc2YmE0MDUzOWI5ZGE1ZmQ1YTgwMiIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiNmJhMjYzMWJjNDQ1MzVhMTBmMTUwNmQ0NDg5YWFkZTNkYmJmN2VmMWMxNGRkZjBiZmQ4NmJhODlhMjRmMzg0ZSIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiOWZjMTYzODc3Y2JiMTA1Y2M4ZGEwM2Q0NDE5ZTJhY2MzZDU3ZGNlODhiN2UyNmYyY2MyYmY1MzQ3MDJmMDRiNyIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjAsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiZTNiMGM0NDI5OGZjMWMxNDlhZmJmNGM4OTk2ZmI5MjQyN2FlNDFlNDY0OWI5MzRjYTQ5NTk5MWI3ODUyYjg1NSJ9"
+        }
+      ]
     }
   ],
   "verification": {
     "by": "openwiki/0.9.0",
-    "at": "2026-12-30T05:28:50.428Z"
+    "at": "2027-01-01T05:25:58.978Z"
   }
 }

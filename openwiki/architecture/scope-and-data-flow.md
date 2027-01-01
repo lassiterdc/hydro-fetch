@@ -1,11 +1,11 @@
 ---
 type: architecture
 title: System scope and hydrologic data flow
-description: Maps the installable acquisition, product and delivery APIs and distinguishes them from the historical hydrologic scripts and their consumers.
+description: Maps project planning, acquisition, product writing and delivery, and distinguishes them from the historical hydrologic scripts and their consumers.
 tags: [architecture, hydrology, legacy, data-flow]
 verified:
   - by: openwiki/0.9.0
-    at: 2026-12-30T05:28:50.428Z
+    at: 2027-01-01T05:25:58.978Z
 sources:
   - id: openwiki-source-be2bb014ab8f008d5bce1a23
     resource: repo://_old_code_to_refactor/from_multidriver_swg/_a_dwnld_and_process_water-level-data.py
@@ -21,10 +21,10 @@ sources:
     resource: repo://_old_code_to_refactor/hpc/__directories.sh
   - id: openwiki-source-ad23a55cea0b69e88c721eaf
     resource: repo://_old_code_to_refactor/hpc/_i_extract_mrms_at_gages.py
+  - id: openwiki-source-d564ae4c87d55c723425bd57
+    resource: repo://docs/limits.md
   - id: openwiki-source-05ccef8d4cf1698187f20464
     resource: repo://pyproject.toml
-  - id: openwiki-source-8afb032ee298bf179ecece39
-    resource: repo://src/hydro_fetch/__init__.py
   - id: openwiki-source-6f3c3d24b9af0b446f8b20c5
     resource: repo://src/hydro_fetch/acquisition/input.py
   - id: openwiki-source-f2391ed19aa5b23d95612bc6
@@ -35,23 +35,26 @@ sources:
     resource: repo://src/hydro_fetch/delivery/deliver.py
   - id: openwiki-source-58817e6c0ff9c86c20715d10
     resource: repo://src/hydro_fetch/equivalence/corpus_record.py
+  - id: openwiki-source-756f798048e21e02e4859735
+    resource: repo://src/hydro_fetch/orchestration/steps.py
   - id: openwiki-source-2e674159b17d0309113e2e99
     resource: repo://src/hydro_fetch/product/emit.py
-generated: { by: "omp", at: "2026-12-30T05:28:50.428Z" }
+  - id: openwiki-source-c8c163641d8259a23babb8e2
+    resource: repo://src/hydro_fetch/query/command.py
+generated: { by: "omp", at: "2027-01-01T05:25:58.978Z" }
 ---
 
 # System scope and hydrologic data flow
 
 ## Legacy workflows and installable infrastructure
 
-The top-level `hydro_fetch` module exposes a version and greeting. The installable package also contains composable acquisition, product and delivery APIs, not a pipeline CLI. The historical provider-specific workflows described below live under `_old_code_to_refactor/`, including cluster scripts and scripts absorbed from `multidriver-swg`. Treat those scripts as research implementations to inspect and configure, not as a supported package API.
+The installed package does not register a console script. Run `python -m hydro_fetch.query.command` to resolve a project against coverage listings, save the request and optionally report what existing stores can supply. The command neither retrieves data nor writes products. The historical provider-specific workflows described below live under `_old_code_to_refactor/`, including cluster scripts and scripts absorbed from `multidriver-swg`. Treat those scripts as research implementations to inspect and configure, not as a supported package API.
 
 ## Installable data boundaries
 
 - **Source to raw store.** The transfer API lists and fetches files from S3, the web and local disk. The raw store keeps numbered retrieval records separately from the bytes they describe. `open_input` resolves either a retrieval record or a product in a named store, delegates decoding to the caller's reader and optionally cuts gridded data to a rectangle.
-- **Processing to product.** The caller owns scientific processing and passes its result to the product writer. The raw-store retrieval record and the product provenance sidecar are distinct contracts.
-
-The product writer `hydro_fetch.product.emit` validates and writes an artifact with a provenance sidecar using explicit inputs: artifact, origin, run context and parent records. It does not read configuration or logs. The legacy flows below do not write through this API.
+- **Processing to product.** The caller owns scientific processing and passes its result to `hydro_fetch.product.emit.emit`. The writer validates the artifact against the package profile, then writes it and its provenance sidecar. It takes the origin and run context explicitly, using retrieval metadata or the records of parent artifacts rather than inferring provenance from project configuration or logs. The raw-store retrieval record and product sidecar are distinct contracts. The packaged registry lists no datasets or rainfall-correction methods; composing the APIs does not make the legacy provider pipelines available through the package.
+The historical flows below do not write through `emit`.
 
 - **Product to consumer.** `deliver` opens a canonical product, applies the requested form's unit and clock settings and any applicable missing-reading treatment, then writes the result through `emit` with the canonical product as its parent.
 
@@ -94,7 +97,7 @@ NCEI station exploration is a separate branch: the absorption record identifies 
 
 Cluster paths are assembled in `hpc/__directories.sh` from site-specific project and scratch roots. The absorbed scripts instead share `_paths.py`: `MULTIDRIVER_SWG_LEGACY_ROOT` overrides a default based on the interpreter's working directory, while `HRSD_GAGE_DIR` identifies the rain-gage shapefile directory. These are different path systems, not a unified project configuration.
 
-The gage-area extractor overwrites its rainfall and QAQC Zarr outputs; the AORC downloader also writes with `mode="w"`. Stage ordering therefore matters: downstream scripts open existing stores rather than requesting upstream work through a scheduler. Installed environment dependencies are not evidence of implemented orchestration.
+The gage-area extractor overwrites its rainfall and QAQC Zarr outputs; the AORC downloader also writes with `mode="w"`. Stage ordering therefore matters: these legacy consumers open existing stores rather than requesting upstream work through a scheduler. The package has workflow-engine components, but does not expose a supported way to distribute project work across cluster jobs.
 
 ## Boundaries that affect consumers
 
@@ -114,3 +117,5 @@ The gage-area extractor overwrites its rainfall and QAQC Zarr outputs; the AORC 
 - [Artifact identity and provenance](../products/artifact-identity-and-provenance.md): product writer and records.
 - [Source files and raw store](../workflows/source-files-and-raw-store.md): transfer, retrieval records and input selection.
 - [Model product delivery](../integrations/model-product-delivery.md): canonical product to consumer format.
+- [Project requests and store verdicts](../workflows/project-requests-and-store-verdicts.md): plan a request and check existing coverage.
+- [Workflow engine](../operations/workflow-engine.md): step execution and run state.

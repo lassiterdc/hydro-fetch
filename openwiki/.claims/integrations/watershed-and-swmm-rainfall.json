@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "pageVersion": "sha256:ee6b6706e6052076a8562f2329fec1b5f3d2f0727d616819a5861bb5927033e6",
+  "pageVersion": "sha256:eaefd2cae36cf57cf798a5dd775d2a262b724ad299f1519c841b84dd8d01fcfa",
   "claims": [
     {
       "id": "claim_21e3b6515d29465eb3b4ad85e98fbbf6",
@@ -104,21 +104,43 @@
     },
     {
       "id": "claim_b4aa9bdcf66b4ef59dc66d65bab43511",
-      "statement": "The modern swmm_time_series form accepts only water_level, not rainfall, and rejects a product if its recorded vertical datum is absent or differs from the model datum.",
+      "statement": "The installed swmm_time_series water-level use rejects a product if a variable's recorded vertical datum is absent or differs from the model datum; rainfall is a separate use of the same form.",
       "evidence": [
         {
-          "resource": "repo://docs/usage.md#L51-L53",
-          "version": "repo-lines-v1:sha256:b588e1ec2aeb296b43e58a3f580c60165a36f9466e9d4c43aba418065109e673:eyJzZWxlY3RlZExpbmVDb3VudCI6MywiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiM2Q3Y2NhM2QxN2EzNDE0YTNlYmViMTU5MjkwNThkZmJmMzU3OTAyZTJkZmMxMGNlZDI0ZGUzOGMwZGMyMzRkYyIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiOTE4MzBhY2Q2NzI2ODFiZDA3MDJkNjM4ODdlOWExYjlkNzI5YTA0YmMyZmE5NGYzNDYwNzk4ZTQ2MzAyNWNhOCIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiYmE3OWY0MmNjMjJkYTllMjYyMDY5NDEzYmFmZTk4ZTY1YTczMTExOWFmN2U5YzE1OWZhMGU0MzljMjUyMTNmNSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiYTg4YTY4MzNjY2EwNmFmNWJlN2IzODVlZTcyNjIzYjRiZjEwZDU1M2IxOGM1Yjc1OTFkYTdkNjdmN2ViODFmNSJ9"
+          "resource": "repo://src/hydro_fetch/delivery/swmm_series.py#L248-L299",
+          "version": "repo-lines-v1:sha256:1243bec2bfe3287043dbc95de0c14fdf03479e3c1d5aed5c85d058e9760847ea:eyJzZWxlY3RlZExpbmVDb3VudCI6NTIsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjZmYjk5MzE4NWYxOTRjZjU3Y2E3NmNhNjY5YTJlOTIyODhlMTc2ZjNlZTM3NTIxNWEyYzdhMDg5NGY0YzNkZmYiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQxMmNhMzQ1Y2NmNzViZjljMDgwNmJjZTY5NWJlOGRlODA4Yjc5OTg0MjUxYTdhNTRkMjAyY2Y2MTAxZGQ0NTEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjkyZDM0NWQzOWU1M2U4MGYzODc3ZmFlOWMxYjg2N2IxYWJkZjI0NmNmMzg3YWZhNGM5ZjRkMDk3MDdkZTMyZGYiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjowLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_7a12f387beaa474e8fffacbb6fbd379b",
+      "statement": "Installed SWMM rainfall delivery starts from an existing point product, writes per-variable, per-feature files with rain-gage settings and explicit dry zeros, shifts interval-end stamps to interval starts, and refuses unresolved missing readings; it does not perform legacy grid-cell extraction.",
+      "evidence": [
+        {
+          "resource": "repo://_old_code_to_refactor/from_multidriver_swg/_b_gen_wshed-precip-tseries-from-mrms.py#L317-L344",
+          "version": "repo-lines-v1:sha256:970d553cc86532e1dbc1c006d41f2426b0f5492fb98a4c05a2d5c5e8c3a94de8:eyJzZWxlY3RlZExpbmVDb3VudCI6MjgsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImQwMmNhNDJlYWZhM2ZkY2QyYWNhNTgyM2Y1ZTEwZmUyYWMxZWY4OGZlYzVhYzc0ODk5NGQ5MWU4NDVkN2VhNGYiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjkwYWRkNWQ5ZTRjZTA4NmQyMmU4Yzc0YjNmNDE0MmZkYzVlMTA4ODVkZjRiMWI3MWE1ODkwYTkxZmUzYmRmZjAiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjgyNzlkNmQ3MzEwMDJkOWYyOWM3MTIwOTFiMTE4MzZlMWQxYjg4ZTM2NjA3NWMzNDRjYWViZDhiNDIzMTI5YzQiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjoyLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImIwNWNiMzVlZjQwZTNmZDE2MGM1OWIxZGU1Y2ExMThhZDBhNDNhOTdhOWNiYmUxZTVmOGY0NzE1YjhhYWEyN2EifQ"
         },
         {
-          "resource": "repo://src/hydro_fetch/delivery/swmm_series.py#L232-L257",
-          "version": "repo-lines-v1:sha256:2fd34640fe8ce9ed42d0f67705a351184de93084a125bfab8d52a4831b1b87c2:eyJzZWxlY3RlZExpbmVDb3VudCI6MjYsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjZmYjk5MzE4NWYxOTRjZjU3Y2E3NmNhNjY5YTJlOTIyODhlMTc2ZjNlZTM3NTIxNWEyYzdhMDg5NGY0YzNkZmYiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjYxMzhkMThlMzFmNWRhMGY0NmQ4NDcwOWUxZGMwZjViYTU0MDYyZWZhNzQzNzI2NWRlOTUwZWFjYWFlZmQ2YWIiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjkyZDM0NWQzOWU1M2U4MGYzODc3ZmFlOWMxYjg2N2IxYWJkZjI0NmNmMzg3YWZhNGM5ZjRkMDk3MDdkZTMyZGYiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjI2YzExNjE0NzZhODExYTQwZTE2ZTRmNTBhMmQyMDA1MDdkYjNjMjJkZTk0YTVmYmIyNDUxNmM0NTllYjQzZTIifQ"
+          "resource": "repo://docs/python/deliver.md#L93-L120",
+          "version": "repo-lines-v1:sha256:135f1e9187dfccda5286ac4e0c748e4aff9223c2cadeac91965a91b6cb47c3c5:eyJzZWxlY3RlZExpbmVDb3VudCI6MjgsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjdlM2I0ZDVhZjU0ZWUxZjA5ZWM5OWNhZTRmMzg5NWVhYjI4MTkwY2RjZTAxNzdlNTY1ZmEwNzU2NzhjNzA4ODciLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImZkNDE1YTBmODU3NDRhZDQ5MGJlMjQ0MTc5Y2UxM2UyMDFjNjQxYjkxYWRkMzlkNDliYTI1ZDA1YTk5ZjE5ZGIiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImExOGNhYjJkNjU5YzNkZDA3YTczM2I3MmYxNTJhZDY2N2I1YjY5YzM0Y2ViMjliNmNmYzZiYjQ1YzI3YWEyYWEiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjY1MmNkOTE4NjBkNzk0MWRjMDZkZDllNzJmNjU1MWFlOWE0Mzk2ODkwMTE0ZjMyYTgxMzVkZGY4ZTA5MTZjMjAifQ"
+        },
+        {
+          "resource": "repo://src/hydro_fetch/delivery/deliver.py#L243-L275",
+          "version": "repo-lines-v1:sha256:477bc090654c83cf2beaff897192bdb78d5f6c898079f4b1654e26a39b36c736:eyJzZWxlY3RlZExpbmVDb3VudCI6MzMsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjczNjhiNzY1ZmNkY2E2YTA1ZWJjMWRkMWYwNDhmMjRjOTg1ODhkYjNhOTJlZWU5Y2RiNWFkYjhjNTdiZWQxNTAiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImJiNjMxMzE3MTk1NmIxZGY5ZTRkMWU3ODhjMzYxOWZjZmJkNDZkMjVhN2IwNjkzNjlmNjlhZWVjY2MxYTdmZjAiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjkyNWIwN2JmNGFmMzA1MWZhYTBlNDhiOTVhZThiYjBmNzc5ZGQzYTA4ODQ1YjJhZDE4NDRlNGEyNmRiMjEzM2YiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImE2MDM2NjcwM2RkNTQxODMyMTFhYzE5N2JkMTMzOWIzMTM3N2E3MGM0YjQ4YmUxMTA4ZDg0ZjVmNmYzNzYwNTYifQ"
+        },
+        {
+          "resource": "repo://src/hydro_fetch/delivery/deliver.py#L67-L96",
+          "version": "repo-lines-v1:sha256:30f0cb118abbf642e8e59c7ca56706d49c165930bf7258f509a76477af9a6a05:eyJzZWxlY3RlZExpbmVDb3VudCI6MzAsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImMyMTk1NzViMTBjOWFiZTgwNDU4ODI2OGIzNDU1MjNjNjY2OTIzMGEwM2E1YmM5ZjBhMGI0OTBhNzczNGE1ZWMiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjYxNWRkNWY1NWUzNDI4OWM2YWNlNmZjNzAwM2VkMDdjNTA4YjAxZjA2M2NlNGU0MTdiMThmNjhlNjU5ZThjMGIiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImEyZDQ4OTQ5MDE0NGM1MGZkNDBlODJkODZlODdkZjYyYzlmN2E1MGVhNzg3ODkwM2FkNzVlNTgyZjQ2ZGJkZDEiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjRhYzM0ZTJjYTI5YjdiNzQzZmRkMDQ3YTY2MjRlZjNkZDdiYzI1ZjAzMTBkY2I0NDBhNDYyNjVjMjVlNDc3ZmUifQ"
+        },
+        {
+          "resource": "repo://src/hydro_fetch/delivery/swmm_series.py#L135-L163",
+          "version": "repo-lines-v1:sha256:5857355848335161fc2389ffa7bf403988d75b830d041e6afa98d90ac174d218:eyJzZWxlY3RlZExpbmVDb3VudCI6MjksImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjhkZWFlM2Y3ZWM4MWExMGZmNmNkNWQxYjljYzYxZDc3Y2ZlZGRhYzliMTkzMjkyZTRkOTEyNzEzMTc5MTNiNTMiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQ5ZTY1OTQxZTliMDFmMTA5NTMxM2M0YTc2NzY5MTUwYjc4MjQ1YTlhMzJhN2U2MDBkMjE1NjhlMWVhNzE1NmIiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImY2YjkwZmUyZTg1OWNlMDZkNTA1ZmU5ZTdjODZjNGI5MTRhOTk1OGFhM2JkZDExN2RlNGFjMjJmYjk3OWRhYmIiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjdhNTFkOTg1YzNiYzYyMjBlODEyMTdkODAxMDgxMDZmZmRhZDdiNzViNjE1MWE2MjBkNzMxNTI5MzcwNTNhYWYifQ"
         }
       ]
     }
   ],
   "verification": {
     "by": "openwiki/0.9.0",
-    "at": "2026-12-30T05:28:50.428Z"
+    "at": "2027-01-01T05:25:58.978Z"
   }
 }
