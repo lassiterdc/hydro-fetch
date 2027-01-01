@@ -19,7 +19,7 @@ import json
 import math
 import re
 import warnings
-from collections.abc import Mapping, Sequence
+from collections.abc import Callable, Mapping, Sequence
 from dataclasses import dataclass, field, replace
 from datetime import date, datetime, time, timedelta
 from pathlib import Path
@@ -51,9 +51,12 @@ if TYPE_CHECKING:
     from hydro_fetch.query.request import Request
 
 __all__ = [
+    "AS_IT_IS",
+    "REDUCE",
     "Alignment",
     "Answer",
     "Facts",
+    "TimeAxis",
     "check_choices",
     "check_list",
     "check_pair",
@@ -63,11 +66,16 @@ __all__ = [
     "facts_of_entry",
     "facts_of_files",
     "facts_of_request",
+    "time_operation",
 ]
 
 # The check of a wanted result needs no days of the request: the bounds of periods follow from the
 # time steps, and months and years are compared over these four years, which hold a leap year.
 _ANY_DAYS = (date(2000, 1, 1), date(2003, 12, 31))
+
+# What `time_operation` decides.
+AS_IT_IS = "as it is"
+REDUCE = "reduce"
 
 _NOT_APPLICABLE = "not applicable"
 _NO_KIND = "none"
@@ -160,7 +168,7 @@ class _Steps:
         return datetime(year, month + 1, 1)
 
 
-def _steps(facts: Facts) -> _Steps:
+def _steps(facts: Facts | TimeAxis) -> _Steps:
     """Return the periods of a product, or raise ValueError for a time step that has no bounds."""
     found = _STEP.match(facts.timestep)
     if found is not None:
@@ -202,15 +210,73 @@ def _relations(wanted: _Steps, given: _Steps, window: tuple[datetime, datetime])
     return found
 
 
-def _window(wanted: _Steps, given: _Steps, days: tuple[date, date]) -> tuple[datetime, datetime]:
+def _window(wanted: _Steps, given: _Steps) -> tuple[datetime, datetime]:
     """Return the span over which the periods are compared.
 
-    Two fixed steps repeat after one common cycle. Months and years are compared over `days`.
+    Two fixed steps repeat after one common cycle. Months and years are compared over the same
+    four years every time, so that no span asked for and no missing file changes the answer.
     """
     if wanted.months or given.months:
-        return datetime.combine(days[0], time()), datetime.combine(days[1] + timedelta(days=1), time())
+        first, last = _ANY_DAYS
+        return datetime.combine(first, time()), datetime.combine(last + timedelta(days=1), time())
     cycle = math.lcm(wanted.length // _TICK, given.length // _TICK)
     return given.first, given.first + cycle * _TICK
+
+
+# Two time axes.
+
+
+@dataclass(frozen=True)
+class TimeAxis:
+    """One time axis: its time step, ``instant`` or ``period``, and the start of its first period."""
+
+    timestep: str
+    time: str
+    first: datetime
+
+
+def time_operation(
+    given: TimeAxis,
+    wanted: TimeAxis,
+    *,
+    kind: str,
+    reduced_kind: Callable[[], str] | None,
+    name: str,
+) -> str:
+    """Decide how values on the axis `given` are brought to the axis `wanted`, or raise ValueError.
+
+    `AS_IT_IS` means that no wanted period takes from more than one given period, or that
+    readings are taken at the wanted stamps. `REDUCE` means that the reducer makes every period.
+    `reduced_kind` returns the kind the reducer gives, and is None without a reducer; it is
+    called only where the reducer has to be applied. `name` names the wanted axis in a refusal.
+    """
+    steps = _steps(given)
+    wanted_steps = _steps(wanted)
+    if wanted.time == "instant":
+        if given.time == "instant":
+            return AS_IT_IS
+        raise ValueError(f"values over periods stand beside {name} at an instant")
+    needs_reducer = (
+        f"a reducer is needed: a period of {wanted.timestep} takes from several values of {given.timestep} for {name}"
+    )
+    if given.time == "instant":
+        if wanted_steps.nominal <= steps.nominal:
+            raise ValueError(f"readings at an instant stand beside {name} over periods")
+        if reduced_kind is None:
+            raise ValueError(needs_reducer)
+        reduced_kind()
+        return REDUCE
+    found = _relations(wanted_steps, steps, _window(wanted_steps, steps))
+    if "part" in found and kind == "level":
+        raise ValueError(f"the level would be held over the shorter periods of {name}")
+    if "several" not in found:
+        return AS_IT_IS
+    if reduced_kind is None:
+        raise ValueError(needs_reducer)
+    result = reduced_kind()
+    if len(found) > 1 and result != kind:
+        raise ValueError(f"over the periods of {name} it would hold two kinds, {kind} and {result}")
+    return REDUCE
 
 
 # The alignment.
@@ -302,32 +368,20 @@ def _reduced(facts: Facts, plan: _Plan, registry: Registry) -> Facts:
 
 def _after(facts: Facts, plan: _Plan, registry: Registry) -> Facts:
     """Return a product as it is after the alignment, or raise ValueError."""
-    steps = _steps(facts)
     leader = plan.leader
+    operation = time_operation(
+        TimeAxis(facts.timestep, facts.time, facts.first),
+        TimeAxis(leader.timestep, leader.time, leader.first),
+        kind=facts.kind,
+        reduced_kind=lambda: _reduced(facts, plan, registry).kind,
+        name=repr(leader.name),
+    )
     if leader.time == "instant":
-        if facts.time == "instant":
-            return facts
-        raise ValueError(f"values over periods stand beside {leader.name!r} at an instant")
+        return facts
     on_leader = {"timestep": leader.timestep, "first": leader.first}
-    if facts.time == "instant":
-        if plan.steps.nominal <= steps.nominal:
-            raise ValueError(f"readings at an instant stand beside {leader.name!r} over periods")
-        return replace(_reduced(facts, plan, registry), **on_leader)
-
-    days = (max(facts.days[0], leader.days[0]), min(facts.days[1], leader.days[1]))
-    if (plan.steps.months or steps.months) and days[1] < days[0]:
-        raise ValueError(f"no day in common with {leader.name!r}")
-    found = _relations(plan.steps, steps, _window(plan.steps, steps, days))
-    if "part" in found and facts.kind == "level":
-        raise ValueError(f"the level would be held over the shorter periods of {leader.name!r}")
-    if "several" not in found:
+    if operation == AS_IT_IS:
         return replace(facts, **on_leader)
-    reduced = _reduced(facts, plan, registry)
-    if len(found) > 1 and reduced.kind != facts.kind:
-        raise ValueError(
-            f"over the periods of {leader.name!r} it would hold two kinds, {facts.kind} and {reduced.kind}"
-        )
-    return replace(reduced, **on_leader)
+    return replace(_reduced(facts, plan, registry), **on_leader)
 
 
 def _align(

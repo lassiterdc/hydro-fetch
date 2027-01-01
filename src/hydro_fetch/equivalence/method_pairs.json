@@ -5,9 +5,24 @@
     "legacy": "_old_code_to_refactor/from_multidriver_swg/_a_dwnld_and_process_water-level-data.py:207-273"
   },
   {
+    "pair_id": "grid-average-blocks",
+    "current": "hydro_fetch.resampling.grids:average",
+    "legacy": "hydro_fetch.resampling.legacy:average_one_area"
+  },
+  {
     "pair_id": "json-station",
     "current": "hydro_fetch.delivery.tables:write_json",
     "legacy": "_old_code_to_refactor/from_multidriver_swg/_a_dwnld_and_process_water-level-data.py:207-273"
+  },
+  {
+    "pair_id": "rate-from-stamp",
+    "current": "hydro_fetch.resampling.instants:from_stamp",
+    "legacy": "hydro_fetch.resampling.legacy:fill_forward"
+  },
+  {
+    "pair_id": "rate-to-stamp",
+    "current": "hydro_fetch.resampling.instants:to_stamp",
+    "legacy": "hydro_fetch.resampling.legacy:fill_backward"
   },
   {
     "pair_id": "shapefile-gage-point",
@@ -48,6 +63,11 @@
     "pair_id": "swmm-rain-stamps",
     "current": "hydro_fetch.delivery.rain_gage:interval_start",
     "legacy": "_old_code_to_refactor/from_multidriver_swg/_b_gen_wshed-precip-tseries-from-mrms.py:308-335"
+  },
+  {
+    "pair_id": "total-scaled-up",
+    "current": "hydro_fetch.resampling.reducers:total",
+    "legacy": "hydro_fetch.resampling.legacy:sum_scaled_up"
   },
   {
     "pair_id": "transposition_domain_rectangle",

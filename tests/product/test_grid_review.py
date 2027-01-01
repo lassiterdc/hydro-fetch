@@ -39,6 +39,7 @@ def test_a_dataset_without_a_quantity_is_refused_with_its_entry(tmp_path):
         "    netcdf4: ['1']\n"
         "    shapely: ['1']\n"
         "    rioxarray: ['1']\n"
+        "    rasterio: ['1']\n"
         "    pandas: ['1']\n"
         "    pint: ['1']\n"
         "    geopandas: ['1']\n"

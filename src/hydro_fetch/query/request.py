@@ -496,6 +496,11 @@ class _FirstPart:
             warnings.simplefilter("ignore", KnownIssueWarning)
             steps = [resolve_step(s.decision, s.option, s.settings, registry=registry) for s in entry.steps]
         options = [registry.decisions[step.decision].options[step.option] for step in steps]
+        given = next((s.settings["timestep"] for s in reversed(steps) if "timestep" in s.settings), None)
+        if given is not None and given != entry.timestep:
+            raise ConfigurationError(
+                [Problem("timestep", f"the steps give the time step {given}, and the entry names", entry.timestep)]
+            )
 
         # The grid before each step, and after the last.
         grids: list[Grid | str] = [

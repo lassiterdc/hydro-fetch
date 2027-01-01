@@ -51,4 +51,4 @@ True
 The largest difference is 0.5 m, and both were made in the same way from the same source: two
 identities are equal when their sources and steps are, and the values play no part in that. The
 subtraction keeps only the times and places that both products hold, so compare the coordinates too
-when they may differ. Next, [deliver a product](deliver.md).
+when they may differ. Next, [change the time step](change-time-step.md) of a product.

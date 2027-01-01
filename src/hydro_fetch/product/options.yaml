@@ -1,5 +1,5 @@
 # Registry of methodological decisions, their options, and the datasets that supply each quantity.
-# Entries: 7 decisions, 0 datasets. Completeness is unmeasured.
+# Entries: 11 decisions, 0 datasets. Completeness is unmeasured.
 #
 # Every decision, option, setting and dataset states `text`, whatever its state: one or two
 # sentences that say what it is. A text is no value: changing it changes no version.
@@ -89,6 +89,7 @@
 #     netcdf4: ["1.7.5", "1.7.6"]
 #     shapely: ["2.2.0"]
 #     rioxarray: ["0.19.0", "0.23.0", "0.25.3"]
+#     rasterio: ["1.4.4", "1.5.2"]
 #     pandas: ["3.1.2"]
 #     pint: ["0.25.3", "0.26.2"]
 #     geopandas: ["1.2.1"]
@@ -389,6 +390,448 @@ decisions:
             type: str
             default: _t
             ground: the column with this ending holds the exact value as text
+  instant_rate_period:
+    text: "How a rate read at an instant gets a period."
+    owner: resampling
+    policy: selection_required
+    options:
+      from_stamp:
+        text: "A rate holds from its stamp for one time step."
+        state: supported
+        gives: product
+        value_version: "1"
+        implementation: hydro_fetch.resampling.instants:from_stamp
+        window_dependence: {temporal: independent, spatial: independent}
+        margins:
+          input: {cells: 0, days_before: 0, days_after: 0}
+        result_grid: {input: input}
+        kinds:
+          - accepts: {input: {kind: rate, time: instant}}
+            gives: {kind: rate, time: period}
+      to_stamp:
+        text: "A rate holds for the one time step before its stamp."
+        state: supported
+        gives: product
+        value_version: "1"
+        implementation: hydro_fetch.resampling.instants:to_stamp
+        window_dependence: {temporal: independent, spatial: independent}
+        margins:
+          input: {cells: 0, days_before: 0, days_after: 1}
+        result_grid: {input: input}
+        kinds:
+          - accepts: {input: {kind: rate, time: instant}}
+            gives: {kind: rate, time: period}
+      fill_forward:
+        text: "Preserved: carry each value minute by minute to the next stamp."
+        state: supported
+        gives: product
+        value_version: "1"
+        implementation: hydro_fetch.resampling.legacy:fill_forward
+        window_dependence: {temporal: dependent, spatial: independent}
+        margins:
+          input: {cells: 0, days_before: 0, days_after: 0}
+        result_grid: {input: input}
+        kinds:
+          - accepts: {input: {kind: rate, time: instant}}
+            gives: {kind: rate, time: period}
+        settings:
+          timestep:
+            text: "Time step of the filled values."
+            type: str
+            default: PT1M
+            ground: "the old scripts carried each value minute by minute"
+          pair_id:
+            text: "Name of the ledger rows of this preserved method."
+            type: str
+            default: rate-from-stamp
+            ground: "the pair this method is the preserved side of"
+            relation: not_compared
+          ledger_version:
+            text: "Version of the divergence ledger."
+            type: str
+            default: "sha256:89ab1388fb83dee7"
+            ground: "the ledger that states the departures of this method"
+            relation: not_compared
+      fill_backward:
+        text: "Preserved: carry each value minute by minute back to the last stamp."
+        state: supported
+        gives: product
+        value_version: "1"
+        implementation: hydro_fetch.resampling.legacy:fill_backward
+        window_dependence: {temporal: dependent, spatial: independent}
+        margins:
+          input: {cells: 0, days_before: 0, days_after: 0}
+        result_grid: {input: input}
+        kinds:
+          - accepts: {input: {kind: rate, time: instant}}
+            gives: {kind: rate, time: period}
+        settings:
+          timestep:
+            text: "Time step of the filled values."
+            type: str
+            default: PT1M
+            ground: "the old scripts carried each value minute by minute"
+          pair_id:
+            text: "Name of the ledger rows of this preserved method."
+            type: str
+            default: rate-to-stamp
+            ground: "the pair this method is the preserved side of"
+            relation: not_compared
+          ledger_version:
+            text: "Version of the divergence ledger."
+            type: str
+            default: "sha256:89ab1388fb83dee7"
+            ground: "the ledger that states the departures of this method"
+            relation: not_compared
+  temporal_reducer:
+    text: "How values are joined into the periods of a new time step."
+    owner: resampling
+    policy: selection_required
+    options:
+      sum:
+        text: "Add up what was measured in each new period."
+        state: supported
+        gives: product
+        value_version: "1"
+        implementation: hydro_fetch.resampling.reducers:total
+        window_dependence: {temporal: independent, spatial: independent}
+        margins:
+          input: {cells: 0, whole_period: timestep}
+        result_grid: {input: input}
+        kinds:
+          - accepts: {input: {kind: rate, time: period}}
+            gives: {kind: amount, time: period}
+          - accepts: {input: {kind: amount, time: period}}
+            gives: {kind: amount, time: period}
+        settings:
+          timestep:
+            text: "Time step of the new periods."
+            type: str
+            contested: {values: [PT2M, PT5M, PT15M, PT1H, P1D, P1M, P1Y]}
+          smallest_share:
+            text: "Smallest share of a new period that has to be measured for it to get a value."
+            type: float
+            contested: {range: [0, 1]}
+      mean:
+        text: "Take the mean over the time measured in each new period."
+        state: supported
+        gives: product
+        value_version: "1"
+        implementation: hydro_fetch.resampling.reducers:mean
+        window_dependence: {temporal: independent, spatial: independent}
+        datum_from: input
+        margins:
+          input: {cells: 0, whole_period: timestep}
+        result_grid: {input: input}
+        kinds:
+          - accepts: {input: {kind: rate, time: period}}
+            gives: {kind: rate, time: period}
+          - accepts: {input: {kind: amount, time: period}}
+            gives: {kind: rate, time: period}
+          - accepts: {input: {kind: level, time: instant}}
+            gives: {kind: level, time: period}
+          - accepts: {input: {kind: level, time: period}}
+            gives: {kind: level, time: period}
+        settings:
+          timestep:
+            text: "Time step of the new periods."
+            type: str
+            contested: {values: [PT2M, PT5M, PT15M, PT1H, P1D, P1M, P1Y]}
+          smallest_share:
+            text: "Smallest share of a new period that has to be measured for it to get a value."
+            type: float
+            contested: {range: [0, 1]}
+      max:
+        text: "Take the largest value in each new period."
+        state: supported
+        gives: product
+        value_version: "1"
+        implementation: hydro_fetch.resampling.reducers:largest
+        window_dependence: {temporal: independent, spatial: independent}
+        known_issues: ['with part of a period missing the value may be too low']
+        datum_from: input
+        margins:
+          input: {cells: 0, whole_period: timestep}
+        result_grid: {input: input}
+        kinds:
+          - accepts: {input: {kind: rate, time: period}}
+            gives: {kind: rate, time: period}
+          - accepts: {input: {kind: level, time: instant}}
+            gives: {kind: level, time: period}
+          - accepts: {input: {kind: level, time: period}}
+            gives: {kind: level, time: period}
+        settings:
+          timestep:
+            text: "Time step of the new periods."
+            type: str
+            contested: {values: [PT2M, PT5M, PT15M, PT1H, P1D, P1M, P1Y]}
+          smallest_share:
+            text: "Smallest share of a new period that has to be measured for it to get a value."
+            type: float
+            contested: {range: [0, 1]}
+      min:
+        text: "Take the smallest value in each new period."
+        state: supported
+        gives: product
+        value_version: "1"
+        implementation: hydro_fetch.resampling.reducers:smallest
+        window_dependence: {temporal: independent, spatial: independent}
+        known_issues: ['with part of a period missing the value may be too high']
+        datum_from: input
+        margins:
+          input: {cells: 0, whole_period: timestep}
+        result_grid: {input: input}
+        kinds:
+          - accepts: {input: {kind: rate, time: period}}
+            gives: {kind: rate, time: period}
+          - accepts: {input: {kind: level, time: instant}}
+            gives: {kind: level, time: period}
+          - accepts: {input: {kind: level, time: period}}
+            gives: {kind: level, time: period}
+        settings:
+          timestep:
+            text: "Time step of the new periods."
+            type: str
+            contested: {values: [PT2M, PT5M, PT15M, PT1H, P1D, P1M, P1Y]}
+          smallest_share:
+            text: "Smallest share of a new period that has to be measured for it to get a value."
+            type: float
+            contested: {range: [0, 1]}
+      instantaneous:
+        text: "Take the reading exactly at the start of each new period."
+        state: supported
+        gives: product
+        value_version: "1"
+        implementation: hydro_fetch.resampling.reducers:reading
+        window_dependence: {temporal: independent, spatial: independent}
+        datum_from: input
+        margins:
+          input: {cells: 0, whole_period: timestep}
+        result_grid: {input: input}
+        kinds:
+          - accepts: {input: {kind: level, time: instant}}
+            gives: {kind: level, time: instant}
+        settings:
+          timestep:
+            text: "Time step of the new periods."
+            type: str
+            contested: {values: [PT2M, PT5M, PT15M, PT1H, P1D, P1M, P1Y]}
+          smallest_share:
+            text: "Smallest share of a new period that has to be measured for it to get a value."
+            type: float
+            contested: {range: [0, 1]}
+      sum_scaled_up:
+        text: "Preserved: scale the total up to the full period."
+        state: supported
+        gives: product
+        value_version: "1"
+        implementation: hydro_fetch.resampling.legacy:sum_scaled_up
+        window_dependence: {temporal: dependent, spatial: independent}
+        margins:
+          input: {cells: 0, whole_period: timestep}
+        result_grid: {input: input}
+        kinds:
+          - accepts: {input: {kind: rate, time: period}}
+            gives: {kind: amount, time: period}
+          - accepts: {input: {kind: amount, time: period}}
+            gives: {kind: amount, time: period}
+        settings:
+          timestep:
+            text: "Time step of the new periods."
+            type: str
+            contested: {values: [PT2M, PT5M, PT15M, PT1H, P1D, P1M, P1Y]}
+          pair_id:
+            text: "Name of the ledger rows of this preserved method."
+            type: str
+            default: total-scaled-up
+            ground: "the pair this method is the preserved side of"
+            relation: not_compared
+          ledger_version:
+            text: "Version of the divergence ledger."
+            type: str
+            default: "sha256:89ab1388fb83dee7"
+            ground: "the ledger that states the departures of this method"
+            relation: not_compared
+  time_axis:
+    text: "How values reach the periods of a time axis that takes each from one of them."
+    owner: resampling
+    policy: selection_required
+    options:
+      within_period:
+        text: "Give each new period the value of the one period it lies in."
+        state: supported
+        gives: product
+        value_version: "1"
+        implementation: hydro_fetch.resampling.reducers:within_period
+        window_dependence: {temporal: independent, spatial: independent}
+        datum_from: input
+        margins:
+          input: {cells: 0, days_before: 0, days_after: 0}
+        result_grid: {input: input}
+        kinds:
+          - accepts: {input: {kind: rate, time: instant}}
+            gives: {kind: rate, time: instant}
+          - accepts: {input: {kind: rate, time: period}}
+            gives: {kind: rate, time: period}
+          - accepts: {input: {kind: amount, time: period}}
+            gives: {kind: amount, time: period}
+          - accepts: {input: {kind: level, time: instant}}
+            gives: {kind: level, time: instant}
+          - accepts: {input: {kind: level, time: period}}
+            gives: {kind: level, time: period}
+        settings:
+          timestep:
+            text: "Time step of the new periods."
+            type: str
+            contested: {values: [PT2M, PT5M, PT15M, PT1H, P1D]}
+          smallest_share:
+            text: "Smallest share of a new period that has to be measured for it to get a value."
+            type: float
+            contested: {range: [0, 1]}
+  spatial_method:
+    text: "How values are put from one grid on another."
+    owner: resampling
+    policy: selection_required
+    options:
+      average:
+        text: "Take the mean of the input cells, weighted by the area they share with the target cell."
+        state: supported
+        gives: product
+        value_version: "1"
+        implementation: hydro_fetch.resampling.grids:average
+        window_dependence: {temporal: independent, spatial: independent}
+        datum_from: input
+        margins:
+          input: {cells: block_cells, days_before: 0, days_after: 0}
+        result_grid: unknown
+        kinds:
+          - accepts: {input: {kind: rate, time: instant}}
+            gives: {kind: rate, time: instant}
+          - accepts: {input: {kind: rate, time: period}}
+            gives: {kind: rate, time: period}
+          - accepts: {input: {kind: amount, time: period}}
+            gives: {kind: amount, time: period}
+          - accepts: {input: {kind: level, time: instant}}
+            gives: {kind: level, time: instant}
+          - accepts: {input: {kind: level, time: period}}
+            gives: {kind: level, time: period}
+        settings:
+          smallest_share:
+            text: "Smallest share of a target cell that has to be measured for it to get a value."
+            type: float
+            contested: {range: [0, 1]}
+          block_cells:
+            text: "Width of a block in input cells."
+            type: int
+            default: 250
+            ground: "the same speed as 500 cells with less memory and less to read around a small area"
+      average_one_area:
+        text: "Preserved: average in one call over the whole area."
+        state: supported
+        gives: product
+        value_version: "1"
+        implementation: hydro_fetch.resampling.legacy:average_one_area
+        window_dependence: {temporal: independent, spatial: dependent}
+        datum_from: input
+        margins:
+          input: {cells: 0, days_before: 0, days_after: 0}
+        result_grid: unknown
+        kinds:
+          - accepts: {input: {kind: rate, time: instant}}
+            gives: {kind: rate, time: instant}
+          - accepts: {input: {kind: rate, time: period}}
+            gives: {kind: rate, time: period}
+          - accepts: {input: {kind: amount, time: period}}
+            gives: {kind: amount, time: period}
+          - accepts: {input: {kind: level, time: instant}}
+            gives: {kind: level, time: instant}
+          - accepts: {input: {kind: level, time: period}}
+            gives: {kind: level, time: period}
+        settings:
+          pair_id:
+            text: "Name of the ledger rows of this preserved method."
+            type: str
+            default: grid-average-blocks
+            ground: "the pair this method is the preserved side of"
+            relation: not_compared
+          ledger_version:
+            text: "Version of the divergence ledger."
+            type: str
+            default: "sha256:89ab1388fb83dee7"
+            ground: "the ledger that states the departures of this method"
+            relation: not_compared
+      nearest:
+        text: "Take the input cell under the centre of the target cell."
+        state: supported
+        gives: product
+        value_version: "1"
+        implementation: hydro_fetch.resampling.grids:nearest
+        window_dependence: {temporal: independent, spatial: independent}
+        datum_from: input
+        margins:
+          input: {cells: block_cells, days_before: 0, days_after: 0}
+        result_grid: unknown
+        kinds:
+          - accepts: {input: {kind: rate, time: instant}}
+            gives: {kind: rate, time: instant}
+          - accepts: {input: {kind: rate, time: period}}
+            gives: {kind: rate, time: period}
+          - accepts: {input: {kind: amount, time: period}}
+            gives: {kind: amount, time: period}
+          - accepts: {input: {kind: level, time: instant}}
+            gives: {kind: level, time: instant}
+          - accepts: {input: {kind: level, time: period}}
+            gives: {kind: level, time: period}
+        settings:
+          smallest_share:
+            text: "Smallest share of a target cell that has to be measured for it to get a value."
+            type: float
+            contested: {range: [0, 1]}
+          block_cells:
+            text: "Width of a block in input cells."
+            type: int
+            default: 250
+            ground: "the same speed as 500 cells with less memory and less to read around a small area"
+      bilinear:
+        text: "Interpolate between the input cells around the centre of the target cell."
+        state: supported
+        gives: product
+        value_version: "1"
+        implementation: hydro_fetch.resampling.grids:bilinear
+        window_dependence: {temporal: independent, spatial: independent}
+        datum_from: input
+        margins:
+          input: {cells: margin_cells, days_before: 0, days_after: 0}
+        result_grid: unknown
+        kinds:
+          - accepts: {input: {kind: rate, time: instant}}
+            gives: {kind: rate, time: instant}
+          - accepts: {input: {kind: rate, time: period}}
+            gives: {kind: rate, time: period}
+          - accepts: {input: {kind: amount, time: period}}
+            gives: {kind: amount, time: period}
+          - accepts: {input: {kind: level, time: instant}}
+            gives: {kind: level, time: instant}
+          - accepts: {input: {kind: level, time: period}}
+            gives: {kind: level, time: period}
+        settings:
+          smallest_share:
+            text: "Smallest share of a target cell that has to be measured for it to get a value."
+            type: float
+            contested: {range: [0, 1]}
+          block_cells:
+            text: "Width of a block in input cells."
+            type: int
+            default: 250
+            ground: "the same speed as 500 cells with less memory and less to read around a small area"
+          margin_cells:
+            text: "Input cells read around a result."
+            type: int
+            default: 270
+            ground: "the block and half of a target cell that is 40 input cells wide"
+      conservative:
+        text: "Keep the amount on the sphere exactly."
+        state: enabled_future
 
 shared:
   value_version: "1"
@@ -399,6 +842,7 @@ shared:
     netcdf4: ["1.7.5", "1.7.6"]
     shapely: ["2.2.0"]
     rioxarray: ["0.19.0", "0.23.0", "0.25.3"]
+    rasterio: ["1.4.4", "1.5.2"]
     pandas: ["3.1.2"]
     pint: ["0.25.3", "0.26.2"]
     geopandas: ["1.2.1"]
