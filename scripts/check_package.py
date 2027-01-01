@@ -63,8 +63,8 @@ def run(*command: str | Path, cwd: Path = ROOT) -> None:
         raise CheckError(f"{' '.join(map(str, command))}\n{done.stdout}{done.stderr}".rstrip())
 
 
-def build(folder: Path) -> None:
-    run("uv", "build", "--quiet", "--out-dir", folder, ROOT)
+def build(folder: Path, *options: str) -> None:
+    run("uv", "build", "--quiet", *options, "--out-dir", folder, ROOT)
 
 
 def pair(folder: Path) -> tuple[Path, Path]:

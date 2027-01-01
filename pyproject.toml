@@ -49,6 +49,9 @@ dependencies = [
 test = [
     "pytest",
     "pytest-xdist",
+    # What build-system asks for, so that tests build the package without a download.
+    "setuptools>=77.0",
+    "setuptools-scm>=8",
     "pytest-timeout",
     "jsonschema",
     "rocrate",

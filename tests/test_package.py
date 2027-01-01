@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import importlib.util
+import sys
 import tarfile
 import zipfile
 from io import BytesIO
@@ -22,7 +23,8 @@ pytestmark = pytest.mark.xdist_group("build")
 @pytest.fixture(scope="module")
 def built(tmp_path_factory):
     folder = tmp_path_factory.mktemp("dist")
-    check_package.build(folder)
+    # The build tools of this environment, so that a test run downloads nothing.
+    check_package.build(folder, "--no-build-isolation", "--python", sys.executable)
     return check_package.pair(folder)
 
 

@@ -42,19 +42,18 @@ confirmations:
   thing: file:pyproject.toml
   passage_is: 55a0c99a14a9f03e
   thing_is:
-    text: 92ec94e93fac8df0
+    text: 8b81d3b91398c97d
     allowed: 74234e98afe7498f
     default: 74234e98afe7498f
     value_version: 74234e98afe7498f
     code: {}
     uses: {}
-  change_by: 2026-12-31_1911_hydro-fetch-specialist_build-coder_aac44a
-  by: 2026-12-31_1922_hydro-fetch-specialist_build-reviewer_80770f
-  looked_at: new and changed passages against projection.open_file, identity.reconstruct_identity, container.payload_digest,
-    delivery/form.py, query/project.py, scripts/submit_tests, publish.yml and the registry; moved passages
-    by comparing their text with the confirmed rows of docs/usage.md and README.md; changed things by
-    their diff since 192f42c; modules read in part, not every function further down; at f355d3e
-  editor: 2026-12-31_1922_hydro-fetch-specialist_build-reviewer_80770f
+  change_by: claude-sonnet-5-6 package change
+  by: DocsEditor
+  looked_at: 'the diff of pyproject.toml against origin/develop (setuptools and setuptools-scm added to
+    the test extra): the command with --extra test and the --locked rule still hold; the locked run accepted
+    uv.lock'
+  editor: DocsEditor
   led_to: unchanged
 - passage:
     page: CONTRIBUTING.md
@@ -1369,19 +1368,17 @@ confirmations:
   thing: file:pyproject.toml
   passage_is: 10e10e0164eee164
   thing_is:
-    text: 92ec94e93fac8df0
+    text: 8b81d3b91398c97d
     allowed: 74234e98afe7498f
     default: 74234e98afe7498f
     value_version: 74234e98afe7498f
     code: {}
     uses: {}
-  change_by: 2026-12-31_1911_hydro-fetch-specialist_build-coder_aac44a
-  by: 2026-12-31_1922_hydro-fetch-specialist_build-reviewer_80770f
-  looked_at: new and changed passages against projection.open_file, identity.reconstruct_identity, container.payload_digest,
-    delivery/form.py, query/project.py, scripts/submit_tests, publish.yml and the registry; moved passages
-    by comparing their text with the confirmed rows of docs/usage.md and README.md; changed things by
-    their diff since 192f42c; modules read in part, not every function further down; at f355d3e
-  editor: 2026-12-31_1922_hydro-fetch-specialist_build-reviewer_80770f
+  change_by: claude-sonnet-5-6 package change
+  by: DocsEditor
+  looked_at: 'the same diff: the dependency group docs and the libraries of the site are unchanged, and
+    they are still no part of the package'
+  editor: DocsEditor
   led_to: unchanged
 - passage:
     page: docs/installation.md
@@ -1434,17 +1431,17 @@ confirmations:
   thing: file:pyproject.toml
   passage_is: bfa166717c4355d7
   thing_is:
-    text: 92ec94e93fac8df0
+    text: 8b81d3b91398c97d
     allowed: 74234e98afe7498f
     default: 74234e98afe7498f
     value_version: 74234e98afe7498f
     code: {}
     uses: {}
-  change_by: claude-sonnet-5-6 page repair
-  by: claude-sonnet-5-6 editor, 2026-12-31
-  looked_at: judged the passage's changes in f55bc58 (unchanged sentences not rechecked); against src/hydro_fetch/__init__.py
-    at tag v0.1.0
-  editor: claude-sonnet-5-6 editor, 2026-12-31
+  change_by: claude-sonnet-5-6 package change
+  by: DocsEditor
+  looked_at: 'the same diff: it changes only the test extra; requires-python, the package name and the
+    runtime dependencies are as before'
+  editor: DocsEditor
   led_to: unchanged
 - passage:
     page: docs/installation.md
@@ -1452,19 +1449,17 @@ confirmations:
   thing: file:pyproject.toml
   passage_is: da2e4be1a393af2c
   thing_is:
-    text: 92ec94e93fac8df0
+    text: 8b81d3b91398c97d
     allowed: 74234e98afe7498f
     default: 74234e98afe7498f
     value_version: 74234e98afe7498f
     code: {}
     uses: {}
-  change_by: 2026-12-31_1911_hydro-fetch-specialist_build-coder_aac44a
-  by: 2026-12-31_1922_hydro-fetch-specialist_build-reviewer_80770f
-  looked_at: new and changed passages against projection.open_file, identity.reconstruct_identity, container.payload_digest,
-    delivery/form.py, query/project.py, scripts/submit_tests, publish.yml and the registry; moved passages
-    by comparing their text with the confirmed rows of docs/usage.md and README.md; changed things by
-    their diff since 192f42c; modules read in part, not every function further down; at f355d3e
-  editor: 2026-12-31_1922_hydro-fetch-specialist_build-reviewer_80770f
+  change_by: claude-sonnet-5-6 package change
+  by: DocsEditor
+  looked_at: 'the same diff: uv sync --locked --extra test still installs the locked libraries, now with
+    the two build libraries; uv.lock changed with it and a locked run accepted it'
+  editor: DocsEditor
   led_to: unchanged
 - passage:
     page: docs/limits.md
