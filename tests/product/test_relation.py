@@ -14,10 +14,12 @@ from hydro_fetch.product.relation import StoreRecord, declare_relation, describe
 REGISTRY = """
 decisions:
   estimator:
+    text: an entry of a test
     owner: correction
     policy: selection_required
     options:
       ratio:
+        text: an entry of a test
         state: supported
         gives: product
         value_version: "1"
@@ -31,14 +33,17 @@ decisions:
             gives: {kind: amount, time: period}
         settings:
           upper:
+            text: an entry of a test
             type: float
             contested: {range: [10, 100]}
           threads:
+            text: an entry of a test
             type: int
             default: 1
             ground: it does not change a value
             relation: not_compared
       quantile:
+        text: an entry of a test
         state: supported
         gives: product
         value_version: "1"
@@ -51,12 +56,15 @@ decisions:
           - accepts: {input: {kind: amount, time: period}}
             gives: {kind: amount, time: period}
       additive:
+        text: an entry of a test
         state: enabled_future
   reducer:
+    text: an entry of a test
     owner: resampling
     policy: selection_required
     options:
       mean:
+        text: an entry of a test
         state: supported
         gives: product
         value_version: "1"

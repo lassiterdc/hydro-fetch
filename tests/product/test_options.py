@@ -18,10 +18,12 @@ from hydro_fetch.product.options import (
 REGISTRY = """
 decisions:
   estimator:
+    text: an entry of a test
     owner: correction
     policy: selection_required
     options:
       ratio:
+        text: an entry of a test
         state: supported
         gives: product
         value_version: "1"
@@ -36,21 +38,26 @@ decisions:
         known_issues: [unstable near zero]
         settings:
           upper:
+            text: an entry of a test
             type: float
             contested: {range: [10, 100]}
           count:
+            text: an entry of a test
             type: int
             default: 1
             ground: one value is enough
       quantile:
+        text: an entry of a test
         state: enabled_future
   fill:
+    text: an entry of a test
     owner: resampling
     policy: named_default
     default: missing
     ground: it is the only option that is not wrong
     options:
       missing:
+        text: an entry of a test
         state: supported
         gives: product
         value_version: "1"
@@ -64,10 +71,12 @@ decisions:
           - accepts: {input: {kind: level, time: instant}}
             gives: {kind: level, time: instant}
       zero:
+        text: an entry of a test
         state: ruled_out
         reason: missing would read as zero
 datasets:
   gauges:
+    text: an entry of a test
     state: supported
     quantities:
       rain: {kind: amount, time: period, closing_file: next_day}
@@ -82,6 +91,7 @@ datasets:
       crs: EPSG:4326
       geometry: {type: Polygon, coordinates: [[[-85, 30], [-84, 30], [-84, 31], [-85, 31], [-85, 30]]]}
   radar:
+    text: an entry of a test
     state: supported
     quantities:
       rain: {kind: rate, time: period, closing_file: same_day}
@@ -92,6 +102,7 @@ datasets:
     first_day: 2014-01-01
     grid: {crs: EPSG:4326, x: [-130, -60], y: [20, 55], nx: 8401, ny: 4201}
   model:
+    text: an entry of a test
     state: enabled_future
     quantities: {rain: }
     classes: [grid]
@@ -265,7 +276,7 @@ def test_a_supported_quantity_with_bad_facts_is_refused_with_its_entry(tmp_path,
     path = tmp_path / "options.yaml"
     path.write_text(
         "decisions: {}\ndatasets:\n"
-        f"  z: {{state: supported, quantities: {quantities}, classes: [grid], axes: [valid_time], arose: observed,\n"
+        f"  z: {{text: an entry of a test, state: supported, quantities: {quantities}, classes: [grid], axes: [valid_time], arose: observed,\n"
         '      version: "1", first_day: "2024-01-01", grid: {crs: EPSG:4326, x: [0, 1], y: [0, 1], nx: 1, ny: 1}}\n'
         "shared: {value_version: '1', libraries: {numpy: ['2.0'], xarray: ['2026.9.0'], zarr: ['3.1.6'],\n"
         "  netcdf4: ['1.7.6'], shapely: ['2.2.0'], rioxarray: ['0.19.0'], pandas: ['3.1.2'], pint: ['0.25.3'],\n"

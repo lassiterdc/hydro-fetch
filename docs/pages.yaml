@@ -1,0 +1,15 @@
+# The pages of the site in reading order, each with its title in the menus. The build writes the
+# menus from this list, and refuses a page that is not on it.
+- {page: index.md, title: Home}
+- {page: limits.md, title: What it cannot do yet}
+- {page: installation.md, title: Installation}
+- {page: python/open-a-product.md, title: Open a product}
+- {page: python/compare-products.md, title: Compare two products}
+- {page: python/deliver.md, title: Deliver a product}
+- {page: projects.md, title: The folder for projects}
+- {page: cluster-image.md, title: Cluster image}
+- {page: extending.md, title: Extending Hydro Fetch}
+- {page: contributing/pages.md, title: Write a page}
+- {page: contributing/editor.md, title: The documentation editor}
+- {page: releasing.md, title: Releasing}
+- {page: reference/index.md, title: Reference, made: true}

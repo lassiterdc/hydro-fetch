@@ -123,6 +123,7 @@ def _source_files(registry: Any, dataset: str, quantity: str, first: date, last:
 
 def _option(**changes: Any) -> dict[str, Any]:
     entry: dict[str, Any] = {
+        "text": "an entry of a test",
         "state": "supported",
         "gives": "product",
         "value_version": "1",
@@ -142,11 +143,12 @@ def _option(**changes: Any) -> dict[str, Any]:
 
 
 def _decision(**options: Any) -> dict[str, Any]:
-    return {"owner": "test", "policy": "selection_required", "options": options}
+    return {"text": "an entry of a test", "owner": "test", "policy": "selection_required", "options": options}
 
 
 def _dataset(**changes: Any) -> dict[str, Any]:
     entry: dict[str, Any] = {
+        "text": "an entry of a test",
         "state": "supported",
         "quantities": {"rain": {"kind": "amount", "time": "period", "closing_file": "same_day"}},
         "classes": ["grid"],
@@ -323,6 +325,7 @@ def test_an_unsupported_dataset_loads_without_the_new_facts(tmp_path):
         tmp_path,
         datasets={
             "model": {
+                "text": "an entry of a test",
                 "state": "enabled_future",
                 "quantities": ["rain"],
                 "classes": ["grid"],
@@ -501,7 +504,7 @@ def test_a_margin_of_cells_is_a_different_distance_on_two_grids(tmp_path):
 def test_a_margin_naming_a_setting_follows_that_setting(tmp_path):
     option = _option(
         margins={"input": {"cells": "pad", "days_before": 0, "days_after": 0}},
-        settings={"pad": {"type": "int", "default": 2, "ground": "two cells of context"}},
+        settings={"pad": {"text": "an entry of a test", "type": "int", "default": 2, "ground": "two cells of context"}},
     )
     registry = _load(tmp_path, decisions={"sum": _decision(sum=option)})
     loaded = registry.decisions["sum"].options["sum"]
@@ -578,7 +581,7 @@ def test_a_bad_margin_is_refused_at_loading(tmp_path, margins, entry):
 def test_a_margin_naming_a_non_integer_setting_is_refused(tmp_path):
     option = _option(
         margins={"input": {"cells": "name", "days_before": 0, "days_after": 0}},
-        settings={"name": {"type": "str", "default": "x", "ground": "a label"}},
+        settings={"name": {"text": "an entry of a test", "type": "str", "default": "x", "ground": "a label"}},
     )
     document = {"decisions": {"sum": _decision(sum=option)}, "datasets": {}}
     _refused(tmp_path, document, r"margins\.input\.cells")
@@ -587,7 +590,7 @@ def test_a_margin_naming_a_non_integer_setting_is_refused(tmp_path):
 def test_a_margin_naming_a_setting_with_a_negative_default_is_refused(tmp_path):
     option = _option(
         margins={"input": {"cells": "pad", "days_before": 0, "days_after": 0}},
-        settings={"pad": {"type": "int", "default": -1, "ground": "wrong on purpose"}},
+        settings={"pad": {"text": "an entry of a test", "type": "int", "default": -1, "ground": "wrong on purpose"}},
     )
     document = {"decisions": {"sum": _decision(sum=option)}, "datasets": {}}
     _refused(tmp_path, document, r"margins\.input\.cells")
@@ -596,7 +599,7 @@ def test_a_margin_naming_a_setting_with_a_negative_default_is_refused(tmp_path):
 def test_resolve_refuses_a_negative_value_for_a_setting_a_margin_names(tmp_path):
     option = _option(
         margins={"input": {"cells": 0, "days_before": "pad", "days_after": 0}},
-        settings={"pad": {"type": "int", "default": 1, "ground": "one day of context"}},
+        settings={"pad": {"text": "an entry of a test", "type": "int", "default": 1, "ground": "one day of context"}},
         kinds=[
             {
                 "accepts": {"input": {"kind": "amount", "time": "period"}},
@@ -653,6 +656,7 @@ def test_a_whole_period_margin_naming_a_time_step_setting_follows_it(tmp_path, v
         margins={"input": {"cells": 0, "whole_period": "step"}},
         settings={
             "step": {
+                "text": "an entry of a test",
                 "type": "str",
                 "contested": {"values": ["P1M", "P1Y", "PT1H", "P1D"]},
             }
@@ -683,7 +687,7 @@ def test_a_bad_whole_period_margin_is_refused_at_loading(tmp_path, margins, entr
 def test_a_whole_period_margin_naming_a_non_text_setting_is_refused(tmp_path):
     option = _option(
         margins={"input": {"cells": 0, "whole_period": "step"}},
-        settings={"step": {"type": "int", "default": 1, "ground": "a count"}},
+        settings={"step": {"text": "an entry of a test", "type": "int", "default": 1, "ground": "a count"}},
     )
     document = {"decisions": {"sum": _decision(sum=option)}, "datasets": {}}
     _refused(tmp_path, document, r"margins\.input\.whole_period")

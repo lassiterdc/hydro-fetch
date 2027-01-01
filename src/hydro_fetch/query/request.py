@@ -1026,13 +1026,16 @@ class Request:
 
     @property
     def products_digest(self) -> str:
+        """The digest of the products part of the request."""
         return self.document["products"]["digest"]
 
     @property
     def results_digest(self) -> str:
+        """The digest of the results part of the request."""
         return self.document["results"]["digest"]
 
     def to_bytes(self) -> bytes:
+        """The request as the bytes of its saved file."""
         return canonical_bytes(self.document)
 
     def save(self, path: str | Path) -> None:

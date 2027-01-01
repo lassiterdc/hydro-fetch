@@ -1,0 +1,300 @@
+{
+  "$defs": {
+    "BatchJob": {
+      "additionalProperties": false,
+      "description": "One cluster job for each step.",
+      "properties": {
+        "main_process": {
+          "$ref": "#/$defs/Job",
+          "description": "The small job that sends the others."
+        },
+        "simultaneous_jobs": {
+          "description": "The most step jobs queued or running at once. The job of the main process is not counted. Left out, there is no limit.",
+          "minimum": 1,
+          "title": "Simultaneous Jobs",
+          "type": "integer"
+        }
+      },
+      "required": [
+        "main_process"
+      ],
+      "title": "BatchJob",
+      "type": "object"
+    },
+    "Job": {
+      "additionalProperties": false,
+      "description": "The time and the memory of one cluster job.",
+      "properties": {
+        "memory": {
+          "description": "A whole number, a space and MB, GB or TB, in powers of 1000.",
+          "pattern": "^(?![\\s\\S]*\\n)[1-9][0-9]* (MB|GB|TB)$",
+          "title": "Memory",
+          "type": "string"
+        },
+        "time": {
+          "description": "An ISO 8601 duration in whole days, hours or minutes: P3D, PT8H, PT30M.",
+          "pattern": "^(?![\\s\\S]*\\n)P([1-9][0-9]*D|T[1-9][0-9]*[HM])$",
+          "title": "Time",
+          "type": "string"
+        }
+      },
+      "required": [
+        "time",
+        "memory"
+      ],
+      "title": "Job",
+      "type": "object"
+    },
+    "LargeJob": {
+      "additionalProperties": false,
+      "description": "One large cluster job that holds the main process and all steps: what the whole job asks for.",
+      "properties": {
+        "cores": {
+          "description": "Cores of the whole job.",
+          "minimum": 1,
+          "title": "Cores",
+          "type": "integer"
+        },
+        "main_process": {
+          "$ref": "#/$defs/Share"
+        },
+        "memory": {
+          "description": "A whole number, a space and MB, GB or TB, in powers of 1000.",
+          "pattern": "^(?![\\s\\S]*\\n)[1-9][0-9]* (MB|GB|TB)$",
+          "title": "Memory",
+          "type": "string"
+        },
+        "time": {
+          "description": "An ISO 8601 duration in whole days, hours or minutes: P3D, PT8H, PT30M.",
+          "pattern": "^(?![\\s\\S]*\\n)P([1-9][0-9]*D|T[1-9][0-9]*[HM])$",
+          "title": "Time",
+          "type": "string"
+        }
+      },
+      "required": [
+        "time",
+        "memory",
+        "cores",
+        "main_process"
+      ],
+      "title": "LargeJob",
+      "type": "object"
+    },
+    "Local": {
+      "additionalProperties": false,
+      "description": "All steps on this machine: what they may use together.",
+      "properties": {
+        "cores": {
+          "description": "The most cores the steps use together.",
+          "minimum": 1,
+          "title": "Cores",
+          "type": "integer"
+        },
+        "memory": {
+          "description": "A whole number, a space and MB, GB or TB, in powers of 1000.",
+          "pattern": "^(?![\\s\\S]*\\n)[1-9][0-9]* (MB|GB|TB)$",
+          "title": "Memory",
+          "type": "string"
+        }
+      },
+      "required": [
+        "cores",
+        "memory"
+      ],
+      "title": "Local",
+      "type": "object"
+    },
+    "Modes": {
+      "additionalProperties": false,
+      "description": "The modes this machine supports, each with its own settings. A mode without an entry is refused.",
+      "minProperties": 1,
+      "properties": {
+        "1_job_many_srun_tasks": {
+          "$ref": "#/$defs/LargeJob",
+          "description": "One large cluster job that holds the main process and all steps: what the whole job asks for."
+        },
+        "batch_job": {
+          "$ref": "#/$defs/BatchJob",
+          "description": "One cluster job for each step."
+        },
+        "local": {
+          "$ref": "#/$defs/Local",
+          "description": "All steps on this machine: what they may use together."
+        }
+      },
+      "title": "Modes",
+      "type": "object"
+    },
+    "Run": {
+      "additionalProperties": false,
+      "description": "The settings of a run on this machine. None of them changes a value of a product. A machine without them runs nothing.",
+      "properties": {
+        "image": {
+          "description": "Absolute path of the image file every step runs in, without `.` or `..` as a part. The schema judges the text alone; a run looks whether it is a file. Required for the cluster modes.",
+          "pattern": "^(?![\\s\\S]*[\\u0000-\\u001f\\u007f])(/(?!\\.{1,2}(/|$))[^/]+)+$",
+          "title": "Image",
+          "type": "string"
+        },
+        "modes": {
+          "$ref": "#/$defs/Modes"
+        },
+        "raw_limit": {
+          "description": "The most bytes of raw files a run may have on disk at any moment, unfinished files and the replies of a look-up included. Left out, there is no limit.",
+          "pattern": "^(?![\\s\\S]*\\n)[1-9][0-9]* (MB|GB|TB)$",
+          "title": "Raw Limit",
+          "type": "string"
+        },
+        "requests_per_source": {
+          "additionalProperties": {
+            "minimum": 1,
+            "type": "integer"
+          },
+          "description": "The most requests all steps of a run together may have open to one source. `default` holds for every source without an entry of its own; every other key is the name of a source. Left out, there is no limit.",
+          "propertyNames": {
+            "pattern": "^[a-z][a-z0-9_]*$"
+          },
+          "required": [
+            "default"
+          ],
+          "title": "Requests Per Source",
+          "type": "object"
+        },
+        "step": {
+          "$ref": "#/$defs/Job",
+          "description": "The time the job of a step asks for, and the most memory a step may ask for. Each step states its own need. Required for the cluster modes."
+        }
+      },
+      "required": [
+        "modes"
+      ],
+      "title": "Run",
+      "type": "object"
+    },
+    "Share": {
+      "additionalProperties": false,
+      "description": "The part of the job's memory kept for the main process. It also keeps one core. The steps share the rest.",
+      "properties": {
+        "memory": {
+          "description": "A whole number, a space and MB, GB or TB, in powers of 1000.",
+          "pattern": "^(?![\\s\\S]*\\n)[1-9][0-9]* (MB|GB|TB)$",
+          "title": "Memory",
+          "type": "string"
+        }
+      },
+      "required": [
+        "memory"
+      ],
+      "title": "Share",
+      "type": "object"
+    },
+    "Slurm": {
+      "additionalProperties": false,
+      "description": "Present when this machine is a Slurm cluster: the account and the partition a job submits under.",
+      "properties": {
+        "account": {
+          "description": "The Slurm account a job on this machine is charged to.",
+          "minLength": 1,
+          "title": "Account",
+          "type": "string"
+        },
+        "partition": {
+          "description": "The Slurm partition a job on this machine is submitted to.",
+          "minLength": 1,
+          "title": "Partition",
+          "type": "string"
+        }
+      },
+      "required": [
+        "account",
+        "partition"
+      ],
+      "title": "Slurm",
+      "type": "object"
+    }
+  },
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "additionalProperties": false,
+  "description": "Every machine-specific value of one machine, tracked. Never a secret.",
+  "if": {
+    "properties": {
+      "run": {
+        "properties": {
+          "modes": {
+            "anyOf": [
+              {
+                "required": [
+                  "batch_job"
+                ]
+              },
+              {
+                "required": [
+                  "1_job_many_srun_tasks"
+                ]
+              }
+            ]
+          }
+        },
+        "required": [
+          "modes"
+        ]
+      }
+    },
+    "required": [
+      "run"
+    ]
+  },
+  "properties": {
+    "description": {
+      "description": "Which machine this is, well enough to recognise it.",
+      "minLength": 1,
+      "title": "Description",
+      "type": "string"
+    },
+    "outputs_root": {
+      "description": "Absolute directory every run on this machine writes under, outside any git checkout. Written on one line, because scripts read it before a YAML reader exists.",
+      "pattern": "^(/[A-Za-z0-9._@+-]+)+$",
+      "title": "Outputs Root",
+      "type": "string"
+    },
+    "run": {
+      "$ref": "#/$defs/Run",
+      "description": "The settings of a run on this machine. None of them changes a value of a product. A machine without them runs nothing."
+    },
+    "slurm": {
+      "$ref": "#/$defs/Slurm",
+      "description": "Present when this machine is a Slurm cluster: the account and the partition a job submits under."
+    },
+    "stores": {
+      "additionalProperties": {
+        "pattern": "^/",
+        "type": "string"
+      },
+      "description": "Store name to that store's own absolute root. A name means the same store in every project.",
+      "propertyNames": {
+        "pattern": "^[a-z][a-z0-9_]*$"
+      },
+      "title": "Stores",
+      "type": "object"
+    }
+  },
+  "required": [
+    "description",
+    "outputs_root",
+    "stores"
+  ],
+  "then": {
+    "properties": {
+      "run": {
+        "required": [
+          "image",
+          "step"
+        ]
+      }
+    },
+    "required": [
+      "slurm"
+    ]
+  },
+  "title": "machines/{machine-id}.yaml: one machine",
+  "type": "object"
+}

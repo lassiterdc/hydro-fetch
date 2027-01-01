@@ -45,6 +45,12 @@ computes_no_value:
   reason: checks and expands the product entries of a project; it computes no stored value
 - path: src/hydro_fetch/query/project.py
   reason: reads the files of a project into one checked configuration; it computes no stored value
+- path: src/hydro_fetch/query/machine_file.py
+  reason: checks the form of a machine file; it computes no stored value
+- path: src/hydro_fetch/query/store_list.py
+  reason: checks the form of a store list; it computes no stored value
+- path: src/hydro_fetch/query/rules.py
+  reason: checks the rules over several fields of the files of a project; it computes no stored value
 - path: src/hydro_fetch/query/command.py
   reason: resolves, saves and prints a request; it computes no stored value
 - path: src/hydro_fetch/query/request.py
@@ -142,6 +148,50 @@ shared:
   change: same
   reason: memory use, messages and the reading of zone-less times in the file check changed; computed
     values are unchanged
+- digest: 6cc8c32fb5cbf3149f121e870537c141a32b8ee856ba4fae9e07c9a3f7174e7b
+  label: '1'
+  change: same
+  reason: entries of the registry and of both record forms gain a text, which the digests leave out; computed
+    values are unchanged
+- digest: 81b896d80731449fc14dd969508dab651f1be881e5d85153dd8b3e9cf5c112e8
+  label: '1'
+  change: same
+  reason: joins the trunk changes with the registry and record texts; computed values are unchanged
+- digest: 6b81975eccd6e26243756e5828e82447d913cf8664805b6969a578ed3b9fa08a
+  label: '1'
+  change: same
+  reason: the store list and the machine file get models and each rule over several fields a function;
+    computed values are unchanged
+- digest: 038b2ac27b588f7921eb35da78bdf9a272c74656633678ac8cb9556062ae7265
+  label: '1'
+  change: same
+  reason: joins the trunk series change with the machine file and store list models; computed values are
+    unchanged
+- digest: 70f9a1bbc62aafb0a9ee64284e6573c617f231596f76a414f2755c1ff0affbb8
+  label: '1'
+  change: same
+  reason: the package docstring has words of its own; computed values are unchanged
+- digest: f3c56f8e49e308f7e0cfc3d923acdd54ad6405914141776df14f7b2077563709
+  label: '1'
+  change: same
+  reason: docstrings added or reshaped; no code changed
+- digest: 3c26b28164243041e0c6004e72f93ad9de59bf7de278dadb88474296c2e281c3
+  label: '1'
+  change: same
+  reason: joins the run branch with the public text check; computed values are unchanged
+- digest: bd41cef6fbeea8013586d83f510e589082e3590db2af60fc96add70b99dde723
+  label: '1'
+  change: same
+  reason: joins the public text check with the change list; computed values are unchanged
+- digest: e8f7dfdf60d7b25ff555b4e75ea4b870d53947b2dada69a1877f4f499384d2ae
+  label: '1'
+  change: same
+  reason: joins the trunk changes with the public text check and the change list; computed values are
+    unchanged
+- digest: 2ada757b37e85d715e86c8ca78fac9e879f3a0d3e38562c3240b5f082f46b98e
+  label: '1'
+  change: same
+  reason: the sample function of the template is removed; computed values are unchanged
 options:
   delivery_clock.zone:
   - digest: f97f34807f393e26b946900193ead95a8d7ebe2ee7d7ff2d45be545f13d5c43b
@@ -152,6 +202,10 @@ options:
     label: '1'
     change: same
     reason: a delivery step states which input variable each output reads; computed values are unchanged
+  - digest: 039e9807fbeaebd3f06b2f24af06676a68acc00b94db7168041f1f58e936c700
+    label: '1'
+    change: same
+    reason: docstrings added or reshaped; no code changed
   delivery_form.registered:
   - digest: e374eeadfb8d4caa56acd430f90ee101fe5ef0b23dc984bacf1f6640e42d3cc9
     label: '1'
@@ -165,6 +219,10 @@ options:
     label: '1'
     change: same
     reason: names the old code each writer replaces; the files are unchanged
+  - digest: a61e3c963a7a4826328e1a01a759145d4a6afd81474656d2870594c0480057bf
+    label: '1'
+    change: same
+    reason: docstrings added or reshaped; no code changed
   delivery_missing_ends.dry:
   - digest: 97e19fe23e5c5163c13eb7c8ad137ab93173a37795a2a4578ce275e11916acc0
     label: '1'
@@ -174,6 +232,10 @@ options:
     label: '1'
     change: same
     reason: a delivery step states which input variable each output reads; computed values are unchanged
+  - digest: 95021b3a02b0deb90cc03cd528efbf15f55d005f2ef53172fb4dd4eab2377359
+    label: '1'
+    change: same
+    reason: docstrings added or reshaped; no code changed
   delivery_missing_ends.hold:
   - digest: 6967c420dc84861626ab9241eefd7019c89c8706ebad838b1fd13c868c0e4a3b
     label: '1'
@@ -183,6 +245,10 @@ options:
     label: '1'
     change: same
     reason: a delivery step states which input variable each output reads; computed values are unchanged
+  - digest: dc765528c8dac6557db636930955633dee1271e4dbcb74de1805aeced734fade
+    label: '1'
+    change: same
+    reason: docstrings added or reshaped; no code changed
   delivery_missing_inside.dry:
   - digest: a775bf483bb5f078d215c49cfcb8d3cab086a6d0660c4d570c2c259b7446b7cc
     label: '1'
@@ -192,6 +258,10 @@ options:
     label: '1'
     change: same
     reason: a delivery step states which input variable each output reads; computed values are unchanged
+  - digest: 92bb2be2cd26694ff016a02ae553c8452481cc3fa0e182c26443c1418563f65e
+    label: '1'
+    change: same
+    reason: docstrings added or reshaped; no code changed
   delivery_missing_inside.interpolate:
   - digest: 0d3fc8b3cd955e37ee68e962b4d080dcfff7aa052b80dae584ecfe307dc67b31
     label: '1'
@@ -201,6 +271,10 @@ options:
     label: '1'
     change: same
     reason: a delivery step states which input variable each output reads; computed values are unchanged
+  - digest: 728508da2143b0a1918815ffaa6b4789447f14c4ae2a5b3d837de72487734fb5
+    label: '1'
+    change: same
+    reason: docstrings added or reshaped; no code changed
   delivery_names.shorten:
   - digest: 242eafc85cbcc158352eb2d71ffcadb5463d1e0737b6536c55e9b4fb679ae17e
     label: '1'
@@ -210,6 +284,10 @@ options:
     label: '1'
     change: same
     reason: a delivery step states which input variable each output reads; computed values are unchanged
+  - digest: 6a67726de2ec82ac9769c9f7e359881c09680afe2d05e97766469127bd730ef3
+    label: '1'
+    change: same
+    reason: docstrings added or reshaped; no code changed
   delivery_stamps.interval_start:
   - digest: 179f0471e1301252e54ef7114853a36dde8307a59e43b616c72d1103cdedc0cf
     label: '1'
@@ -219,6 +297,10 @@ options:
     label: '1'
     change: same
     reason: names the old code it replaces; computed values are unchanged
+  - digest: 75bd9ded751c14f601930926fbda41587439839fdefcde089e1b629e4b20e2dc
+    label: '1'
+    change: same
+    reason: docstrings added or reshaped; no code changed
   delivery_units.linear:
   - digest: a6ba1bf1ec9ff3f097b0d9c5b670461dccdebb9cfaf0cd5f6fd59e9cdb2089b2
     label: '1'
@@ -228,3 +310,7 @@ options:
     label: '1'
     change: same
     reason: a delivery step states which input variable each output reads; computed values are unchanged
+  - digest: 5ef21760d7b24f2bc7da1b69bc5c173f749242b575864b1d8cbd959b04835b72
+    label: '1'
+    change: same
+    reason: docstrings added or reshaped; no code changed

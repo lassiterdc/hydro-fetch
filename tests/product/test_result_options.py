@@ -56,6 +56,7 @@ UNITS = {"rate": "mm/h", "amount": "mm", "level": "m"}
 
 def _product_option(**changes: Any) -> dict[str, Any]:
     entry: dict[str, Any] = {
+        "text": "an entry of a test",
         "state": "supported",
         "gives": "product",
         "value_version": "1",
@@ -71,6 +72,7 @@ def _product_option(**changes: Any) -> dict[str, Any]:
 
 def _result_option(**changes: Any) -> dict[str, Any]:
     entry: dict[str, Any] = {
+        "text": "an entry of a test",
         "state": "supported",
         "gives": "result",
         "value_version": "1",
@@ -87,7 +89,7 @@ def _result_option(**changes: Any) -> dict[str, Any]:
 
 
 def _decision(**entries: Any) -> dict[str, Any]:
-    return {"owner": "test", "policy": "selection_required", "options": entries}
+    return {"text": "an entry of a test", "owner": "test", "policy": "selection_required", "options": entries}
 
 
 def _document(decisions: dict[str, Any] | None = None, datasets: dict[str, Any] | None = None) -> dict[str, Any]:
@@ -117,7 +119,7 @@ def test_a_result_option_reads_back_its_roles_kinds_datum_settings_issues_and_la
     option = _result_option(
         vertical_datum="refused",
         value_version="agreement-3",
-        settings={"amount": {"type": "float", "contested": {"range": [0, 100]}}},
+        settings={"amount": {"text": "an entry of a test", "type": "float", "contested": {"range": [0, 100]}}},
         known_issues=["needs two products"],
     )
     registry = _load(tmp_path, {"compare": _decision(score=option)})
@@ -307,14 +309,17 @@ def _agreement() -> dict[str, Any]:
         {"accepts": {"left": LEVEL_INSTANT, "right": LEVEL_INSTANT}},
     ]
     roles = {"left": "at_most_one", "right": "at_most_one"}
-    amount = {"amount": {"type": "float", "contested": {"range": [0, 100]}}}
+    amount = {"amount": {"text": "an entry of a test", "type": "float", "contested": {"range": [0, 100]}}}
     return {
         "agreement_amount": _result_option(roles=roles, kinds=kinds, vertical_datum="accepted", settings=amount),
         "agreement": _result_option(
             roles=roles,
             kinds=kinds,
             vertical_datum="refused",
-            settings={**amount, "percentage": {"type": "float", "contested": {"range": [0, 100]}}},
+            settings={
+                **amount,
+                "percentage": {"text": "an entry of a test", "type": "float", "contested": {"range": [0, 100]}},
+            },
         ),
     }
 
@@ -428,6 +433,7 @@ def test_check_products_reads_plain_facts_and_imports_no_option_code(tmp_path):
 def _registry_with_result(tmp_path: Path, monkeypatch) -> Path:
     document = _document({"compare": _decision(agreement=_result_option())})
     document["datasets"]["gauges"] = {
+        "text": "an entry of a test",
         "state": "supported",
         "quantities": {"rain": {"kind": "amount", "time": "period", "closing_file": "same_day"}},
         "classes": ["grid"],

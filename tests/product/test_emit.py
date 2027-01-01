@@ -29,10 +29,12 @@ from hydro_fetch.product.record import ROOT_ID, SIDECAR_SUFFIX, Retrieval
 REGISTRY = """
 decisions:
   estimator:
+    text: an entry of a test
     owner: correction
     policy: selection_required
     options:
       ratio:
+        text: an entry of a test
         state: supported
         gives: product
         value_version: "1"
@@ -44,9 +46,10 @@ decisions:
         kinds:
           - accepts: {input: {kind: rate, time: period}}
             gives: {kind: rate, time: period}
-      quantile: {state: enabled_future}
+      quantile: {text: an entry of a test, state: enabled_future}
 datasets:
   gauges:
+    text: an entry of a test
     state: supported
     quantities:
       rain: {kind: rate, time: period, closing_file: same_day}

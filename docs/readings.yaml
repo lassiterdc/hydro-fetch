@@ -1,0 +1,84 @@
+# The readings of all pages before a release. Each record has `commit`, `pages` (the digest that
+# `scripts/docs/reading.py` prints), `by`, `date` and `questions`, each with `place`, `question` and
+# `answer`. docs/contributing/editor.md says how a reading goes.
+#
+# The reader read the pages of `commit`. The digest is that of the pages after the repairs that the
+# answers name; the repaired pages have not been read again. The reader left out the reference.
+# The documentation editor changed one sentence each in extending.md and python/open-a-product.md
+# after that; the digest holds them too.
+#
+# Editor's trial on python/deliver.md (claude-sonnet-5-6 editor, 2026-12-31), three throwaway drafts:
+# 1. Without what comes before (the opening sentence and the line that makes `run`): refused. `run`
+#    is passed to `deliver` but never defined, and "consumer" is used without being explained.
+# 2. Without a next step (the last sentence): refused. The page does not say where the reader goes.
+# 3. Without a statement: refused. docs/statements.yaml has no row for delivery, so the sentence that
+#    the delivered files are not read stood in for one. Without it the reader takes `misfits` to
+#    notice a changed or deleted file, which the code does not do.
+- commit: c5315a0
+  pages: d8d75bc2aea0e356582c2d10d72fdf4e64c40429f56a4e369e8443ae447506a8
+  by: an agent session with no part in the change (claude-sonnet-5-6)
+  date: "2026-12-31"
+  questions:
+  - place: index.md, limits.md, python/open-a-product.md
+    question: How does anyone come to have a product to start with, and how was the example product made when no dataset is listed?
+    answer: Repaired. The limits page says no sample is shipped and what writing a product takes; the page on opening says its output is from a made-up dataset.
+  - place: installation.md, releasing.md, README.md
+    question: Which version do the pages describe, and what does 0.1.0 hold?
+    answer: Repaired on the installation page, which the README links.
+  - place: menus
+    question: Are the menu titles and page headings of the cluster image and extension pages the same pages?
+    answer: Repaired; the menu titles now match the headings.
+  - place: index.md, Home
+    question: In which order are the pages read, and how is one version cited?
+    answer: Repaired.
+  - place: limits.md
+    question: What do entrance and registered mean, and what can the cluster image not do?
+    answer: Repaired.
+  - place: installation.md
+    question: What is the version number compared with, and where next?
+    answer: Repaired.
+  - place: python/open-a-product.md
+    question: Are both copies of the record needed; what are result, product class, version, arose, decision, option and value_versions?
+    answer: Repaired.
+  - place: python/compare-products.md
+    question: Are coordinates in the checksum, can unequal checksums come from attributes, and what does identity equality compare?
+    answer: Repaired.
+  - place: python/deliver.md, Deliver a product
+    question: Terms, the two arguments of RunContext, file names, an existing target, units, request keys, treatments, the datum, and where next.
+    answer: Repaired. The column ending in _t is explained as far as its name says; the page of the reference and the module describe the format.
+  - place: python/deliver.md, Rainfall for a SWMM rain gage
+    question: Which function resamples, and what does rain_at_gages.nc hold?
+    answer: Repaired; no function of the package resamples yet.
+  - place: python/deliver.md, Asking whether a delivery still fits
+    question: What is settings, which code version is meant, and where is a change stated?
+    answer: Repaired; the statement of a change moved to the page on extending.
+  - place: projects.md, The folder for projects
+    question: Estate, domain, store, class and runs; listing; where mark and area come from; where the example entries go.
+    answer: Repaired.
+  - place: projects.md, A worked example
+    question: The two meanings of class, the unnamed derived store, relative paths, extent, excluded_periods, lost_days, and the --machine name.
+    answer: Repaired; the example now names the product class grid. Every store of the store list is checked, as the verdict section says.
+  - place: projects.md, The command and Read a verdict
+    question: The printed lines, the outline of a point, what a set and a baseline are, and what follows a saved request.
+    answer: Repaired. The keys of a comparison are listed on the reference page of the project file.
+  - place: projects.md, Wanted results
+    question: Groups, labels, roles, smallest_share, limits, the names of method and reducer, and the sentence on the registry.
+    answer: Repaired. No code computes a result yet, so the code does not say how limits apply or which values the share counts.
+  - place: cluster-image.md
+    question: Where is the build command run, where is the image named, what are run and step, and where next?
+    answer: Repaired.
+  - place: extending.md
+    question: Terms, result.yaml, the function of an option, allowed values and formats, the form entry, the base branch, and where retrieval code goes.
+    answer: Repaired. The signature of an option depends on its decision, and the page names where to see it; the header of options.yaml lists the other keys.
+  - place: contributing/pages.md
+    question: What are a system, a public text, the fixed words, private records, and when is check.py run?
+    answer: Repaired.
+  - place: contributing/editor.md
+    question: Which record, which rulings, when a system is finished, what to put in the arguments, and which commit.
+    answer: Repaired. The values of --led-to are corrected and unchanged.
+  - place: releasing.md
+    question: The release message and identifier, planning records, finished systems, the release decision, the stored files, the yank, deleting a tag and the rule on GitHub.
+    answer: Repaired. The planning records are the maintainer's and not part of the repository.
+  - place: README.md
+    question: Does the user need a product, where is CONTRIBUTING.md, and does the legacy corpus ship?
+    answer: Repaired.

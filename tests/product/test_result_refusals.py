@@ -63,6 +63,7 @@ def _plain_profile():
         "sidecar_only",
         "hydro_fetch.delivery.tables:write_json",
         "hydro_fetch.delivery.tables:read_json",
+        "an entry of a test",
     )
     return replace(profile, formats=MappingProxyType({**profile.formats, "plain": plain}))
 

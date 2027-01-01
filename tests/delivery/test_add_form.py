@@ -132,6 +132,7 @@ def _add_form(package: Path) -> None:
     major, minor = document["version"].split(".")
     document["version"] = f"{major}.{int(minor) + 1}"
     document["formats"][FORMAT] = {
+        "text": "an entry of a test",
         "channel_class": "sidecar_only",
         "writer": "hydro_fetch.delivery.plain:write",
         "reader": "hydro_fetch.delivery.plain:read",

@@ -1,4 +1,4 @@
-"""The command and the registry entries of the usage page work as written."""
+"""The command and the registry entries of the pages on projects and extending work as written."""
 
 from __future__ import annotations
 
@@ -32,7 +32,8 @@ def test_the_command_of_the_page_runs_as_written(tmp_path: Path, monkeypatch: py
 
 
 def test_the_dataset_entry_of_the_page_is_accepted_by_the_registry(tmp_path: Path):
-    section = PAGE.read_text(encoding="utf-8").split("### Add a dataset", 1)[1]
+    page = PAGE.with_name("extending.md").read_text(encoding="utf-8")
+    section = page.split("## Add a dataset", 1)[1]
     shown = yaml.safe_load(section.split("```yaml\n", 1)[1].split("```", 1)[0])
     raw = yaml.safe_load(REGISTRY_PATH.read_text(encoding="utf-8"))
     raw["datasets"] = shown["datasets"]

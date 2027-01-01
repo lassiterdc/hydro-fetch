@@ -46,11 +46,6 @@ dependencies = [
 ]
 
 [project.optional-dependencies]
-docs = [
-    "mkdocs",
-    "mkdocs-material",
-    "mkdocstrings[python]",
-]
 test = [
     "pytest",
     "pytest-xdist",
@@ -67,6 +62,18 @@ check = [
     "ruff",
     "pip-licenses",
     "check-jsonschema",
+]
+
+# The libraries of the site. They are a group and no extra: Sphinx 9.2 asks for a newer Python than
+# the package does, and no user of the package needs them.
+[dependency-groups]
+docs = [
+    "sphinx>=9.2.0",
+    "myst-parser",
+    "pydata-sphinx-theme",
+    "griffe",
+    "beautifulsoup4",
+    "zensical",
 ]
 
 [tool.setuptools]
@@ -89,13 +96,28 @@ cache-keys = [{ file = "pyproject.toml" }, { git = { commit = true, tags = true 
 # The same waiting time for new releases on every machine, so that the lock file does not depend
 # on a personal setting.
 exclude-newer = "3 days"
+dependency-groups = { docs = { requires-python = ">=3.13" } }
 
 [tool.ruff]
 line-length = 120
 
 [tool.ruff.lint]
-select = ["E", "F", "W", "I", "N", "UP", "B", "C4", "SIM"]
-ignore = ["E501"]
+select = ["E", "F", "W", "I", "N", "UP", "B", "C4", "SIM", "D"]
+# D105 and D107: a special method and `__init__` are never shown on the site, and the docstring
+# of the class says how it is made.
+ignore = ["E501", "D105", "D107"]
+
+# Docstrings have a form in the package only. The comparison tests in `equivalence` are not published.
+[tool.ruff.lint.per-file-ignores]
+"!src/**" = ["D"]
+"src/hydro_fetch/equivalence/**" = ["D"]
+
+[tool.ruff.lint.pydocstyle]
+convention = "google"
+
+[tool.ruff.lint.isort]
+# `scripts/docs/build.py`, not the folder `build/` that a checkout may or may not hold.
+known-third-party = ["build"]
 
 [tool.pytest.ini_options]
 # No cache folder in the checkout. `-o addopts=` brings it, and `--lf`, back for one run.
@@ -103,8 +125,9 @@ addopts = "-p no:cacheprovider"
 # The folder of a passed test goes at once; tests/conftest.py removes the rest when the run ends.
 tmp_path_retention_policy = "failed"
 testpaths = ["tests"]
+# documentation needs the group `docs` and runs in the step `docs` of scripts/check.py.
 # corpus and locked need the locked environment; run them through
 # `python -m hydro_fetch.equivalence.environment run -- -m pytest PATH`.
-norecursedirs = [".git", "build", "dist", "*.egg-info", "corpus", "locked"]
+norecursedirs = [".git", "build", "dist", "*.egg-info", "corpus", "locked", "documentation"]
 # Corpus modules carry no test_ prefix and are collected through this pattern.
 python_files = ["test_*.py", "*_test.py", "corpus/*.py"]

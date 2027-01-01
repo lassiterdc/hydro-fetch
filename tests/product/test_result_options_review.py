@@ -42,10 +42,12 @@ def test_a_registered_result_decision_with_a_result_path_takes_a_new_option(tmp_
     registry = root / "src" / "hydro_fetch" / "product" / "options.yaml"
     document = yaml.safe_load(registry.read_text(encoding="utf-8"))
     document["decisions"][DECISION] = {
+        "text": "an entry of a test",
         "owner": "test",
         "policy": "selection_required",
         "options": {
             "first": {
+                "text": "an entry of a test",
                 "state": "supported",
                 "gives": "result",
                 "value_version": "1",

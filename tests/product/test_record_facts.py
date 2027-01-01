@@ -31,10 +31,12 @@ from . import stores
 REGISTRY = """
 decisions:
   estimator:
+    text: an entry of a test
     owner: correction
     policy: selection_required
     options:
       ratio:
+        text: an entry of a test
         state: supported
         gives: product
         value_version: "ratio-1"
@@ -47,6 +49,7 @@ decisions:
           - accepts: {input: {kind: amount, time: period}}
             gives: {kind: amount, time: period}
       fill:
+        text: an entry of a test
         state: supported
         gives: product
         value_version: "fill-1"
@@ -59,6 +62,7 @@ decisions:
           - accepts: {input: {kind: amount, time: period}}
             gives: {kind: amount, time: period}
       ahead:
+        text: an entry of a test
         state: supported
         gives: product
         value_version: "ahead-1"
@@ -71,12 +75,15 @@ decisions:
           - accepts: {input: {kind: amount, time: period}}
             gives: {kind: amount, time: period}
       unused:
+        text: an entry of a test
         state: enabled_future
   resample:
+    text: an entry of a test
     owner: resampling
     policy: selection_required
     options:
       ratio:
+        text: an entry of a test
         state: supported
         gives: product
         value_version: "resample-ratio-1"
@@ -90,6 +97,7 @@ decisions:
             gives: {kind: amount, time: period}
 datasets:
   gauges:
+    text: an entry of a test
     state: supported
     quantities:
       rain: {kind: amount, time: period, closing_file: same_day}
@@ -101,6 +109,7 @@ datasets:
     first_day: "2026-01-01"
     grid: {crs: EPSG:4326, x: [0, 1], y: [0, 1], nx: 2, ny: 2}
   radar:
+    text: an entry of a test
     state: supported
     quantities:
       rain: {kind: amount, time: period, closing_file: same_day}

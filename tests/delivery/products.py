@@ -48,6 +48,7 @@ def write_registry(directory: str | Path, units: Mapping[str, str] | None = None
     document = yaml.safe_load(OPTIONS.read_text(encoding="utf-8"))
     document["units"].update(units or {})
     document["datasets"][DATASET] = {
+        "text": "an entry of a test",
         "state": "supported",
         "quantities": {
             "water_level": {"kind": "level", "time": "instant"},

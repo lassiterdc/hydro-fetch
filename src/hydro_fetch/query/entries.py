@@ -1,18 +1,20 @@
-"""Registry checks the model calls, the raw label and choice checks, and the expansion of one entry.
+"""Registry checks the rules call, the walk through the steps of each entry, and the expansion of one entry.
 
 The model hands each choice to the registry of `product` instead of repeating a registry rule.
 An entry expands to the datasets it reads, in order without repeats, and to its steps, where the
 steps of an input come before the step that uses it and an entry reached twice contributes its
 steps once. The keys of the identity are not worked out here.
 
-`follow_entries` follows kind, datum and grid through the steps of each entry, and `find_option`
-looks an option up by its name alone.
+`follow_entries` follows kind, datum and grid through the steps of each entry and hands what it
+meets to the rules of `query.rules`, and `find_option` looks an option up by its name alone.
 """
 
 from __future__ import annotations
 
+import re
 import warnings
-from collections.abc import Callable, Mapping
+from collections.abc import Callable, Iterable, Mapping
+from datetime import date, datetime
 from typing import Any, NamedTuple
 
 from hydro_fetch.failures import ProcessingError
@@ -22,6 +24,7 @@ from hydro_fetch.product.options import (
     GIVES_PRODUCT,
     GIVES_RESULT,
     SUPPORTED,
+    Dataset,
     Kind,
     KnownIssueWarning,
     Option,
@@ -33,26 +36,33 @@ from hydro_fetch.product.options import (
 )
 
 __all__ = [
+    "DATUM_PATTERN",
+    "DatasetUse",
+    "EntryUse",
     "Expansion",
     "Followed",
+    "KindRefusal",
     "Preserved",
+    "StepUse",
+    "as_date",
     "check_dataset",
     "check_datum",
-    "choice_problems",
-    "circle_problems",
     "datum_text",
     "expand",
     "find_option",
     "follow_entries",
-    "input_problems",
     "name_problems",
     "resolve_datasets",
     "resolve_step",
 ]
 
 _NO_DATUM = {"", "none", "null", "unknown"}
+_NO_DATUM_WORDS = r"(?:[Nn][Oo][Nn][Ee]|[Nn][Uu][Ll][Ll]|[Uu][Nn][Kk][Nn][Oo][Ww][Nn])"
+DATUM_PATTERN = rf"^(?:[0-9A-Z]+|\s*{_NO_DATUM_WORDS}\s*|\s*)$"
+_DATE_TEXT = re.compile(r"^\d{4}-\d{2}-\d{2}$")
 
 _Problem = tuple[tuple[Any, ...], str, Any]
+_Check = Callable[[str, Any], Iterable[_Problem]]
 
 
 class Expansion(NamedTuple):
@@ -72,6 +82,80 @@ class Followed(NamedTuple):
     kind: Kind
     datum: str | None
     grid: Grid | str
+
+
+class DatasetUse(NamedTuple):
+    """One dataset an entry reads."""
+
+    label: str
+    entry: Mapping[str, Any]
+    name: str
+    dataset: Dataset
+
+
+class StepUse(NamedTuple):
+    """One step of an entry, as stated and with its option."""
+
+    label: str
+    index: int
+    stated: Mapping[str, Any]
+    step: MethodStep
+    option: Option
+    has_features: bool
+
+    @property
+    def where(self) -> tuple[Any, ...]:
+        """The place of the step, as a path of keys and indexes."""
+        return (self.label, "steps", self.index)
+
+    @property
+    def named(self) -> str:
+        """The entry and the step's option, as a message names them."""
+        return f"entry {self.label!r}, {self.step.decision}={self.step.option}"
+
+    @property
+    def inputs(self) -> Mapping[str, str]:
+        """The dataset or entry the step states for each role of an input."""
+        return self.stated.get("inputs", {})
+
+    @property
+    def unlisted(self) -> list[str]:
+        """The roles of the inputs that the option does not list."""
+        return sorted(set(self.inputs) - set(self.option.margins))
+
+    @property
+    def main_roles(self) -> list[str]:
+        """The roles of the option that no further input takes."""
+        return sorted(set(self.option.margins) - set(self.inputs))
+
+
+class KindRefusal(NamedTuple):
+    """A step whose option refuses the kinds of its inputs, with the reason."""
+
+    use: StepUse
+    reason: str
+
+
+class EntryUse(NamedTuple):
+    """One entry with the options of its steps."""
+
+    label: str
+    entry: Mapping[str, Any]
+    options: tuple[Option, ...]
+
+
+def as_date(value: Any) -> date:
+    """Return the date a value states, as `date` or as text in the form YYYY-MM-DD."""
+    if isinstance(value, datetime):
+        raise ValueError("must be a date, not a datetime")
+    if isinstance(value, date):
+        return value
+    if isinstance(value, str) and _DATE_TEXT.match(value):
+        try:
+            return date.fromisoformat(value)
+        except ValueError as exc:
+            raise ValueError(f"is not a date: {value}") from exc
+    raise ValueError("must be a date in the form YYYY-MM-DD")
 
 
 def datum_text(value: Any) -> str | None:
@@ -127,70 +211,6 @@ def check_datum(quantity: str, datasets: list[str], datum: str | None, *, regist
         raise ValueError(
             f"datum is refused: quantity {quantity!r} is not a level in {', '.join(repr(name) for name in datasets)}"
         )
-
-
-def _raw_edges(raw_products: Mapping[str, Any]) -> dict[str, list[tuple[tuple[Any, ...], str]]]:
-    """Return each label and where its inputs come from: the entry input and each step input."""
-    edges: dict[str, list[tuple[tuple[Any, ...], str]]] = {}
-    for label, entry in raw_products.items():
-        if not isinstance(label, str) or not isinstance(entry, Mapping):
-            continue
-        targets: list[tuple[tuple[Any, ...], str]] = []
-        source = entry.get("input")
-        if isinstance(source, str):
-            targets.append((("input",), source))
-        steps = entry.get("steps")
-        if isinstance(steps, list):
-            for index, step in enumerate(steps):
-                if not isinstance(step, Mapping):
-                    continue
-                inputs = step.get("inputs")
-                if isinstance(inputs, Mapping):
-                    for role, target in inputs.items():
-                        if isinstance(target, str):
-                            targets.append((("steps", index, "inputs", role), target))
-        edges[label] = targets
-    return edges
-
-
-def input_problems(raw_products: Mapping[str, Any]) -> list[tuple[tuple[Any, ...], str, Any]]:
-    """Return each unknown label named as an entry input or as a step input."""
-    labels = {label for label in raw_products if isinstance(label, str)}
-    problems: list[tuple[tuple[Any, ...], str, Any]] = []
-    for label, targets in _raw_edges(raw_products).items():
-        for where, target in targets:
-            if target not in labels:
-                problems.append(((label, *where), f"unknown input label {target!r}", target))
-    return problems
-
-
-def circle_problems(raw_products: Mapping[str, Any]) -> list[tuple[tuple[Any, ...], str, Any]]:
-    """Return each circle of entries that reach themselves through their inputs."""
-    edges = _raw_edges(raw_products)
-    state: dict[str, int] = {}
-    path: list[str] = []
-    problems: list[tuple[tuple[Any, ...], str, Any]] = []
-
-    def visit(label: str) -> None:
-        state[label] = 1
-        path.append(label)
-        for where, target in edges[label]:
-            if target not in edges:
-                continue
-            if state.get(target) == 1:
-                cycle = path[path.index(target) :] + [target]
-                problems.append(
-                    ((label, *where), f"an entry reaches itself through its inputs: {' -> '.join(cycle)}", target)
-                )
-            elif target not in state:
-                visit(target)
-        path.pop()
-        state[label] = 2
-
-    for label in edges:
-        if label not in state:
-            visit(label)
-    return problems
 
 
 def expand(
@@ -295,7 +315,7 @@ def _dataset_facts(
     label: str,
     entry: Mapping[str, Any],
     registry: Registry,
-    problems: list[_Problem],
+    report: Callable[[str, Any], None],
 ) -> list[Followed] | None:
     """Return what each dataset of an entry gives, or None when the datasets are refused."""
     quantity = entry.get("quantity")
@@ -312,14 +332,7 @@ def _dataset_facts(
     facts: list[Followed] = []
     for name in names:
         dataset = registry.datasets[name]
-        if dataset.grid is None and not entry.get("stations"):
-            problems.append(
-                (
-                    (label,),
-                    f"entry {label!r}: dataset {name!r} has no grid, so the entry needs a station",
-                    entry.get("stations"),
-                )
-            )
+        report("followed.dataset", DatasetUse(label, entry, name, dataset))
         described = dataset.quantities[quantity]
         level_datum = datum if described.kind == "level" else None
         facts.append(
@@ -333,55 +346,22 @@ def _dataset_facts(
 
 
 def _follow_step(
-    label: str,
-    index: int,
-    stated: Mapping[str, Any],
-    step: MethodStep,
-    option: Option,
+    use: StepUse,
     main: list[Followed],
     visit: Callable[[str], list[Followed]],
     registry: Registry,
-    problems: list[_Problem],
+    report: Callable[[str, Any], None],
 ) -> list[Followed]:
-    """Check one step and return what it gives, or nothing when that cannot be told."""
-    where = (label, "steps", index)
-    named = f"entry {label!r}, {step.decision}={step.option}"
+    """Return what one step gives, or nothing when that cannot be told."""
+    report("followed.step", use)
+    step, option = use.step, use.option
     if option.gives != GIVES_PRODUCT:
-        problems.append((where, f"{named}: the option gives a result, not a product", stated))
+        return []
+    others = {role: visit(target) for role, target in use.inputs.items()}
+    if use.unlisted or len(use.main_roles) != 1 or not main or not all(others.values()):
         return []
 
-    for name, value in stated.get("settings", {}).items():
-        if option.settings[name].supplied:
-            problems.append(
-                ((*where, "settings", name), f"{named}: the request fills in {name!r}; the file must not", value)
-            )
-
-    inputs = stated.get("inputs", {})
-    roles = set(option.margins)
-    unlisted = sorted(set(inputs) - roles)
-    for role in unlisted:
-        problems.append(
-            (
-                (*where, "inputs", role),
-                f"{named}: the option lists no role {role!r}; its roles are {sorted(roles)}",
-                inputs[role],
-            )
-        )
-    main_roles = sorted(roles - set(inputs))
-    if len(main_roles) != 1:
-        problems.append(
-            (
-                where,
-                f"{named}: the step must leave exactly one role for the main input and leaves {main_roles}",
-                dict(inputs),
-            )
-        )
-    others = {role: visit(target) for role, target in inputs.items()}
-    if unlisted or len(main_roles) != 1 or not main or not all(others.values()):
-        return []
-
-    main_role = main_roles[0]
-    by_role = {main_role: main, **others}
+    by_role = {use.main_roles[0]: main, **others}
     try:
         kind = follow_kind(
             step.decision,
@@ -390,7 +370,7 @@ def _follow_step(
             registry=registry,
         )
     except OptionRefused as exc:
-        problems.append((where, f"{named}: {exc}", stated))
+        report("followed.kind", KindRefusal(use, str(exc)))
         return []
 
     datum = by_role[option.datum_from][0].datum if kind.datum else None
@@ -405,15 +385,20 @@ def _follow_step(
 
 
 def follow_entries(
-    raw_products: Mapping[str, Any], *, registry: Registry
+    raw_products: Mapping[str, Any], *, registry: Registry, check: _Check | None = None
 ) -> tuple[dict[str, Followed], list[_Problem]]:
     """Follow each entry from its datasets through its steps, and return what it gives and the problems.
 
-    An entry whose own dataset or step is already refused is passed over. An entry is missing from
-    the result when what it gives cannot be told.
+    `check` is asked about each dataset, step, refused kind and entry the walk meets; without it
+    there are no problems. An entry whose own dataset or step is already refused is passed over.
+    An entry is missing from the result when what it gives cannot be told.
     """
     followed: dict[str, list[Followed]] = {}
     problems: list[_Problem] = []
+
+    def report(scope: str, fact: Any) -> None:
+        if check is not None:
+            problems.extend(check(scope, fact))
 
     def visit(label: str) -> list[Followed]:
         if label not in followed:
@@ -431,29 +416,15 @@ def follow_entries(
         if datasets is None:
             main = visit(source) if isinstance(source, str) else []
         else:
-            main = _dataset_facts(label, entry, registry, problems)
+            main = _dataset_facts(label, entry, registry, report)
             if main is None:
                 return []
 
         has_features = entry.get("features") is not None
         for index, (stated, step, option) in enumerate(steps):
-            if option.features is not None and not has_features:
-                problems.append(
-                    (
-                        (label, "steps", index),
-                        f"entry {label!r}, {step.decision}={step.option}: the step needs a feature file",
-                        stated,
-                    )
-                )
-            main = _follow_step(label, index, stated, step, option, main, visit, registry, problems)
-        if has_features and all(option.features is None for _, _, option in steps):
-            problems.append(
-                (
-                    (label, "features"),
-                    f"entry {label!r}: no step uses the feature file",
-                    entry.get("features"),
-                )
-            )
+            use = StepUse(label, index, stated, step, option, has_features)
+            main = _follow_step(use, main, visit, registry, report)
+        report("followed.entry", EntryUse(label, entry, tuple(option for _, _, option in steps)))
         return main
 
     for label in raw_products:
@@ -488,106 +459,6 @@ class Preserved:
         self.ledger = divergence_ledger.load()
         self.steps: dict[tuple[str, int], MethodStep] = {}
         self.pairs: dict[str, set[str]] = {}
-
-
-def _replaced_step(
-    label: str,
-    index: int,
-    raw: Any,
-    preserved: Preserved,
-    problems: list[_Problem],
-) -> Mapping[str, Any] | None:
-    """Return one step as the preserved methods have it, or None for one that is refused.
-
-    The defaults of the current option are filled in first, so a shared setting the file leaves out
-    keeps them. The settings of the step that comes back are checked by the registry; a step that is
-    not replaced is checked as it stands.
-    """
-    from hydro_fetch.equivalence import method_pairs
-
-    if not isinstance(raw, Mapping):
-        return None
-    registry = preserved.registry
-    decision, option, settings = raw.get("decision"), raw.get("option"), raw.get("settings", {})
-    if not (isinstance(decision, str) and isinstance(option, str | None) and isinstance(settings, Mapping)):
-        return None  # the form check already names it
-    where = (label, "steps", index)
-    found = registry.decisions.get(decision)
-    name = found.default if option is None and found is not None else option
-    current = None if found is None or name is None else found.options.get(name)
-    if current is None or current.state != SUPPORTED:
-        try:
-            resolve_step(decision, option, settings, registry=registry)
-        except ValueError as exc:
-            problems.append((where, f"entry {label!r}: {exc}", raw))
-        return None
-
-    named = f"entry {label!r}, {decision}={name}"
-    found_before = len(problems)
-    stated: dict[str, Any] = {}
-    for key, value in settings.items():
-        if key not in current.settings:
-            problems.append(((*where, "settings", key), f"{named}: unknown setting {key!r}", value))
-        elif current.settings[key].supplied:
-            message = f"{named}: the request fills in {key!r}; the file must not"
-            problems.append(((*where, "settings", key), message, value))
-        else:
-            stated[key] = value
-    defaults = {
-        key: setting.default
-        for key, setting in current.settings.items()
-        if key not in stated and not setting.contested and not setting.supplied
-    }
-    try:
-        swapped = method_pairs.swap_preserved(
-            [MethodStep(decision, name, {**defaults, **stated})],
-            pre_refactor_method=True,
-            preserved_settings=preserved.settings,
-            registry=registry,
-            pairs=preserved.listed,
-            ledger=preserved.ledger,
-        )
-    except OptionRefused as exc:
-        legacy = next(pair.legacy for pair in preserved.listed if pair.current == current.implementation)
-        target = next((key for key, item in found.options.items() if item.implementation == legacy), legacy)
-        problems.append((where, f"{named}, replaced by the preserved {decision}={target}: {exc}", raw))
-        return None
-    if not swapped.pairs:
-        try:
-            resolve_step(decision, option, stated, registry=registry)
-        except ValueError as exc:
-            problems.append((where, f"{named}: {exc}", raw))
-    if len(problems) > found_before:
-        return None
-    if not swapped.pairs:
-        return raw
-    step = swapped.steps[0]
-    preserved.steps[label, index] = step
-    preserved.pairs.setdefault(label, set()).update(swapped.pairs)
-    return {**raw, "option": step.option, "settings": dict(step.settings)}
-
-
-def choice_problems(
-    raw_products: Mapping[str, Any], *, registry: Registry, preserved: Preserved | None = None
-) -> list[_Problem]:
-    """Return each entry whose steps do not fit its kinds, roles, stations or features.
-
-    With `preserved` the paired steps are replaced first, and the refusals of each step are
-    returned here too, since the model then checks the form of a step alone.
-    """
-    if preserved is None:
-        return follow_entries(raw_products, registry=registry)[1]
-    problems: list[_Problem] = []
-    replaced: dict[str, Any] = {}
-    for label, entry in raw_products.items():
-        steps = entry.get("steps") if isinstance(entry, Mapping) else None
-        if isinstance(label, str) and isinstance(steps, list):
-            entry = {
-                **entry,
-                "steps": [_replaced_step(label, i, raw, preserved, problems) for i, raw in enumerate(steps)],
-            }
-        replaced[label] = entry
-    return [*problems, *follow_entries(replaced, registry=registry)[1]]
 
 
 def find_option(name: str, gives: str, *, registry: Registry) -> tuple[str, str] | None:

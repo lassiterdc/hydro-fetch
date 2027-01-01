@@ -142,6 +142,7 @@ class Setting:
 
     type: str
     contested: bool
+    text: str
     default: Any = None
     ground: str | None = None
     values: tuple[Any, ...] = ()
@@ -165,8 +166,11 @@ class Features:
 
 @dataclass(frozen=True)
 class Kind:
-    """The kind of a quantity, whether its values are at an instant or over a period, and whether
-    they carry a vertical datum."""
+    """The kind of a quantity, its time, and its datum.
+
+    `time` says whether the values are at an instant or over a period, and `datum` whether they
+    carry a vertical datum.
+    """
 
     kind: str
     time: str
@@ -227,6 +231,7 @@ class Option:
     window_dependence: Mapping[str, str]
     settings: Mapping[str, Setting]
     known_issues: tuple[str, ...]
+    text: str
     note: str | None = None
     gives: str | None = None
     value_version: str | None = None
@@ -248,6 +253,7 @@ class Decision:
     default: str | None
     ground: str | None
     options: Mapping[str, Option]
+    text: str
 
 
 @dataclass(frozen=True)
@@ -277,6 +283,7 @@ class Dataset:
     classes: tuple[str, ...]
     axes: tuple[str, ...]
     arose: str
+    text: str
     library: str | None = None
     note: str | None = None
     version: str | None = None
@@ -390,19 +397,22 @@ def _parse_setting(raw: Any, entry: str) -> Setting:
     contested = "contested" in body
     supplied = "supplied" in body
     if supplied:
-        _keys(body, ("type", "supplied"), ("relation",), entry)
+        _keys(body, ("type", "text", "supplied"), ("relation",), entry)
     else:
-        _keys(body, ("type", "contested") if contested else ("type", "default", "ground"), ("relation",), entry)
+        required = ("type", "text", "contested") if contested else ("type", "text", "default", "ground")
+        _keys(body, required, ("relation",), entry)
     type_name = _member(body["type"], SETTING_TYPES, "type", entry)
     relation = _member(body.get("relation", "exact"), RELATIONS, "relation", entry)
+    text = _text(body["text"], "text", entry)
     if supplied:
         if body["supplied"] is not True or type_name != "str":
             raise RegistryError(f"{entry}: a supplied setting is stated as type str with supplied true")
-        return Setting(type=type_name, contested=False, relation=relation, supplied=True)
+        return Setting(type=type_name, contested=False, text=text, relation=relation, supplied=True)
     if not contested:
         return Setting(
             type=type_name,
             contested=False,
+            text=text,
             default=_declared(body["default"], type_name, entry),
             ground=_text(body["ground"], "ground", entry),
             relation=relation,
@@ -415,10 +425,10 @@ def _parse_setting(raw: Any, entry: str) -> Setting:
         raise RegistryError(f"{entry}.contested: {kind} must be a non-empty list")
     converted = tuple(_declared(item, type_name, f"{entry}.contested") for item in items)
     if kind == "values":
-        return Setting(type=type_name, contested=True, values=converted, relation=relation)
+        return Setting(type=type_name, contested=True, text=text, values=converted, relation=relation)
     if type_name not in ("float", "int") or len(converted) != 2 or converted[0] > converted[1]:
         raise RegistryError(f"{entry}.contested: range must be two numbers, low then high")
-    return Setting(type=type_name, contested=True, bounds=converted, relation=relation)
+    return Setting(type=type_name, contested=True, text=text, bounds=converted, relation=relation)
 
 
 def _parse_quantity(raw: Any, supported: bool, entry: str) -> Quantity:
@@ -578,13 +588,14 @@ def _parse_option(raw: Any, entry: str) -> Option:
     state = _member(body.get("state"), STATES, "state", entry)
     if state != SUPPORTED:
         note = STATE_NOTES.get(state)
-        _keys(body, ("state", note) if note else ("state",), (), entry)
+        _keys(body, ("state", "text", note) if note else ("state", "text"), (), entry)
         return Option(
             state=state,
             implementation=None,
             window_dependence=MappingProxyType({}),
             settings=MappingProxyType({}),
             known_issues=(),
+            text=_text(body["text"], "text", entry),
             note=_text(body[note], note, entry) if note else None,
         )
     if "gives" not in body:
@@ -620,6 +631,7 @@ def _parse_product_option(body: Mapping[str, Any], entry: str, state: str, gives
         body,
         (
             "state",
+            "text",
             "gives",
             "implementation",
             "value_version",
@@ -652,6 +664,7 @@ def _parse_product_option(body: Mapping[str, Any], entry: str, state: str, gives
         window_dependence=MappingProxyType(dict(dependence)),
         settings=settings,
         known_issues=_texts(issues, "known_issues", entry) if issues != [] else (),
+        text=_text(body["text"], "text", entry),
         gives=gives,
         value_version=value_version,
         margins=margins,
@@ -679,7 +692,7 @@ def _parse_datum_from(body: Mapping[str, Any], entry: str, roles: set[str], kind
 def _parse_result_option(body: Mapping[str, Any], entry: str, state: str, gives: str) -> Option:
     _keys(
         body,
-        ("state", "gives", "implementation", "value_version", "roles", "kinds"),
+        ("state", "text", "gives", "implementation", "value_version", "roles", "kinds"),
         ("settings", "known_issues", "vertical_datum"),
         entry,
     )
@@ -705,6 +718,7 @@ def _parse_result_option(body: Mapping[str, Any], entry: str, state: str, gives:
         window_dependence=MappingProxyType({}),
         settings=_parse_settings(body, entry),
         known_issues=_texts(issues, "known_issues", entry) if issues != [] else (),
+        text=_text(body["text"], "text", entry),
         gives=gives,
         value_version=value_version,
         kinds=kinds,
@@ -717,7 +731,7 @@ def _parse_decision(raw: Any, entry: str) -> Decision:
     body = _mapping(raw, entry)
     policy = _member(body.get("policy"), POLICIES, "policy", entry)
     named = ("default", "ground") if policy == NAMED_DEFAULT else ()
-    _keys(body, ("owner", "policy", "options", *named), (), entry)
+    _keys(body, ("text", "owner", "policy", "options", *named), (), entry)
     options = {
         name: _parse_option(value, f"{entry}.options.{name}")
         for name, value in _mapping(body["options"], f"{entry}.options").items()
@@ -736,6 +750,7 @@ def _parse_decision(raw: Any, entry: str) -> Decision:
         default=default,
         ground=ground,
         options=MappingProxyType(options),
+        text=_text(body["text"], "text", entry),
     )
 
 
@@ -782,7 +797,7 @@ def _parse_dataset(raw: Any, entry: str) -> Dataset:
     note = STATE_NOTES.get(state)
     supported = state == SUPPORTED
     facts = ("version", "first_day", "grid")
-    required = ("state", "quantities", "classes", "axes", "arose", *((note,) if note else ()))
+    required = ("state", "text", "quantities", "classes", "axes", "arose", *((note,) if note else ()))
     if supported:
         _keys(body, (*required, *facts), ("library", "full_domain"), entry)
     else:
@@ -816,6 +831,7 @@ def _parse_dataset(raw: Any, entry: str) -> Dataset:
         classes=_texts(body["classes"], "classes", entry),
         axes=_texts(body["axes"], "axes", entry),
         arose=_text(body["arose"], "arose", entry),
+        text=_text(body["text"], "text", entry),
         library=_text(body["library"], "library", entry) if "library" in body else None,
         note=_text(body[note], note, entry) if note else None,
         version=version,
@@ -1030,8 +1046,9 @@ def follow_kind(
     *,
     registry: Registry | None = None,
 ) -> Kind:
-    """Return the kind, instant or period and whether there is a datum that an option gives for
-    its inputs, or refuse.
+    """Return the kind an option gives for its inputs, or refuse.
+
+    The kind states instant or period and whether there is a datum.
 
     `inputs` maps each input role of the option to a fact or a list of facts, each a `Kind`, a
     `Quantity` or a mapping with `kind` and `time` and, for a level that carries one, `datum`. A

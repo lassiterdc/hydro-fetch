@@ -287,6 +287,7 @@ class ParentRecord:
 
     @property
     def chain_complete(self) -> bool:
+        """Whether the root entity states that the chain of records is complete."""
         root = self.root
         return root is not None and root.get("chain_complete") == "true"
 

@@ -1,0 +1,20 @@
+# One word for one thing: `dataset`, `rain gage`, `project file`, `machine file`, `store list`,
+# `time step`, `PyPI`, `GitHub`, `netCDF`, `Python`. Code is not looked at.
+extends: substitution
+message: "write '%s', not '%s'"
+level: error
+ignorecase: false
+vocab: false
+swap:
+  "(?i:data[- ]sets?)": dataset
+  "(?i:rain[- ]?gauges?)": rain gage
+  "(?i:raingages?)": rain gage
+  "(?i:project config(?:uration)?(?: files?)?)": project file
+  "(?i:machine config(?:uration)?(?: files?)?)": machine file
+  "(?i:config(?:uration)? files?)": project file or machine file
+  "(?i:stores? file|stores list)": store list
+  "(?i:time-?steps?)": time step
+  "(?:pypi|Pypi|PYPI|PyPi)(?!\\.\\w|[\\w/])": PyPI
+  "(?:Github|github|GitHUB)(?!\\.\\w|[\\w/])": GitHub
+  "(?:NetCDF|Netcdf|netcdf|NETCDF)(?!\\.\\w|[\\w/])": netCDF
+  "python(?!\\.\\w|[\\w/])": Python

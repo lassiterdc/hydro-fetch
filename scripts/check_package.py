@@ -44,8 +44,8 @@ KINDS = (
     ("released", "own", r"PKG-INFO|setup\.cfg|(src/)?[^/]+\.egg-info/.*|[^/]+\.dist-info/.*"),
     ("released", "beside", r"uv\.lock|CITATION\.cff"),
     ("kept out", None, r"tests/.*|_old_code_to_refactor/.*|THIRD_PARTY_NOTICES\.md"),
-    ("kept out", None, r"openwiki/.*|docs/.*|mkdocs\.yml|.*\.md"),
-    ("kept out", None, r"(scripts|container|\.github|\.githooks)/.*|\.[^/]+|value_statements\.yaml"),
+    ("kept out", None, r"openwiki/.*|docs/.*|.*\.md"),
+    ("kept out", None, r"(scripts|container|styles|\.github|\.githooks)/.*|\.[^/]+|value_statements\.yaml"),
 )
 DATA_FILES = tuple(f"src/hydro_fetch/product/{name}.yaml" for name in ("profile", "options", "result"))
 SOURCE_FILES = ("LICENSE", "README.md", "pyproject.toml", "MANIFEST.in")

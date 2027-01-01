@@ -1,0 +1,12 @@
+extends: existence
+message: "unfinished text: %s"
+level: error
+ignorecase: true
+vocab: false
+tokens:
+  - coming soon
+  - TODO
+  - TBD
+  - FIXME
+  - to be written
+  - under construction

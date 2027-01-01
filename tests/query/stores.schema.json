@@ -1,0 +1,27 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "additionalProperties": false,
+  "description": "Maps store name to store class. It holds no path: each store's root is in machines/{machine-id}.yaml under the same name.",
+  "properties": {
+    "stores": {
+      "additionalProperties": {
+        "enum": [
+          "raw-retrieval",
+          "derived"
+        ]
+      },
+      "description": "Each store of the project, mapped to its class: raw-retrieval or derived.",
+      "minProperties": 1,
+      "propertyNames": {
+        "pattern": "^[a-z][a-z0-9_]*$"
+      },
+      "title": "Stores",
+      "type": "object"
+    }
+  },
+  "required": [
+    "stores"
+  ],
+  "title": "stores.yaml: the external stores a project reads",
+  "type": "object"
+}
