@@ -337,6 +337,14 @@ options:
     label: '1'
     change: same
     reason: records the new version of the divergence ledger; values are unchanged
+  - digest: f566401b751e068e3328ff485de8d6ac644514fe04fc5b4c85e256474c1828a3
+    label: '1'
+    change: same
+    reason: one task for each block and run of time steps; values are bit for bit the same
+  - digest: eaef8d363a3e90b1fbb1328680cf306ce3d75d08c1e1a530b893a38439a21078
+    label: '1'
+    change: same
+    reason: formatting and a docstring; values are unchanged
   instant_rate_period.fill_forward:
   - digest: 6020d1961d47b7012286a03eaeaa094bc88a6f44004f59ac6cf54402390c31de
     label: '1'
@@ -350,6 +358,14 @@ options:
     label: '1'
     change: same
     reason: records the new version of the divergence ledger; values are unchanged
+  - digest: b60b3bfeb8dea577cd0924ab5ab5069259a9fae8d03e1e164c720ec2898dd525
+    label: '1'
+    change: same
+    reason: one task for each block and run of time steps; values are bit for bit the same
+  - digest: 8d96e29b42a4f957290ddf2e8fe7ac0e321871daaa48cf4f70ded9fb9d03ff9c
+    label: '1'
+    change: same
+    reason: formatting and a docstring; values are unchanged
   instant_rate_period.from_stamp:
   - digest: df5b19c0306a0d3f9ba52a12d37156e8c663ecb9629e8d40b5e249f2faecc1d6
     label: '1'
@@ -395,6 +411,14 @@ options:
     label: '1'
     change: same
     reason: comments and an import path changed; values are unchanged
+  - digest: a8a0c50ac65caede136badd8b11ede49caca9c97e9f46f962c27f9ee667418ef
+    label: '1'
+    change: same
+    reason: one task for each block and run of time steps; values are bit for bit the same
+  - digest: 71f811c97090ba074e8583a86b8de2636abf857f8ac90487f26489d222da8180
+    label: '1'
+    change: same
+    reason: formatting and a docstring; values are unchanged
   spatial_method.average_one_area:
   - digest: b0fec8b8ce54a76aa940330fe047cea4439453e35ec68cf2e1399e1871074dda
     label: '1'
@@ -408,6 +432,14 @@ options:
     label: '1'
     change: same
     reason: records the new version of the divergence ledger; values are unchanged
+  - digest: e7785ea42de3757f87cd9b290515417b24dfa3d6bad0cd453b91308fa5841b5d
+    label: '1'
+    change: same
+    reason: one task for each block and run of time steps; values are bit for bit the same
+  - digest: cf68a938765eccb64263375fd54ab7ded20d470b24658500a8bc2f22429d81f6
+    label: '1'
+    change: same
+    reason: formatting and a docstring; values are unchanged
   spatial_method.bilinear:
   - digest: c940c3070624a4331854b8c90cf61d444fdfa4664f932996593a90fc86b97821
     label: '1'
@@ -425,6 +457,14 @@ options:
     label: '1'
     change: same
     reason: comments and an import path changed; values are unchanged
+  - digest: bb7b0b16e2f0981af99fd7bd6b32e80e04de84f97a01bd4b0816155bc0f8b9f9
+    label: '1'
+    change: same
+    reason: one task for each block and run of time steps; values are bit for bit the same
+  - digest: 9b7234b97597d26918fa56499a08fb33f339ee342e688805afc8ce9a6c272075
+    label: '1'
+    change: same
+    reason: formatting and a docstring; values are unchanged
   spatial_method.nearest:
   - digest: c13960b226817fac30ae5622480793c14b2524a71456a57c17e61ae80cf83826
     label: '1'
@@ -442,6 +482,14 @@ options:
     label: '1'
     change: same
     reason: comments and an import path changed; values are unchanged
+  - digest: bb95df8d1cea848b1e916a908095a08f4d92c5e9c926743e9ca2f26f8a108c99
+    label: '1'
+    change: same
+    reason: one task for each block and run of time steps; values are bit for bit the same
+  - digest: d0169a0ba064d1955146c73d502e91c9148246b22b92aeaa88498587a4ec0eb1
+    label: '1'
+    change: same
+    reason: formatting and a docstring; values are unchanged
   temporal_reducer.instantaneous:
   - digest: 9d47e24f7955389a5136dbcc6350a643f821f0021e7833086c1ba6520585986f
     label: '1'
@@ -580,6 +628,14 @@ options:
     label: '1'
     change: same
     reason: records the new version of the divergence ledger; values are unchanged
+  - digest: 0e95c297ecfd84e973cd51458c9951b83c09126b857e6ee56c42a5510f872f9a
+    label: '1'
+    change: same
+    reason: one task for each block and run of time steps; values are bit for bit the same
+  - digest: fa4c0bede22020737c0f16443872fb8e91fc0b649bb7030cff1e72669e66bb26
+    label: '1'
+    change: same
+    reason: formatting and a docstring; values are unchanged
   time_axis.within_period:
   - digest: f5601dda49126e01bea3c1e7e444895a5495aeb10f4b0acf578594d6760d27a4
     label: '1'

@@ -5,3 +5,5 @@
 - {name: hydro_fetch.product.projection.open_file, needs: [product]}
 - {name: hydro_fetch.product.identity.reconstruct_identity, needs: [product]}
 - {name: hydro_fetch.product.container.payload_digest, needs: [product]}
+- {name: hydro_fetch.resampling.aggregate.aggregate, needs: [resampling, product]}
+- {name: hydro_fetch.resampling.align.align, needs: [resampling, product]}

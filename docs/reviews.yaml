@@ -109,12 +109,11 @@ confirmations:
       hydro_fetch.query.machine_file._Part._stated: 300ae169538b68bd
     uses:
       hydro_fetch.query.rules.validated: bca8f2738d1a85c1
-  change_by: hydro-fetch-builder-sonnet-5-6-bg
-  by: 2027-01-01_0124_hydro-fetch-specialist_build-reviewer_c46427
-  looked_at: 'Reread the passage against the changes further down (registry now lists rasterio, request
-    refuses a mismatching time step, months and years compared over four fixed years): it states none
-    of these and stays true.'
-  editor: 2027-01-01_0124_hydro-fetch-specialist_build-reviewer_c46427
+  change_by: writer
+  by: editor
+  looked_at: read the passage against the new refusal of a method or reducer of another decision; no statement
+    in it differs
+  editor: editor
   led_to: unchanged
 - passage:
     page: CONTRIBUTING.md
@@ -139,12 +138,11 @@ confirmations:
       hydro_fetch.query.rules._Problem: 539b69df8212106a
       hydro_fetch.query.rules.rule: 7e9081a12b21d864
       hydro_fetch.query.rules.validated: bca8f2738d1a85c1
-  change_by: hydro-fetch-builder-sonnet-5-6-bg
-  by: 2027-01-01_0124_hydro-fetch-specialist_build-reviewer_c46427
-  looked_at: 'Reread the passage against the changes further down (registry now lists rasterio, request
-    refuses a mismatching time step, months and years compared over four fixed years): it states none
-    of these and stays true.'
-  editor: 2027-01-01_0124_hydro-fetch-specialist_build-reviewer_c46427
+  change_by: writer
+  by: editor
+  looked_at: read the passage against the new refusal of a method or reducer of another decision; no statement
+    in it differs
+  editor: editor
   led_to: unchanged
 - passage:
     page: CONTRIBUTING.md
@@ -200,12 +198,11 @@ confirmations:
       hydro_fetch.equivalence.red_on_arrival.RunReport: b8d31e283ea27eb0
       hydro_fetch.equivalence.red_on_arrival.Table: 430f4f05f2ee0f5a
       hydro_fetch.equivalence.register.Row: 93815bb7c2d1b762
-  change_by: hydro-fetch-builder-sonnet-5-6-bg
-  by: 2027-01-01_0124_hydro-fetch-specialist_build-reviewer_c46427
-  looked_at: 'Reread the passage against the changes further down (registry now lists rasterio, request
-    refuses a mismatching time step, months and years compared over four fixed years): it states none
-    of these and stays true.'
-  editor: 2027-01-01_0124_hydro-fetch-specialist_build-reviewer_c46427
+  change_by: writer
+  by: editor
+  looked_at: read the passage against the new refusal of a method or reducer of another decision; no statement
+    in it differs
+  editor: editor
   led_to: unchanged
 - passage:
     page: CONTRIBUTING.md
@@ -356,12 +353,11 @@ confirmations:
       hydro_fetch.product.emit.ParentArtifact: 1eadc1d06c95d671
       hydro_fetch.product.emit.emit: 52619f6639f33c55
       hydro_fetch.product.identity.MethodStep: a61c5b048bf09d34
-  change_by: hydro-fetch-builder-sonnet-5-6-bg
-  by: 2027-01-01_0124_hydro-fetch-specialist_build-reviewer_c46427
-  looked_at: 'Reread the passage against the changes further down (registry now lists rasterio, request
-    refuses a mismatching time step, months and years compared over four fixed years): it states none
-    of these and stays true.'
-  editor: 2027-01-01_0124_hydro-fetch-specialist_build-reviewer_c46427
+  change_by: writer
+  by: editor
+  looked_at: read the passage against the new refusal of a method or reducer of another decision; no statement
+    in it differs
+  editor: editor
   led_to: unchanged
 - passage:
     page: README.md
@@ -383,12 +379,11 @@ confirmations:
       hydro_fetch.product.container._hash_values: 2b224ddca99171d9
       hydro_fetch.product.container.open_artifact: c3e9c9445eb99008
       hydro_fetch.product.profile.Profile: 156a53efd023ce54
-  change_by: hydro-fetch-builder-sonnet-5-6-bg
-  by: 2027-01-01_0124_hydro-fetch-specialist_build-reviewer_c46427
-  looked_at: 'Reread the passage against the changes further down (registry now lists rasterio, request
-    refuses a mismatching time step, months and years compared over four fixed years): it states none
-    of these and stays true.'
-  editor: 2027-01-01_0124_hydro-fetch-specialist_build-reviewer_c46427
+  change_by: writer
+  by: editor
+  looked_at: read the passage against the new refusal of a method or reducer of another decision; no statement
+    in it differs
+  editor: editor
   led_to: unchanged
 - passage:
     page: README.md
@@ -411,12 +406,11 @@ confirmations:
       hydro_fetch.product.identity.SOURCE_LIST: 42da7e85dc9e309e
       hydro_fetch.product.identity.STEP_LIST: f97a9d15f98e8cde
       hydro_fetch.product.profile.Profile: 156a53efd023ce54
-  change_by: hydro-fetch-builder-sonnet-5-6-bg
-  by: 2027-01-01_0124_hydro-fetch-specialist_build-reviewer_c46427
-  looked_at: 'Reread the passage against the changes further down (registry now lists rasterio, request
-    refuses a mismatching time step, months and years compared over four fixed years): it states none
-    of these and stays true.'
-  editor: 2027-01-01_0124_hydro-fetch-specialist_build-reviewer_c46427
+  change_by: writer
+  by: editor
+  looked_at: read the passage against the new refusal of a method or reducer of another decision; no statement
+    in it differs
+  editor: editor
   led_to: unchanged
 - passage:
     page: docs/cluster-image.md
@@ -478,12 +472,11 @@ confirmations:
       hydro_fetch.query.rules._MACHINE: 933261c0961822f6
       hydro_fetch.query.rules._Problem: 539b69df8212106a
       hydro_fetch.query.rules.rule: 7e9081a12b21d864
-  change_by: hydro-fetch-builder-sonnet-5-6-bg
-  by: 2027-01-01_0124_hydro-fetch-specialist_build-reviewer_c46427
-  looked_at: 'Reread the passage against the changes further down (registry now lists rasterio, request
-    refuses a mismatching time step, months and years compared over four fixed years): it states none
-    of these and stays true.'
-  editor: 2027-01-01_0124_hydro-fetch-specialist_build-reviewer_c46427
+  change_by: writer
+  by: editor
+  looked_at: read the passage against the new refusal of a method or reducer of another decision; no statement
+    in it differs
+  editor: editor
   led_to: unchanged
 - passage:
     page: docs/cluster-image.md
@@ -851,11 +844,11 @@ confirmations:
       hydro_fetch.product.identity.MethodStep: a61c5b048bf09d34
       hydro_fetch.product.profile.IMPORT_PATH_PATTERN: cf1f6600d92ce6ed
       hydro_fetch.product.profile.RELATIONS: b5155b71c205f9ed
-  change_by: hydro-fetch-builder-sonnet-5-6-bg
-  by: 2027-01-01_0124_hydro-fetch-specialist_build-reviewer_c46427
-  looked_at: 'Read the passage against the diff of script:src/hydro_fetch/product/options.py since the
-    last confirmation (changed: code src/hydro_fetch/product/options.py); what it says still holds.'
-  editor: 2027-01-01_0124_hydro-fetch-specialist_build-reviewer_c46427
+  change_by: writer
+  by: editor
+  looked_at: read the passage against the new refusal of a method or reducer of another decision; no statement
+    in it differs
+  editor: editor
   led_to: unchanged
 - passage:
     page: docs/extending.md
@@ -914,12 +907,11 @@ confirmations:
       hydro_fetch.equivalence.release_check._Row: 6c984f08282d6bbf
       hydro_fetch.product.record.ParentRecord: f00e81a3b63a56b3
       hydro_fetch.query.command._Parser: 25df50d98470cc9b
-  change_by: hydro-fetch-builder-sonnet-5-6-bg
-  by: 2027-01-01_0124_hydro-fetch-specialist_build-reviewer_c46427
-  looked_at: 'Reread the passage against the changes further down (registry now lists rasterio, request
-    refuses a mismatching time step, months and years compared over four fixed years): it states none
-    of these and stays true.'
-  editor: 2027-01-01_0124_hydro-fetch-specialist_build-reviewer_c46427
+  change_by: writer
+  by: editor
+  looked_at: read the passage against the new refusal of a method or reducer of another decision; no statement
+    in it differs
+  editor: editor
   led_to: unchanged
 - passage:
     page: docs/extending.md
@@ -937,12 +929,11 @@ confirmations:
       hydro_fetch.equivalence.red_on_arrival.Table: 430f4f05f2ee0f5a
       hydro_fetch.equivalence.register.Row: 93815bb7c2d1b762
       hydro_fetch.product.identity.Identity: 8bd82613319c0dae
-  change_by: hydro-fetch-builder-sonnet-5-6-bg
-  by: 2027-01-01_0124_hydro-fetch-specialist_build-reviewer_c46427
-  looked_at: 'Reread the passage against the changes further down (registry now lists rasterio, request
-    refuses a mismatching time step, months and years compared over four fixed years): it states none
-    of these and stays true.'
-  editor: 2027-01-01_0124_hydro-fetch-specialist_build-reviewer_c46427
+  change_by: writer
+  by: editor
+  looked_at: read the passage against the new refusal of a method or reducer of another decision; no statement
+    in it differs
+  editor: editor
   led_to: unchanged
 - passage:
     page: docs/extending.md
@@ -960,12 +951,11 @@ confirmations:
       hydro_fetch.equivalence.red_on_arrival.Table: 430f4f05f2ee0f5a
       hydro_fetch.equivalence.register.Row: 93815bb7c2d1b762
       hydro_fetch.product.identity.Identity: 8bd82613319c0dae
-  change_by: hydro-fetch-builder-sonnet-5-6-bg
-  by: 2027-01-01_0124_hydro-fetch-specialist_build-reviewer_c46427
-  looked_at: 'Reread the passage against the changes further down (registry now lists rasterio, request
-    refuses a mismatching time step, months and years compared over four fixed years): it states none
-    of these and stays true.'
-  editor: 2027-01-01_0124_hydro-fetch-specialist_build-reviewer_c46427
+  change_by: writer
+  by: editor
+  looked_at: read the passage against the new refusal of a method or reducer of another decision; no statement
+    in it differs
+  editor: editor
   led_to: unchanged
 - passage:
     page: docs/extending.md
@@ -1007,11 +997,11 @@ confirmations:
       hydro_fetch.product.identity.MethodStep: a61c5b048bf09d34
       hydro_fetch.product.profile.IMPORT_PATH_PATTERN: cf1f6600d92ce6ed
       hydro_fetch.product.profile.RELATIONS: b5155b71c205f9ed
-  change_by: hydro-fetch-builder-sonnet-5-6-bg
-  by: 2027-01-01_0124_hydro-fetch-specialist_build-reviewer_c46427
-  looked_at: 'Read the passage against the diff of script:src/hydro_fetch/product/options.py since the
-    last confirmation (changed: code src/hydro_fetch/product/options.py); what it says still holds.'
-  editor: 2027-01-01_0124_hydro-fetch-specialist_build-reviewer_c46427
+  change_by: writer
+  by: editor
+  looked_at: read the passage against the new refusal of a method or reducer of another decision; no statement
+    in it differs
+  editor: editor
   led_to: unchanged
 - passage:
     page: docs/extending.md
@@ -1054,11 +1044,11 @@ confirmations:
       hydro_fetch.product.identity.MethodStep: a61c5b048bf09d34
       hydro_fetch.product.profile.IMPORT_PATH_PATTERN: cf1f6600d92ce6ed
       hydro_fetch.product.profile.RELATIONS: b5155b71c205f9ed
-  change_by: hydro-fetch-builder-sonnet-5-6-bg
-  by: 2027-01-01_0124_hydro-fetch-specialist_build-reviewer_c46427
-  looked_at: 'Read the passage against the diff of script:src/hydro_fetch/product/options.py since the
-    last confirmation (changed: code src/hydro_fetch/product/options.py); what it says still holds.'
-  editor: 2027-01-01_0124_hydro-fetch-specialist_build-reviewer_c46427
+  change_by: writer
+  by: editor
+  looked_at: read the passage against the new refusal of a method or reducer of another decision; no statement
+    in it differs
+  editor: editor
   led_to: unchanged
 - passage:
     page: docs/extending.md
@@ -1076,12 +1066,11 @@ confirmations:
       hydro_fetch.equivalence.red_on_arrival.Table: 430f4f05f2ee0f5a
       hydro_fetch.equivalence.register.Row: 93815bb7c2d1b762
       hydro_fetch.product.identity.Identity: 8bd82613319c0dae
-  change_by: hydro-fetch-builder-sonnet-5-6-bg
-  by: 2027-01-01_0124_hydro-fetch-specialist_build-reviewer_c46427
-  looked_at: 'Reread the passage against the changes further down (registry now lists rasterio, request
-    refuses a mismatching time step, months and years compared over four fixed years): it states none
-    of these and stays true.'
-  editor: 2027-01-01_0124_hydro-fetch-specialist_build-reviewer_c46427
+  change_by: writer
+  by: editor
+  looked_at: read the passage against the new refusal of a method or reducer of another decision; no statement
+    in it differs
+  editor: editor
   led_to: unchanged
 - passage:
     page: docs/extending.md
@@ -1098,12 +1087,11 @@ confirmations:
     uses:
       hydro_fetch.equivalence.red_on_arrival.Table: 430f4f05f2ee0f5a
       hydro_fetch.equivalence.register.Row: 93815bb7c2d1b762
-  change_by: hydro-fetch-builder-sonnet-5-6-bg
-  by: 2027-01-01_0124_hydro-fetch-specialist_build-reviewer_c46427
-  looked_at: 'Reread the passage against the changes further down (registry now lists rasterio, request
-    refuses a mismatching time step, months and years compared over four fixed years): it states none
-    of these and stays true.'
-  editor: 2027-01-01_0124_hydro-fetch-specialist_build-reviewer_c46427
+  change_by: writer
+  by: editor
+  looked_at: read the passage against the new refusal of a method or reducer of another decision; no statement
+    in it differs
+  editor: editor
   led_to: unchanged
 - passage:
     page: docs/extending.md
@@ -1121,12 +1109,11 @@ confirmations:
       hydro_fetch.equivalence.red_on_arrival.Table: 430f4f05f2ee0f5a
       hydro_fetch.equivalence.register.Row: 93815bb7c2d1b762
       hydro_fetch.product.identity.Identity: 8bd82613319c0dae
-  change_by: hydro-fetch-builder-sonnet-5-6-bg
-  by: 2027-01-01_0124_hydro-fetch-specialist_build-reviewer_c46427
-  looked_at: 'Reread the passage against the changes further down (registry now lists rasterio, request
-    refuses a mismatching time step, months and years compared over four fixed years): it states none
-    of these and stays true.'
-  editor: 2027-01-01_0124_hydro-fetch-specialist_build-reviewer_c46427
+  change_by: writer
+  by: editor
+  looked_at: read the passage against the new refusal of a method or reducer of another decision; no statement
+    in it differs
+  editor: editor
   led_to: unchanged
 - passage:
     page: docs/index.md
@@ -1167,11 +1154,11 @@ confirmations:
       hydro_fetch.product.emit.ParentArtifact: 1eadc1d06c95d671
       hydro_fetch.product.emit.emit: 52619f6639f33c55
       hydro_fetch.product.identity.MethodStep: a61c5b048bf09d34
-  change_by: hydro-fetch-builder-sonnet-5-6-bg
-  by: 2027-01-01_0124_hydro-fetch-specialist_build-reviewer_c46427
-  looked_at: The new line links the page on time steps, which is listed in pages.yaml; the three functions
-    are unchanged.
-  editor: 2027-01-01_0124_hydro-fetch-specialist_build-reviewer_c46427
+  change_by: writer
+  by: editor
+  looked_at: read the passage against the new refusal of a method or reducer of another decision; no statement
+    in it differs
+  editor: editor
   led_to: unchanged
 - passage:
     page: docs/index.md
@@ -1193,11 +1180,11 @@ confirmations:
       hydro_fetch.product.container._hash_values: 2b224ddca99171d9
       hydro_fetch.product.container.open_artifact: c3e9c9445eb99008
       hydro_fetch.product.profile.Profile: 156a53efd023ce54
-  change_by: hydro-fetch-builder-sonnet-5-6-bg
-  by: 2027-01-01_0124_hydro-fetch-specialist_build-reviewer_c46427
-  looked_at: The new line links the page on time steps, which is listed in pages.yaml; the three functions
-    are unchanged.
-  editor: 2027-01-01_0124_hydro-fetch-specialist_build-reviewer_c46427
+  change_by: writer
+  by: editor
+  looked_at: read the passage against the new refusal of a method or reducer of another decision; no statement
+    in it differs
+  editor: editor
   led_to: unchanged
 - passage:
     page: docs/index.md
@@ -1223,11 +1210,11 @@ confirmations:
       hydro_fetch.product.result.check_result_version: 6a1770cabb95b8c4
       hydro_fetch.product.result.is_result_file: 4576d2847c5482b6
       hydro_fetch.product.result.is_result_record: faad0975f3bb9897
-  change_by: hydro-fetch-builder-sonnet-5-6-bg
-  by: 2027-01-01_0124_hydro-fetch-specialist_build-reviewer_c46427
-  looked_at: The new line links the page on time steps, which is listed in pages.yaml; the three functions
-    are unchanged.
-  editor: 2027-01-01_0124_hydro-fetch-specialist_build-reviewer_c46427
+  change_by: writer
+  by: editor
+  looked_at: read the passage against the new refusal of a method or reducer of another decision; no statement
+    in it differs
+  editor: editor
   led_to: unchanged
 - passage:
     page: docs/index.md
@@ -1322,12 +1309,11 @@ confirmations:
       hydro_fetch.product.emit.ParentArtifact: 1eadc1d06c95d671
       hydro_fetch.product.emit.emit: 52619f6639f33c55
       hydro_fetch.product.identity.MethodStep: a61c5b048bf09d34
-  change_by: hydro-fetch-builder-sonnet-5-6-bg
-  by: 2027-01-01_0124_hydro-fetch-specialist_build-reviewer_c46427
-  looked_at: 'Reread the passage against the changes further down (registry now lists rasterio, request
-    refuses a mismatching time step, months and years compared over four fixed years): it states none
-    of these and stays true.'
-  editor: 2027-01-01_0124_hydro-fetch-specialist_build-reviewer_c46427
+  change_by: writer
+  by: editor
+  looked_at: read the passage against the new refusal of a method or reducer of another decision; no statement
+    in it differs
+  editor: editor
   led_to: unchanged
 - passage:
     page: docs/index.md
@@ -1353,12 +1339,11 @@ confirmations:
       hydro_fetch.product.result.check_result_version: 6a1770cabb95b8c4
       hydro_fetch.product.result.is_result_file: 4576d2847c5482b6
       hydro_fetch.product.result.is_result_record: faad0975f3bb9897
-  change_by: hydro-fetch-builder-sonnet-5-6-bg
-  by: 2027-01-01_0124_hydro-fetch-specialist_build-reviewer_c46427
-  looked_at: 'Reread the passage against the changes further down (registry now lists rasterio, request
-    refuses a mismatching time step, months and years compared over four fixed years): it states none
-    of these and stays true.'
-  editor: 2027-01-01_0124_hydro-fetch-specialist_build-reviewer_c46427
+  change_by: writer
+  by: editor
+  looked_at: read the passage against the new refusal of a method or reducer of another decision; no statement
+    in it differs
+  editor: editor
   led_to: unchanged
 - passage:
     page: docs/installation.md
@@ -1397,12 +1382,11 @@ confirmations:
       hydro_fetch.product.identity.Identity: 8bd82613319c0dae
       hydro_fetch.product.identity.MethodStep: a61c5b048bf09d34
       hydro_fetch.product.identity.SourceEntry: 2bb2a117c841a0dd
-  change_by: hydro-fetch-builder-sonnet-5-6-bg
-  by: 2027-01-01_0124_hydro-fetch-specialist_build-reviewer_c46427
-  looked_at: 'Reread the passage against the changes further down (registry now lists rasterio, request
-    refuses a mismatching time step, months and years compared over four fixed years): it states none
-    of these and stays true.'
-  editor: 2027-01-01_0124_hydro-fetch-specialist_build-reviewer_c46427
+  change_by: writer
+  by: editor
+  looked_at: read the passage against the new refusal of a method or reducer of another decision; no statement
+    in it differs
+  editor: editor
   led_to: unchanged
 - passage:
     page: docs/installation.md
@@ -1523,12 +1507,11 @@ confirmations:
       hydro_fetch.query.verdict.Verdict: 68406af5952faf8e
       hydro_fetch.query.verdict.judge: 43ecfb2d02055c2c
       hydro_fetch.query.verdict.judge_raw: 4fddb2f16b772c23
-  change_by: hydro-fetch-builder-sonnet-5-6-bg
-  by: 2027-01-01_0124_hydro-fetch-specialist_build-reviewer_c46427
-  looked_at: 'Reread the passage against the changes further down (registry now lists rasterio, request
-    refuses a mismatching time step, months and years compared over four fixed years): it states none
-    of these and stays true.'
-  editor: 2027-01-01_0124_hydro-fetch-specialist_build-reviewer_c46427
+  change_by: writer
+  by: editor
+  looked_at: read the passage against the new refusal of a method or reducer of another decision; no statement
+    in it differs
+  editor: editor
   led_to: unchanged
 - passage:
     page: docs/limits.md
@@ -1599,12 +1582,11 @@ confirmations:
     uses:
       hydro_fetch.equivalence.red_on_arrival.Table: 430f4f05f2ee0f5a
       hydro_fetch.equivalence.register.Row: 93815bb7c2d1b762
-  change_by: hydro-fetch-builder-sonnet-5-6-bg
-  by: 2027-01-01_0124_hydro-fetch-specialist_build-reviewer_c46427
-  looked_at: 'Reread the passage against the changes further down (registry now lists rasterio, request
-    refuses a mismatching time step, months and years compared over four fixed years): it states none
-    of these and stays true.'
-  editor: 2027-01-01_0124_hydro-fetch-specialist_build-reviewer_c46427
+  change_by: writer
+  by: editor
+  looked_at: read the passage against the new refusal of a method or reducer of another decision; no statement
+    in it differs
+  editor: editor
   led_to: unchanged
 - passage:
     page: docs/projects.md
@@ -1644,12 +1626,11 @@ confirmations:
       hydro_fetch.query.rules._raw_edges: 3d1254fa46dcc86e
       hydro_fetch.query.rules.rule: 7e9081a12b21d864
       hydro_fetch.query.rules.validated: bca8f2738d1a85c1
-  change_by: hydro-fetch-builder-sonnet-5-6-bg
-  by: 2027-01-01_0124_hydro-fetch-specialist_build-reviewer_c46427
-  looked_at: 'Reread the passage against the changes further down (registry now lists rasterio, request
-    refuses a mismatching time step, months and years compared over four fixed years): it states none
-    of these and stays true.'
-  editor: 2027-01-01_0124_hydro-fetch-specialist_build-reviewer_c46427
+  change_by: writer
+  by: editor
+  looked_at: read the passage against the new refusal of a method or reducer of another decision; no statement
+    in it differs
+  editor: editor
   led_to: unchanged
 - passage:
     page: docs/projects.md
@@ -1680,12 +1661,11 @@ confirmations:
       hydro_fetch.query.verdict.Verdict: 68406af5952faf8e
       hydro_fetch.query.verdict.judge: 43ecfb2d02055c2c
       hydro_fetch.query.verdict.judge_raw: 4fddb2f16b772c23
-  change_by: hydro-fetch-builder-sonnet-5-6-bg
-  by: 2027-01-01_0124_hydro-fetch-specialist_build-reviewer_c46427
-  looked_at: 'Reread the passage against the changes further down (registry now lists rasterio, request
-    refuses a mismatching time step, months and years compared over four fixed years): it states none
-    of these and stays true.'
-  editor: 2027-01-01_0124_hydro-fetch-specialist_build-reviewer_c46427
+  change_by: writer
+  by: editor
+  looked_at: read the passage against the new refusal of a method or reducer of another decision; no statement
+    in it differs
+  editor: editor
   led_to: unchanged
 - passage:
     page: docs/projects.md
@@ -1721,12 +1701,11 @@ confirmations:
       hydro_fetch.query.config._preserved_of: 7c530514e12135e3
       hydro_fetch.query.config._registry_of: 17e7777c4a1714e7
       hydro_fetch.query.rules.validated: bca8f2738d1a85c1
-  change_by: hydro-fetch-builder-sonnet-5-6-bg
-  by: 2027-01-01_0124_hydro-fetch-specialist_build-reviewer_c46427
-  looked_at: 'Reread the passage against the changes further down (registry now lists rasterio, request
-    refuses a mismatching time step, months and years compared over four fixed years): it states none
-    of these and stays true.'
-  editor: 2027-01-01_0124_hydro-fetch-specialist_build-reviewer_c46427
+  change_by: writer
+  by: editor
+  looked_at: read the passage against the new refusal of a method or reducer of another decision; no statement
+    in it differs
+  editor: editor
   led_to: unchanged
 - passage:
     page: docs/projects.md
@@ -1744,12 +1723,11 @@ confirmations:
       hydro_fetch.query.config._preserved_of: 7c530514e12135e3
       hydro_fetch.query.config._registry_of: 17e7777c4a1714e7
       hydro_fetch.query.rules.validated: bca8f2738d1a85c1
-  change_by: hydro-fetch-builder-sonnet-5-6-bg
-  by: 2027-01-01_0124_hydro-fetch-specialist_build-reviewer_c46427
-  looked_at: 'Reread the passage against the changes further down (registry now lists rasterio, request
-    refuses a mismatching time step, months and years compared over four fixed years): it states none
-    of these and stays true.'
-  editor: 2027-01-01_0124_hydro-fetch-specialist_build-reviewer_c46427
+  change_by: writer
+  by: editor
+  looked_at: read the passage against the new refusal of a method or reducer of another decision; no statement
+    in it differs
+  editor: editor
   led_to: unchanged
 - passage:
     page: docs/projects.md
@@ -1767,12 +1745,11 @@ confirmations:
       hydro_fetch.query.config._preserved_of: 7c530514e12135e3
       hydro_fetch.query.config._registry_of: 17e7777c4a1714e7
       hydro_fetch.query.rules.validated: bca8f2738d1a85c1
-  change_by: hydro-fetch-builder-sonnet-5-6-bg
-  by: 2027-01-01_0124_hydro-fetch-specialist_build-reviewer_c46427
-  looked_at: 'Reread the passage against the changes further down (registry now lists rasterio, request
-    refuses a mismatching time step, months and years compared over four fixed years): it states none
-    of these and stays true.'
-  editor: 2027-01-01_0124_hydro-fetch-specialist_build-reviewer_c46427
+  change_by: writer
+  by: editor
+  looked_at: read the passage against the new refusal of a method or reducer of another decision; no statement
+    in it differs
+  editor: editor
   led_to: unchanged
 - passage:
     page: docs/projects.md
@@ -1803,12 +1780,11 @@ confirmations:
       hydro_fetch.query.verdict.Verdict: 68406af5952faf8e
       hydro_fetch.query.verdict.judge: 43ecfb2d02055c2c
       hydro_fetch.query.verdict.judge_raw: 4fddb2f16b772c23
-  change_by: hydro-fetch-builder-sonnet-5-6-bg
-  by: 2027-01-01_0124_hydro-fetch-specialist_build-reviewer_c46427
-  looked_at: 'Reread the passage against the changes further down (registry now lists rasterio, request
-    refuses a mismatching time step, months and years compared over four fixed years): it states none
-    of these and stays true.'
-  editor: 2027-01-01_0124_hydro-fetch-specialist_build-reviewer_c46427
+  change_by: writer
+  by: editor
+  looked_at: read the passage against the new refusal of a method or reducer of another decision; no statement
+    in it differs
+  editor: editor
   led_to: unchanged
 - passage:
     page: docs/projects.md
@@ -1891,12 +1867,11 @@ confirmations:
       hydro_fetch.query.span.input_days: 6aed3c35bb97d37e
       hydro_fetch.query.span.product_day_state: 2e793b21709caa0e
       hydro_fetch.query.verdict.input_need: 9bc1b12aa9657a21
-  change_by: hydro-fetch-builder-sonnet-5-6-bg
-  by: 2027-01-01_0124_hydro-fetch-specialist_build-reviewer_c46427
-  looked_at: 'Read the passage against the diff of script:src/hydro_fetch/query/request.py since the last
-    confirmation (changed: code src/hydro_fetch/query/request.py, uses hydro_fetch.query.request._FirstPart);
-    what it says still holds.'
-  editor: 2027-01-01_0124_hydro-fetch-specialist_build-reviewer_c46427
+  change_by: writer
+  by: editor
+  looked_at: read the passage against the new refusal of a method or reducer of another decision; no statement
+    in it differs
+  editor: editor
   led_to: unchanged
 - passage:
     page: docs/projects.md
@@ -1913,12 +1888,11 @@ confirmations:
       hydro_fetch.query.machine_file._Part._stated: 300ae169538b68bd
     uses:
       hydro_fetch.query.rules.validated: bca8f2738d1a85c1
-  change_by: hydro-fetch-builder-sonnet-5-6-bg
-  by: 2027-01-01_0124_hydro-fetch-specialist_build-reviewer_c46427
-  looked_at: 'Reread the passage against the changes further down (registry now lists rasterio, request
-    refuses a mismatching time step, months and years compared over four fixed years): it states none
-    of these and stays true.'
-  editor: 2027-01-01_0124_hydro-fetch-specialist_build-reviewer_c46427
+  change_by: writer
+  by: editor
+  looked_at: read the passage against the new refusal of a method or reducer of another decision; no statement
+    in it differs
+  editor: editor
   led_to: unchanged
 - passage:
     page: docs/projects.md
@@ -1938,12 +1912,11 @@ confirmations:
     uses:
       hydro_fetch.query.rules.validated: bca8f2738d1a85c1
       hydro_fetch.query.store_list.NAME_PATTERN: 37bed0f3177ccd79
-  change_by: hydro-fetch-builder-sonnet-5-6-bg
-  by: 2027-01-01_0124_hydro-fetch-specialist_build-reviewer_c46427
-  looked_at: 'Reread the passage against the changes further down (registry now lists rasterio, request
-    refuses a mismatching time step, months and years compared over four fixed years): it states none
-    of these and stays true.'
-  editor: 2027-01-01_0124_hydro-fetch-specialist_build-reviewer_c46427
+  change_by: writer
+  by: editor
+  looked_at: read the passage against the new refusal of a method or reducer of another decision; no statement
+    in it differs
+  editor: editor
   led_to: unchanged
 - passage:
     page: docs/projects.md
@@ -1972,12 +1945,11 @@ confirmations:
       hydro_fetch.query.rules._compared: 756ef7cf0731e981
       hydro_fetch.query.rules.rule: 7e9081a12b21d864
       hydro_fetch.query.rules.validated: bca8f2738d1a85c1
-  change_by: hydro-fetch-builder-sonnet-5-6-bg
-  by: 2027-01-01_0124_hydro-fetch-specialist_build-reviewer_c46427
-  looked_at: 'Reread the passage against the changes further down (registry now lists rasterio, request
-    refuses a mismatching time step, months and years compared over four fixed years): it states none
-    of these and stays true.'
-  editor: 2027-01-01_0124_hydro-fetch-specialist_build-reviewer_c46427
+  change_by: writer
+  by: editor
+  looked_at: read the passage against the new refusal of a method or reducer of another decision; no statement
+    in it differs
+  editor: editor
   led_to: unchanged
 - passage:
     page: docs/projects.md
@@ -2014,12 +1986,11 @@ confirmations:
       hydro_fetch.query.rules.run: d8d5754ef61c7e11
       hydro_fetch.query.store_list.NAME_PATTERN: 37bed0f3177ccd79
       hydro_fetch.query.store_list.StoreList: a6c496d0a540f45b
-  change_by: hydro-fetch-builder-sonnet-5-6-bg
-  by: 2027-01-01_0124_hydro-fetch-specialist_build-reviewer_c46427
-  looked_at: 'Reread the passage against the changes further down (registry now lists rasterio, request
-    refuses a mismatching time step, months and years compared over four fixed years): it states none
-    of these and stays true.'
-  editor: 2027-01-01_0124_hydro-fetch-specialist_build-reviewer_c46427
+  change_by: writer
+  by: editor
+  looked_at: read the passage against the new refusal of a method or reducer of another decision; no statement
+    in it differs
+  editor: editor
   led_to: unchanged
 - passage:
     page: docs/projects.md
@@ -2042,12 +2013,11 @@ confirmations:
       hydro_fetch.query.rules.rule: 7e9081a12b21d864
       hydro_fetch.query.store_list.NAME_PATTERN: 37bed0f3177ccd79
       hydro_fetch.query.store_list.STORE_CLASSES: 868f2683b5a82cae
-  change_by: hydro-fetch-builder-sonnet-5-6-bg
-  by: 2027-01-01_0124_hydro-fetch-specialist_build-reviewer_c46427
-  looked_at: 'Reread the passage against the changes further down (registry now lists rasterio, request
-    refuses a mismatching time step, months and years compared over four fixed years): it states none
-    of these and stays true.'
-  editor: 2027-01-01_0124_hydro-fetch-specialist_build-reviewer_c46427
+  change_by: writer
+  by: editor
+  looked_at: read the passage against the new refusal of a method or reducer of another decision; no statement
+    in it differs
+  editor: editor
   led_to: unchanged
 - passage:
     page: docs/projects.md
@@ -2072,11 +2042,11 @@ confirmations:
       hydro_fetch.query.rules._Problem: 539b69df8212106a
       hydro_fetch.query.rules.rule: 7e9081a12b21d864
       hydro_fetch.query.rules.validated: bca8f2738d1a85c1
-  change_by: hydro-fetch-builder-sonnet-5-6-bg
-  by: 2027-01-01_0124_hydro-fetch-specialist_build-reviewer_c46427
-  looked_at: Read the new sentence on alignment names and its link against query/results.py, the project-file
-    fields, both rules and the linked section.
-  editor: 2027-01-01_0124_hydro-fetch-specialist_build-reviewer_c46427
+  change_by: writer
+  by: editor
+  looked_at: read the passage against the new refusal of a method or reducer of another decision; no statement
+    in it differs
+  editor: editor
   led_to: unchanged
 - passage:
     page: docs/projects.md
@@ -2101,11 +2071,11 @@ confirmations:
       hydro_fetch.query.rules._Problem: 539b69df8212106a
       hydro_fetch.query.rules.rule: 7e9081a12b21d864
       hydro_fetch.query.rules.validated: bca8f2738d1a85c1
-  change_by: hydro-fetch-builder-sonnet-5-6-bg
-  by: 2027-01-01_0124_hydro-fetch-specialist_build-reviewer_c46427
-  looked_at: Read the new sentence on alignment names and its link against query/results.py, the project-file
-    fields, both rules and the linked section.
-  editor: 2027-01-01_0124_hydro-fetch-specialist_build-reviewer_c46427
+  change_by: writer
+  by: editor
+  looked_at: read the passage against the new refusal of a method or reducer of another decision; no statement
+    in it differs
+  editor: editor
   led_to: unchanged
 - passage:
     page: docs/projects.md
@@ -2130,11 +2100,11 @@ confirmations:
       hydro_fetch.query.rules._Problem: 539b69df8212106a
       hydro_fetch.query.rules.rule: 7e9081a12b21d864
       hydro_fetch.query.rules.validated: bca8f2738d1a85c1
-  change_by: hydro-fetch-builder-sonnet-5-6-bg
-  by: 2027-01-01_0124_hydro-fetch-specialist_build-reviewer_c46427
-  looked_at: Read the new sentence on alignment names and its link against query/results.py, the project-file
-    fields, both rules and the linked section.
-  editor: 2027-01-01_0124_hydro-fetch-specialist_build-reviewer_c46427
+  change_by: writer
+  by: editor
+  looked_at: read the passage against the new refusal of a method or reducer of another decision; no statement
+    in it differs
+  editor: editor
   led_to: unchanged
 - passage:
     page: docs/projects.md
@@ -2165,11 +2135,11 @@ confirmations:
       hydro_fetch.query.rules._checked_entries: a042ebf68a77ed96
       hydro_fetch.query.rules.rule: 7e9081a12b21d864
       hydro_fetch.query.rules.validated: bca8f2738d1a85c1
-  change_by: hydro-fetch-builder-sonnet-5-6-bg
-  by: 2027-01-01_0124_hydro-fetch-specialist_build-reviewer_c46427
-  looked_at: Read the new sentence on alignment names and its link against query/results.py, the project-file
-    fields, both rules and the linked section.
-  editor: 2027-01-01_0124_hydro-fetch-specialist_build-reviewer_c46427
+  change_by: writer
+  by: editor
+  looked_at: read the passage against the new refusal of a method or reducer of another decision; no statement
+    in it differs
+  editor: editor
   led_to: unchanged
 - passage:
     page: docs/projects.md
@@ -2200,11 +2170,11 @@ confirmations:
       hydro_fetch.query.rules._checked_entries: a042ebf68a77ed96
       hydro_fetch.query.rules.rule: 7e9081a12b21d864
       hydro_fetch.query.rules.validated: bca8f2738d1a85c1
-  change_by: hydro-fetch-builder-sonnet-5-6-bg
-  by: 2027-01-01_0124_hydro-fetch-specialist_build-reviewer_c46427
-  looked_at: Read the new sentence on alignment names and its link against query/results.py, the project-file
-    fields, both rules and the linked section.
-  editor: 2027-01-01_0124_hydro-fetch-specialist_build-reviewer_c46427
+  change_by: writer
+  by: editor
+  looked_at: read the passage against the new refusal of a method or reducer of another decision; no statement
+    in it differs
+  editor: editor
   led_to: unchanged
 - passage:
     page: docs/projects.md
@@ -2222,11 +2192,11 @@ confirmations:
       hydro_fetch.query.config._preserved_of: 7c530514e12135e3
       hydro_fetch.query.config._registry_of: 17e7777c4a1714e7
       hydro_fetch.query.rules.validated: bca8f2738d1a85c1
-  change_by: hydro-fetch-builder-sonnet-5-6-bg
-  by: 2027-01-01_0124_hydro-fetch-specialist_build-reviewer_c46427
-  looked_at: Read the new sentence on alignment names and its link against query/results.py, the project-file
-    fields, both rules and the linked section.
-  editor: 2027-01-01_0124_hydro-fetch-specialist_build-reviewer_c46427
+  change_by: writer
+  by: editor
+  looked_at: read the passage against the new refusal of a method or reducer of another decision; no statement
+    in it differs
+  editor: editor
   led_to: unchanged
 - passage:
     page: docs/projects.md
@@ -2262,11 +2232,11 @@ confirmations:
       hydro_fetch.query.rules._checked_entries: a042ebf68a77ed96
       hydro_fetch.query.rules.rule: 7e9081a12b21d864
       hydro_fetch.query.rules.validated: bca8f2738d1a85c1
-  change_by: hydro-fetch-builder-sonnet-5-6-bg
-  by: 2027-01-01_0124_hydro-fetch-specialist_build-reviewer_c46427
-  looked_at: Read the new sentence on alignment names and its link against query/results.py, the project-file
-    fields, both rules and the linked section.
-  editor: 2027-01-01_0124_hydro-fetch-specialist_build-reviewer_c46427
+  change_by: writer
+  by: editor
+  looked_at: read the passage against the new refusal of a method or reducer of another decision; no statement
+    in it differs
+  editor: editor
   led_to: unchanged
 - passage:
     page: docs/projects.md
@@ -2302,11 +2272,11 @@ confirmations:
       hydro_fetch.query.rules._labels: e626dd46f4c0c589
       hydro_fetch.query.rules.rule: 7e9081a12b21d864
       hydro_fetch.query.rules.validated: bca8f2738d1a85c1
-  change_by: hydro-fetch-builder-sonnet-5-6-bg
-  by: 2027-01-01_0124_hydro-fetch-specialist_build-reviewer_c46427
-  looked_at: Read the new sentence on alignment names and its link against query/results.py, the project-file
-    fields, both rules and the linked section.
-  editor: 2027-01-01_0124_hydro-fetch-specialist_build-reviewer_c46427
+  change_by: writer
+  by: editor
+  looked_at: read the passage against the new refusal of a method or reducer of another decision; no statement
+    in it differs
+  editor: editor
   led_to: unchanged
 - passage:
     page: docs/projects.md
@@ -2325,11 +2295,11 @@ confirmations:
       hydro_fetch.query.config._preserved_of: 7c530514e12135e3
       hydro_fetch.query.config._registry_of: 17e7777c4a1714e7
       hydro_fetch.query.rules.validated: bca8f2738d1a85c1
-  change_by: hydro-fetch-builder-sonnet-5-6-bg
-  by: 2027-01-01_0124_hydro-fetch-specialist_build-reviewer_c46427
-  looked_at: Read the new sentence on alignment names and its link against query/results.py, the project-file
-    fields, both rules and the linked section.
-  editor: 2027-01-01_0124_hydro-fetch-specialist_build-reviewer_c46427
+  change_by: writer
+  by: editor
+  looked_at: read the passage against the new refusal of a method or reducer of another decision; no statement
+    in it differs
+  editor: editor
   led_to: unchanged
 - passage:
     page: docs/projects.md
@@ -2351,11 +2321,11 @@ confirmations:
       hydro_fetch.query.rules._FETCH: 559e01b95cbbe179
       hydro_fetch.query.rules._Problem: 539b69df8212106a
       hydro_fetch.query.rules.rule: 7e9081a12b21d864
-  change_by: hydro-fetch-builder-sonnet-5-6-bg
-  by: 2027-01-01_0124_hydro-fetch-specialist_build-reviewer_c46427
-  looked_at: Read the new sentence on alignment names and its link against query/results.py, the project-file
-    fields, both rules and the linked section.
-  editor: 2027-01-01_0124_hydro-fetch-specialist_build-reviewer_c46427
+  change_by: writer
+  by: editor
+  looked_at: read the passage against the new refusal of a method or reducer of another decision; no statement
+    in it differs
+  editor: editor
   led_to: unchanged
 - passage:
     page: docs/projects.md
@@ -2382,11 +2352,11 @@ confirmations:
       hydro_fetch.query.rules._Problem: 539b69df8212106a
       hydro_fetch.query.rules._checked_entries: a042ebf68a77ed96
       hydro_fetch.query.rules.rule: 7e9081a12b21d864
-  change_by: hydro-fetch-builder-sonnet-5-6-bg
-  by: 2027-01-01_0124_hydro-fetch-specialist_build-reviewer_c46427
-  looked_at: Read the new sentence on alignment names and its link against query/results.py, the project-file
-    fields, both rules and the linked section.
-  editor: 2027-01-01_0124_hydro-fetch-specialist_build-reviewer_c46427
+  change_by: writer
+  by: editor
+  looked_at: read the passage against the new refusal of a method or reducer of another decision; no statement
+    in it differs
+  editor: editor
   led_to: unchanged
 - passage:
     page: docs/projects.md
@@ -2403,12 +2373,11 @@ confirmations:
       hydro_fetch.query.machine_file._Part._stated: 300ae169538b68bd
     uses:
       hydro_fetch.query.rules.validated: bca8f2738d1a85c1
-  change_by: hydro-fetch-builder-sonnet-5-6-bg
-  by: 2027-01-01_0124_hydro-fetch-specialist_build-reviewer_c46427
-  looked_at: 'Reread the passage against the changes further down (registry now lists rasterio, request
-    refuses a mismatching time step, months and years compared over four fixed years): it states none
-    of these and stays true.'
-  editor: 2027-01-01_0124_hydro-fetch-specialist_build-reviewer_c46427
+  change_by: writer
+  by: editor
+  looked_at: read the passage against the new refusal of a method or reducer of another decision; no statement
+    in it differs
+  editor: editor
   led_to: unchanged
 - passage:
     page: docs/projects.md
@@ -2428,12 +2397,11 @@ confirmations:
     uses:
       hydro_fetch.query.rules.validated: bca8f2738d1a85c1
       hydro_fetch.query.store_list.NAME_PATTERN: 37bed0f3177ccd79
-  change_by: hydro-fetch-builder-sonnet-5-6-bg
-  by: 2027-01-01_0124_hydro-fetch-specialist_build-reviewer_c46427
-  looked_at: 'Reread the passage against the changes further down (registry now lists rasterio, request
-    refuses a mismatching time step, months and years compared over four fixed years): it states none
-    of these and stays true.'
-  editor: 2027-01-01_0124_hydro-fetch-specialist_build-reviewer_c46427
+  change_by: writer
+  by: editor
+  looked_at: read the passage against the new refusal of a method or reducer of another decision; no statement
+    in it differs
+  editor: editor
   led_to: unchanged
 - passage:
     page: docs/projects.md
@@ -2451,12 +2419,11 @@ confirmations:
       hydro_fetch.query.config._preserved_of: 7c530514e12135e3
       hydro_fetch.query.config._registry_of: 17e7777c4a1714e7
       hydro_fetch.query.rules.validated: bca8f2738d1a85c1
-  change_by: hydro-fetch-builder-sonnet-5-6-bg
-  by: 2027-01-01_0124_hydro-fetch-specialist_build-reviewer_c46427
-  looked_at: 'Reread the passage against the changes further down (registry now lists rasterio, request
-    refuses a mismatching time step, months and years compared over four fixed years): it states none
-    of these and stays true.'
-  editor: 2027-01-01_0124_hydro-fetch-specialist_build-reviewer_c46427
+  change_by: writer
+  by: editor
+  looked_at: read the passage against the new refusal of a method or reducer of another decision; no statement
+    in it differs
+  editor: editor
   led_to: unchanged
 - passage:
     page: docs/projects.md
@@ -2483,12 +2450,11 @@ confirmations:
       hydro_fetch.query.rules._entry_mappings: 967017f65c794cd9
       hydro_fetch.query.rules.rule: 7e9081a12b21d864
       hydro_fetch.query.rules.validated: bca8f2738d1a85c1
-  change_by: hydro-fetch-builder-sonnet-5-6-bg
-  by: 2027-01-01_0124_hydro-fetch-specialist_build-reviewer_c46427
-  looked_at: 'Reread the passage against the changes further down (registry now lists rasterio, request
-    refuses a mismatching time step, months and years compared over four fixed years): it states none
-    of these and stays true.'
-  editor: 2027-01-01_0124_hydro-fetch-specialist_build-reviewer_c46427
+  change_by: writer
+  by: editor
+  looked_at: read the passage against the new refusal of a method or reducer of another decision; no statement
+    in it differs
+  editor: editor
   led_to: unchanged
 - passage:
     page: docs/projects.md
@@ -2506,12 +2472,11 @@ confirmations:
       hydro_fetch.query.config._preserved_of: 7c530514e12135e3
       hydro_fetch.query.config._registry_of: 17e7777c4a1714e7
       hydro_fetch.query.rules.validated: bca8f2738d1a85c1
-  change_by: hydro-fetch-builder-sonnet-5-6-bg
-  by: 2027-01-01_0124_hydro-fetch-specialist_build-reviewer_c46427
-  looked_at: 'Reread the passage against the changes further down (registry now lists rasterio, request
-    refuses a mismatching time step, months and years compared over four fixed years): it states none
-    of these and stays true.'
-  editor: 2027-01-01_0124_hydro-fetch-specialist_build-reviewer_c46427
+  change_by: writer
+  by: editor
+  looked_at: read the passage against the new refusal of a method or reducer of another decision; no statement
+    in it differs
+  editor: editor
   led_to: unchanged
 - passage:
     page: docs/projects.md
@@ -2529,12 +2494,11 @@ confirmations:
       hydro_fetch.query.config._preserved_of: 7c530514e12135e3
       hydro_fetch.query.config._registry_of: 17e7777c4a1714e7
       hydro_fetch.query.rules.validated: bca8f2738d1a85c1
-  change_by: hydro-fetch-builder-sonnet-5-6-bg
-  by: 2027-01-01_0124_hydro-fetch-specialist_build-reviewer_c46427
-  looked_at: 'Reread the passage against the changes further down (registry now lists rasterio, request
-    refuses a mismatching time step, months and years compared over four fixed years): it states none
-    of these and stays true.'
-  editor: 2027-01-01_0124_hydro-fetch-specialist_build-reviewer_c46427
+  change_by: writer
+  by: editor
+  looked_at: read the passage against the new refusal of a method or reducer of another decision; no statement
+    in it differs
+  editor: editor
   led_to: unchanged
 - passage:
     page: docs/projects.md
@@ -2552,12 +2516,11 @@ confirmations:
       hydro_fetch.query.config._preserved_of: 7c530514e12135e3
       hydro_fetch.query.config._registry_of: 17e7777c4a1714e7
       hydro_fetch.query.rules.validated: bca8f2738d1a85c1
-  change_by: hydro-fetch-builder-sonnet-5-6-bg
-  by: 2027-01-01_0124_hydro-fetch-specialist_build-reviewer_c46427
-  looked_at: 'Reread the passage against the changes further down (registry now lists rasterio, request
-    refuses a mismatching time step, months and years compared over four fixed years): it states none
-    of these and stays true.'
-  editor: 2027-01-01_0124_hydro-fetch-specialist_build-reviewer_c46427
+  change_by: writer
+  by: editor
+  looked_at: read the passage against the new refusal of a method or reducer of another decision; no statement
+    in it differs
+  editor: editor
   led_to: unchanged
 - passage:
     page: docs/projects.md
@@ -2575,12 +2538,11 @@ confirmations:
       hydro_fetch.query.config._preserved_of: 7c530514e12135e3
       hydro_fetch.query.config._registry_of: 17e7777c4a1714e7
       hydro_fetch.query.rules.validated: bca8f2738d1a85c1
-  change_by: hydro-fetch-builder-sonnet-5-6-bg
-  by: 2027-01-01_0124_hydro-fetch-specialist_build-reviewer_c46427
-  looked_at: 'Reread the passage against the changes further down (registry now lists rasterio, request
-    refuses a mismatching time step, months and years compared over four fixed years): it states none
-    of these and stays true.'
-  editor: 2027-01-01_0124_hydro-fetch-specialist_build-reviewer_c46427
+  change_by: writer
+  by: editor
+  looked_at: read the passage against the new refusal of a method or reducer of another decision; no statement
+    in it differs
+  editor: editor
   led_to: unchanged
 - passage:
     page: docs/projects.md
@@ -2622,12 +2584,11 @@ confirmations:
       hydro_fetch.query.rules._names: 600cd4632c2a667e
       hydro_fetch.query.rules.rule: 7e9081a12b21d864
       hydro_fetch.query.rules.validated: bca8f2738d1a85c1
-  change_by: hydro-fetch-builder-sonnet-5-6-bg
-  by: 2027-01-01_0124_hydro-fetch-specialist_build-reviewer_c46427
-  looked_at: 'Reread the passage against the changes further down (registry now lists rasterio, request
-    refuses a mismatching time step, months and years compared over four fixed years): it states none
-    of these and stays true.'
-  editor: 2027-01-01_0124_hydro-fetch-specialist_build-reviewer_c46427
+  change_by: writer
+  by: editor
+  looked_at: read the passage against the new refusal of a method or reducer of another decision; no statement
+    in it differs
+  editor: editor
   led_to: unchanged
 - passage:
     page: docs/projects.md
@@ -2660,12 +2621,11 @@ confirmations:
       hydro_fetch.query.rules._raw_edges: 3d1254fa46dcc86e
       hydro_fetch.query.rules.rule: 7e9081a12b21d864
       hydro_fetch.query.rules.validated: bca8f2738d1a85c1
-  change_by: hydro-fetch-builder-sonnet-5-6-bg
-  by: 2027-01-01_0124_hydro-fetch-specialist_build-reviewer_c46427
-  looked_at: 'Reread the passage against the changes further down (registry now lists rasterio, request
-    refuses a mismatching time step, months and years compared over four fixed years): it states none
-    of these and stays true.'
-  editor: 2027-01-01_0124_hydro-fetch-specialist_build-reviewer_c46427
+  change_by: writer
+  by: editor
+  looked_at: read the passage against the new refusal of a method or reducer of another decision; no statement
+    in it differs
+  editor: editor
   led_to: unchanged
 - passage:
     page: docs/projects.md
@@ -2683,12 +2643,11 @@ confirmations:
       hydro_fetch.query.config._preserved_of: 7c530514e12135e3
       hydro_fetch.query.config._registry_of: 17e7777c4a1714e7
       hydro_fetch.query.rules.validated: bca8f2738d1a85c1
-  change_by: hydro-fetch-builder-sonnet-5-6-bg
-  by: 2027-01-01_0124_hydro-fetch-specialist_build-reviewer_c46427
-  looked_at: 'Reread the passage against the changes further down (registry now lists rasterio, request
-    refuses a mismatching time step, months and years compared over four fixed years): it states none
-    of these and stays true.'
-  editor: 2027-01-01_0124_hydro-fetch-specialist_build-reviewer_c46427
+  change_by: writer
+  by: editor
+  looked_at: read the passage against the new refusal of a method or reducer of another decision; no statement
+    in it differs
+  editor: editor
   led_to: unchanged
 - passage:
     page: docs/projects.md
@@ -2718,12 +2677,11 @@ confirmations:
       hydro_fetch.query.rules._entry_mappings: 967017f65c794cd9
       hydro_fetch.query.rules.rule: 7e9081a12b21d864
       hydro_fetch.query.rules.validated: bca8f2738d1a85c1
-  change_by: hydro-fetch-builder-sonnet-5-6-bg
-  by: 2027-01-01_0124_hydro-fetch-specialist_build-reviewer_c46427
-  looked_at: 'Reread the passage against the changes further down (registry now lists rasterio, request
-    refuses a mismatching time step, months and years compared over four fixed years): it states none
-    of these and stays true.'
-  editor: 2027-01-01_0124_hydro-fetch-specialist_build-reviewer_c46427
+  change_by: writer
+  by: editor
+  looked_at: read the passage against the new refusal of a method or reducer of another decision; no statement
+    in it differs
+  editor: editor
   led_to: unchanged
 - passage:
     page: docs/projects.md
@@ -2741,12 +2699,11 @@ confirmations:
       hydro_fetch.query.config._preserved_of: 7c530514e12135e3
       hydro_fetch.query.config._registry_of: 17e7777c4a1714e7
       hydro_fetch.query.rules.validated: bca8f2738d1a85c1
-  change_by: hydro-fetch-builder-sonnet-5-6-bg
-  by: 2027-01-01_0124_hydro-fetch-specialist_build-reviewer_c46427
-  looked_at: 'Reread the passage against the changes further down (registry now lists rasterio, request
-    refuses a mismatching time step, months and years compared over four fixed years): it states none
-    of these and stays true.'
-  editor: 2027-01-01_0124_hydro-fetch-specialist_build-reviewer_c46427
+  change_by: writer
+  by: editor
+  looked_at: read the passage against the new refusal of a method or reducer of another decision; no statement
+    in it differs
+  editor: editor
   led_to: unchanged
 - passage:
     page: docs/projects.md
@@ -2775,12 +2732,11 @@ confirmations:
       hydro_fetch.query.rules._compared: 756ef7cf0731e981
       hydro_fetch.query.rules.rule: 7e9081a12b21d864
       hydro_fetch.query.rules.validated: bca8f2738d1a85c1
-  change_by: hydro-fetch-builder-sonnet-5-6-bg
-  by: 2027-01-01_0124_hydro-fetch-specialist_build-reviewer_c46427
-  looked_at: 'Reread the passage against the changes further down (registry now lists rasterio, request
-    refuses a mismatching time step, months and years compared over four fixed years): it states none
-    of these and stays true.'
-  editor: 2027-01-01_0124_hydro-fetch-specialist_build-reviewer_c46427
+  change_by: writer
+  by: editor
+  looked_at: read the passage against the new refusal of a method or reducer of another decision; no statement
+    in it differs
+  editor: editor
   led_to: unchanged
 - passage:
     page: docs/projects.md
@@ -2808,12 +2764,11 @@ confirmations:
       hydro_fetch.query.rules._order_problem: 2677ec4ee52c4952
       hydro_fetch.query.rules.rule: 7e9081a12b21d864
       hydro_fetch.query.rules.validated: bca8f2738d1a85c1
-  change_by: hydro-fetch-builder-sonnet-5-6-bg
-  by: 2027-01-01_0124_hydro-fetch-specialist_build-reviewer_c46427
-  looked_at: 'Reread the passage against the changes further down (registry now lists rasterio, request
-    refuses a mismatching time step, months and years compared over four fixed years): it states none
-    of these and stays true.'
-  editor: 2027-01-01_0124_hydro-fetch-specialist_build-reviewer_c46427
+  change_by: writer
+  by: editor
+  looked_at: read the passage against the new refusal of a method or reducer of another decision; no statement
+    in it differs
+  editor: editor
   led_to: unchanged
 - passage:
     page: docs/projects.md
@@ -2841,12 +2796,11 @@ confirmations:
       hydro_fetch.query.rules._order_problem: 2677ec4ee52c4952
       hydro_fetch.query.rules.rule: 7e9081a12b21d864
       hydro_fetch.query.rules.validated: bca8f2738d1a85c1
-  change_by: hydro-fetch-builder-sonnet-5-6-bg
-  by: 2027-01-01_0124_hydro-fetch-specialist_build-reviewer_c46427
-  looked_at: 'Reread the passage against the changes further down (registry now lists rasterio, request
-    refuses a mismatching time step, months and years compared over four fixed years): it states none
-    of these and stays true.'
-  editor: 2027-01-01_0124_hydro-fetch-specialist_build-reviewer_c46427
+  change_by: writer
+  by: editor
+  looked_at: read the passage against the new refusal of a method or reducer of another decision; no statement
+    in it differs
+  editor: editor
   led_to: unchanged
 - passage:
     page: docs/projects.md
@@ -2869,36 +2823,35 @@ confirmations:
       hydro_fetch.query.rules.rule: 7e9081a12b21d864
       hydro_fetch.query.store_list.NAME_PATTERN: 37bed0f3177ccd79
       hydro_fetch.query.store_list.STORE_CLASSES: 868f2683b5a82cae
-  change_by: hydro-fetch-builder-sonnet-5-6-bg
-  by: 2027-01-01_0124_hydro-fetch-specialist_build-reviewer_c46427
-  looked_at: 'Reread the passage against the changes further down (registry now lists rasterio, request
-    refuses a mismatching time step, months and years compared over four fixed years): it states none
-    of these and stays true.'
-  editor: 2027-01-01_0124_hydro-fetch-specialist_build-reviewer_c46427
+  change_by: writer
+  by: editor
+  looked_at: read the passage against the new refusal of a method or reducer of another decision; no statement
+    in it differs
+  editor: editor
   led_to: unchanged
 - passage:
     page: docs/python/change-time-step.md
     name: another-grid-and-time-axis
   thing: file:src/hydro_fetch/resampling/align.py
-  passage_is: bea54d233bb20681
+  passage_is: 50a40aae1d71a0ca
   thing_is:
-    text: a5ff4ea919f2b746
+    text: 1bb8c677a4e5673a
     allowed: 74234e98afe7498f
     default: 74234e98afe7498f
     value_version: 74234e98afe7498f
     code: {}
     uses: {}
-  change_by: hydro-fetch-builder-sonnet-5-6-bg
-  by: 2027-01-01_0124_hydro-fetch-specialist_build-reviewer_c46427
-  looked_at: align.py, grids.py and the time rule; ran the example and a missing-centre case; fixed nearest
-    and bilinear, levels and average_one_area being computed at once.
-  editor: 2027-01-01_0124_hydro-fetch-specialist_build-reviewer_c46427
+  change_by: writer
+  by: editor
+  looked_at: 'read the passage against the diff of align.py: a reducer without a smallest share is now
+    refused; the passage now says so'
+  editor: editor
   led_to: corrected
 - passage:
     page: docs/python/change-time-step.md
     name: another-grid-and-time-axis
   thing: option:spatial_method.average
-  passage_is: bea54d233bb20681
+  passage_is: 50a40aae1d71a0ca
   thing_is:
     text: 1b85a61b2d79e130
     allowed: b54ed9760f83ecc1
@@ -2909,19 +2862,19 @@ confirmations:
     uses:
       hydro_fetch.markers.replaces: d9cb67d8d7c1ce48
       hydro_fetch.resampling.grids.Window: 5ca2509a46da4b28
-      hydro_fetch.resampling.grids._regrid: c8e492bae46c9e15
+      hydro_fetch.resampling.grids._regrid: b55dcea1debcf2a8
       hydro_fetch.resampling.share.Sampled: 0eda48da2fa41aa5
-  change_by: hydro-fetch-builder-sonnet-5-6-bg
-  by: 2027-01-01_0124_hydro-fetch-specialist_build-reviewer_c46427
-  looked_at: align.py, grids.py and the time rule; ran the example and a missing-centre case; fixed nearest
-    and bilinear, levels and average_one_area being computed at once.
-  editor: 2027-01-01_0124_hydro-fetch-specialist_build-reviewer_c46427
-  led_to: corrected
+  change_by: writer
+  by: editor
+  looked_at: 'read the passage against the diff of _regrid: one task per block and run of time steps;
+    still lazy, nothing the passage says differs'
+  editor: editor
+  led_to: unchanged
 - passage:
     page: docs/python/change-time-step.md
     name: another-grid-and-time-axis
   thing: option:spatial_method.bilinear
-  passage_is: bea54d233bb20681
+  passage_is: 50a40aae1d71a0ca
   thing_is:
     text: cbe934a01e2c3c79
     allowed: b54ed9760f83ecc1
@@ -2931,19 +2884,19 @@ confirmations:
       hydro_fetch.resampling.grids.bilinear: 5176db346c38e8b5
     uses:
       hydro_fetch.resampling.grids.Window: 5ca2509a46da4b28
-      hydro_fetch.resampling.grids._regrid: c8e492bae46c9e15
+      hydro_fetch.resampling.grids._regrid: b55dcea1debcf2a8
       hydro_fetch.resampling.share.Sampled: 0eda48da2fa41aa5
-  change_by: hydro-fetch-builder-sonnet-5-6-bg
-  by: 2027-01-01_0124_hydro-fetch-specialist_build-reviewer_c46427
-  looked_at: align.py, grids.py and the time rule; ran the example and a missing-centre case; fixed nearest
-    and bilinear, levels and average_one_area being computed at once.
-  editor: 2027-01-01_0124_hydro-fetch-specialist_build-reviewer_c46427
-  led_to: corrected
+  change_by: writer
+  by: editor
+  looked_at: 'read the passage against the diff of _regrid: one task per block and run of time steps;
+    still lazy, nothing the passage says differs'
+  editor: editor
+  led_to: unchanged
 - passage:
     page: docs/python/change-time-step.md
     name: another-grid-and-time-axis
   thing: option:spatial_method.nearest
-  passage_is: bea54d233bb20681
+  passage_is: 50a40aae1d71a0ca
   thing_is:
     text: 460be8953934d8a0
     allowed: b54ed9760f83ecc1
@@ -2953,19 +2906,19 @@ confirmations:
       hydro_fetch.resampling.grids.nearest: 4ba750fc5bf67f61
     uses:
       hydro_fetch.resampling.grids.Window: 5ca2509a46da4b28
-      hydro_fetch.resampling.grids._regrid: c8e492bae46c9e15
+      hydro_fetch.resampling.grids._regrid: b55dcea1debcf2a8
       hydro_fetch.resampling.share.Sampled: 0eda48da2fa41aa5
-  change_by: hydro-fetch-builder-sonnet-5-6-bg
-  by: 2027-01-01_0124_hydro-fetch-specialist_build-reviewer_c46427
-  looked_at: align.py, grids.py and the time rule; ran the example and a missing-centre case; fixed nearest
-    and bilinear, levels and average_one_area being computed at once.
-  editor: 2027-01-01_0124_hydro-fetch-specialist_build-reviewer_c46427
-  led_to: corrected
+  change_by: writer
+  by: editor
+  looked_at: 'read the passage against the diff of _regrid: one task per block and run of time steps;
+    still lazy, nothing the passage says differs'
+  editor: editor
+  led_to: unchanged
 - passage:
     page: docs/python/change-time-step.md
     name: another-grid-and-time-axis
   thing: option:time_axis.within_period
-  passage_is: bea54d233bb20681
+  passage_is: 50a40aae1d71a0ca
   thing_is:
     text: 17e4437a084e2697
     allowed: b54ed9760f83ecc1
@@ -2979,30 +2932,30 @@ confirmations:
       hydro_fetch.resampling.reducers._PERIOD_START: eeefdac8cee756a2
       hydro_fetch.resampling.reducers._reduce: a21e1b1b20a2e2d5
       hydro_fetch.resampling.share.Sampled: 0eda48da2fa41aa5
-  change_by: hydro-fetch-builder-sonnet-5-6-bg
-  by: 2027-01-01_0124_hydro-fetch-specialist_build-reviewer_c46427
-  looked_at: align.py, grids.py and the time rule; ran the example and a missing-centre case; fixed nearest
-    and bilinear, levels and average_one_area being computed at once.
-  editor: 2027-01-01_0124_hydro-fetch-specialist_build-reviewer_c46427
-  led_to: corrected
+  change_by: writer
+  by: editor
+  looked_at: read the passage against the new refusal of a method or reducer of another decision; no statement
+    in it differs
+  editor: editor
+  led_to: unchanged
 - passage:
     page: docs/python/change-time-step.md
     name: change-the-time-step
   thing: file:src/hydro_fetch/resampling/aggregate.py
   passage_is: 1f17fdec14e2640d
   thing_is:
-    text: bb19ed1f477969b0
+    text: 0e7691e0db9b3281
     allowed: 74234e98afe7498f
     default: 74234e98afe7498f
     value_version: 74234e98afe7498f
     code: {}
     uses: {}
-  change_by: hydro-fetch-builder-sonnet-5-6-bg
-  by: 2027-01-01_0124_hydro-fetch-specialist_build-reviewer_c46427
-  looked_at: aggregate.py, reducers.py, instants.py and the registry entries; ran month-to-year and request
-    cases; fixed the run value, the list of current options and the rule for an entry's time step.
-  editor: 2027-01-01_0124_hydro-fetch-specialist_build-reviewer_c46427
-  led_to: corrected
+  change_by: writer
+  by: editor
+  looked_at: 'read the passage against the diff of aggregate.py: parent reads now hold one lock; nothing
+    the passage says differs'
+  editor: editor
+  led_to: unchanged
 - passage:
     page: docs/python/change-time-step.md
     name: change-the-time-step
@@ -3020,12 +2973,12 @@ confirmations:
       hydro_fetch.resampling.instants._state: bab34b8df0a584f7
       hydro_fetch.resampling.periods.Periods: d40aa2386cba78ce
       hydro_fetch.resampling.share.Sampled: 0eda48da2fa41aa5
-  change_by: hydro-fetch-builder-sonnet-5-6-bg
-  by: 2027-01-01_0124_hydro-fetch-specialist_build-reviewer_c46427
-  looked_at: aggregate.py, reducers.py, instants.py and the registry entries; ran month-to-year and request
-    cases; fixed the run value, the list of current options and the rule for an entry's time step.
-  editor: 2027-01-01_0124_hydro-fetch-specialist_build-reviewer_c46427
-  led_to: corrected
+  change_by: writer
+  by: editor
+  looked_at: read the passage against the new refusal of a method or reducer of another decision; no statement
+    in it differs
+  editor: editor
+  led_to: unchanged
 - passage:
     page: docs/python/change-time-step.md
     name: change-the-time-step
@@ -3043,12 +2996,12 @@ confirmations:
       hydro_fetch.resampling.instants._state: bab34b8df0a584f7
       hydro_fetch.resampling.periods.Periods: d40aa2386cba78ce
       hydro_fetch.resampling.share.Sampled: 0eda48da2fa41aa5
-  change_by: hydro-fetch-builder-sonnet-5-6-bg
-  by: 2027-01-01_0124_hydro-fetch-specialist_build-reviewer_c46427
-  looked_at: aggregate.py, reducers.py, instants.py and the registry entries; ran month-to-year and request
-    cases; fixed the run value, the list of current options and the rule for an entry's time step.
-  editor: 2027-01-01_0124_hydro-fetch-specialist_build-reviewer_c46427
-  led_to: corrected
+  change_by: writer
+  by: editor
+  looked_at: read the passage against the new refusal of a method or reducer of another decision; no statement
+    in it differs
+  editor: editor
+  led_to: unchanged
 - passage:
     page: docs/python/change-time-step.md
     name: change-the-time-step
@@ -3067,12 +3020,12 @@ confirmations:
       hydro_fetch.resampling.reducers._reduce: a21e1b1b20a2e2d5
       hydro_fetch.resampling.reducers._refuse: c53f49d960e412ac
       hydro_fetch.resampling.share.Sampled: 0eda48da2fa41aa5
-  change_by: hydro-fetch-builder-sonnet-5-6-bg
-  by: 2027-01-01_0124_hydro-fetch-specialist_build-reviewer_c46427
-  looked_at: aggregate.py, reducers.py, instants.py and the registry entries; ran month-to-year and request
-    cases; fixed the run value, the list of current options and the rule for an entry's time step.
-  editor: 2027-01-01_0124_hydro-fetch-specialist_build-reviewer_c46427
-  led_to: corrected
+  change_by: writer
+  by: editor
+  looked_at: read the passage against the new refusal of a method or reducer of another decision; no statement
+    in it differs
+  editor: editor
+  led_to: unchanged
 - passage:
     page: docs/python/change-time-step.md
     name: change-the-time-step
@@ -3089,12 +3042,12 @@ confirmations:
       hydro_fetch.resampling.periods.Periods: d40aa2386cba78ce
       hydro_fetch.resampling.reducers._extreme: fdd27c7c8f7cd449
       hydro_fetch.resampling.share.Sampled: 0eda48da2fa41aa5
-  change_by: hydro-fetch-builder-sonnet-5-6-bg
-  by: 2027-01-01_0124_hydro-fetch-specialist_build-reviewer_c46427
-  looked_at: aggregate.py, reducers.py, instants.py and the registry entries; ran month-to-year and request
-    cases; fixed the run value, the list of current options and the rule for an entry's time step.
-  editor: 2027-01-01_0124_hydro-fetch-specialist_build-reviewer_c46427
-  led_to: corrected
+  change_by: writer
+  by: editor
+  looked_at: read the passage against the new refusal of a method or reducer of another decision; no statement
+    in it differs
+  editor: editor
+  led_to: unchanged
 - passage:
     page: docs/python/change-time-step.md
     name: change-the-time-step
@@ -3115,12 +3068,12 @@ confirmations:
       hydro_fetch.resampling.reducers._refuse: c53f49d960e412ac
       hydro_fetch.resampling.reducers._registry_unit: d422adcdc9c91a2f
       hydro_fetch.resampling.share.Sampled: 0eda48da2fa41aa5
-  change_by: hydro-fetch-builder-sonnet-5-6-bg
-  by: 2027-01-01_0124_hydro-fetch-specialist_build-reviewer_c46427
-  looked_at: aggregate.py, reducers.py, instants.py and the registry entries; ran month-to-year and request
-    cases; fixed the run value, the list of current options and the rule for an entry's time step.
-  editor: 2027-01-01_0124_hydro-fetch-specialist_build-reviewer_c46427
-  led_to: corrected
+  change_by: writer
+  by: editor
+  looked_at: read the passage against the new refusal of a method or reducer of another decision; no statement
+    in it differs
+  editor: editor
+  led_to: unchanged
 - passage:
     page: docs/python/change-time-step.md
     name: change-the-time-step
@@ -3137,12 +3090,12 @@ confirmations:
       hydro_fetch.resampling.periods.Periods: d40aa2386cba78ce
       hydro_fetch.resampling.reducers._extreme: fdd27c7c8f7cd449
       hydro_fetch.resampling.share.Sampled: 0eda48da2fa41aa5
-  change_by: hydro-fetch-builder-sonnet-5-6-bg
-  by: 2027-01-01_0124_hydro-fetch-specialist_build-reviewer_c46427
-  looked_at: aggregate.py, reducers.py, instants.py and the registry entries; ran month-to-year and request
-    cases; fixed the run value, the list of current options and the rule for an entry's time step.
-  editor: 2027-01-01_0124_hydro-fetch-specialist_build-reviewer_c46427
-  led_to: corrected
+  change_by: writer
+  by: editor
+  looked_at: read the passage against the new refusal of a method or reducer of another decision; no statement
+    in it differs
+  editor: editor
+  led_to: unchanged
 - passage:
     page: docs/python/change-time-step.md
     name: change-the-time-step
@@ -3164,30 +3117,30 @@ confirmations:
       hydro_fetch.resampling.reducers._refuse: c53f49d960e412ac
       hydro_fetch.resampling.reducers._registry_unit: d422adcdc9c91a2f
       hydro_fetch.resampling.share.Sampled: 0eda48da2fa41aa5
-  change_by: hydro-fetch-builder-sonnet-5-6-bg
-  by: 2027-01-01_0124_hydro-fetch-specialist_build-reviewer_c46427
-  looked_at: aggregate.py, reducers.py, instants.py and the registry entries; ran month-to-year and request
-    cases; fixed the run value, the list of current options and the rule for an entry's time step.
-  editor: 2027-01-01_0124_hydro-fetch-specialist_build-reviewer_c46427
-  led_to: corrected
+  change_by: writer
+  by: editor
+  looked_at: read the passage against the new refusal of a method or reducer of another decision; no statement
+    in it differs
+  editor: editor
+  led_to: unchanged
 - passage:
     page: docs/python/change-time-step.md
     name: months-and-years
   thing: file:src/hydro_fetch/resampling/aggregate.py
   passage_is: 5703f844460b4d79
   thing_is:
-    text: bb19ed1f477969b0
+    text: 0e7691e0db9b3281
     allowed: 74234e98afe7498f
     default: 74234e98afe7498f
     value_version: 74234e98afe7498f
     code: {}
     uses: {}
-  change_by: hydro-fetch-builder-sonnet-5-6-bg
-  by: 2027-01-01_0124_hydro-fetch-specialist_build-reviewer_c46427
-  looked_at: aggregate.py, calendar.py, the lost-day rules and test_calendar.py; a month proved usable
-    as input of a step to a year, so that sentence is fixed.
-  editor: 2027-01-01_0124_hydro-fetch-specialist_build-reviewer_c46427
-  led_to: corrected
+  change_by: writer
+  by: editor
+  looked_at: 'read the passage against the diff of aggregate.py: parent reads now hold one lock; nothing
+    the passage says differs'
+  editor: editor
+  led_to: unchanged
 - passage:
     page: docs/python/change-time-step.md
     name: months-and-years
@@ -3222,12 +3175,12 @@ confirmations:
       hydro_fetch.query.config._preserved_of: 7c530514e12135e3
       hydro_fetch.query.config._registry_of: 17e7777c4a1714e7
       hydro_fetch.query.rules.validated: bca8f2738d1a85c1
-  change_by: hydro-fetch-builder-sonnet-5-6-bg
-  by: 2027-01-01_0124_hydro-fetch-specialist_build-reviewer_c46427
-  looked_at: aggregate.py, calendar.py, the lost-day rules and test_calendar.py; a month proved usable
-    as input of a step to a year, so that sentence is fixed.
-  editor: 2027-01-01_0124_hydro-fetch-specialist_build-reviewer_c46427
-  led_to: corrected
+  change_by: writer
+  by: editor
+  looked_at: read the passage against the new refusal of a method or reducer of another decision; no statement
+    in it differs
+  editor: editor
+  led_to: unchanged
 - passage:
     page: docs/python/change-time-step.md
     name: the-rules-of-the-earlier-scripts
@@ -3262,12 +3215,12 @@ confirmations:
       hydro_fetch.resampling.legacy._fill: 73a84d01af3395b3
       hydro_fetch.resampling.periods.Periods: d40aa2386cba78ce
       hydro_fetch.resampling.share.Sampled: 0eda48da2fa41aa5
-  change_by: hydro-fetch-builder-sonnet-5-6-bg
-  by: 2027-01-01_0124_hydro-fetch-specialist_build-reviewer_c46427
-  looked_at: The last sentence now leads to the next page of pages.yaml; the rest was read against legacy.py
-    and the registry.
-  editor: 2027-01-01_0124_hydro-fetch-specialist_build-reviewer_c46427
-  led_to: corrected
+  change_by: writer
+  by: editor
+  looked_at: read the passage against the new refusal of a method or reducer of another decision; no statement
+    in it differs
+  editor: editor
+  led_to: unchanged
 - passage:
     page: docs/python/change-time-step.md
     name: the-rules-of-the-earlier-scripts
@@ -3284,12 +3237,12 @@ confirmations:
       hydro_fetch.resampling.legacy._fill: 73a84d01af3395b3
       hydro_fetch.resampling.periods.Periods: d40aa2386cba78ce
       hydro_fetch.resampling.share.Sampled: 0eda48da2fa41aa5
-  change_by: hydro-fetch-builder-sonnet-5-6-bg
-  by: 2027-01-01_0124_hydro-fetch-specialist_build-reviewer_c46427
-  looked_at: The last sentence now leads to the next page of pages.yaml; the rest was read against legacy.py
-    and the registry.
-  editor: 2027-01-01_0124_hydro-fetch-specialist_build-reviewer_c46427
-  led_to: corrected
+  change_by: writer
+  by: editor
+  looked_at: read the passage against the new refusal of a method or reducer of another decision; no statement
+    in it differs
+  editor: editor
+  led_to: unchanged
 - passage:
     page: docs/python/change-time-step.md
     name: the-rules-of-the-earlier-scripts
@@ -3310,12 +3263,12 @@ confirmations:
       hydro_fetch.resampling.legacy._NO_DATA: 124bd5869f70374e
       hydro_fetch.resampling.share.ResamplingError: 2f4df870bfb2e06b
       hydro_fetch.resampling.share.Sampled: 0eda48da2fa41aa5
-  change_by: hydro-fetch-builder-sonnet-5-6-bg
-  by: 2027-01-01_0124_hydro-fetch-specialist_build-reviewer_c46427
-  looked_at: The last sentence now leads to the next page of pages.yaml; the rest was read against legacy.py
-    and the registry.
-  editor: 2027-01-01_0124_hydro-fetch-specialist_build-reviewer_c46427
-  led_to: corrected
+  change_by: writer
+  by: editor
+  looked_at: read the passage against the new refusal of a method or reducer of another decision; no statement
+    in it differs
+  editor: editor
+  led_to: unchanged
 - passage:
     page: docs/python/change-time-step.md
     name: the-rules-of-the-earlier-scripts
@@ -3340,12 +3293,12 @@ confirmations:
       hydro_fetch.resampling.reducers.held_periods: 9875d0c5c48f54ad
       hydro_fetch.resampling.share.ResamplingError: 2f4df870bfb2e06b
       hydro_fetch.resampling.share.Sampled: 0eda48da2fa41aa5
-  change_by: hydro-fetch-builder-sonnet-5-6-bg
-  by: 2027-01-01_0124_hydro-fetch-specialist_build-reviewer_c46427
-  looked_at: The last sentence now leads to the next page of pages.yaml; the rest was read against legacy.py
-    and the registry.
-  editor: 2027-01-01_0124_hydro-fetch-specialist_build-reviewer_c46427
-  led_to: corrected
+  change_by: writer
+  by: editor
+  looked_at: read the passage against the new refusal of a method or reducer of another decision; no statement
+    in it differs
+  editor: editor
+  led_to: unchanged
 - passage:
     page: docs/python/compare-products.md
     name: compare-two-products
@@ -3366,12 +3319,11 @@ confirmations:
       hydro_fetch.product.container._hash_values: 2b224ddca99171d9
       hydro_fetch.product.container.open_artifact: c3e9c9445eb99008
       hydro_fetch.product.profile.Profile: 156a53efd023ce54
-  change_by: hydro-fetch-builder-sonnet-5-6-bg
-  by: 2027-01-01_0124_hydro-fetch-specialist_build-reviewer_c46427
-  looked_at: 'Reread the passage against the changes further down (registry now lists rasterio, request
-    refuses a mismatching time step, months and years compared over four fixed years): it states none
-    of these and stays true.'
-  editor: 2027-01-01_0124_hydro-fetch-specialist_build-reviewer_c46427
+  change_by: writer
+  by: editor
+  looked_at: read the passage against the new refusal of a method or reducer of another decision; no statement
+    in it differs
+  editor: editor
   led_to: unchanged
 - passage:
     page: docs/python/compare-products.md
@@ -3394,12 +3346,12 @@ confirmations:
       hydro_fetch.product.identity.SOURCE_LIST: 42da7e85dc9e309e
       hydro_fetch.product.identity.STEP_LIST: f97a9d15f98e8cde
       hydro_fetch.product.profile.Profile: 156a53efd023ce54
-  change_by: hydro-fetch-builder-sonnet-5-6-bg
-  by: 2027-01-01_0124_hydro-fetch-specialist_build-reviewer_c46427
-  looked_at: The last sentence now leads to the next page of pages.yaml; the comparison text and code
-    are unchanged.
-  editor: 2027-01-01_0124_hydro-fetch-specialist_build-reviewer_c46427
-  led_to: corrected
+  change_by: writer
+  by: editor
+  looked_at: read the passage against the new refusal of a method or reducer of another decision; no statement
+    in it differs
+  editor: editor
+  led_to: unchanged
 - passage:
     page: docs/python/compare-products.md
     name: how-they-differ
@@ -3424,12 +3376,12 @@ confirmations:
       hydro_fetch.product.result.check_result_version: 6a1770cabb95b8c4
       hydro_fetch.product.result.is_result_file: 4576d2847c5482b6
       hydro_fetch.product.result.is_result_record: faad0975f3bb9897
-  change_by: hydro-fetch-builder-sonnet-5-6-bg
-  by: 2027-01-01_0124_hydro-fetch-specialist_build-reviewer_c46427
-  looked_at: The last sentence now leads to the next page of pages.yaml; the comparison text and code
-    are unchanged.
-  editor: 2027-01-01_0124_hydro-fetch-specialist_build-reviewer_c46427
-  led_to: corrected
+  change_by: writer
+  by: editor
+  looked_at: read the passage against the new refusal of a method or reducer of another decision; no statement
+    in it differs
+  editor: editor
+  led_to: unchanged
 - passage:
     page: docs/python/deliver.md
     name: deliver-a-product
@@ -3455,12 +3407,11 @@ confirmations:
       hydro_fetch.delivery.tables._zone: c9eb14a796e8dae6
       hydro_fetch.delivery.tables.rows: 0573c2920174581d
       hydro_fetch.markers.replaces: d9cb67d8d7c1ce48
-  change_by: hydro-fetch-builder-sonnet-5-6-bg
-  by: 2027-01-01_0124_hydro-fetch-specialist_build-reviewer_c46427
-  looked_at: 'Reread the passage against the changes further down (registry now lists rasterio, request
-    refuses a mismatching time step, months and years compared over four fixed years): it states none
-    of these and stays true.'
-  editor: 2027-01-01_0124_hydro-fetch-specialist_build-reviewer_c46427
+  change_by: writer
+  by: editor
+  looked_at: read the passage against the new refusal of a method or reducer of another decision; no statement
+    in it differs
+  editor: editor
   led_to: unchanged
 - passage:
     page: docs/python/deliver.md
@@ -3489,12 +3440,11 @@ confirmations:
       hydro_fetch.equivalence.red_on_arrival.RunReport: b8d31e283ea27eb0
       hydro_fetch.markers.replaces: d9cb67d8d7c1ce48
       hydro_fetch.query.entries.StepUse: e99140e22dae5e46
-  change_by: hydro-fetch-builder-sonnet-5-6-bg
-  by: 2027-01-01_0124_hydro-fetch-specialist_build-reviewer_c46427
-  looked_at: 'Reread the passage against the changes further down (registry now lists rasterio, request
-    refuses a mismatching time step, months and years compared over four fixed years): it states none
-    of these and stays true.'
-  editor: 2027-01-01_0124_hydro-fetch-specialist_build-reviewer_c46427
+  change_by: writer
+  by: editor
+  looked_at: read the passage against the new refusal of a method or reducer of another decision; no statement
+    in it differs
+  editor: editor
   led_to: unchanged
 - passage:
     page: docs/python/deliver.md
@@ -3533,12 +3483,11 @@ confirmations:
       hydro_fetch.equivalence.register.Row: 93815bb7c2d1b762
       hydro_fetch.markers.replaces: d9cb67d8d7c1ce48
       hydro_fetch.query.results._Steps: d9476d8693e4e39d
-  change_by: hydro-fetch-builder-sonnet-5-6-bg
-  by: 2027-01-01_0124_hydro-fetch-specialist_build-reviewer_c46427
-  looked_at: 'Reread the passage against the changes further down (registry now lists rasterio, request
-    refuses a mismatching time step, months and years compared over four fixed years): it states none
-    of these and stays true.'
-  editor: 2027-01-01_0124_hydro-fetch-specialist_build-reviewer_c46427
+  change_by: writer
+  by: editor
+  looked_at: read the passage against the new refusal of a method or reducer of another decision; no statement
+    in it differs
+  editor: editor
   led_to: unchanged
 - passage:
     page: docs/python/deliver.md
@@ -3571,12 +3520,11 @@ confirmations:
       hydro_fetch.equivalence.red_on_arrival.Table: 430f4f05f2ee0f5a
       hydro_fetch.equivalence.register.Row: 93815bb7c2d1b762
       hydro_fetch.markers.replaces: d9cb67d8d7c1ce48
-  change_by: hydro-fetch-builder-sonnet-5-6-bg
-  by: 2027-01-01_0124_hydro-fetch-specialist_build-reviewer_c46427
-  looked_at: 'Reread the passage against the changes further down (registry now lists rasterio, request
-    refuses a mismatching time step, months and years compared over four fixed years): it states none
-    of these and stays true.'
-  editor: 2027-01-01_0124_hydro-fetch-specialist_build-reviewer_c46427
+  change_by: writer
+  by: editor
+  looked_at: read the passage against the new refusal of a method or reducer of another decision; no statement
+    in it differs
+  editor: editor
   led_to: unchanged
 - passage:
     page: docs/python/deliver.md
@@ -3617,12 +3565,11 @@ confirmations:
       hydro_fetch.product.emit.ParentArtifact: 1eadc1d06c95d671
       hydro_fetch.product.emit.emit: 52619f6639f33c55
       hydro_fetch.product.identity.MethodStep: a61c5b048bf09d34
-  change_by: hydro-fetch-builder-sonnet-5-6-bg
-  by: 2027-01-01_0124_hydro-fetch-specialist_build-reviewer_c46427
-  looked_at: 'Reread the passage against the changes further down (registry now lists rasterio, request
-    refuses a mismatching time step, months and years compared over four fixed years): it states none
-    of these and stays true.'
-  editor: 2027-01-01_0124_hydro-fetch-specialist_build-reviewer_c46427
+  change_by: writer
+  by: editor
+  looked_at: read the passage against the new refusal of a method or reducer of another decision; no statement
+    in it differs
+  editor: editor
   led_to: unchanged
 - passage:
     page: docs/python/deliver.md
@@ -3726,12 +3673,11 @@ confirmations:
       hydro_fetch.delivery.changes._inner: 03ba8c85ca73da14
       hydro_fetch.equivalence.citation_join.Declared: e9e21fb0f40e99d6
       hydro_fetch.query.entries.StepUse: e99140e22dae5e46
-  change_by: hydro-fetch-builder-sonnet-5-6-bg
-  by: 2027-01-01_0124_hydro-fetch-specialist_build-reviewer_c46427
-  looked_at: 'Reread the passage against the changes further down (registry now lists rasterio, request
-    refuses a mismatching time step, months and years compared over four fixed years): it states none
-    of these and stays true.'
-  editor: 2027-01-01_0124_hydro-fetch-specialist_build-reviewer_c46427
+  change_by: writer
+  by: editor
+  looked_at: read the passage against the new refusal of a method or reducer of another decision; no statement
+    in it differs
+  editor: editor
   led_to: unchanged
 - passage:
     page: docs/python/deliver.md
@@ -3750,12 +3696,11 @@ confirmations:
       hydro_fetch.delivery.changes._inner: 03ba8c85ca73da14
       hydro_fetch.equivalence.citation_join.Declared: e9e21fb0f40e99d6
       hydro_fetch.query.entries.StepUse: e99140e22dae5e46
-  change_by: hydro-fetch-builder-sonnet-5-6-bg
-  by: 2027-01-01_0124_hydro-fetch-specialist_build-reviewer_c46427
-  looked_at: 'Reread the passage against the changes further down (registry now lists rasterio, request
-    refuses a mismatching time step, months and years compared over four fixed years): it states none
-    of these and stays true.'
-  editor: 2027-01-01_0124_hydro-fetch-specialist_build-reviewer_c46427
+  change_by: writer
+  by: editor
+  looked_at: read the passage against the new refusal of a method or reducer of another decision; no statement
+    in it differs
+  editor: editor
   led_to: unchanged
 - passage:
     page: docs/python/deliver.md
@@ -3797,12 +3742,11 @@ confirmations:
       hydro_fetch.delivery.changes._scale: 5e85844e3e02796f
       hydro_fetch.equivalence.red_on_arrival.Table: 430f4f05f2ee0f5a
       hydro_fetch.equivalence.register.Row: 93815bb7c2d1b762
-  change_by: hydro-fetch-builder-sonnet-5-6-bg
-  by: 2027-01-01_0124_hydro-fetch-specialist_build-reviewer_c46427
-  looked_at: 'Reread the passage against the changes further down (registry now lists rasterio, request
-    refuses a mismatching time step, months and years compared over four fixed years): it states none
-    of these and stays true.'
-  editor: 2027-01-01_0124_hydro-fetch-specialist_build-reviewer_c46427
+  change_by: writer
+  by: editor
+  looked_at: read the passage against the new refusal of a method or reducer of another decision; no statement
+    in it differs
+  editor: editor
   led_to: unchanged
 - passage:
     page: docs/python/deliver.md
@@ -3835,11 +3779,11 @@ confirmations:
       hydro_fetch.equivalence.red_on_arrival.Table: 430f4f05f2ee0f5a
       hydro_fetch.equivalence.register.Row: 93815bb7c2d1b762
       hydro_fetch.markers.replaces: d9cb67d8d7c1ce48
-  change_by: hydro-fetch-builder-sonnet-5-6-bg
-  by: 2027-01-01_0124_hydro-fetch-specialist_build-reviewer_c46427
-  looked_at: 'The new link: the linked page says how a rate at an instant gets a period; delivery code
-    is unchanged.'
-  editor: 2027-01-01_0124_hydro-fetch-specialist_build-reviewer_c46427
+  change_by: writer
+  by: editor
+  looked_at: read the passage against the new refusal of a method or reducer of another decision; no statement
+    in it differs
+  editor: editor
   led_to: unchanged
 - passage:
     page: docs/python/deliver.md
@@ -3880,11 +3824,11 @@ confirmations:
       hydro_fetch.product.emit.ParentArtifact: 1eadc1d06c95d671
       hydro_fetch.product.emit.emit: 52619f6639f33c55
       hydro_fetch.product.identity.MethodStep: a61c5b048bf09d34
-  change_by: hydro-fetch-builder-sonnet-5-6-bg
-  by: 2027-01-01_0124_hydro-fetch-specialist_build-reviewer_c46427
-  looked_at: 'The new link: the linked page says how a rate at an instant gets a period; delivery code
-    is unchanged.'
-  editor: 2027-01-01_0124_hydro-fetch-specialist_build-reviewer_c46427
+  change_by: writer
+  by: editor
+  looked_at: read the passage against the new refusal of a method or reducer of another decision; no statement
+    in it differs
+  editor: editor
   led_to: unchanged
 - passage:
     page: docs/python/deliver.md
@@ -3944,12 +3888,11 @@ confirmations:
       hydro_fetch.product.record.RecordError: f53f1c12ec1242ca
       hydro_fetch.product.record._add_parent: 43e9f8881342ff86
       hydro_fetch.query.request.Request: 1a8b670666467f7d
-  change_by: hydro-fetch-builder-sonnet-5-6-bg
-  by: 2027-01-01_0124_hydro-fetch-specialist_build-reviewer_c46427
-  looked_at: 'Reread the passage against the changes further down (registry now lists rasterio, request
-    refuses a mismatching time step, months and years compared over four fixed years): it states none
-    of these and stays true.'
-  editor: 2027-01-01_0124_hydro-fetch-specialist_build-reviewer_c46427
+  change_by: writer
+  by: editor
+  looked_at: read the passage against the new refusal of a method or reducer of another decision; no statement
+    in it differs
+  editor: editor
   led_to: unchanged
 - passage:
     page: docs/python/deliver.md
@@ -3970,12 +3913,11 @@ confirmations:
       hydro_fetch.equivalence.release_check._Row: 6c984f08282d6bbf
       hydro_fetch.product.record.ParentRecord: f00e81a3b63a56b3
       hydro_fetch.query.command._Parser: 25df50d98470cc9b
-  change_by: hydro-fetch-builder-sonnet-5-6-bg
-  by: 2027-01-01_0124_hydro-fetch-specialist_build-reviewer_c46427
-  looked_at: 'Reread the passage against the changes further down (registry now lists rasterio, request
-    refuses a mismatching time step, months and years compared over four fixed years): it states none
-    of these and stays true.'
-  editor: 2027-01-01_0124_hydro-fetch-specialist_build-reviewer_c46427
+  change_by: writer
+  by: editor
+  looked_at: read the passage against the new refusal of a method or reducer of another decision; no statement
+    in it differs
+  editor: editor
   led_to: unchanged
 - passage:
     page: docs/python/open-a-product.md
@@ -3998,12 +3940,11 @@ confirmations:
       hydro_fetch.product.identity.SOURCE_LIST: 42da7e85dc9e309e
       hydro_fetch.product.identity.STEP_LIST: f97a9d15f98e8cde
       hydro_fetch.product.profile.Profile: 156a53efd023ce54
-  change_by: hydro-fetch-builder-sonnet-5-6-bg
-  by: 2027-01-01_0124_hydro-fetch-specialist_build-reviewer_c46427
-  looked_at: 'Reread the passage against the changes further down (registry now lists rasterio, request
-    refuses a mismatching time step, months and years compared over four fixed years): it states none
-    of these and stays true.'
-  editor: 2027-01-01_0124_hydro-fetch-specialist_build-reviewer_c46427
+  change_by: writer
+  by: editor
+  looked_at: read the passage against the new refusal of a method or reducer of another decision; no statement
+    in it differs
+  editor: editor
   led_to: unchanged
 - passage:
     page: docs/python/open-a-product.md
@@ -4029,12 +3970,11 @@ confirmations:
       hydro_fetch.product.result.check_result_version: 6a1770cabb95b8c4
       hydro_fetch.product.result.is_result_file: 4576d2847c5482b6
       hydro_fetch.product.result.is_result_record: faad0975f3bb9897
-  change_by: hydro-fetch-builder-sonnet-5-6-bg
-  by: 2027-01-01_0124_hydro-fetch-specialist_build-reviewer_c46427
-  looked_at: 'Reread the passage against the changes further down (registry now lists rasterio, request
-    refuses a mismatching time step, months and years compared over four fixed years): it states none
-    of these and stays true.'
-  editor: 2027-01-01_0124_hydro-fetch-specialist_build-reviewer_c46427
+  change_by: writer
+  by: editor
+  looked_at: read the passage against the new refusal of a method or reducer of another decision; no statement
+    in it differs
+  editor: editor
   led_to: unchanged
 - passage:
     page: docs/python/open-a-product.md
@@ -4075,12 +4015,11 @@ confirmations:
       hydro_fetch.product.identity.SOURCE_LIST: 42da7e85dc9e309e
       hydro_fetch.product.identity.STEP_LIST: f97a9d15f98e8cde
       hydro_fetch.product.profile.Profile: 156a53efd023ce54
-  change_by: hydro-fetch-builder-sonnet-5-6-bg
-  by: 2027-01-01_0124_hydro-fetch-specialist_build-reviewer_c46427
-  looked_at: 'Reread the passage against the changes further down (registry now lists rasterio, request
-    refuses a mismatching time step, months and years compared over four fixed years): it states none
-    of these and stays true.'
-  editor: 2027-01-01_0124_hydro-fetch-specialist_build-reviewer_c46427
+  change_by: writer
+  by: editor
+  looked_at: read the passage against the new refusal of a method or reducer of another decision; no statement
+    in it differs
+  editor: editor
   led_to: unchanged
 - passage:
     page: docs/python/open-a-product.md
@@ -4124,12 +4063,11 @@ confirmations:
       hydro_fetch.product.result.check_result_version: 6a1770cabb95b8c4
       hydro_fetch.product.result.is_result_file: 4576d2847c5482b6
       hydro_fetch.product.result.is_result_record: faad0975f3bb9897
-  change_by: hydro-fetch-builder-sonnet-5-6-bg
-  by: 2027-01-01_0124_hydro-fetch-specialist_build-reviewer_c46427
-  looked_at: 'Reread the passage against the changes further down (registry now lists rasterio, request
-    refuses a mismatching time step, months and years compared over four fixed years): it states none
-    of these and stays true.'
-  editor: 2027-01-01_0124_hydro-fetch-specialist_build-reviewer_c46427
+  change_by: writer
+  by: editor
+  looked_at: read the passage against the new refusal of a method or reducer of another decision; no statement
+    in it differs
+  editor: editor
   led_to: unchanged
 - passage:
     page: docs/releasing.md
@@ -4238,10 +4176,10 @@ confirmations:
       hydro_fetch.equivalence.red_on_arrival.Table: 430f4f05f2ee0f5a
       hydro_fetch.equivalence.register.Row: 93815bb7c2d1b762
   change_by: writer
-  by: 2027-01-01_0124_hydro-fetch-specialist_build-reviewer_c46427
-  looked_at: 'Read the diff of check_statements.py: three libraries with their licences added to LISTED_LIBRARIES.
-    The passage tells to run the check and lists no library, so it still holds.'
-  editor: 2027-01-01_0124_hydro-fetch-specialist_build-reviewer_c46427
+  by: editor
+  looked_at: read the passage against the new refusal of a method or reducer of another decision; no statement
+    in it differs
+  editor: editor
   led_to: unchanged
 - passage:
     page: docs/releasing.md
@@ -4259,12 +4197,11 @@ confirmations:
       hydro_fetch.equivalence.red_on_arrival.RunReport: b8d31e283ea27eb0
       hydro_fetch.equivalence.red_on_arrival.Table: 430f4f05f2ee0f5a
       hydro_fetch.equivalence.register.Row: 93815bb7c2d1b762
-  change_by: hydro-fetch-builder-sonnet-5-6-bg
-  by: 2027-01-01_0124_hydro-fetch-specialist_build-reviewer_c46427
-  looked_at: 'Reread the passage against the changes further down (registry now lists rasterio, request
-    refuses a mismatching time step, months and years compared over four fixed years): it states none
-    of these and stays true.'
-  editor: 2027-01-01_0124_hydro-fetch-specialist_build-reviewer_c46427
+  change_by: writer
+  by: editor
+  looked_at: read the passage against the new refusal of a method or reducer of another decision; no statement
+    in it differs
+  editor: editor
   led_to: unchanged
 - passage:
     page: docs/releasing.md
@@ -4301,12 +4238,11 @@ confirmations:
       hydro_fetch.equivalence.red_on_arrival.Table: 430f4f05f2ee0f5a
       hydro_fetch.equivalence.register.Row: 93815bb7c2d1b762
       hydro_fetch.query.command._Parser: 25df50d98470cc9b
-  change_by: hydro-fetch-builder-sonnet-5-6-bg
-  by: 2027-01-01_0124_hydro-fetch-specialist_build-reviewer_c46427
-  looked_at: 'Reread the passage against the changes further down (registry now lists rasterio, request
-    refuses a mismatching time step, months and years compared over four fixed years): it states none
-    of these and stays true.'
-  editor: 2027-01-01_0124_hydro-fetch-specialist_build-reviewer_c46427
+  change_by: writer
+  by: editor
+  looked_at: read the passage against the new refusal of a method or reducer of another decision; no statement
+    in it differs
+  editor: editor
   led_to: unchanged
 - passage:
     page: docs/releasing.md
@@ -5190,6 +5126,7 @@ below:
   hydro_fetch.query.results.AS_IT_IS: 02291a535908fb4e
   hydro_fetch.query.results.Alignment: b7182d4cd40fb5d9
   hydro_fetch.query.results.Answer: 599256dd519f0c99
+  hydro_fetch.query.results.DECISION_OF_PART: 83591ef22bb1e9cd
   hydro_fetch.query.results.Facts: 278562431dc1d15c
   hydro_fetch.query.results.REDUCE: a614f512ab35ba90
   hydro_fetch.query.results.TimeAxis: d4a7ac350d476b63
@@ -5205,7 +5142,7 @@ below:
   hydro_fetch.query.results._TICK: 34e7d33a62ab7e1a
   hydro_fetch.query.results._after: f7f45b35ce2d2516
   hydro_fetch.query.results._align: ca9050535c3b6242
-  hydro_fetch.query.results._choice: 3655ff333d34e037
+  hydro_fetch.query.results._choice: 09bcda7f01b51b85
   hydro_fetch.query.results._compare: bdafb759d6bb35e8
   hydro_fetch.query.results._facts_of_file: 754ee78568260409
   hydro_fetch.query.results._feature_source: 5f48cbb0bae012f1
@@ -5348,6 +5285,7 @@ below:
   hydro_fetch.resampling.grids._TOUCH: aa9064ad1aae7b0b
   hydro_fetch.resampling.grids._axis_parts: d0330c10b57268f9
   hydro_fetch.resampling.grids._block: d3f7ae91835a2304
+  hydro_fetch.resampling.grids._blocks: cc1c0f97c0f8024a
   hydro_fetch.resampling.grids._filled: dded1c3fe62a7329
   hydro_fetch.resampling.grids._indices: a38d1a113b4b5e03
   hydro_fetch.resampling.grids._run: da206eae066b2884
@@ -5518,6 +5456,34 @@ decisions:
   by: 2027-01-01_0124_hydro-fetch-specialist_build-reviewer_c46427
   editor: 2027-01-01_0124_hydro-fetch-specialist_build-reviewer_c46427
   date: '2027-01-01'
+- functions:
+  - function: hydro_fetch.query.results._choice
+    before: 3655ff333d34e037
+    after: 09bcda7f01b51b85
+  behaviour: different
+  evidence: 'git diff of src/hydro_fetch/query/results.py: an alignment method that is not of spatial_method,
+    or a reducer that is not of temporal_reducer (the new DECISION_OF_PART), is now refused'
+  passages_above: 38
+  open: []
+  became_wrong: 0
+  change_by: writer
+  by: editor
+  editor: editor
+  date: '2027-01-01'
+- functions:
+  - function: hydro_fetch.resampling.grids._blocks
+    before: null
+    after: cc1c0f97c0f8024a
+  behaviour: same
+  evidence: 'git diff of grids.py: _blocks calls the unchanged _block for each time step of a run; values
+    of average, nearest and bilinear measured bit-identical (measurement reported by Main)'
+  passages_above: 1
+  open: []
+  became_wrong: 0
+  change_by: writer
+  by: editor
+  editor: editor
+  date: '2027-01-01'
 agreements:
 - page: CONTRIBUTING.md
   page_is: 365334c2afd13cf4
@@ -5570,9 +5536,9 @@ agreements:
   editor: 2027-01-01_0124_hydro-fetch-specialist_build-reviewer_c46427
   date: '2027-01-01'
 - page: docs/python/change-time-step.md
-  page_is: e0b46bb506806195
-  change_by: hydro-fetch-builder-sonnet-5-6-bg
-  editor: 2027-01-01_0124_hydro-fetch-specialist_build-reviewer_c46427
+  page_is: 80259f837bd97d75
+  change_by: writer
+  editor: editor
   date: '2027-01-01'
 - page: docs/python/compare-products.md
   page_is: 787aa9d7dec7cd65

@@ -46,7 +46,7 @@ decisions:
             text: an entry of a test
             type: float
             contested: {range: [0, 10]}
-  method:
+  spatial_method:
     text: an entry of a test
     owner: resampling
     policy: selection_required
@@ -71,7 +71,7 @@ decisions:
             gives: {kind: level, time: period}
           - accepts: {input: {kind: level, time: instant}}
             gives: {kind: level, time: instant}
-  reducer:
+  temporal_reducer:
     text: an entry of a test
     owner: resampling
     policy: selection_required

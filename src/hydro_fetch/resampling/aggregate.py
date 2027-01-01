@@ -77,7 +77,8 @@ def _read_records(parents: Sequence[str | Path]) -> list[dict[str, Any]]:
     names = (*_STATED, *_CARRIED, "product_class", "retrieved_span")
     found = []
     for path in parents:
-        root = read_parent(path).root
+        with _READING:
+            root = read_parent(path).root
         if root is None or not {*_STATED, "product_class", "retrieved_span", "step_list"} <= set(root):
             raise ResamplingError(f"{path}: its record does not tell what it holds")
         facts = {name: json.loads(root[name]) for name in names if name in root}
@@ -104,7 +105,7 @@ def _open(path: str | Path) -> xr.Dataset:
     No file is held open: netCDF 4.10 with HDF5 2.2 crashes when a file that holds text is opened
     twice while another handle on it is open. The record, in the `hf_` variables, is read apart.
     """
-    with open_artifact(path) as data:
+    with _READING, open_artifact(path) as data:
         if "time" not in data.dims:
             raise ResamplingError(f"{path}: it has no time axis")
         steps = data.sizes["time"]

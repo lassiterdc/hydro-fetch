@@ -9,5 +9,5 @@
 - rule: HydroFetch.Spelling
   place: reference/method-choices/index.html
   text: enabled_future
-  matches: 2
+  matches: 1
   reason: The state of an option as the registry writes it; the made page prints it as plain text.

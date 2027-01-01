@@ -100,8 +100,8 @@ def test_sets_and_deliveries_stand_in_the_second_part(tmp_path: Path, registry: 
         "yardstick": "rain",
         "periods": [{"first": "2024-06-10", "last": "2024-06-11"}],
         "measures": [{"decision": "check", "option": "difference", "settings": {}}],
-        "method": {"decision": "method", "option": "nearest", "settings": {}},
-        "reducer": {"decision": "reducer", "option": "sum", "settings": {"missing": 0}},
+        "method": {"decision": "spatial_method", "option": "nearest", "settings": {}},
+        "reducer": {"decision": "temporal_reducer", "option": "sum", "settings": {"missing": 0}},
         "share": 0.5,
     }
     assert request.document["results"]["deliveries"] == [delivery]

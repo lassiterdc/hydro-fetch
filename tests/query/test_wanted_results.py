@@ -35,9 +35,9 @@ def _registry_data() -> dict[str, Any]:
     raw["decisions"]["feature_value"]["options"]["point"]["kinds"] = [
         {"accepts": {"input": {"kind": "amount", "time": "period"}}, "gives": {"kind": "amount", "time": "period"}}
     ]
-    methods = raw["decisions"]["method"]["options"]
+    methods = raw["decisions"]["spatial_method"]["options"]
     methods["bilinear"] = copy.deepcopy(methods["nearest"])
-    reducers = raw["decisions"]["reducer"]["options"]
+    reducers = raw["decisions"]["temporal_reducer"]["options"]
     level_row = [
         {"accepts": {"input": {"kind": "level", "time": "instant"}}, "gives": {"kind": "level", "time": "period"}}
     ]
@@ -73,7 +73,7 @@ def level(datum: str, reducer: str = "mean") -> dict[str, Any]:
         "timestep": "P1D",
         "datum": datum,
         "stations": [{"agency": "noaa_coops", "id": "A"}],
-        "steps": [{"decision": "reducer", "option": reducer}],
+        "steps": [{"decision": "temporal_reducer", "option": reducer}],
     }
 
 
@@ -292,8 +292,8 @@ def test_a_result_stands_alone(tmp_path: Path, registry: Registry):
         "flags": {"radar": ["verified"]},
         "alignment": {
             "to": "rain",
-            "method": {"decision": "method", "option": "nearest", "settings": {}},
-            "reducer": {"decision": "reducer", "option": "sum", "settings": {"missing": 0}},
+            "method": {"decision": "spatial_method", "option": "nearest", "settings": {}},
+            "reducer": {"decision": "temporal_reducer", "option": "sum", "settings": {"missing": 0}},
         },
     }
     assert request.document["results"]["files"] == [digest]
@@ -306,7 +306,7 @@ def test_left_out_periods_apply_by_dataset_through_inputs_and_by_entry_once(tmp_
     june = {"first": "2024-06-01", "last": "2024-06-02"}
     july = {"first": "2024-07-01", "last": "2024-07-02"}
     daily: dict[str, Any] = {"quantity": "rain", "input": "hourly_rate", "class": "grid", "timestep": "P1D"}
-    daily["steps"] = [{"decision": "reducer", "option": "sum"}]
+    daily["steps"] = [{"decision": "temporal_reducer", "option": "sum"}]
     entries = {
         "hourly_rate": rain("radar", "PT1H"),
         "daily": daily,

@@ -119,6 +119,8 @@ def align(
     else:
         if smallest_share is not None:
             raise ResamplingError("the reducer states the smallest share; do not give a second one")
+        if "smallest_share" not in reducer.settings:
+            raise ResamplingError(f"{reducer.decision}={reducer.option} takes no smallest share, so it cannot align")
         share = reducer.settings["smallest_share"]
         if not _same_step(reducer.settings["timestep"], onto.timestep):
             raise ResamplingError(
