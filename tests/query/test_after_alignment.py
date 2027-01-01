@@ -109,7 +109,7 @@ def test_a_rate_in_inches_beside_a_daily_amount_is_refused_with_its_unit():
         (("amount", "P1M"), ("amount", "P1M"), False),
     ],
 )
-def test_months_and_years_are_compared_over_the_days_both_cover(first_of, second_of, expected):
+def test_months_and_years_are_compared_over_four_fixed_years(first_of, second_of, expected):
     days = (date(2026, 1, 1), date(2026, 12, 31))
     first = direct("first_one", *first_of, days=days)
     second = direct("second_one", *second_of, days=days)
@@ -120,11 +120,26 @@ def test_months_and_years_are_compared_over_the_days_both_cover(first_of, second
     assert answer.products["first"][0].reduced is expected
 
 
-def test_months_with_no_day_in_common_are_refused():
+def test_the_days_the_products_hold_do_not_change_the_answer():
     first = direct("first_one", "amount", "P1M", days=(date(2025, 1, 1), date(2025, 1, 31)))
     second = direct("second_one", "amount", "P1D")
 
-    assert "no day" in messages(check({"first": first, "second": second}, alignment=aligned(second)))
+    answer = check({"first": first, "second": second}, alignment=aligned(second, "sum"))
+
+    assert not answer.problems
+    assert not answer.products["first"][0].reduced
+
+
+@pytest.mark.parametrize("days", [(date(2026, 2, 1), date(2026, 2, 28)), (date(2026, 1, 1), date(2027, 12, 31))])
+def test_a_month_takes_from_several_periods_of_four_weeks_whatever_the_days(days):
+    # Periods of 28 days can fit one February exactly; over the fixed years they cross months.
+    first = direct("first_one", "level", "P28D", days=days)
+    second = direct("second_one", "level", "P1M", days=days)
+
+    answer = check({"first": first, "second": second}, alignment=aligned(second, "mean"))
+
+    assert not answer.problems
+    assert answer.products["first"][0].reduced
 
 
 def test_readings_brought_to_periods_by_the_reducer():

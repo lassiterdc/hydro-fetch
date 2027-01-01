@@ -24,7 +24,12 @@ not_numerical:
 - tenacity
 - snakemake
 - snakemake-executor-plugin-slurm
+- dask
 computes_no_value:
+- path: src/hydro_fetch/resampling/aggregate.py
+  reason: reads the parents, calls the function each step's registry entry names and writes the product
+- path: src/hydro_fetch/resampling/align.py
+  reason: asks the rule of two time axes and calls the function each step's registry entry names
 - path: src/hydro_fetch/equivalence
   reason: equivalence harness compares and registers corpus records; it computes no stored value
 - path: src/hydro_fetch/acquisition/claim.py
@@ -192,6 +197,11 @@ shared:
   label: '1'
   change: same
   reason: the sample function of the template is removed; computed values are unchanged
+- digest: ea18952bb180122a44c4e9ece343044e1170c84bc17b00a52ea0840a5ae9a1a4
+  label: '1'
+  change: same
+  reason: rasterio joins the numerical libraries and the rule of two time axes becomes a function; computed
+    values are unchanged
 options:
   delivery_clock.zone:
   - digest: f97f34807f393e26b946900193ead95a8d7ebe2ee7d7ff2d45be545f13d5c43b
@@ -314,3 +324,232 @@ options:
     label: '1'
     change: same
     reason: docstrings added or reshaped; no code changed
+  instant_rate_period.fill_backward:
+  - digest: e3aac4e53abe807190465e4cccdd8abbabf4f4be69eaf90e0ad32b7ba5b2348a
+    label: '1'
+    change: new
+    reason: first values of the option
+  instant_rate_period.fill_forward:
+  - digest: 6020d1961d47b7012286a03eaeaa094bc88a6f44004f59ac6cf54402390c31de
+    label: '1'
+    change: new
+    reason: first values of the option
+  instant_rate_period.from_stamp:
+  - digest: df5b19c0306a0d3f9ba52a12d37156e8c663ecb9629e8d40b5e249f2faecc1d6
+    label: '1'
+    change: new
+    reason: first values of the option
+  - digest: 623b1bb40b1e8a8afba7b66869eaa50d9584218114d15012cb7f4ed8334dc172
+    label: '1'
+    change: same
+    reason: runs over months and years are joined and calendar periods are added; values of the existing
+      time steps are unchanged
+  - digest: 01694d64f295e344701a406f592a4c1495dd665b3841153e40bf447a75e29fd4
+    label: '1'
+    change: same
+    reason: names the preserved method it replaces; computed values are unchanged
+  instant_rate_period.to_stamp:
+  - digest: 93f16865e23cc4dc791be50cc1c81fe383c666d61d2188dbf9dee9f1419a0c3d
+    label: '1'
+    change: new
+    reason: first values of the option
+  - digest: c58bf19a4fadabfcf6ef712b7ef68f216f3494a82ff7076cf882180babf50081
+    label: '1'
+    change: same
+    reason: runs over months and years are joined and calendar periods are added; values of the existing
+      time steps are unchanged
+  - digest: 17aa6d55ffe5cc41feba05bcba50005fb702214b29bb38810c87ba99ed26c630
+    label: '1'
+    change: same
+    reason: names the preserved method it replaces; computed values are unchanged
+  spatial_method.average:
+  - digest: 283d331f62c158a94baa64c8572d707bdf19374b312cbe9440a972a5acd94a5f
+    label: '1'
+    change: new
+    reason: first values of the option
+  - digest: 3e34457298344e0a0633a73db59781125fd916cff94156495388a113349d2436
+    label: '1'
+    change: same
+    reason: merge of month and year periods with the spatial methods; values are unchanged
+  - digest: 4789a54915c2dd645fd59eb9e3b0ca02e20ce8e2c050bc89259a0b4d708773b4
+    label: '1'
+    change: same
+    reason: names the preserved method it replaces; computed values are unchanged
+  spatial_method.average_one_area:
+  - digest: b0fec8b8ce54a76aa940330fe047cea4439453e35ec68cf2e1399e1871074dda
+    label: '1'
+    change: new
+    reason: first values of the option
+  spatial_method.bilinear:
+  - digest: c940c3070624a4331854b8c90cf61d444fdfa4664f932996593a90fc86b97821
+    label: '1'
+    change: new
+    reason: first values of the option
+  - digest: e7c97dba055e45560539e10f3ea03a6721b90e572e1c379ebea53c901b789b3f
+    label: '1'
+    change: same
+    reason: merge of month and year periods with the spatial methods; values are unchanged
+  - digest: 3c6b823c0c91859655dd5a8268e1ff47b59dcc5393ad46e8f02c5cd2345245ed
+    label: '1'
+    change: same
+    reason: names the preserved method it replaces; computed values are unchanged
+  spatial_method.nearest:
+  - digest: c13960b226817fac30ae5622480793c14b2524a71456a57c17e61ae80cf83826
+    label: '1'
+    change: new
+    reason: first values of the option
+  - digest: 4ad5780ce4bdc7c9523f30e04efb4f1d36df043cbb1cb056217e7b5b4fc7e904
+    label: '1'
+    change: same
+    reason: merge of month and year periods with the spatial methods; values are unchanged
+  - digest: f3c77da0222ed471a4132f61fd819dc49073a71812a9e2383a8b55f3866204c1
+    label: '1'
+    change: same
+    reason: names the preserved method it replaces; computed values are unchanged
+  temporal_reducer.instantaneous:
+  - digest: 9d47e24f7955389a5136dbcc6350a643f821f0021e7833086c1ba6520585986f
+    label: '1'
+    change: new
+    reason: first values of the option
+  - digest: 67fb29ef45eb4dedc73f132ef2d7251859cb4beedf33a25b7bb9493a9406acd8
+    label: '1'
+    change: same
+    reason: the module gains within_period; computed values are unchanged
+  - digest: 683206e3e749d81a222b715820c50bdcf433b0e5055f8a05d222f62b93c1777e
+    label: '1'
+    change: same
+    reason: the time step accepts P1M and P1Y; values of the existing time steps are unchanged
+  - digest: 46b4c8d9f4a735be20a021a34536b0deac5b5c580c8d2a684963cc5f626dd2df
+    label: '1'
+    change: same
+    reason: merge of month and year periods with the spatial methods; values are unchanged
+  - digest: 1eb1b201fc2693b26a8b97d79371ae03a21074cafc3f8cfbbbdbb8ea901741fe
+    label: '1'
+    change: same
+    reason: months and years as input and wanted periods; values of fixed time steps are unchanged
+  - digest: 1a7c2f522ce2595dbedcbf9c3bc14a9aab14aaef40655a76df950307f00bbe5b
+    label: '1'
+    change: same
+    reason: names the preserved method it replaces; computed values are unchanged
+  temporal_reducer.max:
+  - digest: bd4e00e1bc58b4a94d786fc5c6590d1a2305bc84c2b0600bd8bc89979f97e275
+    label: '1'
+    change: new
+    reason: first values of the option
+  - digest: b663a2dddeaad707b7e9f65336c3d34d8d76848a44f0da7ce88cbe80f902e332
+    label: '1'
+    change: same
+    reason: the module gains within_period; computed values are unchanged
+  - digest: 6fc3b3efeb80c49464eb3e876f129952877ce23c64ae78ebea8dee7ea3e9ed51
+    label: '1'
+    change: same
+    reason: the time step accepts P1M and P1Y; values of the existing time steps are unchanged
+  - digest: 3c2d72a174343347caf7b95db7809a253b25a7e601cc263913914bb2397a24a1
+    label: '1'
+    change: same
+    reason: merge of month and year periods with the spatial methods; values are unchanged
+  - digest: c57ece2c0c53dab6a93abc18cbe54f26634e7adfbe26fb0467b50bd71f7b1db4
+    label: '1'
+    change: same
+    reason: months and years as input and wanted periods; values of fixed time steps are unchanged
+  - digest: 39219f4970ef0d050ff3f55ede53fcf9caf6bbed06d4df1685dd38bff4e2070f
+    label: '1'
+    change: same
+    reason: names the preserved method it replaces; computed values are unchanged
+  temporal_reducer.mean:
+  - digest: 248dc445f4a0b0fa2cba50face0483eb999a6e7a66f4f86255fc741514f42bdb
+    label: '1'
+    change: new
+    reason: first values of the option
+  - digest: 6b09d8b534848a47827d76b2177aad60d63253403c10c5a73f88677717037ceb
+    label: '1'
+    change: same
+    reason: the module gains within_period; computed values are unchanged
+  - digest: a6adeac8f51e56c9a2eb14d053d4d4d1e9d9f5911553b359932484f7c7fd2dd9
+    label: '1'
+    change: same
+    reason: the time step accepts P1M and P1Y; values of the existing time steps are unchanged
+  - digest: 1a958413ca6e5a3d95c595b0717b1e932e6d43ed9ab5c8bcecf9db02e68f93fc
+    label: '1'
+    change: same
+    reason: merge of month and year periods with the spatial methods; values are unchanged
+  - digest: c23df2973494e50fc373b8f3ecd13699a915ed0df895074ebb6ce8d799d00c30
+    label: '1'
+    change: same
+    reason: months and years as input and wanted periods; values of fixed time steps are unchanged
+  - digest: 7cb18595f3f536f47402ba43d01e0de8bf382fd8775262e2ec6f82abc12a33a8
+    label: '1'
+    change: same
+    reason: names the preserved method it replaces; computed values are unchanged
+  temporal_reducer.min:
+  - digest: 8a69441f6a93dfa6ba811f17eb9cebe02fce467245e159a0e2eae83cfc5688e4
+    label: '1'
+    change: new
+    reason: first values of the option
+  - digest: 9bb74d86e49f24eb99017391554e310db3e02b11f11bcc3918bf8a03d3296849
+    label: '1'
+    change: same
+    reason: the module gains within_period; computed values are unchanged
+  - digest: 3faebd76ad59338c5b4a747050e1374e7bd6555ec4c14cd3868cafab1ac195a1
+    label: '1'
+    change: same
+    reason: the time step accepts P1M and P1Y; values of the existing time steps are unchanged
+  - digest: f7d145a29ab881a40b1c2dae655e048971d746fcfc259249e27260cd151386df
+    label: '1'
+    change: same
+    reason: merge of month and year periods with the spatial methods; values are unchanged
+  - digest: c2862a7991a7085adf9292a9e54fb3b194d74f6363e30434c09cc4698c128332
+    label: '1'
+    change: same
+    reason: months and years as input and wanted periods; values of fixed time steps are unchanged
+  - digest: 18dc252d20ad2e7fe06cf50d689dcd0d21224ffbad8293f872c70c773880e57e
+    label: '1'
+    change: same
+    reason: names the preserved method it replaces; computed values are unchanged
+  temporal_reducer.sum:
+  - digest: 4e55886cad3b813acbbcf8d9f915f01b6009240073be7b8f1a7f4fff468a9214
+    label: '1'
+    change: new
+    reason: first values of the option
+  - digest: e8c70b1b441a0c103eb96d013ec25e7115132b599738a6a672f652c7f994f7cb
+    label: '1'
+    change: same
+    reason: the module gains within_period; computed values are unchanged
+  - digest: 1a37332424f9e40c2e1ce93a824e9135464c696e05b95b913dec2d54fa6a1d17
+    label: '1'
+    change: same
+    reason: the time step accepts P1M and P1Y; values of the existing time steps are unchanged
+  - digest: b6c59cf33d84d4932b34703b7b19df56484af874629faeb5cacf67e2151cd44c
+    label: '1'
+    change: same
+    reason: merge of month and year periods with the spatial methods; values are unchanged
+  - digest: 9cfe4052298c852740abf72a66a25f7ac0fb93810f3976e614a7598d1a565d13
+    label: '1'
+    change: same
+    reason: months and years as input and wanted periods; values of fixed time steps are unchanged
+  - digest: 7e5636969361fdf6e192987d44b0ab492e68b2dc0ee28c064ec01cc0a7acc7a2
+    label: '1'
+    change: same
+    reason: names the preserved method it replaces; computed values are unchanged
+  temporal_reducer.sum_scaled_up:
+  - digest: 5cd5186e7ff7a0a8690581c219aa366afb7ab9ec452e64c6d6c4f9d75a3f615b
+    label: '1'
+    change: new
+    reason: first values of the option
+  time_axis.within_period:
+  - digest: f5601dda49126e01bea3c1e7e444895a5495aeb10f4b0acf578594d6760d27a4
+    label: '1'
+    change: new
+    reason: first values of the option
+  - digest: b93c3a887c131a552b0b5738f806847e012aee9621cd114452aabab0b7f30a67
+    label: '1'
+    change: same
+    reason: merge of month and year periods with the spatial methods; values are unchanged
+  - digest: 520e497d2bb893fa7096501897a23c8f11954a8da9b420ece7eb14ed9055ec5a
+    label: '1'
+    change: same
+    reason: months and years as input and wanted periods; values of fixed time steps are unchanged
+  - digest: 8b770bc67fc4b29eb4a827a359e40e1569ff45c14c72b0121da0d28daeb90af2
+    label: '1'
+    change: same
+    reason: names the preserved method it replaces; computed values are unchanged

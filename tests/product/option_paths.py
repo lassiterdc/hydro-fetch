@@ -80,9 +80,56 @@ def _run_change(decision: str) -> Callable[[str], tuple[Any, Any]]:
     return run
 
 
+def _run_step(decision: str) -> Callable[[str], tuple[Any, Any]]:
+    def run(selection: str) -> tuple[Any, Any]:
+        from dataclasses import replace
+        from datetime import date
+
+        from hydro_fetch.product.options import resolve
+        from hydro_fetch.resampling.aggregate import apply
+        from hydro_fetch.resampling.share import Sampled
+
+        values = _series()["stage"]
+        given = Sampled(values, None, None, "amount", "mm", "PT1H", "interval_start")
+        step = resolve(decision, selection)
+        out = apply(given, step, (date(2026, 1, 1), date(2026, 1, 1)))
+        return out.values.to_dataset(name="stage"), replace(step, produces=("stage",))
+
+    return run
+
+
+def _run_grid_step(selection: str) -> tuple[Any, Any]:
+    from dataclasses import replace
+
+    import numpy as np
+    import xarray as xr
+
+    from hydro_fetch.product.grid import Grid
+    from hydro_fetch.product.options import resolve
+    from hydro_fetch.resampling.align import Axis, align
+    from hydro_fetch.resampling.share import Sampled
+
+    grid = Grid("EPSG:4326", (0, 2), (0, 2), 2, 2)
+    stamps = _series()["time"].values
+    values = xr.DataArray(
+        np.array([[[1.0, 2.0], [3.0, 4.0]]] * 2),
+        coords={"time": stamps, "y": [1.5, 0.5], "x": [0.5, 1.5]},
+        dims=("time", "y", "x"),
+    )
+    given = Sampled(values, None, None, "amount", "mm", "PT1H", "interval_start", grid=grid)
+    settings = {"smallest_share": 0.5} if selection == "average" else {}
+    step = resolve("spatial_method", selection, settings)
+    out = align(given, Axis(grid, stamps, "PT1H", "interval_start"), method=step, smallest_share=0.0)
+    return out.values.to_dataset(name="stage"), replace(step, produces=("stage",))
+
+
 MODULE_SOURCE = "def option(data):\n    return data * 2, {}\n"
+STEP_MODULE_SOURCE = "from dataclasses import replace\n\n\ndef option(given, wanted):\n    return replace(given, values=given.values * 2)\n"
+STEP_DECISIONS = ("instant_rate_period", "temporal_reducer", "time_axis")
 
 # Decision name -> its public path.
 PATHS: Mapping[str, OptionPath | ResultPath] = MappingProxyType(
     {decision: OptionPath(MODULE_SOURCE, _run_change(decision)) for decision in CHANGE_DECISIONS}
+    | {decision: OptionPath(STEP_MODULE_SOURCE, _run_step(decision)) for decision in STEP_DECISIONS}
+    | {"spatial_method": OptionPath(STEP_MODULE_SOURCE, _run_grid_step)}
 )

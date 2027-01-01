@@ -171,6 +171,7 @@ SHARED = {
         "netcdf4": ["1.7.6"],
         "shapely": ["2.2.0"],
         "rioxarray": ["0.19.0"],
+        "rasterio": ["0.19.0"],
         "pandas": ["3.1.2"],
         "pint": ["0.25.3"],
         "geopandas": ["1.2.1"],
@@ -947,7 +948,7 @@ def test_the_shipped_delivery_options_state_their_facts():
         (name, option)
         for name, decision in registry.decisions.items()
         for option in decision.options.values()
-        if option.state == "supported"
+        if option.state == "supported" and decision.owner == "delivery"
     ]
     assert len(supported) == 9
     periods = {Kind("rate", "period"), Kind("amount", "period"), Kind("level", "period")}
@@ -962,3 +963,16 @@ def test_the_shipped_delivery_options_state_their_facts():
         instants = set() if name == "delivery_stamps" else {Kind("rate", "instant"), Kind("level", "instant")}
         assert len(gives) == len(set(gives))
         assert set(gives) == periods | instants
+
+
+def test_the_shipped_resampling_options_state_the_days_they_read():
+    registry = load_registry()
+
+    def read(decision: str, option: str, **settings: Any) -> tuple[date, date]:
+        step = resolve(decision, option, settings, registry=registry)
+        return days_read([step], (date(2026, 1, 2), date(2026, 1, 2)), registry=registry)
+
+    one_day = (date(2026, 1, 2), date(2026, 1, 2))
+    assert read("instant_rate_period", "from_stamp") == one_day
+    assert read("instant_rate_period", "to_stamp") == (date(2026, 1, 2), date(2026, 1, 3))
+    assert read("temporal_reducer", "sum", timestep="P1D", smallest_share=1) == one_day
