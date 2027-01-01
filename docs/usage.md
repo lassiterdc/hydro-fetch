@@ -215,7 +215,8 @@ it reports them all as missing, because raw files are not kept (`retain_raw: fal
 it does not read the raw records.
 
 A set is an entry of the `comparisons` key: products held against one baseline. It may name a
-product of another store, which `--check-stores` checks by the records of that store: a set that does not fit is refused with status 1, and an absent product is printed as
+product of another store, which `--check-stores` checks by the records of that store: a set that
+does not fit is refused with status 1, and an absent product is printed as
 `set product absent: <product> of store <name>`.
 
 ### Wanted results
@@ -427,7 +428,8 @@ how to run it. The test fails for a registered decision that has none.
 ### Add a dataset
 
 List the dataset with the quantities it supplies, the product classes and axis roles of its data, and
-how that data arose. A supported dataset also states its `version`, `first_day` and `grid` (a dataset of stations states
+how that data arose. A supported dataset also states its `version`, `first_day` and `grid` (a
+dataset of stations states
 `full_domain` and no grid) (the facts
 below are only for the example):
 

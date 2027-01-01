@@ -113,9 +113,9 @@ def _verdict_report(store: Store, verdict: Verdict) -> str:
 def _check_stores(request: Request, stores: Sequence[Store], registry: Registry) -> None:
     """Print a verdict for each store and entry, then check the sets with products of other stores."""
     # Loaded here, so a run without the check does not import the reader of stored records.
-    from hydro_fetch.query.verdict import input_need, judge, judge_raw
+    from hydro_fetch.query.verdict import judge, judge_raw
 
-    needs = {label: input_need(request, label) for label in request.document["products"]["entries"]}
+    needs = {label: request.needs(label) for label in request.document["products"]["entries"]}
     kept = request.document["handling"]["retain_raw"]
     if not stores:
         print("stores: none")
@@ -133,6 +133,8 @@ def _check_stores(request: Request, stores: Sequence[Store], registry: Registry)
                 unreadable = error
                 continue
             print(_verdict_report(store, verdict))
+            if need is not None:
+                print("  judged over the days and region its readers ask, margins included")
     if unreadable is not None:
         raise unreadable
     roots = {store.name: store.root for store in stores}
