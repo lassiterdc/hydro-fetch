@@ -73,6 +73,8 @@ LISTED_LIBRARIES = {
     "cligj": "BSD-3-Clause",
     "conda-inject": "MIT",
     "docutils": "public domain, BSD-2-Clause and GPL-3.0-or-later",
+    "importlib-metadata": "Apache-2.0",
+    "lazy-importer": "Apache-2.0",
     "msgspec": "BSD-3-Clause",
     "nbformat": "BSD-3-Clause",
     "pyogrio": "MIT",
@@ -85,6 +87,7 @@ LISTED_LIBRARIES = {
     "snakemake-interface-storage-plugins": "MIT",
     "throttler": "MIT",
     "traitlets": "BSD-3-Clause",
+    "zipp": "MIT",
 }
 
 

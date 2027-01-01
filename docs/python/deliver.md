@@ -116,8 +116,8 @@ unit of the stated unit system in the model, with the file as its time series.
 SWMM applies a value from its stamp for one recording interval. Stamps that mark the end of an
 interval are therefore moved to its start, which the record states as the step `delivery_stamps`,
 and the last row covers one interval after its stamp. A product is refused when its stamps mark
-moments and no intervals (`instantaneous`): turn it into a product over intervals first, which no
-function of the package does yet. A negative value is refused too, because rain cannot be negative.
+moments and no intervals (`instantaneous`): give its rates a period first, as
+[Change the time step](change-time-step.md) says. A negative value is refused too, because rain cannot be negative.
 
 SWMM can be one second off. It looks up the rate one second ahead of its clock, so in a model with
 time steps of one second each rate begins one second early. For some start and end times it also ends

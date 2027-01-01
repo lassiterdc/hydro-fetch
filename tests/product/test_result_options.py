@@ -46,6 +46,7 @@ SHARED = {
         "netcdf4": ["1.0"],
         "shapely": ["1.0"],
         "rioxarray": ["1.0"],
+        "rasterio": ["1.0"],
         "pandas": ["1.0"],
         "pint": ["1.0"],
         "geopandas": ["1.0"],

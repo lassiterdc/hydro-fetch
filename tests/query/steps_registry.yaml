@@ -224,6 +224,7 @@ shared:
     netcdf4: ["1"]
     shapely: ["1"]
     rioxarray: ["1"]
+    rasterio: ["1"]
     pandas: ["1"]
     pint: ["1"]
     geopandas: ["1"]

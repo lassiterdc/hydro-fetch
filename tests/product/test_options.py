@@ -117,6 +117,7 @@ shared:
     netcdf4: ["1.7.6"]
     shapely: ["2.2.0"]
     rioxarray: ["0.19.0"]
+    rasterio: ["0.19.0"]
     pandas: ["3.1.2"]
     pint: ["0.25.3"]
     geopandas: ["1.2.1"]
@@ -206,7 +207,7 @@ def test_source_refusals(registry, quantity, datasets, value):
     assert (refused.value.decision, refused.value.value) == (quantity, value)
 
 
-def test_shipped_registry_loads_with_the_delivery_decisions():
+def test_shipped_registry_loads_with_the_delivery_and_resampling_decisions():
     shipped = load_registry()
     assert set(shipped.decisions) == {
         "delivery_form",
@@ -216,6 +217,10 @@ def test_shipped_registry_loads_with_the_delivery_decisions():
         "delivery_clock",
         "delivery_stamps",
         "delivery_names",
+        "instant_rate_period",
+        "temporal_reducer",
+        "time_axis",
+        "spatial_method",
     }
     assert dict(shipped.datasets) == {}
     assert shipped.units == {"rate": "mm/h", "amount": "mm", "level": "m"}
@@ -279,7 +284,7 @@ def test_a_supported_quantity_with_bad_facts_is_refused_with_its_entry(tmp_path,
         f"  z: {{text: an entry of a test, state: supported, quantities: {quantities}, classes: [grid], axes: [valid_time], arose: observed,\n"
         '      version: "1", first_day: "2024-01-01", grid: {crs: EPSG:4326, x: [0, 1], y: [0, 1], nx: 1, ny: 1}}\n'
         "shared: {value_version: '1', libraries: {numpy: ['2.0'], xarray: ['2026.9.0'], zarr: ['3.1.6'],\n"
-        "  netcdf4: ['1.7.6'], shapely: ['2.2.0'], rioxarray: ['0.19.0'], pandas: ['3.1.2'], pint: ['0.25.3'],\n"
+        "  netcdf4: ['1.7.6'], shapely: ['2.2.0'], rioxarray: ['0.19.0'], rasterio: ['1.4.4'], pandas: ['3.1.2'], pint: ['0.25.3'],\n"
         "  geopandas: ['1.2.1']}}\n"
         "units: {rate: mm/h, amount: mm, level: m}\n",
         encoding="utf-8",

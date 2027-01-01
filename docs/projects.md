@@ -321,8 +321,9 @@ periods:
 `lower` bound, an `upper` bound or both, does a result pass or fail. No code of the package computes a
 result yet, so nothing applies these two. `alignment` says how the products of a comparison are
 brought together: `to` names the entry that gives the grid and time step, and `method` and `reducer`
-each have a `name` and `settings`. Their names are options of the registry, which lists none for this
-yet.
+each have a `name` and `settings`. The name of `method` is an option of the decision `spatial_method`,
+and that of `reducer` one of `temporal_reducer`;
+[Change the time step](python/change-time-step.md#another-grid-and-time-axis) says what they do.
 
 The options, their settings and the kinds of the products are checked when the project is read. With
 the entries of the example added to the registry, the request prints:

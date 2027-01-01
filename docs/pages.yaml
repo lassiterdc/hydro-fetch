@@ -5,6 +5,7 @@
 - {page: installation.md, title: Installation}
 - {page: python/open-a-product.md, title: Open a product}
 - {page: python/compare-products.md, title: Compare two products}
+- {page: python/change-time-step.md, title: Change the time step}
 - {page: python/deliver.md, title: Deliver a product}
 - {page: projects.md, title: The folder for projects}
 - {page: cluster-image.md, title: Cluster image}

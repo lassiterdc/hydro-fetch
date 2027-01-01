@@ -29,8 +29,9 @@ says how one comes to be.
 
 - [Open a product](python/open-a-product.md) and read how it was made.
 - [Compare two products](python/compare-products.md).
+- [Change the time step](python/change-time-step.md) of a product.
 - [Deliver a product](python/deliver.md) to a model.
 
-Read [Installation](installation.md) first, then the three pages above in their order.
+Read [Installation](installation.md) first, then the pages above in their order.
 [The folder for projects](projects.md) describes the files that say what you want, and
 [Extending Hydro Fetch](extending.md) how to add to the package.

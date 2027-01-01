@@ -68,6 +68,7 @@ shared:
     netcdf4: ["1.7.6"]
     shapely: ["2.2.0"]
     rioxarray: ["0.19.0"]
+    rasterio: ["0.19.0"]
     pandas: ["3.1.2"]
     pint: ["0.25.3"]
     geopandas: ["1.2.1"]

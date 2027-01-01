@@ -183,6 +183,20 @@ def test_a_listing_is_needed_for_every_look_up(tmp_path: Path):
         resolve_request(loaded, [listing("gauges")], registry=registry)
 
 
+def test_a_step_with_another_time_step_than_its_entry_is_refused_before_retrieval(tmp_path: Path):
+    setting = {"text": "Time step of the result.", "type": "str", "contested": {"values": ["PT1H", "P1D"]}}
+    stepped = {"settings": {"timestep": setting}}
+    registry = registry_with(tmp_path, {"stepped": stepped})
+
+    def loaded(folder: str, *timesteps: str) -> Project:
+        steps = [step("stepped", settings={"timestep": value}) for value in timesteps]
+        return project(tmp_path / folder, fetch(products={"rain": entry(timestep="PT1H", steps=steps)}), registry)
+
+    with pytest.raises(ConfigurationError, match="the steps give the time step P1D"):
+        first_part(loaded("last", "PT1H", "P1D"), [listing()], registry=registry)
+    first_part(loaded("agrees", "P1D", "PT1H"), [listing()], registry=registry)
+
+
 # ---------------------------------------------------------------- keys, grids, margins and regions
 
 
