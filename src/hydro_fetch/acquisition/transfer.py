@@ -40,6 +40,7 @@ from botocore.exceptions import (
 )
 from botocore.exceptions import ConnectionError as BotoConnectionError
 from botocore.exceptions import SSLError as BotoSSLError
+from urllib3.util.ssl_ import assert_fingerprint
 
 from hydro_fetch.failures import RetrievalError
 
@@ -68,6 +69,8 @@ _CHUNK = 64 * 1024
 _REDIRECTS = (301, 302, 303, 307, 308)
 _PASSING_STATUSES = (408, 429, 500, 502, 503, 504)
 _PASSING_S3_CODES = ("SlowDown", "RequestTimeout", "InternalError")
+_CERT_HAS_EXPIRED = 10  # OpenSSL X509_V_ERR_CERT_HAS_EXPIRED
+_NO_CHECK_TIME = 0x200000  # OpenSSL X509_V_FLAG_NO_CHECK_TIME, which `ssl` does not name
 
 T = TypeVar("T")
 
@@ -392,7 +395,8 @@ def _classify_client_error(exc: ClientError, clock: Callable[[], datetime], wher
     return UnknownReply(f"{where}: unknown S3 reply {code or 'without code'} with status {status}")
 
 
-def _certificate_failure(exc: BaseException) -> bool:
+def _causes(exc: BaseException) -> Iterator[BaseException]:
+    """Yield a fault and every fault it wraps or follows, each once."""
     seen: set[int] = set()
     stack: list[BaseException] = [exc]
     while stack:
@@ -400,8 +404,7 @@ def _certificate_failure(exc: BaseException) -> bool:
         if id(current) in seen:
             continue
         seen.add(id(current))
-        if isinstance(current, ssl.SSLCertVerificationError):
-            return True
+        yield current
         reason = getattr(current, "reason", None)
         if isinstance(reason, BaseException):
             stack.append(reason)
@@ -411,31 +414,27 @@ def _certificate_failure(exc: BaseException) -> bool:
         cause = current.__cause__ or current.__context__
         if cause is not None:
             stack.append(cause)
+
+
+def _certificate_failure(exc: BaseException) -> bool:
+    if any(isinstance(fault, ssl.SSLCertVerificationError) for fault in _causes(exc)):
+        return True
     text = str(exc).lower()
     return "certificate_verify_failed" in text or "certificate verify failed" in text
 
 
+def _expired_certificate(exc: BaseException) -> bool:
+    """Whether verification failed because a certificate is past its date, and for no earlier reason."""
+    return any(
+        isinstance(fault, ssl.SSLCertVerificationError) and getattr(fault, "verify_code", None) == _CERT_HAS_EXPIRED
+        for fault in _causes(exc)
+    )
+
+
 def _connection_lost_in_handshake(exc: BaseException) -> bool:
     """Whether the fault chain says the peer closed the connection during the TLS handshake."""
-    seen: set[int] = set()
-    stack: list[BaseException] = [exc]
-    while stack:
-        current = stack.pop()
-        if id(current) in seen:
-            continue
-        seen.add(id(current))
-        if isinstance(current, ssl.SSLEOFError | ssl.SSLZeroReturnError | ConnectionResetError | BrokenPipeError):
-            return True
-        reason = getattr(current, "reason", None)
-        if isinstance(reason, BaseException):
-            stack.append(reason)
-        for arg in getattr(current, "args", ()):
-            if isinstance(arg, BaseException):
-                stack.append(arg)
-        cause = current.__cause__ or current.__context__
-        if cause is not None:
-            stack.append(cause)
-    return False
+    lost = ssl.SSLEOFError | ssl.SSLZeroReturnError | ConnectionResetError | BrokenPipeError
+    return any(isinstance(fault, lost) for fault in _causes(exc))
 
 
 def _ssl_failure(exc: BaseException, where: str) -> TransferError:
@@ -603,6 +602,35 @@ class S3Source:
         return _Attempt(listed.mark, length, digest, _stamp(clock()))
 
 
+def _pinned_pool(sha256: str, timeout: urllib3.Timeout) -> urllib3.PoolManager:
+    """A pool that ignores certificate dates and talks only to the leaf certificate of ``sha256``.
+
+    The chain and the host name are verified as usual. The fingerprint is compared after the
+    handshake and before a request is sent.
+    """
+    # The context urllib3 makes for itself, so that only the check of the dates differs.
+    context = urllib3.util.create_urllib3_context()
+    context.load_default_certs()
+    context.verify_flags |= _NO_CHECK_TIME
+
+    class PinnedConnection(urllib3.connection.HTTPSConnection):
+        def connect(self) -> None:
+            super().connect()
+            # Not the ``assert_fingerprint`` option of urllib3, which switches the host name check off.
+            try:
+                assert_fingerprint(self.sock.getpeercert(binary_form=True), sha256)
+            except urllib3.exceptions.SSLError:
+                self.close()
+                raise
+
+    class PinnedPool(urllib3.HTTPSConnectionPool):
+        ConnectionCls = PinnedConnection
+
+    pool = urllib3.PoolManager(retries=False, cert_reqs="CERT_REQUIRED", ssl_context=context, timeout=timeout)
+    pool.pool_classes_by_scheme = {**pool.pool_classes_by_scheme, "https": PinnedPool}
+    return pool
+
+
 class WebSource:
     """The web, through ``urllib3`` with parts, redirects and certificates in its care.
 
@@ -611,6 +639,10 @@ class WebSource:
 
     ``mark_header`` names the header of a reply that carries the mark of a file, and ``mark_form``
     brings its value to the form of the listed mark. Only an ``ETag`` is also sent as a condition.
+
+    ``expired_certificate`` names one host and the SHA-256 of one leaf certificate. When that host
+    fails verification because the certificate has expired, the request is sent again to exactly
+    that certificate. Every other failure, host and certificate is refused.
     """
 
     def __init__(
@@ -619,6 +651,7 @@ class WebSource:
         timeout: float = 30.0,
         mark_header: str = "ETag",
         mark_form: Callable[[str], str] | None = None,
+        expired_certificate: tuple[str, str] | None = None,
     ) -> None:
         self.timeout = timeout
         self.mark_header = mark_header
@@ -628,6 +661,31 @@ class WebSource:
             cert_reqs="CERT_REQUIRED",
             timeout=urllib3.Timeout(connect=timeout, read=timeout),
         )
+        self._pinned: tuple[str, urllib3.PoolManager] | None = None
+        if expired_certificate is not None:
+            host, sha256 = expired_certificate
+            self._pinned = (host.lower(), _pinned_pool(sha256, urllib3.Timeout(connect=timeout, read=timeout)))
+
+    def _request(self, method: str, address: str, headers: Mapping[str, str]) -> urllib3.BaseHTTPResponse:
+        """Send one request, and send it again to the pinned certificate when that host's has expired."""
+
+        def send(pool: urllib3.PoolManager) -> urllib3.BaseHTTPResponse:
+            return pool.request(
+                method,
+                address,
+                headers=headers,
+                redirect=False,
+                preload_content=False,
+                timeout=urllib3.Timeout(connect=self.timeout, read=self.timeout),
+            )
+
+        try:
+            return send(self._pool)
+        except urllib3.exceptions.SSLError as exc:
+            if self._pinned is None or urlsplit(address).hostname != self._pinned[0] or not _expired_certificate(exc):
+                raise
+        # Outside the handler, so a fault of this attempt does not carry the expiry as its context.
+        return send(self._pinned[1])
 
     def _open(
         self, method: str, address: str, headers: Mapping[str, str] | None = None
@@ -640,14 +698,7 @@ class WebSource:
         followed = 0
         while True:
             try:
-                response = self._pool.request(
-                    method,
-                    current,
-                    headers=request_headers,
-                    redirect=False,
-                    preload_content=False,
-                    timeout=urllib3.Timeout(connect=self.timeout, read=self.timeout),
-                )
+                response = self._request(method, current, request_headers)
             except urllib3.exceptions.SSLError as exc:
                 raise _ssl_failure(exc, current) from exc
             except (urllib3.exceptions.HTTPError, OSError) as exc:
@@ -690,6 +741,8 @@ class WebSource:
         def once() -> Reply:
             gate.wait()
             response, _ = self._open("HEAD", address)
+            # Closes the bodiless reply; without it the connection goes back to the pool unusable.
+            response.drain_conn()
             response.release_conn()
             _check_status(response.status, _header(response.headers, "Retry-After"), clock, address)
             return Reply(response.status, response.headers, b"")

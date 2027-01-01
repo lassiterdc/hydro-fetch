@@ -1,13 +1,15 @@
-"""One file of each archive of older MRMS, checked by its GRIB2 header and removed.
+"""One file of each archive of older MRMS, checked by its GRIB2 header.
 
-Runs only with ``HYDRO_FETCH_LIVE=1``. It fails while an archive is closed, and the dataset stays
-``enabled_future`` until it passes. The header of a GRIB2 message does not carry the version of MRMS,
-so the version is checked only as far as the day of the file: before the first day of version 12.
+Runs only with ``HYDRO_FETCH_LIVE=1``. It fails while an archive is closed. A yearly file of the
+reanalysis holds tens of gigabytes, so only its first megabytes are read. The header of a GRIB2
+message does not carry the version of MRMS, so the version is checked only as far as the day of the
+file: before the first day of version 12.
 """
 
 from __future__ import annotations
 
 import gzip
+import io
 import os
 import struct
 import tarfile
@@ -49,7 +51,8 @@ def header(message: bytes) -> dict[str, object]:
     return facts
 
 
-def check(packed: bytes, day: date) -> None:
+def check(packed: bytes, minutes: int) -> datetime:
+    """Check the grid of one packed file and its time step; return its time."""
     facts = header(gzip.decompress(packed))
     grid = load_registry().datasets["mrms_v12"].grid
     assert facts["edition"] == 2
@@ -57,9 +60,9 @@ def check(packed: bytes, day: date) -> None:
     assert facts["first"] == pytest.approx((54.995, 230.005))
     assert facts["step"] == pytest.approx((0.01, 0.01))
     time = facts["time"]
-    assert time.date() == day
-    assert day < load_registry().datasets["mrms_v12"].first_day
-    assert (time.minute % 2, time.second) == (0, 0)
+    assert time.date() < load_registry().datasets["mrms_v12"].first_day
+    assert (time.minute % minutes, time.second) == (0, 0)
+    return time
 
 
 def asked(day: date) -> Asked:
@@ -85,14 +88,29 @@ def test_one_file_of_iowa_state_has_the_grid_and_time_step():
     answer = adapter.look_up(asked(day))
     assert answer.files, answer.failed
     with tempfile.TemporaryDirectory() as folder:
-        check(fetch(adapter, answer.files[0], folder).read_bytes(), day)
+        assert check(fetch(adapter, answer.files[0], folder).read_bytes(), 2).date() == day
 
 
-def test_one_file_of_the_reanalysis_has_the_grid_and_time_step():
-    day = date(2001, 4, 15)
+def first_bytes(adapter: MrmsReanalysis, address: str, count: int) -> bytes:
+    """The first ``count`` bytes of a file, asked for by range through the source of the adapter."""
+    response, _ = adapter.source()._open("GET", address, {"Range": f"bytes=0-{count - 1}"})
+    try:
+        # A server that ignores the range would send the whole file, so nothing is read then.
+        assert response.status == 206
+        return response.read(count, decode_content=False)
+    finally:
+        response.close()
+        response.release_conn()
+
+
+def test_the_first_file_of_the_reanalysis_has_the_grid_and_time_step():
     adapter = MrmsReanalysis()
-    answer = adapter.look_up(asked(day))
+    answer = adapter.look_up(asked(date(2001, 4, 15)))
     assert answer.files, answer.failed
-    with tempfile.TemporaryDirectory() as folder, tarfile.open(fetch(adapter, answer.files[0], folder)) as archive:
-        member = next(item for item in archive if item.isfile() and f"{day:%Y%m%d}-" in item.name)
-        check(archive.extractfile(member).read(), day)
+    start = first_bytes(adapter, answer.files[0].address, 8 * 1024**2)
+    # The stream mode reads the members in the order they stand, so the cut end is never reached.
+    with tarfile.open(fileobj=io.BytesIO(start), mode="r|") as archive:
+        member = next(item for item in archive if item.isfile())
+        time = check(archive.extractfile(member).read(), 5)
+    assert time.year == 2001
+    assert f"{time:%Y%m%d-%H%M%S}" in member.name

@@ -4,6 +4,8 @@ Iowa State serves one page for each day with a link for each file. The page stat
 so a file has an upper bound and no length, and its mark is the time of last change in the local
 time of the server, to the minute. The reanalysis is one ``tar`` file for each year; only its
 headers are asked for, and the whole file is one unit. Neither archive unpacks anything here.
+The certificate of the reanalysis server has expired. That one certificate is accepted by its
+fingerprint, for that host alone.
 """
 
 from __future__ import annotations
@@ -19,7 +21,12 @@ from hydro_fetch.failures import RetrievalError
 from hydro_fetch.markers import replaces
 
 _IOWA = "https://mtarchive.geol.iastate.edu"
-_REANALYSIS = "https://griffin-objstore.opensciencedatacloud.org/noaa-mrms-reanalysis"
+_REANALYSIS_HOST = "griffin-objstore.opensciencedatacloud.org"
+_REANALYSIS = f"https://{_REANALYSIS_HOST}/noaa-mrms-reanalysis"
+# SHA-256 of the leaf certificate of that host, which expired on 2024-04-23.
+_REANALYSIS_CERTIFICATE = (
+    "DC:BA:93:52:1E:12:A7:C3:58:5A:2B:F1:6F:E6:2A:9C:63:B3:9F:33:8B:9B:75:BB:FD:7E:AE:A4:3F:7C:94:14"
+)
 _SERVER_ZONE = "America/Chicago"
 _MARK_FORM = "%Y-%m-%d %H:%M"
 _ROW = re.compile(
@@ -129,10 +136,10 @@ class MrmsReanalysis(Adapter):
     archive: str = _REANALYSIS
 
     def make_source(self) -> Any:
-        """A web source whose mark is the header of the time of last change."""
+        """A web source with the mark from the time of last change and the server's certificate pinned."""
         from hydro_fetch.acquisition.transfer import WebSource
 
-        return WebSource(mark_header="Last-Modified")
+        return WebSource(mark_header="Last-Modified", expired_certificate=(_REANALYSIS_HOST, _REANALYSIS_CERTIFICATE))
 
     @replaces(
         "_old_code_to_refactor/hpc/aa_download_mrms_nssl.sh:1-36",
