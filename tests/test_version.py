@@ -5,6 +5,7 @@ from __future__ import annotations
 import shutil
 import subprocess
 import sys
+import sysconfig
 from pathlib import Path
 
 import pytest
@@ -39,10 +40,15 @@ def test_each_commit_and_tag_gives_its_own_version(tmp_path):
     _run(*git, "add", "-A", cwd=repo)
     _run("uv", "venv", "-q", "--python", sys.executable, ".venv", cwd=repo)
     python = repo / ".venv/bin/python"
+    # The build tools of this environment, so that a test run downloads nothing. A path line in
+    # a .pth file does not run the other .pth files there, so its installed package stays unseen.
+    purelib = Path(_run(python, "-c", "import sysconfig; print(sysconfig.get_path('purelib'))", cwd=repo))
+    (purelib / "build-tools.pth").write_text(sysconfig.get_path("purelib") + "\n", encoding="utf-8")
+    install = ("uv", "pip", "install", "-q", "--python", python, "--no-deps", "--no-build-isolation", "-e", ".")
 
     def commit_and_install() -> tuple[str, str]:
         _run(*git, "-c", hooks, "commit", "-q", "--allow-empty", "-m", "state", cwd=repo)
-        _run("uv", "pip", "install", "-q", "--python", python, "--no-deps", "-e", ".", cwd=repo)
+        _run(*install, cwd=repo)
         head = _run("git", "rev-parse", "HEAD", cwd=repo)
         return _run(python, "-c", PRINT_VERSION, cwd=tmp_path), head
 
@@ -52,7 +58,7 @@ def test_each_commit_and_tag_gives_its_own_version(tmp_path):
     assert f"+g{first_head[:7]}" in first
     assert f"+g{second_head[:7]}" in second
     _run(*git, "tag", "v1.2.3", cwd=repo)
-    _run("uv", "pip", "install", "-q", "--python", python, "--no-deps", "-e", ".", cwd=repo)
+    _run(*install, cwd=repo)
     assert _run(python, "-c", PRINT_VERSION, cwd=tmp_path) == "1.2.3"
 
 
