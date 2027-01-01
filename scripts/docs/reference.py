@@ -374,7 +374,7 @@ def _registry_entries(sources: Sources, entries: dict[str, Entry]) -> None:
         entries[entry.name] = entry
 
     for name, decision in sources.registry.decisions.items():
-        options = [f"{_code(key)} ({option.state})" for key, option in decision.options.items()]
+        options = [f"{_code(key)} ({_code(option.state)})" for key, option in decision.options.items()]
         default = (
             f"{_code(decision.default)}: {decision.ground}" if decision.default else "none; a selection is required"
         )

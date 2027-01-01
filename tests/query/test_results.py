@@ -119,7 +119,7 @@ def product(
             physical=physical,
             extension={"feature_id": features, "feature_authority": "NOAA CO-OPS"} if features else {},
         ),
-        origin=FromParents([ParentArtifact(orphan)], [MethodStep("method", "nearest", produces=("rain",))], {}),
+        origin=FromParents([ParentArtifact(orphan)], [MethodStep("spatial_method", "nearest", produces=("rain",))], {}),
         run_context=RUN,
     )
 
@@ -383,7 +383,7 @@ def test_an_entry_gives_the_facts_its_registry_and_steps_give():
             "input": "stage",
             "class": "time_series",
             "timestep": "P1D",
-            "steps": [{"decision": "reducer", "option": "mean"}],
+            "steps": [{"decision": "temporal_reducer", "option": "mean"}],
         },
     }
 

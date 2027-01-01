@@ -142,8 +142,8 @@ A target cell gets a value only when the share of its area that was measured rea
 no value. `bilinear` refuses target cells that are too wide for its setting `margin_cells`.
 
 The `reducer` is a step of `temporal_reducer`, as above, and is needed when a wanted period takes
-from several values. Where each wanted period lies in one period of the variable, leave the reducer
-out and give `smallest_share` to `align` itself. The option `within_period` of the decision
+from several values; `sum_scaled_up`, which takes no `smallest_share`, is refused. Where each wanted
+period lies in one period of the variable, leave the reducer out and give `smallest_share` to `align` itself. The option `within_period` of the decision
 `time_axis` then gives each wanted period that value: a rate keeps its value, and an amount is
 divided in proportion to the time. A level over a period is not held over a shorter one: that is
 refused.

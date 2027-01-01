@@ -293,6 +293,10 @@ class _Plan:
     role: str
 
 
+# The decision that holds the options of each part of an alignment.
+DECISION_OF_PART = {"method": "spatial_method", "reducer": "temporal_reducer"}
+
+
 def _choice(
     name: str | None,
     settings: Mapping[str, Any],
@@ -300,7 +304,7 @@ def _choice(
     registry: Registry,
     problems: list[Problem],
 ) -> tuple[str, str] | None:
-    """Check the method or the reducer by the registry like any other choice."""
+    """Check the method or the reducer by the registry like any other choice of its decision."""
     where = f"alignment.{part}"
     if name is None:
         problems.append(Problem(where, f"an alignment states its {part}", name))
@@ -309,6 +313,8 @@ def _choice(
         found = find_option(name, GIVES_PRODUCT, registry=registry)
         if found is None:
             raise ValueError("the registry holds no such option for a product")
+        if found[0] != DECISION_OF_PART[part]:
+            raise ValueError(f"the {part} of an alignment is an option of {DECISION_OF_PART[part]}")
         resolve(*found, dict(settings), registry=registry)
     except ValueError as exc:
         problems.append(Problem(where, str(exc), name))

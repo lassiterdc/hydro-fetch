@@ -54,7 +54,7 @@ def test_a_finished_monthly_product_is_compared_by_calendar_months(tmp_path):
     data.to_netcdf(orphan)
     path = emit(
         Artifact(data, tmp_path / "monthly.nc", "grid", "netcdf", extent, extent, ["rain"], physical=physical),
-        origin=FromParents([ParentArtifact(orphan)], [MethodStep("method", "nearest", produces=("rain",))], {}),
+        origin=FromParents([ParentArtifact(orphan)], [MethodStep("spatial_method", "nearest", produces=("rain",))], {}),
         run_context=RUN,
     )
     monthly = facts_of_files("monthly", [path])
