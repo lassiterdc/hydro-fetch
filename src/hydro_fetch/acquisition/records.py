@@ -24,7 +24,7 @@ import os
 import re
 import secrets
 import shutil
-from collections.abc import Iterable
+from collections.abc import Iterable, Mapping
 from dataclasses import dataclass, replace
 from pathlib import Path
 from typing import Any
@@ -54,7 +54,9 @@ __all__ = [
     "current_states",
     "file_path",
     "held",
+    "held_files",
     "history",
+    "is_intact",
     "missing_files",
     "newest_record",
     "publish_unit",
@@ -752,7 +754,8 @@ def _hash_file(path: Path) -> str:
     return digest.hexdigest()
 
 
-def _is_intact(path: Path, length: int, sha256: str) -> bool:
+def is_intact(path: Path, length: int, sha256: str) -> bool:
+    """Whether ``path`` is a file with this length and digest."""
     try:
         if not path.is_file() or path.stat().st_size != length:
             return False
@@ -761,36 +764,34 @@ def _is_intact(path: Path, length: int, sha256: str) -> bool:
         return False
 
 
-def held(root: str | Path, archive: str, name: str, mark: str | None) -> RetrievedFile | None:
-    """Return the held file of ``name`` when the archive's record still describes it by ``mark``.
+def held_files(root: str | Path, archive: str, marks: Mapping[str, str | None]) -> dict[str, RetrievedFile]:
+    """Return, by name, each held file of ``marks`` that the archive's record still describes by its mark.
 
-    The file is held only when the current state of ``name`` is a digest, the mark recorded with
-    that state equals ``mark`` and is not null, and the bytes at its recorded path still have the
-    recorded length and digest. Returns None otherwise. Equal marks at two archives never meet,
-    because the archive is part of the question.
+    A file is held only when the current state of its name is a digest, the mark recorded with that
+    state equals the given one and is not null, and the bytes at its recorded path still have the
+    recorded length and digest. The history is read once for all names. Equal marks at two archives
+    never meet, because the archive is part of the question.
     """
     check_name(archive, "archive")
-    if not isinstance(name, str) or not name or mark is None:
-        return None
-    holder: RetrievedFile | None = None
+    wanted = {name: mark for name, mark in marks.items() if name and mark is not None}
+    if not wanted:
+        return {}
+    holders: dict[str, RetrievedFile] = {}
     for entry in history(root, archive):
         if isinstance(entry, RetrievalRecord):
-            for item in entry.files:
-                if item.name == name:
-                    holder = item
-        elif entry.name == name:
-            holder = None
-    if holder is None or holder.mark is None or holder.mark != mark:
-        return None
-    path = Path(root) / holder.path
-    try:
-        if not path.is_file() or path.stat().st_size != holder.length:
-            return None
-        if _hash_file(path) != holder.sha256:
-            return None
-    except OSError:
-        return None
-    return holder
+            holders.update((item.name, item) for item in entry.files if item.name in wanted)
+        else:
+            holders.pop(entry.name, None)
+    return {
+        name: item
+        for name, item in holders.items()
+        if item.mark == wanted[name] and is_intact(Path(root) / item.path, item.length, item.sha256)
+    }
+
+
+def held(root: str | Path, archive: str, name: str, mark: str | None) -> RetrievedFile | None:
+    """Return the file of ``name`` when :func:`held_files` holds it by ``mark``, or None."""
+    return held_files(root, archive, {name: mark}).get(name)
 
 
 def compare(
@@ -860,7 +861,7 @@ def _place(root: Path, run: str, source_rel: str, final_rel: str, *, length: int
     source = root / source_rel
     final = root / final_rel
     fresh = _is_new_download(source_rel, run)
-    if _is_intact(final, length, sha256):
+    if is_intact(final, length, sha256):
         if fresh and source != final:
             source.unlink(missing_ok=True)
         return
@@ -869,7 +870,7 @@ def _place(root: Path, run: str, source_rel: str, final_rel: str, *, length: int
         try:
             os.replace(source, final)
         except FileNotFoundError:
-            if _is_intact(final, length, sha256):
+            if is_intact(final, length, sha256):
                 return
             raise
         return

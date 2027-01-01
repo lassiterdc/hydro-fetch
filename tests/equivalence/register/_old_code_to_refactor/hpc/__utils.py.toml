@@ -55,6 +55,7 @@ digest = "lines-inclusive:1:1f1624aaef7342ff2927d4276c8379e4f540f0386306642ccb4a
 verdict = "scope-in"
 reason = "Clips one grid to another grid's bounding box."
 system = "query"
+parts = [{lines = [101, 103], system = "acquisition", holds = "cut to the rectangle"}]
 obvious = "Clips one grid to another grid's bounding box."
 
 [[item]]

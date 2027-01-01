@@ -9,6 +9,7 @@ import socket
 import ssl
 import threading
 import time
+import tracemalloc
 from datetime import UTC, datetime, timedelta
 from email.utils import format_datetime
 from pathlib import Path
@@ -23,6 +24,7 @@ from hydro_fetch.acquisition.transfer import (
     Lacking,
     Listed,
     LocalSource,
+    Refused,
     Repetition,
     S3Source,
     TooLarge,
@@ -233,7 +235,7 @@ def test_web_broken_download_is_repeated_from_the_start(tmp_path):
 
     def respond(request: Request) -> Answer:
         if len(server.requests) == 1:
-            return Answer(body=body, break_after=len(body) // 2, close=True)
+            return Answer(body=body, headers={"ETag": '"m"'}, break_after=len(body) // 2, close=True)
         return Answer(body=body, headers={"ETag": '"m"'})
 
     server = Server(respond)
@@ -1081,3 +1083,41 @@ def test_most_bytes_counts_what_stands_in_the_folder_and_clear_unit_empties_it(t
     )
     assert [item.name for item in fetched] == ["a.bin"]
     assert (folder / "a.bin").read_bytes() == b"a" * 6
+
+
+# --- large replies and headers alone --------------------------------------------------------
+
+
+def test_web_large_reply_is_written_without_being_held_in_memory(tmp_path):
+    body = b"x" * (16 * 1024 * 1024)
+    wanted = digest(body)
+    with Server(lambda request: Answer(body=body)) as server:
+        listed = Listed("big", server.address("/big"), None, len(body))
+        tracemalloc.start()
+        try:
+            [fetched] = fetch_files(
+                WebSource(), [listed], tmp_path, repetition=Repetition(), sleep=time.sleep, clock=Clock()
+            )
+            _, peak = tracemalloc.get_traced_memory()
+        finally:
+            tracemalloc.stop()
+
+    assert fetched.sha256 == wanted
+    assert peak < len(body) // 4
+
+
+def test_web_head_asks_for_headers_alone_and_raises_for_another_status():
+    def respond(request: Request) -> Answer:
+        if request.path == "/there":
+            return Answer(status=302, headers={"Location": "/here"})
+        if request.path == "/here":
+            return Answer(headers={"Content-Length": "7", "Last-Modified": "then"}, omit_length=True)
+        return Answer(status=404)
+
+    with Server(respond) as server:
+        reply = WebSource().head(server.address("/there"))
+        with pytest.raises(Refused):
+            WebSource().head(server.address("/gone"))
+
+    assert (reply.headers["Content-Length"], reply.content) == ("7", b"")
+    assert [request.method for request in server.requests] == ["HEAD", "HEAD", "HEAD"]

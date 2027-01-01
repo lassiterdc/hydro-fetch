@@ -112,6 +112,7 @@ CASES: dict[str, Callable[[Path], Any]] = {
     "datasets_supply_the_quantity": _fetch({"rain": _entry("no_such")}),
     "datum_only_for_a_level": _fetch({"rain": _entry(datum="MLLW")}),
     "dataset_without_a_grid_needs_a_station": _fetch({"tide": _entry("tide_gauges", stations=None)}),
+    "one_datum_for_a_station": _fetch({"a": _entry("tide_gauges"), "b": _entry("tide_gauges", datum="NAVD88")}),
     "step_gives_a_product": _fetch({"rain": _entry("radar", _step("description", "check"))}, registry=PLAIN),
     "step_has_its_feature_file": _fetch({"basins": _entry("totals", AREA)}),
     "feature_file_is_used": _fetch({"basins": _entry("totals", SUM, features=FEATURES)}),

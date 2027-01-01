@@ -70,10 +70,13 @@ class _Handler(http.server.BaseHTTPRequestHandler):
     def log_message(self, format: str, *args: Any) -> None:  # noqa: A002
         return
 
+    def do_HEAD(self) -> None:  # noqa: N802
+        self.do_GET()
+
     def do_GET(self) -> None:  # noqa: N802
         parsed = urlsplit(self.path)
         request = Request(
-            method="GET",
+            method=self.command,
             target=self.path,
             path=parsed.path,
             query=parse_qs(parsed.query, keep_blank_values=True),
@@ -103,6 +106,8 @@ class _Handler(http.server.BaseHTTPRequestHandler):
             for name, value in headers.items():
                 self.send_header(name, value)
             self.end_headers()
+            if self.command == "HEAD":
+                return
             payload = answer.body if answer.break_after is None else answer.body[: answer.break_after]
             if answer.chunked:
                 if payload:

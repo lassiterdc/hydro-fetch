@@ -418,7 +418,7 @@ def _registry_entries(sources: Sources, entries: dict[str, Entry]) -> None:
             ("Version", str(dataset.version or "none")),
             ("How it arose", dataset.arose),
         ]
-        add(Entry(f"dataset:{name}", dataset.text, dataset.state, facts=facts))
+        add(Entry(f"dataset:{name}", dataset.text, _code(dataset.state), facts=facts))
 
 
 def _form_entries(sources: Sources, entries: dict[str, Entry]) -> None:

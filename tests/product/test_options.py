@@ -1,8 +1,10 @@
 import json
 import warnings
+from datetime import date
 
 import pytest
 
+from hydro_fetch.product.grid import Grid
 from hydro_fetch.product.options import (
     KnownIssueWarning,
     OptionRefused,
@@ -222,7 +224,38 @@ def test_shipped_registry_loads_with_the_delivery_and_resampling_decisions():
         "time_axis",
         "spatial_method",
     }
-    assert dict(shipped.datasets) == {}
+    grid = Grid("EPSG:4326", (-130, -60), (20, 55), 7000, 3500)
+    api = "CO-OPS data API"
+
+    def level(name):
+        return {name: Quantity("level", "instant")}
+
+    assert {
+        name: (item.state, dict(item.quantities), item.version, item.first_day, item.grid)
+        for name, item in shipped.datasets.items()
+    } == {
+        "mrms_v12": ("supported", {"rainfall_rate": Quantity("rate", "instant")}, "12", date(2020, 10, 15), grid),
+        "mrms_pass2_1hr": (
+            "supported",
+            {"rainfall": Quantity("amount", "period", "next_day")},
+            "12",
+            date(2020, 10, 15),
+            grid,
+        ),
+        "aorc": (
+            "supported",
+            {"rainfall": Quantity("amount", "period", "next_day")},
+            "1.1",
+            date(1979, 2, 1),
+            Grid("EPSG:4326", (-130 - 1 / 240, -60 + 1 / 240), (20 - 1 / 240, 55 + 1 / 240), 8401, 4201),
+        ),
+        "mrms_v11": ("enabled_future", {"rainfall_rate": Quantity()}, "11", None, None),
+        "mrms_reanalysis": ("enabled_future", {"rainfall_rate": Quantity()}, None, None, None),
+        "tide_gage_level_6min": ("supported", level("water_surface_elevation"), api, date(1990, 1, 1), None),
+        "tide_gage_level_1hr": ("supported", level("water_surface_elevation"), api, date(1854, 1, 1), None),
+        "tide_gage_prediction_6min": ("supported", level("astronomical_tide"), api, date(1854, 1, 1), None),
+        "tide_gage_high_low": ("enabled_future", {"water_surface_elevation": Quantity()}, None, None, None),
+    }
     assert shipped.units == {"rate": "mm/h", "amount": "mm", "level": "m"}
     assert shipped.shared.value_version == "1"
 

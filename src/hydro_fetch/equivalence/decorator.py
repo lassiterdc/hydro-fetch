@@ -203,7 +203,21 @@ def _exact_agrees(name: str, old_value: Mapping[str, Any], new_value: Mapping[st
     return comparison.agrees
 
 
+def _stored_output(root: Path, item: str, case: str, output: str) -> bool:
+    """Whether a stored old value of the item holds this output on this case.
+
+    One item can have several declarations, each with its own cases and outputs. An entry that
+    belongs to another of them is known by the value stored for it.
+    """
+    try:
+        stored = reference_values.load(root, item, case, "old")
+    except reference_values.ReferenceValueError:
+        return False
+    return output in (stored.outputs or {})
+
+
 def _check_rulings(
+    root: Path,
     files: Mapping[str, Any],
     rules: rulings.Rulings,
     declaration: Declaration,
@@ -214,11 +228,14 @@ def _check_rulings(
     for number, entry in enumerate(rules.entries, 1):
         where = f"{rules.path}: entry {number} ({entry.kind} {entry.item} {entry.output})"
         if entry.item == declaration.item:
-            if entry.output not in outputs:
-                raise rulings.RulingError(f"{where}: no output {entry.output!r} exists for {entry.item}")
             for case in entry.cases:
-                if case not in cases:
-                    raise rulings.RulingError(f"{where}: no case {case!r} exists for {entry.item}")
+                if case in cases and entry.output in outputs:
+                    continue
+                if _stored_output(root, entry.item, case, entry.output):
+                    continue
+                if entry.output not in outputs:
+                    raise rulings.RulingError(f"{where}: no output {entry.output!r} exists for {entry.item}")
+                raise rulings.RulingError(f"{where}: no case {case!r} exists for {entry.item}")
         else:
             item = parse_key(entry.item)
             if [item.first, item.last] not in files.get(item.path, {}).get("items", []):
@@ -318,7 +335,7 @@ def _run(
                     raise _void("the comparison failed", error) from error
 
     rules = rulings.read(root)
-    _check_rulings(files, rules, declaration, tuple(old_value), tuple(declaration.cases))
+    _check_rulings(root, files, rules, declaration, tuple(old_value), tuple(declaration.cases))
 
     answers: list[report.OutputAnswers] = []
     names = sorted(set(old_value) | set(new_map) | set(comparison.only_old) | set(comparison.only_new), key=str)

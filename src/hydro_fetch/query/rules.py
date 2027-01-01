@@ -663,6 +663,57 @@ def dataset_without_a_grid_needs_a_station(use: entries.DatasetUse) -> Iterator[
         yield (use.label,), message, use.entry.get("stations")
 
 
+def _reached(products: Mapping[str, Mapping[str, Any]], top: str) -> Iterator[tuple[str, Mapping[str, Any]]]:
+    """Yield ``top`` and every entry it reads, through its input or the inputs of its steps."""
+    labels = [top]
+    for label in labels:  # grows while it is walked
+        entry = products[label]
+        yield label, entry
+        targets = [entry.get("input")]
+        for _, step in _items(entry.get("steps")):
+            if isinstance(step.get("inputs"), Mapping):
+                targets += step["inputs"].values()
+        labels += [
+            target for target in targets if isinstance(target, str) and target in products and target not in labels
+        ]
+
+
+@rule(
+    "FetchConfig",
+    _FETCH,
+    "products.*.datum",
+    "products.*.stations",
+    "products.*.datasets",
+    text="The entries that ask one station of a dataset state one vertical datum.",
+)
+def one_datum_for_a_station(reading: Reading) -> Iterator[_Problem]:
+    # A look-up is of one dataset and station, so its one listing can hold the files of one datum.
+    products = dict(_entry_mappings(reading.raw))
+    asked: dict[tuple[str, str], tuple[str, str]] = {}
+    refused: set[tuple[str, str]] = set()
+    for top, outer in products.items():
+        for label, entry in _reached(products, top):
+            datasets = entry.get("datasets")
+            try:
+                datum = entries.datum_text(entry.get("datum"))
+            except ValueError:
+                continue
+            if datum is None or not _names(datasets):
+                continue
+            stations = [
+                str(item["id"]) for part in (entry, outer) for _, item in _items(part.get("stations")) if "id" in item
+            ]
+            for key in [(dataset, station) for dataset in datasets for station in stations]:
+                first, named = asked.setdefault(key, (datum, label))
+                if datum != first and key not in refused:
+                    refused.add(key)
+                    message = (
+                        f"station {key[1]} of dataset {key[0]!r} is asked with the datum {first!r} by entry "
+                        f"{named!r} and {datum!r} by entry {label!r}; one station takes one datum"
+                    )
+                    yield ("products", label, "datum"), message, datum
+
+
 @rule(
     "followed.step",
     _FETCH,

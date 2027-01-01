@@ -89,6 +89,7 @@
     - hydro_fetch.query.rules.step_choice_fits_the_registry
     - hydro_fetch.query.rules.preserved_step_is_accepted
     - hydro_fetch.query.rules.dataset_without_a_grid_needs_a_station
+    - hydro_fetch.query.rules.one_datum_for_a_station
     - hydro_fetch.query.rules.step_gives_a_product
     - hydro_fetch.query.rules.step_has_its_feature_file
     - hydro_fetch.query.rules.feature_file_is_used
@@ -156,3 +157,12 @@
 - in: hydro_fetch.resampling.align.align
   call: step(current, run, **time_step.settings)
   options_of: [resampling]
+- in: hydro_fetch.acquisition.transfer.WebSource._attempt
+  call: clock()
+  functions: [hydro_fetch.acquisition.transfer._utcnow]
+- in: hydro_fetch.acquisition.transfer.WebSource._declared_length
+  call: self.mark_form(mark)
+  from_caller: "the adapter that creates the source gives the form of its mark"
+- in: hydro_fetch.acquisition.transfer.WebSource.list
+  call: read_page(reply)
+  from_caller: "each adapter gives the reader of its own listing pages"

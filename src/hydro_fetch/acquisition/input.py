@@ -1,6 +1,6 @@
 """The description of an input, opening it through the caller's reader, and the cut to a rectangle.
 
-An input is plain data: the name of a store, either an archive and record number or the
+An input is plain data: the name of a store, either an archive and record numbers or the
 relative path of a product, the days, and a rectangle in the coordinates of the grid (or
 none for data without a grid). ``open_input`` resolves the store root by name, asks the
 caller's reader to open the files without reading their values, and cuts the dataset to the
@@ -11,7 +11,8 @@ from the registered grid: the first centre and the step are read back as fractio
 cell edge is the double nearest to its exact value, and a side of the rectangle touches the
 cell beyond an edge exactly when it lies beyond that double. ``rioxarray``'s ``clip_box``
 then receives a box a quarter cell inside the first and last touched cells, so rounding can
-never add or drop one.
+never add or drop one. For a registered grid without an opened dataset, :func:`touched_cells`
+gives the same cells and :func:`cell_bounds` the same edges.
 """
 
 from __future__ import annotations
@@ -36,7 +37,9 @@ from hydro_fetch.acquisition.records import (
     missing_files,
     read_record,
 )
+from hydro_fetch.markers import replaces
 from hydro_fetch.product.canonical import canonical_json
+from hydro_fetch.product.grid import Grid
 from hydro_fetch.product.record import SIDECAR_SUFFIX
 
 __all__ = [
@@ -45,11 +48,13 @@ __all__ = [
     "InputError",
     "InputFile",
     "OutsideGrid",
+    "cell_bounds",
     "cut",
     "open_input",
+    "touched_cells",
 ]
 
-_DESCRIPTION_KEYS = frozenset({"store", "archive", "record", "product", "days", "rectangle"})
+_DESCRIPTION_KEYS = frozenset({"store", "archive", "records", "product", "days", "rectangle"})
 _LIMIT = 1_000_000
 _TOLERANCE_CELLS = 1e-9
 _HALF = Fraction(1, 2)
@@ -108,18 +113,19 @@ def _check_store(value: Any) -> str:
 
 @dataclass(frozen=True)
 class InputDescription:
-    """Plain data that names one input: a store, a record or product, the days and a rectangle.
+    """Plain data that names one input: a store, records or a product, the days and a rectangle.
 
     ``store`` is the name of a store root in the mapping ``open_input`` receives, so the
-    description holds no path of a machine. Exactly one of (``archive`` and ``record``) or
-    ``product`` (a relative path inside the store) is given. ``days`` are day texts as the
+    description holds no path of a machine. Exactly one of (``archive`` and ``records``) or
+    ``product`` (a relative path inside the store) is given. ``records`` are numbers of entries
+    of that one archive. ``days`` are day texts as the
     retrieval record holds them, and ``rectangle`` is west, south, east, north in the
     coordinates of the grid, or None for data without a grid.
     """
 
     store: str
     archive: str | None = None
-    record: int | None = None
+    records: tuple[int, ...] | None = None
     product: str | None = None
     days: tuple[str, ...] = ()
     rectangle: tuple[float, float, float, float] | None = None
@@ -138,19 +144,25 @@ class InputDescription:
         object.__setattr__(self, "days", days)
         if self.rectangle is not None:
             object.__setattr__(self, "rectangle", _check_rectangle(self.rectangle))
-        has_record = self.archive is not None or self.record is not None
+        has_record = self.archive is not None or self.records is not None
         has_product = self.product is not None
         if has_record == has_product:
-            raise InputError("an input description names either an archive and record number or a product")
+            raise InputError("an input description names either an archive and record numbers or a product")
         if has_product:
             _check_product_path(self.product)
             return
-        if self.archive is None or self.record is None:
-            raise InputError("an input description names both an archive and a record number")
+        if self.archive is None or self.records is None:
+            raise InputError("an input description names both an archive and record numbers")
         if not isinstance(self.archive, str) or not self.archive:
             raise InputError(f"an archive must be text, not {self.archive!r}")
-        if isinstance(self.record, bool) or not isinstance(self.record, int) or self.record < 1:
-            raise InputError(f"a record number must be an integer of at least 1, not {self.record!r}")
+        if not isinstance(self.records, list | tuple) or not self.records:
+            raise InputError(f"records must be a list of record numbers, not {self.records!r}")
+        records = tuple(self.records)
+        if any(isinstance(item, bool) or not isinstance(item, int) or item < 1 for item in records):
+            raise InputError(f"a record number must be an integer of at least 1, not {self.records!r}")
+        if len(set(records)) != len(records):
+            raise InputError(f"a record number is given twice in {self.records!r}")
+        object.__setattr__(self, "records", records)
 
     def to_json(self) -> str:
         """Return the description as canonical JSON text that carries it between processes."""
@@ -158,7 +170,7 @@ class InputDescription:
             {
                 "store": self.store,
                 "archive": self.archive,
-                "record": self.record,
+                "records": None if self.records is None else list(self.records),
                 "product": self.product,
                 "days": list(self.days),
                 "rectangle": None if self.rectangle is None else list(self.rectangle),
@@ -183,7 +195,7 @@ class InputDescription:
             return cls(
                 store=data["store"],
                 archive=data.get("archive"),
-                record=data.get("record"),
+                records=data.get("records"),
                 product=data.get("product"),
                 days=data.get("days", ()),
                 rectangle=data.get("rectangle"),
@@ -368,6 +380,22 @@ def _clip_coordinates_only(
     return data.isel({x_dim: x_positions, y_dim: y_positions})
 
 
+@replaces(
+    "_old_code_to_refactor/from_multidriver_swg/_a2_dwnld_aorc_pre_mrms.py:50-68",
+    pair_id="aorc-box-cut",
+)
+@replaces(
+    "_old_code_to_refactor/hpc/_i_extract_mrms_at_gages.py:69-145",
+    pair_id="gage-box-cut",
+)
+@replaces(
+    "_old_code_to_refactor/hpc/__utils.py:94-104",
+    pair_id="grid-box-cut",
+)
+@replaces(
+    "_old_code_to_refactor/hpc/_da2_resampling_to_same_tstep.py:208-214",
+    pair_id="domain-box-cut",
+)
 def cut(data: xr.Dataset | xr.DataArray, rectangle: Sequence[float]) -> xr.Dataset | xr.DataArray:
     """Cut ``data`` to the cells touched by ``rectangle`` (west, south, east, north).
 
@@ -403,6 +431,38 @@ def cut(data: xr.Dataset | xr.DataArray, rectangle: Sequence[float]) -> xr.Datas
     )
 
 
+def _registered_axis(name: str, edges: tuple[float, float], count: int) -> _Axis:
+    low, high = (Fraction(edge).limit_denominator(_LIMIT) for edge in edges)
+    step = (high - low) / count
+    return _Axis(name=name, first=low + step / 2, step=step, length=count)
+
+
+def touched_cells(grid: Grid, rectangle: Sequence[float]) -> tuple[tuple[int, int], tuple[int, int]]:
+    """Return the cells of a registered grid that ``rectangle`` touches, as :func:`cut` would.
+
+    The result is the first and last column counted from the west, then the first and last row
+    counted from the south. A rectangle beside the grid raises :class:`OutsideGrid`.
+    """
+    west, south, east, north = _check_rectangle(rectangle)
+    columns = _registered_axis("x", grid.x, grid.nx).touched(west, east)
+    rows = _registered_axis("y", grid.y, grid.ny).touched(south, north)
+    if columns is None or rows is None:
+        raise OutsideGrid(f"the rectangle {rectangle!r} lies beside the grid or shares only an edge with it")
+    return columns, rows
+
+
+def cell_bounds(grid: Grid, columns: tuple[int, int], rows: tuple[int, int]) -> tuple[float, float, float, float]:
+    """Return west, south, east and north of a block of cells of a registered grid.
+
+    ``columns`` and ``rows`` are the first and last cell, counted as :func:`touched_cells` counts
+    them. Each side is the double nearest to its exact value, so the block shares an edge exactly
+    with the cell beside it and with a rectangle that touches no cell of it.
+    """
+    x = _registered_axis("x", grid.x, grid.nx)
+    y = _registered_axis("y", grid.y, grid.ny)
+    return (x._lo(columns[0]), y._lo(rows[0]), x._hi(columns[1]), y._hi(rows[1]))
+
+
 def _read_sidecar(path: Path) -> Any:
     sidecar = path.with_name(path.name + SIDECAR_SUFFIX)
     try:
@@ -423,10 +483,11 @@ def open_input(
 ) -> Input:
     """Open the input ``description`` through ``reader`` and return it, cut to its rectangle.
 
-    For a record the files that hold one of the days are handed to ``reader`` as
+    For records the files that hold one of the days are handed to ``reader`` as
     :class:`InputFile` values, each with its facts and its local path; a missing file is
-    refused with the name of the first one missing. For a product ``reader`` receives its
-    local path. With a rectangle the dataset is cut by :func:`cut`; without one it is handed
+    refused with the name of the first one missing, and so are two records that hold one name
+    with different content. ``facts`` is then the list of the records. For a product ``reader``
+    receives its local path. With a rectangle the dataset is cut by :func:`cut`; without one it is handed
     on as the reader returned it, and none of the grid checks runs. The caller closes the
     dataset.
     """
@@ -441,24 +502,25 @@ def open_input(
         facts = _read_sidecar(path)
         data = reader(path)
     else:
-        archive = description.archive
-        number = description.record
-        assert archive is not None and number is not None  # an InputDescription holds one or the other
-        entry = read_record(root, archive, number)
-        if not isinstance(entry, RetrievalRecord):
-            raise InputError(
-                f"record {description.record} of archive {description.archive!r} is not a retrieval record"
-            )
+        archive, numbers = description.archive, description.records
+        assert archive is not None and numbers is not None  # an InputDescription holds one or the other
         wanted = set(description.days)
-        selected = tuple(item for item in entry.files if wanted.intersection(item.days))
-        missing = missing_files(root, replace(entry, files=selected))
-        if missing:
-            raise InputError(
-                f"the first missing file of record {description.record} of archive "
-                f"{description.archive!r} is {missing[0]!r}"
-            )
-        files = tuple(InputFile(facts=item, path=file_path(root, item)) for item in selected)
-        facts = entry
+        entries: list[RetrievalRecord] = []
+        selected: dict[str, RetrievedFile] = {}
+        for number in numbers:
+            entry = read_record(root, archive, number)
+            if not isinstance(entry, RetrievalRecord):
+                raise InputError(f"record {number} of archive {archive!r} is not a retrieval record")
+            held = tuple(item for item in entry.files if wanted.intersection(item.days))
+            missing = missing_files(root, replace(entry, files=held))
+            if missing:
+                raise InputError(f"the first missing file of record {number} of archive {archive!r} is {missing[0]!r}")
+            for item in held:
+                if selected.setdefault(item.name, item).sha256 != item.sha256:
+                    raise InputError(f"the records of archive {archive!r} differ on the file {item.name!r}")
+            entries.append(entry)
+        files = tuple(InputFile(facts=item, path=file_path(root, item)) for item in selected.values())
+        facts = entries
         data = reader(files)
     if description.rectangle is not None:
         try:

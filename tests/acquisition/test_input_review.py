@@ -32,7 +32,7 @@ def make_store(root, *, content: bytes, recorded_length: int) -> InputDescriptio
         archive="mrms", unit="u1", claim=1, run="run-a", job="job-a", kept=True, previous=None, files=(item,)
     )
     append(root, "mrms", entry, 1)
-    return InputDescription(store="raw", archive="mrms", record=1, days=(DAY,))
+    return InputDescription(store="raw", archive="mrms", records=(1,), days=(DAY,))
 
 
 def test_a_file_shorter_than_its_record_is_refused_as_missing(tmp_path):
@@ -58,7 +58,7 @@ def test_coordinates_only_dataset_with_named_spatial_dimensions_is_cut():
 def test_the_opened_dataset_is_closed_when_the_cut_is_refused(tmp_path):
     description = make_store(tmp_path, content=b"ok", recorded_length=2)
     description = InputDescription(
-        store="raw", archive="mrms", record=1, days=description.days, rectangle=(100.0, 100.0, 101.0, 101.0)
+        store="raw", archive="mrms", records=(1,), days=description.days, rectangle=(100.0, 100.0, 101.0, 101.0)
     )
     centres = np.arange(4, dtype=np.float64)
     data = xr.Dataset(coords={"latitude": centres, "longitude": centres}).rio.write_crs("EPSG:4326")

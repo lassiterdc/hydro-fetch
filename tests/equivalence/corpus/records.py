@@ -301,6 +301,16 @@ def _with_changed_value(outputs: Mapping[str, Any]) -> tuple[str, dict[str, Any]
     return None
 
 
+def _with_value_where_empty(outputs: Mapping[str, Any]) -> tuple[str, dict[str, Any]] | None:
+    """A legacy result that is empty holds no value to change, so a value put into it has to be refused."""
+    for name in sorted(outputs, key=str):
+        value = outputs[name]
+        if isinstance(value, xr.DataArray) and value.size == 0:
+            filled = xr.DataArray(np.zeros((1,) * value.ndim, value.dtype), dims=value.dims, name=value.name)
+            return name, {**outputs, name: filled}
+    return None
+
+
 def _with_changed_gap(outputs: Mapping[str, Any]) -> tuple[str, dict[str, Any]] | None:
     for name in sorted(outputs, key=str):
         changed = _mutated_value(outputs[name], _changed_array_gap)
@@ -348,7 +358,7 @@ def test_every_declared_comparison_refuses_a_changed_value():
         assert record.outputs is not None, f"{comparison.where}: no legacy result is stored"
         outputs = dict(record.outputs)
 
-        value_change = _with_changed_value(outputs)
+        value_change = _with_changed_value(outputs) or _with_value_where_empty(outputs)
         assert value_change is not None, f"{comparison.where}: no output can hold a changed value"
         name, mutated = value_change
         assert _refused_output(outputs[name], mutated[name]), (

@@ -6,7 +6,7 @@ relies: [function:hydro_fetch.product.identity.reconstruct_identity,
   function:hydro_fetch.product.container.payload_digest, function:hydro_fetch.delivery.deliver.deliver]
 -->
 
-Hydro Fetch is a Python package that records, compares and delivers rainfall and water-level products for hydrologic models. It has no download ready to use: it works on a product that you already have.
+Hydro Fetch is a Python package that records, compares and delivers rainfall and water-level products for hydrologic models. No download of it ends in a product yet: it works on a product that you already have.
 
 ## Installation
 <!-- passage: install

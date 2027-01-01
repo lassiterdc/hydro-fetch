@@ -1,9 +1,7 @@
 """Table of new code for the query system.
 
 Each entry takes the built inputs of one case and returns the named outputs of its item. ``bounds``
-is the four numbers of the new rectangle from ``query.region`` rounded to 1e-9 degree, and
-``clipped`` the input grid cut by the legacy rule (the coordinate lies in the rectangle) applied to
-the new rectangle. The column that names the gages is no constant of the package: a project states
+is the four numbers of the new rectangle from ``query.region`` rounded to 1e-9 degree. The column that names the gages is no constant of the package: a project states
 it, so its entry states the legacy name as a project would and reads a gage file that has that column.
 """
 
@@ -38,33 +36,14 @@ def _bounds(rectangle):
     return np.array([round(value, DECIMALS) for value in rectangle], dtype="float64")
 
 
-def _clipped(dataset, rectangle):
-    min_lon, min_lat, max_lon, max_lat = rectangle
-    inside = (
-        (dataset.latitude >= min_lat)
-        & (dataset.latitude <= max_lat)
-        & (dataset.longitude >= min_lon)
-        & (dataset.longitude <= max_lon)
-    )
-    return dataset.where(inside, drop=True).rainrate
-
-
 @entry(CLIP_OTHER)
 def _clip_other(inputs):
-    rectangle = _rectangle(inputs["frame"], inputs["grid"], None)
-    return {
-        "bounds": _bounds(rectangle),
-        "clipped": _clipped(inputs["dataset"], rectangle),
-    }
+    return {"bounds": _bounds(_rectangle(inputs["frame"], inputs["grid"], None))}
 
 
 @entry(CLIP_DOMAIN)
 def _clip_domain(inputs):
-    rectangle = _rectangle(inputs["frame"], inputs["grid"], query_region.Buffer(0.2, "degrees"))
-    return {
-        "bounds": _bounds(rectangle),
-        "clipped": _clipped(inputs["dataset"], rectangle),
-    }
+    return {"bounds": _bounds(_rectangle(inputs["frame"], inputs["grid"], query_region.Buffer(0.2, "degrees")))}
 
 
 @entry(OPTIONS, lines=((26, 27),))

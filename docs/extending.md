@@ -115,8 +115,7 @@ datasets:
     grid: {crs: EPSG:4326, x: [-130, -60], y: [20, 55], nx: 7000, ny: 3500}
 ```
 
-The entry describes the dataset and retrieves nothing; the code that retrieves it is yours, and the
-package has none for any source yet. Mark a dataset `supported` once code can retrieve it. Writing a
+The entry describes the dataset and retrieves nothing; the code that retrieves it lives in `src/hydro_fetch/acquisition/sources/`, and no page of this site shows how to write one. Mark a dataset `supported` once code can retrieve it. Writing a
 product from a dataset that is not listed as supported is refused.
 
 ## Add a product class

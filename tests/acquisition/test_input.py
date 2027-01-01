@@ -24,8 +24,10 @@ from hydro_fetch.acquisition.input import (
     OutsideGrid,
     cut,
     open_input,
+    touched_cells,
 )
 from hydro_fetch.acquisition.records import RetrievalRecord, RetrievedFile, append
+from hydro_fetch.product.grid import Grid
 
 LIMIT = 1_000_000
 DAY = "2026-12-29"
@@ -294,7 +296,7 @@ def open_store(root: Path, path: Path, engine: str, rectangle) -> tuple[InputDes
         path.with_name(path.name + ".provenance.json").write_text(json.dumps(sidecar), encoding="utf-8")
         return InputDescription(store="raw", product=rel, days=(DAY,), rectangle=rectangle), sidecar
     entry = write_record(root, "aorc", 1, (file_facts_for(root, rel),))
-    return InputDescription(store="raw", archive="aorc", record=1, days=(DAY,), rectangle=rectangle), entry
+    return InputDescription(store="raw", archive="aorc", records=(1,), days=(DAY,), rectangle=rectangle), entry
 
 
 def store_reader(engine: str):
@@ -340,7 +342,7 @@ def test_open_input_opens_netcdf_record_and_zarr_product_cut_and_keeps_values(tm
     result = open_input(description, stores={"raw": root}, reader=store_reader(engine))
     try:
         assert isinstance(result, Input)
-        assert result.facts == expected_facts
+        assert result.facts == (expected_facts if engine == "zarr" else [expected_facts])
         nx = base.sizes["longitude"]
         ny = base.sizes["latitude"]
         x_pos = np.arange(nx - i1, nx - i0) if falling else np.arange(i0, i1)
@@ -413,10 +415,10 @@ def test_open_input_record_selects_files_of_the_days_and_gives_facts_and_local_p
         seen.append(files)
         return sentinel
 
-    description = InputDescription(store="raw", archive="mrms", record=1, days=("2026-12-30",))
+    description = InputDescription(store="raw", archive="mrms", records=(1,), days=("2026-12-30",))
     result = open_input(description, stores={"raw": root}, reader=reader)
     assert result.data is sentinel
-    assert result.facts == entry
+    assert result.facts == [entry]
     assert len(seen) == 1
     assert len(seen[0]) == 1
     item = seen[0][0]
@@ -440,7 +442,7 @@ def test_open_input_record_refuses_first_missing_file_by_name(tmp_path):
         (root / rel).unlink()
 
     called = []
-    description = InputDescription(store="raw", archive="mrms", record=1, days=(DAY,))
+    description = InputDescription(store="raw", archive="mrms", records=(1,), days=(DAY,))
 
     def reader(arg):
         called.append(arg)
@@ -470,11 +472,13 @@ def test_table_without_grid_is_handed_on_unchanged_and_refused_with_rectangle(tm
     def reader(_files):
         return table
 
-    description = InputDescription(store="raw", archive="tides", record=1, days=(DAY,))
+    description = InputDescription(store="raw", archive="tides", records=(1,), days=(DAY,))
     result = open_input(description, stores={"raw": root}, reader=reader)
     assert result.data is table
 
-    with_rect = InputDescription(store="raw", archive="tides", record=1, days=(DAY,), rectangle=(0.0, 0.0, 1.0, 1.0))
+    with_rect = InputDescription(
+        store="raw", archive="tides", records=(1,), days=(DAY,), rectangle=(0.0, 0.0, 1.0, 1.0)
+    )
     with pytest.raises(InputError, match="dimensions"):
         open_input(with_rect, stores={"raw": root}, reader=reader)
 
@@ -517,7 +521,7 @@ def test_description_round_trips_json_without_a_machine_path():
     description = InputDescription(
         store="raw",
         archive="mrms",
-        record=2,
+        records=(2,),
         days=(DAY, "2026-12-30"),
         rectangle=(-130.0, 35.0, -129.5, 35.5),
     )
@@ -561,7 +565,7 @@ def test_description_refuses_absolute_or_escaping_product_paths(bad):
 )
 def test_description_refuses_a_rectangle_without_width_or_height(rectangle):
     with pytest.raises(InputError):
-        InputDescription(store="raw", archive="mrms", record=1, days=(DAY,), rectangle=rectangle)
+        InputDescription(store="raw", archive="mrms", records=(1,), days=(DAY,), rectangle=rectangle)
 
 
 def test_description_requires_exactly_one_of_record_and_product():
@@ -570,17 +574,17 @@ def test_description_requires_exactly_one_of_record_and_product():
     with pytest.raises(InputError):
         InputDescription(store="raw", archive="mrms")
     with pytest.raises(InputError):
-        InputDescription(store="raw", record=1)
+        InputDescription(store="raw", records=(1,))
     with pytest.raises(InputError):
-        InputDescription(store="raw", archive="mrms", record=1, product="products/a.nc")
+        InputDescription(store="raw", archive="mrms", records=(1,), product="products/a.nc")
     with pytest.raises(InputError):
-        InputDescription(store="raw", archive="mrms", record=0)
+        InputDescription(store="raw", archive="mrms", records=(0,))
     with pytest.raises(InputError):
-        InputDescription(store="raw", archive="mrms", record=True)
+        InputDescription(store="raw", archive="mrms", records=(True,))
     with pytest.raises(InputError):
-        InputDescription(store="", archive="mrms", record=1)
+        InputDescription(store="", archive="mrms", records=(1,))
     with pytest.raises(InputError):
-        InputDescription(store="/tmp/store", archive="mrms", record=1)
+        InputDescription(store="/tmp/store", archive="mrms", records=(1,))
 
 
 @pytest.mark.parametrize(
@@ -589,9 +593,9 @@ def test_description_requires_exactly_one_of_record_and_product():
         "not json",
         "[]",
         '{"store": "raw", "unknown": 1}',
-        '{"archive": "mrms", "record": 1}',
+        '{"archive": "mrms", "records": [1]}',
         '{"store": "raw", "product": "/absolute/x.nc"}',
-        '{"store": "raw", "archive": "mrms", "record": 1, "days": "2026-12-29"}',
+        '{"store": "raw", "archive": "mrms", "records": [1], "days": "2026-12-29"}',
     ],
 )
 def test_from_json_refuses_malformed_or_unknown_content(text):
@@ -617,7 +621,7 @@ def test_open_input_refuses_unknown_store_and_withdrawal(tmp_path):
         list="c" * 64,
     )
     append(root, "mrms", withdrawal, 1)
-    record_description = InputDescription(store="raw", archive="mrms", record=1, days=(DAY,))
+    record_description = InputDescription(store="raw", archive="mrms", records=(1,), days=(DAY,))
     with pytest.raises(InputError, match="retrieval record"):
         open_input(record_description, stores={"raw": root}, reader=lambda _arg: None)
 
@@ -656,3 +660,51 @@ def test_description_opens_in_another_process(tmp_path):
         env={**os.environ, "PYTHONPATH": str(SRC)},
     )
     assert json.loads(proc.stdout) == {"shape": [1, 1], "value": 32.0}
+
+
+def test_records_of_one_archive_are_read_together_and_a_differing_file_is_refused(tmp_path):
+    root = tmp_path / "store"
+    rels = ["files/a/a.nc", "files/b/b.nc", "files/c/a.nc"]
+    for rel in rels:
+        (root / rel).parent.mkdir(parents=True, exist_ok=True)
+        (root / rel).write_bytes(rel.encode())
+    first, second, other = (make_facts(rel, rel.encode()) for rel in rels)
+    one = write_record(root, "aorc", 1, (first,), unit="u1")
+    two = write_record(root, "aorc", 2, (second, first), unit="u2")
+    write_record(root, "aorc", 3, (other,), unit="u3")
+
+    result = open_input(
+        InputDescription(store="raw", archive="aorc", records=[1, 2], days=(DAY,)),
+        stores={"raw": root},
+        reader=lambda files: [item.facts for item in files],
+    )
+
+    assert result.data == [first, second]
+    assert result.facts == [one, two]
+    with pytest.raises(InputError, match=r"a\.nc"):
+        open_input(
+            InputDescription(store="raw", archive="aorc", records=(1, 3), days=(DAY,)),
+            stores={"raw": root},
+            reader=list,
+        )
+
+
+@pytest.mark.parametrize("records", [(), (1, 1), 1, "1"])
+def test_description_refuses_record_numbers_that_are_no_list_of_distinct_numbers(records):
+    with pytest.raises(InputError):
+        InputDescription(store="raw", archive="mrms", records=records)
+
+
+@pytest.mark.parametrize(
+    ("rectangle", "columns", "rows"),
+    [
+        ((-100.0, 30.0, -99.99, 30.01), (3600, 3601), (1200, 1201)),
+        ((-100 - 1 / 240, 30 - 1 / 240, -100 + 1 / 240, 30 + 1 / 240), (3600, 3600), (1200, 1200)),
+        ((-200.0, 54.999, -129.999, 60.0), (0, 0), (4200, 4200)),
+    ],
+)
+def test_touched_cells_of_a_registered_grid_add_no_cell_at_an_edge(rectangle, columns, rows):
+    grid = Grid("EPSG:4326", (-130 - 1 / 240, -60 + 1 / 240), (20 - 1 / 240, 55 + 1 / 240), 8401, 4201)
+    assert touched_cells(grid, rectangle) == (columns, rows)
+    with pytest.raises(OutsideGrid):
+        touched_cells(grid, (10.0, 30.0, 11.0, 31.0))

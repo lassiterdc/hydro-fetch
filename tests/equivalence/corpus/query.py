@@ -2,9 +2,8 @@
 
 Each legacy function clips a grid and never returns its bounds, so the grid it reads is a small
 recorder that notes the number each ``>=`` and ``<=`` compares its coordinates with. The picker
-returns those four numbers as ``bounds`` and the clipped grid as ``clipped``. The new side takes
-``bounds`` from ``hydro_fetch.query.region`` and applies the legacy rule (the coordinate lies in
-the rectangle) to that new rectangle for ``clipped``.
+returns those four numbers as ``bounds``. The new side takes them from ``hydro_fetch.query.region``.
+The clipped grid is the cut of a grid to a rectangle, which the tests of ``acquisition`` compare.
 """
 
 from __future__ import annotations
@@ -176,7 +175,7 @@ def _pick_clip_other(namespace):
     import numpy as np
 
     loaded = vars(builtins)["_hydro_fetch_case"]
-    result = namespace["clip_ds_to_another_ds"](loaded["clip"], loaded["target"])
+    namespace["clip_ds_to_another_ds"](loaded["clip"], loaded["target"])
     notes = loaded["clip"].notes
     return {
         "bounds": np.array(
@@ -188,7 +187,6 @@ def _pick_clip_other(namespace):
             ],
             dtype="float64",
         ),
-        "clipped": result.rainrate,
     }
 
 
@@ -197,7 +195,7 @@ test_clip_to_another_dataset = equivalence(
     declaration=_prepare_clip_other,
     new=red.new_side(CLIP_OTHER),
     case="default",
-    licences={"bounds": Exact(), "clipped": Exact()},
+    licences={"bounds": Exact()},
 )(_pick_clip_other)
 
 
@@ -206,7 +204,7 @@ test_clip_to_another_dataset_uneven = equivalence(
     declaration=_prepare_clip_other,
     new=red.new_side(CLIP_OTHER),
     case="uneven",
-    licences={"bounds": Exact(), "clipped": Exact()},
+    licences={"bounds": Exact()},
 )(_pick_clip_other)
 
 
@@ -345,7 +343,7 @@ def _pick_clip_domain(namespace):
     import numpy as np
 
     loaded = vars(builtins)["_hydro_fetch_case"]
-    result = namespace["clip_ds_to_transposition_domain"](loaded["ds"], loaded["gdf"])
+    namespace["clip_ds_to_transposition_domain"](loaded["ds"], loaded["gdf"])
     notes = loaded["ds"].notes
     return {
         "bounds": np.array(
@@ -357,7 +355,6 @@ def _pick_clip_domain(namespace):
             ],
             dtype="float64",
         ),
-        "clipped": result.rainrate,
     }
 
 
@@ -379,15 +376,7 @@ def _check_clipped(value: Any, latitude: Any, longitude: Any, data: Any) -> bool
 def _hand_domain_two_shapes(outputs):
     import numpy as np
 
-    return bool(
-        np.array_equal(outputs["bounds"], np.array([279.8, 28.8, 281.2, 31.2], dtype="float64"))
-        and _check_clipped(
-            outputs["clipped"],
-            [29.0, 30.0, 31.0],
-            [280.0, 281.0],
-            [[7.0, 8.0], [12.0, 13.0], [17.0, 18.0]],
-        )
-    )
+    return bool(np.array_equal(outputs["bounds"], np.array([279.8, 28.8, 281.2, 31.2], dtype="float64")))
 
 
 def _right_domain_two_shapes(output, value):
@@ -408,11 +397,7 @@ def _right_domain_two_shapes(output, value):
 def _hand_domain_east_longitudes(outputs):
     import numpy as np
 
-    clipped = outputs["clipped"]
-    return bool(
-        np.array_equal(outputs["bounds"], np.array([639.8, 28.8, 641.2, 31.2], dtype="float64"))
-        and getattr(clipped, "shape", None) == (0, 0)
-    )
+    return bool(np.array_equal(outputs["bounds"], np.array([639.8, 28.8, 641.2, 31.2], dtype="float64")))
 
 
 def _right_domain_east_longitudes(output, value):
@@ -435,7 +420,7 @@ test_clip_to_transposition_domain = equivalence(
     declaration=_prepare_clip_domain,
     new=red.new_side(CLIP_DOMAIN),
     case="default",
-    licences={"bounds": Exact(), "clipped": Exact()},
+    licences={"bounds": Exact()},
 )(_pick_clip_domain)
 
 
@@ -444,7 +429,7 @@ test_clip_to_transposition_domain_uneven = equivalence(
     declaration=_prepare_clip_domain,
     new=red.new_side(CLIP_DOMAIN),
     case="uneven",
-    licences={"bounds": Exact(), "clipped": Exact()},
+    licences={"bounds": Exact()},
 )(_pick_clip_domain)
 
 
@@ -453,7 +438,7 @@ test_clip_to_transposition_domain_two_shapes = equivalence(
     declaration=_prepare_clip_domain,
     new=red.new_side(CLIP_DOMAIN),
     case="two_shapes",
-    licences={"bounds": Exact(), "clipped": Exact()},
+    licences={"bounds": Exact()},
     hand_worked=_hand_domain_two_shapes,
     right=_right_domain_two_shapes,
 )(_pick_clip_domain)
@@ -464,7 +449,7 @@ test_clip_to_transposition_domain_east_longitudes = equivalence(
     declaration=_prepare_clip_domain,
     new=red.new_side(CLIP_DOMAIN),
     case="east_longitudes",
-    licences={"bounds": Exact(), "clipped": Exact()},
+    licences={"bounds": Exact()},
     hand_worked=_hand_domain_east_longitudes,
     right=_right_domain_east_longitudes,
 )(_pick_clip_domain)
