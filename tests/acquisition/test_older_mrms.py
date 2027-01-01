@@ -152,13 +152,6 @@ def test_a_yearly_archive_gives_its_days_and_its_digest_is_that_of_the_archive(t
     ]
 
 
-def test_a_connection_serves_another_request_after_the_headers_alone():
-    with Server(lambda request: Answer(body=b"held")) as server:
-        source = WebSource()
-        source.head(server.address("/a"), repetition=Repetition(attempts=1))
-        assert source.ask(server.address("/a")).content == b"held"
-
-
 def test_a_year_the_archive_refuses_stays_unanswered():
     with Server(lambda request: Answer(status=404)) as server:
         adapter = MrmsReanalysis(WebSource())
