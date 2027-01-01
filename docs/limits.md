@@ -9,16 +9,17 @@ Each heading below is something you may want to do and cannot do yet.
 ## Make a product from a download
 <!-- passage: no-download
 system: product
-relies: [file:src/hydro_fetch/product/options.yaml, dataset:mrms_v12, dataset:mrms_pass2_1hr, dataset:aorc,
-  dataset:tide_gage_level_6min, dataset:tide_gage_level_1hr, dataset:tide_gage_prediction_6min]
+relies: [file:src/hydro_fetch/product/options.yaml, dataset:mrms_v12, dataset:mrms_pass2_1hr, dataset:mrms_reanalysis,
+  dataset:aorc, dataset:tide_gage_level_6min, dataset:tide_gage_level_1hr, dataset:tide_gage_prediction_6min]
 -->
 
 The registry of the package is its list of datasets and method options, the file `options.yaml`. It
-supports two datasets of MRMS rainfall (`mrms_v12`, `mrms_pass2_1hr`), the AORC rainfall analysis
-(`aorc`) and three datasets of NOAA tide stations (`tide_gage_level_6min`, `tide_gage_level_1hr`,
-`tide_gage_prediction_6min`). A project that names a dataset the registry does not support is refused.
-The package can download the files of these datasets, but that part is not released, no page explains
-it yet, and it ends in files and not in a product.
+supports three datasets of MRMS rainfall (`mrms_v12`, `mrms_pass2_1hr` and `mrms_reanalysis`, the
+reanalysis of 2001 to 2011), the AORC rainfall analysis (`aorc`) and three datasets of NOAA tide
+stations (`tide_gage_level_6min`, `tide_gage_level_1hr`, `tide_gage_prediction_6min`). A project
+that names a dataset the registry does not support is refused. The package can download the files of
+these datasets, but that part is not released, no page explains it yet, and it ends in files and not
+in a product.
 
 ## Make a product with a command
 <!-- passage: no-command

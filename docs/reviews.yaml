@@ -1274,18 +1274,18 @@ confirmations:
   thing: file:src/hydro_fetch/product/options.yaml
   passage_is: 3331077f3c142b42
   thing_is:
-    text: 4b9a9f849c0a2a3e
+    text: 44679d95ce5bf0b6
     allowed: 74234e98afe7498f
     default: 74234e98afe7498f
     value_version: 74234e98afe7498f
     code: {}
     uses: {}
-  change_by: writer
-  by: editor
-  looked_at: 'The passage read against the branch: options.yaml, the acquisition command and the changed
-    functions it reaches.'
-  editor: editor
-  led_to: corrected
+  change_by: hydro-fetch-builder-sonnet-5-6-bu
+  by: 2027-01-01_1719_software-engineering-specialist_build-reviewer_d33349
+  looked_at: 'the passage against the diff origin/develop...32407c0 of options.yaml: mrms_reanalysis became
+    supported, ledger_version moved; no download ends in a product, which stays true'
+  editor: 2027-01-01_1719_software-engineering-specialist_build-reviewer_d33349
+  led_to: unchanged
 - passage:
     page: docs/index.md
     name: start
@@ -1537,23 +1537,23 @@ confirmations:
   thing: file:src/hydro_fetch/product/options.yaml
   passage_is: 4c1a8ea4a1638090
   thing_is:
-    text: 4b9a9f849c0a2a3e
+    text: 44679d95ce5bf0b6
     allowed: 74234e98afe7498f
     default: 74234e98afe7498f
     value_version: 74234e98afe7498f
     code: {}
     uses: {}
-  change_by: writer
-  by: editor
-  looked_at: 'The passage read against the branch: options.yaml, the acquisition command and the changed
-    functions it reaches.'
-  editor: editor
-  led_to: corrected
+  change_by: hydro-fetch-builder-sonnet-5-6-bu
+  by: 2027-01-01_1719_software-engineering-specialist_build-reviewer_d33349
+  looked_at: 'the passage against the diff origin/develop...32407c0 of options.yaml: mrms_reanalysis became
+    supported, ledger_version moved; the registry still lists no correction method'
+  editor: 2027-01-01_1719_software-engineering-specialist_build-reviewer_d33349
+  led_to: unchanged
 - passage:
     page: docs/limits.md
     name: no-download
   thing: dataset:aorc
-  passage_is: af639d0e3acc3ec1
+  passage_is: 7a95b1c75636d98c
   thing_is:
     text: f3870ae43fec3cee
     allowed: e985a710c987301c
@@ -1561,17 +1561,17 @@ confirmations:
     value_version: 74234e98afe7498f
     code: {}
     uses: {}
-  change_by: writer
-  by: editor
-  looked_at: 'The passage read against the branch: options.yaml, the acquisition command and the changed
-    functions it reaches.'
-  editor: editor
+  change_by: hydro-fetch-builder-sonnet-5-6-bu
+  by: 2027-01-01_1719_software-engineering-specialist_build-reviewer_d33349
+  looked_at: 'the corrected passage against the supported datasets in options.yaml at 32407c0: three MRMS,
+    AORC and three tide gage datasets'
+  editor: 2027-01-01_1719_software-engineering-specialist_build-reviewer_d33349
   led_to: corrected
 - passage:
     page: docs/limits.md
     name: no-download
   thing: dataset:mrms_pass2_1hr
-  passage_is: af639d0e3acc3ec1
+  passage_is: 7a95b1c75636d98c
   thing_is:
     text: 68d4dbf2179bb942
     allowed: e985a710c987301c
@@ -1579,17 +1579,35 @@ confirmations:
     value_version: 74234e98afe7498f
     code: {}
     uses: {}
-  change_by: writer
-  by: editor
-  looked_at: 'The passage read against the branch: options.yaml, the acquisition command and the changed
-    functions it reaches.'
-  editor: editor
+  change_by: hydro-fetch-builder-sonnet-5-6-bu
+  by: 2027-01-01_1719_software-engineering-specialist_build-reviewer_d33349
+  looked_at: 'the corrected passage against the supported datasets in options.yaml at 32407c0: three MRMS,
+    AORC and three tide gage datasets'
+  editor: 2027-01-01_1719_software-engineering-specialist_build-reviewer_d33349
+  led_to: corrected
+- passage:
+    page: docs/limits.md
+    name: no-download
+  thing: dataset:mrms_reanalysis
+  passage_is: 7a95b1c75636d98c
+  thing_is:
+    text: 91dd32270ca6740f
+    allowed: e985a710c987301c
+    default: 74234e98afe7498f
+    value_version: 74234e98afe7498f
+    code: {}
+    uses: {}
+  change_by: hydro-fetch-builder-sonnet-5-6-bu
+  by: 2027-01-01_1719_software-engineering-specialist_build-reviewer_d33349
+  looked_at: 'the corrected passage against the supported datasets in options.yaml at 32407c0: three MRMS,
+    AORC and three tide gage datasets'
+  editor: 2027-01-01_1719_software-engineering-specialist_build-reviewer_d33349
   led_to: corrected
 - passage:
     page: docs/limits.md
     name: no-download
   thing: dataset:mrms_v12
-  passage_is: af639d0e3acc3ec1
+  passage_is: 7a95b1c75636d98c
   thing_is:
     text: b48ca5e74e019964
     allowed: e985a710c987301c
@@ -1597,17 +1615,17 @@ confirmations:
     value_version: 74234e98afe7498f
     code: {}
     uses: {}
-  change_by: writer
-  by: editor
-  looked_at: 'The passage read against the branch: options.yaml, the acquisition command and the changed
-    functions it reaches.'
-  editor: editor
+  change_by: hydro-fetch-builder-sonnet-5-6-bu
+  by: 2027-01-01_1719_software-engineering-specialist_build-reviewer_d33349
+  looked_at: 'the corrected passage against the supported datasets in options.yaml at 32407c0: three MRMS,
+    AORC and three tide gage datasets'
+  editor: 2027-01-01_1719_software-engineering-specialist_build-reviewer_d33349
   led_to: corrected
 - passage:
     page: docs/limits.md
     name: no-download
   thing: dataset:tide_gage_level_1hr
-  passage_is: af639d0e3acc3ec1
+  passage_is: 7a95b1c75636d98c
   thing_is:
     text: 2432e0e018d03d92
     allowed: e985a710c987301c
@@ -1615,17 +1633,17 @@ confirmations:
     value_version: 74234e98afe7498f
     code: {}
     uses: {}
-  change_by: writer
-  by: editor
-  looked_at: 'The passage read against the branch: options.yaml, the acquisition command and the changed
-    functions it reaches.'
-  editor: editor
+  change_by: hydro-fetch-builder-sonnet-5-6-bu
+  by: 2027-01-01_1719_software-engineering-specialist_build-reviewer_d33349
+  looked_at: 'the corrected passage against the supported datasets in options.yaml at 32407c0: three MRMS,
+    AORC and three tide gage datasets'
+  editor: 2027-01-01_1719_software-engineering-specialist_build-reviewer_d33349
   led_to: corrected
 - passage:
     page: docs/limits.md
     name: no-download
   thing: dataset:tide_gage_level_6min
-  passage_is: af639d0e3acc3ec1
+  passage_is: 7a95b1c75636d98c
   thing_is:
     text: 5ad9e56d9bafa81a
     allowed: e985a710c987301c
@@ -1633,17 +1651,17 @@ confirmations:
     value_version: 74234e98afe7498f
     code: {}
     uses: {}
-  change_by: writer
-  by: editor
-  looked_at: 'The passage read against the branch: options.yaml, the acquisition command and the changed
-    functions it reaches.'
-  editor: editor
+  change_by: hydro-fetch-builder-sonnet-5-6-bu
+  by: 2027-01-01_1719_software-engineering-specialist_build-reviewer_d33349
+  looked_at: 'the corrected passage against the supported datasets in options.yaml at 32407c0: three MRMS,
+    AORC and three tide gage datasets'
+  editor: 2027-01-01_1719_software-engineering-specialist_build-reviewer_d33349
   led_to: corrected
 - passage:
     page: docs/limits.md
     name: no-download
   thing: dataset:tide_gage_prediction_6min
-  passage_is: af639d0e3acc3ec1
+  passage_is: 7a95b1c75636d98c
   thing_is:
     text: 9be9cbd012fa2394
     allowed: e985a710c987301c
@@ -1651,29 +1669,29 @@ confirmations:
     value_version: 74234e98afe7498f
     code: {}
     uses: {}
-  change_by: writer
-  by: editor
-  looked_at: 'The passage read against the branch: options.yaml, the acquisition command and the changed
-    functions it reaches.'
-  editor: editor
+  change_by: hydro-fetch-builder-sonnet-5-6-bu
+  by: 2027-01-01_1719_software-engineering-specialist_build-reviewer_d33349
+  looked_at: 'the corrected passage against the supported datasets in options.yaml at 32407c0: three MRMS,
+    AORC and three tide gage datasets'
+  editor: 2027-01-01_1719_software-engineering-specialist_build-reviewer_d33349
   led_to: corrected
 - passage:
     page: docs/limits.md
     name: no-download
   thing: file:src/hydro_fetch/product/options.yaml
-  passage_is: af639d0e3acc3ec1
+  passage_is: 7a95b1c75636d98c
   thing_is:
-    text: 4b9a9f849c0a2a3e
+    text: 44679d95ce5bf0b6
     allowed: 74234e98afe7498f
     default: 74234e98afe7498f
     value_version: 74234e98afe7498f
     code: {}
     uses: {}
-  change_by: writer
-  by: editor
-  looked_at: 'The passage read against the branch: options.yaml, the acquisition command and the changed
-    functions it reaches.'
-  editor: editor
+  change_by: hydro-fetch-builder-sonnet-5-6-bu
+  by: 2027-01-01_1719_software-engineering-specialist_build-reviewer_d33349
+  looked_at: 'the corrected passage against the supported datasets in options.yaml at 32407c0: three MRMS,
+    AORC and three tide gage datasets'
+  editor: 2027-01-01_1719_software-engineering-specialist_build-reviewer_d33349
   led_to: corrected
 - passage:
     page: docs/limits.md
@@ -1681,18 +1699,18 @@ confirmations:
   thing: file:src/hydro_fetch/product/options.yaml
   passage_is: 7593d0d0413aa836
   thing_is:
-    text: 4b9a9f849c0a2a3e
+    text: 44679d95ce5bf0b6
     allowed: 74234e98afe7498f
     default: 74234e98afe7498f
     value_version: 74234e98afe7498f
     code: {}
     uses: {}
-  change_by: writer
-  by: editor
-  looked_at: 'The passage read against the branch: options.yaml, the acquisition command and the changed
-    functions it reaches.'
-  editor: editor
-  led_to: corrected
+  change_by: hydro-fetch-builder-sonnet-5-6-bu
+  by: 2027-01-01_1719_software-engineering-specialist_build-reviewer_d33349
+  looked_at: 'the passage against the diff origin/develop...32407c0 of options.yaml: mrms_reanalysis became
+    supported, ledger_version moved; the introduction of the headings stays true'
+  editor: 2027-01-01_1719_software-engineering-specialist_build-reviewer_d33349
+  led_to: unchanged
 - passage:
     page: docs/projects.md
     name: coverage-listing
@@ -4510,10 +4528,12 @@ below:
   hydro_fetch.acquisition.transfer.TransferError: 1e8a16595a3f9ad8
   hydro_fetch.acquisition.transfer.TransferFailed: a6cb1339a4efb74e
   hydro_fetch.acquisition.transfer.UnknownReply: 3011f7ad65aefb91
-  hydro_fetch.acquisition.transfer.WebSource: c9603220d8749443
+  hydro_fetch.acquisition.transfer.WebSource: c1d0339ed32ff9e2
   hydro_fetch.acquisition.transfer._Attempt: 8368aba64f485ed4
+  hydro_fetch.acquisition.transfer._CERT_HAS_EXPIRED: 3764d77d934701fb
   hydro_fetch.acquisition.transfer._CHUNK: e8125091af3196f4
   hydro_fetch.acquisition.transfer._DEFAULT_REPETITION: 0657702b9a276e5a
+  hydro_fetch.acquisition.transfer._NO_CHECK_TIME: 5e65bdbd34ed2e7d
   hydro_fetch.acquisition.transfer._PASSING_S3_CODES: 116470b2c7f9c5b5
   hydro_fetch.acquisition.transfer._PASSING_STATUSES: 77aa8b75bf2098ec
   hydro_fetch.acquisition.transfer._PartWriteError: c29265ed6813b801
@@ -4523,16 +4543,19 @@ below:
   hydro_fetch.acquisition.transfer._Room: f1baf5eace1747d3
   hydro_fetch.acquisition.transfer._S3_TRANSPORT_ERRORS: baa686fbacd856bf
   hydro_fetch.acquisition.transfer._SENSITIVE_HEADERS: e560fbde30b75756
-  hydro_fetch.acquisition.transfer._certificate_failure: 40c327c58afbc99a
+  hydro_fetch.acquisition.transfer._causes: e90b9f17b6b31155
+  hydro_fetch.acquisition.transfer._certificate_failure: 9feb44e41b7f6a01
   hydro_fetch.acquisition.transfer._check_status: d01c80219143d3ff
   hydro_fetch.acquisition.transfer._classify_client_error: c53fdf63eae9e653
-  hydro_fetch.acquisition.transfer._connection_lost_in_handshake: eff162a61093af81
+  hydro_fetch.acquisition.transfer._connection_lost_in_handshake: 3a3f0180ef930a2d
+  hydro_fetch.acquisition.transfer._expired_certificate: 52d5acfafcbd2eb2
   hydro_fetch.acquisition.transfer._fetch_one: b635916a87468fbf
   hydro_fetch.acquisition.transfer._final_path: a7befd1476f2ad0b
   hydro_fetch.acquisition.transfer._header: 6ffadb2a19e3d111
   hydro_fetch.acquisition.transfer._lacking_reason: 12a7fa8f5a983fc2
   hydro_fetch.acquisition.transfer._origin: dc0d10c0e7d207ee
   hydro_fetch.acquisition.transfer._parse_retry_after: c3780a3c0d83d96f
+  hydro_fetch.acquisition.transfer._pinned_pool: bee3a3f5d8655ff7
   hydro_fetch.acquisition.transfer._plus: 6eacfbcdbd4f2499
   hydro_fetch.acquisition.transfer._remove: 4942ea39df25c684
   hydro_fetch.acquisition.transfer._retry_wait: b07bfd24c4e1a068
@@ -5863,6 +5886,42 @@ decisions:
   by: writer
   editor: editor
   date: '2027-01-01'
+- functions:
+  - function: hydro_fetch.acquisition.transfer.WebSource
+    before: c9603220d8749443
+    after: c1d0339ed32ff9e2
+  - function: hydro_fetch.acquisition.transfer._CERT_HAS_EXPIRED
+    before: null
+    after: 3764d77d934701fb
+  - function: hydro_fetch.acquisition.transfer._NO_CHECK_TIME
+    before: null
+    after: 5e65bdbd34ed2e7d
+  - function: hydro_fetch.acquisition.transfer._causes
+    before: null
+    after: e90b9f17b6b31155
+  - function: hydro_fetch.acquisition.transfer._certificate_failure
+    before: 40c327c58afbc99a
+    after: 9feb44e41b7f6a01
+  - function: hydro_fetch.acquisition.transfer._connection_lost_in_handshake
+    before: eff162a61093af81
+    after: 3a3f0180ef930a2d
+  - function: hydro_fetch.acquisition.transfer._expired_certificate
+    before: null
+    after: 52d5acfafcbd2eb2
+  - function: hydro_fetch.acquisition.transfer._pinned_pool
+    before: null
+    after: bee3a3f5d8655ff7
+  behaviour: same
+  evidence: 'git diff of transfer.py: an opt-in that accepts one expired pinned certificate for the reanalysis
+    host, a fault-chain helper, and a drain of the HEAD reply. It serves downloads, which no page describes;
+    no page in docs, README.md or CONTRIBUTING.md mentions certificates or WebSource.'
+  passages_above: 38
+  open: []
+  became_wrong: 0
+  change_by: hydro-fetch-builder-sonnet-5-6-bu
+  by: 2027-01-01_1719_software-engineering-specialist_build-reviewer_d33349
+  editor: 2027-01-01_1719_software-engineering-specialist_build-reviewer_d33349
+  date: '2027-01-01'
 agreements:
 - page: CONTRIBUTING.md
   page_is: 365334c2afd13cf4
@@ -5905,9 +5964,9 @@ agreements:
   editor: claude-sonnet-5-6 editor, 2026-12-31
   date: '2026-12-31'
 - page: docs/limits.md
-  page_is: 96621c9e66f2651f
-  change_by: writer
-  editor: editor
+  page_is: fa42456c05facaa3
+  change_by: hydro-fetch-builder-sonnet-5-6-bu
+  editor: 2027-01-01_1719_software-engineering-specialist_build-reviewer_d33349
   date: '2027-01-01'
 - page: docs/projects.md
   page_is: 700db8f9477413cd

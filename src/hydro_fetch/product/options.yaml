@@ -449,7 +449,7 @@ decisions:
           ledger_version:
             text: "Version of the divergence ledger."
             type: str
-            default: "sha256:f0020c4bb3352e2d"
+            default: "sha256:f7f3bd8be371e84b"
             ground: "the ledger that states the departures of this method"
             relation: not_compared
       fill_backward:
@@ -480,7 +480,7 @@ decisions:
           ledger_version:
             text: "Version of the divergence ledger."
             type: str
-            default: "sha256:f0020c4bb3352e2d"
+            default: "sha256:f7f3bd8be371e84b"
             ground: "the ledger that states the departures of this method"
             relation: not_compared
   temporal_reducer:
@@ -649,7 +649,7 @@ decisions:
           ledger_version:
             text: "Version of the divergence ledger."
             type: str
-            default: "sha256:f0020c4bb3352e2d"
+            default: "sha256:f7f3bd8be371e84b"
             ground: "the ledger that states the departures of this method"
             relation: not_compared
   time_axis:
@@ -757,7 +757,7 @@ decisions:
           ledger_version:
             text: "Version of the divergence ledger."
             type: str
-            default: "sha256:f0020c4bb3352e2d"
+            default: "sha256:f7f3bd8be371e84b"
             ground: "the ledger that states the departures of this method"
             relation: not_compared
       nearest:
@@ -896,11 +896,15 @@ datasets:
     version: "11"
   mrms_reanalysis:
     text: "Radar rainfall rate of the Multi-Radar Multi-Sensor reanalysis of 2001 to 2011, in one file for each year."
-    state: enabled_future
-    quantities: [rainfall_rate]
+    state: supported
+    quantities:
+      rainfall_rate: {kind: rate, time: instant}
     classes: [grid]
     axes: [valid_time, horizontal]
     arose: observed
+    version: "1.0"
+    first_day: 2001-01-01
+    grid: {crs: EPSG:4326, x: [-130, -60], y: [20, 55], nx: 7000, ny: 3500}
   tide_gage_level_6min:
     text: "Water level of a NOAA tide gage every six minutes, above the vertical datum the request names."
     state: supported

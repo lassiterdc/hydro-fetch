@@ -286,6 +286,11 @@ shared:
   change: same
   reason: the cut, the adapters and the listing name the legacy lines they replace; computed values are
     unchanged
+- digest: 46e28d4512fcbe92922ecff39ffff23b460a9bf6a7212114c3c5111d7f38c0fd
+  label: '1'
+  change: same
+  reason: The MRMS reanalysis became a supported dataset and one ledger row about its download was reworded;
+    no computed value changed.
 options:
   delivery_clock.zone:
   - digest: f97f34807f393e26b946900193ead95a8d7ebe2ee7d7ff2d45be545f13d5c43b
@@ -443,6 +448,11 @@ options:
     change: same
     reason: only the ledger version moved, to the ledger that joins the rows of both merged sides; no
       value changes
+  - digest: 1ee1b60d4bdda0911946d5c1b522658fbb61a8058c6b48a53b50679c748028a1
+    label: '1'
+    change: same
+    reason: The MRMS reanalysis became a supported dataset and one ledger row about its download was reworded;
+      no computed value changed.
   instant_rate_period.fill_forward:
   - digest: 6020d1961d47b7012286a03eaeaa094bc88a6f44004f59ac6cf54402390c31de
     label: '1'
@@ -478,6 +488,11 @@ options:
     change: same
     reason: only the ledger version moved, to the ledger that joins the rows of both merged sides; no
       value changes
+  - digest: cb788022f18d3df98b188182a1613248d7ef7c71ca1f2ba6f95ee8741a728132
+    label: '1'
+    change: same
+    reason: The MRMS reanalysis became a supported dataset and one ledger row about its download was reworded;
+      no computed value changed.
   instant_rate_period.from_stamp:
   - digest: df5b19c0306a0d3f9ba52a12d37156e8c663ecb9629e8d40b5e249f2faecc1d6
     label: '1'
@@ -566,6 +581,11 @@ options:
     change: same
     reason: only the ledger version moved, to the ledger that joins the rows of both merged sides; no
       value changes
+  - digest: c7f0da490eb3bb12839008b85a15a634cebaa1710aab4b2764b13ad743d071b3
+    label: '1'
+    change: same
+    reason: The MRMS reanalysis became a supported dataset and one ledger row about its download was reworded;
+      no computed value changed.
   spatial_method.bilinear:
   - digest: c940c3070624a4331854b8c90cf61d444fdfa4664f932996593a90fc86b97821
     label: '1'
@@ -776,6 +796,11 @@ options:
     change: same
     reason: only the ledger version moved, to the ledger that joins the rows of both merged sides; no
       value changes
+  - digest: 7aeb8afc609d3736919e09b0e57c474f539772d48cb036ae64ef8a80a74675ea
+    label: '1'
+    change: same
+    reason: The MRMS reanalysis became a supported dataset and one ledger row about its download was reworded;
+      no computed value changed.
   time_axis.within_period:
   - digest: f5601dda49126e01bea3c1e7e444895a5495aeb10f4b0acf578594d6760d27a4
     label: '1'
