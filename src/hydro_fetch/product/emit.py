@@ -65,7 +65,6 @@ from hydro_fetch.product.record import (
     day_of,
     deterministic_record,
     retrievals_from_selection,
-    source_files,
     volatile_place,
     with_volatile,
 )
@@ -214,7 +213,8 @@ def _read_parents(
     """Return each parent's record, its identity and extent, and the facts its record states."""
     records, parents, roots = [], [], []
     for item in origin.parents:
-        record = read_parent(item.path, profile=profile)
+        # Reduced before the next one is read: a series has thousands of parents.
+        record = read_parent(item.path, profile=profile).reduced()
         records.append(record)
         root = record.root
         if root is None or SOURCE_LIST not in root:
@@ -1055,7 +1055,6 @@ def emit(
             "code_identity": canonical_json(run_context.code_identity),
             "config_identity": canonical_json(run_context.config_identity),
             "value_versions": canonical_json(_value_versions(origin, roots, identity, registry)),
-            "source_files": canonical_json(source_files(retrievals, roots)),
             "lost_days": canonical_json(_lost_days_entries(stated)),
             "product_class": canonical_json(artifact.product_class),
         }

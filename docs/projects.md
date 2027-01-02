@@ -104,7 +104,9 @@ is a JSON file:
 `days` holds a state for every day from `first` to `last`: `published`, `not_published` or
 `unanswered`. An unanswered day, or a day outside the run, is unknown. `station` is added for a
 listing of one station. `files` lists the source files with their days, the `area` each covers and a
-`mark`, any text that changes when the file does. `looked_up_at` carries a time zone. You write the listing from what the source says it has; no page of this site shows how to obtain one yet.
+`mark`, any text that changes when the file does. The files of two stations need different areas,
+such as `station 8638610`: a product made from other products keeps one checksum for the files that
+share dataset, days and area. `looked_up_at` carries a time zone. You write the listing from what the source says it has; no page of this site shows how to obtain one yet.
 
 Each dataset and station of the project needs exactly one listing. A listing nothing asks for is
 left out. A span with an unknown day is refused, and the message names the days to look up.
