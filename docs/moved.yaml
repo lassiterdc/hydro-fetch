@@ -1,8 +1,9 @@
-# Each address of the site of before, and the address that takes its place. The empty address is the
-# start page.
+# Each address of the site of before or of the README under `/en/latest/`, and the address that takes
+# its place. The empty address is the start page.
 "": ""
 installation/: installation/
 cluster-image/: cluster-image/
 usage/: extending/
 api/: reference/functions/
 releasing/: releasing/
+limits/: limits/
