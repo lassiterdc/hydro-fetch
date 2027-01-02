@@ -216,6 +216,9 @@ __marimo__/
 *.zarr
 *.h5
 
+# The programs that `npm ci` installs below scripts/docs/cloudflare/
+node_modules/
+
 # >>> local agent entrypoints (generated, do not edit) >>>
 # Files that local agent tooling writes into this checkout; not part of the project.
 # This block is rewritten automatically, so edits inside it are discarded.

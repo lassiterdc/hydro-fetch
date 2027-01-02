@@ -1,6 +1,6 @@
 # Installation
 <!-- passage: installation
-system: documentation-and-examples
+system: product
 relies: nothing
 because: a title with no text
 -->
@@ -13,6 +13,7 @@ relies: [file:pyproject.toml, file:.github/workflows/publish.yml]
 
 You need Python 3.11 or newer.
 
+<!-- output: hidden -->
 ```bash
 pip install hydro-fetch
 ```
@@ -42,10 +43,11 @@ system: documentation-and-examples
 relies: [script:scripts/docs/build.py, file:pyproject.toml]
 -->
 
-The libraries of the site are not part of the package. In a checkout, build the site and check it:
+The libraries of the site are not part of the package. In a checkout, make the wheel that runs the code of the pages, then build the site and check it:
 
 ```bash
-uv run --locked --group docs --python 3.13 python scripts/docs/build.py
+uv build --wheel --clear --out-dir build/wheel
+uv run --locked --group docs --python 3.13 python scripts/docs/build.py --files build/wheel
 ```
 
 The finished site is in `build/docs/site/`.

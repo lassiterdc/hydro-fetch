@@ -7,8 +7,9 @@ relies: [function:hydro_fetch.product.projection.open_file]
 A product is a netCDF file or a Zarr store that holds values and the record of how they were made.
 The record is also in a file beside it, whose name ends in `.provenance.json`. `open_file`, shown
 below, reads the file beside the product when there is one, and else the record inside, so a product
-without that file can still be read. The examples read a product of water levels named `sewells_point.nc`. Their
-output comes from a product made for these pages, from a made-up dataset named `gauge`.
+without that file can still be read. The examples read a product of water levels named `sewells_point.nc`,
+which this page offers for download. Its values are made up, and it is recorded as a series of the dataset
+`tide_gage_level_1hr`.
 
 `hydro_fetch.product.projection.open_file` gives both:
 
@@ -18,12 +19,6 @@ from hydro_fetch.product.projection import open_file
 with open_file("sewells_point.nc") as opened:
     print(opened.sort)
     print(list(opened.values.data_vars))
-```
-
-<!-- example: output -->
-```text
-product
-['water']
 ```
 
 `sort` is `product`, or `result` for a file that states what a check or a description found about
@@ -49,14 +44,6 @@ for key in ("product_class", "units", "timestep", "timezone"):
     print(key, json.loads(about[key]))
 ```
 
-<!-- example: output -->
-```text
-product_class time_series
-units m
-timestep PT1H
-timezone UTC
-```
-
 `product_class` says what shape the values have: `time_series`, one series for each point or
 feature, or `grid`, values on a grid of cells. [Record](../reference/record.md) lists every field.
 
@@ -80,12 +67,6 @@ for step in identity.steps:
 print("steps:", len(identity.steps))
 ```
 
-<!-- example: output -->
-```text
-gauge 1 observed
-steps: 0
-```
-
 `version` is the version of the dataset, and `arose` says how its data came about, such as `observed`
 or `analysis`. A step is one choice made while the product was worked on: `decision` names what had
 to be chosen, and `option` the way taken, with its settings. This product came straight from one
@@ -103,11 +84,6 @@ The record names each source file that was retrieved, with the address and check
 for entry in graph:
     if entry["@id"].startswith("#retrieval-"):
         print(entry["url"], entry["sha256"][:12])
-```
-
-<!-- example: output -->
-```text
-https://example.org/unit.nc 000000000000
 ```
 
 To make the product again you need these files, the datasets and the steps above with their

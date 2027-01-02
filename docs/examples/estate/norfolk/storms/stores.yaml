@@ -1,0 +1,3 @@
+stores:
+  mrms_raw: raw-retrieval
+  mrms_products: derived

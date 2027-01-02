@@ -1,0 +1,16 @@
+location:
+  points: gages.geojson
+  buffer: {distance: 5, unit: km}
+time: {first: 2024-06-10, last: 2024-06-13}
+products:
+  rain:
+    quantity: rainfall_rate
+    datasets: [mrms_v12]
+    class: grid
+    timestep: PT2M
+    steps: []
+lost_days:
+  - {dataset: mrms_v12, day: 2024-06-11}
+raw_store: mrms_raw
+retain_raw: false
+stores_file: stores.yaml

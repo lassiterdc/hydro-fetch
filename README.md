@@ -14,6 +14,7 @@ system: packaging-and-release
 relies: [file:.github/workflows/publish.yml]
 -->
 
+<!-- output: hidden -->
 ```bash
 pip install hydro-fetch
 ```

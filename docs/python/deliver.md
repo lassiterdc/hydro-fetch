@@ -10,8 +10,10 @@ relies: [
 -->
 
 `hydro_fetch.delivery.deliver` writes one product in the form that a model or another program, here
-called the consumer, reads:
+called the consumer, reads. The examples read `sewells_point.nc`, a product of water levels, and
+`rain_at_gages.nc`, a product of rainfall. Both hold made-up values, and this page offers them for download.
 
+<!-- output: hidden -->
 ```python
 from hydro_fetch.delivery.deliver import deliver
 from hydro_fetch.product.emit import RunContext
@@ -90,6 +92,7 @@ needs: [product]
 relies: [function:hydro_fetch.delivery.deliver.deliver, form:swmm_time_series, option:delivery_stamps.interval_start]
 -->
 
+<!-- output: hidden -->
 ```python
 deliver(
     "rain_at_gages.nc",

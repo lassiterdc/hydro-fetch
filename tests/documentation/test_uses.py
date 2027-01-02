@@ -18,7 +18,10 @@ sys.path.insert(0, str(ROOT / "scripts" / "docs"))
 
 import passages  # noqa: E402
 import reference  # noqa: E402
+import run_pages  # noqa: E402
 import uses  # noqa: E402
+
+from tests.documentation.test_run_pages import environment, project, wheel  # noqa: E402, F401
 
 CORE = '''
 from small import helpers
@@ -153,3 +156,46 @@ def test_a_delivery_makes_no_call_that_the_code_and_the_rows_do_not_hold(tmp_pat
     # The same calls without the rows are refused.
     observed.uses = uses.Uses(calls=[])
     assert any("changes.apply calls" in line for line in observed.unlisted())
+
+
+# The step of a second process: `python`, started by `bash`.
+ASKING = """# Rain
+
+```bash
+python -c "from hydro_fetch.acquisition import source; source.adapter_for('mrms_v12').source()"
+```
+"""
+
+
+def run_asking(folder: Path) -> tuple[str, dict[str, str]]:
+    page = folder / "copy" / "rain.md"
+    page.write_text(ASKING, encoding="utf-8")
+    stored = ROOT / "scripts" / "docs" / "stored"
+    _, origins = run_pages.run(folder, folder / "copy", [{"page": "rain.md"}], Path("a.whl"), stored)
+    return page.read_text(encoding="utf-8"), origins
+
+
+def test_a_page_that_asked_a_source_says_that_its_results_are_a_trial(project):  # noqa: F811
+    shown, origins = run_asking(project)
+    assert run_pages.TRIAL in shown and origins == {"rain.md": "stored"}
+
+
+def test_a_call_of_a_second_process_that_the_list_lacks_is_reported_with_its_page(project, monkeypatch):  # noqa: F811
+    text = """# Rain
+
+```bash
+python -c "from hydro_fetch.product.projection import open_file; open_file('sewells_point.nc').close()"
+```
+"""
+    rows = [{"page": "rain.md", "start": ["sewells_point.nc"]}]
+
+    def run_page() -> None:
+        (project / "copy" / "rain.md").write_text(text, encoding="utf-8")
+        run_pages.run(project, project / "copy", rows, Path("a.whl"), None)
+
+    run_page()  # with its rows, the calls of this page are all listed
+    listed = uses.Uses
+    monkeypatch.setattr(run_pages.uses, "Uses", lambda: listed(calls=[]))
+    told = r"rain\.md: .*container\.open_artifact calls .*: the call has no row in calls\.yaml"
+    with pytest.raises(run_pages.RunError, match=told):
+        run_page()

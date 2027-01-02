@@ -19,7 +19,7 @@ assert _spec is not None and _spec.loader is not None
 release = importlib.util.module_from_spec(_spec)
 _spec.loader.exec_module(release)
 
-CONDITIONS = ("conditions", "checks", "equivalence", "files")
+CONDITIONS = ("conditions", "checks", "equivalence", "documentation", "files")
 UPLOADS = {"testpypi", "pypi", "release", "trial-release"}
 
 
@@ -56,8 +56,8 @@ def started(trial: bool, broken: str | None = None, result: str = "failure") -> 
 
 
 def test_a_trial_and_a_release_take_their_own_way():
-    assert started(trial=True) == {*CONDITIONS, "testpypi", "install", "trial-release"}
-    assert started(trial=False) == {*CONDITIONS, "testpypi", "install", "pypi", "release"}
+    assert started(trial=True) == {*CONDITIONS, "testpypi", "install", "trial-release", "trial-site"}
+    assert started(trial=False) == {*CONDITIONS, "testpypi", "install", "pypi", "release", "site"}
 
 
 @pytest.mark.parametrize("result", ["failure", "skipped"])

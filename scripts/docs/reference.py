@@ -49,6 +49,24 @@ FUNCTIONS_PAGE = "reference/functions.md"
 # The file a rule is about, and the prefix of the fields of that file.
 RULE_FILES = {"fetch.yaml": "project-file", "periods": "project-file", "stores.yaml": "store-list"}
 RULE_FILES["machine.yaml"] = "machine-file"
+# The system of each kind of entry. Without a system here, it is read from the entry itself: a
+# decision names its owner, and a function lies in the part of the package that is its system.
+ENTRY_SYSTEMS = {
+    "project-file": "query",
+    "store-list": "query",
+    "rule": "query",
+    "machine-file": "estate",
+    "dataset": "acquisition",
+    "decision": None,
+    "option": None,
+    "setting": None,
+    "class": "product",
+    "record": "product",
+    "result-record": "product",
+    "form": "delivery",
+    "command": "orchestration",
+    "function": None,
+}
 VALIDATOR_TYPES = (BeforeValidator, AfterValidator, PlainValidator, WrapValidator)
 
 # A span of plain code, or a link, which is left as it is; the content of a span is group `code`.
@@ -562,7 +580,36 @@ def collect(sources: Sources) -> tuple[dict[str, Entry], list[str]]:
     problems += _function_entries(sources, entries)
     problems += _command_entries(sources, entries)
     problems += [f"{name}: the entry has no text" for name, entry in entries.items() if not entry.text.strip()]
+    problems += [
+        f"{name}: ENTRY_SYSTEMS gives no system for this kind of entry"
+        for name in entries
+        if name.partition(":")[0] not in ENTRY_SYSTEMS
+    ]
     return entries, problems
+
+
+def _system_of(name: str, sources: Sources) -> str:
+    kind, _, path = name.partition(":")
+    if system := ENTRY_SYSTEMS[kind]:
+        return system
+    if kind == "function":
+        return path.split(".")[1]
+    return sources.registry.decisions[path.split(".")[0]].owner
+
+
+def _of_finished(entries: dict[str, Entry], sources: Sources, systems: Sequence[Any]) -> dict[str, Entry]:
+    """The entries of finished systems. A rule goes with the field it stands beside."""
+    finished = {system.name for system in systems if system.complete}
+    owners = {name: _system_of(name, sources) for name in entries}
+    known = {system.name for system in systems}
+    if unknown := [f"{name}: there is no system `{owner}`" for name, owner in owners.items() if owner not in known]:
+        raise RefusedError("\n".join(unknown))
+    kept = {name: entry for name, entry in entries.items() if owners[name] in finished}
+    for rule in sources.rules.values():
+        prefix = RULE_FILES.get(rule.file)
+        if prefix and f"{prefix}:{rule.fields[0]}" not in kept:
+            kept.pop(f"rule:{rule.name}", None)
+    return kept
 
 
 @cache
@@ -638,7 +685,11 @@ def _page(title: str, source: str, body: list[str]) -> str:
 
 def _file_page(sources: Sources, entries: dict[str, Entry], prefix: str) -> tuple[list[str], list[str]]:
     """The fields of one kind of file, each rule beside the first of its fields."""
-    rules = [rule for rule in sources.rules.values() if RULE_FILES.get(rule.file) == prefix]
+    rules = [
+        rule
+        for rule in sources.rules.values()
+        if RULE_FILES.get(rule.file) == prefix and f"rule:{rule.name}" in entries
+    ]
     body, shown = [], []
     for name, entry in entries.items():
         if not name.startswith(f"{prefix}:"):
@@ -706,10 +757,13 @@ def _source_of(models: Sequence[type[BaseModel]]) -> str:
     return _listed(dict.fromkeys(f"src/{model.__module__.replace('.', '/')}.py" for model in models))
 
 
-def _pages(sources: Sources, entries: dict[str, Entry], names: Mapping[str, str]) -> tuple[list[Made], dict, list[str]]:
+def _pages(
+    sources: Sources, entries: dict[str, Entry], names: Mapping[str, str], left_out: Iterable[str] = ()
+) -> tuple[list[Made], dict, list[str]]:
     """The made pages, their texts, and the entries that are on none of them."""
     texts: dict[str, str] = {}
     pages: list[Made] = []
+    gone = {name.partition(":")[0] for name in left_out}
 
     def add(page: str, title: str, source: str, body: list[str], shown: list[str], children=()) -> None:
         texts[page] = _page(title, source, body)
@@ -717,6 +771,8 @@ def _pages(sources: Sources, entries: dict[str, Entry], names: Mapping[str, str]
 
     def simple(page: str, title: str, source: str, prefixes: tuple[str, ...], empty: str = "") -> None:
         shown = [name for name in entries if name.partition(":")[0] in prefixes]
+        if not shown and gone.intersection(prefixes):
+            return
         body = []
         for name in shown:
             kind, _, label = name.partition(":")
@@ -730,6 +786,8 @@ def _pages(sources: Sources, entries: dict[str, Entry], names: Mapping[str, str]
         ("machine-file", "Machine file"),
     ):
         body, shown = _file_page(sources, entries, prefix)
+        if not shown and prefix in gone:
+            continue
         add(f"reference/{prefix}.md", title, _source_of(sources.models.get(prefix, ())), body, shown)
     options = "`src/hydro_fetch/product/options.yaml`"
     simple("reference/datasets.md", "Datasets", options, ("dataset",), "The registry lists no dataset yet.")
@@ -745,7 +803,8 @@ def _pages(sources: Sources, entries: dict[str, Entry], names: Mapping[str, str]
     functions = [name.partition(":")[2] for name in entries if name.startswith("function:")]
     children = [(function_page(name), name) for name in functions]
     listing = [f"- [`{name}`]({posixpath.relpath(page, 'reference')})" for page, name in children]
-    add(FUNCTIONS_PAGE, "Functions", "`scripts/docs/functions.yaml`", listing, [], children)
+    if functions or "function" not in gone:
+        add(FUNCTIONS_PAGE, "Functions", "`scripts/docs/functions.yaml`", listing, [], children)
     for page, name in children:
         entry = entries[f"function:{name}"]
         texts[page] = _function_page(sources, entry, names)
@@ -775,9 +834,10 @@ def inventory_names(folder: Path = INVENTORY_FOLDER) -> dict[str, str]:
     return names
 
 
-def _link(text: str, page: str, sources: Sources, names: Mapping[str, str], missing: list[str]) -> str:
+def _link(
+    text: str, page: str, sources: Sources, listed: Mapping[str, str], names: Mapping[str, str], missing: list[str]
+) -> str:
     """Link the listed names and the types of other libraries in plain code; report absent names."""
-    listed = {row["name"]: function_page(row["name"]) for row in sources.functions}
 
     def linked(match: re.Match[str]) -> str:
         if match["code"] is None:
@@ -808,19 +868,35 @@ def _link(text: str, page: str, sources: Sources, names: Mapping[str, str], miss
     return "\n".join(lines)
 
 
-def write(copy: Path, written: Sequence[str], made: bool, sources: Sources | None = None) -> list[Made]:
-    """Put the made pages into `copy` if `made`, and link the names in them and in the written pages."""
+def write(
+    copy: Path,
+    written: Sequence[str],
+    made: bool,
+    sources: Sources | None = None,
+    systems: Sequence[Any] | None = None,
+) -> list[Made]:
+    """Put the made pages into `copy` if `made`, and link the names in them and in the written pages.
+
+    With `systems`, each with its `name` and whether it is `complete`, the pages of a version are
+    made: entries of unfinished systems are not written, and no name is linked to their pages.
+    """
     sources = sources or _of_package()
     names = inventory_names()
     pages: list[Made] = []
     texts: dict[str, str] = {}
     problems: list[str] = []
+    listed = [row["name"] for row in sources.functions]
+    if systems is not None:
+        finished = {system.name for system in systems if system.complete}
+        listed = [name for name in listed if _system_of(f"function:{name}", sources) in finished]
     if made:
         entries, problems = collect(sources)
-        pages, texts, absent = _pages(sources, entries, names)
+        kept = entries if systems is None or problems else _of_finished(entries, sources, systems)
+        pages, texts, absent = _pages(sources, kept, names, entries.keys() - kept.keys())
         problems += absent
     texts.update({page: (copy / page).read_text(encoding="utf-8") for page in written})
-    linked = {page: _link(text, page, sources, names, problems) for page, text in texts.items()}
+    targets = {name: function_page(name) for name in listed}
+    linked = {page: _link(text, page, sources, targets, names, problems) for page, text in texts.items()}
     if problems:
         raise RefusedError("\n".join(problems))
     for page, text in linked.items():

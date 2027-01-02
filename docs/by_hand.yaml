@@ -1,0 +1,32 @@
+# Written by scripts/docs/by_hand.py; its docstring says what a record holds.
+cluster-image.md:
+  by: an agent session for Daniel Lassiter
+  date: '2027-01-01'
+  version: 0.2.0rc2.dev74+g2eb341db6
+  commit: 2eb341db621011d55962aa1303e66a6c56ec4354
+  steps:
+    version-in-the-image:
+      outcome: successful
+      printed: 0.2.0rc2.dev74+g2eb341db6
+    digest-of-the-image:
+      outcome: successful
+      printed: 0ccc6ffc10320e725cabbf5cdbe6728ca8f0c758c322d1122bb361cc9d94cd6f  /scratch/dcl3nd/hydro-fetch/images/hydro-fetch.sif
+  state:
+    steps:
+      version-in-the-image: b1169f8a0b8c3b33
+      digest-of-the-image: 6d9b0458164edcff
+    examples:
+      estate/norfolk/storms/fetch.yaml: 421f27cf1fda66ac6ab4f681776e0fcae0cf4d008a904fad1e48f412eafb09c1
+      estate/norfolk/storms/gages.geojson: 9570eb86dc5ddc046ed94c71dc68885ec30dc0904dd0bd83fd4da695cc3b194e
+      estate/norfolk/storms/stores.yaml: b707d519d23f1a65df6b08458d2efaa70fb5d576ea60d199942221a9759cb5dc
+      listing.json: 6ab329a14568fc4b28f589ba44e657a04f1e2b7ab342a7356fdab58fb267f947
+    lock: b293791bfb0427416ec4d0ca041da507b095b9d6fc9dc0e8844e5be3b6d08ece
+    things:
+      file:container/Dockerfile: 0ca917f0e5cf0d56
+      machine-file:run.image: e2090eb3f20bc7d8
+      script:scripts/build_image.py: f9966276159c6094
+    image:
+      recipe:
+        container/Dockerfile: 9c4ca8ffd4fef44157908881e65ac7f40a61d18587a4b318f7c2c9190c0b76ac
+        scripts/build_image.py: 4f5e5fd854951c5c88cc38d65f9dfb35c93770f53ee492530001f8eebceb0de3
+      digest: sha256:0ccc6ffc10320e725cabbf5cdbe6728ca8f0c758c322d1122bb361cc9d94cd6f

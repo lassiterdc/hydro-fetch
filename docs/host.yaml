@@ -1,0 +1,14 @@
+# The host of the documentation, its limits, its addresses and what the trials of the host gave.
+# `scripts/docs/hosts.py` reads it; `hosts.py evidence` says what is still lacking.
+host: cloudflare
+limits:
+  files: 20000             # of one version of a Worker on the free plan
+  file_bytes: 26214400     # 25 MiB for one file
+public: null               # the address of the new site, entered with the trials
+old: https://hydro-fetch.readthedocs.io/en/latest/
+trials:
+  # For each host: `sound`, `altered-page`, `altered-map` and `missing-map`, each the content of the
+  # file that `compare_served.py --output` wrote.
+  cloudflare: null
+  readthedocs: null
+  forwarding: null         # `passed` once the rehearsal has passed

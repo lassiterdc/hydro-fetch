@@ -1,6 +1,6 @@
 # What Hydro Fetch cannot do yet
 <!-- passage: what-is-missing
-system: documentation-and-examples
+system: product
 relies: [file:src/hydro_fetch/product/options.yaml]
 -->
 
@@ -55,5 +55,6 @@ relies: [file:src/hydro_fetch/product/emit.py]
 
 A first example cannot start from a source. The [pages for Python](index.md#from-python) start from a
 product that already exists. The package ships no sample product, and no page shows how to make one.
+The pages offer products with made-up values for download, so that you can follow their examples.
 Writing one takes code of your own, which retrieves the values of a dataset you have
 [added to the registry](extending.md#add-a-dataset) and hands them to `hydro_fetch.product.emit.emit`.

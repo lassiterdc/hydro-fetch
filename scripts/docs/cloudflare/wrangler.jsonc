@@ -1,0 +1,15 @@
+// The Worker that serves the documentation; it has no program of its own. `hosts.py` passes the
+// folder to upload with `--assets`.
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "hydro-fetch-docs",
+  "compatibility_date": "2026-12-01",
+  "workers_dev": true,
+  // An address for each uploaded version, where it is compared before it is public.
+  "preview_urls": true,
+  "send_metrics": false,
+  "assets": {
+    "html_handling": "auto-trailing-slash",
+    "not_found_handling": "404-page"
+  }
+}

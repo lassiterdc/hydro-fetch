@@ -1,0 +1,50 @@
+# The stored files, which stand in for their sources where the switch of
+# `hydro_fetch.acquisition.source.stored_files` names this folder. Each lies under its name at the source.
+# The terms are those of https://registry.opendata.aws/noaa-mrms-pds/. `python scripts/docs/stored.py check`
+# holds this list and the folder to each other.
+files:
+- file: CONUS/MultiSensor_QPE_01H_Pass2_00.00/20231010/MRMS_MultiSensor_QPE_01H_Pass2_00.00_20231010-030000.grib2.gz
+  dataset: mrms_pass2_1hr
+  address: s3://noaa-mrms-pds/CONUS/MultiSensor_QPE_01H_Pass2_00.00/20231010/MRMS_MultiSensor_QPE_01H_Pass2_00.00_20231010-030000.grib2.gz
+  version: "12"
+  terms: &noaa
+      "NOAA data disseminated through NODD are open to the public and can be used as desired. NOAA requests
+      attribution for the use or dissemination of unaltered NOAA data. It is not permissible to state or imply
+      endorsement by or affiliation with NOAA. Modified data may not be presented as unaltered NOAA data."
+  size: 375489
+  sha256: 5aff9a3c752ac5b9f3ec9d37f962583c36fe81dacfade7f1371a484ee2dfcbe6
+- file: CONUS/MultiSensor_QPE_01H_Pass2_00.00/20231010/MRMS_MultiSensor_QPE_01H_Pass2_00.00_20231010-040000.grib2.gz
+  dataset: mrms_pass2_1hr
+  address: s3://noaa-mrms-pds/CONUS/MultiSensor_QPE_01H_Pass2_00.00/20231010/MRMS_MultiSensor_QPE_01H_Pass2_00.00_20231010-040000.grib2.gz
+  version: "12"
+  terms: *noaa
+  size: 350206
+  sha256: eb2cc27afce740846f106edea89592586a82fd8d523d73d78fefa50dbd6a9f03
+- file: CONUS/MultiSensor_QPE_01H_Pass2_00.00/20231010/MRMS_MultiSensor_QPE_01H_Pass2_00.00_20231010-050000.grib2.gz
+  dataset: mrms_pass2_1hr
+  address: s3://noaa-mrms-pds/CONUS/MultiSensor_QPE_01H_Pass2_00.00/20231010/MRMS_MultiSensor_QPE_01H_Pass2_00.00_20231010-050000.grib2.gz
+  version: "12"
+  terms: *noaa
+  size: 387196
+  sha256: 065c9e871e9211f878461451a1a34770a9749d27ae94806580858445a1ea3ed1
+- file: CONUS/PrecipRate_00.00/20231010/MRMS_PrecipRate_00.00_20231010-043600.grib2.gz
+  dataset: mrms_v12
+  address: s3://noaa-mrms-pds/CONUS/PrecipRate_00.00/20231010/MRMS_PrecipRate_00.00_20231010-043600.grib2.gz
+  version: "12"
+  terms: *noaa
+  size: 225358
+  sha256: 71832a8c6301a0a0a13035bb3f013a0bbab3ac530108baf5e11f5969beb0eaee
+- file: CONUS/PrecipRate_00.00/20231010/MRMS_PrecipRate_00.00_20231010-043800.grib2.gz
+  dataset: mrms_v12
+  address: s3://noaa-mrms-pds/CONUS/PrecipRate_00.00/20231010/MRMS_PrecipRate_00.00_20231010-043800.grib2.gz
+  version: "12"
+  terms: *noaa
+  size: 225505
+  sha256: 008e584ae8223195e826e0a0ca2cd61494dc2e799f8d112e077903b8fad45adb
+- file: CONUS/PrecipRate_00.00/20231010/MRMS_PrecipRate_00.00_20231010-044000.grib2.gz
+  dataset: mrms_v12
+  address: s3://noaa-mrms-pds/CONUS/PrecipRate_00.00/20231010/MRMS_PrecipRate_00.00_20231010-044000.grib2.gz
+  version: "12"
+  terms: *noaa
+  size: 224962
+  sha256: 9cc41d25b1502ff134eb973cfbe0ec229f38e0b6b30287fc562e7150421d690b

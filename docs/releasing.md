@@ -4,7 +4,7 @@ system: packaging-and-release
 relies: [file:.github/workflows/publish.yml]
 -->
 
-A version tag on a commit of `main` publishes a version. The workflow `publish.yml` does the rest and asks for your approval before each upload.
+A version tag on a commit of `main` publishes a version. The workflow `publish.yml` does the rest and asks for your approval before each upload to PyPI and to its test site.
 
 A version whose number ends in `rc` and a digit, such as `0.2.0rc1`, is a trial. It goes to the test site of PyPI, never to PyPI, and gets a GitHub release marked as a pre-release.
 
@@ -36,7 +36,7 @@ On `develop`, through a pull request:
     uv run --locked python -m hydro_fetch.equivalence.release_check --planning DIR --write
     ```
 
-4. Name every unfinished system under the version's heading in `HISTORY.md`. For a release, no passage in `docs/` may be about an unfinished system or need one; for a trial, such passages are only reported. `README.md` may neither have such a passage nor name an unfinished system, for a trial too.
+4. Name every unfinished system under the version's heading in `HISTORY.md`. The site of a version leaves out the passages of `docs/` that are about an unfinished system or need one. `README.md` may neither have such a passage nor name an unfinished system, for a trial too.
 5. Check the statements, and the release decision: whether each finished system passes the tests that compare it with the old code it replaces.
 
     ```bash
@@ -64,18 +64,20 @@ git tag -a vVERSION -m "VERSION"
 git push origin vVERSION
 ```
 
-The workflow runs these jobs. `conditions`, `checks` and `equivalence` start together, `files` starts only when all three have passed, and each later job waits for the ones before it:
+The workflow runs these jobs. `conditions`, `checks` and `equivalence` start together, `documentation` starts when `checks` has passed, `files` starts only when all four have passed, and each later job waits for the ones before it:
 
 | Job | What it does |
 | --- | --- |
-| `conditions` | the tag is a version, its commit is in `main`, the files agree with the tag, and the pages of a release have been read |
+| `conditions` | the tag is a version, its commit is in `main`, the files agree with the tag, and the pages of a release or trial have been read |
 | `checks` | every check; it builds the package files and tries them |
 | `equivalence` | the release decision of the comparison tests |
+| `documentation` | the stored folder of the site answers for the commit: its steps ran with the real sources and the stored wheel, and no run by hand of its pages has expired |
 | `files` | the stored package files, the wheel and the source file, have the right checksums, their text agrees with the tag, and the test runs passed |
 | `testpypi` | your approval, then the upload to the test site |
 | `install` | installation from the test site, with the newest and with the locked libraries |
 | `pypi` | not for a trial: your approval, then the upload to PyPI |
-| `release` or `trial-release` | the GitHub release with the two package files, `SHA256SUMS` and `uv.lock` |
+| `release` or `trial-release` | the GitHub release with the two package files, `SHA256SUMS`, `uv.lock` and the folder of the site |
+| `site` or `trial-site` | the site of all versions, uploaded, compared and then made public |
 
 The summary of the run shows the checksums of the files you approve.
 

@@ -1,0 +1,91 @@
+# Three looks at the real sources. None is on the list of `checks-passed`, so none stops a change.
+# An outage of a source is a warning and the run stays green; a broken form or example makes it red.
+name: examples
+
+on:
+  schedule:
+    # Every hour: the newest file of each dataset.
+    - cron: "23 * * * *"
+    # Every day: the pages of the newest release and of `develop`, and the stored files.
+    - cron: "41 4 * * *"
+  pull_request:
+    paths:
+      - "src/hydro_fetch/acquisition/**"
+      - "src/hydro_fetch/normalization/**"
+      - "docs/examples/**"
+      - "scripts/docs/stored/**"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  sources:
+    if: >-
+      github.repository == 'lassiterdc/hydro-fetch'
+      && (github.event.schedule == '23 * * * *' || github.event_name == 'workflow_dispatch')
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          fetch-depth: 0
+      - uses: astral-sh/setup-uv@v6
+      - run: uv run --locked --group docs --python 3.13 python scripts/docs/watch_sources.py
+
+  release-pages:
+    if: >-
+      github.repository == 'lassiterdc/hydro-fetch'
+      && (github.event.schedule == '41 4 * * *' || github.event_name == 'workflow_dispatch')
+    runs-on: ubuntu-latest
+    steps:
+      # The newest release that carries its documentation; a trial is not one.
+      - id: release
+        run: |
+          tag=$(gh api "repos/$GITHUB_REPOSITORY/releases?per_page=100" --jq '[.[]
+            | select((.draft or .prerelease) | not)
+            | select(any(.assets[]; .name | startswith("documentation-")))][0].tag_name // ""')
+          if [ -z "$tag" ]; then echo "no release has documentation yet"; fi
+          echo "tag=$tag" >> "$GITHUB_OUTPUT"
+        env:
+          GH_TOKEN: ${{ github.token }}
+      - if: steps.release.outputs.tag != ''
+        uses: actions/checkout@v6
+        with:
+          ref: ${{ steps.release.outputs.tag }}
+          fetch-depth: 0
+      - if: steps.release.outputs.tag != ''
+        uses: astral-sh/setup-uv@v6
+      - if: steps.release.outputs.tag != ''
+        run: |
+          python3 -m pip download --no-deps --only-binary :all: --dest "$RUNNER_TEMP/files" "hydro-fetch==${TAG#v}"
+          uv run --locked --group docs --python 3.13 python scripts/docs/watch_sources.py \
+            pages --files "$RUNNER_TEMP/files" --version "${TAG#v}"
+        env:
+          TAG: ${{ steps.release.outputs.tag }}
+
+  pages:
+    if: >-
+      github.event_name == 'pull_request' || (github.repository == 'lassiterdc/hydro-fetch'
+      && (github.event.schedule == '41 4 * * *' || github.event_name == 'workflow_dispatch'))
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          fetch-depth: 0
+      - uses: astral-sh/setup-uv@v6
+      - run: uv build --wheel --out-dir "$RUNNER_TEMP/files"
+      - run: >-
+          uv run --locked --group docs --python 3.13 python scripts/docs/watch_sources.py
+          pages --files "$RUNNER_TEMP/files"
+
+  stored-files:
+    if: >-
+      github.repository == 'lassiterdc/hydro-fetch'
+      && (github.event.schedule == '41 4 * * *' || github.event_name == 'workflow_dispatch')
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          fetch-depth: 0
+      - uses: astral-sh/setup-uv@v6
+      - run: uv run --locked --group docs --python 3.13 python scripts/docs/stored.py compare

@@ -1,4 +1,4 @@
-"""The `align` example of the page on changing the time step runs as written, and what it refuses."""
+"""The values of the `align` example of the page on changing the time step, and what `align` refuses."""
 
 from pathlib import Path
 
@@ -14,21 +14,11 @@ from hydro_fetch.resampling.share import ResamplingError, Sampled
 PAGE = Path(__file__).parents[2] / "docs" / "python" / "change-time-step.md"
 
 
-def test_the_align_example_runs_as_written():
+def test_the_align_example_gives_the_amount_of_the_hour():
+    """The run of the page runs the example and shows none of its values."""
     blocks = PAGE.read_text(encoding="utf-8").split("```python\n")[1:]
     example = next(block.split("```")[0] for block in blocks if "out = align(" in block)
-    hours = np.array(["2026-01-01T00:00"], dtype="datetime64[ns]")
-    centres = (np.arange(50) + 0.5) * 0.01
-    rain = xr.DataArray(
-        np.full((30, 50, 50), 2.0),
-        coords={
-            "time": hours[0] + np.arange(30) * np.timedelta64(2, "m"),
-            "y": 37.0 - centres,
-            "x": -76.5 + centres,
-        },
-        dims=("time", "y", "x"),
-    )
-    names = {"rain": rain, "hours": hours}
+    names: dict[str, object] = {}
     exec(example, names)  # noqa: S102
 
     values = names["out"].values

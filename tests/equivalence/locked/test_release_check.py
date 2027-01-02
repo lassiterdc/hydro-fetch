@@ -543,22 +543,32 @@ def test_the_tag_check_requires_history_and_no_user_documentation(tmp_path, monk
         "# Changelog\n\n## v1.0.0\n\n- normalization.\n",
         encoding="utf-8",
     )
+    # A passage of `docs/` on an unfinished system is left out of the site, so it stops nothing.
     (docs / "usage.md").write_text(_page("normalization", "Text."), encoding="utf-8")
-    decision = _decision(root, report, tag="v1.0.0")
-    assert not decision.passes
-    assert any("user documentation describes unreleased system normalization" in stop for stop in decision.stops)
+    assert _decision(root, report, tag="v1.0.0").passes
+
+
+@pytest.mark.parametrize("page", [_page("normalization", "Text."), _page("fitness", "Text.", "normalization")])
+def test_the_same_passage_stops_a_release_in_the_readme_and_not_in_docs(tmp_path, monkeypatch, page):
+    root, _ = _repository(tmp_path, monkeypatch, {"fitness": True, "normalization": False}, [])
+    report = _report(["fitness", "normalization"], {"fitness": {"passed": 1}})
+    (root / "HISTORY.md").write_text("## 1.0.0\n\nnormalization\n", encoding="utf-8")
+    (root / "docs").mkdir()
+    (root / "docs" / "usage.md").write_text(page, encoding="utf-8")
+    assert _decision(root, report, tag="v1.0.0").passes
+    (root / "README.md").write_text(page, encoding="utf-8")
+    stops = _decision(root, report, tag="v1.0.0").stops
+    assert any("README.md" in stop and "unreleased system normalization" in stop for stop in stops), stops
 
 
 @pytest.mark.parametrize(
     ("page", "told"),
     [
-        (_page("normalization", "Text."), "describes unreleased system normalization"),
-        (_page("fitness", "Text.", "normalization"), "needs unreleased system normalization"),
         ("# Usage\n\nNo mark.\n", "docs/usage.md:1: the passage has no mark"),
         (_page("normalisation", "Text."), "there is no system `normalisation`"),
     ],
 )
-def test_a_passage_stops_a_release_and_is_only_reported_for_a_trial(tmp_path, monkeypatch, page, told):
+def test_a_wrong_mark_stops_a_release_and_is_only_reported_for_a_trial(tmp_path, monkeypatch, page, told):
     root, _ = _repository(tmp_path, monkeypatch, {"fitness": True, "normalization": False}, [])
     report = _report(["fitness", "normalization"], {"fitness": {"passed": 1}})
     (root / "HISTORY.md").write_text("## 1.0.0\n\nnormalization\n\n## 1.0.0rc1\n\nnormalization\n", encoding="utf-8")

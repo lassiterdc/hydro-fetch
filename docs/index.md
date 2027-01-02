@@ -1,6 +1,6 @@
 # Hydro Fetch
 <!-- passage: start
-system: documentation-and-examples
+system: product
 relies: [file:CITATION.cff, file:LICENSE, function:hydro_fetch.product.projection.open_file,
   function:hydro_fetch.delivery.deliver.deliver, file:src/hydro_fetch/product/options.yaml]
 -->
