@@ -37,6 +37,11 @@ assumption_set = "A SWMM 5.2 rain gage of type INTENSITY reads the file, with th
 measured_consequence = "None in SWMM: for the rates 1, 0, 2, 0, 0 in/h it applied the same rate at all 20 report periods from both files."
 date = "2026-12-30"
 
+[[row.restamps]]
+digest = "sha256:8117e559c7aaba8d92421b3844ae6b1dd4de3aa6bd5fc3383518ee5e663d1ded"
+reason = "rainfall of a product with a map writes one file for equal series and the table features.csv; the departure is unchanged"
+date = "2027-01-01"
+
 [[row]]
 pair_id = "swmm-rain-files"
 pre_refactor_location = "_old_code_to_refactor/from_multidriver_swg/_b_gen_wshed-precip-tseries-from-mrms.py:336-346"
@@ -49,6 +54,11 @@ assumption_set = "A SWMM 5.2 rain gage of type INTENSITY reads the file, with th
 measured_consequence = "No value differs. A model has to name the new file."
 date = "2026-12-30"
 
+[[row.restamps]]
+digest = "sha256:8117e559c7aaba8d92421b3844ae6b1dd4de3aa6bd5fc3383518ee5e663d1ded"
+reason = "rainfall of a product with a map writes one file for equal series and the table features.csv; the departure is unchanged"
+date = "2027-01-01"
+
 [[row]]
 pair_id = "swmm-rain-files"
 pre_refactor_location = "_old_code_to_refactor/from_multidriver_swg/_b_gen_wshed-precip-tseries-from-mrms.py:336-346"
@@ -60,6 +70,11 @@ reason = "The flag is no rain, and the two came out only because the code went o
 assumption_set = "A SWMM 5.2 rain gage of type INTENSITY reads the file, with the recording interval of the data."
 measured_consequence = "Two files fewer for a table with a mean and a flag. The files of the gages do not change."
 date = "2026-12-30"
+
+[[row.restamps]]
+digest = "sha256:8117e559c7aaba8d92421b3844ae6b1dd4de3aa6bd5fc3383518ee5e663d1ded"
+reason = "rainfall of a product with a map writes one file for equal series and the table features.csv; the departure is unchanged"
+date = "2027-01-01"
 
 [[row]]
 pair_id = "swmm-missing-rain"
@@ -109,6 +124,11 @@ assumption_set = "Six-minute and hourly water levels of one tide gage, in feet, 
 measured_consequence = "No value differs. A model has to name the new file."
 date = "2026-12-30"
 
+[[row.restamps]]
+digest = "sha256:8117e559c7aaba8d92421b3844ae6b1dd4de3aa6bd5fc3383518ee5e663d1ded"
+reason = "rainfall of a product with a map writes one file for equal series and the table features.csv; the departure is unchanged"
+date = "2027-01-01"
+
 [[row]]
 pair_id = "swmm-level-file"
 pre_refactor_location = "_old_code_to_refactor/from_multidriver_swg/_a_dwnld_and_process_water-level-data.py:207-273"
@@ -120,6 +140,11 @@ reason = "A product has one unit for each kind of quantity, and the unit of a fi
 assumption_set = "Six-minute and hourly water levels of one tide gage, in feet, with the gage's position beside them."
 measured_consequence = "At most 0.00215 ft, worked out and not observed, when the provider rounds metres and feet apart to three decimals: half a millimetre is 0.00164 ft, and the rounding of the feet adds 0.0005 ft. From a product in feet the values are equal."
 date = "2026-12-30"
+
+[[row.restamps]]
+digest = "sha256:8117e559c7aaba8d92421b3844ae6b1dd4de3aa6bd5fc3383518ee5e663d1ded"
+reason = "rainfall of a product with a map writes one file for equal series and the table features.csv; the departure is unchanged"
+date = "2027-01-01"
 
 [[row]]
 pair_id = "swmm-missing-level"
@@ -169,6 +194,11 @@ assumption_set = "Six-minute and hourly water levels of one tide gage, in feet, 
 measured_consequence = "The point of Sewells Point moves from x 36.9467, y -76.3308, which is in Antarctica, to x -76.3308, y 36.9467."
 date = "2026-12-30"
 
+[[row.restamps]]
+digest = "sha256:75ebada768e1d593a7e3e4058fc9f7bafe6adb4901ed566e37b0c78b60eb8d74"
+reason = "a float share of a reduced product gets an exact-text column as a value has; the departure is unchanged"
+date = "2027-01-01"
+
 [[row]]
 pair_id = "shapefile-gage-point"
 pre_refactor_location = "_old_code_to_refactor/from_multidriver_swg/_a_dwnld_and_process_water-level-data.py:207-273"
@@ -180,6 +210,11 @@ reason = "One layout serves every product, and the values can be drawn over time
 assumption_set = "Six-minute and hourly water levels of one tide gage, in feet, with the gage's position beside them."
 measured_consequence = "More points at one position. The position and the name of the gage are in each."
 date = "2026-12-30"
+
+[[row.restamps]]
+digest = "sha256:75ebada768e1d593a7e3e4058fc9f7bafe6adb4901ed566e37b0c78b60eb8d74"
+reason = "a float share of a reduced product gets an exact-text column as a value has; the departure is unchanged"
+date = "2027-01-01"
 
 [[row]]
 pair_id = "json-station"
@@ -467,4 +502,112 @@ departure = "The days of a request are asked once, not year by year with an extr
 reason = "A day without an answer must not read as a day without data."
 assumption_set = "One NOAA tide gage with six-minute, hourly and predicted levels."
 measured_consequence = "Joined to the spans of the old calls, the requests, values and counts of three products are equal; the high and low waters count none."
+date = "2027-01-01"
+
+[[row]]
+pair_id = "nearest-cell"
+pre_refactor_location = "hydro_fetch.reduction.legacy:nearest_cell"
+current_side_location = "hydro_fetch.reduction.maps:one_cell"
+current_side_ast_digest = "sha256:592a94273e28e03863cebd1fcc88a1f8dd6138aaf5ddb77e4b58157f8733c470"
+pre_refactor_ast_digest = "sha256:1cc8640d6cf78297fcfecf4f7647ab4b610b89aaaba24568c16c40cfeb757fe4"
+departure = "The cell that holds the point, or the centre of the area, and not the cell whose centre is nearest in EPSG:2284."
+reason = "It needs no distance and no choice of projection, and gives one answer for every point (OD-2)."
+assumption_set = "Cells on a regular grid in latitude and longitude."
+measured_consequence = "3 of 869 Norfolk subcatchments take another cell, all within about 3 m of the border of two cells."
+date = "2027-01-01"
+
+[[row]]
+pair_id = "nearest-cell"
+pre_refactor_location = "hydro_fetch.reduction.legacy:nearest_cell"
+current_side_location = "hydro_fetch.reduction.maps:one_cell"
+current_side_ast_digest = "sha256:592a94273e28e03863cebd1fcc88a1f8dd6138aaf5ddb77e4b58157f8733c470"
+pre_refactor_ast_digest = "sha256:1cc8640d6cf78297fcfecf4f7647ab4b610b89aaaba24568c16c40cfeb757fe4"
+departure = "Each grid is mapped from the features themselves, and not from the cells that were found on the MRMS grid before (through)."
+reason = "Two products then differ by their data and their cells and not by the path taken (ASR-13)."
+assumption_set = "The Norfolk model, with MRMS and AORC cells."
+measured_consequence = "Norfolk: eight AORC cells against six."
+date = "2027-01-01"
+
+[[row]]
+pair_id = "cell-mean"
+pre_refactor_location = "hydro_fetch.reduction.legacy:cell_mean"
+current_side_location = "hydro_fetch.reduction.maps:area_mean"
+current_side_ast_digest = "sha256:d37b7dca17da687d52db9c4cae46e98f473fb5a16c5ea105572ecaf83aa41990"
+pre_refactor_ast_digest = "sha256:977357d3f013b407374610349f11068d694af2a8d0b568277ab1080f66c0bffb"
+departure = "Each cell counts by the ground it shares with the area, and not all the same for all areas of the file."
+reason = "Counting every cell alike changed wet days of the Norfolk record by up to 10 percent (OD-1)."
+assumption_set = "The six MRMS cells of the Norfolk model."
+measured_consequence = "Rain over the whole record by 0.03 percent; on days with at least 25 mm between -10 and +9 percent, in hours with at least 10 mm between -17 and +30 percent."
+date = "2027-01-01"
+
+[[row]]
+pair_id = "cell-mean"
+pre_refactor_location = "hydro_fetch.reduction.legacy:cell_mean"
+current_side_location = "hydro_fetch.reduction.maps:area_mean"
+current_side_ast_digest = "sha256:d37b7dca17da687d52db9c4cae46e98f473fb5a16c5ea105572ecaf83aa41990"
+pre_refactor_ast_digest = "sha256:977357d3f013b407374610349f11068d694af2a8d0b568277ab1080f66c0bffb"
+departure = "The share that was measured stands beside the value, and below the stated share the value is missing."
+reason = "A mean over part of a feature must not read as a mean over all of it (O-4)."
+assumption_set = "A feature of several cells."
+measured_consequence = "In a corpus case the old mean of two cells with one missing was 4.0 with no sign."
+date = "2027-01-01"
+
+[[row]]
+pair_id = "cell-mean"
+pre_refactor_location = "hydro_fetch.reduction.legacy:cell_mean"
+current_side_location = "hydro_fetch.reduction.maps:area_mean"
+current_side_ast_digest = "sha256:d37b7dca17da687d52db9c4cae46e98f473fb5a16c5ea105572ecaf83aa41990"
+pre_refactor_ast_digest = "sha256:977357d3f013b407374610349f11068d694af2a8d0b568277ab1080f66c0bffb"
+departure = "Marks that differ between cells are written as the share of ground that has each, and the old code stopped."
+reason = "A mark is never averaged, and differing marks do not stop a product (ASR-10)."
+assumption_set = "A mark on the grid, such as the flag of the bias correction."
+measured_consequence = "The corpus case flagged_gap: the old code stopped with its message."
+date = "2027-01-01"
+
+[[row]]
+pair_id = "feature-series"
+pre_refactor_location = "_old_code_to_refactor/from_multidriver_swg/_b_gen_wshed-precip-tseries-from-mrms.py:261-294"
+current_side_location = "hydro_fetch.reduction.reduce:reduce"
+current_side_ast_digest = "sha256:94b2184e95361660cc03146c8258e843a0cac34e06211164b9c3b6750573e045"
+pre_refactor_ast_digest = "sha256:4884431842b1bd1ddd390ddb7ec88736fd73db533d6f555ca670b595ffb64f9a"
+departure = "Every expected time of the days stays and is missing without a value; the old table left such a time out."
+reason = "A gap in a series has to be seen."
+assumption_set = "Series of several cells with times without a value."
+measured_consequence = "The corpus case plain has a value at each of its two times, so none is dropped there; each time without any value that the old table lacks is one missing row of the product."
+date = "2027-01-01"
+
+[[row]]
+pair_id = "feature-series-aorc"
+pre_refactor_location = "_old_code_to_refactor/from_multidriver_swg/_b_gen_wshed-precip-tseries-from-mrms.py:295-299"
+current_side_location = "hydro_fetch.reduction.reduce:reduce"
+current_side_ast_digest = "sha256:94b2184e95361660cc03146c8258e843a0cac34e06211164b9c3b6750573e045"
+pre_refactor_ast_digest = "sha256:1db433f1b2469f75222189777f515f19df36be894c8d536416f2556af5b8ac29"
+departure = "A product with the names of the features, its map and its record, and not a CSV with position numbers as columns."
+reason = "A reader of the product alone can tell which feature and which cells a series belongs to (O-1, O-3)."
+assumption_set = "A CSV table of series or cells, read by position."
+measured_consequence = "No value differs."
+date = "2027-01-01"
+
+[[row]]
+pair_id = "feature-series-mrms"
+pre_refactor_location = "_old_code_to_refactor/from_multidriver_swg/_b_gen_wshed-precip-tseries-from-mrms.py:300-307"
+current_side_location = "hydro_fetch.reduction.reduce:reduce"
+current_side_ast_digest = "sha256:94b2184e95361660cc03146c8258e843a0cac34e06211164b9c3b6750573e045"
+pre_refactor_ast_digest = "sha256:b441e7bea09c106ba4695d74f382f51adc21a60273605de938b7082b1662eb53"
+departure = "A product with the names of the features, its map and its record, and not a CSV with position numbers as columns."
+reason = "A reader of the product alone can tell which feature and which cells a series belongs to (O-1, O-3)."
+assumption_set = "A CSV table of series or cells, read by position."
+measured_consequence = "No value differs."
+date = "2027-01-01"
+
+[[row]]
+pair_id = "feature-table"
+pre_refactor_location = "_old_code_to_refactor/from_multidriver_swg/_b_gen_wshed-precip-tseries-from-mrms.py:252-258"
+current_side_location = "hydro_fetch.delivery.swmm_series:write"
+current_side_ast_digest = "sha256:8117e559c7aaba8d92421b3844ae6b1dd4de3aa6bd5fc3383518ee5e663d1ded"
+pre_refactor_ast_digest = "sha256:ab986019b2185819e61f55a226ebfbd2bb65ae19b4e83d15f2df5cad85a72d51"
+departure = "The table names a file for each feature, and not a position in a list."
+reason = "A position in a list means another cell once the grid is cut differently (ADR-P11)."
+assumption_set = "The Norfolk model, whose subcatchments share rain gages."
+measured_consequence = "The table of 2022 calls one cell 346, that of 2024 calls it 156."
 date = "2027-01-01"

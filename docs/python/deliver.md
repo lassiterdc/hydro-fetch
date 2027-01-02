@@ -35,7 +35,12 @@ deliver("sewells_point.nc", "swmm_time_series", "out/sewells_point", settings, r
 
 The call writes the directory `out/sewells_point` with one file for each variable and feature, named
 `{variable}@{feature}.dat`. A feature is one place that the product has a series for, such as a
-station or a rain gage. Beside the directory stands `out/sewells_point.provenance.json`, the record
+station or a rain gage. Rainfall of a product that states which grid cells each feature uses, its
+map, can have fewer files: features with the same cells, the same weights, the same cells lying wholly in
+them and exactly the same values share one file, named after the first of them. The header of the
+file lists them under `features`, and the table `features.csv` in the directory names the file of
+each feature, in the columns `variable`, `feature` and `file`. In the model, give each rain gage
+or catchment the file that the table names for it. Beside the directory stands `out/sewells_point.provenance.json`, the record
 of the delivery: the source product, the form, the request, and each change made for the consumer
 with its settings. Each change is a [step](open-a-product.md#how-it-was-made). The first,
 `delivery_form`, holds the request, with the run period in UTC and the version of each option used.
@@ -75,9 +80,15 @@ refusal and nothing is left on disk.
 The delivery forms are `swmm_time_series`, `csv`, `json` and `shapefile`. A shapefile is refused for a
 product without the coordinates `longitude` and `latitude`. It limits a name to 10 bytes, so a delivery
 in that form shortens the longer names of variables and other coordinates. A variable keeps at most
-8 bytes, because the column with its exact text takes the same name followed by `_t`, and names that
+8 bytes, as does a share, because the column with its exact text takes the same name followed by
+`_t`, and names that
 would collide are numbered. The step `delivery_names` of the record says which short name stands for
 which full one. The other forms keep names whole.
+
+A delivery takes a product of areas as it takes one of points, and keeps the class of the product.
+A variable of the kind `none`, such as the share of an area that was measured, is no value to convert
+or to fill: `csv`, `json` and `shapefile` write it in a column beside the values, and a SWMM file
+holds the values alone. These three forms write every feature.
 
 SWMM has no marker for a missing value and raises a level below the outfall's invert to the invert
 without a message. Each delivered `.dat` file therefore states the lowest value in it, and the

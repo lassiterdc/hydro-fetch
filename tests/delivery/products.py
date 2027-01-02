@@ -96,8 +96,13 @@ def source(
     extent: Mapping[str, Any] | None = None,
     requested: Mapping[str, Any] | None = None,
     lost_days: Mapping[str, Any] | None = None,
+    product_class: str = "time_series",
 ) -> Path:
-    """Emit a time-series product for a delivery test to read, and return its path."""
+    """Emit a product of series for a delivery test to read, and return its path.
+
+    A variable whose kind in `quantity_kind` is ``none``, such as a share, holds no quantity of the
+    dataset. A coordinate of `marks` on ``map_entry`` is a part of the map of a reduced product.
+    """
     stamps = pd.DatetimeIndex(pd.date_range("2024-01-01 00:00", periods=3, freq="h") if times is None else times)
     defaults = {"water": [[1.0], [2.0], [3.0]] if features is not None else [1.0, 2.0, 3.0]}
     variables: dict[str, Any] = {}
@@ -128,7 +133,7 @@ def source(
     artifact = Artifact(
         data,
         Path(path),
-        "time_series",
+        product_class,
         format,
         span,
         asked,
@@ -140,7 +145,11 @@ def source(
         SourceEntry(DATASET, "1", "observed"),
         [RETRIEVAL],
         lost_days=lost_days or {},
-        quantities=dict.fromkeys(variables, quantity),
+        quantities={
+            name: quantity
+            for name in variables
+            if (quantity_kind if isinstance(quantity_kind, str) else quantity_kind[name]) != "none"
+        },
     )
     return emit(artifact, origin=origin, run_context=RUN)
 

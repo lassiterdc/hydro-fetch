@@ -72,6 +72,7 @@ shared:
     pandas: ["3.1.2"]
     pint: ["0.25.3"]
     geopandas: ["1.2.1"]
+    pyproj: ["3.8.0"]
 units:
   rate: mm/h
   amount: mm

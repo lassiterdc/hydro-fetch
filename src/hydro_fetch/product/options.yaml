@@ -1,5 +1,5 @@
 # Registry of methodological decisions, their options, and the datasets that supply each quantity.
-# Entries: 11 decisions, 9 datasets. Completeness is unmeasured.
+# Entries: 12 decisions, 9 datasets. Completeness is unmeasured.
 #
 # Every decision, option, setting and dataset states `text`, whatever its state: one or two
 # sentences that say what it is. A text is no value: changing it changes no version.
@@ -93,6 +93,7 @@
 #     pandas: ["3.1.2"]
 #     pint: ["0.25.3", "0.26.2"]
 #     geopandas: ["1.2.1"]
+#     pyproj: ["3.7.2", "3.8.0"]        # its version names the PROJ it holds
 #
 # units:                                  # one unit for each kind of quantity
 #   rate: mm/h
@@ -449,7 +450,7 @@ decisions:
           ledger_version:
             text: "Version of the divergence ledger."
             type: str
-            default: "sha256:f7f3bd8be371e84b"
+            default: "sha256:59936b4f980ce7d6"
             ground: "the ledger that states the departures of this method"
             relation: not_compared
       fill_backward:
@@ -480,7 +481,7 @@ decisions:
           ledger_version:
             text: "Version of the divergence ledger."
             type: str
-            default: "sha256:f7f3bd8be371e84b"
+            default: "sha256:59936b4f980ce7d6"
             ground: "the ledger that states the departures of this method"
             relation: not_compared
   temporal_reducer:
@@ -649,7 +650,7 @@ decisions:
           ledger_version:
             text: "Version of the divergence ledger."
             type: str
-            default: "sha256:f7f3bd8be371e84b"
+            default: "sha256:59936b4f980ce7d6"
             ground: "the ledger that states the departures of this method"
             relation: not_compared
   time_axis:
@@ -757,7 +758,7 @@ decisions:
           ledger_version:
             text: "Version of the divergence ledger."
             type: str
-            default: "sha256:f7f3bd8be371e84b"
+            default: "sha256:59936b4f980ce7d6"
             ground: "the ledger that states the departures of this method"
             relation: not_compared
       nearest:
@@ -832,6 +833,173 @@ decisions:
       conservative:
         text: "Keep the amount on the sphere exactly."
         state: enabled_future
+  cell_to_feature:
+    text: "How the cells of a grid give the value of a point or an area."
+    owner: reduction
+    policy: selection_required
+    options:
+      one_cell:
+        text: "Take the cell that holds the point, or the centre of the area."
+        state: supported
+        gives: product
+        value_version: "1"
+        implementation: hydro_fetch.reduction.maps:one_cell
+        window_dependence: {temporal: independent, spatial: independent}
+        datum_from: input
+        margins:
+          input: {cells: 0, days_before: 0, days_after: 0}
+        result_grid: none
+        features: {cells: holds_point, setting: features_digest}
+        kinds:
+          - accepts: {input: {kind: rate, time: instant}}
+            gives: {kind: rate, time: instant}
+          - accepts: {input: {kind: rate, time: period}}
+            gives: {kind: rate, time: period}
+          - accepts: {input: {kind: amount, time: period}}
+            gives: {kind: amount, time: period}
+          - accepts: {input: {kind: level, time: instant}}
+            gives: {kind: level, time: instant}
+          - accepts: {input: {kind: level, time: period}}
+            gives: {kind: level, time: period}
+        settings:
+          smallest_share:
+            text: "Smallest share of a feature that has to be measured for it to get a value."
+            type: float
+            contested: {range: [0, 1]}
+          features_digest:
+            text: "Digest of the names and shapes of the features."
+            type: str
+            supplied: true
+      area_mean:
+        text: "Take the mean of the cells, weighted by the ground each shares with the area."
+        state: supported
+        gives: product
+        value_version: "1"
+        implementation: hydro_fetch.reduction.maps:area_mean
+        window_dependence: {temporal: independent, spatial: independent}
+        datum_from: input
+        margins:
+          input: {cells: 0, days_before: 0, days_after: 0}
+        result_grid: none
+        features: {cells: shares_ground, setting: features_digest}
+        kinds:
+          - accepts: {input: {kind: rate, time: instant}}
+            gives: {kind: rate, time: instant}
+          - accepts: {input: {kind: rate, time: period}}
+            gives: {kind: rate, time: period}
+          - accepts: {input: {kind: amount, time: period}}
+            gives: {kind: amount, time: period}
+          - accepts: {input: {kind: level, time: instant}}
+            gives: {kind: level, time: instant}
+          - accepts: {input: {kind: level, time: period}}
+            gives: {kind: level, time: period}
+        settings:
+          smallest_share:
+            text: "Smallest share of a feature that has to be measured for it to get a value."
+            type: float
+            contested: {range: [0, 1]}
+          features_digest:
+            text: "Digest of the names and shapes of the features."
+            type: str
+            supplied: true
+      legacy_nearest_cell:
+        text: "Preserved: take the cell whose centre is nearest in a map projection."
+        state: supported
+        gives: product
+        value_version: "1"
+        implementation: hydro_fetch.reduction.legacy:nearest_cell
+        window_dependence: {temporal: independent, spatial: independent}
+        datum_from: input
+        margins:
+          input: {cells: 2, days_before: 0, days_after: 0}
+        result_grid: none
+        features: {cells: holds_point, setting: features_digest}
+        kinds:
+          - accepts: {input: {kind: rate, time: instant}}
+            gives: {kind: rate, time: instant}
+          - accepts: {input: {kind: rate, time: period}}
+            gives: {kind: rate, time: period}
+          - accepts: {input: {kind: amount, time: period}}
+            gives: {kind: amount, time: period}
+          - accepts: {input: {kind: level, time: instant}}
+            gives: {kind: level, time: instant}
+          - accepts: {input: {kind: level, time: period}}
+            gives: {kind: level, time: period}
+        settings:
+          projection:
+            text: "Map projection the distances are measured in."
+            type: str
+            default: EPSG:2284
+            ground: "the old script has it written in"
+          through:
+            text: "Dataset whose grid is gone through first."
+            type: str
+            contested: {values: [none, mrms_v12, mrms_pass2_1hr, aorc]}
+          features_digest:
+            text: "Digest of the names and shapes of the features."
+            type: str
+            supplied: true
+          pair_id:
+            text: "Name of the ledger rows of this preserved method."
+            type: str
+            default: nearest-cell
+            ground: "the pair this method is the preserved side of"
+            relation: not_compared
+          ledger_version:
+            text: "Version of the divergence ledger."
+            type: str
+            default: "sha256:59936b4f980ce7d6"
+            ground: "the ledger that states the departures of this method"
+            relation: not_compared
+      legacy_cell_mean:
+        text: "Preserved: take the mean of the cells nearest to all areas, each counted once."
+        state: supported
+        gives: product
+        value_version: "1"
+        implementation: hydro_fetch.reduction.legacy:cell_mean
+        window_dependence: {temporal: independent, spatial: independent}
+        datum_from: input
+        margins:
+          input: {cells: 2, days_before: 0, days_after: 0}
+        result_grid: none
+        features: {cells: holds_point, setting: features_digest}
+        kinds:
+          - accepts: {input: {kind: rate, time: instant}}
+            gives: {kind: rate, time: instant}
+          - accepts: {input: {kind: rate, time: period}}
+            gives: {kind: rate, time: period}
+          - accepts: {input: {kind: amount, time: period}}
+            gives: {kind: amount, time: period}
+          - accepts: {input: {kind: level, time: instant}}
+            gives: {kind: level, time: instant}
+          - accepts: {input: {kind: level, time: period}}
+            gives: {kind: level, time: period}
+        settings:
+          projection:
+            text: "Map projection the distances are measured in."
+            type: str
+            default: EPSG:2284
+            ground: "the old script has it written in"
+          through:
+            text: "Dataset whose grid is gone through first."
+            type: str
+            contested: {values: [none, mrms_v12, mrms_pass2_1hr, aorc]}
+          features_digest:
+            text: "Digest of the names and shapes of the features."
+            type: str
+            supplied: true
+          pair_id:
+            text: "Name of the ledger rows of this preserved method."
+            type: str
+            default: cell-mean
+            ground: "the pair this method is the preserved side of"
+            relation: not_compared
+          ledger_version:
+            text: "Version of the divergence ledger."
+            type: str
+            default: "sha256:59936b4f980ce7d6"
+            ground: "the ledger that states the departures of this method"
+            relation: not_compared
 
 shared:
   value_version: "1"
@@ -846,6 +1014,7 @@ shared:
     pandas: ["3.1.2"]
     pint: ["0.25.3", "0.26.2"]
     geopandas: ["1.2.1"]
+    pyproj: ["3.7.2", "3.8.0"]
 
 units:
   rate: mm/h
