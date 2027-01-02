@@ -45,7 +45,7 @@ for key in ("product_class", "units", "timestep", "timezone"):
 ```
 
 `product_class` says what shape the values have: `time_series`, one series for each point or
-feature, or `grid`, values on a grid of cells. [Record](../reference/record.md) lists every field.
+feature, `area_series`, one series for each area, or `grid`, values on a grid of cells. [Record](../reference/record.md) lists every field.
 
 ## How it was made
 <!-- passage: how-it-was-made

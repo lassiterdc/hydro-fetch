@@ -114,7 +114,7 @@ def test_only_a_record_of_the_same_major_version_is_read(tmp_path, version, read
     else:
         with pytest.raises(ProjectionError) as refused:
             read_parent(path)
-        assert version in str(refused.value) and "3.1" in str(refused.value)
+        assert version in str(refused.value) and "3.2" in str(refused.value)
 
 
 def test_a_corrupt_sidecar_is_refused_rather_than_skipped(tmp_path):

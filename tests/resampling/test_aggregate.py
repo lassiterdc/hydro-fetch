@@ -79,7 +79,7 @@ def test_days_have_equal_bits_whatever_the_span_the_blocks_and_the_area(tmp_path
     steps = [reduce("mean", "P1D", 0.5)]
     two = read(run(parents[:2], steps, tmp_path / "two.nc", (day(1), day(2))), "rain")
     # Runs of five input slices, which cross the borders of the days.
-    monkeypatch.setattr("hydro_fetch.resampling.aggregate.BLOCK_BYTES", 5 * 16)
+    monkeypatch.setattr("hydro_fetch.resampling.parents.BLOCK_BYTES", 5 * 16)
     three = read(run(parents, steps, tmp_path / "three.nc", (day(1), day(3)), memory=memory), "rain")
     np.testing.assert_array_equal(two, three[:2])
 
@@ -177,3 +177,17 @@ def test_a_lost_day_with_no_reading_lies_outside_what_the_product_holds(tmp_path
     )
     assert field(out, "retrieved_span")["valid_time"] == ["2026-01-02T00:00:00Z", "2026-01-02T23:00:00Z"]
     assert field(out, "lost_days") == []
+
+
+def test_a_coordinate_without_a_time_axis_is_kept(tmp_path, rain):
+    _, parents = rain
+    mapped = []
+    for number, path in enumerate(parents):
+        with open_artifact(path) as data:
+            kept = data.load().assign_coords(map_weight=("map_entry", [0.25, 0.75]))
+        # Written again by hand, with the record of the parent: a product that holds a map.
+        target = tmp_path / f"mapped{number}.nc"
+        kept.to_netcdf(target)
+        mapped.append(target)
+    out = run(mapped, [reduce("sum", "P1D")], tmp_path / "daily.nc", (day(1), day(3)))
+    assert read(out, "map_weight").tolist() == [0.25, 0.75]

@@ -21,7 +21,10 @@ RESULT_PATH = ROOT / "src" / "hydro_fetch" / "product" / "result.yaml"
 
 
 def _document() -> dict:
-    return yaml.safe_load(PROFILE_PATH.read_text(encoding="utf-8"))
+    document = yaml.safe_load(PROFILE_PATH.read_text(encoding="utf-8"))
+    # The cases below state their new versions, so the old one is fixed here and not the profile's.
+    document["version"] = "3.1"
+    return document
 
 
 def _result_document() -> dict:

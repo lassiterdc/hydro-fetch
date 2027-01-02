@@ -185,4 +185,4 @@ data.
 | `spatial_method` | `average_one_area` | averages in one call over the whole area, as soon as you call it; a cell that the library marks as without data is 0 |
 
 Use `sum`, `from_stamp`, `to_stamp` and `average` unless you need those earlier values. Next,
-[deliver a product](deliver.md).
+[reduce a grid to gauges and areas](reduce-to-features.md).
