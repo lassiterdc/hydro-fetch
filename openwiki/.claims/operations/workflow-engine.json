@@ -1,15 +1,11 @@
 {
   "schemaVersion": 1,
-  "pageVersion": "sha256:cd31fe0c1c93c77ec51ecbba287f92899742fcfb27a5053cc13772a21d5c5385",
+  "pageVersion": "sha256:031efb1d9f33a8de6625b28b7e13321ec033ba778154c33ea93b61e6ff1c6bc8",
   "claims": [
     {
       "id": "claim_6d1d327a40e443dbaec0297535206325",
       "statement": "The engine takes validated work units and ordered tasks, not project requests; retrieval units require a size or bound, and tasks may depend only on known units and earlier tasks.",
       "evidence": [
-        {
-          "resource": "repo://docs/limits.md#L19-L26",
-          "version": "repo-lines-v1:sha256:370e2f981f8c661a52c30a380344ae5d677f09fcbad564386265fc727fa92de5:eyJzZWxlY3RlZExpbmVDb3VudCI6OCwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiNmIyNDAxOTU5OGQyYTYwYTkyNzEyMjY3Y2IxMGI0NjljOTYwNjZmNzU5NmMwZDQ0NzExOTZmNmY3MDI5NDc2MSIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiYjQ3N2RlZGFhYzE2YmYxY2E4ZGU5YzUwMjJmYzUyMjNlMWU5MDZjYjcwZTA0YzU2Mzk3N2E3MDViMGIwYjk1NyIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiMmFmYzdlNWY4ZDM0MjNiYzIyYjNhOTBjNTAwODgzZjE2ZTg3MWQ1YmZmYjNmNjBlYTYxM2JiZTJmNTFkZGJlYyIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiYzVkMTVjNjZjMDEyODgyYmRjOWZhNWJhMjg3NDJkZThlZjk1ZTMxZTQ0Mzg4Yzg4MWI5NmNhODM0NzI3MWM3MiJ9"
-        },
         {
           "resource": "repo://src/hydro_fetch/orchestration/graph.py#L54-L58",
           "version": "repo-lines-v1:sha256:61c7c7bf669344bcabd4cad1e91f7732ac55cb8aff23b4e781db6af7a8115c2e:eyJzZWxlY3RlZExpbmVDb3VudCI6NSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiOTllNDAxOTkyOTllMDFiN2NiMTgzOGMyM2RlY2FkZWFhNGY3NTNlNjk1YzU5Y2I3ZjJhZmI0YzMwNThjNTU2YiIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiNDdlYjljYjg4YWU2YmU4NDZmYzJhOTBhZTUwNWFkY2Q2ZTIwMzUyN2FmNDQ4N2E4NDQwNWQ0M2M4NmYzOWVjOCIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiNjU0ZmYxNzUzYTk4NDg0ZmVkOTAxNzliNmUwOTI2NjU5NjAzMTNkMDgwYzgxMzk0OTc2NjI5MDRhMTM1NzRmNSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiNDM4MmE5MmQwM2VkZTgyYmVhZDZmZDEyMTVhODZkZTVjYTRkYTEyZjRiYzJjYzgyZDQ2NTIzMWVjNDRlNGQwMyJ9"
@@ -90,15 +86,15 @@
     },
     {
       "id": "claim_61ceb4e9f47c4d1cb1cfd5ca364d6b40",
-      "statement": "The Apptainer image runs package commands but does not expose a supported way to distribute a project across cluster jobs; the package request command saves a request rather than running it.",
+      "statement": "The Apptainer image runs package commands but does not expose a supported way to distribute a project across cluster jobs; the query command saves a request rather than running it.",
       "evidence": [
         {
-          "resource": "repo://docs/cluster-image.md#L43-L69",
-          "version": "repo-lines-v1:sha256:de6ca2f433344a3194731c7e6779f9c7acfc0b806342c70c7f6cd2186973d98d:eyJzZWxlY3RlZExpbmVDb3VudCI6MjcsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImI4MTE2M2FiMTc0NGE0OGFiODM0ZWQ5YzBkZDE0MmMyMDg2NGQ1ZmZiZjM0MTE3MjYzMmI1MzNkNjBjMTkxMmEiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjdkYzZiMzZhYzEyODk5NjIzZGFjNjU5MmE0OTgwNmMxMDAxMDVjNTM4N2EyZjdkNWFjYTg3NDYwN2YzZmJjM2IiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjNlZWFhYmUwNjUyNDMyYTE4MmViZDk2NjU5NDRlOThjZjg0ZDRiZmI0NjEyMjEyOTMyODBiZjNmZDQ3MDRhY2UiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImYzZmZlOTVkOGI5ZDQwMmM5MTA4NDVjMWM1YWMyMzg2ZTcwZDU2ZmJlZDMyNTZhOWM1OTY3YmZkMmVjNzE4MjcifQ"
+          "resource": "repo://docs/cluster-image.md#L43-L70",
+          "version": "repo-lines-v1:sha256:9d11013f6b583d9e8913871446ad674015dbb66f2f07be1edfef2c84bd143d66:eyJzZWxlY3RlZExpbmVDb3VudCI6MjgsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImI4MTE2M2FiMTc0NGE0OGFiODM0ZWQ5YzBkZDE0MmMyMDg2NGQ1ZmZiZjM0MTE3MjYzMmI1MzNkNjBjMTkxMmEiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjdkYzZiMzZhYzEyODk5NjIzZGFjNjU5MmE0OTgwNmMxMDAxMDVjNTM4N2EyZjdkNWFjYTg3NDYwN2YzZmJjM2IiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjNlZWFhYmUwNjUyNDMyYTE4MmViZDk2NjU5NDRlOThjZjg0ZDRiZmI0NjEyMjEyOTMyODBiZjNmZDQ3MDRhY2UiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImYzZmZlOTVkOGI5ZDQwMmM5MTA4NDVjMWM1YWMyMzg2ZTcwZDU2ZmJlZDMyNTZhOWM1OTY3YmZkMmVjNzE4MjcifQ"
         },
         {
-          "resource": "repo://docs/limits.md#L19-L35",
-          "version": "repo-lines-v1:sha256:bd8efdbb0f9fd66587f8dd947dc6dbfb26f646a3478437159d304d0e5df4a3ec:eyJzZWxlY3RlZExpbmVDb3VudCI6MTcsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjZiMjQwMTk1OThkMmE2MGE5MjcxMjI2N2NiMTBiNDY5Yzk2MDY2Zjc1OTZjMGQ0NDcxMTk2ZjZmNzAyOTQ3NjEiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjhkYzZmOTIzNGM4NGE0ZGUyNjI0ZjRiYjg4YjRmMzllZWQ5YWNmOTIwNzJkMDI4MzFlMmFhNzNiM2U1NThmOWYiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjJhZmM3ZTVmOGQzNDIzYmMyMmIzYTkwYzUwMDg4M2YxNmU4NzFkNWJmZmIzZjYwZWE2MTNiYmUyZjUxZGRiZWMiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjMyYjUxYzk5ZTBmYmIwZTM1ZWVlMWY5ZjdmOWU4Y2YxNGE4MjRjMGFkYzVkZmE3NDE2OTRlY2ZiZmU5ZDFjZWEifQ"
+          "resource": "repo://docs/limits.md#L24-L40",
+          "version": "repo-lines-v1:sha256:dba077baa44be63c34dfd405291dc0c02a5061dea930e130ba5e9e59970aa2f5:eyJzZWxlY3RlZExpbmVDb3VudCI6MTcsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjZiMjQwMTk1OThkMmE2MGE5MjcxMjI2N2NiMTBiNDY5Yzk2MDY2Zjc1OTZjMGQ0NDcxMTk2ZjZmNzAyOTQ3NjEiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjhkYzZmOTIzNGM4NGE0ZGUyNjI0ZjRiYjg4YjRmMzllZWQ5YWNmOTIwNzJkMDI4MzFlMmFhNzNiM2U1NThmOWYiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjdhNzFmNzcwMWVhNGY4MjczMThhMTg2ZTkyM2Q0OGUwNzQ3YTliMjQ1ZWQxYWJlZDliZTkzNGVkMDU5MzI2NDgiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjMyYjUxYzk5ZTBmYmIwZTM1ZWVlMWY5ZjdmOWU4Y2YxNGE4MjRjMGFkYzVkZmE3NDE2OTRlY2ZiZmU5ZDFjZWEifQ"
         }
       ]
     },
@@ -125,10 +121,24 @@
           "version": "repo-lines-v1:sha256:b72af51590da1093414ddc7df32be0136cf7664dc2cfc31256789795e9b4161c:eyJzZWxlY3RlZExpbmVDb3VudCI6MzUsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImQzNDEzMGI0OTJlYTI3MTNlZDRmZjY0OTY5NWIxMzUxN2ZlMTIyZTM1N2I1YzI0MjVjMjAxZWMxZDM2YjljYzEiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImNjN2Q2ZWI1Mjg0MjA3MTBlMWUxNTVkNTkwMzYzN2EzNWZkOWFjNzY1ZmE2NmNkZjQ4MTQ5YzNhYTg4ZmQ1MTQiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImVmMDRjN2MzNzRjM2JkY2RkYzlmZGZiMWYwYjlkZWI2MGY3YTAyNTIzODkwNDljZDhiNzYwYjc2MDIxMjk1YzkiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImVkOTVmZTFkY2RhODZkY2JjMGIzMjJhYWY2YzNmZjVjN2Y5ZDA4NTBlY2JmYTUyYjhlZmQ0ZDZlMGM1MWZjMDcifQ"
         }
       ]
+    },
+    {
+      "id": "claim_b4a1f037c67b492b892a9c998a37ca95",
+      "statement": "The unreleased acquisition command plans missing days from saved requests and look-up results and fetches or deletes raw units directly, without invoking the orchestration engine or making canonical products.",
+      "evidence": [
+        {
+          "resource": "repo://docs/limits.md#L16-L22",
+          "version": "repo-lines-v1:sha256:4c0e4555b19f044fa5838a5e77168c42411fb2c5b3d6d7cdd4403fef11a0a632:eyJzZWxlY3RlZExpbmVDb3VudCI6NywiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiMWZjNTdkYzFiYzdlZGRlYTMxZDhiZTlkOTdjOGY2YmY4OTUwNWMzMmU5NDJlMmMzOGJlODNhMTU1NzRjMGU3MSIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiZGMxYjgwZjBlNjExMzM4ZmQ1ODQ1MDIzZGFiNzE1ZjMxNzUyNTI0NWUxMzNjZDMyMTBjZWFhNDIzNjYwZGU0MCIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiYzI1NDAyMjk3MTdlOTM0NDFkOTZjOGMzMmUzZTY0ODQ0ZDIyZTQ1NDIwNTMwNDQzMmE5ZjU5MzFhMGU2MDdiMiIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiMDVlNTkwYzRiOTYzMmZmMjFmMWU5YTlhYWNkMzhhZGFkOTM3NWY1ZWM5MzliMjJjMGMyNDlhNTFhMjZhY2YzMCJ9"
+        },
+        {
+          "resource": "repo://src/hydro_fetch/acquisition/command.py#L131-L191",
+          "version": "repo-lines-v1:sha256:da0e234cd16838db92a590cf9f35374b6b5f099d4a982f2d1313ef94f9a6d95a:eyJzZWxlY3RlZExpbmVDb3VudCI6NjEsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjJhMTI2M2Y5Y2JkZGExMWQ1NzM0OGUwMzRkZDY1ZmI1MjQ0MGZhNjAxMTE3ZThjZGFmZWRiODBlOWZhNWQzODciLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6Ijc3ZjBmYzcyMjljNjU1MWZjOGQ5OGFhZDQxNTVjZTc0ZmZjNDFkMzMyYjA0NDc0NTBmZTc3NTUyMWI4NzJjNWUiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImMxN2Q4OTZlN2ViMTUzZWM5N2I1NjY4NGU2MzA5OGQzZGY5MTM2YjcyZGExOWM5ZjNhOTZjZDdhNWVmYThlZGUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImFhMjA1NDY1ZDY0ZmFkYzllODFkZjhiODgzZmU5YWVmOWQyNDJiN2ZjN2Y4ZjIxYzMyNDZiMTY2ZGY2MzkxZGIifQ"
+        }
+      ]
     }
   ],
   "verification": {
     "by": "openwiki/0.9.0",
-    "at": "2027-01-01T05:25:58.978Z"
+    "at": "2027-01-02T05:57:08.904Z"
   }
 }

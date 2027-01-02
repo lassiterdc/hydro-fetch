@@ -1,11 +1,11 @@
 ---
 type: workflow
 title: Temporal normalization and reference-based correction
-description: Legacy daily MRMS cadence normalization, hourly reference correction and filling, diagnostics, persistence, and failure hazards.
+description: Where to use installed time and grid resampling, and how the separate legacy MRMS reference-correction workflow handles data, diagnostics, and failures.
 tags: [mrms, aorc, stageiv, bias-correction, legacy]
 verified:
   - by: openwiki/0.9.0
-    at: 2027-01-01T05:25:58.978Z
+    at: 2027-01-02T05:57:08.904Z
 sources:
   - id: openwiki-source-1c9a863a881fb1372313da4f
     resource: repo://_old_code_to_refactor/hpc/__utils.py
@@ -17,14 +17,22 @@ sources:
     resource: repo://_old_code_to_refactor/hpc/da2_resampling_to_same_tstep.sh
   - id: openwiki-source-d564ae4c87d55c723425bd57
     resource: repo://docs/limits.md
+  - id: openwiki-source-06b65fc9252bf5deb7a0dbed
+    resource: repo://docs/python/change-time-step.md
   - id: openwiki-source-070780080ced50ed7e1cd15c
     resource: repo://src/hydro_fetch/delivery/changes.py
   - id: openwiki-source-a576f0803fb85ccd624ace8e
     resource: repo://src/hydro_fetch/product/options.yaml
-generated: { by: "omp", at: "2027-01-01T05:25:58.978Z" }
+generated: { by: "omp", at: "2027-01-02T05:57:08.904Z" }
 ---
 
 # Temporal normalization and reference-based correction
+
+## Choose the installed or legacy workflow
+
+For a canonical product that needs a different cadence, use `hydro_fetch.resampling.aggregate.aggregate` with the steps from a resolved request. To compare two products on a common grid and time axis, use `hydro_fetch.resampling.align.align`: it aligns a sampled variable to the other product's axes without writing a product. The ordinary reducers track measured time share and do not scale data up to a full period. See [Resample canonical products in time and space](product-resampling-and-alignment.md) for coverage rules and entry points.
+
+For reproducing older values, the registry exposes `sum_scaled_up`, `fill_forward`, `fill_backward`, and `average_one_area`. These preserve individual operations—scaling measured means to full periods, carrying instantaneous rates minute by minute, or averaging over the whole grid with no-data cells read as zero—without a `smallest_share` threshold. They do not implement the reference loading, hourly ratio and additive fill, or diagnostics below. Use the legacy path only when that full correction is what you need to reproduce.
 
 ## Ownership and inputs
 

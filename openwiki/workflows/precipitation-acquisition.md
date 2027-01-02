@@ -1,11 +1,11 @@
 ---
 type: workflow
-title: Acquiring MRMS and AORC precipitation
-description: Provider-specific legacy precipitation retrieval paths, their active date ranges, local products, download guards, and AOI-clipped AORC behavior.
+title: MRMS and AORC precipitation acquisition
+description: Compares packaged MRMS retrieval and the AORC checked partial store with historical archive, full-tree, and clipped download workflows.
 tags: [precipitation, mrms, aorc, acquisition, legacy]
 verified:
   - by: openwiki/0.9.0
-    at: 2027-01-01T05:25:58.978Z
+    at: 2027-01-02T05:57:08.904Z
 sources:
   - id: openwiki-source-8c9825890d580fe47036da2d
     resource: repo://_old_code_to_refactor/from_multidriver_swg/_a2_dwnld_aorc_pre_mrms.py
@@ -27,26 +27,44 @@ sources:
     resource: repo://_old_code_to_refactor/hpc/d_download_AORC.sh
   - id: openwiki-source-d564ae4c87d55c723425bd57
     resource: repo://docs/limits.md
+  - id: openwiki-source-e4fcd69c842c7e54a807f33e
+    resource: repo://src/hydro_fetch/acquisition/checked_store.py
   - id: openwiki-source-6f3c3d24b9af0b446f8b20c5
     resource: repo://src/hydro_fetch/acquisition/input.py
+  - id: openwiki-source-d70e969bc47b5182d2aba570
+    resource: repo://src/hydro_fetch/acquisition/sources/aorc.py
+  - id: openwiki-source-493afee0071b0eb2ae3ac978
+    resource: repo://src/hydro_fetch/acquisition/sources/mrms_amazon.py
+  - id: openwiki-source-3385d48c8c65629e5da125a8
+    resource: repo://src/hydro_fetch/acquisition/sources/older_mrms.py
   - id: openwiki-source-64eebaff0987414de4ff480d
     resource: repo://src/hydro_fetch/acquisition/transfer.py
   - id: openwiki-source-a576f0803fb85ccd624ace8e
     resource: repo://src/hydro_fetch/product/options.yaml
   - id: openwiki-source-9b6f15cd798abd8529225723
     resource: repo://src/hydro_fetch/query/span.py
-generated: { by: "omp", at: "2027-01-01T05:25:58.978Z" }
+generated: { by: "omp", at: "2027-01-02T05:57:08.904Z" }
 ---
 
-# Acquiring MRMS and AORC precipitation
+# MRMS and AORC precipitation acquisition
 
 ## Choose the acquisition path
 
-These scripts are legacy workflows, not a unified downloader API. HPC shell scripts share `__directories.sh` and `__utils.sh`; the absorbed multidriver script uses `_paths.py` and `_local_utils.py`. They produce different artifacts and do not provide a common integrity or retry contract.
+In this checkout, use the [project request and acquisition workflow](project-requests-and-store-verdicts.md) for supported source datasets. The registry supports `mrms_v12` (two-minute rate), `mrms_pass2_1hr` (hourly gauge-corrected amount), `mrms_reanalysis` (2001–2011), and `aorc` (hourly version 1.1). The Iowa State `mrms_v11` adapter exists, but its registry entry is not supported for stock projects. Acquisition stops at source files; it does not emit a canonical rainfall product.
 
-For a new Python workflow fetching known source files, use `hydro_fetch.acquisition.transfer`: its S3, HTTP, and local sources expose file listings, and `fetch_files` retrieves the listed files. To reopen a recorded input, `hydro_fetch.acquisition.input.open_input` takes a caller-supplied reader and can cut the dataset to a rectangle in grid coordinates. Use the legacy routes below for their provider-specific dates, archive handling, and AORC output layouts; the file API is not a drop-in replacement for those workflows.
+For known files, `hydro_fetch.acquisition.transfer` exposes S3, HTTP, and local sources, and `fetch_files` retrieves listed files. To reopen a recorded input, `hydro_fetch.acquisition.input.open_input` takes a caller-supplied reader and can cut the dataset to a rectangle in grid coordinates.
 
-Coverage planning is separate from byte transfer. A coverage listing records the source's answer per UTC day: published, not published, or unknown. The query uses the dataset's first day, accepted losses and the quantity's closing-file rule to determine which files to await or read. A `next_day` closing file can be needed without adding a day to the requested product. These rules do not discover or download source data. The shipped registry has no datasets, so neither MRMS nor AORC is selectable in a stock project.
+Coverage planning is separate from byte transfer. A coverage listing records the source's answer per UTC day: published, not published, or unknown. The query uses the dataset's first day, accepted losses and the quantity's closing-file rule to determine which files to await or read. Pass 2 and AORC can need a `next_day` closing file without adding a day to the requested product.
+
+## Packaged MRMS and AORC layouts
+
+- **MRMS v12 and Pass 2:** the Amazon adapter lists matching `CONUS/<product>/<YYYYMMDD>/` GRIB gzip objects and groups them into one unit per UTC day. The adapter allows five minutes for two-minute rates and 65 minutes for hourly Pass 2.
+- **MRMS reanalysis:** the NSSL adapter checks each year's tar with HEAD, requires length and modification time, and treats each tar as a unit. The source keeps the archive as a file; the legacy extraction steps below are separate. Its expired-certificate exception is pinned to the archive host and certificate.
+- **AORC:** the adapter reads each year's consolidated metadata to locate coordinates and time divisions. For the requested days and region it requires the necessary metadata, coordinates, and `APCP_surface` chunks, keeping original Zarr keys. It refuses a day not held in full or a required key not listed. The read-only `CheckedStore` distinguishes a planned chunk missing on disk from a key outside the plan; neither becomes silent Zarr fill. This is a checked partial source store, not a full-tree sync or a rechunked and clipped output.
+
+## Choose a legacy reproduction path
+
+These scripts use different layouts and have no common integrity or retry contract. HPC shell scripts share `__directories.sh` and `__utils.sh`; the absorbed multidriver script uses `_paths.py` and `_local_utils.py`.
 
 | Path | Active selection | Local artifact |
 | --- | --- | --- |

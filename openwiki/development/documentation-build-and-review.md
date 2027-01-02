@@ -5,14 +5,14 @@ description: Traces the published Sphinx site from written passages and source-d
 tags: [documentation, sphinx, reference, review, release]
 verified:
   - by: openwiki/0.9.0
-    at: 2027-01-01T05:25:58.978Z
+    at: 2027-01-02T05:57:08.904Z
 sources:
   - id: openwiki-source-b7aa8518c713a86013b034d8
     resource: repo://.github/workflows/docs-links.yml
+  - id: openwiki-source-295bc4bb78f6989a5a20c861
+    resource: repo://.github/workflows/publish-docs.yml
   - id: openwiki-source-f2608d0d515da097485b6ec5
     resource: repo://.github/workflows/publish.yml
-  - id: openwiki-source-52c74111faf5c6e27707e52a
-    resource: repo://docs/conf.py
   - id: openwiki-source-2b5b155327623fa909564f49
     resource: repo://docs/contributing/pages.md
   - id: openwiki-source-06fb81687a1032d4e89aad54
@@ -25,9 +25,11 @@ sources:
     resource: repo://scripts/docs/reading.py
   - id: openwiki-source-2ba270979d341a32a05d53d7
     resource: repo://scripts/docs/reference.py
+  - id: openwiki-source-5d8b4cf1ff64866a256149c1
+    resource: repo://scripts/docs/release_pages.py
   - id: openwiki-source-9ee358b1ab3687eca28ced97
     resource: repo://scripts/docs/review.py
-generated: { by: "omp", at: "2027-01-01T05:25:58.978Z" }
+generated: { by: "omp", at: "2027-01-02T05:57:08.904Z" }
 ---
 
 # Documentation build, reference generation, and review
@@ -36,11 +38,12 @@ The published guide lives in `docs/`, not `openwiki/`. `docs/pages.yaml` gives t
 
 ## From source to site
 
-1. `scripts/docs/build.py` copies written Markdown and assets to a temporary tree, stripping editorial passage marks from the copy. It generates menus and reference pages there rather than editing `docs/`.
+1. `scripts/docs/build.py` selects the written passages, then copies them and the assets to a temporary tree without editorial passage marks. The development site shows all passages. A versioned site retains passages only when their system and all their `needs` are complete; a page without a retained passage drops out of the menu, and the limits page lists unfinished systems.
 2. `scripts/docs/reference.py` assembles entries from project-file models, the dataset and method registry, delivery forms, the curated public functions and classes, and declared commands. Function entries come from Griffe signatures and docstrings; command entries come from the argument parsers and declared exit statuses. The generator links documented, fully qualified package names in prose and refuses an inline package name it cannot resolve. Links for supported third-party Python names use stored inventories.
-3. Sphinx builds the copy with MyST, nitpicky references, and warnings treated as errors. The builder checks the rendered site as well, then publishes `build/docs/site` and `build/docs/contents.json`. It clears the old output before building, so a refused build cannot leave the previous site looking current. External links are checked separately by the scheduled `docs-links` workflow; that check is not required.
+3. The build checks manual-run records and, unless steps are disabled, runs the chosen executable examples before rendering. Development example runs use stored source responses; versioned runs use real sources. See [Executable documentation examples](executable-documentation-examples.md) for the execution contract.
+4. Sphinx builds the copy with MyST, nitpicky references, and warnings treated as errors. The builder clears the old output first and installs the new site only after the rendered-site checks pass. It writes `contents.json` for navigation, `files.json` for served-file sizes and digests, and `record.json` for the build inputs and example evidence beside `build/docs/site`. Release CI checks the stored evidence against the tag, commit and wheel; host publication takes stored sites rather than rebuilding them. The scheduled `docs-links` check is separate and not required.
 
-`python3 scripts/check.py docs` selects the locked Python 3.13 docs group. It invokes documentation tests, public-text classification, the site build, language checks, repeated-sentence detection, and editorial review. It also reports changes in source-derived entries when the comparison base is available or not needed. The step collects failures rather than stopping at the first one. The `tests/documentation` path is the test entry point named by the driver; it has no files in this checkout, so the build and review failure rules here are grounded in the check implementations, not in test results.
+`python3 scripts/check.py docs` selects the locked Python 3.13 docs group. It invokes documentation tests, a wheel-backed site build with examples, public-text classification, language checks, repeated-sentence detection, and editorial review. It reports reference changes when it can resolve a comparison base or none is needed, and on non-tag runs it reports separately whether the release page selection would build without steps. The driver collects failures across independent commands. The `tests/documentation` directory has no test files in this checkout; the behavior described here is grounded in the implementations, not test results.
 
 ## What an editor signs off on
 
@@ -54,10 +57,11 @@ The review check also requires a passage for each supported dataset, option, and
 
 ## Release reading is a separate check
 
-`reading.py pages --output DIR` prepares an independent reader's copy in an empty directory. It includes the written and generated reference pages, menus, assets, and the root README and CONTRIBUTING pages when present. The digest covers relative file paths and bytes, excluding passage marks in the prose. `reading.py check` requires a matching digest in `docs/readings.yaml` and an answer to every question on matching records. An edited reader-visible page invalidates the record; recording the reading alone does not. The publish workflow invokes the check with the tag: reading problems fail a release and are reported without failing a trial.
+`reading.py pages --output DIR` prepares an independent reader's copy in an empty directory; pass `--tag` to read the version's selection. It includes the written and generated reference pages, menus, assets, and the root README and CONTRIBUTING pages when present. The digest covers relative file paths and bytes, excluding passage marks in the prose. `reading.py check` requires a matching digest in `docs/readings.yaml` and an answer to every question on matching records. An edited reader-visible page invalidates the record; recording the reading alone does not. The publish workflow invokes the check with the tag and blocks both a release and a trial on reading problems. The reading is not proof that examples ran or that HTML rendered.
 
 ## Related pages
 
+- [Executable documentation examples](executable-documentation-examples.md): example execution, fixtures and recorded results.
 - [Verification and release](verification-and-release.md): package, test, and publishing gates.
 - [Profile and method options](../products/profile-and-method-options.md): registry and form contracts that feed the reference.
 - [Project requests and store verdicts](../workflows/project-requests-and-store-verdicts.md): the user-facing planning boundary.

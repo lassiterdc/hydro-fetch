@@ -5,12 +5,14 @@ description: Follows internal work specifications through raw-space planning, Sn
 tags: [orchestration, snakemake, slurm, scratch, operations]
 verified:
   - by: openwiki/0.9.0
-    at: 2027-01-01T05:25:58.978Z
+    at: 2027-01-02T05:57:08.904Z
 sources:
   - id: openwiki-source-18e5e34cd35e574fb3b26052
     resource: repo://docs/cluster-image.md
   - id: openwiki-source-d564ae4c87d55c723425bd57
     resource: repo://docs/limits.md
+  - id: openwiki-source-b571edc77610f1c5899ec8bc
+    resource: repo://src/hydro_fetch/acquisition/command.py
   - id: openwiki-source-e9b6389bb02a516ff45acbcb
     resource: repo://src/hydro_fetch/orchestration/graph.py
   - id: openwiki-source-8d68b3790dd4504059828aed
@@ -21,7 +23,7 @@ sources:
     resource: repo://src/hydro_fetch/orchestration/steps.py
   - id: openwiki-source-8850e7d76ddbbea3216be170
     resource: repo://src/hydro_fetch/orchestration/work.py
-generated: { by: "omp", at: "2027-01-01T05:25:58.978Z" }
+generated: { by: "omp", at: "2027-01-02T05:57:08.904Z" }
 ---
 
 # Workflow engine, resource limits, and step outcomes
@@ -42,7 +44,9 @@ A fetch's `waits` edges are capacity constraints, not data inputs. They point to
 
 `write_profile` checks step demands against the selected machine mode, including rounded-up MB and per-source simultaneous request limits when configured. A local profile sets shared cores and memory. `batch_job` selects the Slurm executor, sets the job limit and account, partition and runtime defaults, and keeps deletions local. `1_job_many_srun_tasks` reserves one core and the main process's memory from the allocation before setting the engine's shared budget. `run_engine` starts Snakemake with the run folder's `Snakefile` and `profile`, suppresses ambient `SNAKEMAKE_*` settings, and places its own Python's directory first on `PATH`.
 
-Internal profile generation does not provide a supported project-to-cluster launch. The [cluster image](../../docs/cluster-image.md) can run individual package commands in Apptainer; `run.image` can name that image on a machine, but the package does not yet distribute a project over cluster jobs. The request command saves a request rather than retrieving data or making a product. The [legacy Slurm wrappers](legacy-hpc-execution.md) are a separate execution path.
+Internal profile generation does not provide a supported project-to-cluster launch. The [cluster image](../../docs/cluster-image.md) can run individual package commands in Apptainer; `run.image` can name that image on a machine, but the package does not yet distribute a project over cluster jobs. The query command saves a request; it neither retrieves files nor makes a product. The [legacy Slurm wrappers](legacy-hpc-execution.md) are a separate execution path.
+
+The unreleased acquisition module (`python -m hydro_fetch.acquisition.command`) can look up sources, use a saved request and look-up results to plan missing days, and directly fetch or delete units from that plan. Its plan is not an orchestration `Work` specification, and its command handlers do not launch the workflow engine. This path ends at raw files, not canonical products.
 
 ## Read run outcomes, not just process exits
 

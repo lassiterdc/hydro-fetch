@@ -5,8 +5,10 @@ description: How hydro-fetch records the sources and methods behind an artifact,
 tags: [products, identity, provenance, netcdf, zarr]
 verified:
   - by: openwiki/0.9.0
-    at: 2027-01-01T05:25:58.978Z
+    at: 2027-01-02T05:57:08.904Z
 sources:
+  - id: openwiki-source-06b65fc9252bf5deb7a0dbed
+    resource: repo://docs/python/change-time-step.md
   - id: openwiki-source-4130c9bb72da7b02b40cae06
     resource: repo://docs/python/compare-products.md
   - id: openwiki-source-f2391ed19aa5b23d95612bc6
@@ -29,13 +31,17 @@ sources:
     resource: repo://src/hydro_fetch/product/projection.py
   - id: openwiki-source-f13f479d658495e262f36742
     resource: repo://src/hydro_fetch/product/record.py
+  - id: openwiki-source-1206da53e0533eb1e7ce8301
+    resource: repo://src/hydro_fetch/product/relation.py
   - id: openwiki-source-6b07817d7ac51b780b83a166
     resource: repo://src/hydro_fetch/product/schema.py
   - id: openwiki-source-589f33c7688a74b150f0519c
     resource: repo://src/hydro_fetch/product/series.py
   - id: openwiki-source-fa4cdf706c5f17032c3da373
     resource: repo://src/hydro_fetch/product/transform.py
-generated: { by: "omp", at: "2027-01-01T05:25:58.978Z" }
+  - id: openwiki-source-6bfe2e150b9b14422ce6391c
+    resource: repo://src/hydro_fetch/resampling/aggregate.py
+generated: { by: "omp", at: "2027-01-02T05:57:08.904Z" }
 ---
 
 # Artifact identity, emission, and provenance
@@ -62,11 +68,15 @@ With a plain path, `emit` refuses an existing target. The writer stages both out
 
 [`deliver`](../../src/hydro_fetch/delivery/deliver.py) opens a canonical container, records applicable stamp changes, gap treatments, units, clock and name transformations as method steps, and calls `emit` with the input artifact as its parent. The selected profile writer shares the staged publication path above, but not the container's metadata channel: SWMM writes record fields to comment headers, while CSV, JSON and shapefile use the sidecar for the provenance record. The [delivery forms](../integrations/model-product-delivery.md) are consumer outputs; the container reader used for parent evidence does not dispatch to their readers.
 
+Temporal resampling is another caller of the canonical writer: [`aggregate`](../../docs/python/change-time-step.md) takes parent paths and resolved method steps, constructs a new artifact with its actual and requested extents, and calls `emit` with `FromParents`. Unlike model delivery, it changes the product's sampling before publication.
+
 ## Reusing parent evidence
 
 `read_parent` calculates the parent's logical payload digest, then prefers the sidecar and falls back to `hf_record` only when no sidecar is present. A malformed record is an error, not a trigger for fallback; the reader also rejects an incompatible major version of the hydro-fetch profile. The logical digest covers stored variable values, dimensions, shapes, dtypes, and variable attributes, but excludes provenance fields, file-level attributes, chunking, and compression.
 
 Product identity describes lineage, not stored values. Compare `payload_digest` for the stored variables and their metadata, `reconstruct_identity` for the lineage, and `lasting_digest(sidecar)` for the canonical record without volatile facts. The last comparison stays stable when a run later stamps its end time into the sidecar. A parent with a record is linked using both the payload digest and the nonvolatile record, so a change to either can make it a different input even when its product identity stays the same.
+
+To locate a payload difference, compare the values as well as the coordinates: xarray subtraction in the [comparison example](../../docs/python/compare-products.md) keeps only shared times and places. The method relation used for store matching is a different question. `declare_relation` reads profile field rules and registered setting relations, and takes the strongest spatial and temporal window dependence among the supported product steps; it does not compare payload values.
 
 The child graph folds in the parents' graphs without their volatile run facts. A parent without a record still appears as a digested input, but breaks `chain_complete`; an already incomplete parent propagates that status. A record must have at least one input, and a retrieval-only record is complete by construction. Chain completeness reports continuity of recorded provenance, not coverage of any particular variable or extent.
 

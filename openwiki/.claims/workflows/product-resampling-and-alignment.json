@@ -1,0 +1,146 @@
+{
+  "schemaVersion": 1,
+  "pageVersion": "sha256:845819df99ca69b6d1e240a19fe106d0917219f0ff86a316ddb7be6264688d72",
+  "claims": [
+    {
+      "id": "claim_cc64f95d49c54597aed177b640362daa",
+      "statement": "Aggregation emits a canonical product from ordered compatible parent artifacts and resolved resampling steps; it carries requested and held extent, variable shares, parent links, and applied steps into emission.",
+      "evidence": [
+        {
+          "resource": "repo://docs/python/change-time-step.md#L11-L41",
+          "version": "repo-lines-v1:sha256:a23c1903cb849a7e6f242484825d7cbaf2fedd3e78a5ab492d2f48a0f2f780a9:eyJzZWxlY3RlZExpbmVDb3VudCI6MzEsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjlmNzY5NTQ1MDRjNDdkMTliN2YyNDgwMDc4OWRjYzUyNjBkN2U4Y2UwZDBmNDc4MmQ4YjBiOWZlNThhYjhjYjIiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQ3YzA2YzU2MWQ1YzMyNzM0MzY4NTI2OGE0NmIzMzkxZjM5OThlZWU4OTBkMmJlNTFmMGQyMWNjNGE1M2FlNmQiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjUwY2UwNmZmYTczNzdjNWM0NWU5ZGRkMzVhN2JmZGIyODhlYTE0ZTQ1YTg3MjljZjg5OWU5ODVmNTRkNWFiOGMiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImFlZTZiZmJiZjZmMWVmYjA0MmVkMzE1MmFjMTI2YTllODQzZjkzZjJlZGJmOGY0NzE2ODZmOWFmZWQ5YWVmY2YifQ"
+        },
+        {
+          "resource": "repo://src/hydro_fetch/product/series.py#L41-L69",
+          "version": "repo-lines-v1:sha256:6a617856020afa433698035ad1946a210bc5b71cb84c1c9bf7589008ebb5bc81:eyJzZWxlY3RlZExpbmVDb3VudCI6MjksImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImFhMmRiNWU4NDc0YjYxYTQ1YWMxYjkzNmY5OTEyOWVhOGI1MGRiOGEzZmQ1NDJjZTA1OWJmOGI4YmViODBiZjgiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6Ijg2MzNhMDUyZmNiNTYxZjM0YThlZDk1NGI5YzhiYWViOWRlNjI2MzNkN2NiYTI0YTQ3NTVlOTliNjBkMjk1NzMiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjYyNjRhMTEyMDE1MDEyY2MyM2NhMGQ5Nzc2OTQ0NzkzMzQ5MjhkMmQ0Y2U5ZDFjNTYzOWU5MTcwMzE1MTVlOTEiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjBiZTcwM2ZmMGIwZmViYmU5OWJmZDQyMDYyM2E2NDI3OGFmYTY1Nzg2ODQwODYxODBjOGI2OTE1NDAxZjFkNDUifQ"
+        },
+        {
+          "resource": "repo://src/hydro_fetch/resampling/aggregate.py#L245-L331",
+          "version": "repo-lines-v1:sha256:4cc22b67192cabf60d1d962026f05b09cb060e7d457dae61368b296165fb8f89:eyJzZWxlY3RlZExpbmVDb3VudCI6ODcsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjY5OGYzNTdhZTEwNzRlZjA4ZWY1MWIwOTZlNDcxMzk3MTUzNTM0OWVkZmI4YjE3OWVlNDc1ZDJiY2ZkMmVmNDQiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImE0ZWQzYjUwMGEzMDQxZTZjYmRjZWU3NDE5N2JkYTg5OTlmNzdiOWRlZGFkYmM2NGNkNjVmMzBlNmRiZWVmMzUiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImE1MTMxMGRhNzY0MGI1YWYzYjUyNDVmNjdiZTZlMjdiNWQ0NjgxYzc4N2NmM2UwNjkzYzVhOTM2ODUxZDQ4NTEiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjkzNmJmYTU2ZDAyODA0NzJhZDIxNjFlYWEzMzU0ZTAxNWM4MGMzYzgwMTlmZDE4ZjhmMzc4M2M0MTBlYjU2N2UifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_aa7f7ba592fe4a469f246afb307870c5",
+      "statement": "Aggregation expands intermediate input support from later steps' margins, validates step ownership and registry physical-kind transitions, and reads parent blocks with at most one file open at a time; results above a quarter of the memory budget stay chunked for writing.",
+      "evidence": [
+        {
+          "resource": "repo://src/hydro_fetch/resampling/aggregate.py#L245-L253",
+          "version": "repo-lines-v1:sha256:20ba0e272e5bd7cf57fc3e12bb33e21521b9f2bd25cb643690d612d9e4a2378c:eyJzZWxlY3RlZExpbmVDb3VudCI6OSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiNjk4ZjM1N2FlMTA3NGVmMDhlZjUxYjA5NmU0NzEzOTcxNTM1MzQ5ZWRmYjhiMTc5ZWU0NzVkMmJjZmQyZWY0NCIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiMDFiYTQ3MTljODBiNmZlOTExYjA5MWE3YzA1MTI0YjY0ZWVlY2U5NjRlMDljMDU4ZWY4Zjk4MDVkYWNhNTQ2YiIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiYTUxMzEwZGE3NjQwYjVhZjNiNTI0NWY2N2JlNmUyN2I1ZDQ2ODFjNzg3Y2YzZTA2OTNjNWE5MzY4NTFkNDg1MSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiNDczMjYxZGU5YmM4OWNjY2MzMzExNTdiMzY3NTc5YTVhY2M3NmRkMzlkOGQ3ZmQ5NTJkOWZmMzQ1YzY3OTQyYiJ9"
+        },
+        {
+          "resource": "repo://src/hydro_fetch/resampling/aggregate.py#L300-L319",
+          "version": "repo-lines-v1:sha256:63ab2d396a52b787bcb373e77d793375ccf9e3323fc740d96a06113da2750679:eyJzZWxlY3RlZExpbmVDb3VudCI6MjAsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjJjZTUyM2YzNjZjOTVhMjk3ZGNkNTFkNTJhZTFkOGRhNDIwYjk1OTlhZjc4N2NlMjE2ZGFjNWM1MjVlNjQzMzIiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjA2MTExZmU3NTc5NTgwM2Y2NmM5OTNiOTYxZGE3N2QzNWQzMDZkM2NjNjhkM2EwNjk0MGU5ODcwNjRiNTM1ZTEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImI3YTQ3YzRkNDYyZDlkNGUyOWM1YTkxZTU3N2ZjODE0Mzg4MGNiZDdjMmUwMzU3M2ViMGRlZjM5MDZjYzRmMTYiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjUwOGVkMGRiMzVlMzQ5YjkzMWU5NTQ4ZDQ0NWNkMjMwMjhhYzY0OThiYTI0ZDQxNWQ0MzYyYzQyMjk3NDE4Y2YifQ"
+        },
+        {
+          "resource": "repo://src/hydro_fetch/resampling/aggregate.py#L45-L68",
+          "version": "repo-lines-v1:sha256:55777e303aa26edd074e311fdc3d60a413c664ddd741ba7db5e87627afb52509:eyJzZWxlY3RlZExpbmVDb3VudCI6MjQsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjMzNWYyZWQ5MGYzNTRlMGVhYjliNWU2N2RlZDNhYWM3NTAwOWNjYjRkMjFiNjUyMDE2ZWYwNzI1MzA2ZDE3NDciLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImI4YzYxZDdjZDRmOTg4ZTE0ZTEwMmFkYjk1NzhlZjg2Y2ViNjVjNTllY2UyY2FmYjBhZmY5OTAxZjhkZmE1YTQiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImRlYmU0NjU4MzQ1MjRiMDYzMTE0MGQyNDRiYjkxZmM3MzA1NTc3Yjk3NTM3Y2ZiZmQyMDY5MDRhODc3NmU4OTAiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImQyMDU5MzY1NzVmYzQ5YTY4ZjQ1ZGVmMTZmMjMyZWI3MjY4NDgyMzY0Nzk4Njc2YjhkY2Y1NjQ0OWNjM2Q2ZGUifQ"
+        },
+        {
+          "resource": "repo://src/hydro_fetch/resampling/aggregate.py#L92-L133",
+          "version": "repo-lines-v1:sha256:4b904f1f7d5821afc989cb0e87f491b75efde85925f9acde640f13b611518c32:eyJzZWxlY3RlZExpbmVDb3VudCI6NDIsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjVkY2EzMGM0ZWMyMGZmNWIzYjc1YTExMWY3MDg0OWU5ZGM0MzBmMTIxOGUzMmE3MGRhMGE1ZjBiM2FmMzZlYTMiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImY5YjhiOGJhNmVmNzE3MDlhMjNjY2QzNWM1MmRmZWJlNDgzODMwNjcxMjVkNDk4OTU4ZTEzMjA1NzEyZjY5N2EiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjUyZDY4ZDMwM2FlOGYwNWVhZTczYTA3YWExODg4ZmE1MTY3ZDY2YjJhNGQwOTRkMTlmYmIzNWM1MTE5ZmQ1OTYiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImFkODYzNjc0NDNiM2M3M2EyOGE4OWIwYTI4YTEzMmMyMTYzMDA5MzgzYmQyNmM1MjI2MGIwMzIzNDU1ZTZhZjUifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_aae70161dc3a4a4f9fcedd6b71fbf288",
+      "statement": "Modern reducers preserve quantity semantics: summed rates are integrated, measured amounts are added, means use measured support, extremes refuse amounts, and the instantaneous reducer selects a level reading at the start. Period splits require divisible support; zero or below-threshold share gives a missing value rather than scaling a total upward.",
+      "evidence": [
+        {
+          "resource": "repo://src/hydro_fetch/resampling/reducers.py#L105-L161",
+          "version": "repo-lines-v1:sha256:29a3cbbae5749a3f478205c60eff5ec7002dc60d4bdd4f3427931ee53f14ff09:eyJzZWxlY3RlZExpbmVDb3VudCI6NTcsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjdkYTcwZjFiMzkzMmZjZmVkYWE2ODkxNzM3YmNmNWNlYjI3Yjk3YWRhMzU0MzZkYTQxNjMyZmY0ZTM1OGFmOWUiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjFlZWI0MDM2OTk2MzA4NmYwMmZkYTg0ZDVmZGM3M2Q0YjUwY2ZkZWJjYjU4NjRhYzBjMDYzMDc4MzY5ZjVkZWEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjYwMjNlYjg4NzA1NjVmZjA0ZDExMzU0MmQ4YzBlN2IzZmEzNDE4NDUyODU4NTY3MGQwMzE5MjcwMjg2ZWJiZjkiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjVhNzE1ZGUwMGYwYTM0NDRlNGM3Y2FhMTM4Mjk2YWRkZjU0NzdkNjI4YTcxNGUxMDUwNDAyMTE4MWNiOTU1NmQifQ"
+        },
+        {
+          "resource": "repo://src/hydro_fetch/resampling/reducers.py#L276-L326",
+          "version": "repo-lines-v1:sha256:1d46614388704af600085cd108a6e66a7a4fcbd663f9b70280a956601ba1c3ad:eyJzZWxlY3RlZExpbmVDb3VudCI6NTEsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImI1MDc3YzExNWY2MWFlNGM3NzliN2Q2NDBlY2EzMmZkNGE1NWI0NDUxOWMyNDc3MzFiZDlhYmU1YjNiZTAxNWQiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjhmYmI3YmZjZGJhNzU1ZmEzYTRjNGI5YTA1NDUyODVjNDJhYzc1ZjljYzhmNmE4YzkxYjhkMTdlN2U2YjQxOWUiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImFmYzE4MGQ3NmQyNTJjYjE2MzMyMThlMTM1NmZmNWU5M2FiOTEyOTQ1ODZjYWM3MzJkNDVmODI3OWJmZjVjZjYiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjowLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUifQ"
+        },
+        {
+          "resource": "repo://src/hydro_fetch/resampling/share.py#L65-L81",
+          "version": "repo-lines-v1:sha256:dd6e7464cfdbdf185f12d8fca0fe3fd140f012b6de0e002c152dad01806c24f3:eyJzZWxlY3RlZExpbmVDb3VudCI6MTcsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjI5MDY4NjI0ODhlNjM1OTM4OTRlZmY3MGQ0NDZhOWRiZTQwNDNkYTAwYjNmNTlhYTVlZDkwNjI3YzZkN2JkYWIiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjA1NzU3NGNmYzVjZTgxNGExYzM4NjdmMGE2NTNmZmUzMGJiZDU1ODI1YjVkOTc4OGJhY2QxNjViODhmNjUwOTEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjFmYTViZmFiYjlkNzI3OGNiYzhiZTM5N2JjNmY5NmIxMGNjN2Q1NTQyNzg5MDdlZDYzOThhN2FlYzYxZDE3MDkiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjowLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_7be00b259c3f45af9d948bad43e6d117",
+      "statement": "An instantaneous rate must acquire a period before ordinary reduction; from_stamp holds it after the stamp, and to_stamp holds it before the stamp and requires one extra day of input support.",
+      "evidence": [
+        {
+          "resource": "repo://docs/python/change-time-step.md#L64-L69",
+          "version": "repo-lines-v1:sha256:3bdcfa06c06977acd895eb7b4364ad9cd62d8965235a544012063d3edfe1057d:eyJzZWxlY3RlZExpbmVDb3VudCI6NiwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiYzhhYjEwMzM4NDc2M2E3YjU3NWVkN2RmNmZmNzQ4NWZjZDk5MjUxZjI0YzFmZTdiYTlhOTU2MDYyMjQzM2I1OSIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiOTM4NjBjODNhYTI2ODQ4NGZhODEzMzQ3NGM4NmJiYTZlMzMyM2RkMWYxZWQ1MTczNzM1NDViNzhkMzdkMGE0YyIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiOGNhYWZlMjkxYjdhNjk2NmNkMThkMDExNDI4NWMwZjMxOTFiNTRmMDRhMWExZTIwMTNiMWZkNjIyMDlmOTYxNCIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiYWUwMjQxOWYxZWVmZjNlYTM2MmFhZGIyMWIxNjkwOWE3ZGRjNTUxMjI1MDRjNDliMjc5N2EwODRmMWI5NzY4YiJ9"
+        },
+        {
+          "resource": "repo://src/hydro_fetch/product/options.yaml#L398-L423",
+          "version": "repo-lines-v1:sha256:9eb7ce1807a4b1966a69e4715240c7497e6288e5dd7d9c1ca0b65231044c95bf:eyJzZWxlY3RlZExpbmVDb3VudCI6MjYsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjMwMjc5NjQxYmYzNTU3MGY4OWY4N2ZmMWQ5ZTJkZTVkN2ZlNGZmMTlkYzg2NjY4MzMzOGVmMzI3NjU3MDBmNzMiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjVlNzA5YmE3ZjRhYWVmYTg1YTI3ZTIyZjE3MGM3NmU1NzUxODBmMmVjMzNiMGY0NzBmY2I4YWIxMWExZDE1MjkiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImZkY2JjNTA1ZTBiYWM1NDZiY2FlZGFhYmRhYTVmZGFkODAzNzllZmNiMTYyYjQ4YzkwNjE3YTIwMzMwYWEyYzMiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImZhYjY3OTEwZGM3ODY2ZWMxM2U1MzE3OGUwMTRjYTYzNWQ2ZGFkZDBmNzEyN2Y3ZTVlY2ZiZDc0MmE5M2JkN2QifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_e3eb9edb85ab47e4909137a0fe9509bc",
+      "statement": "Monthly and yearly requests widen support to whole UTC periods while preserving requested extent; the calendar kernel refuses partial bounds, and declared lost days remain unmeasured even after later publication. For a multi-dataset parent, the dropped-day mask uses the intersection of its datasets' listed losses.",
+      "evidence": [
+        {
+          "resource": "repo://docs/python/change-time-step.md#L79-L96",
+          "version": "repo-lines-v1:sha256:04b768100f4ec9cee778a6f6b3bd172054fe440032fddbc3d831c4a5625c0ba9:eyJzZWxlY3RlZExpbmVDb3VudCI6MTgsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImZjMGJkZTk3YjU4ZTI2YmQyZTYxYzNiZjk2ZmFlNGIxYzg3YWY5ZGQzMzQ3ZmM4ZDU1MGQ0MGFkMzA4YmU2YjMiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjFiZjFkZmMwOTQ0MzIyZTg5MzExMWJjNjJiNjExNDg5NDI2MGFjM2Y0OGQ2NTA4MzIyMDAwZjY4OTgzNzhjYzAiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjIwZjRmNDJlODA4ODMzYTdiMjkwMzlhYTc1NTA1OTMyZjVmOTM0ZGY3ODMyNDEyYWRlYjM2ZDNkZmJkZGIzZmYiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjRjNTUyZDkwODIxYjRiMjY4MGMzZjYyNzk0MmIxMjZhZTIwZTBlNDc4NTUwZmMzYTI2MjEwY2M2YmQ4OGQ5ZGEifQ"
+        },
+        {
+          "resource": "repo://src/hydro_fetch/query/request.py#L108-L148",
+          "version": "repo-lines-v1:sha256:563991fe02508975c47e546ecde296d181f96bee7a797b8c23990d5acdce4a66:eyJzZWxlY3RlZExpbmVDb3VudCI6NDEsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjUzNzg5MmRmNWVmMDM3MGRlMWUzMDk3YTcwODQwNTk2ZmNmNjIyYmVmNmY0YWMyYjZhM2I5YzMyMzIyOWUyYTIiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjBhNGFkMDljZmRkZGNiMmMwYjUwODhjZjFiMmJmNzlhZmNhMWZhZmM2MTIyYzNkMzU2NDgyNzk2Y2YxMTY5YTUiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjYyNGE3OGFkOTU5NmU1YzEwNDZhYjY5ZWNjODY4YjM2YWIyMDI0ZDE4NjhiYzcwNjI4NzE0ZTZkMzUzNzZiYjUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjI3YzYxNzZiMjk0Njc5ODA3MGVhYWRkNzU0ZTAzMGI3ZjhjZTQzNWY1MzQyNDFhZTEyOGE2MTI3NTIyNzgxOGUifQ"
+        },
+        {
+          "resource": "repo://src/hydro_fetch/resampling/aggregate.py#L163-L196",
+          "version": "repo-lines-v1:sha256:39eb62247cfaa4ba96249cd632c9857d9237ebeaa99d56b6b93e69af39c71681:eyJzZWxlY3RlZExpbmVDb3VudCI6MzQsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImNlOGNhOGI1MWU2OGY3NDBlNjQyYjBiYWJjM2NmZGQ1YzU4ZWY0Zjg2ZDdkNTIxNmU5MzRjOWQ3YzYxYjcxOGUiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjMwYzFmMTg4ZjE0MmVkN2E4MjQ2ODBiMjA3MTcyYzU1MTliYzYxNGE0OGZkYTdjZjE2N2VkYjhkZGY3OTk1NmMiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjhjYzRhN2QxY2M3OTZhYmEzZTQ2NzIzMzI3ZjUxN2U5ZjgxMTk4MmQyNTBmMDcwMjk4NmU0YjU3NjRhZDk1ODkiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjkzNDE1N2IxMzQwY2I1MWI5OTViNTYzNGFlNzBlMzcyMTc3ODM2MzU2OTFhMzU5M2Y2NDE3ZjM1YTgwMmI1NDUifQ"
+        },
+        {
+          "resource": "repo://src/hydro_fetch/resampling/calendar.py#L19-L37",
+          "version": "repo-lines-v1:sha256:d8e8f4d6cec5d22e05272d65c4b5264e611c54055c537b24722261c108a0406e:eyJzZWxlY3RlZExpbmVDb3VudCI6MTksImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6Ijc5ZmU0MWJjNzNhYTFmZjAyNTA1ZWYwNDQ5ZDAyMjA0YjBlYmMwZjk0NTAyNzY4OTc3NDE2Mjc2MzBiZTgyNjgiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImJhN2NjMzBlMTYyNTQyOGUzYzMzMWZkMGM2Zjg1ZjBmZGFkNDNjOWQ0MjU3ZDgxYmY2NmZlOTI2NzMwZDBjZmMiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjZiYmM2NDE3N2NlY2ZlOTVmNWRhMzE3MzhmMTJkYjM3MGQ2ZDA4MmM1MmNkMzJkMWRmZjFkZDE1YTcyYWFlOGQiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjowLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_0ef8d56ab70c4581bd0af2268249d999",
+      "statement": "Alignment returns normally lazy sampled data, not an artifact; it validates spatial and temporal decision types, matching reducer timestep and threshold ownership, refuses instant output on a period target, and regrids before shortening periods and after lengthening them.",
+      "evidence": [
+        {
+          "resource": "repo://docs/python/change-time-step.md#L106-L114",
+          "version": "repo-lines-v1:sha256:a4bc4d7498839e48fd0cde2b3cc6ee3c39eba8221b2726a3432dff84cb5ecc86:eyJzZWxlY3RlZExpbmVDb3VudCI6OSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiMTA3NDA5MjQzOGVlYjQ2NDA1Y2FhZjU1ZThjNzQzODJjMDhlYTRkMTFmYzQ2NjA4OWY0OWU2NjcxZWM5NThjZiIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiNTcyMDExODNkODQ2NjdhOTA4YmI0ZTIxZWJiNTk0YjgwNWUzZTU0NGEyZmI1Zjg4MDI1YzQ2YTdjMGYwNTgxZCIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiNDA4MjEwZWY1ZjYwNWEzMGI3NzBhNDQyNGE4ZTdkMjFkYWFlNjc1NWJmMDJmOGIzNDAxOGUzZTZiYTAwNWMwYyIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiNDMzMmYyMjM4ZDBmNGU3YmUzNDRiOWQwNDZmZjQ0ZThhMGVhNWU4ZWNkZjc1MzFmNjM3YTQ0YjI5ODgwNDA5ZSJ9"
+        },
+        {
+          "resource": "repo://src/hydro_fetch/resampling/align.py#L104-L189",
+          "version": "repo-lines-v1:sha256:523451a463934a6c64b334d31eb8a975017a6061652cbe68cd25eb1448e7a55d:eyJzZWxlY3RlZExpbmVDb3VudCI6ODYsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjM5NWQ5MDBlYjBmNmFhYmY5NzZmMGQyNjRhY2ZlMjFjM2E1ZTg3YjMzZTcwMWNlMjE5MDI1MGQzMDEzYWQ2MmIiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjA4ZDk5NTM4OWJlNDczYzE5ZTQzNzNjNWIyZDExNzZlOTE5NDY4YzM3MTA0ZWNiZGI4ZGRlNDcyYjljODJjODIiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImZhMjE5ODAwMTQ2Zjc1NTUyNDZmOGNkMjU1MmQzYzI1MTRhZTYyMTE2YmE1ZWQxZDZmMzEwZDJiYTA3NDM2NWYiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjowLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_8550cb4a5f7748889856150f960ec842",
+      "statement": "Alignment uses a spatial method for different grids; average weights by overlap, nearest selects by center, and bilinear interpolates subject to its margin. Within-period alignment holds rates or apportions amounts in time but refuses period levels.",
+      "evidence": [
+        {
+          "resource": "repo://docs/python/change-time-step.md#L147-L165",
+          "version": "repo-lines-v1:sha256:12c660c80cbcc9a87ea0200de77b1b8d5355955f2bf60f3d5e52f4bd3f244bea:eyJzZWxlY3RlZExpbmVDb3VudCI6MTksImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjYzNjk0M2Y4NDQ2ZmUyZjZmZTkxNzExMjdlYWI2NWJmODQxNTY0M2YwMGMwNjE1MjVjNTljNDQ0NDY3NGUwZTEiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImQwNmQ5NDk5MTc4ZGY2YWM1YzI5OTRmZDFhNzg4MTE1MjhiNDg2MWY5MjZlZWU2OTg0ZDY1NDZkZDlhZjQ1ZjAiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjYzNDdjMzExNzUyZTI1Yzc0NWUyM2VlNjM0N2MzNTZkODc1ZTRmYTU3MmFlYWI1ZjZiYWZjN2JmNTBmYzkwMDIiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImRjYjFkM2U4ODA3ODBkNzJhMWQ3ZGFhY2UyNTQxY2E5OGM4MTBkYzk3YTg0NGRmM2IyOTZiZGFkZjA1MWU0MDMifQ"
+        },
+        {
+          "resource": "repo://src/hydro_fetch/resampling/reducers.py#L310-L319",
+          "version": "repo-lines-v1:sha256:1bbc9f09d1db4c1bfbd97a94f837ce633ca43321238fbac20a163ad5342bc5e8:eyJzZWxlY3RlZExpbmVDb3VudCI6MTAsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjAxNDczOTc1NTcwN2Q1ZWQxYmQ0ZTM1NTUzYzc2ZTA5ODI5ZTYxZTM0NGQwZTU3ODQ3ZDQzNWMyYjE4OTljNTkiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImI5NDM3NTJmNDZiNmZjNTUyY2E5OWI5ZDI3NDkwMTE0NWUzN2U1YjFjNTFkYmI2ZjNmNTJmOGZiODBlNTRjZTQiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImZmM2I1ZDcxODZlMDFlMjcxMDg2YzViNTRiNjQyM2Q5MGYwNjZmY2IwNmVhMTViN2UzODk4MGYxOTNhYjA3N2UiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjgxMzYwOWExZWQwZDJkNDM5ZTBkN2RkOGI2M2ZlMTgxZWU0NjdlMjlmMjJiYWI3MWE2ZjYxZjA0NTcwZTlhODkifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_8ae34fb8377044fbbb6587537dc03c69",
+      "statement": "Legacy resampling alternatives deliberately omit a minimum-share threshold: scaled totals use the old period length, forward/backward fills carry rates across gaps, and average_one_area eagerly maps legacy no-data cells to zero. Alignment refuses sum_scaled_up because it has no smallest_share.",
+      "evidence": [
+        {
+          "resource": "repo://docs/python/change-time-step.md#L176-L187",
+          "version": "repo-lines-v1:sha256:68310510d616b6feecdbb4f0bf64ccc2466677854622830569376c53e753b141:eyJzZWxlY3RlZExpbmVDb3VudCI6MTIsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjVjZjQ5NmE5MzIwYmE5YTc0ZWY4YjI5YTM0ZTZiZjdhYTIxYTBhYzM0Y2MxYWM1ZDVkMWY2OWE4ZDY0ZTA2NTYiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjU2NWI3ZjlmNzZmMzE3YzgwZDMwN2JhMTI5YzI0YTExNWJmYzU1MGEyMjZjZDc4Njk1N2FjYzc0M2Q4ODY1MTYiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImVmNGRhZTQxNTM1N2I2NDcyYjQyYmQ4NzBjMzcyMGRjYzQ1ODFjMDY2ZTJlZjg2MjBjNjk2OTlhYjI5MjJkNjEiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjoxLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjE2NDUxNzg5MWU4ZjVmZmJkZmU0MzA0Nzk1YTQxMTA5NDgzZmQzYzQ2OTVkMGM0ZWRkMjBjMmNmNTBkMGU3NGQifQ"
+        },
+        {
+          "resource": "repo://src/hydro_fetch/resampling/align.py#L116-L127",
+          "version": "repo-lines-v1:sha256:17674ec2f3a8a54f6a607d65baff030bef7dfb6c32e97afd9671eeadd0bc3128:eyJzZWxlY3RlZExpbmVDb3VudCI6MTIsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImJlZjgyY2E2OGExYWFlYjhmYTcwODY1N2UzZWJkYjIzYTdlOTFiYzI2NWZhYWQ4YWU0ZjVhOWNhYzExNjk0NzAiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImMyMzc3MGQ5MGM5NDRiNDZkYTJiNzk2MmU1Yjc1NjI1YjQ1N2M3MTlhOTU3YTE5MWE5NTA4NTViYjk3OGMyOWIiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjQyNjRkZThhOTUxMGY4NTA5MTgzOTdjMTI4MWEyMmQ1MmIyYWI0OWJlNjM3ZDAxOTUyZmVlY2VlZDI0YTMyYmQiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjgxMzdkYmI0MjQ4NzYzYmJlOGQ1ZWEwZDY1MmViMTYxMmY5YjczMWY5YjVkZTAyYzI1YjA5ODdhNjkzYjgzMTQifQ"
+        }
+      ]
+    }
+  ],
+  "verification": {
+    "by": "openwiki/0.9.0",
+    "at": "2027-01-02T05:57:08.904Z"
+  }
+}

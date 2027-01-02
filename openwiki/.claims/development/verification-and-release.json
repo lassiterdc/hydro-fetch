@@ -1,32 +1,32 @@
 {
   "schemaVersion": 1,
-  "pageVersion": "sha256:6de436ba0839c359ec4a4e9639fb7da976115ddcc860acbc84234424a61ede05",
+  "pageVersion": "sha256:5a53c758f5dec753a31f29f1246ee4553f341ecc98f4eefff3d8be9bda14a040",
   "claims": [
     {
       "id": "claim_92268e72ffa542efac562e347c1eb133",
       "statement": "Default pytest collection targets tests but excludes the corpus, locked and documentation directories.",
       "evidence": [
         {
-          "resource": "repo://pyproject.toml#L122-L133",
+          "resource": "repo://pyproject.toml#L133-L144",
           "version": "repo-lines-v1:sha256:024bb1eff168eea42136e19a907d160281a798f1d97528fa2b9967399ea268a5:eyJzZWxlY3RlZExpbmVDb3VudCI6MTIsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6Ijg2NzZlNjQxNDY1YTY1NTFlOWU5Y2ZmZDdmYWExZTZhNDJmOWI3MjQ4MDk4MTNjOTAzZDdlZGNiNTJmMzAwNmYiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjE4YjYxZGY0ZjgwZjdjOTJhMGVlOGU2YmNlMDNiNzlkM2UzNmVjNTI1MzE2YTczM2ZhOTRmYjM1MzM0ODk0NjMiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjIxOWYwOTRmNTUyYzc0MjMwOTViMzRkZjFiMmRmYTkzODgyNGY0Yzg0MzY5MTE5NjNhYThhYmE3OTkxYzkwMzYiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjowLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUifQ"
         }
       ]
     },
     {
       "id": "claim_9d9a948f1deb483e8e37414db3336fbc",
-      "statement": "Project dependencies are locked in uv.lock; package metadata declares test and check extras, while documentation tools are in a docs dependency group requiring Python 3.13 or newer. Root environment.yaml and requirements.txt were removed.",
+      "statement": "Project dependencies are locked in uv.lock; metadata declares test and check extras, while docs and steps are dependency groups for the site tooling and example kernel respectively, not installable extras. The docs check selects Python 3.13.",
       "evidence": [
         {
           "resource": "repo://CONTRIBUTING.md#L31-L43",
           "version": "repo-lines-v1:sha256:e14c9fe618ea15b152f9d657ba87aa8d77a337567ceebc14b55fdb8b06496dbc:eyJzZWxlY3RlZExpbmVDb3VudCI6MTMsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjA2NzIwYjcxMTI4NzZiZmMxMmY2MmI0OTg2Mzc3ZmU3ZTk4ODU2YmI2MWQ3YmQ4ODU2ZWU1YTg0YjdkNTdkNTYiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImU0NmJiZmVmYTc5ZTc3ZGQ4YjAyOTc2N2E1NmE5Y2MwN2MyMDg1YWQ0ZTkzNmIyN2IxMGEwNjYwMzU3MmUyZTYiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImYyYWRkZDU2ZjkyZGMzYzc1MGZkODdjMjJmNjgxZWQ4OTgxNWEzNDA4NGM5ODczNjAzY2FmZDI0ZGU0NzUwZDIiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjRjYmZiZGY1ZWM0ZWQzZDcxNmIxMGFhNGZhN2EzNjA2MWU2NjMwZjg2MjgzZjAwMTJjZTQyZDg0OGRmY2I5ZWEifQ"
         },
         {
-          "resource": "repo://pyproject.toml#L27-L77",
-          "version": "repo-lines-v1:sha256:9619eb270db705a89e40505c130d5a74d86399d58d347265e29b2f5e2c546e58:eyJzZWxlY3RlZExpbmVDb3VudCI6NTEsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImFkOTVmNWU5ZWRlMDE4MTYwNDNjMDc5N2FjZThkYTJhYzRlOTlhOGE2YTYxMGZhOTg1NzBlZjM0YjkzNTYxMDkiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImY5NDE2ZTA5Zjc4YmEzMTZjMDMyNTY4MjEzYjg1NWVlNzU2ZTQxNTY1ZDkxOGYwOTUxOWM4MWZkNjIwZjQwNjAiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjM1NWRjNGQ0ZjU2MzhmMjRlMGM5OWMzMmZhMjJhM2ZiNzE0MGZhZDlkYWQ0OGIzNGU4ZDNmYjIxYmIxYjU4NDkiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImRlNmM1ZTk0OGRjN2QxMTExZThhZDM0NmYwZDZlMzJlODJlOGZjYTlhNDJkNzRlOGJkMjU5ZTFkYmY5YjE2YmUifQ"
+          "resource": "repo://pyproject.toml#L50-L88",
+          "version": "repo-lines-v1:sha256:d9e245fa947ff4c95238dc9e527d70635906653d0131d47b44afe53759ac9bd9:eyJzZWxlY3RlZExpbmVDb3VudCI6MzksImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImU5MjE4ZGM0Y2U5NzFjYmUzZDM4ZDc3NDMwZTYzOTkxODg4NGRkNzdkNzE4NGM3YjkzZGZkYzJlOTk4NjkxYjQiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImY5NDE2ZTA5Zjc4YmEzMTZjMDMyNTY4MjEzYjg1NWVlNzU2ZTQxNTY1ZDkxOGYwOTUxOWM4MWZkNjIwZjQwNjAiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImE2N2FkZjA1NzNhOGRjMjcyYzRlZDAzZGIzZDYxYTFkYWE2NDgzNzM5OWY2NTU4NDZlNDE2OWEyY2Y1MGQ5NjQiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImRlNmM1ZTk0OGRjN2QxMTExZThhZDM0NmYwZDZlMzJlODJlOGZjYTlhNDJkNzRlOGJkMjU5ZTFkYmY5YjE2YmUifQ"
         },
         {
-          "resource": "repo://pyproject.toml#L93-L99",
-          "version": "repo-lines-v1:sha256:9d6698317f71a1fee7bb252cfa85c818c22c44ca73cbbedf8bdf02c1ccb7762e:eyJzZWxlY3RlZExpbmVDb3VudCI6NywiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiODNhMDA5ZjBjYTU2MzRiNzcwMjAyMDk0MmZkMTg5Y2RjZDg0YjE2N2FiODAxNTAxMjhlNmY1YjVkYmYyNDAzMSIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiYTc3YTIyMDg0ZTRjNTAxZWQxOTQwMTdmNWZmNGM4ZGFjMmUyZWM5MDdkZDNmM2NjYmVlYWFiNThmNDdiZjRlZiIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiZWMwMzZhY2I3OTg5YmYyNTM1YmFlM2VhYWYzMGFhOGNiYzFmNjYyMWNhYzI2NjE4YzkxMTQ2Yzc3ZWQzYzQ3ZCIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiYmI4NTBkMDkxYWU4MjgxODRhZDRiMDJhOWI2N2Q3YzU0YjQ4YThkYjdlMTU5YWE3MDVkOTdiYzIzMDYwYWQ1NCJ9"
+          "resource": "repo://scripts/check.py#L129-L137",
+          "version": "repo-lines-v1:sha256:d9b9456130d8c6ef2ed84091fc8c6d10f63f6047a19e6de9b1b91013b802ebac:eyJzZWxlY3RlZExpbmVDb3VudCI6OSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiM2RmZjg4M2U3MmM1ZWQ3YTkzMjE2YTNhY2ZjOTc1ZjQzNWRhMDgzYWU3YzcwYThhYWIzODBhZDM0MTlmMDM3NiIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiZmQwY2JiZGIxY2ZmMDE4YzM0M2RjM2JmYzAxNTA5MjBhZjIyZjQ3MmMzNWE0ZDQ1YzhlNTc1MjUxMjk3YzVjYiIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiZTgzM2FiMjNhZDc1NzBlYzNkN2MyMDYwYWU5OWI1Y2FjMDViOWI3OGEzNGM2MWIzY2RjMDdlNDQyZjg5MjQ2MiIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiMDBhNGQxMzU3YTc2YzgzNzM2ZjZhMmEyMmMyNmVhYzk3ZDcyZTlkMzEzZWQ1NjI0ZDMwOTlhMGUzNTI4MGE0OSJ9"
         }
       ]
     },
@@ -39,7 +39,7 @@
           "version": "repo-lines-v1:sha256:54b1f33562f905314bd9ec83911fb78972830acd4374fa1d1d6c4f71411933d9:eyJzZWxlY3RlZExpbmVDb3VudCI6MjAsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjVhMTEwZGI1YTkzNTdjZGExZDc4MjE2Y2RjMGJmOGIyNTVlMzM4Y2JjMWYzMjdlMGRmMDhjZmM3NzM5MWRkZWYiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjRkOGY4MGI1YTczZTg0YjI2NmQ0OWQ3N2RiNTQ4NTc0MzYyZTc5MTYwYzA5YmY0NjAxMTEyZjNiYWYzZWNkYTEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjowLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjowLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUifQ"
         },
         {
-          "resource": "repo://pyproject.toml#L101-L116",
+          "resource": "repo://pyproject.toml#L112-L127",
           "version": "repo-lines-v1:sha256:37d53dac63bc532f4419c4343c8b766398e4186a2274d7927b4174db42c675d1:eyJzZWxlY3RlZExpbmVDb3VudCI6MTYsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6Ijc3NDVmYWI4NmIxMjFkYzg1YjRmNzg2NzMzOWExM2ZlZTgwNGM4YTAyZjQ3MTA2NTcyZjJiZjA2NjRkNTk1MWQiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6Ijk1ZTkwNTQ4MjRlYjU5MzMxZDkwMDA0ZjJhMGYzZWJmYjNmMjM5NWE1MTRlMzVlNTIwZmFmNzRlNWJjYmJmZTUiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjdiYWU4MTQ3NDRmNzY3YjQyOWM3MWFmNmQ4NDA2YWYwMGRiMDVkYjc5NmQyMjM3N2I1NTI4NTRmMDQ0ZjhlYTQiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjU3ZTYwNGQ5MDZkNGFkN2Q1NWE1N2RhYjIwZmMzMDNiZjM3NjE2Y2IzYmQ3YmMyZTM1MmFjYmMxZTBkNjUxY2QifQ"
         }
       ]
@@ -60,33 +60,29 @@
     },
     {
       "id": "claim_748cb3730d024855a4715d6c26149620",
-      "statement": "ReadTheDocs uses Python 3.13, attempts to fetch tags, installs the locked docs group, and publishes the Sphinx HTML produced by scripts/docs/build.py.",
+      "statement": "Read the Docs is configured to use Python 3.13, attempt to fetch tags, sync the locked docs group, build a checkout wheel for examples, and copy the HTML built by scripts/docs/build.py to the host output.",
       "evidence": [
         {
-          "resource": "repo://.readthedocs.yaml#L3-L23",
-          "version": "repo-lines-v1:sha256:4db8617f0da83e3cebfdb2fe53de136cf69a19df88c6e666b4e6ba781345e5eb:eyJzZWxlY3RlZExpbmVDb3VudCI6MjEsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjlkZmZhMDlhMTQ0YTcyNzk5YTZiZDQ5NzVjNzA1YWIwOTI2OGU2OWE5NzFhY2Q2MzBlZjI1MTNhMzQ0YzQwYTgiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImU0YTE0MGNlNWNmMDViNTc4NjdmMjUyODU0MDNhZGQ5MTRiOTBmOTkxOGYwNWMwYzU3MTdhMTBmOTdjZTVjYjAiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjoyLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImJjY2Q3YzU5OTcxYzkyYjU0NTFlYTg5Nzc2MWVmMTNlYTg3OTlhMTQ1ODhkNjk5MmFkZmJmMjg0ZGQ3MjM0YTYiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjowLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUifQ"
-        },
-        {
-          "resource": "repo://scripts/docs/build.py#L156-L166",
-          "version": "repo-lines-v1:sha256:14a078b968ccd8f8c3cb10ae824c878612c255313224309dcf481f8afdc86475:eyJzZWxlY3RlZExpbmVDb3VudCI6MTEsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjU1ODlhNjM0MzIwMWZlMDFiODI2MTNiMzczNjUxYzJmYzMwY2NmOTNiOTkxNzFhNzIwZGJhZTU5ZTQ2ZjU2ZDkiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImU2YzdlZTQ4YmZmNGQ4NmJiYjNlYmJlZTIzMDVhYzU4ZDUzMDNlNGQ5NDQ3MzA3NDEyNDhjZjY5OTdmM2I5MTciLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6Ijg5ZjFiNWI2Y2FmMjNlMDE2Y2YyYjE1YzRhODliZjYwMTM5ZDU2YzU2YjEyZjMyZjY1ODgxYjQ3MGY3NDJmYjMiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjkyMTkwZmJlYzA2MjBkNzM1NmRmODNkOTI0Mzk5NGRiNzA4MzY4ZTU0YjQ0ODRlYTVhMjFjYmY2MmZlNDFhOWEifQ"
+          "resource": "repo://.readthedocs.yaml#L3-L25",
+          "version": "repo-lines-v1:sha256:f278968510d908b30079bd50437294b37e6d2f74858cec9fadf6bc5c317f83ac:eyJzZWxlY3RlZExpbmVDb3VudCI6MjMsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjlkZmZhMDlhMTQ0YTcyNzk5YTZiZDQ5NzVjNzA1YWIwOTI2OGU2OWE5NzFhY2Q2MzBlZjI1MTNhMzQ0YzQwYTgiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImU0YTE0MGNlNWNmMDViNTc4NjdmMjUyODU0MDNhZGQ5MTRiOTBmOTkxOGYwNWMwYzU3MTdhMTBmOTdjZTVjYjAiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjoyLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImJjY2Q3YzU5OTcxYzkyYjU0NTFlYTg5Nzc2MWVmMTNlYTg3OTlhMTQ1ODhkNjk5MmFkZmJmMjg0ZGQ3MjM0YTYiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjowLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUifQ"
         }
       ]
     },
     {
       "id": "claim_8018822506154a69827fbab024774bc3",
-      "statement": "A v* tag starts publishing; conditions including release reading, CI, and locked equivalence precede file verification, TestPyPI upload and installation. A non-trial goes on to PyPI and a GitHub release; a trial gets only a GitHub pre-release after TestPyPI.",
+      "statement": "A v* tag starts publication. Tag conditions including independent reading, CI, locked equivalence and verification of the stored documentation precede file verification, TestPyPI upload and installation. Final tags then upload to PyPI and create a GitHub release; trial tags skip PyPI and create a GitHub pre-release. Both attach checked documentation before calling site publication.",
       "evidence": [
         {
-          "resource": "repo://.github/workflows/publish.yml#L136-L182",
-          "version": "repo-lines-v1:sha256:6c1152cc3aa60ba5551322cc9870b157fd6d36fbfa8211db0493ab17c6a7f396:eyJzZWxlY3RlZExpbmVDb3VudCI6NDcsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjYzMmUyNTRlMDAzZGRiMzY4ZjUxYWM3NTg0MTc3YjdhY2RiYmZjYTQzYTcyMGJmZWIyYTY1MWYxZTFjNDBjNDUiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6Ijk0MDI5Y2I4ZjcxMDk0MDAyY2QzNTlkOWJkNzcxOTFhOGJhMzRiZTEzODJiOWI2MDJkYzMxNDIzNzgxYjUxZGMiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImEwZGQzZWVkZDVmYWVhY2QyNzFiOTc5MDA3YTEyM2NlNDU1MzMwMGVkMzNiNGQwNmQ2NWY3MzkxZjAyNTBlZjUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjowLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUifQ"
+          "resource": "repo://.github/workflows/publish.yml#L150-L234",
+          "version": "repo-lines-v1:sha256:c9e0b167dbf6957d3ac73d5b823ea3955459f4b127b5bc8a80049acd0c391fa4:eyJzZWxlY3RlZExpbmVDb3VudCI6ODUsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImJhOTI3NGNkMTExMjRkOGRhNjU4MjQ5N2Y4MTAyYTk0MjhlYTY2OGE4MTQ3NTk4MzI2ZjQ4NjkxNWFhYzA0ZGYiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQwYzk3OWNhYWZhNDY0ODI5ZDY1NGJiYzM4Y2JhYTg4ZjE3NTJjZDJlMWRjMjAxM2VmYmVhNjY4NDljNWRhMzgiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImI0MzYzMjBkYzEwYTJjMzE4NjdlYTIyNmI0ZjZlNjcwNzBiZGY0NDFhNTE4NzRmNzE1MmNiZGMzMTNjODg3ODQiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjowLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUifQ"
         },
         {
-          "resource": "repo://.github/workflows/publish.yml#L7-L72",
-          "version": "repo-lines-v1:sha256:89fc7a22546038f734a76b9b311325bf8d8d88805aa4a090d2ab10e9cd18789d:eyJzZWxlY3RlZExpbmVDb3VudCI6NjYsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImU5NmRjNDgxNDlmNWE4M2QxZWQ2ZGJiMzliYmM3ZTJiOTAyYWEzZDM0ZDZiZDVhZTRiMjkxYjY4ZGYwY2E3OWEiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjZmN2M0YzQ4ZmNkOWM0MDJkY2U3YTBjODRlNGIyOTcyNTU0NWVhY2ZhYTQyYThiMWFhZTZiNWE3MzAyNzcxMjkiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImQwNDhiM2VlNWYxMWE5ODFlMTYxMGUyN2Q3OWZhZDFlMDljMDdiMzRhOWM3NjRhOTA1ZDg0ZWFhMmI4ZDZkOTYiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjUxYjY1NTVkOTRhNDM3ODcxZDEwNDJkMTVjYTQ1ZGY1N2ZjNmViMjE0NjgxOGE2OTNlNWFmMDUyN2ZlYzEzZjYifQ"
+          "resource": "repo://.github/workflows/publish.yml#L7-L74",
+          "version": "repo-lines-v1:sha256:390097e65c0622cd06b9f4adbca38aa577ecac6a4a229197c699612dfda8667c:eyJzZWxlY3RlZExpbmVDb3VudCI6NjgsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImU5NmRjNDgxNDlmNWE4M2QxZWQ2ZGJiMzliYmM3ZTJiOTAyYWEzZDM0ZDZiZDVhZTRiMjkxYjY4ZGYwY2E3OWEiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjMzMzczMzRhZWMwZGNiMjRlNDBlM2MyMGRjMDlkNTlhZjY3NDNkMDI3ZGJmZjUwYzFhY2EwODk3NDcxMTc2NzAiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImQwNDhiM2VlNWYxMWE5ODFlMTYxMGUyN2Q3OWZhZDFlMDljMDdiMzRhOWM3NjRhOTA1ZDg0ZWFhMmI4ZDZkOTYiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImRiZWYxNzYyYTJkNWNmYjkzYmI1Y2IzZDBjNjAwYTk5ZjVkM2E0YjBjMWVhOTYxZWRjNDI5MDQ4ZDg1YzQ5NGYifQ"
         },
         {
-          "resource": "repo://.github/workflows/publish.yml#L74-L134",
-          "version": "repo-lines-v1:sha256:d55c9b20647967e99118c52b418209c800dfa55bb6464c063cf9178e6e80b5cb:eyJzZWxlY3RlZExpbmVDb3VudCI6NjEsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImVlZjU1ZTE0NzRlNmY5ZDg5YWI5ZGYwMWYzYWUxN2ZlOTIxMzg4NDMzNzFjN2YwMGUzMGRjMzBiZGIzMWViM2IiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImQzYzIzYTA3ZDE2OWE3MmZkZGMwZWMxNWYwZWNlODIyNWFkNDlkYTQ4YzllNGVjNzFiNjA3ZDRlMzZmNDFjZWEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjBlOGQ4MTM4MWUwYTk4NmM1OWFjNTE4NjA2NTZlMWE1YTQ5NDcxYzU3ZDk2MTc5YmI0NGI4ZmU0MmEyNzc0ZTgiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjE1MDY4ZGI0ZDMyZjUxNzhmNzMxNjliNTE1ZTE4M2ZhYzZmZjE2MmJkYTRkYWQ1ZjcyMTg2NGFiNDRmMTZkYzYifQ"
+          "resource": "repo://.github/workflows/publish.yml#L89-L136",
+          "version": "repo-lines-v1:sha256:d7d01fc90e3d9182a72059a78a67ac787b556b0dbebdb1c3d1572b9a59e57d7c:eyJzZWxlY3RlZExpbmVDb3VudCI6NDgsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImM3OTZhZWMzNTVlZTQ2NWJhNjFiYzA0MzhmZjFkNzkxYjQ4ZDA2Yjg1MmMyYzkxYzFiNzQ2YWQ0ODcxMzgxMTQiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjFmZGU4YmMzZjcxZmFjOGM2MjdmZjY5NDc2NjUzYzM0MGE3NDdmZjYzMDM3MWM0ZWY0NzIxYTE3ZGYxMjVjMGYiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImE2MTcyYmU1OTBkNmMzZWNhZGVmM2RmY2YxZmM2ZmY1OTI3ODBkODI0ZjBlMWY3NWViMTcwZjBkMzllNzlhMzgiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjQ4YjUwMDViMDU0OTc3NDdiYWFiMDNjNTFkNGEyZTM0ODFhNmFjN2QzNzA4NzgxM2M2ZTIzYzU0ZjlhODhjY2YifQ"
         }
       ]
     },
@@ -95,7 +91,7 @@
       "statement": "Current package metadata declares AGPL-3.0-or-later; the README identifies four absorbed scripts that retain MIT and records that version 0.1.0 was published under MIT.",
       "evidence": [
         {
-          "resource": "repo://README.md#L41-L55",
+          "resource": "repo://README.md#L42-L56",
           "version": "repo-lines-v1:sha256:d5d757aa91b8154a2d48c59ab2e606b77a8d5e0966f3028e23265711aa9b317b:eyJzZWxlY3RlZExpbmVDb3VudCI6MTUsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImFlMDcwZGE2OTVmMzNlZWU5YWQ5YTZmMTJjYjJjMmM1ZDgwNzQxMDNjOGRmNWNlMzk2ZmY1YTY1ZWRlOGNlMzciLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImJiYzA1OTFhMTljNmQ2NmQ2MmQ3NTA1Y2MxMGMyYTU0OTAzNmJjOGRkMGJhZDE2NjE5Yjg1ZWU2Y2Q5YTRlMmEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImRhNjI2Nzc4ZDczNDU0MTY1MWQwMTEwMjQ0MTg5NTQzOWUzMGMyYWM1ZjEzZTliNjZjMjQzNzQxMDJmYTMyMjUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjowLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUifQ"
         },
         {
@@ -149,12 +145,8 @@
       "statement": "checks.yml runs check.py steps, tests on Python 3.11 and 3.14, the corpus and the divergence-ledger check, and checks-passed gathers their results.",
       "evidence": [
         {
-          "resource": "repo://.github/workflows/checks.yml#L1-L127",
-          "version": "repo-lines-v1:sha256:a9650b64501579c50d9be9e5bd4ca6ef9413e1dc6d361d80da87ee27b1707d12:eyJzZWxlY3RlZExpbmVDb3VudCI6MTI3LCJmaXJzdFNlbGVjdGVkTGluZUhhc2giOiI2ZjMyMjM5NmQzZDc1OTIzODdkMTUxZWYwZGY0Yzc2ZDUxY2Y5YzUxZjk0ZGIyN2VmNGIyMWYwZWUzNTAwYjM1IiwibGFzdFNlbGVjdGVkTGluZUhhc2giOiJjYjM4YjRiNGE1ZTM1ZDRhMWJkOTU5ODM5M2U5MTdjZjIyMjZlYjhkNzcxMmNmMWEyMTM2YzlkYmM1YmQzYTc2IiwicHJlY2VkaW5nQ29udGV4dExpbmVDb3VudCI6MCwicHJlY2VkaW5nQ29udGV4dEhhc2giOiJlM2IwYzQ0Mjk4ZmMxYzE0OWFmYmY0Yzg5OTZmYjkyNDI3YWU0MWU0NjQ5YjkzNGNhNDk1OTkxYjc4NTJiODU1IiwiZm9sbG93aW5nQ29udGV4dExpbmVDb3VudCI6MCwiZm9sbG93aW5nQ29udGV4dEhhc2giOiJlM2IwYzQ0Mjk4ZmMxYzE0OWFmYmY0Yzg5OTZmYjkyNDI3YWU0MWU0NjQ5YjkzNGNhNDk1OTkxYjc4NTJiODU1In0"
-        },
-        {
-          "resource": "repo://scripts/check.py#L1-L227",
-          "version": "repo-lines-v1:sha256:dc6094223a4431d244c43c2ada6425f4983341bef5a5c449e8814708ea915a1a:eyJzZWxlY3RlZExpbmVDb3VudCI6MjI3LCJmaXJzdFNlbGVjdGVkTGluZUhhc2giOiJkNjgyY2JkYjRjOGIwNzUxOGJmNDg2YzU4OTkwZmMzOTE3ODNhYTIwYTkxNmJmYjI3YWQyMTFlYjFkNWMzNjQyIiwibGFzdFNlbGVjdGVkTGluZUhhc2giOiI5NjM3MjZiMDVkMzg5ZWIwOTczOTUwYTA5NDljM2UwOGIwOWFjZmY0YjY4ODcxMWMwNWMyMjIzMjA4NGIyYzRlIiwicHJlY2VkaW5nQ29udGV4dExpbmVDb3VudCI6MCwicHJlY2VkaW5nQ29udGV4dEhhc2giOiJlM2IwYzQ0Mjk4ZmMxYzE0OWFmYmY0Yzg5OTZmYjkyNDI3YWU0MWU0NjQ5YjkzNGNhNDk1OTkxYjc4NTJiODU1IiwiZm9sbG93aW5nQ29udGV4dExpbmVDb3VudCI6MCwiZm9sbG93aW5nQ29udGV4dEhhc2giOiJlM2IwYzQ0Mjk4ZmMxYzE0OWFmYmY0Yzg5OTZmYjkyNDI3YWU0MWU0NjQ5YjkzNGNhNDk1OTkxYjc4NTJiODU1In0"
+          "resource": "repo://.github/workflows/checks.yml#L19-L153",
+          "version": "repo-lines-v1:sha256:fe0acfba82db1b058837600ce8a2d11bdf03c052a12969e6daa993e0721ff291:eyJzZWxlY3RlZExpbmVDb3VudCI6MTM1LCJmaXJzdFNlbGVjdGVkTGluZUhhc2giOiJlOWQ4MDE1NGVkNDJmYzVjNzc5YjEzMzE1NzhiNThiODljODAxZWFjZTc0ZjI0Y2Q0OGViNGEyMzU3OTQwYTk1IiwibGFzdFNlbGVjdGVkTGluZUhhc2giOiJjYjM4YjRiNGE1ZTM1ZDRhMWJkOTU5ODM5M2U5MTdjZjIyMjZlYjhkNzcxMmNmMWEyMTM2YzlkYmM1YmQzYTc2IiwicHJlY2VkaW5nQ29udGV4dExpbmVDb3VudCI6MywicHJlY2VkaW5nQ29udGV4dEhhc2giOiI2ZjFkNzBkNzJiYWQyMzFkNDNjNTc1YWNlZjY5NDY1ODBlNDM5Yzg3OTc5NGVkMmVhMWY0YTQwMzQwMjQ1MTcyIiwiZm9sbG93aW5nQ29udGV4dExpbmVDb3VudCI6MCwiZm9sbG93aW5nQ29udGV4dEhhc2giOiJlM2IwYzQ0Mjk4ZmMxYzE0OWFmYmY0Yzg5OTZmYjkyNDI3YWU0MWU0NjQ5YjkzNGNhNDk1OTkxYjc4NTJiODU1In0"
         }
       ]
     },
@@ -163,12 +155,12 @@
       "statement": "The forms step compares the product profile with the accepted base; it checks field classifications, version decreases and required version bumps, and without a base profile checks field classifications only.",
       "evidence": [
         {
-          "resource": "repo://scripts/check.py#L1-L227",
-          "version": "repo-lines-v1:sha256:dc6094223a4431d244c43c2ada6425f4983341bef5a5c449e8814708ea915a1a:eyJzZWxlY3RlZExpbmVDb3VudCI6MjI3LCJmaXJzdFNlbGVjdGVkTGluZUhhc2giOiJkNjgyY2JkYjRjOGIwNzUxOGJmNDg2YzU4OTkwZmMzOTE3ODNhYTIwYTkxNmJmYjI3YWQyMTFlYjFkNWMzNjQyIiwibGFzdFNlbGVjdGVkTGluZUhhc2giOiI5NjM3MjZiMDVkMzg5ZWIwOTczOTUwYTA5NDljM2UwOGIwOWFjZmY0YjY4ODcxMWMwNWMyMjIzMjA4NGIyYzRlIiwicHJlY2VkaW5nQ29udGV4dExpbmVDb3VudCI6MCwicHJlY2VkaW5nQ29udGV4dEhhc2giOiJlM2IwYzQ0Mjk4ZmMxYzE0OWFmYmY0Yzg5OTZmYjkyNDI3YWU0MWU0NjQ5YjkzNGNhNDk1OTkxYjc4NTJiODU1IiwiZm9sbG93aW5nQ29udGV4dExpbmVDb3VudCI6MCwiZm9sbG93aW5nQ29udGV4dEhhc2giOiJlM2IwYzQ0Mjk4ZmMxYzE0OWFmYmY0Yzg5OTZmYjkyNDI3YWU0MWU0NjQ5YjkzNGNhNDk1OTkxYjc4NTJiODU1In0"
+          "resource": "repo://scripts/check.py#L186-L208",
+          "version": "repo-lines-v1:sha256:e82477741545a89c4b8d41ebb416d926cf7d7a8719ca2f6c46b7c74b759092f7:eyJzZWxlY3RlZExpbmVDb3VudCI6MjMsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImYzN2E1NWU5Y2VhODhkN2JlYjUxNmFjNjA0Yjg3ODUxNGJhMmQyNDNmYWRhMjRlNWZmODdhMTE2ZmMwOTE4NWQiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjZmOGMyZTY2N2NhODNmNDA0OTU3NDg5NmFkZWUzNWExNGM1ZTkxYzA0YzE3MTNmYTYyNTU2YzY3NTI0MDc4YTciLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImE4MmNkNzBlZGJiYjcxNDNjZTYyMmM3Y2IxOTVhZGMyMDgxODUwNDA0N2VjMTBkYTI3ZDAyYjdkNWJlODU1NDgiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjE5YzE4M2E4NmMwZDZjMmZkOGE2MDBmMDcyYjkwZGI4ZjY3M2Q1MjBiZTkzNjM3YzczNzUwZDI5MDk3Yzk0YWUifQ"
         },
         {
-          "resource": "repo://scripts/check_profile_diff.py#L89-L168",
-          "version": "repo-lines-v1:sha256:d7bfbb792dbee37b55a83adcb8af83c02f4588bd4479500a4731762d90347f2a:eyJzZWxlY3RlZExpbmVDb3VudCI6ODAsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjFiNTQ4ZGE1ZjEyNGI3MjNhOTMzZTBjYWU3N2ExZDBhZmJiMmFiMzExMGI2ZDA5ZTQ4Njg4NGMwYjkxODI4MmUiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjAxYmE0NzE5YzgwYjZmZTkxMWIwOTFhN2MwNTEyNGI2NGVlZWNlOTY0ZTA5YzA1OGVmOGY5ODA1ZGFjYTU0NmIiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjAyMTY5MmNjOWUwZTZmODJjYTM3NWI0NjMzZjg1NjUxZjRkMGQ3NGI4N2Q2MmIxMjVkN2Q2OGQ1ODUzYjVlZWMiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjM1MzAwZmU5NmYxNmY4Mjg4MjNlZGQyN2M1YmQ3NGIxYzdkMmYxODcyOTNlMGE2YjcyNGM2MDQwZjVmZThmODIifQ"
+          "resource": "repo://scripts/check_profile_diff.py#L93-L159",
+          "version": "repo-lines-v1:sha256:2f62a8a7743737e70d19e6a8f902f8a6ead0839c9707076ae001e571257a5764:eyJzZWxlY3RlZExpbmVDb3VudCI6NjcsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImM1Mjg0NTgyMWM3OTVmNjVlMGQ4ZDhmMzQwZDgxMDIwZjMxOTM0YTU3NjRjNGY4Y2JjNzZmNDg1NjJmMGEwOTQiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjM4MDFjMmQwMzMzMTg5MzIzZGE3ZGI2NWU3OTA1OTBkNTYyMDk4M2ZjZGU5MGE4NmI5YjBiNmZjMzUwNWVhOGMiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImNjNzBiZDRkZTk3YzhiZGNjZGM2NmI3MWY0YzBlZTRlY2Q2ZDA5NjNhMTc1MjBhZWMxM2UyNGJiMzQwOTc3ZWYiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImM0MTU3NzZhOTlmMTQxNTY1OWRlMjZlYjRkYjI2MTg2M2ZhMTIxOTY2NjBjOTU3ODUzYTYzMTMxOWJmZDliODYifQ"
         }
       ]
     },
@@ -184,15 +176,15 @@
     },
     {
       "id": "claim_68630d8fee13433984473532295a1c1b",
-      "statement": "The release check reruns the locked corpus and uses its report and JUnit evidence; it refuses a wrong environment or invalid evidence for released systems. With a tag, missing HISTORY entries for unfinished systems and README references to them block either release kind, while guide references only block a non-trial release.",
+      "statement": "The release check reruns the locked corpus and uses its report and JUnit evidence; it refuses a wrong environment or invalid evidence for released systems. Tagged checks require HISTORY entries for unfinished systems and forbid README references to them for both release kinds. Invalid site passage marks stop a final release and are reported for a trial.",
       "evidence": [
         {
           "resource": "repo://src/hydro_fetch/equivalence/release_check.py#L1-L17",
-          "version": "repo-lines-v1:sha256:8af6a1242c9b99455b9b6e45e544f9d42c9d73fbea929ef9b7fe81960b460483:eyJzZWxlY3RlZExpbmVDb3VudCI6MTcsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImM5NTE2Zjc4YmVkYjc0YmY3NzU3ZTFiYjIwYjNiY2ZhZjdkNTJmOTEzYmFmM2MzYTI3YTEzZmFiOTM5ZGM5N2EiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImEzMDNlY2RkNGE0ZDEwZjE5YzczZmQ0MmZkMTI0MzdmZDMzNTRhODI2ODE2MDVkYTUyNTVhOTdhMzkwNjhkYmIiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjowLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjU1YjZlODcwNmI0MzA0N2YyYTZkYjY3ZjEzMjYzODU5NTYwNGU2N2YzNjk2Njg3NmNlMDE1OGYwMDUzZTZiZDEifQ"
+          "version": "repo-lines-v1:sha256:67e9c847ba1383b78831098375e38817fe28615055a5869ddcafec1d83899ab1:eyJzZWxlY3RlZExpbmVDb3VudCI6MTcsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImM5NTE2Zjc4YmVkYjc0YmY3NzU3ZTFiYjIwYjNiY2ZhZjdkNTJmOTEzYmFmM2MzYTI3YTEzZmFiOTM5ZGM5N2EiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjUwYmEwYTdmZWJlYTU2ZDJjYzM1NmJmNDZkNGZhZmNkMWMwNDU4ZjU0MTFiN2ZjYWMxY2Y1ZGQwNTNmYTIxYzkiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjowLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjFhYWY3NjM3Y2I2ZTdlNWRiODVkNjM0Mjc0NjAxNGRmMDQxY2NkNTU4YTkyMGIyOWViNmFjNzE5ZDdiYWY1YzIifQ"
         },
         {
-          "resource": "repo://src/hydro_fetch/equivalence/release_check.py#L498-L605",
-          "version": "repo-lines-v1:sha256:95e96bd02d0108d2a4f181f6ba2e74e771ffcdc11eac36882ee831c51a857b15:eyJzZWxlY3RlZExpbmVDb3VudCI6MTA4LCJmaXJzdFNlbGVjdGVkTGluZUhhc2giOiIxN2U3YmUxOGU2ZTMzMzgzMjI2OWNkNTViYWI1NGQ4OWY4MDEyOWM1YWJhY2I1YTI4ZDYxOWY5YWI5NjVjMjdiIiwibGFzdFNlbGVjdGVkTGluZUhhc2giOiI2MWIzMzVmNTBjYTJhYmJiMzNiYzUwMjYyZDRmNzQxZTZiMWQ1MTdmMDA4ZDhmMDMyYjU5OTUwMzU3NGI5NzgwIiwicHJlY2VkaW5nQ29udGV4dExpbmVDb3VudCI6MywicHJlY2VkaW5nQ29udGV4dEhhc2giOiI5M2MyYWVjNmU2NTJlODBjYmVjYjMyYTVhNmMxMGJmODljYTIxYTdkNTE2MTJkM2FmZjVlNmNiNTEzN2U1NWEzIiwiZm9sbG93aW5nQ29udGV4dExpbmVDb3VudCI6MywiZm9sbG93aW5nQ29udGV4dEhhc2giOiI4YzJmYjcwYTk1ZjRjMGRhNGQxZDYyZDY2YjZiMjk5MjA4ODhjOWVlNDg3NWQ1MGVmMGFhMmFhYjg2NTc5OGNlIn0"
+          "resource": "repo://src/hydro_fetch/equivalence/release_check.py#L499-L613",
+          "version": "repo-lines-v1:sha256:835aa55d8dd91a61f5de6ebcc33575745207d501732640a85ca8c34f3b1ac92a:eyJzZWxlY3RlZExpbmVDb3VudCI6MTE1LCJmaXJzdFNlbGVjdGVkTGluZUhhc2giOiIxN2U3YmUxOGU2ZTMzMzgzMjI2OWNkNTViYWI1NGQ4OWY4MDEyOWM1YWJhY2I1YTI4ZDYxOWY5YWI5NjVjMjdiIiwibGFzdFNlbGVjdGVkTGluZUhhc2giOiJkMTNhNGNiNjFhMmIwNzk0MWEzOTZiMjllMDVlYTRmNTVlYTViZWVlYmIyOTczYWJmNjI0MjZlMTNmNjFiM2YzIiwicHJlY2VkaW5nQ29udGV4dExpbmVDb3VudCI6MywicHJlY2VkaW5nQ29udGV4dEhhc2giOiI5M2MyYWVjNmU2NTJlODBjYmVjYjMyYTVhNmMxMGJmODljYTIxYTdkNTE2MTJkM2FmZjVlNmNiNTEzN2U1NWEzIiwiZm9sbG93aW5nQ29udGV4dExpbmVDb3VudCI6MywiZm9sbG93aW5nQ29udGV4dEhhc2giOiJhYWEwZDg2OTExYWExM2Q3OTRiYzBlYTk1NjIxNGY4MDFkYjE2ODBmMzU4YmM4NjUyZjI0Mjk1YTgxMDRhNGVkIn0"
         },
         {
           "resource": "repo://src/hydro_fetch/equivalence/release_check.py#L664-L692",
@@ -206,11 +198,11 @@
       "evidence": [
         {
           "resource": "repo://docs/releasing.md#L21-L65",
-          "version": "repo-lines-v1:sha256:732bb579183bfd88f81eeffc78871c5f2dc02f5e3791e5010600c9b4a070356f:eyJzZWxlY3RlZExpbmVDb3VudCI6NDUsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjdjNzU4MDQwMWUzMWY4NmQ0NzdhZDIyNTg3YzcwZDEyOWY3YWU1MzQ3NWNlMzVmYTg3NDBiMDUyZmFiNzk4NDQiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQ3YzA2YzU2MWQ1YzMyNzM0MzY4NTI2OGE0NmIzMzkxZjM5OThlZWU4OTBkMmJlNTFmMGQyMWNjNGE1M2FlNmQiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjMyODQyNDY0MGMyZDE1NmU1M2ZiNzNmMGM4Y2ViOWNjOGI3YzM0MjdlNjk1MWQyMWViNjZjYzQ3ZWNiNDhhOWYiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImEyNDAyMGZhM2QzMWZiNjFjMTVjZmU4YWFmM2ZkZjhiZjBhODRkYmFlNTY3YjdhZGVlNGEyNmNlZWVhZjMwNzEifQ"
+          "version": "repo-lines-v1:sha256:c1284c94d10f09cded732e14c7224c0a8d4c6ffbb3976593b0f33147513760cd:eyJzZWxlY3RlZExpbmVDb3VudCI6NDUsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjdjNzU4MDQwMWUzMWY4NmQ0NzdhZDIyNTg3YzcwZDEyOWY3YWU1MzQ3NWNlMzVmYTg3NDBiMDUyZmFiNzk4NDQiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQ3YzA2YzU2MWQ1YzMyNzM0MzY4NTI2OGE0NmIzMzkxZjM5OThlZWU4OTBkMmJlNTFmMGQyMWNjNGE1M2FlNmQiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjMyODQyNDY0MGMyZDE1NmU1M2ZiNzNmMGM4Y2ViOWNjOGI3YzM0MjdlNjk1MWQyMWViNjZjYzQ3ZWNiNDhhOWYiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjE5NjM4MDcxYTQ5OTVjZTVmYjU5M2UwZDZhMDZlZWM1NDQ0NzNiMzYxYWY5YjEyNTAwYmJhZjAxNWI0YzczZGMifQ"
         },
         {
-          "resource": "repo://scripts/check_statements.py#L181-L263",
-          "version": "repo-lines-v1:sha256:9c501a6a1a21a5e9a13c65f4ea331f1a03f3a99ce2bd16b2ea88ec266d2f38ae:eyJzZWxlY3RlZExpbmVDb3VudCI6ODMsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6Ijg2N2M1ZmE0YTZhMmMzYTk4NmMzMThjM2QyMGVkZDc1YzUxYmI4Zjk0YWQyMzQ2ZWEzMTAwZjIwYjk2MTllZjEiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjA5ZDg4MGNmZGEzNmIwZWVlMTExNzM3ZmIwMDg0MjQ0ZWViNDQyOGIwMzUzN2I1ZmQ0YmI0NTllYjI0ODgxMDUiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjlhODJlYmU5ZWQ0MDdjM2E2YmE0YjAwMzQyOTJiYWE1MmMxMWNlNWFlMjg2MTA3NDAyZGU0NzkyZWVlY2FjZmMiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImRkNGI5OGUzN2NmZTFhNDg5MjViNzlkZjIwODE3ZmY0NjE1MWZjYjU5ZjM3YzhmNjcxYTk0MzdhY2U5MjNmYzMifQ"
+          "resource": "repo://scripts/check_statements.py#L184-L263",
+          "version": "repo-lines-v1:sha256:cc0e69355fe72f630b8f98eb1864ab0d1605aeb40b22314b1d890585f4442d14:eyJzZWxlY3RlZExpbmVDb3VudCI6ODAsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6Ijg2N2M1ZmE0YTZhMmMzYTk4NmMzMThjM2QyMGVkZDc1YzUxYmI4Zjk0YWQyMzQ2ZWEzMTAwZjIwYjk2MTllZjEiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImE0NGI5ZGRkMGE2MjMxYWJkZWQzNGQ3NTYwOWIxMDM2NDE0YWYwYTZlZjk5ZjJmOGM0MDc3YmI0MWI5ZDcwNzgiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjlhODJlYmU5ZWQ0MDdjM2E2YmE0YjAwMzQyOTJiYWE1MmMxMWNlNWFlMjg2MTA3NDAyZGU0NzkyZWVlY2FjZmMiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImJjZjAwMjgzMmJhODgxODIxMDg3ZmY2ZTcxOTUxMGFhZDJmYzc0MTI2MzQzNGE4OWM2YjIyMjFiODQ0MWYzMzcifQ"
         }
       ]
     },
@@ -219,8 +211,8 @@
       "statement": "The publisher uploads only missing files from the stored package pair, rejects different files listed for the same version, and waits for TestPyPI to list the expected files before installing.",
       "evidence": [
         {
-          "resource": "repo://.github/workflows/publish.yml#L74-L134",
-          "version": "repo-lines-v1:sha256:d55c9b20647967e99118c52b418209c800dfa55bb6464c063cf9178e6e80b5cb:eyJzZWxlY3RlZExpbmVDb3VudCI6NjEsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImVlZjU1ZTE0NzRlNmY5ZDg5YWI5ZGYwMWYzYWUxN2ZlOTIxMzg4NDMzNzFjN2YwMGUzMGRjMzBiZGIzMWViM2IiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImQzYzIzYTA3ZDE2OWE3MmZkZGMwZWMxNWYwZWNlODIyNWFkNDlkYTQ4YzllNGVjNzFiNjA3ZDRlMzZmNDFjZWEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjBlOGQ4MTM4MWUwYTk4NmM1OWFjNTE4NjA2NTZlMWE1YTQ5NDcxYzU3ZDk2MTc5YmI0NGI4ZmU0MmEyNzc0ZTgiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjE1MDY4ZGI0ZDMyZjUxNzhmNzMxNjliNTE1ZTE4M2ZhYzZmZjE2MmJkYTRkYWQ1ZjcyMTg2NGFiNDRmMTZkYzYifQ"
+          "resource": "repo://.github/workflows/publish.yml#L97-L156",
+          "version": "repo-lines-v1:sha256:1335ea1a0a254dcfb6d4642f6f82b7721727a133b79bfda33102259c867e9af1:eyJzZWxlY3RlZExpbmVDb3VudCI6NjAsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImVlZjU1ZTE0NzRlNmY5ZDg5YWI5ZGYwMWYzYWUxN2ZlOTIxMzg4NDMzNzFjN2YwMGUzMGRjMzBiZGIzMWViM2IiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjBiMzJiOTg3MjYzZGYyMTYzZTcyNmQ0OGI5MmY2Zjk2NTE0OGNiNmI2ZDI4MzE3OTE1MTRjOTM5ZjgzN2ExNDIiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjBlOGQ4MTM4MWUwYTk4NmM1OWFjNTE4NjA2NTZlMWE1YTQ5NDcxYzU3ZDk2MTc5YmI0NGI4ZmU0MmEyNzc0ZTgiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjA0OTA4ZTg0NWYzOWVhNWM1MTBlMzU5MTI5MzM0YmY5YTkyNjAxZThkNDg0MmQyZGM2N2RjZTU4ODkxMDcwZTgifQ"
         },
         {
           "resource": "repo://scripts/release.py#L116-L175",
@@ -233,14 +225,130 @@
       "statement": "The release guide requires maintaining branch history and checking archived identifiers after release, rerunning failed external-service jobs against the stored files, and using a new version to correct a release after any upload.",
       "evidence": [
         {
-          "resource": "repo://docs/releasing.md#L82-L102",
+          "resource": "repo://docs/releasing.md#L84-L104",
           "version": "repo-lines-v1:sha256:37149a634d5681553b50706d69571de0ccd9b082e42dd8b5b6e4646d55759cd8:eyJzZWxlY3RlZExpbmVDb3VudCI6MjEsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImZiNTdkY2VmZjI2N2JjNTRiOTYwYWUzMTQzNDQzNmMyMzkxOGJmMWNkZGU1OTgxNzE2MWZhODdmZmFjZGEyNzIiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjFjYTZlYjNhYjIwMGEwZGIxYTJhMWIyMzM2OTZlYzkxOGVmYTBlMjBkYzFjMzU1YTA4MmY1ZjcyZDg5ZmVlNzgiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjYzM2M0MDRjOTUxYjkzNTJkYjhjMjdhNzY4M2U5ZjY3OGRlN2QyNmE2NDJjNWZiNTIxYTQ4OWRiMjRmOGI2NTgiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjowLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_de4442f476e640cdb39d3ee39ebe071a",
+      "statement": "The package job saves the distribution pair once; the dependent docs job uses the saved wheel and stores the checked site, which tagged publication verifies for the commit, version, lock, example run and manual evidence.",
+      "evidence": [
+        {
+          "resource": "repo://.github/workflows/checks.yml#L92-L131",
+          "version": "repo-lines-v1:sha256:e40da83f5867d733bf0bb456f3b35e5988af49dd38149d887a11c24fd66817c4:eyJzZWxlY3RlZExpbmVDb3VudCI6NDAsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjAxNDQ1Nzg0NWY4OTM4ZTQyODMzOGNlMDU4OWM2ZjdhNTZmZWMyYjEyMDc1ZmVhZWZlM2JjZmU2Yjk4OGVmODUiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6Ijk5YWVjNDRjMzhhMTU2NjIzMDRlMjVhZGJjNjAyYWNkZmJjOWQzNTk4OWNmNDhmMDk4YTRjNzg4ZDcwMjNkMDAiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImFkZDQzZjMzOTU0MTExZDgyZTc5NmFhMDI1OWUzMGRjOWZkZDA5YTMwMmIwZWRiZWRjYjMzMjc3NDlkODE4YmEiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImJiZDNlOTc5ZmFmM2M4ZTY5MTE1ZDE4ZGM3MDAxYThjMDNhYTgwMmExODEwMTEwNjAwODhkOTliNGMyODg1MmMifQ"
+        },
+        {
+          "resource": "repo://.github/workflows/publish.yml#L49-L70",
+          "version": "repo-lines-v1:sha256:9447eb5823f46f3f9581437c46b8fe3c6d653bf81c021d1856e30092f0b6ec1e:eyJzZWxlY3RlZExpbmVDb3VudCI6MjIsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjliNTVhN2YyNzBlMmU3MzVkMjdiMDI4NWExNGMzZGMxYjdiMTA3Y2JlMmFmOWFmNzc3MGUwMDkzZDhjMDZlYWUiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImQwNDA3MGEyYWMxZWE2NTY3ZjAwZjNiNzMyODkzYjA0ZThjYTQyMjdhYmFmODEzNGViN2MzOWU5MzIzODIxMTMiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjIzMDIyMWUwMzk5NjQ2ZTNkZTU4OWYzZmU3M2UwNGQxMDExNjJkYzg4NmM4MzkxYmQ5Y2I2ZmZlYTEzNzliZjYiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImRiMzRkZGEzMjgzMmYxNmNkYzkyZDI5NTg0NGQ2NjZkODgxNDI3ZTViM2MwMmEyODU3MTQ4YjZhOTYwNzgxMmQifQ"
+        },
+        {
+          "resource": "repo://scripts/docs/ready.py#L2-L19",
+          "version": "repo-lines-v1:sha256:c1f67307ac2023ec9fb3cd8dde1df4b7e6c81d3bd1514a1d54448642a0728675:eyJzZWxlY3RlZExpbmVDb3VudCI6MTgsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImI4OTJkYzNlOWFlZGZlZjZhYjQ4MDVkNTI3MDgyODdjYWZhY2UwMzY5NjY4ZWUxOGQ1ZmQ3MjcwYTgwZmMzYzgiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6Ijc2Njc1MDNmNWVjYmE3NDIwMmE0M2IzY2EyOWY0MzM0YWNhNjM3MTRlMTliMDgwNGNhMjczOGFlNTg0NWIyOWEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjoxLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImQ2ODJjYmRiNGM4YjA3NTE4YmY0ODZjNTg5OTBmYzM5MTc4M2FhMjBhOTE2YmZiMjdhZDIxMWViMWQ1YzM2NDIiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjFhYWY3NjM3Y2I2ZTdlNWRiODVkNjM0Mjc0NjAxNGRmMDQxY2NkNTU4YTkyMGIyOWViNmFjNzE5ZDdiYWY1YzIifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_dad6e08af8c542d19b70a5910e868b17",
+      "statement": "Site assembly combines the latest successful develop push artifact with GitHub release and pre-release documentation archives, prefers the newest final release at the root or dev if absent, and generates version navigation, legacy routes and a deployment fingerprint without rebuilding.",
+      "evidence": [
+        {
+          "resource": "repo://.github/workflows/publish-docs.yml#L1-L11",
+          "version": "repo-lines-v1:sha256:64d2794babc58c640d2eb0bc5b0a6b00306d6fa493fc6aabf8bfbbefb26c8723:eyJzZWxlY3RlZExpbmVDb3VudCI6MTEsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImViNDFlNWQ5ZjFjOTNmOWFlM2NkZWZkMGNiOGIyZDkwZTE4ZTA3NGFlYWMwMzRhMWMxYjJlM2VjMDU3MTE4NmUiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjYxOTExMWVlZWM3YTc4NGQ5ZGI5NDhhZjU0MjQxY2Q1OGE1YzI3MWMwZjYyOWI4YTQxZjEzMzAxOWZmN2ZiMmEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjowLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImEzZTYxZDk0YjI4OWE0YWU4NjkxZWQ5Yjc3NjY3ZDgxM2MwZjJjY2FjY2I3ODhiMThkNDZhNzhmOTE4ZWMxMWQifQ"
+        },
+        {
+          "resource": "repo://.github/workflows/publish-docs.yml#L47-L58",
+          "version": "repo-lines-v1:sha256:be858016ed9e3cfe9ac5c062ea81da265b3b74861eef3059f87e421cbfb96b3a:eyJzZWxlY3RlZExpbmVDb3VudCI6MTIsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjZhNDEzODlkODFjNTE3NmIyMjYyYjI3ZDY0N2ZlMGRiY2JhMDgzNTEyMGVkNTEyYTRiOTY4ODJmMGEwY2E0MTEiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImI1MjVhZWMxM2RiYWJjYzY3MzZiMmM3ZjE5MGQ2NTllODNmZjQ2MWVkZDU0YzE5NTE5YjBjMTEyMzkzNTRmNTciLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImI5NDg4MTBhZjhiNzM4M2M1N2FjNTQ1NDMwYjk1NDc0MDQ2YmVkNjBiODMzYWE5MGNjOGFkZTczZDhjMjYyNTAiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjhkOWU4YTcxNDdiMGE5NDczNGNiN2Q2ZDRmOGE2ZjE4M2EyZTUzNmI2OTFmODA3ZDAwYTVhY2UyMTJkYWIzZTYifQ"
+        },
+        {
+          "resource": "repo://scripts/docs/versions.py#L120-L145",
+          "version": "repo-lines-v1:sha256:103a38930d633468465911ea306c99938a8b5ce909610b1889495041ca1cf844:eyJzZWxlY3RlZExpbmVDb3VudCI6MjYsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjYwMzBmMDExZWFkYjE3MmNhYmY4ODIwZmFjZjdiMjU4NGRkZTllOTA0Nzc5Yzk5MWNkMGYwZDQ3ZGM1ZTlkMmIiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjRlMmQzOWFjYmYxN2U5ODcxMzliNmViZjhlMjA3NWQ0OTMxMDcxMjA3NjBiN2NkYjEyZThmOTJlMmY2NTg0ZDciLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjNhZGQzN2JkNzFmMjc3YThjNjcyYmZiMDgwOWY1ZDEwOGQ1NDQxYTdkN2Y1MjNhYjA5YjczMDBjODk5MTdlMjgiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjJmMGRhYmRhZThmMDkyODM3YTE4NTM2OTliNDY2ODFmOGU1OGU5ZmI2YTcwYTg3NWJiZWZkNTU3OGM0M2M1OTYifQ"
+        },
+        {
+          "resource": "repo://scripts/docs/versions.py#L171-L194",
+          "version": "repo-lines-v1:sha256:3b40c34ba395e3a95e2d78113962f5af0ebecc46e3072d26f4ebf209ea8bcecd:eyJzZWxlY3RlZExpbmVDb3VudCI6MjQsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjU3NDM3NTRiMzVjN2M0ODhhMjEwNTBmYTQ3ODcwOWRjNTVhOWQ0N2I5ODVhMzI4YjNhZjhmNzAyMTFhZTNiY2QiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjA1NzU3NGNmYzVjZTgxNGExYzM4NjdmMGE2NTNmZmUzMGJiZDU1ODI1YjVkOTc4OGJhY2QxNjViODhmNjUwOTEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjYzNGJiZmNhMTEzYTM0NDVlYzNiZjEyNGNjODkzODg5M2E2OWYzZDU5NjY0Zjg0YTM0MDA2YmVmYTljOGM4Y2QiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImM0MTU3NzZhOTlmMTQxNTY1OWRlMjZlYjRkYjI2MTg2M2ZhMTIxOTY2NjBjOTU3ODUzYTYzMTMxOWJmZDliODYifQ"
+        },
+        {
+          "resource": "repo://scripts/docs/versions.py#L55-L71",
+          "version": "repo-lines-v1:sha256:0342e6f13ee88323b8e257c4eb99c9bd2dac34a091589ec7138832dd3e574421:eyJzZWxlY3RlZExpbmVDb3VudCI6MTcsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjEyNTk0YmZkMDY0ZDUyNTI5ZWY5OGQyZDUyMDZkNThhZWI4NTZjNzUyODI1YWRhZjIwOGZlMmNlNDhmZDFiMjciLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImViNDI5ZGI5Yzg3NjZhNmI2NjMzNzEzMzA1ZjRjOTc1ZDIyNjE1NDM3NTFlMmZiNWE5M2M4ZDYwNzEyODk4ZjciLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6Ijc4OTk0ODJlYWMzYmQ3MmY0M2ZjYjNkZDM2OTEzNWMxOWI2MjZiODg5ZWFiYmZjODU3OWY0ODQ5OGFiMDMzM2UiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjE1ZGVlOTljZjQ2ZjFmOTFiYWI1MzdjNWQ4OWIxZGU0YzhhYzdlZTE5N2YyZDQyN2EyNTE3NmVhMmI5M2VkZjEifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_f83af2dfc5f0445ebd1c1bbf22309bd0",
+      "statement": "Version assembly rejects file counts or largest files at or above ninety percent of the configured hosting limit.",
+      "evidence": [
+        {
+          "resource": "repo://scripts/docs/versions.py#L148-L161",
+          "version": "repo-lines-v1:sha256:362fe54ec942fe10850700ff8e24c3844a8c82ead5a59ba7317042af2f38faaa:eyJzZWxlY3RlZExpbmVDb3VudCI6MTQsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjI1ZDViOWUzNGFkZjM4ZWY0NzBiOGMxZDUxNDNkNWE3NTk5YjE2ODkyNzk4NDkwZDA2NzI0OTM3NTE5MWQzNWYiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjhkYWU5YzlkM2Q0MDZhZjRhNWNmYTE4NzJkMzA0NTJmZjcyOTM4M2U3Y2IzNDg0NWUyODMyNTNiNWQ4ODk4N2UiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjYwNGM5N2EwMzRhN2Q5NGQ5MzEzYWZhMWYyMTlhOGJkMDAzMjlmYjYxMjk3YjI5OWNmZjI4ZDg3MDBjYTBmMjAiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImViMTNhOWMxZTY1YjI3YWRlYzBkMGEyZjYzNTc5Nzg4OGEzYzgwNzY2ZWFhM2UxYmRiZDNjYmNkOWFiM2JkMjYifQ"
+        },
+        {
+          "resource": "repo://scripts/docs/versions.py#L207-L223",
+          "version": "repo-lines-v1:sha256:2eb9171b9feba88db865f35449bd0f3d96b3abddef8b467a6ee1d9d89cc91d74:eyJzZWxlY3RlZExpbmVDb3VudCI6MTcsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjhjYWUxNDM4NjAzZTA3NDgzNjUyYmYyZjg2OGFmNjcwZDkyM2ZhNmVhODY5ZmUzY2M1YmY1ZjBjMzhjODRhYzUiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImE4OGQ1Zjc2YTQwZjI5MWE5ZDYzZGY0YzBhZTAzMGNlYzg5MmQwMWQwZjk1YmYyNTY3NThmMjYyZDlkZmQ0ZjgiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjgyNTllZTJjN2I3Yzc5Nzk5OTJhMzYzOWNiMjI0ZDM1OWIwYWUwNjVmYjFmZDI4ZTRkMDcwZjBmYjMwMTMxMDUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjlmODdiYzUyYzUyNjNiOWIyZmY4ODQ4NzM2MDE3ZWUxZjhkZGQ0Y2ZiMzk3YmZiNjgzMTUzNDI2YTg4Njk1ZWYifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_6e3bf972926b4c86850bcb50f77f96f9",
+      "statement": "Site publication compares publicly served preview bytes and routes before promotion, then verifies the public fingerprint and representative pages and attempts rollback if verification fails.",
+      "evidence": [
+        {
+          "resource": "repo://.github/workflows/publish-docs.yml#L59-L70",
+          "version": "repo-lines-v1:sha256:47ecdd3564c7fff191f7e11fd611f1798072c2d1f3788e5db0a37d3866e1624d:eyJzZWxlY3RlZExpbmVDb3VudCI6MTIsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjM4YWRkMDRiMmYwNDljMTlkNDI0M2NhMWFjODZlNDA4ZTA2YWUzZjcxODNhMzJlZjA1ZDYwZjc3ZmUxMGY0NWEiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImM5ZjgyOWNmNzgwMmU1NzM3NDM4YWFjOWQ5YzkxYzMyYzhhYjcwMTIyYjMyMDM1YzM2OGE3YmYwYjRiM2MwODgiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjM5OTM4ZWUyMWMxMGVkYjhlOTQ2ODkwMWQxMDdlODg1OTk1NGYxNjc3ZjY1MWU5YTEwMDJlMTk3NjJiNjI4NzUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjNmODhlZGVkYzczNTUwN2Q1MDM1ZmM3M2M2MDBiYjdhMDQ3MDMwNTNjYTEwMjIyMGI3ZjdjNDcwZjczYzU4OGUifQ"
+        },
+        {
+          "resource": "repo://scripts/docs/compare_served.py#L178-L200",
+          "version": "repo-lines-v1:sha256:cdb71736fb067f3baed88f6fc430c210dec1fba77bc4328a620f1b5050a7b04b:eyJzZWxlY3RlZExpbmVDb3VudCI6MjMsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImZkNzgyYmYxMGUzNTMwOWI1NDE0YmM1N2Q0MWU5YjQxNjA5MTU1MzBiYjczM2Y2OGY3YTNjYjU3M2M3Mzc3YjAiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6Ijg2YzM0MTIyM2YxNjVkODZmYmYwOTdmYmNkYjA0N2EwNjY2ZmQ2NDIxZjAyNDhmNTQ0MzBiMGRjMmM3YjNkNGUiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImQ3MDE0OWUwNjlhZDY3ZWNjZjQ3MzY0NmZmMWM3NTAwNTBkMzI5ZDExMDAxOGRjNTc2Njg3OGVhZmExZDYwN2QiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjUyMzNiOWE0YTBkN2RkOTQ5NWIwNzEwZWU4YjYzNTUwNGUzOTc3MDViYjY1Y2NkZDI5ZGQxODhhMmM5ZjlkZjMifQ"
+        },
+        {
+          "resource": "repo://scripts/docs/hosts.py#L197-L242",
+          "version": "repo-lines-v1:sha256:258901197b68b36bf34770896ca06caecb3f6fb0cb17c36d17b8081cab707f74:eyJzZWxlY3RlZExpbmVDb3VudCI6NDYsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImQ0ODgwZjEzNzMwYzUxNWViNDVhMTFiNzJjMzg0YWJkYWU4MDA5MGM4MGY4N2M3MjgyYTdkNTg4MDM0N2I0ZWYiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImYwNjY3ZTk1ODNjZTdkZDRjOTQ0NWQ4NTNjNzg4M2VhZjkyODMxYmNjNzU3YmM1NWQ3YWMzYjdiOWNkOTc5N2QiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjkyOGE4ZDlkODJmZmM4MmYyZTUyNzBkZTlhMGIxMmE4NTI5ZDNhZTRkZGYxZDNlZjczOWJjZWVhOWJmMGNlOTIiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImM2ZjQ5MDE4MDE3NjA5NWI2Mjc4YTA4ZGU0Njk1MjA3MjA1N2ZjMjU4YjU1MzBlOTMyMGYzMWFmOTY3YTQzMjEifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_093ae0052c67457aa60612f85db7d3a1",
+      "statement": "Manual host dispatch compares sound and damaged variants without promotion; public promotion requires a configured address, recorded Cloudflare and Read the Docs trials, and a passed forwarding rehearsal, all unset in docs/host.yaml in this checkout.",
+      "evidence": [
+        {
+          "resource": "repo://.github/workflows/publish-docs.yml#L23-L31",
+          "version": "repo-lines-v1:sha256:a0a84c7d6da9b406b309fdd154aa08e89ecd4f974b6a9c9e889826b39dd260f6:eyJzZWxlY3RlZExpbmVDb3VudCI6OSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiZTlkODAxNTRlZDQyZmM1Yzc3OWIxMzMxNTc4YjU4Yjg5YzgwMWVhY2U3NGYyNGNkNDhlYjRhMjM1Nzk0MGE5NSIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiNzQyNTM1NGUxYTM0MDU1MTM1N2Q5MTA0ZDNmMzU2YTcwMWViYjI5ZmFiM2NlODFjYzNiMmUwZTFmYjU5N2MyZSIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiMjNjN2I1ZmQzNTY5YWJjZWRmYWE0YWEzMDg2MTQ5MWFmMjNlMzE3YWU2OWUxOWE0ZWM4ZGJmMDIxYTU3MjUxZiIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiZGQ3NTk3NDg2ODI5YmJjYWI0MjQ5YzhiNjdiZjhiZDYwMzVkZjI0ZmI2Nzc5ZGE1MWIyOTlmNzFhZWQ1NzYzZiJ9"
+        },
+        {
+          "resource": "repo://.github/workflows/publish-docs.yml#L72-L137",
+          "version": "repo-lines-v1:sha256:accf492d9e135db699c0fc24ccf012a8b4583a03b371849cb18c19956cc0c3e0:eyJzZWxlY3RlZExpbmVDb3VudCI6NjYsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImQ5MTM1YjY5ZTUxMDMzMThmNmQ1YjM2MjEzM2U4YjdjZmQwZWE5ODY0Mjg2NjA4ZDMzY2M2MzYxN2UxYzc3ZDMiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6Ijk5YWVjNDRjMzhhMTU2NjIzMDRlMjVhZGJjNjAyYWNkZmJjOWQzNTk4OWNmNDhmMDk4YTRjNzg4ZDcwMjNkMDAiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImU4MmE5MGVlZTcwMGI2NDViMTBlNjM1OTk0NDdkNmJhZGY4MTk2YzJjMTNmNjM3YWE0NWE1MTA2YzRmNGRmNWQiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjowLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUifQ"
+        },
+        {
+          "resource": "repo://docs/host.yaml#L1-L14",
+          "version": "repo-lines-v1:sha256:2e53f7a914093f6eb2b90244bb912cae9e0d70e7b3fe7cd4a784737b64173adb:eyJzZWxlY3RlZExpbmVDb3VudCI6MTQsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjczYWVkNzU0NDhlMDcxNzcyYTg3Zjk3YmMwOWQyNmQ1NzNjN2I4OWJlYWYxNmVjNDg3ODc2NmFlNTI0ZDZjYWMiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImNjMGM1Mjk0MzVlZGUxZmMzNDBkNWMyOTRiYzE3M2QzZDFjN2FiOTFiMjRiM2YwMTcyNTUzZjNhNjJmOTM5NzUiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjowLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjowLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUifQ"
+        },
+        {
+          "resource": "repo://scripts/docs/hosts.py#L206-L212",
+          "version": "repo-lines-v1:sha256:9590a4c66de8df1cf33cabf9e13cdb16abce0788062e6826cb6d0e07d5465614:eyJzZWxlY3RlZExpbmVDb3VudCI6NywiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiY2FlMmI2MjkwN2Y3MjM2ZGE5YmE5MTE0YmZhYjBhODk3ZjVjN2U1ZmQzOTIwOWRhYTJjZjBkNWE3NzhjZjMzYSIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiNzljOTQzZGYyMWJhNjdkODNkNDNiNGQ0MzNlNTI4MjhiYTE1M2EyNDUxN2ZlMTAwMDJiMjNhNjRkZTVmYWIzMCIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiYjY0YmY2NmZjMjFkMjdmM2U1Y2E4YTU4ZWZmNGU2NWZhNDM2OGM0NzQwMTRiYzhjN2Q1NDJlNzBkYzFiNDBmYiIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiMDBiZTcxNjE1ZTNlYzRlNzdlNTkzMTQ2ZDAyNzE4NWI3MGU2MDAzZTFmNWRjOTNiMDJjYmUxYmExY2Y1M2FlNCJ9"
+        },
+        {
+          "resource": "repo://scripts/docs/hosts.py#L89-L115",
+          "version": "repo-lines-v1:sha256:779905cea3412aa143ada42eb9d760c398dd479c142a12b19eac51e717989a48:eyJzZWxlY3RlZExpbmVDb3VudCI6MjcsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjA3YzgzYjMxNmUzZmM0NDU0ZTQwODg1MzBjZTc1NWQ1MjA1NTMxNzkyOGJiNzQzMjM5MmMyYTkwNzg0M2M2NTEiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjAyMzRiMTc2NjE2MmIxYzk4YTYyNjkxNWVhODZiZTU4ZWQ5MmRmOWM5NmY1ZDU4OTA5NWQ5NjIwYjc1MTk2NmYiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImIzZTIyZDRhZWY5NzQ5OTA3ZTU3ZmZlZWRiNGZmNTkzNWEzOTEzN2ZlNTY4NzlmNWU2YjE4MzFlMDhlYzdhNGYiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6Ijg2ZThmZWQxMWM4NjMwMTQ4YWQwNTliZWIzNTA2ZTAzNjMyYzQ0N2FlMDAyYTllMGNlYThiOGU4NTdmNDIwODkifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_85adc4ee35ef484d8aa5f523a4a6edd4",
+      "statement": "The live-source examples workflow runs separately from the required checks aggregation.",
+      "evidence": [
+        {
+          "resource": "repo://.github/workflows/checks.yml#L146-L153",
+          "version": "repo-lines-v1:sha256:c3ea361789fffe33032eea4a2cd48ecf78f9508b3f82f6e771da5ffaf69dbef6:eyJzZWxlY3RlZExpbmVDb3VudCI6OCwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiMzkzNWJkYWY2M2IxOTM2NzUwZWQwNjQ0YTg3OTAxZTU5YmVjYjA0ZmZmZjlhZDE0NzA3MDEwYTY1ZDc4ZGIyNCIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiY2IzOGI0YjRhNWUzNWQ0YTFiZDk1OTgzOTNlOTE3Y2YyMjI2ZWI4ZDc3MTJjZjFhMjEzNmM5ZGJjNWJkM2E3NiIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiMzUzMGRlZGU3MDIxMDdhZGY5YTRiMjFmMzNiYTE2MDk1YzY4ZTUxMTFhZTQ0NTI4MmQ2OWQ3YzQyZjUzNWMyNiIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjAsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiZTNiMGM0NDI5OGZjMWMxNDlhZmJmNGM4OTk2ZmI5MjQyN2FlNDFlNDY0OWI5MzRjYTQ5NTk5MWI3ODUyYjg1NSJ9"
+        },
+        {
+          "resource": "repo://.github/workflows/examples.yml#L1-L17",
+          "version": "repo-lines-v1:sha256:dcc2afd41bbbadb1b0510c12029e79663ed8779997c7ee9475f551eee50ca058:eyJzZWxlY3RlZExpbmVDb3VudCI6MTcsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjAxMWE1ZmUxZTY4Y2I3ZmNiMTVmZTcxMmQ5YjQ2ZTE4OTNiYjdkMDljYmRmODgxN2FjYzdmOWVkNjBhN2ZjNWIiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjNmMmZhNzNmMDcwNDg5ZDk3MjRhMDI5ZGZiNTAyYWEwODg1MDdkMDg1NzliYmJjYzk0ZWQ5MzVjMWEwNTMzMTYiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjowLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjdlMjc0MjI0ZTk4Mjg4MWQ5ODFiOGFkZGZkZGM5ODgwYjJmMWQwNzgwMzE1ZDcwZDVkNTE5MWM3NWY5NWE1YjIifQ"
         }
       ]
     }
   ],
   "verification": {
     "by": "openwiki/0.9.0",
-    "at": "2027-01-01T05:25:58.978Z"
+    "at": "2027-01-02T05:57:08.904Z"
   }
 }

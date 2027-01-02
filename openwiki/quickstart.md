@@ -5,7 +5,7 @@ description: Install Hydro Fetch, choose acquisition, product, and delivery APIs
 tags: [quickstart, installation, navigation, products, legacy]
 verified:
   - by: openwiki/0.9.0
-    at: 2027-01-01T05:25:58.978Z
+    at: 2027-01-02T05:57:08.904Z
 sources:
   - id: openwiki-source-e66fd2a8108f9006728c7231
     resource: repo://_old_code_to_refactor/hpc/__directories.sh
@@ -37,6 +37,8 @@ sources:
     resource: repo://scripts/check.py
   - id: openwiki-source-8afb032ee298bf179ecece39
     resource: repo://src/hydro_fetch/__init__.py
+  - id: openwiki-source-b571edc77610f1c5899ec8bc
+    resource: repo://src/hydro_fetch/acquisition/command.py
   - id: openwiki-source-6f3c3d24b9af0b446f8b20c5
     resource: repo://src/hydro_fetch/acquisition/input.py
   - id: openwiki-source-f2391ed19aa5b23d95612bc6
@@ -55,18 +57,20 @@ sources:
     resource: repo://THIRD_PARTY_NOTICES.md
   - id: openwiki-source-1eb6a61d042052ba1402c2eb
     resource: repo://uv.lock
-generated: { by: "omp", at: "2027-01-01T05:25:58.978Z" }
+generated: { by: "omp", at: "2027-01-02T05:57:08.904Z" }
 ---
 
 # Quickstart and task routing
 
-## What works as a package today
+## What the checkout and releases provide
 
 The top-level `hydro_fetch.__version__` reads the installed distribution's version, which is built from Git tags, and returns `unknown` when it finds no installation. The installable package contains `hydro_fetch.product` for artifact identity, validation, emission, and provenance. The `hydro_fetch.equivalence` tooling for comparing legacy behavior is checkout-only.
 
 Use `hydro_fetch.acquisition` to fetch, record, and reopen source files with a caller-supplied reader. A numbered raw-store retrieval record tracks source bytes; it is not a canonical product or its provenance sidecar. Use `hydro_fetch.product` to emit the artifact and its sidecar. Use `hydro_fetch.delivery` to render an existing canonical point time series without changing the source product.
 
-There is no packaged console script. `python -m hydro_fetch.query.command` resolves and saves a request from project configuration and caller-supplied coverage; it can check stores, but does not fetch data or make products. The internal workflow engine takes a separate work specification; it is not a supported project-to-cluster launcher. The stock registry has no datasets, so none of these entrypoints supplies an end-to-end MRMS, AORC, or water-level pipeline.
+There is no packaged console script. `python -m hydro_fetch.query.command` resolves and saves a request from project configuration and supplied coverage; it can check stores, but does not fetch data or make products. The internal workflow engine takes a separate work specification and is not a supported project-to-cluster launcher.
+
+The checkout registry supports seven datasets: `mrms_v12`, `mrms_pass2_1hr`, `mrms_reanalysis`, `aorc`, `tide_gage_level_6min`, `tide_gage_level_1hr`, and `tide_gage_prediction_6min`. The checkout's acquisition module can look up, plan, fetch, and record their source files. The public guide describes acquisition as unreleased and does not promise a command that turns a download into a canonical product. Check the installed version before following checkout instructions.
 
 The hydrologic processing corpus lives under `_old_code_to_refactor/`. Those research scripts require external datasets, project-specific geographic inputs, adapted filesystem paths, and sometimes cluster modules and scheduler allocations. Installing the package does not make them portable or automatically runnable.
 
@@ -86,7 +90,7 @@ import hydro_fetch
 print(hydro_fetch.__version__)
 ```
 
-The import does not fetch data. The [Python guide](../docs/index.md#from-python) starts with an existing product and shows how to open, compare, and deliver it. The package does not ship a sample product. Check the installed version before following checkout documentation: release 0.1.0 predates the APIs shown there.
+The import does not fetch data. The [Python guide](../docs/index.md#from-python) starts with existing products and shows how to open, compare, resample, and deliver them. Use your own product or download the synthetic starting products provided by the example pages; they are site downloads, not sample products bundled in the distribution. Release 0.1.0 predates the guide's APIs.
 
 ## Scientific environment versus implementation
 
@@ -101,19 +105,21 @@ Dependencies are locked in `uv.lock`; the root `environment.yaml` was removed. I
 | Trace internal resource planning, Snakemake steps, or recorded run outcomes | [Workflow engine](operations/workflow-engine.md) |
 | Fetch, record, and reopen source files, optionally cutting to a grid rectangle | [Fetch, record, and open source files](workflows/source-files-and-raw-store.md) |
 | Emit a canonical retrieved or derived product with identity and provenance | [Artifact identity, emission, and provenance](products/artifact-identity-and-provenance.md) |
+| Change time steps or align canonical products on a common grid and time axis | [Resample canonical products in time and space](workflows/product-resampling-and-alignment.md) |
 | Deliver a canonical point time series as SWMM rainfall or water-level files, CSV, JSON, or shapefile | [Deliver canonical products to models](integrations/model-product-delivery.md) |
 | Register a dataset or method, extend the profile, or declare reuse rules | [Product profile, method options, and reuse declarations](products/profile-and-method-options.md) |
 | Locate frozen legacy ranges, stored text, or migration rulings | [Legacy corpus records](development/legacy-corpus-records.md) |
 | Compare replacement behavior with legacy behavior or interpret a failure | [Legacy equivalence tests](development/equivalence-testing.md) |
 | Acquire historical/operational MRMS or full-tree versus AOI-clipped AORC | [Precipitation acquisition](workflows/precipitation-acquisition.md) |
 | Turn daily MRMS GRIB inputs into standardized daily Zarr stores | [Building daily MRMS products](workflows/mrms-daily-preprocessing.md) |
-| Normalize cadence, align reference data, apply correction and fill missing rainfall | [Temporal normalization and reference-based correction](workflows/temporal-normalization-and-bias-correction.md) |
+| Reproduce legacy cadence normalization, reference-based rainfall correction, and filling | [Temporal normalization and reference-based correction](workflows/temporal-normalization-and-bias-correction.md) |
 | Interpret scientific diagnostics, hourly/daily/annual aggregates, or gage/reference plots | [Quality control and comparison products](workflows/quality-control-and-aggregates.md) |
 | Extract watershed rainfall and serialize model-facing rainfall inputs | [Watershed and SWMM rainfall](integrations/watershed-and-swmm-rainfall.md) |
 | Retrieve coastal water levels/tides and characterize surge | [Coastal water levels](workflows/coastal-water-levels.md) |
 | Adapt cluster launch settings, paths, environments, and scratch/log lifecycle | [Legacy HPC execution](operations/legacy-hpc-execution.md) |
 | Check package behavior, documentation, CI, or release mechanics | [Verification and release](development/verification-and-release.md) |
 | Build the published Sphinx site, trace reference generation, or review a guide page | [Documentation build and review](development/documentation-build-and-review.md) |
+| Run documentation examples from a wheel, find their starting files, or trace live-source checks | [Executable documentation examples and source checks](development/executable-documentation-examples.md) |
 
 ## Check the source checkout
 
