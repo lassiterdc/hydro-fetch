@@ -4,11 +4,1238 @@ host: cloudflare
 limits:
   files: 20000             # of one version of a Worker on the free plan
   file_bytes: 26214400     # 25 MiB for one file
-public: null               # the address of the new site, entered with the trials
+public: https://hydro-fetch-docs.daniel-lassiter.workers.dev
 old: https://hydro-fetch.readthedocs.io/en/latest/
 trials:
   # For each host: `sound`, `altered-page`, `altered-map` and `missing-map`, each the content of the
   # file that `compare_served.py --output` wrote.
-  cloudflare: null
-  readthedocs: null
-  forwarding: null         # `passed` once the rehearsal has passed
+  cloudflare:
+    sound:
+      findings: []
+      failures: []
+    altered-page:
+      findings:
+      - address: dev/index.html
+        kind: altered
+        served: 2ab1e748d9d78794ee623f84f1aadd9a0f25004a0860e9e5c929f12bff36be9f
+      failures: []
+    altered-map:
+      findings:
+      - address: trial-map.png
+        kind: altered
+        served: 2dc0ef2d25773f86a34413339e5dc86a95a42870c5cb23ec75ba791a94f8a9d8
+      failures: []
+    missing-map:
+      findings:
+      - address: trial-map.png
+        kind: missing
+        served: null
+      failures: []
+  readthedocs:
+    sound:
+      findings:
+      - address: 0.0.1/cluster-image/index.html
+        kind: altered
+        served: ca27e27ecbcddd08efbb77063deb6a2070fa5aad9c23aa4747d88ef802f52d08
+      - address: 0.0.1/contributing/editor/index.html
+        kind: altered
+        served: e3b859c6fe65fd892d307e9171d9af3760c983fe7fa18f14bdcbfac0ffd3b111
+      - address: 0.0.1/contributing/pages/index.html
+        kind: altered
+        served: d2a2cf29c345f1934b61e01bc984897a017ce29ec0af1d8b613a2e213e9ffe31
+      - address: 0.0.1/extending/index.html
+        kind: altered
+        served: 9109e76d6e9e74794850ebeb2a379e4fd2067498f5bbba13998216b33e4dc932
+      - address: 0.0.1/genindex/index.html
+        kind: altered
+        served: 26cfe73444eafef00bc3f42a455c8e952a42fa2acd25e5ac099b0ea8f4389446
+      - address: 0.0.1/index.html
+        kind: altered
+        served: 6e2a3150d2cfd8e7e029b28d7a3e1334e0ed5e6f4a964d1c0fc0f144cdc067e3
+      - address: 0.0.1/installation/index.html
+        kind: altered
+        served: 5c9c09a1ec74e13ddfa362422353128b407611d9ee8a308690406505c2444ea5
+      - address: 0.0.1/limits/index.html
+        kind: altered
+        served: babed745fb3eb0fe86293350a1de996a5cb7505b5eae828008853ad1badcc51f
+      - address: 0.0.1/projects/index.html
+        kind: altered
+        served: e4190668673e5c2772751010ba3b928b5a1b6faecd8a8187b1ec478e75cbdcac
+      - address: 0.0.1/python/change-time-step/index.html
+        kind: altered
+        served: 44d8ebd880da0bd6edbdf67e71dc2ec509dc4bc65270370ad9d9fa5b5b3b1a96
+      - address: 0.0.1/python/compare-products/index.html
+        kind: altered
+        served: aa8d9af7101ac5a6b7b0dbb75aeb8a1cb0ef2a5ea9c2040b93fe56ee1616f681
+      - address: 0.0.1/python/deliver/index.html
+        kind: altered
+        served: b92c2a23c3d5887de3a595e7bac184b6f2efc225e995af4390b2deec3c61e9ab
+      - address: 0.0.1/python/open-a-product/index.html
+        kind: altered
+        served: aa0d1a0b177cbba7d76e06d0927dc808ba9fd581ccb4346120bd6112f7a27605
+      - address: 0.0.1/reference/classes-and-forms/index.html
+        kind: altered
+        served: 3410e5ccbf6cde2839f6baab79b30d89e78ec069f2836e9dd23b03ee2b647469
+      - address: 0.0.1/reference/commands/index.html
+        kind: altered
+        served: 24639839e5c334d72ef920487559535567fb55c418cdca32b90782201cbfe8ca
+      - address: 0.0.1/reference/datasets/index.html
+        kind: altered
+        served: 04cd506af6ff1f4339fc835d6e627af3614107b7a9e9e7b29da077df95c6b404
+      - address: 0.0.1/reference/functions/hydro_fetch.delivery.deliver.deliver/index.html
+        kind: altered
+        served: 03cdda42a07f84f484e816e3d6a39976b990b52a17236cd7ecf59d9b9c9b526d
+      - address: 0.0.1/reference/functions/hydro_fetch.delivery.deliver.misfits/index.html
+        kind: altered
+        served: a00e3a822a03edd02ab9a612bec8eb07ab3dd0b638303d83786851ec4645361e
+      - address: 0.0.1/reference/functions/hydro_fetch.product.container.payload_digest/index.html
+        kind: altered
+        served: 3d0f805e3980e7ca6ef9b3e80ccd4c02f5d0816c3cd81dcd56dca0decb838467
+      - address: 0.0.1/reference/functions/hydro_fetch.product.identity.reconstruct_identity/index.html
+        kind: altered
+        served: 41c3d166dfbfc696df5633cb3b9eae3063b523376192778f5e646f69b96f52c0
+      - address: 0.0.1/reference/functions/hydro_fetch.product.projection.open_file/index.html
+        kind: altered
+        served: c40c2957fc5cf99379951e9342a5385f4fbc92ede35f7322acc91a4ae0e95ae5
+      - address: 0.0.1/reference/functions/hydro_fetch.resampling.aggregate.aggregate/index.html
+        kind: altered
+        served: 05be4c6f7f255ebfbcdfb6df8443a30dc45d585b581aacf0146b02e7aee80d74
+      - address: 0.0.1/reference/functions/hydro_fetch.resampling.align.align/index.html
+        kind: altered
+        served: 2ee7f5c32cee7bde1237f3204864e5ab8b30f767653d1ae8addb1debbdbaa72f
+      - address: 0.0.1/reference/functions/index.html
+        kind: altered
+        served: fbacf7451efa6c68791ee290fc22887dd20b3bf0d770f53c478571e7d040651f
+      - address: 0.0.1/reference/index.html
+        kind: altered
+        served: 6e99c61336287ae69ff216f34c253ec2e65cda6cb697cfd263971d7c20d2d80c
+      - address: 0.0.1/reference/machine-file/index.html
+        kind: altered
+        served: 46becdf82fc206f83d4ee589bb3bef4df95b943ae821320abda47badc74cadc5
+      - address: 0.0.1/reference/method-choices/index.html
+        kind: altered
+        served: a145fd8b3992879fa07ddab9b455b97bdf0f7fe554c1d0c85c83aeac8059d6ef
+      - address: 0.0.1/reference/project-file/index.html
+        kind: altered
+        served: cbc8e5064fa310f1fc21b04797d971ea5b7e0dd18e092fd8e7cb53f37eb94f98
+      - address: 0.0.1/reference/record/index.html
+        kind: altered
+        served: 03509a95a2e787cfe1f37724e905dd6c5954fc4bf2aee6e56c870167b51292c8
+      - address: 0.0.1/reference/result-record/index.html
+        kind: altered
+        served: 00c55736a4f8aca690413cb8270f9fa3f3959c53c5c39fe7139eff9a18e7ece9
+      - address: 0.0.1/reference/store-list/index.html
+        kind: altered
+        served: 148d7e11463095cf4ca715983ff6e8f6535ecb4a2e2bb74f23d0cfb41a056930
+      - address: 0.0.1/releasing/index.html
+        kind: altered
+        served: 86579e106261edd70861889551be3ca00f5878852d5c6616de4b9a6dff2a8dbb
+      - address: 0.0.1/search/index.html
+        kind: altered
+        served: 70ac5b98d867564abec77cf67852a02b4cfc8d427471601824ad82c81a35356b
+      - address: 0.0.2/cluster-image/index.html
+        kind: altered
+        served: ae831f942362e148497814ed6a8a3ba0ff8d227e455873d7130fb262b3928476
+      - address: 0.0.2/contributing/editor/index.html
+        kind: altered
+        served: 8eeeb61681e95f3152736a762675c8f21352ef34bdebdbfe503e53b2a119ebd7
+      - address: 0.0.2/contributing/pages/index.html
+        kind: altered
+        served: 95a089dbd2a9e4d47463b799a69b4ab50acc8cdc630e9740cb39aac0f22b4bda
+      - address: 0.0.2/extending/index.html
+        kind: altered
+        served: de35b9b6bcbd1a684a98759467aa750139d98260eeb4e168988bfcf1620c17fa
+      - address: 0.0.2/genindex/index.html
+        kind: altered
+        served: dace3aa3b1abb8d6d07221140c7d44c2fe65b48225ccf2bac091ab01255479fa
+      - address: 0.0.2/index.html
+        kind: altered
+        served: 93c47f52e8ed31cbf9f054d8023ceb3c8e60d876c8869d8ba5b7ee86a9a4279c
+      - address: 0.0.2/installation/index.html
+        kind: altered
+        served: 849d011a3a09ae90dde7764a4fbade444c611b6eb218f653c10c984f177de501
+      - address: 0.0.2/limits/index.html
+        kind: altered
+        served: 2bfd37e39a9e4f8f6d81f183f42a4ec0c406abb529ec18aeee9ff1e4dbf4745f
+      - address: 0.0.2/projects/index.html
+        kind: altered
+        served: f19e13d51dada349e28c1e25604fd21caf53f763469f878110344f37805113b7
+      - address: 0.0.2/python/change-time-step/index.html
+        kind: altered
+        served: 7f4ff1f93901e493757e51fec783415cbe1d70d6c664a6d7df040a16afc5385f
+      - address: 0.0.2/python/compare-products/index.html
+        kind: altered
+        served: 16fa48381a71239f9a8f99537314e4831938a566196c6df7b61c6c299b187215
+      - address: 0.0.2/python/deliver/index.html
+        kind: altered
+        served: 590b1eefc36d05c18d5828e76d1485a0af9c2e1c341ea5875c1784b4991088ac
+      - address: 0.0.2/python/open-a-product/index.html
+        kind: altered
+        served: 60d7f7b411c23a82b7c9c995700e1e03843afb02105d291e4ef8c0c8aa958c01
+      - address: 0.0.2/reference/classes-and-forms/index.html
+        kind: altered
+        served: adff6596c945fb5b06073aa0c818cad5e73693e05ec39627262a0a38aaa0dd23
+      - address: 0.0.2/reference/commands/index.html
+        kind: altered
+        served: dea0d27e96c99f21048acd8ca1d9615c87694e70e28fea2e440c32b71f0c196a
+      - address: 0.0.2/reference/datasets/index.html
+        kind: altered
+        served: 8a5ce0325f114bac1453b44e049ab35ab39adef9144d8ab54613fad1eac0431f
+      - address: 0.0.2/reference/functions/hydro_fetch.delivery.deliver.deliver/index.html
+        kind: altered
+        served: 9f88d4b96bb68e06bf17e2b47998ca11a2b804cc1862999597e8002b232dca75
+      - address: 0.0.2/reference/functions/hydro_fetch.delivery.deliver.misfits/index.html
+        kind: altered
+        served: 54ebaf6891725652974eb17a2d8a1211121452d951f0b19bb96d5c0cece33ef3
+      - address: 0.0.2/reference/functions/hydro_fetch.product.container.payload_digest/index.html
+        kind: altered
+        served: 7148add5f4d163633663b9d95fd9affbab73efc497255a0a0e35b62e40d1f64a
+      - address: 0.0.2/reference/functions/hydro_fetch.product.identity.reconstruct_identity/index.html
+        kind: altered
+        served: 0c884643cae84252921eef53be5508ddd780bd1e1ac7d6466e9eee7f034da2b1
+      - address: 0.0.2/reference/functions/hydro_fetch.product.projection.open_file/index.html
+        kind: altered
+        served: f11746c6ee48320ebdbbe5eb6716a76d46467d53cad3f4938a96f4b4c3c13b1e
+      - address: 0.0.2/reference/functions/hydro_fetch.resampling.aggregate.aggregate/index.html
+        kind: altered
+        served: d870d1c198029faee141121da93c3bf53ea6e3bc5a5896dcb0b176a0c0d69376
+      - address: 0.0.2/reference/functions/hydro_fetch.resampling.align.align/index.html
+        kind: altered
+        served: 70ddd36ad592fbf31abaf8647bebb0071568ba6c026ae5ad049be5fc4d5234a0
+      - address: 0.0.2/reference/functions/index.html
+        kind: altered
+        served: 3e1438a4da6c9ca25c56ef5e8469b1deab5fe0ec6e849716ad27de5389587a5e
+      - address: 0.0.2/reference/index.html
+        kind: altered
+        served: 5b11cf49e6b156ff860d0ece857dc11d0aa3d96128b4146d6345cdd6b4fc8847
+      - address: 0.0.2/reference/machine-file/index.html
+        kind: altered
+        served: ac19a33a86ca785163bb8bf91f3eb90e386b54df5e581c4def5ea16535828694
+      - address: 0.0.2/reference/method-choices/index.html
+        kind: altered
+        served: 7a179f7fa76712f34ce0fa22aa750ce33ff64b52cfa10e27e80e47201b5ab18a
+      - address: 0.0.2/reference/project-file/index.html
+        kind: altered
+        served: 255e8cbe97898abd87ffb025f0860d2fda236df9cf4b826070392561e3fd0cc8
+      - address: 0.0.2/reference/record/index.html
+        kind: altered
+        served: 1bbf6b8e3685e8000f3764b2446f637858259a260d611885d667c5d4fa4846fb
+      - address: 0.0.2/reference/result-record/index.html
+        kind: altered
+        served: 811b4b800f9774466542a61efa39094b013aeba4bb9abfa673eef43890843191
+      - address: 0.0.2/reference/store-list/index.html
+        kind: altered
+        served: 26f34c2c5486753abdaf2588cd0e33473539bdc9d1f5974295ba455838edf701
+      - address: 0.0.2/releasing/index.html
+        kind: altered
+        served: a3c5f7888bdbd4fb71484e5f95a2d8807590d003f6f29bed4881f0edbae05aaf
+      - address: 0.0.2/search/index.html
+        kind: altered
+        served: 75c4f6deb5c87008a69d31cd465a65f903fa14f164475c1602b567e9bd8c59c6
+      - address: dev/cluster-image/index.html
+        kind: altered
+        served: d101b7622f342e12b2ccd9eff20e065510d95d447143c2756b57984eea70e630
+      - address: dev/contributing/editor/index.html
+        kind: altered
+        served: edabf315888639df13a96793205dceaa2e2a92d589486048367723506104c01a
+      - address: dev/contributing/pages/index.html
+        kind: altered
+        served: b7819cb4c49558d43fd0f4f59dd8c69f0b6c3fddf6eeda7dcf269a1f0a4c57bb
+      - address: dev/extending/index.html
+        kind: altered
+        served: 27dafda6e8c3dd8c67fff861cdef2c2977d1b865dbf003aa6682aed9b2af3ec2
+      - address: dev/genindex/index.html
+        kind: altered
+        served: 64a130450ee375f64547cc7cc804e352eeedb1dc3403e410134f3b821e787952
+      - address: dev/index.html
+        kind: altered
+        served: 931d802cae9b547226c01644b5a8d5b294df29ad86d190cbaa119d0452bd5e81
+      - address: dev/installation/index.html
+        kind: altered
+        served: ee378982b6f710abf4d91feadd8af6cb3b26e55fe8235c252646f336f6b57360
+      - address: dev/limits/index.html
+        kind: altered
+        served: d6f214e24c6a570bafc4334362d9f7927ab196d3915cd3b9aee51d721e295307
+      - address: dev/projects/index.html
+        kind: altered
+        served: 5016dfeae96d3f475dbd34c1c45824af45b8614a7d3b862ea2509bcc7ce57003
+      - address: dev/python/change-time-step/index.html
+        kind: altered
+        served: b9849812fe5338940b2647b912566ddf051d4395aa4b89b31391d83795b75d3b
+      - address: dev/python/compare-products/index.html
+        kind: altered
+        served: 614d9cff1654dc5228a97df005a1191438e6b08602307cfedafa22831aa2edeb
+      - address: dev/python/deliver/index.html
+        kind: altered
+        served: e125cadae1d1a0dc7b768f5006b7e262cd8218c390fbd5a44851f2fc4fa10efb
+      - address: dev/python/open-a-product/index.html
+        kind: altered
+        served: bdf1ca27b937d87660f532f6de2bff90e0e2276f45a9bcbd8527aa55a97d0836
+      - address: dev/reference/classes-and-forms/index.html
+        kind: altered
+        served: 2bdda5414ccdff67574dbbc3cd5f4e714cf529609d8eb4f14d8cc90b2decc13e
+      - address: dev/reference/commands/index.html
+        kind: altered
+        served: c3429f4eea2f6d1ccfcd7b79827f19a1165ef7b1b882c7dffade68471ebbf1b1
+      - address: dev/reference/datasets/index.html
+        kind: altered
+        served: ee1a9404f02b41b7b41b32dddce7c1203f5317174dccd88a80836b6cc64d2904
+      - address: dev/reference/functions/hydro_fetch.delivery.deliver.deliver/index.html
+        kind: altered
+        served: 3c8fdfc538c12765d04990b9ab0ede81cfe657524039f85c81d276dd6aa81534
+      - address: dev/reference/functions/hydro_fetch.delivery.deliver.misfits/index.html
+        kind: altered
+        served: 3da8bdcf1636d362074e560fd08d52b3fa2b029fd7a9777d45244c6178280e94
+      - address: dev/reference/functions/hydro_fetch.product.container.payload_digest/index.html
+        kind: altered
+        served: 1d15bee00959972dae11840b5c195e8769af6cba37382684e70645bf4483b8d0
+      - address: dev/reference/functions/hydro_fetch.product.identity.reconstruct_identity/index.html
+        kind: altered
+        served: 80dfc9cc5bba857a212cea14d6deecf9e1c27722151b4b9ab20858cc6d161229
+      - address: dev/reference/functions/hydro_fetch.product.projection.open_file/index.html
+        kind: altered
+        served: b4eb5ae30e4fd4a0aec6861e8bb0c8de64dcb5297037a446ceeb3e0ba9f1772a
+      - address: dev/reference/functions/hydro_fetch.resampling.aggregate.aggregate/index.html
+        kind: altered
+        served: 5b22210c9d14455cbf931ba7774be46f1f2a0160d949f3a9d97bcca99389f598
+      - address: dev/reference/functions/hydro_fetch.resampling.align.align/index.html
+        kind: altered
+        served: 7fa9e14bd0c4353f0dbe52ba917cab238cabe8abd87ba7e0c67a257414e3b6d1
+      - address: dev/reference/functions/index.html
+        kind: altered
+        served: ad881e3d1ad7d06f91d62ae91f3b1dc9e8a446845d600aec51e9afc887a8ff5b
+      - address: dev/reference/index.html
+        kind: altered
+        served: 3454ec1718217e9b535fbf34f3f5a837ea8c1cbe96b29c5664ad9a21a0a6fed7
+      - address: dev/reference/machine-file/index.html
+        kind: altered
+        served: 20975c2c0a8b9ce7d5276f4cff5d7a934f7997002e2352dec69c714eea5a23e3
+      - address: dev/reference/method-choices/index.html
+        kind: altered
+        served: 18a65738a28f60bea0d13834b25c649831817cc71803b2afb7bdefcd0da34470
+      - address: dev/reference/project-file/index.html
+        kind: altered
+        served: de067c7bc2f180140b1ef7f35e47ac2202138fccff854e803c412a47a2fc13aa
+      - address: dev/reference/record/index.html
+        kind: altered
+        served: 68f9e8d461b831916b1c51fab0307ccc7773b3eb10b1396812daf1b27d410d67
+      - address: dev/reference/result-record/index.html
+        kind: altered
+        served: 621c853d970608c75620f5b8bd19318aef5a846f53d5db90642abf526aad81dc
+      - address: dev/reference/store-list/index.html
+        kind: altered
+        served: 69f18813e8da9da29437ee808f75cfe78859125d924b5be815786731b4ba8b0c
+      - address: dev/releasing/index.html
+        kind: altered
+        served: 784d3fe404d6c950dc26360c9136fbbf85d0ac5ba85f7fa3a384bcd90180ae83
+      - address: dev/search/index.html
+        kind: altered
+        served: 560d3ac65578cd7da372f77e7e193e133dcebf76ea0ee2c58e235fdf09e00e30
+      failures: []
+    altered-page:
+      findings:
+      - address: 0.0.1/cluster-image/index.html
+        kind: altered
+        served: ca27e27ecbcddd08efbb77063deb6a2070fa5aad9c23aa4747d88ef802f52d08
+      - address: 0.0.1/contributing/editor/index.html
+        kind: altered
+        served: e3b859c6fe65fd892d307e9171d9af3760c983fe7fa18f14bdcbfac0ffd3b111
+      - address: 0.0.1/contributing/pages/index.html
+        kind: altered
+        served: d2a2cf29c345f1934b61e01bc984897a017ce29ec0af1d8b613a2e213e9ffe31
+      - address: 0.0.1/extending/index.html
+        kind: altered
+        served: 9109e76d6e9e74794850ebeb2a379e4fd2067498f5bbba13998216b33e4dc932
+      - address: 0.0.1/genindex/index.html
+        kind: altered
+        served: 26cfe73444eafef00bc3f42a455c8e952a42fa2acd25e5ac099b0ea8f4389446
+      - address: 0.0.1/index.html
+        kind: altered
+        served: 6e2a3150d2cfd8e7e029b28d7a3e1334e0ed5e6f4a964d1c0fc0f144cdc067e3
+      - address: 0.0.1/installation/index.html
+        kind: altered
+        served: 5c9c09a1ec74e13ddfa362422353128b407611d9ee8a308690406505c2444ea5
+      - address: 0.0.1/limits/index.html
+        kind: altered
+        served: babed745fb3eb0fe86293350a1de996a5cb7505b5eae828008853ad1badcc51f
+      - address: 0.0.1/projects/index.html
+        kind: altered
+        served: e4190668673e5c2772751010ba3b928b5a1b6faecd8a8187b1ec478e75cbdcac
+      - address: 0.0.1/python/change-time-step/index.html
+        kind: altered
+        served: 44d8ebd880da0bd6edbdf67e71dc2ec509dc4bc65270370ad9d9fa5b5b3b1a96
+      - address: 0.0.1/python/compare-products/index.html
+        kind: altered
+        served: aa8d9af7101ac5a6b7b0dbb75aeb8a1cb0ef2a5ea9c2040b93fe56ee1616f681
+      - address: 0.0.1/python/deliver/index.html
+        kind: altered
+        served: b92c2a23c3d5887de3a595e7bac184b6f2efc225e995af4390b2deec3c61e9ab
+      - address: 0.0.1/python/open-a-product/index.html
+        kind: altered
+        served: aa0d1a0b177cbba7d76e06d0927dc808ba9fd581ccb4346120bd6112f7a27605
+      - address: 0.0.1/reference/classes-and-forms/index.html
+        kind: altered
+        served: 3410e5ccbf6cde2839f6baab79b30d89e78ec069f2836e9dd23b03ee2b647469
+      - address: 0.0.1/reference/commands/index.html
+        kind: altered
+        served: 24639839e5c334d72ef920487559535567fb55c418cdca32b90782201cbfe8ca
+      - address: 0.0.1/reference/datasets/index.html
+        kind: altered
+        served: 04cd506af6ff1f4339fc835d6e627af3614107b7a9e9e7b29da077df95c6b404
+      - address: 0.0.1/reference/functions/hydro_fetch.delivery.deliver.deliver/index.html
+        kind: altered
+        served: 03cdda42a07f84f484e816e3d6a39976b990b52a17236cd7ecf59d9b9c9b526d
+      - address: 0.0.1/reference/functions/hydro_fetch.delivery.deliver.misfits/index.html
+        kind: altered
+        served: a00e3a822a03edd02ab9a612bec8eb07ab3dd0b638303d83786851ec4645361e
+      - address: 0.0.1/reference/functions/hydro_fetch.product.container.payload_digest/index.html
+        kind: altered
+        served: 3d0f805e3980e7ca6ef9b3e80ccd4c02f5d0816c3cd81dcd56dca0decb838467
+      - address: 0.0.1/reference/functions/hydro_fetch.product.identity.reconstruct_identity/index.html
+        kind: altered
+        served: 41c3d166dfbfc696df5633cb3b9eae3063b523376192778f5e646f69b96f52c0
+      - address: 0.0.1/reference/functions/hydro_fetch.product.projection.open_file/index.html
+        kind: altered
+        served: c40c2957fc5cf99379951e9342a5385f4fbc92ede35f7322acc91a4ae0e95ae5
+      - address: 0.0.1/reference/functions/hydro_fetch.resampling.aggregate.aggregate/index.html
+        kind: altered
+        served: 05be4c6f7f255ebfbcdfb6df8443a30dc45d585b581aacf0146b02e7aee80d74
+      - address: 0.0.1/reference/functions/hydro_fetch.resampling.align.align/index.html
+        kind: altered
+        served: 2ee7f5c32cee7bde1237f3204864e5ab8b30f767653d1ae8addb1debbdbaa72f
+      - address: 0.0.1/reference/functions/index.html
+        kind: altered
+        served: fbacf7451efa6c68791ee290fc22887dd20b3bf0d770f53c478571e7d040651f
+      - address: 0.0.1/reference/index.html
+        kind: altered
+        served: 6e99c61336287ae69ff216f34c253ec2e65cda6cb697cfd263971d7c20d2d80c
+      - address: 0.0.1/reference/machine-file/index.html
+        kind: altered
+        served: 46becdf82fc206f83d4ee589bb3bef4df95b943ae821320abda47badc74cadc5
+      - address: 0.0.1/reference/method-choices/index.html
+        kind: altered
+        served: a145fd8b3992879fa07ddab9b455b97bdf0f7fe554c1d0c85c83aeac8059d6ef
+      - address: 0.0.1/reference/project-file/index.html
+        kind: altered
+        served: cbc8e5064fa310f1fc21b04797d971ea5b7e0dd18e092fd8e7cb53f37eb94f98
+      - address: 0.0.1/reference/record/index.html
+        kind: altered
+        served: 03509a95a2e787cfe1f37724e905dd6c5954fc4bf2aee6e56c870167b51292c8
+      - address: 0.0.1/reference/result-record/index.html
+        kind: altered
+        served: 00c55736a4f8aca690413cb8270f9fa3f3959c53c5c39fe7139eff9a18e7ece9
+      - address: 0.0.1/reference/store-list/index.html
+        kind: altered
+        served: 148d7e11463095cf4ca715983ff6e8f6535ecb4a2e2bb74f23d0cfb41a056930
+      - address: 0.0.1/releasing/index.html
+        kind: altered
+        served: 86579e106261edd70861889551be3ca00f5878852d5c6616de4b9a6dff2a8dbb
+      - address: 0.0.1/search/index.html
+        kind: altered
+        served: 70ac5b98d867564abec77cf67852a02b4cfc8d427471601824ad82c81a35356b
+      - address: 0.0.2/cluster-image/index.html
+        kind: altered
+        served: ae831f942362e148497814ed6a8a3ba0ff8d227e455873d7130fb262b3928476
+      - address: 0.0.2/contributing/editor/index.html
+        kind: altered
+        served: 8eeeb61681e95f3152736a762675c8f21352ef34bdebdbfe503e53b2a119ebd7
+      - address: 0.0.2/contributing/pages/index.html
+        kind: altered
+        served: 95a089dbd2a9e4d47463b799a69b4ab50acc8cdc630e9740cb39aac0f22b4bda
+      - address: 0.0.2/extending/index.html
+        kind: altered
+        served: de35b9b6bcbd1a684a98759467aa750139d98260eeb4e168988bfcf1620c17fa
+      - address: 0.0.2/genindex/index.html
+        kind: altered
+        served: dace3aa3b1abb8d6d07221140c7d44c2fe65b48225ccf2bac091ab01255479fa
+      - address: 0.0.2/index.html
+        kind: altered
+        served: 93c47f52e8ed31cbf9f054d8023ceb3c8e60d876c8869d8ba5b7ee86a9a4279c
+      - address: 0.0.2/installation/index.html
+        kind: altered
+        served: 849d011a3a09ae90dde7764a4fbade444c611b6eb218f653c10c984f177de501
+      - address: 0.0.2/limits/index.html
+        kind: altered
+        served: 2bfd37e39a9e4f8f6d81f183f42a4ec0c406abb529ec18aeee9ff1e4dbf4745f
+      - address: 0.0.2/projects/index.html
+        kind: altered
+        served: f19e13d51dada349e28c1e25604fd21caf53f763469f878110344f37805113b7
+      - address: 0.0.2/python/change-time-step/index.html
+        kind: altered
+        served: 7f4ff1f93901e493757e51fec783415cbe1d70d6c664a6d7df040a16afc5385f
+      - address: 0.0.2/python/compare-products/index.html
+        kind: altered
+        served: 16fa48381a71239f9a8f99537314e4831938a566196c6df7b61c6c299b187215
+      - address: 0.0.2/python/deliver/index.html
+        kind: altered
+        served: 590b1eefc36d05c18d5828e76d1485a0af9c2e1c341ea5875c1784b4991088ac
+      - address: 0.0.2/python/open-a-product/index.html
+        kind: altered
+        served: 60d7f7b411c23a82b7c9c995700e1e03843afb02105d291e4ef8c0c8aa958c01
+      - address: 0.0.2/reference/classes-and-forms/index.html
+        kind: altered
+        served: adff6596c945fb5b06073aa0c818cad5e73693e05ec39627262a0a38aaa0dd23
+      - address: 0.0.2/reference/commands/index.html
+        kind: altered
+        served: dea0d27e96c99f21048acd8ca1d9615c87694e70e28fea2e440c32b71f0c196a
+      - address: 0.0.2/reference/datasets/index.html
+        kind: altered
+        served: 8a5ce0325f114bac1453b44e049ab35ab39adef9144d8ab54613fad1eac0431f
+      - address: 0.0.2/reference/functions/hydro_fetch.delivery.deliver.deliver/index.html
+        kind: altered
+        served: 9f88d4b96bb68e06bf17e2b47998ca11a2b804cc1862999597e8002b232dca75
+      - address: 0.0.2/reference/functions/hydro_fetch.delivery.deliver.misfits/index.html
+        kind: altered
+        served: 54ebaf6891725652974eb17a2d8a1211121452d951f0b19bb96d5c0cece33ef3
+      - address: 0.0.2/reference/functions/hydro_fetch.product.container.payload_digest/index.html
+        kind: altered
+        served: 7148add5f4d163633663b9d95fd9affbab73efc497255a0a0e35b62e40d1f64a
+      - address: 0.0.2/reference/functions/hydro_fetch.product.identity.reconstruct_identity/index.html
+        kind: altered
+        served: 0c884643cae84252921eef53be5508ddd780bd1e1ac7d6466e9eee7f034da2b1
+      - address: 0.0.2/reference/functions/hydro_fetch.product.projection.open_file/index.html
+        kind: altered
+        served: f11746c6ee48320ebdbbe5eb6716a76d46467d53cad3f4938a96f4b4c3c13b1e
+      - address: 0.0.2/reference/functions/hydro_fetch.resampling.aggregate.aggregate/index.html
+        kind: altered
+        served: d870d1c198029faee141121da93c3bf53ea6e3bc5a5896dcb0b176a0c0d69376
+      - address: 0.0.2/reference/functions/hydro_fetch.resampling.align.align/index.html
+        kind: altered
+        served: 70ddd36ad592fbf31abaf8647bebb0071568ba6c026ae5ad049be5fc4d5234a0
+      - address: 0.0.2/reference/functions/index.html
+        kind: altered
+        served: 3e1438a4da6c9ca25c56ef5e8469b1deab5fe0ec6e849716ad27de5389587a5e
+      - address: 0.0.2/reference/index.html
+        kind: altered
+        served: 5b11cf49e6b156ff860d0ece857dc11d0aa3d96128b4146d6345cdd6b4fc8847
+      - address: 0.0.2/reference/machine-file/index.html
+        kind: altered
+        served: ac19a33a86ca785163bb8bf91f3eb90e386b54df5e581c4def5ea16535828694
+      - address: 0.0.2/reference/method-choices/index.html
+        kind: altered
+        served: 7a179f7fa76712f34ce0fa22aa750ce33ff64b52cfa10e27e80e47201b5ab18a
+      - address: 0.0.2/reference/project-file/index.html
+        kind: altered
+        served: 255e8cbe97898abd87ffb025f0860d2fda236df9cf4b826070392561e3fd0cc8
+      - address: 0.0.2/reference/record/index.html
+        kind: altered
+        served: 1bbf6b8e3685e8000f3764b2446f637858259a260d611885d667c5d4fa4846fb
+      - address: 0.0.2/reference/result-record/index.html
+        kind: altered
+        served: 811b4b800f9774466542a61efa39094b013aeba4bb9abfa673eef43890843191
+      - address: 0.0.2/reference/store-list/index.html
+        kind: altered
+        served: 26f34c2c5486753abdaf2588cd0e33473539bdc9d1f5974295ba455838edf701
+      - address: 0.0.2/releasing/index.html
+        kind: altered
+        served: a3c5f7888bdbd4fb71484e5f95a2d8807590d003f6f29bed4881f0edbae05aaf
+      - address: 0.0.2/search/index.html
+        kind: altered
+        served: 75c4f6deb5c87008a69d31cd465a65f903fa14f164475c1602b567e9bd8c59c6
+      - address: dev/cluster-image/index.html
+        kind: altered
+        served: d101b7622f342e12b2ccd9eff20e065510d95d447143c2756b57984eea70e630
+      - address: dev/contributing/editor/index.html
+        kind: altered
+        served: edabf315888639df13a96793205dceaa2e2a92d589486048367723506104c01a
+      - address: dev/contributing/pages/index.html
+        kind: altered
+        served: b7819cb4c49558d43fd0f4f59dd8c69f0b6c3fddf6eeda7dcf269a1f0a4c57bb
+      - address: dev/extending/index.html
+        kind: altered
+        served: 27dafda6e8c3dd8c67fff861cdef2c2977d1b865dbf003aa6682aed9b2af3ec2
+      - address: dev/genindex/index.html
+        kind: altered
+        served: 64a130450ee375f64547cc7cc804e352eeedb1dc3403e410134f3b821e787952
+      - address: dev/index.html
+        kind: altered
+        served: 4c7ee62e3de32ad3a5353cab5b5258bda301bc151370726581ec2853fc2fbe1c
+      - address: dev/installation/index.html
+        kind: altered
+        served: ee378982b6f710abf4d91feadd8af6cb3b26e55fe8235c252646f336f6b57360
+      - address: dev/limits/index.html
+        kind: altered
+        served: d6f214e24c6a570bafc4334362d9f7927ab196d3915cd3b9aee51d721e295307
+      - address: dev/projects/index.html
+        kind: altered
+        served: 5016dfeae96d3f475dbd34c1c45824af45b8614a7d3b862ea2509bcc7ce57003
+      - address: dev/python/change-time-step/index.html
+        kind: altered
+        served: b9849812fe5338940b2647b912566ddf051d4395aa4b89b31391d83795b75d3b
+      - address: dev/python/compare-products/index.html
+        kind: altered
+        served: 614d9cff1654dc5228a97df005a1191438e6b08602307cfedafa22831aa2edeb
+      - address: dev/python/deliver/index.html
+        kind: altered
+        served: e125cadae1d1a0dc7b768f5006b7e262cd8218c390fbd5a44851f2fc4fa10efb
+      - address: dev/python/open-a-product/index.html
+        kind: altered
+        served: bdf1ca27b937d87660f532f6de2bff90e0e2276f45a9bcbd8527aa55a97d0836
+      - address: dev/reference/classes-and-forms/index.html
+        kind: altered
+        served: 2bdda5414ccdff67574dbbc3cd5f4e714cf529609d8eb4f14d8cc90b2decc13e
+      - address: dev/reference/commands/index.html
+        kind: altered
+        served: c3429f4eea2f6d1ccfcd7b79827f19a1165ef7b1b882c7dffade68471ebbf1b1
+      - address: dev/reference/datasets/index.html
+        kind: altered
+        served: ee1a9404f02b41b7b41b32dddce7c1203f5317174dccd88a80836b6cc64d2904
+      - address: dev/reference/functions/hydro_fetch.delivery.deliver.deliver/index.html
+        kind: altered
+        served: 3c8fdfc538c12765d04990b9ab0ede81cfe657524039f85c81d276dd6aa81534
+      - address: dev/reference/functions/hydro_fetch.delivery.deliver.misfits/index.html
+        kind: altered
+        served: 3da8bdcf1636d362074e560fd08d52b3fa2b029fd7a9777d45244c6178280e94
+      - address: dev/reference/functions/hydro_fetch.product.container.payload_digest/index.html
+        kind: altered
+        served: 1d15bee00959972dae11840b5c195e8769af6cba37382684e70645bf4483b8d0
+      - address: dev/reference/functions/hydro_fetch.product.identity.reconstruct_identity/index.html
+        kind: altered
+        served: 80dfc9cc5bba857a212cea14d6deecf9e1c27722151b4b9ab20858cc6d161229
+      - address: dev/reference/functions/hydro_fetch.product.projection.open_file/index.html
+        kind: altered
+        served: b4eb5ae30e4fd4a0aec6861e8bb0c8de64dcb5297037a446ceeb3e0ba9f1772a
+      - address: dev/reference/functions/hydro_fetch.resampling.aggregate.aggregate/index.html
+        kind: altered
+        served: 5b22210c9d14455cbf931ba7774be46f1f2a0160d949f3a9d97bcca99389f598
+      - address: dev/reference/functions/hydro_fetch.resampling.align.align/index.html
+        kind: altered
+        served: 7fa9e14bd0c4353f0dbe52ba917cab238cabe8abd87ba7e0c67a257414e3b6d1
+      - address: dev/reference/functions/index.html
+        kind: altered
+        served: ad881e3d1ad7d06f91d62ae91f3b1dc9e8a446845d600aec51e9afc887a8ff5b
+      - address: dev/reference/index.html
+        kind: altered
+        served: 3454ec1718217e9b535fbf34f3f5a837ea8c1cbe96b29c5664ad9a21a0a6fed7
+      - address: dev/reference/machine-file/index.html
+        kind: altered
+        served: 20975c2c0a8b9ce7d5276f4cff5d7a934f7997002e2352dec69c714eea5a23e3
+      - address: dev/reference/method-choices/index.html
+        kind: altered
+        served: 18a65738a28f60bea0d13834b25c649831817cc71803b2afb7bdefcd0da34470
+      - address: dev/reference/project-file/index.html
+        kind: altered
+        served: de067c7bc2f180140b1ef7f35e47ac2202138fccff854e803c412a47a2fc13aa
+      - address: dev/reference/record/index.html
+        kind: altered
+        served: 68f9e8d461b831916b1c51fab0307ccc7773b3eb10b1396812daf1b27d410d67
+      - address: dev/reference/result-record/index.html
+        kind: altered
+        served: 621c853d970608c75620f5b8bd19318aef5a846f53d5db90642abf526aad81dc
+      - address: dev/reference/store-list/index.html
+        kind: altered
+        served: 69f18813e8da9da29437ee808f75cfe78859125d924b5be815786731b4ba8b0c
+      - address: dev/releasing/index.html
+        kind: altered
+        served: 784d3fe404d6c950dc26360c9136fbbf85d0ac5ba85f7fa3a384bcd90180ae83
+      - address: dev/search/index.html
+        kind: altered
+        served: 560d3ac65578cd7da372f77e7e193e133dcebf76ea0ee2c58e235fdf09e00e30
+      failures: []
+    altered-map:
+      findings:
+      - address: 0.0.1/cluster-image/index.html
+        kind: altered
+        served: ca27e27ecbcddd08efbb77063deb6a2070fa5aad9c23aa4747d88ef802f52d08
+      - address: 0.0.1/contributing/editor/index.html
+        kind: altered
+        served: e3b859c6fe65fd892d307e9171d9af3760c983fe7fa18f14bdcbfac0ffd3b111
+      - address: 0.0.1/contributing/pages/index.html
+        kind: altered
+        served: d2a2cf29c345f1934b61e01bc984897a017ce29ec0af1d8b613a2e213e9ffe31
+      - address: 0.0.1/extending/index.html
+        kind: altered
+        served: 9109e76d6e9e74794850ebeb2a379e4fd2067498f5bbba13998216b33e4dc932
+      - address: 0.0.1/genindex/index.html
+        kind: altered
+        served: 26cfe73444eafef00bc3f42a455c8e952a42fa2acd25e5ac099b0ea8f4389446
+      - address: 0.0.1/index.html
+        kind: altered
+        served: 6e2a3150d2cfd8e7e029b28d7a3e1334e0ed5e6f4a964d1c0fc0f144cdc067e3
+      - address: 0.0.1/installation/index.html
+        kind: altered
+        served: 5c9c09a1ec74e13ddfa362422353128b407611d9ee8a308690406505c2444ea5
+      - address: 0.0.1/limits/index.html
+        kind: altered
+        served: babed745fb3eb0fe86293350a1de996a5cb7505b5eae828008853ad1badcc51f
+      - address: 0.0.1/projects/index.html
+        kind: altered
+        served: e4190668673e5c2772751010ba3b928b5a1b6faecd8a8187b1ec478e75cbdcac
+      - address: 0.0.1/python/change-time-step/index.html
+        kind: altered
+        served: 44d8ebd880da0bd6edbdf67e71dc2ec509dc4bc65270370ad9d9fa5b5b3b1a96
+      - address: 0.0.1/python/compare-products/index.html
+        kind: altered
+        served: aa8d9af7101ac5a6b7b0dbb75aeb8a1cb0ef2a5ea9c2040b93fe56ee1616f681
+      - address: 0.0.1/python/deliver/index.html
+        kind: altered
+        served: b92c2a23c3d5887de3a595e7bac184b6f2efc225e995af4390b2deec3c61e9ab
+      - address: 0.0.1/python/open-a-product/index.html
+        kind: altered
+        served: aa0d1a0b177cbba7d76e06d0927dc808ba9fd581ccb4346120bd6112f7a27605
+      - address: 0.0.1/reference/classes-and-forms/index.html
+        kind: altered
+        served: 3410e5ccbf6cde2839f6baab79b30d89e78ec069f2836e9dd23b03ee2b647469
+      - address: 0.0.1/reference/commands/index.html
+        kind: altered
+        served: 24639839e5c334d72ef920487559535567fb55c418cdca32b90782201cbfe8ca
+      - address: 0.0.1/reference/datasets/index.html
+        kind: altered
+        served: 04cd506af6ff1f4339fc835d6e627af3614107b7a9e9e7b29da077df95c6b404
+      - address: 0.0.1/reference/functions/hydro_fetch.delivery.deliver.deliver/index.html
+        kind: altered
+        served: 03cdda42a07f84f484e816e3d6a39976b990b52a17236cd7ecf59d9b9c9b526d
+      - address: 0.0.1/reference/functions/hydro_fetch.delivery.deliver.misfits/index.html
+        kind: altered
+        served: a00e3a822a03edd02ab9a612bec8eb07ab3dd0b638303d83786851ec4645361e
+      - address: 0.0.1/reference/functions/hydro_fetch.product.container.payload_digest/index.html
+        kind: altered
+        served: 3d0f805e3980e7ca6ef9b3e80ccd4c02f5d0816c3cd81dcd56dca0decb838467
+      - address: 0.0.1/reference/functions/hydro_fetch.product.identity.reconstruct_identity/index.html
+        kind: altered
+        served: 41c3d166dfbfc696df5633cb3b9eae3063b523376192778f5e646f69b96f52c0
+      - address: 0.0.1/reference/functions/hydro_fetch.product.projection.open_file/index.html
+        kind: altered
+        served: c40c2957fc5cf99379951e9342a5385f4fbc92ede35f7322acc91a4ae0e95ae5
+      - address: 0.0.1/reference/functions/hydro_fetch.resampling.aggregate.aggregate/index.html
+        kind: altered
+        served: 05be4c6f7f255ebfbcdfb6df8443a30dc45d585b581aacf0146b02e7aee80d74
+      - address: 0.0.1/reference/functions/hydro_fetch.resampling.align.align/index.html
+        kind: altered
+        served: 2ee7f5c32cee7bde1237f3204864e5ab8b30f767653d1ae8addb1debbdbaa72f
+      - address: 0.0.1/reference/functions/index.html
+        kind: altered
+        served: fbacf7451efa6c68791ee290fc22887dd20b3bf0d770f53c478571e7d040651f
+      - address: 0.0.1/reference/index.html
+        kind: altered
+        served: 6e99c61336287ae69ff216f34c253ec2e65cda6cb697cfd263971d7c20d2d80c
+      - address: 0.0.1/reference/machine-file/index.html
+        kind: altered
+        served: 46becdf82fc206f83d4ee589bb3bef4df95b943ae821320abda47badc74cadc5
+      - address: 0.0.1/reference/method-choices/index.html
+        kind: altered
+        served: a145fd8b3992879fa07ddab9b455b97bdf0f7fe554c1d0c85c83aeac8059d6ef
+      - address: 0.0.1/reference/project-file/index.html
+        kind: altered
+        served: cbc8e5064fa310f1fc21b04797d971ea5b7e0dd18e092fd8e7cb53f37eb94f98
+      - address: 0.0.1/reference/record/index.html
+        kind: altered
+        served: 03509a95a2e787cfe1f37724e905dd6c5954fc4bf2aee6e56c870167b51292c8
+      - address: 0.0.1/reference/result-record/index.html
+        kind: altered
+        served: 00c55736a4f8aca690413cb8270f9fa3f3959c53c5c39fe7139eff9a18e7ece9
+      - address: 0.0.1/reference/store-list/index.html
+        kind: altered
+        served: 148d7e11463095cf4ca715983ff6e8f6535ecb4a2e2bb74f23d0cfb41a056930
+      - address: 0.0.1/releasing/index.html
+        kind: altered
+        served: 86579e106261edd70861889551be3ca00f5878852d5c6616de4b9a6dff2a8dbb
+      - address: 0.0.1/search/index.html
+        kind: altered
+        served: 70ac5b98d867564abec77cf67852a02b4cfc8d427471601824ad82c81a35356b
+      - address: 0.0.2/cluster-image/index.html
+        kind: altered
+        served: ae831f942362e148497814ed6a8a3ba0ff8d227e455873d7130fb262b3928476
+      - address: 0.0.2/contributing/editor/index.html
+        kind: altered
+        served: 8eeeb61681e95f3152736a762675c8f21352ef34bdebdbfe503e53b2a119ebd7
+      - address: 0.0.2/contributing/pages/index.html
+        kind: altered
+        served: 95a089dbd2a9e4d47463b799a69b4ab50acc8cdc630e9740cb39aac0f22b4bda
+      - address: 0.0.2/extending/index.html
+        kind: altered
+        served: de35b9b6bcbd1a684a98759467aa750139d98260eeb4e168988bfcf1620c17fa
+      - address: 0.0.2/genindex/index.html
+        kind: altered
+        served: dace3aa3b1abb8d6d07221140c7d44c2fe65b48225ccf2bac091ab01255479fa
+      - address: 0.0.2/index.html
+        kind: altered
+        served: 93c47f52e8ed31cbf9f054d8023ceb3c8e60d876c8869d8ba5b7ee86a9a4279c
+      - address: 0.0.2/installation/index.html
+        kind: altered
+        served: 849d011a3a09ae90dde7764a4fbade444c611b6eb218f653c10c984f177de501
+      - address: 0.0.2/limits/index.html
+        kind: altered
+        served: 2bfd37e39a9e4f8f6d81f183f42a4ec0c406abb529ec18aeee9ff1e4dbf4745f
+      - address: 0.0.2/projects/index.html
+        kind: altered
+        served: f19e13d51dada349e28c1e25604fd21caf53f763469f878110344f37805113b7
+      - address: 0.0.2/python/change-time-step/index.html
+        kind: altered
+        served: 7f4ff1f93901e493757e51fec783415cbe1d70d6c664a6d7df040a16afc5385f
+      - address: 0.0.2/python/compare-products/index.html
+        kind: altered
+        served: 16fa48381a71239f9a8f99537314e4831938a566196c6df7b61c6c299b187215
+      - address: 0.0.2/python/deliver/index.html
+        kind: altered
+        served: 590b1eefc36d05c18d5828e76d1485a0af9c2e1c341ea5875c1784b4991088ac
+      - address: 0.0.2/python/open-a-product/index.html
+        kind: altered
+        served: 60d7f7b411c23a82b7c9c995700e1e03843afb02105d291e4ef8c0c8aa958c01
+      - address: 0.0.2/reference/classes-and-forms/index.html
+        kind: altered
+        served: adff6596c945fb5b06073aa0c818cad5e73693e05ec39627262a0a38aaa0dd23
+      - address: 0.0.2/reference/commands/index.html
+        kind: altered
+        served: dea0d27e96c99f21048acd8ca1d9615c87694e70e28fea2e440c32b71f0c196a
+      - address: 0.0.2/reference/datasets/index.html
+        kind: altered
+        served: 8a5ce0325f114bac1453b44e049ab35ab39adef9144d8ab54613fad1eac0431f
+      - address: 0.0.2/reference/functions/hydro_fetch.delivery.deliver.deliver/index.html
+        kind: altered
+        served: 9f88d4b96bb68e06bf17e2b47998ca11a2b804cc1862999597e8002b232dca75
+      - address: 0.0.2/reference/functions/hydro_fetch.delivery.deliver.misfits/index.html
+        kind: altered
+        served: 54ebaf6891725652974eb17a2d8a1211121452d951f0b19bb96d5c0cece33ef3
+      - address: 0.0.2/reference/functions/hydro_fetch.product.container.payload_digest/index.html
+        kind: altered
+        served: 7148add5f4d163633663b9d95fd9affbab73efc497255a0a0e35b62e40d1f64a
+      - address: 0.0.2/reference/functions/hydro_fetch.product.identity.reconstruct_identity/index.html
+        kind: altered
+        served: 0c884643cae84252921eef53be5508ddd780bd1e1ac7d6466e9eee7f034da2b1
+      - address: 0.0.2/reference/functions/hydro_fetch.product.projection.open_file/index.html
+        kind: altered
+        served: f11746c6ee48320ebdbbe5eb6716a76d46467d53cad3f4938a96f4b4c3c13b1e
+      - address: 0.0.2/reference/functions/hydro_fetch.resampling.aggregate.aggregate/index.html
+        kind: altered
+        served: d870d1c198029faee141121da93c3bf53ea6e3bc5a5896dcb0b176a0c0d69376
+      - address: 0.0.2/reference/functions/hydro_fetch.resampling.align.align/index.html
+        kind: altered
+        served: 70ddd36ad592fbf31abaf8647bebb0071568ba6c026ae5ad049be5fc4d5234a0
+      - address: 0.0.2/reference/functions/index.html
+        kind: altered
+        served: 3e1438a4da6c9ca25c56ef5e8469b1deab5fe0ec6e849716ad27de5389587a5e
+      - address: 0.0.2/reference/index.html
+        kind: altered
+        served: 5b11cf49e6b156ff860d0ece857dc11d0aa3d96128b4146d6345cdd6b4fc8847
+      - address: 0.0.2/reference/machine-file/index.html
+        kind: altered
+        served: ac19a33a86ca785163bb8bf91f3eb90e386b54df5e581c4def5ea16535828694
+      - address: 0.0.2/reference/method-choices/index.html
+        kind: altered
+        served: 7a179f7fa76712f34ce0fa22aa750ce33ff64b52cfa10e27e80e47201b5ab18a
+      - address: 0.0.2/reference/project-file/index.html
+        kind: altered
+        served: 255e8cbe97898abd87ffb025f0860d2fda236df9cf4b826070392561e3fd0cc8
+      - address: 0.0.2/reference/record/index.html
+        kind: altered
+        served: 1bbf6b8e3685e8000f3764b2446f637858259a260d611885d667c5d4fa4846fb
+      - address: 0.0.2/reference/result-record/index.html
+        kind: altered
+        served: 811b4b800f9774466542a61efa39094b013aeba4bb9abfa673eef43890843191
+      - address: 0.0.2/reference/store-list/index.html
+        kind: altered
+        served: 26f34c2c5486753abdaf2588cd0e33473539bdc9d1f5974295ba455838edf701
+      - address: 0.0.2/releasing/index.html
+        kind: altered
+        served: a3c5f7888bdbd4fb71484e5f95a2d8807590d003f6f29bed4881f0edbae05aaf
+      - address: 0.0.2/search/index.html
+        kind: altered
+        served: 75c4f6deb5c87008a69d31cd465a65f903fa14f164475c1602b567e9bd8c59c6
+      - address: dev/cluster-image/index.html
+        kind: altered
+        served: d101b7622f342e12b2ccd9eff20e065510d95d447143c2756b57984eea70e630
+      - address: dev/contributing/editor/index.html
+        kind: altered
+        served: edabf315888639df13a96793205dceaa2e2a92d589486048367723506104c01a
+      - address: dev/contributing/pages/index.html
+        kind: altered
+        served: b7819cb4c49558d43fd0f4f59dd8c69f0b6c3fddf6eeda7dcf269a1f0a4c57bb
+      - address: dev/extending/index.html
+        kind: altered
+        served: 27dafda6e8c3dd8c67fff861cdef2c2977d1b865dbf003aa6682aed9b2af3ec2
+      - address: dev/genindex/index.html
+        kind: altered
+        served: 64a130450ee375f64547cc7cc804e352eeedb1dc3403e410134f3b821e787952
+      - address: dev/index.html
+        kind: altered
+        served: 931d802cae9b547226c01644b5a8d5b294df29ad86d190cbaa119d0452bd5e81
+      - address: dev/installation/index.html
+        kind: altered
+        served: ee378982b6f710abf4d91feadd8af6cb3b26e55fe8235c252646f336f6b57360
+      - address: dev/limits/index.html
+        kind: altered
+        served: d6f214e24c6a570bafc4334362d9f7927ab196d3915cd3b9aee51d721e295307
+      - address: dev/projects/index.html
+        kind: altered
+        served: 5016dfeae96d3f475dbd34c1c45824af45b8614a7d3b862ea2509bcc7ce57003
+      - address: dev/python/change-time-step/index.html
+        kind: altered
+        served: b9849812fe5338940b2647b912566ddf051d4395aa4b89b31391d83795b75d3b
+      - address: dev/python/compare-products/index.html
+        kind: altered
+        served: 614d9cff1654dc5228a97df005a1191438e6b08602307cfedafa22831aa2edeb
+      - address: dev/python/deliver/index.html
+        kind: altered
+        served: e125cadae1d1a0dc7b768f5006b7e262cd8218c390fbd5a44851f2fc4fa10efb
+      - address: dev/python/open-a-product/index.html
+        kind: altered
+        served: bdf1ca27b937d87660f532f6de2bff90e0e2276f45a9bcbd8527aa55a97d0836
+      - address: dev/reference/classes-and-forms/index.html
+        kind: altered
+        served: 2bdda5414ccdff67574dbbc3cd5f4e714cf529609d8eb4f14d8cc90b2decc13e
+      - address: dev/reference/commands/index.html
+        kind: altered
+        served: c3429f4eea2f6d1ccfcd7b79827f19a1165ef7b1b882c7dffade68471ebbf1b1
+      - address: dev/reference/datasets/index.html
+        kind: altered
+        served: ee1a9404f02b41b7b41b32dddce7c1203f5317174dccd88a80836b6cc64d2904
+      - address: dev/reference/functions/hydro_fetch.delivery.deliver.deliver/index.html
+        kind: altered
+        served: 3c8fdfc538c12765d04990b9ab0ede81cfe657524039f85c81d276dd6aa81534
+      - address: dev/reference/functions/hydro_fetch.delivery.deliver.misfits/index.html
+        kind: altered
+        served: 3da8bdcf1636d362074e560fd08d52b3fa2b029fd7a9777d45244c6178280e94
+      - address: dev/reference/functions/hydro_fetch.product.container.payload_digest/index.html
+        kind: altered
+        served: 1d15bee00959972dae11840b5c195e8769af6cba37382684e70645bf4483b8d0
+      - address: dev/reference/functions/hydro_fetch.product.identity.reconstruct_identity/index.html
+        kind: altered
+        served: 80dfc9cc5bba857a212cea14d6deecf9e1c27722151b4b9ab20858cc6d161229
+      - address: dev/reference/functions/hydro_fetch.product.projection.open_file/index.html
+        kind: altered
+        served: b4eb5ae30e4fd4a0aec6861e8bb0c8de64dcb5297037a446ceeb3e0ba9f1772a
+      - address: dev/reference/functions/hydro_fetch.resampling.aggregate.aggregate/index.html
+        kind: altered
+        served: 5b22210c9d14455cbf931ba7774be46f1f2a0160d949f3a9d97bcca99389f598
+      - address: dev/reference/functions/hydro_fetch.resampling.align.align/index.html
+        kind: altered
+        served: 7fa9e14bd0c4353f0dbe52ba917cab238cabe8abd87ba7e0c67a257414e3b6d1
+      - address: dev/reference/functions/index.html
+        kind: altered
+        served: ad881e3d1ad7d06f91d62ae91f3b1dc9e8a446845d600aec51e9afc887a8ff5b
+      - address: dev/reference/index.html
+        kind: altered
+        served: 3454ec1718217e9b535fbf34f3f5a837ea8c1cbe96b29c5664ad9a21a0a6fed7
+      - address: dev/reference/machine-file/index.html
+        kind: altered
+        served: 20975c2c0a8b9ce7d5276f4cff5d7a934f7997002e2352dec69c714eea5a23e3
+      - address: dev/reference/method-choices/index.html
+        kind: altered
+        served: 18a65738a28f60bea0d13834b25c649831817cc71803b2afb7bdefcd0da34470
+      - address: dev/reference/project-file/index.html
+        kind: altered
+        served: de067c7bc2f180140b1ef7f35e47ac2202138fccff854e803c412a47a2fc13aa
+      - address: dev/reference/record/index.html
+        kind: altered
+        served: 68f9e8d461b831916b1c51fab0307ccc7773b3eb10b1396812daf1b27d410d67
+      - address: dev/reference/result-record/index.html
+        kind: altered
+        served: 621c853d970608c75620f5b8bd19318aef5a846f53d5db90642abf526aad81dc
+      - address: dev/reference/store-list/index.html
+        kind: altered
+        served: 69f18813e8da9da29437ee808f75cfe78859125d924b5be815786731b4ba8b0c
+      - address: dev/releasing/index.html
+        kind: altered
+        served: 784d3fe404d6c950dc26360c9136fbbf85d0ac5ba85f7fa3a384bcd90180ae83
+      - address: dev/search/index.html
+        kind: altered
+        served: 560d3ac65578cd7da372f77e7e193e133dcebf76ea0ee2c58e235fdf09e00e30
+      - address: trial-map.png
+        kind: altered
+        served: 2dc0ef2d25773f86a34413339e5dc86a95a42870c5cb23ec75ba791a94f8a9d8
+      failures: []
+    missing-map:
+      findings:
+      - address: 0.0.1/cluster-image/index.html
+        kind: altered
+        served: ca27e27ecbcddd08efbb77063deb6a2070fa5aad9c23aa4747d88ef802f52d08
+      - address: 0.0.1/contributing/editor/index.html
+        kind: altered
+        served: e3b859c6fe65fd892d307e9171d9af3760c983fe7fa18f14bdcbfac0ffd3b111
+      - address: 0.0.1/contributing/pages/index.html
+        kind: altered
+        served: d2a2cf29c345f1934b61e01bc984897a017ce29ec0af1d8b613a2e213e9ffe31
+      - address: 0.0.1/extending/index.html
+        kind: altered
+        served: 9109e76d6e9e74794850ebeb2a379e4fd2067498f5bbba13998216b33e4dc932
+      - address: 0.0.1/genindex/index.html
+        kind: altered
+        served: 26cfe73444eafef00bc3f42a455c8e952a42fa2acd25e5ac099b0ea8f4389446
+      - address: 0.0.1/index.html
+        kind: altered
+        served: 6e2a3150d2cfd8e7e029b28d7a3e1334e0ed5e6f4a964d1c0fc0f144cdc067e3
+      - address: 0.0.1/installation/index.html
+        kind: altered
+        served: 5c9c09a1ec74e13ddfa362422353128b407611d9ee8a308690406505c2444ea5
+      - address: 0.0.1/limits/index.html
+        kind: altered
+        served: babed745fb3eb0fe86293350a1de996a5cb7505b5eae828008853ad1badcc51f
+      - address: 0.0.1/projects/index.html
+        kind: altered
+        served: e4190668673e5c2772751010ba3b928b5a1b6faecd8a8187b1ec478e75cbdcac
+      - address: 0.0.1/python/change-time-step/index.html
+        kind: altered
+        served: 44d8ebd880da0bd6edbdf67e71dc2ec509dc4bc65270370ad9d9fa5b5b3b1a96
+      - address: 0.0.1/python/compare-products/index.html
+        kind: altered
+        served: aa8d9af7101ac5a6b7b0dbb75aeb8a1cb0ef2a5ea9c2040b93fe56ee1616f681
+      - address: 0.0.1/python/deliver/index.html
+        kind: altered
+        served: b92c2a23c3d5887de3a595e7bac184b6f2efc225e995af4390b2deec3c61e9ab
+      - address: 0.0.1/python/open-a-product/index.html
+        kind: altered
+        served: aa0d1a0b177cbba7d76e06d0927dc808ba9fd581ccb4346120bd6112f7a27605
+      - address: 0.0.1/reference/classes-and-forms/index.html
+        kind: altered
+        served: 3410e5ccbf6cde2839f6baab79b30d89e78ec069f2836e9dd23b03ee2b647469
+      - address: 0.0.1/reference/commands/index.html
+        kind: altered
+        served: 24639839e5c334d72ef920487559535567fb55c418cdca32b90782201cbfe8ca
+      - address: 0.0.1/reference/datasets/index.html
+        kind: altered
+        served: 04cd506af6ff1f4339fc835d6e627af3614107b7a9e9e7b29da077df95c6b404
+      - address: 0.0.1/reference/functions/hydro_fetch.delivery.deliver.deliver/index.html
+        kind: altered
+        served: 03cdda42a07f84f484e816e3d6a39976b990b52a17236cd7ecf59d9b9c9b526d
+      - address: 0.0.1/reference/functions/hydro_fetch.delivery.deliver.misfits/index.html
+        kind: altered
+        served: a00e3a822a03edd02ab9a612bec8eb07ab3dd0b638303d83786851ec4645361e
+      - address: 0.0.1/reference/functions/hydro_fetch.product.container.payload_digest/index.html
+        kind: altered
+        served: 3d0f805e3980e7ca6ef9b3e80ccd4c02f5d0816c3cd81dcd56dca0decb838467
+      - address: 0.0.1/reference/functions/hydro_fetch.product.identity.reconstruct_identity/index.html
+        kind: altered
+        served: 41c3d166dfbfc696df5633cb3b9eae3063b523376192778f5e646f69b96f52c0
+      - address: 0.0.1/reference/functions/hydro_fetch.product.projection.open_file/index.html
+        kind: altered
+        served: c40c2957fc5cf99379951e9342a5385f4fbc92ede35f7322acc91a4ae0e95ae5
+      - address: 0.0.1/reference/functions/hydro_fetch.resampling.aggregate.aggregate/index.html
+        kind: altered
+        served: 05be4c6f7f255ebfbcdfb6df8443a30dc45d585b581aacf0146b02e7aee80d74
+      - address: 0.0.1/reference/functions/hydro_fetch.resampling.align.align/index.html
+        kind: altered
+        served: 2ee7f5c32cee7bde1237f3204864e5ab8b30f767653d1ae8addb1debbdbaa72f
+      - address: 0.0.1/reference/functions/index.html
+        kind: altered
+        served: fbacf7451efa6c68791ee290fc22887dd20b3bf0d770f53c478571e7d040651f
+      - address: 0.0.1/reference/index.html
+        kind: altered
+        served: 6e99c61336287ae69ff216f34c253ec2e65cda6cb697cfd263971d7c20d2d80c
+      - address: 0.0.1/reference/machine-file/index.html
+        kind: altered
+        served: 46becdf82fc206f83d4ee589bb3bef4df95b943ae821320abda47badc74cadc5
+      - address: 0.0.1/reference/method-choices/index.html
+        kind: altered
+        served: a145fd8b3992879fa07ddab9b455b97bdf0f7fe554c1d0c85c83aeac8059d6ef
+      - address: 0.0.1/reference/project-file/index.html
+        kind: altered
+        served: cbc8e5064fa310f1fc21b04797d971ea5b7e0dd18e092fd8e7cb53f37eb94f98
+      - address: 0.0.1/reference/record/index.html
+        kind: altered
+        served: 03509a95a2e787cfe1f37724e905dd6c5954fc4bf2aee6e56c870167b51292c8
+      - address: 0.0.1/reference/result-record/index.html
+        kind: altered
+        served: 00c55736a4f8aca690413cb8270f9fa3f3959c53c5c39fe7139eff9a18e7ece9
+      - address: 0.0.1/reference/store-list/index.html
+        kind: altered
+        served: 148d7e11463095cf4ca715983ff6e8f6535ecb4a2e2bb74f23d0cfb41a056930
+      - address: 0.0.1/releasing/index.html
+        kind: altered
+        served: 86579e106261edd70861889551be3ca00f5878852d5c6616de4b9a6dff2a8dbb
+      - address: 0.0.1/search/index.html
+        kind: altered
+        served: 70ac5b98d867564abec77cf67852a02b4cfc8d427471601824ad82c81a35356b
+      - address: 0.0.2/cluster-image/index.html
+        kind: altered
+        served: ae831f942362e148497814ed6a8a3ba0ff8d227e455873d7130fb262b3928476
+      - address: 0.0.2/contributing/editor/index.html
+        kind: altered
+        served: 8eeeb61681e95f3152736a762675c8f21352ef34bdebdbfe503e53b2a119ebd7
+      - address: 0.0.2/contributing/pages/index.html
+        kind: altered
+        served: 95a089dbd2a9e4d47463b799a69b4ab50acc8cdc630e9740cb39aac0f22b4bda
+      - address: 0.0.2/extending/index.html
+        kind: altered
+        served: de35b9b6bcbd1a684a98759467aa750139d98260eeb4e168988bfcf1620c17fa
+      - address: 0.0.2/genindex/index.html
+        kind: altered
+        served: dace3aa3b1abb8d6d07221140c7d44c2fe65b48225ccf2bac091ab01255479fa
+      - address: 0.0.2/index.html
+        kind: altered
+        served: 93c47f52e8ed31cbf9f054d8023ceb3c8e60d876c8869d8ba5b7ee86a9a4279c
+      - address: 0.0.2/installation/index.html
+        kind: altered
+        served: 849d011a3a09ae90dde7764a4fbade444c611b6eb218f653c10c984f177de501
+      - address: 0.0.2/limits/index.html
+        kind: altered
+        served: 2bfd37e39a9e4f8f6d81f183f42a4ec0c406abb529ec18aeee9ff1e4dbf4745f
+      - address: 0.0.2/projects/index.html
+        kind: altered
+        served: f19e13d51dada349e28c1e25604fd21caf53f763469f878110344f37805113b7
+      - address: 0.0.2/python/change-time-step/index.html
+        kind: altered
+        served: 7f4ff1f93901e493757e51fec783415cbe1d70d6c664a6d7df040a16afc5385f
+      - address: 0.0.2/python/compare-products/index.html
+        kind: altered
+        served: 16fa48381a71239f9a8f99537314e4831938a566196c6df7b61c6c299b187215
+      - address: 0.0.2/python/deliver/index.html
+        kind: altered
+        served: 590b1eefc36d05c18d5828e76d1485a0af9c2e1c341ea5875c1784b4991088ac
+      - address: 0.0.2/python/open-a-product/index.html
+        kind: altered
+        served: 60d7f7b411c23a82b7c9c995700e1e03843afb02105d291e4ef8c0c8aa958c01
+      - address: 0.0.2/reference/classes-and-forms/index.html
+        kind: altered
+        served: adff6596c945fb5b06073aa0c818cad5e73693e05ec39627262a0a38aaa0dd23
+      - address: 0.0.2/reference/commands/index.html
+        kind: altered
+        served: dea0d27e96c99f21048acd8ca1d9615c87694e70e28fea2e440c32b71f0c196a
+      - address: 0.0.2/reference/datasets/index.html
+        kind: altered
+        served: 8a5ce0325f114bac1453b44e049ab35ab39adef9144d8ab54613fad1eac0431f
+      - address: 0.0.2/reference/functions/hydro_fetch.delivery.deliver.deliver/index.html
+        kind: altered
+        served: 9f88d4b96bb68e06bf17e2b47998ca11a2b804cc1862999597e8002b232dca75
+      - address: 0.0.2/reference/functions/hydro_fetch.delivery.deliver.misfits/index.html
+        kind: altered
+        served: 54ebaf6891725652974eb17a2d8a1211121452d951f0b19bb96d5c0cece33ef3
+      - address: 0.0.2/reference/functions/hydro_fetch.product.container.payload_digest/index.html
+        kind: altered
+        served: 7148add5f4d163633663b9d95fd9affbab73efc497255a0a0e35b62e40d1f64a
+      - address: 0.0.2/reference/functions/hydro_fetch.product.identity.reconstruct_identity/index.html
+        kind: altered
+        served: 0c884643cae84252921eef53be5508ddd780bd1e1ac7d6466e9eee7f034da2b1
+      - address: 0.0.2/reference/functions/hydro_fetch.product.projection.open_file/index.html
+        kind: altered
+        served: f11746c6ee48320ebdbbe5eb6716a76d46467d53cad3f4938a96f4b4c3c13b1e
+      - address: 0.0.2/reference/functions/hydro_fetch.resampling.aggregate.aggregate/index.html
+        kind: altered
+        served: d870d1c198029faee141121da93c3bf53ea6e3bc5a5896dcb0b176a0c0d69376
+      - address: 0.0.2/reference/functions/hydro_fetch.resampling.align.align/index.html
+        kind: altered
+        served: 70ddd36ad592fbf31abaf8647bebb0071568ba6c026ae5ad049be5fc4d5234a0
+      - address: 0.0.2/reference/functions/index.html
+        kind: altered
+        served: 3e1438a4da6c9ca25c56ef5e8469b1deab5fe0ec6e849716ad27de5389587a5e
+      - address: 0.0.2/reference/index.html
+        kind: altered
+        served: 5b11cf49e6b156ff860d0ece857dc11d0aa3d96128b4146d6345cdd6b4fc8847
+      - address: 0.0.2/reference/machine-file/index.html
+        kind: altered
+        served: ac19a33a86ca785163bb8bf91f3eb90e386b54df5e581c4def5ea16535828694
+      - address: 0.0.2/reference/method-choices/index.html
+        kind: altered
+        served: 7a179f7fa76712f34ce0fa22aa750ce33ff64b52cfa10e27e80e47201b5ab18a
+      - address: 0.0.2/reference/project-file/index.html
+        kind: altered
+        served: 255e8cbe97898abd87ffb025f0860d2fda236df9cf4b826070392561e3fd0cc8
+      - address: 0.0.2/reference/record/index.html
+        kind: altered
+        served: 1bbf6b8e3685e8000f3764b2446f637858259a260d611885d667c5d4fa4846fb
+      - address: 0.0.2/reference/result-record/index.html
+        kind: altered
+        served: 811b4b800f9774466542a61efa39094b013aeba4bb9abfa673eef43890843191
+      - address: 0.0.2/reference/store-list/index.html
+        kind: altered
+        served: 26f34c2c5486753abdaf2588cd0e33473539bdc9d1f5974295ba455838edf701
+      - address: 0.0.2/releasing/index.html
+        kind: altered
+        served: a3c5f7888bdbd4fb71484e5f95a2d8807590d003f6f29bed4881f0edbae05aaf
+      - address: 0.0.2/search/index.html
+        kind: altered
+        served: 75c4f6deb5c87008a69d31cd465a65f903fa14f164475c1602b567e9bd8c59c6
+      - address: dev/cluster-image/index.html
+        kind: altered
+        served: d101b7622f342e12b2ccd9eff20e065510d95d447143c2756b57984eea70e630
+      - address: dev/contributing/editor/index.html
+        kind: altered
+        served: edabf315888639df13a96793205dceaa2e2a92d589486048367723506104c01a
+      - address: dev/contributing/pages/index.html
+        kind: altered
+        served: b7819cb4c49558d43fd0f4f59dd8c69f0b6c3fddf6eeda7dcf269a1f0a4c57bb
+      - address: dev/extending/index.html
+        kind: altered
+        served: 27dafda6e8c3dd8c67fff861cdef2c2977d1b865dbf003aa6682aed9b2af3ec2
+      - address: dev/genindex/index.html
+        kind: altered
+        served: 64a130450ee375f64547cc7cc804e352eeedb1dc3403e410134f3b821e787952
+      - address: dev/index.html
+        kind: altered
+        served: 931d802cae9b547226c01644b5a8d5b294df29ad86d190cbaa119d0452bd5e81
+      - address: dev/installation/index.html
+        kind: altered
+        served: ee378982b6f710abf4d91feadd8af6cb3b26e55fe8235c252646f336f6b57360
+      - address: dev/limits/index.html
+        kind: altered
+        served: d6f214e24c6a570bafc4334362d9f7927ab196d3915cd3b9aee51d721e295307
+      - address: dev/projects/index.html
+        kind: altered
+        served: 5016dfeae96d3f475dbd34c1c45824af45b8614a7d3b862ea2509bcc7ce57003
+      - address: dev/python/change-time-step/index.html
+        kind: altered
+        served: b9849812fe5338940b2647b912566ddf051d4395aa4b89b31391d83795b75d3b
+      - address: dev/python/compare-products/index.html
+        kind: altered
+        served: 614d9cff1654dc5228a97df005a1191438e6b08602307cfedafa22831aa2edeb
+      - address: dev/python/deliver/index.html
+        kind: altered
+        served: e125cadae1d1a0dc7b768f5006b7e262cd8218c390fbd5a44851f2fc4fa10efb
+      - address: dev/python/open-a-product/index.html
+        kind: altered
+        served: bdf1ca27b937d87660f532f6de2bff90e0e2276f45a9bcbd8527aa55a97d0836
+      - address: dev/reference/classes-and-forms/index.html
+        kind: altered
+        served: 2bdda5414ccdff67574dbbc3cd5f4e714cf529609d8eb4f14d8cc90b2decc13e
+      - address: dev/reference/commands/index.html
+        kind: altered
+        served: c3429f4eea2f6d1ccfcd7b79827f19a1165ef7b1b882c7dffade68471ebbf1b1
+      - address: dev/reference/datasets/index.html
+        kind: altered
+        served: ee1a9404f02b41b7b41b32dddce7c1203f5317174dccd88a80836b6cc64d2904
+      - address: dev/reference/functions/hydro_fetch.delivery.deliver.deliver/index.html
+        kind: altered
+        served: 3c8fdfc538c12765d04990b9ab0ede81cfe657524039f85c81d276dd6aa81534
+      - address: dev/reference/functions/hydro_fetch.delivery.deliver.misfits/index.html
+        kind: altered
+        served: 3da8bdcf1636d362074e560fd08d52b3fa2b029fd7a9777d45244c6178280e94
+      - address: dev/reference/functions/hydro_fetch.product.container.payload_digest/index.html
+        kind: altered
+        served: 1d15bee00959972dae11840b5c195e8769af6cba37382684e70645bf4483b8d0
+      - address: dev/reference/functions/hydro_fetch.product.identity.reconstruct_identity/index.html
+        kind: altered
+        served: 80dfc9cc5bba857a212cea14d6deecf9e1c27722151b4b9ab20858cc6d161229
+      - address: dev/reference/functions/hydro_fetch.product.projection.open_file/index.html
+        kind: altered
+        served: b4eb5ae30e4fd4a0aec6861e8bb0c8de64dcb5297037a446ceeb3e0ba9f1772a
+      - address: dev/reference/functions/hydro_fetch.resampling.aggregate.aggregate/index.html
+        kind: altered
+        served: 5b22210c9d14455cbf931ba7774be46f1f2a0160d949f3a9d97bcca99389f598
+      - address: dev/reference/functions/hydro_fetch.resampling.align.align/index.html
+        kind: altered
+        served: 7fa9e14bd0c4353f0dbe52ba917cab238cabe8abd87ba7e0c67a257414e3b6d1
+      - address: dev/reference/functions/index.html
+        kind: altered
+        served: ad881e3d1ad7d06f91d62ae91f3b1dc9e8a446845d600aec51e9afc887a8ff5b
+      - address: dev/reference/index.html
+        kind: altered
+        served: 3454ec1718217e9b535fbf34f3f5a837ea8c1cbe96b29c5664ad9a21a0a6fed7
+      - address: dev/reference/machine-file/index.html
+        kind: altered
+        served: 20975c2c0a8b9ce7d5276f4cff5d7a934f7997002e2352dec69c714eea5a23e3
+      - address: dev/reference/method-choices/index.html
+        kind: altered
+        served: 18a65738a28f60bea0d13834b25c649831817cc71803b2afb7bdefcd0da34470
+      - address: dev/reference/project-file/index.html
+        kind: altered
+        served: de067c7bc2f180140b1ef7f35e47ac2202138fccff854e803c412a47a2fc13aa
+      - address: dev/reference/record/index.html
+        kind: altered
+        served: 68f9e8d461b831916b1c51fab0307ccc7773b3eb10b1396812daf1b27d410d67
+      - address: dev/reference/result-record/index.html
+        kind: altered
+        served: 621c853d970608c75620f5b8bd19318aef5a846f53d5db90642abf526aad81dc
+      - address: dev/reference/store-list/index.html
+        kind: altered
+        served: 69f18813e8da9da29437ee808f75cfe78859125d924b5be815786731b4ba8b0c
+      - address: dev/releasing/index.html
+        kind: altered
+        served: 784d3fe404d6c950dc26360c9136fbbf85d0ac5ba85f7fa3a384bcd90180ae83
+      - address: dev/search/index.html
+        kind: altered
+        served: 560d3ac65578cd7da372f77e7e193e133dcebf76ea0ee2c58e235fdf09e00e30
+      - address: trial-map.png
+        kind: missing
+        served: null
+      failures: []
+  forwarding: passed
