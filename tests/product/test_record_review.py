@@ -27,7 +27,6 @@ def test_the_in_band_record_is_read_from_a_classic_netcdf_conversion(tmp_path, f
         "code_identity",
         "config_identity",
         "value_versions",
-        "source_files",
         "lost_days",
         "product_class",
     )

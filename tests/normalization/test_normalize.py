@@ -30,7 +30,7 @@ from hydro_fetch.product import options
 from hydro_fetch.product.container import open_artifact
 from hydro_fetch.product.emit import RunContext
 from hydro_fetch.product.identity import SourceEntry
-from hydro_fetch.product.record import ROOT_ID, SIDECAR_SUFFIX
+from hydro_fetch.product.record import PROFILE_URI, ROOT_ID, SIDECAR_SUFFIX
 from hydro_fetch.query.request import Request, resolve_request
 from hydro_fetch.query.span import CoverageFile, CoverageListing, DayState
 from hydro_fetch.query.verdict import input_need, judge
@@ -336,6 +336,11 @@ def test_a_finished_product_is_kept_only_when_it_is_the_same(tmp_path, monkeypat
     assert snapshot(target) == before
 
     refused(world.request("mrms_v12", day, other, listing, extent="rectangle", name="cut"), "requested_span")
+    document = json.loads(written)
+    root = next(entity for entity in document["@graph"] if entity["@id"] == ROOT_ID)
+    root["conforms_to"] = json.dumps(f"{PROFILE_URI}/3.2")
+    sidecar.write_text(json.dumps(document), encoding="utf-8")
+    refused(request, "conforms_to")
     for labels in (["0"], [None]):
         with_versions(labels)
         refused(request, "value_versions")

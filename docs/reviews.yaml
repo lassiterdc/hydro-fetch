@@ -358,13 +358,12 @@ confirmations:
       hydro_fetch.product.emit.EmitError: 251e585c313ef768
       hydro_fetch.product.emit.FromParents: 4a78b3058a8e8cea
       hydro_fetch.product.emit.ParentArtifact: 1eadc1d06c95d671
-      hydro_fetch.product.emit.emit: fe32f5eccd3387be
+      hydro_fetch.product.emit.emit: 629fc835130a1330
       hydro_fetch.product.identity.MethodStep: a61c5b048bf09d34
-  change_by: normalization and reduction contributors
+  change_by: normalization and product record contributors
   by: gpt-6-2-sol page editor
-  looked_at: 'Checked the netCDF write and publication path: queued chunks now finish in the private pool,
-    and the store closes before the artifact can be published or cleaned up. Product values, fields, provenance
-    and the documented delivery and reduction interfaces are unchanged.'
+  looked_at: Delivery still publishes the selected form and its provenance. The new emitter derives grouped
+    input and source records for products made from other products.
   editor: gpt-6-2-sol page editor
   led_to: unchanged
 - passage:
@@ -960,18 +959,18 @@ confirmations:
   thing: file:src/hydro_fetch/normalization/normalize.py
   passage_is: 0f5073a9ba239350
   thing_is:
-    text: c02bd118d974e037
+    text: 391c5c2d5c2e81e2
     allowed: 74234e98afe7498f
     default: 74234e98afe7498f
     value_version: 74234e98afe7498f
     code: {}
     uses: {}
-  change_by: lassiterdc (normalization and documentation contributors)
+  change_by: normalization and product record contributors
   by: gpt-6-2-sol page editor
-  looked_at: normalize requires a matching description and dispatches to the reader for the named format;
-    emitting already prepared values avoids this reading path.
+  looked_at: Checked record-form reuse in normalization. A standing product from an earlier form now needs
+    regeneration; supported downloads, source descriptions, and duplicate-record rules are unchanged.
   editor: gpt-6-2-sol page editor
-  led_to: corrected
+  led_to: unchanged
 - passage:
     page: docs/extending.md
     name: add-a-dataset
@@ -1077,14 +1076,13 @@ confirmations:
       hydro_fetch.equivalence.register.Row: 93815bb7c2d1b762
       hydro_fetch.equivalence.release_check._Row: 6c984f08282d6bbf
       hydro_fetch.normalization.command._Parser: 844c7ebca499f7e2
-      hydro_fetch.product.record.ParentRecord: f00e81a3b63a56b3
+      hydro_fetch.product.record.ParentRecord: 6c5f813df721d621
       hydro_fetch.query.command._Parser: 25df50d98470cc9b
       hydro_fetch.query.request._Days: 5bfe8fbd3822fb69
-  change_by: normalization and reduction contributors
+  change_by: normalization and product record contributors
   by: gpt-6-2-sol page editor
-  looked_at: Checked the passage against the new shared library set and its consumers. The registry expects
-    ecCodes and PROJ together, and emission still uses a null shared label for an unlisted installed version;
-    the passage does not require a different library set or change in its instructions.
+  looked_at: The product record now groups provenance and source checksums. The value log still distinguishes
+    the label from the digest and records when the changes do not alter values.
   editor: gpt-6-2-sol page editor
   led_to: unchanged
 - passage:
@@ -1340,13 +1338,12 @@ confirmations:
       hydro_fetch.product.emit.EmitError: 251e585c313ef768
       hydro_fetch.product.emit.FromParents: 4a78b3058a8e8cea
       hydro_fetch.product.emit.ParentArtifact: 1eadc1d06c95d671
-      hydro_fetch.product.emit.emit: fe32f5eccd3387be
+      hydro_fetch.product.emit.emit: 629fc835130a1330
       hydro_fetch.product.identity.MethodStep: a61c5b048bf09d34
-  change_by: normalization and reduction contributors
+  change_by: normalization and product record contributors
   by: gpt-6-2-sol page editor
-  looked_at: 'Checked the netCDF write and publication path: queued chunks now finish in the private pool,
-    and the store closes before the artifact can be published or cleaned up. Product values, fields, provenance
-    and the documented delivery and reduction interfaces are unchanged.'
+  looked_at: Delivery still publishes the selected form and its provenance. The new emitter derives grouped
+    input and source records for products made from other products.
   editor: gpt-6-2-sol page editor
   led_to: unchanged
 - passage:
@@ -1498,13 +1495,12 @@ confirmations:
       hydro_fetch.product.emit.EmitError: 251e585c313ef768
       hydro_fetch.product.emit.FromParents: 4a78b3058a8e8cea
       hydro_fetch.product.emit.ParentArtifact: 1eadc1d06c95d671
-      hydro_fetch.product.emit.emit: fe32f5eccd3387be
+      hydro_fetch.product.emit.emit: 629fc835130a1330
       hydro_fetch.product.identity.MethodStep: a61c5b048bf09d34
-  change_by: normalization and reduction contributors
+  change_by: normalization and product record contributors
   by: gpt-6-2-sol page editor
-  looked_at: 'Checked the netCDF write and publication path: queued chunks now finish in the private pool,
-    and the store closes before the artifact can be published or cleaned up. Product values, fields, provenance
-    and the documented delivery and reduction interfaces are unchanged.'
+  looked_at: Delivery still publishes the selected form and its provenance. The new emitter derives grouped
+    input and source records for products made from other products.
   editor: gpt-6-2-sol page editor
   led_to: unchanged
 - passage:
@@ -1644,17 +1640,18 @@ confirmations:
   thing: file:src/hydro_fetch/product/emit.py
   passage_is: 46dd01b7420103b9
   thing_is:
-    text: 78f59ee02907c4ef
+    text: e2c0a0f05dce7499
     allowed: 74234e98afe7498f
     default: 74234e98afe7498f
     value_version: 74234e98afe7498f
     code: {}
     uses: {}
-  change_by: lassiterdc (normalization and documentation contributors)
+  change_by: normalization and product record contributors
   by: gpt-6-2-sol page editor
-  looked_at: emit requires an artifact, its origin and a run context; a source origin must name its retrievals.
+  looked_at: Checked emit and the record builder. An input from a download still has every named retrieval
+    with its address and checksum; the builder works out the source file field.
   editor: gpt-6-2-sol page editor
-  led_to: corrected
+  led_to: unchanged
 - passage:
     page: docs/limits.md
     name: no-cluster-run
@@ -1691,7 +1688,7 @@ confirmations:
       hydro_fetch.failures.ProcessingError: af78b431dc269b8a
       hydro_fetch.product.options.Registry: 54a0f3bb1766567d
       hydro_fetch.product.options.load_registry: 61307d549587365a
-      hydro_fetch.product.record.ParentRecord: f00e81a3b63a56b3
+      hydro_fetch.product.record.ParentRecord: 6c5f813df721d621
       hydro_fetch.query.project.Store: 22b1366647f6af7e
       hydro_fetch.query.project.load_project: 7a3cdaa408d5e4c4
       hydro_fetch.query.request.Request: a40ba806ca7b49f7
@@ -1702,10 +1699,10 @@ confirmations:
       hydro_fetch.query.verdict.Verdict: 68406af5952faf8e
       hydro_fetch.query.verdict.judge: 43ecfb2d02055c2c
       hydro_fetch.query.verdict.judge_raw: 4fddb2f16b772c23
-  change_by: normalization and reduction contributors
+  change_by: normalization and product record contributors
   by: gpt-6-2-sol page editor
-  looked_at: 'Compared the request feature-class checks and saved features accessor with the query command:
-    the command still saves a request and does not emit a source product.'
+  looked_at: The query now compares the compact source checksums when reading a product record. The query
+    command still saves a request rather than making a source product.
   editor: gpt-6-2-sol page editor
   led_to: unchanged
 - passage:
@@ -1856,18 +1853,18 @@ confirmations:
   thing: file:src/hydro_fetch/normalization/normalize.py
   passage_is: 38847ecb0e98f0c3
   thing_is:
-    text: c02bd118d974e037
+    text: 391c5c2d5c2e81e2
     allowed: 74234e98afe7498f
     default: 74234e98afe7498f
     value_version: 74234e98afe7498f
     code: {}
     uses: {}
-  change_by: lassiterdc (normalization and documentation contributors)
+  change_by: normalization and product record contributors
   by: gpt-6-2-sol page editor
-  looked_at: normalize checks the source description, opens the corresponding reader, prepares the records
-    and emits the finished product.
+  looked_at: Checked record-form reuse in normalization. A standing product from an earlier form now needs
+    regeneration; supported downloads, source descriptions, and duplicate-record rules are unchanged.
   editor: gpt-6-2-sol page editor
-  led_to: corrected
+  led_to: unchanged
 - passage:
     page: docs/limits.md
     name: no-download
@@ -1965,7 +1962,7 @@ confirmations:
     page: docs/projects.md
     name: coverage-listing
   thing: script:src/hydro_fetch/query/span.py
-  passage_is: 95b62f186f1cbd9d
+  passage_is: c28c23f7061f3cdf
   thing_is:
     text: 6fb8ec19b98482fc
     allowed: 74234e98afe7498f
@@ -1977,12 +1974,11 @@ confirmations:
       hydro_fetch.acquisition.checked_store.CheckedStore: d3b5b610750f06c6
       hydro_fetch.equivalence.red_on_arrival.Table: 430f4f05f2ee0f5a
       hydro_fetch.equivalence.register.Row: 93815bb7c2d1b762
-  change_by: normalization and reduction contributors
-  by: gpt-6-2-sol page editor
-  looked_at: Checked the passage against the new shared library set and its consumers. The registry expects
-    ecCodes and PROJ together, and emission still uses a null shared label for an unlisted installed version;
-    the passage does not require a different library set or change in its instructions.
-  editor: gpt-6-2-sol page editor
+  change_by: 2027-01-01_2256_hydro-fetch-specialist_build-coder_e697ca
+  by: 2027-01-01_2334_hydro-fetch-specialist_build-reviewer_ad87d7
+  looked_at: 'read the new sentences against day_checksums, _files and the tide gage test: one checksum
+    is kept per dataset, days and area, so two stations need different areas'
+  editor: 2027-01-01_2334_hydro-fetch-specialist_build-reviewer_ad87d7
   led_to: unchanged
 - passage:
     page: docs/projects.md
@@ -2048,7 +2044,7 @@ confirmations:
       hydro_fetch.failures.ProcessingError: af78b431dc269b8a
       hydro_fetch.product.options.Registry: 54a0f3bb1766567d
       hydro_fetch.product.options.load_registry: 61307d549587365a
-      hydro_fetch.product.record.ParentRecord: f00e81a3b63a56b3
+      hydro_fetch.product.record.ParentRecord: 6c5f813df721d621
       hydro_fetch.query.project.Store: 22b1366647f6af7e
       hydro_fetch.query.project.load_project: 7a3cdaa408d5e4c4
       hydro_fetch.query.request.Request: a40ba806ca7b49f7
@@ -2059,12 +2055,11 @@ confirmations:
       hydro_fetch.query.verdict.Verdict: 68406af5952faf8e
       hydro_fetch.query.verdict.judge: 43ecfb2d02055c2c
       hydro_fetch.query.verdict.judge_raw: 4fddb2f16b772c23
-  change_by: normalization and reduction contributors
-  by: gpt-6-2-sol page editor
-  looked_at: Checked the passage against the new shared library set and its consumers. The registry expects
-    ecCodes and PROJ together, and emission still uses a null shared label for an unlisted installed version;
-    the passage does not require a different library set or change in its instructions.
-  editor: gpt-6-2-sol page editor
+  change_by: 2027-01-01_2256_hydro-fetch-specialist_build-coder_e697ca
+  by: 2027-01-01_2334_hydro-fetch-specialist_build-reviewer_ad87d7
+  looked_at: 'read the passage against the change of the record and of the comparison by day: it states
+    nothing about how a record lists source files or inputs that now differs'
+  editor: 2027-01-01_2334_hydro-fetch-specialist_build-reviewer_ad87d7
   led_to: unchanged
 - passage:
     page: docs/projects.md
@@ -2072,17 +2067,17 @@ confirmations:
   thing: file:src/hydro_fetch/query/verdict.py
   passage_is: aab5405bf99d3ae3
   thing_is:
-    text: 80c695768d67e2b3
+    text: be0b3ce293bb0ce2
     allowed: 74234e98afe7498f
     default: 74234e98afe7498f
     value_version: 74234e98afe7498f
     code: {}
     uses: {}
-  change_by: claude-sonnet-5-6 page repair
-  by: claude-sonnet-5-6 editor, 2026-12-31
-  looked_at: judged the passage's changes in f55bc58 (unchanged sentences not rechecked); against query/command.py,
-    config.py, project.py, span.py, extent.py and the store list model; rules.py read in part
-  editor: claude-sonnet-5-6 editor, 2026-12-31
+  change_by: 2027-01-01_2256_hydro-fetch-specialist_build-coder_e697ca
+  by: 2027-01-01_2334_hydro-fetch-specialist_build-reviewer_ad87d7
+  looked_at: 'read against the verdict.py diff: the lines of the verdict and what the store records are
+    used for are as said'
+  editor: 2027-01-01_2334_hydro-fetch-specialist_build-reviewer_ad87d7
   led_to: unchanged
 - passage:
     page: docs/projects.md
@@ -2171,7 +2166,7 @@ confirmations:
       hydro_fetch.failures.ProcessingError: af78b431dc269b8a
       hydro_fetch.product.options.Registry: 54a0f3bb1766567d
       hydro_fetch.product.options.load_registry: 61307d549587365a
-      hydro_fetch.product.record.ParentRecord: f00e81a3b63a56b3
+      hydro_fetch.product.record.ParentRecord: 6c5f813df721d621
       hydro_fetch.query.project.Store: 22b1366647f6af7e
       hydro_fetch.query.project.load_project: 7a3cdaa408d5e4c4
       hydro_fetch.query.request.Request: a40ba806ca7b49f7
@@ -2182,12 +2177,11 @@ confirmations:
       hydro_fetch.query.verdict.Verdict: 68406af5952faf8e
       hydro_fetch.query.verdict.judge: 43ecfb2d02055c2c
       hydro_fetch.query.verdict.judge_raw: 4fddb2f16b772c23
-  change_by: normalization and reduction contributors
-  by: gpt-6-2-sol page editor
-  looked_at: Checked the passage against the new shared library set and its consumers. The registry expects
-    ecCodes and PROJ together, and emission still uses a null shared label for an unlisted installed version;
-    the passage does not require a different library set or change in its instructions.
-  editor: gpt-6-2-sol page editor
+  change_by: 2027-01-01_2256_hydro-fetch-specialist_build-coder_e697ca
+  by: 2027-01-01_2334_hydro-fetch-specialist_build-reviewer_ad87d7
+  looked_at: 'read the passage against the change of the record and of the comparison by day: it states
+    nothing about how a record lists source files or inputs that now differs'
+  editor: 2027-01-01_2334_hydro-fetch-specialist_build-reviewer_ad87d7
   led_to: unchanged
 - passage:
     page: docs/projects.md
@@ -4052,13 +4046,12 @@ confirmations:
       hydro_fetch.product.emit.EmitError: 251e585c313ef768
       hydro_fetch.product.emit.FromParents: 4a78b3058a8e8cea
       hydro_fetch.product.emit.ParentArtifact: 1eadc1d06c95d671
-      hydro_fetch.product.emit.emit: fe32f5eccd3387be
+      hydro_fetch.product.emit.emit: 629fc835130a1330
       hydro_fetch.product.identity.MethodStep: a61c5b048bf09d34
-  change_by: normalization and reduction contributors
+  change_by: normalization and product record contributors
   by: gpt-6-2-sol page editor
-  looked_at: 'Checked the netCDF write and publication path: queued chunks now finish in the private pool,
-    and the store closes before the artifact can be published or cleaned up. Product values, fields, provenance
-    and the documented delivery and reduction interfaces are unchanged.'
+  looked_at: Delivery still publishes the selected form and its provenance. The new emitter derives grouped
+    input and source records for products made from other products.
   editor: gpt-6-2-sol page editor
   led_to: unchanged
 - passage:
@@ -4325,13 +4318,12 @@ confirmations:
       hydro_fetch.product.emit.EmitError: 251e585c313ef768
       hydro_fetch.product.emit.FromParents: 4a78b3058a8e8cea
       hydro_fetch.product.emit.ParentArtifact: 1eadc1d06c95d671
-      hydro_fetch.product.emit.emit: fe32f5eccd3387be
+      hydro_fetch.product.emit.emit: 629fc835130a1330
       hydro_fetch.product.identity.MethodStep: a61c5b048bf09d34
-  change_by: normalization and reduction contributors
+  change_by: normalization and product record contributors
   by: gpt-6-2-sol page editor
-  looked_at: 'Checked the netCDF write and publication path: queued chunks now finish in the private pool,
-    and the store closes before the artifact can be published or cleaned up. Product values, fields, provenance
-    and the documented delivery and reduction interfaces are unchanged.'
+  looked_at: Delivery still publishes the selected form and its provenance. The new emitter derives grouped
+    input and source records for products made from other products.
   editor: gpt-6-2-sol page editor
   led_to: unchanged
 - passage:
@@ -4365,7 +4357,7 @@ confirmations:
     default: 74234e98afe7498f
     value_version: 74234e98afe7498f
     code:
-      hydro_fetch.delivery.deliver.misfits: f773bc116cb79625
+      hydro_fetch.delivery.deliver.misfits: c3bfcb0096e17e60
     uses:
       hydro_fetch.acquisition.checked_store.CheckedStore: d3b5b610750f06c6
       hydro_fetch.delivery.changes.DeliveryError: ad1b1c4c5302ad91
@@ -4388,17 +4380,16 @@ confirmations:
       hydro_fetch.product.projection.ProjectionError: 128349faca6923d4
       hydro_fetch.product.projection.read_parent: b44f6c456621e876
       hydro_fetch.product.record.ACTION_ID: 16dae4eb9e089f44
-      hydro_fetch.product.record.ParentRecord: f00e81a3b63a56b3
+      hydro_fetch.product.record.ParentRecord: 6c5f813df721d621
       hydro_fetch.product.record.ROOT_ID: 536b5069bf028eb0
       hydro_fetch.product.record.RecordError: f53f1c12ec1242ca
-      hydro_fetch.product.record._add_parent: 43e9f8881342ff86
+      hydro_fetch.product.record.input_id: 922c766e72ddacb6
       hydro_fetch.query.request.Request: a40ba806ca7b49f7
-  change_by: normalization and reduction contributors
-  by: gpt-6-2-sol page editor
-  looked_at: Checked the passage against the new shared library set and its consumers. The registry expects
-    ecCodes and PROJ together, and emission still uses a null shared label for an unlisted installed version;
-    the passage does not require a different library set or change in its instructions.
-  editor: gpt-6-2-sol page editor
+  change_by: 2027-01-01_2256_hydro-fetch-specialist_build-coder_e697ca
+  by: 2027-01-02_0934_hydro-fetch-specialist_build-coder_bfd789
+  looked_at: 'read against the merged misfits (input_id of the record, class taken from the product) :
+    product, form, settings, class and value versions are compared as the passage says'
+  editor: 2027-01-02_0934_hydro-fetch-specialist_build-coder_bfd789
   led_to: unchanged
 - passage:
     page: docs/python/deliver.md
@@ -4420,14 +4411,13 @@ confirmations:
       hydro_fetch.equivalence.register.Row: 93815bb7c2d1b762
       hydro_fetch.equivalence.release_check._Row: 6c984f08282d6bbf
       hydro_fetch.normalization.command._Parser: 844c7ebca499f7e2
-      hydro_fetch.product.record.ParentRecord: f00e81a3b63a56b3
+      hydro_fetch.product.record.ParentRecord: 6c5f813df721d621
       hydro_fetch.query.command._Parser: 25df50d98470cc9b
       hydro_fetch.query.request._Days: 5bfe8fbd3822fb69
-  change_by: normalization and reduction contributors
+  change_by: normalization and product record contributors
   by: gpt-6-2-sol page editor
-  looked_at: Checked the passage against the new shared library set and its consumers. The registry expects
-    ecCodes and PROJ together, and emission still uses a null shared label for an unlisted installed version;
-    the passage does not require a different library set or change in its instructions.
+  looked_at: The product record now groups provenance and source checksums. The value log still distinguishes
+    the label from the digest and records when the changes do not alter values.
   editor: gpt-6-2-sol page editor
   led_to: unchanged
 - passage:
@@ -4493,25 +4483,25 @@ confirmations:
     page: docs/python/open-a-product.md
     name: what-making-it-again-needs
   thing: file:src/hydro_fetch/product/emit.py
-  passage_is: ade29076b87aeaba
+  passage_is: fc2b1aeba401dd00
   thing_is:
-    text: 78f59ee02907c4ef
+    text: e2c0a0f05dce7499
     allowed: 74234e98afe7498f
     default: 74234e98afe7498f
     value_version: 74234e98afe7498f
     code: {}
     uses: {}
-  change_by: lassiterdc (normalization and documentation contributors)
+  change_by: normalization and product record contributors
   by: gpt-6-2-sol page editor
-  looked_at: emit merges shared labels from the parent records with the label for its own run, preserving
-    distinct labels.
+  looked_at: The emitter reduces parent records, carries their value labels and builds the new source
+    checksums and input entries without repeating individual retrievals.
   editor: gpt-6-2-sol page editor
   led_to: corrected
 - passage:
     page: docs/python/open-a-product.md
     name: what-making-it-again-needs
   thing: file:src/hydro_fetch/product/options.py
-  passage_is: ade29076b87aeaba
+  passage_is: fc2b1aeba401dd00
   thing_is:
     text: 6914dd96f32e6d95
     allowed: 74234e98afe7498f
@@ -4519,35 +4509,35 @@ confirmations:
     value_version: 74234e98afe7498f
     code: {}
     uses: {}
-  change_by: normalization and reduction contributors
+  change_by: normalization and product record contributors
   by: gpt-6-2-sol page editor
-  looked_at: Checked the shared library version check in options.py and the call from emit. The coverage
-    now includes ecCodes and PROJ; an installed version outside the list still yields a null shared label.
+  looked_at: An unlisted installed library version still yields a null shared value label; the merged
+    passage describes this separately from the format of the input graph.
   editor: gpt-6-2-sol page editor
-  led_to: unchanged
+  led_to: corrected
 - passage:
     page: docs/python/open-a-product.md
     name: what-making-it-again-needs
   thing: file:src/hydro_fetch/product/record.py
-  passage_is: ade29076b87aeaba
+  passage_is: fc2b1aeba401dd00
   thing_is:
-    text: 2668f994ce763e98
+    text: d3c2b8071105bd06
     allowed: 74234e98afe7498f
     default: 74234e98afe7498f
     value_version: 74234e98afe7498f
     code: {}
     uses: {}
-  change_by: lassiterdc (normalization and documentation contributors)
+  change_by: normalization and product record contributors
   by: gpt-6-2-sol page editor
-  looked_at: The provenance graph still records retrieval addresses and checksums and the option and shared
-    value labels; the shared label can be missing.
+  looked_at: Direct retrieval records name files. Derived product records group checksums by dataset,
+    days and area and name source products in input entries, which can group matching inputs.
   editor: gpt-6-2-sol page editor
   led_to: corrected
 - passage:
     page: docs/python/open-a-product.md
     name: what-making-it-again-needs
   thing: function:hydro_fetch.product.identity.reconstruct_identity
-  passage_is: ade29076b87aeaba
+  passage_is: fc2b1aeba401dd00
   thing_is:
     text: 52d23881b45092b0
     allowed: 02c4cf1a3f46d870
@@ -4564,29 +4554,29 @@ confirmations:
       hydro_fetch.product.identity.SOURCE_LIST: 42da7e85dc9e309e
       hydro_fetch.product.identity.STEP_LIST: f97a9d15f98e8cde
       hydro_fetch.product.profile.Profile: 156a53efd023ce54
-  change_by: normalization and reduction contributors
+  change_by: normalization and product record contributors
   by: gpt-6-2-sol page editor
-  looked_at: Checked the passage against the new shared library set and its consumers. The registry expects
-    ecCodes and PROJ together, and emission still uses a null shared label for an unlisted installed version;
-    the passage does not require a different library set or change in its instructions.
+  looked_at: Source and method identities are still reconstructed from the root. The new grouping is in
+    the input graph and does not change the stated steps or source identities.
   editor: gpt-6-2-sol page editor
-  led_to: unchanged
+  led_to: corrected
 - passage:
     page: docs/python/open-a-product.md
     name: what-the-record-says
   thing: file:src/hydro_fetch/product/record.py
   passage_is: 98c89df35ff747a1
   thing_is:
-    text: 2668f994ce763e98
+    text: d3c2b8071105bd06
     allowed: 74234e98afe7498f
     default: 74234e98afe7498f
     value_version: 74234e98afe7498f
     code: {}
     uses: {}
-  change_by: 2027-01-01_2350_main_coordinator
-  by: claude-sonnet-5-6 ReductionTrunkMerge
-  looked_at: the product classes named against product/record.py, which has area_series
-  editor: claude-sonnet-5-6 ReductionTrunkMerge
+  change_by: 2027-01-01_2256_hydro-fetch-specialist_build-coder_e697ca
+  by: 2027-01-01_2334_hydro-fetch-specialist_build-reviewer_ad87d7
+  looked_at: 'read against the new record: still an RO-Crate graph whose entry ./ holds the fields as
+    JSON text'
+  editor: 2027-01-01_2334_hydro-fetch-specialist_build-reviewer_ad87d7
   led_to: unchanged
 - passage:
     page: docs/python/open-a-product.md
@@ -4641,7 +4631,7 @@ confirmations:
       hydro_fetch.product.emit.FromParents: 4a78b3058a8e8cea
       hydro_fetch.product.emit.ParentArtifact: 1eadc1d06c95d671
       hydro_fetch.product.emit.RunContext: f23a3fcc120eb664
-      hydro_fetch.product.emit.emit: fe32f5eccd3387be
+      hydro_fetch.product.emit.emit: 629fc835130a1330
       hydro_fetch.product.grid.Grid: cb49c6333bcfe36c
       hydro_fetch.product.identity.MethodStep: a61c5b048bf09d34
       hydro_fetch.product.options.implementation: 3abe932dec0d4fcc
@@ -4672,11 +4662,10 @@ confirmations:
       hydro_fetch.resampling.parents.open_parent: 6da913a9412a1ddd
       hydro_fetch.resampling.parents.read_records: fe7d7adfc04d0372
       hydro_fetch.resampling.periods.INSTANT: ed6836eba13b791d
-  change_by: normalization and reduction contributors
+  change_by: normalization and product record contributors
   by: gpt-6-2-sol page editor
-  looked_at: 'Checked the netCDF write and publication path: queued chunks now finish in the private pool,
-    and the store closes before the artifact can be published or cleaned up. Product values, fields, provenance
-    and the documented delivery and reduction interfaces are unchanged.'
+  looked_at: Reduction still calls emit to publish each feature series. The new record groups parent inputs
+    and source checksums without changing the features or values.
   editor: gpt-6-2-sol page editor
   led_to: unchanged
 - passage:
@@ -4830,19 +4819,18 @@ confirmations:
       hydro_fetch.product.grid.Grid: cb49c6333bcfe36c
       hydro_fetch.query.region.Features: 98a04cba66a082af
       hydro_fetch.query.region.feature_point: 998cbce3b0667bf9
-      hydro_fetch.query.verdict._Comparison: 1e0a19d1c3c3d6b1
+      hydro_fetch.query.verdict._Comparison: 11bb613fea3ec0a4
       hydro_fetch.reduction.apply.Map: b56252671afbb401
       hydro_fetch.reduction.apply.SHARE: 9dea3dbf07f0bad3
       hydro_fetch.reduction.ground.ground: e7c1af5a6af7a3f8
       hydro_fetch.reduction.maps._NO_CELL: 371fe62f8f8a5839
       hydro_fetch.reduction.maps.build_map: f079772c9b85150a
       hydro_fetch.resampling.grids._Line: 63672d19208db2ee
-  change_by: normalization and reduction contributors
-  by: gpt-6-2-sol page editor
-  looked_at: Checked the passage against the new shared library set and its consumers. The registry expects
-    ecCodes and PROJ together, and emission still uses a null shared label for an unlisted installed version;
-    the passage does not require a different library set or change in its instructions.
-  editor: gpt-6-2-sol page editor
+  change_by: 2027-01-01_2256_hydro-fetch-specialist_build-coder_e697ca
+  by: 2027-01-02_0934_hydro-fetch-specialist_build-coder_bfd789
+  looked_at: 'read against the comparison by day in the query verdict: the passage states nothing about
+    how a stored product is compared'
+  editor: 2027-01-02_0934_hydro-fetch-specialist_build-coder_bfd789
   led_to: unchanged
 - passage:
     page: docs/python/reduce-to-features.md
@@ -4975,7 +4963,7 @@ confirmations:
       hydro_fetch.product.emit.FromParents: 4a78b3058a8e8cea
       hydro_fetch.product.emit.ParentArtifact: 1eadc1d06c95d671
       hydro_fetch.product.emit.RunContext: f23a3fcc120eb664
-      hydro_fetch.product.emit.emit: fe32f5eccd3387be
+      hydro_fetch.product.emit.emit: 629fc835130a1330
       hydro_fetch.product.grid.Grid: cb49c6333bcfe36c
       hydro_fetch.product.identity.MethodStep: a61c5b048bf09d34
       hydro_fetch.product.options.implementation: 3abe932dec0d4fcc
@@ -5006,11 +4994,10 @@ confirmations:
       hydro_fetch.resampling.parents.open_parent: 6da913a9412a1ddd
       hydro_fetch.resampling.parents.read_records: fe7d7adfc04d0372
       hydro_fetch.resampling.periods.INSTANT: ed6836eba13b791d
-  change_by: normalization and reduction contributors
+  change_by: normalization and product record contributors
   by: gpt-6-2-sol page editor
-  looked_at: 'Checked the netCDF write and publication path: queued chunks now finish in the private pool,
-    and the store closes before the artifact can be published or cleaned up. Product values, fields, provenance
-    and the documented delivery and reduction interfaces are unchanged.'
+  looked_at: Reduction still calls emit to publish each feature series. The new record groups parent inputs
+    and source checksums without changing the features or values.
   editor: gpt-6-2-sol page editor
   led_to: unchanged
 - passage:
@@ -5622,7 +5609,7 @@ below:
   hydro_fetch.product.emit._per_variable: 83bd2accf891d188
   hydro_fetch.product.emit._physical_fact: 83411fd9f25d12ae
   hydro_fetch.product.emit._product_summary: dd646005a582c492
-  hydro_fetch.product.emit._read_parents: e26672b4e3234bb4
+  hydro_fetch.product.emit._read_parents: c6e3b283502e9b18
   hydro_fetch.product.emit._record_kinds: bf3b2e55d5626861
   hydro_fetch.product.emit._result_methods: 18f0bb528e674e55
   hydro_fetch.product.emit._role_keys: b6b634eb1b358873
@@ -5852,8 +5839,9 @@ below:
   hydro_fetch.product.record.DERIVED_FIELDS: 46a0f161c7c6b3ac
   hydro_fetch.product.record.DESCRIPTOR_ID: f7d13777afa84479
   hydro_fetch.product.record.LICENSE_ID: c5ec9fe30cd3dfd8
+  hydro_fetch.product.record.PRODUCT_DERIVED_FIELDS: e94d5aaaeabeeb2c
   hydro_fetch.product.record.PROFILE_URI: 8acc9221cb4ed5d3
-  hydro_fetch.product.record.ParentRecord: f00e81a3b63a56b3
+  hydro_fetch.product.record.ParentRecord: 6c5f813df721d621
   hydro_fetch.product.record.RESULT_PROFILE_URI: e0b5588f3f4dbf0b
   hydro_fetch.product.record.ROCRATE_CONTEXT: 3c7dd2907df2a730
   hydro_fetch.product.record.ROCRATE_SPEC: 3b95009e7e43beae
@@ -5861,24 +5849,39 @@ below:
   hydro_fetch.product.record.Record: 4fda0c7168ed3803
   hydro_fetch.product.record.RecordError: f53f1c12ec1242ca
   hydro_fetch.product.record.ResultProduct: 6ec8525edc099667
-  hydro_fetch.product.record.Retrieval: 1144ff3d607bdc28
+  hydro_fetch.product.record.Retrieval: 70678cc43a546187
   hydro_fetch.product.record.TERMS_URI: 16b83aa6018cf28a
   hydro_fetch.product.record.VOLATILE_PREFIX: 9efeb2e9981d6d80
   hydro_fetch.product.record.VOLATILE_TERMS: 43bf8a745b1ed418
+  hydro_fetch.product.record._DayKey: 9fae21804ba23d5c
+  hydro_fetch.product.record._FILE_FIELDS: 554cbeeb81eb30eb
+  hydro_fetch.product.record._SPANS: 3e67ad915e3ebea5
+  hydro_fetch.product.record._Stage: b37aa18eb4699444
   hydro_fetch.product.record._add: c56a7a693c2306fe
+  hydro_fetch.product.record._add_file: ee26a9f049a720cc
   hydro_fetch.product.record._add_parent: 43e9f8881342ff86
+  hydro_fetch.product.record._add_parents: 9d8e3ed4b34f05e1
   hydro_fetch.product.record._add_retrieval: b8dce7dc83d61431
+  hydro_fetch.product.record._checksum_groups: d142650dffa4791b
+  hydro_fetch.product.record._collect: bfa4b13e56ebe01c
   hydro_fetch.product.record._digest_id: 2a753a0e8677a59d
+  hydro_fetch.product.record._entry: 0f604a068bc5b3a2
   hydro_fetch.product.record._parent_files: 91d2aa64fe9336ef
+  hydro_fetch.product.record._parent_groups: c03e408873edaac2
   hydro_fetch.product.record._products_text: f20c0980cb1827d0
+  hydro_fetch.product.record._record_digest: 7bab3905cefee385
   hydro_fetch.product.record._ref: 08c93abf385fe910
   hydro_fetch.product.record._software: 5640ba8548f5277e
+  hydro_fetch.product.record._split: 37da844c3d46cd0e
   hydro_fetch.product.record._stripped: a4d5c89dd10f221a
-  hydro_fetch.product.record.build_record: 87f7a86c5d913498
+  hydro_fetch.product.record.build_record: fd86d3b116ceaed0
   hydro_fetch.product.record.build_result_record: 03c5c7fde6952f9b
+  hydro_fetch.product.record.day_checksums: ade8865e68440966
   hydro_fetch.product.record.day_of: 386e8726e0860b22
+  hydro_fetch.product.record.day_runs: 6c61b69d36a2da70
   hydro_fetch.product.record.deterministic_record: d4044d1e738e2b67
-  hydro_fetch.product.record.source_files: 84d4f923008c20f9
+  hydro_fetch.product.record.files_checksum: 0a218e8eb57c5bd3
+  hydro_fetch.product.record.source_files: 84343f54743af60f
   hydro_fetch.product.record.volatile_place: 680aff19956d70eb
   hydro_fetch.product.record.with_volatile: f8f8f1cf9419b621
   hydro_fetch.product.relation.CLASS_EXCEPTIONS: 33e86afd47c22ddc
@@ -6334,25 +6337,27 @@ below:
   hydro_fetch.query.verdict.Candidate: fd0c10d73daa2a2d
   hydro_fetch.query.verdict.Row: a6348eee9481f9c5
   hydro_fetch.query.verdict._ADVICE: 54d4c9f45fb4d12e
-  hydro_fetch.query.verdict._Artifact: cf0871af3d38c830
-  hydro_fetch.query.verdict._Asked: c21ee10c73f79353
+  hydro_fetch.query.verdict._Artifact: fe7103d9792ded48
+  hydro_fetch.query.verdict._Asked: 84e9409733588cff
   hydro_fetch.query.verdict._CONTAINS: aab4ab67a1799588
-  hydro_fetch.query.verdict._Comparison: 1e0a19d1c3c3d6b1
+  hydro_fetch.query.verdict._Comparison: 11bb613fea3ec0a4
   hydro_fetch.query.verdict._DEGREES: df96a3ad65149848
+  hydro_fetch.query.verdict._DayKey: 9fae21804ba23d5c
   hydro_fetch.query.verdict._EXACT: aab4ab67a1799588
-  hydro_fetch.query.verdict._FileKey: bad58d7b11b156a3
+  hydro_fetch.query.verdict._FileKey: 2018c0dd8dde8660
   hydro_fetch.query.verdict._Held: 3eb983e8e1fab1f4
   hydro_fetch.query.verdict._NOT_COMPARED: aab4ab67a1799588
   hydro_fetch.query.verdict._NO_KIND: c123142d9df914f9
   hydro_fetch.query.verdict._PER_ARTIFACT: 310ffa6004d2b8ee
-  hydro_fetch.query.verdict._Window: fb5f42a763b4f82c
+  hydro_fetch.query.verdict._Window: fa4e1b9faf8a8e14
   hydro_fetch.query.verdict._area_shape: 8043336ef8989666
-  hydro_fetch.query.verdict._artifact: bff9c92a2d58a9ae
+  hydro_fetch.query.verdict._artifact: 0a90e236c8768fd8
+  hydro_fetch.query.verdict._by_day: 25a999eace5e5bf3
   hydro_fetch.query.verdict._days_of: 2cdf0fbdffd0a6c3
   hydro_fetch.query.verdict._degrees: 5bdd9188a1fbe0f0
   hydro_fetch.query.verdict._failing: 8817830777c759b0
   hydro_fetch.query.verdict._files_hold: 9649526ecbe037d0
-  hydro_fetch.query.verdict._held_by_records: ebaf5835a2cd07bc
+  hydro_fetch.query.verdict._held_by_records: 07bc94a0c8ebadf2
   hydro_fetch.query.verdict._kinded: 1ec69f5b38c20e59
   hydro_fetch.query.verdict._matched: b8dd192161792e34
   hydro_fetch.query.verdict._products: 32d2ba08917f2e78
@@ -7025,6 +7030,258 @@ decisions:
   editor: 2027-01-01_1943_hydro-fetch-specialist_build-reviewer_970d59
   date: '2027-01-01'
 - functions:
+  - function: hydro_fetch.product.emit._read_parents
+    before: e26672b4e3234bb4
+    after: c6e3b283502e9b18
+  - function: hydro_fetch.product.record.PRODUCT_DERIVED_FIELDS
+    before: null
+    after: e94d5aaaeabeeb2c
+  - function: hydro_fetch.product.record.ParentRecord
+    before: f00e81a3b63a56b3
+    after: 6c5f813df721d621
+  - function: hydro_fetch.product.record.Retrieval
+    before: 1144ff3d607bdc28
+    after: 70678cc43a546187
+  - function: hydro_fetch.product.record._DayKey
+    before: null
+    after: 9fae21804ba23d5c
+  - function: hydro_fetch.product.record._FILE_FIELDS
+    before: null
+    after: 554cbeeb81eb30eb
+  - function: hydro_fetch.product.record._SPANS
+    before: null
+    after: 3e67ad915e3ebea5
+  - function: hydro_fetch.product.record._Stage
+    before: null
+    after: b37aa18eb4699444
+  - function: hydro_fetch.product.record._add_file
+    before: null
+    after: ee26a9f049a720cc
+  - function: hydro_fetch.product.record._add_parents
+    before: null
+    after: 9d8e3ed4b34f05e1
+  - function: hydro_fetch.product.record._checksum_groups
+    before: null
+    after: d142650dffa4791b
+  - function: hydro_fetch.product.record._collect
+    before: null
+    after: bfa4b13e56ebe01c
+  - function: hydro_fetch.product.record._entry
+    before: null
+    after: 0f604a068bc5b3a2
+  - function: hydro_fetch.product.record._parent_groups
+    before: null
+    after: c03e408873edaac2
+  - function: hydro_fetch.product.record._record_digest
+    before: null
+    after: 7bab3905cefee385
+  - function: hydro_fetch.product.record._split
+    before: null
+    after: 37da844c3d46cd0e
+  - function: hydro_fetch.product.record.build_record
+    before: 87f7a86c5d913498
+    after: fd86d3b116ceaed0
+  - function: hydro_fetch.product.record.day_checksums
+    before: null
+    after: ade8865e68440966
+  - function: hydro_fetch.product.record.day_runs
+    before: null
+    after: 6c61b69d36a2da70
+  - function: hydro_fetch.product.record.files_checksum
+    before: null
+    after: 0a218e8eb57c5bd3
+  - function: hydro_fetch.product.record.source_files
+    before: 84d4f923008c20f9
+    after: 84343f54743af60f
+  - function: hydro_fetch.query.verdict._Artifact
+    before: cf0871af3d38c830
+    after: fe7103d9792ded48
+  - function: hydro_fetch.query.verdict._Asked
+    before: c21ee10c73f79353
+    after: 84e9409733588cff
+  - function: hydro_fetch.query.verdict._Comparison
+    before: 1e0a19d1c3c3d6b1
+    after: 11bb613fea3ec0a4
+  - function: hydro_fetch.query.verdict._DayKey
+    before: null
+    after: 9fae21804ba23d5c
+  - function: hydro_fetch.query.verdict._FileKey
+    before: bad58d7b11b156a3
+    after: 2018c0dd8dde8660
+  - function: hydro_fetch.query.verdict._Window
+    before: fb5f42a763b4f82c
+    after: fa4e1b9faf8a8e14
+  - function: hydro_fetch.query.verdict._artifact
+    before: bff9c92a2d58a9ae
+    after: 0a90e236c8768fd8
+  - function: hydro_fetch.query.verdict._by_day
+    before: null
+    after: 25a999eace5e5bf3
+  - function: hydro_fetch.query.verdict._held_by_records
+    before: ebaf5835a2cd07bc
+    after: 07bc94a0c8ebadf2
+  behaviour: different
+  evidence: 'git diff d2bb742 6701829 -- src: a product made from products now names source files by dataset,
+    days and area with a checksum, merges like inputs, and query compares it by day; runs of days replace
+    first and last.'
+  passages_above: 38
+  open: []
+  became_wrong: 1
+  change_by: 2027-01-01_2256_hydro-fetch-specialist_build-coder_e697ca
+  by: 2027-01-01_2334_hydro-fetch-specialist_build-reviewer_ad87d7
+  editor: 2027-01-01_2334_hydro-fetch-specialist_build-reviewer_ad87d7
+  date: '2027-01-02'
+- functions:
+  - function: hydro_fetch.delivery.changes.FLAG
+    before: null
+    after: 778999c316ffbb20
+  - function: hydro_fetch.delivery.changes.exact_marks
+    before: null
+    after: 4238d5c299dbb6b7
+  - function: hydro_fetch.delivery.changes.shorten
+    before: a8ace7f11a2ee28e
+    after: 040f613e7ac3790c
+  - function: hydro_fetch.delivery.deliver.MAP_COORDS
+    before: null
+    after: dde7475b55385bfd
+  - function: hydro_fetch.delivery.deliver.MAP_DIM
+    before: null
+    after: 14697b20e16d0995
+  - function: hydro_fetch.delivery.deliver._take_map
+    before: null
+    after: 625f9ea05d703dd3
+  - function: hydro_fetch.delivery.form.SAME_MAP
+    before: null
+    after: 6e07cc3f890aad5c
+  - function: hydro_fetch.delivery.shapes._column
+    before: be4721aee0f1a85f
+    after: 0dc7578e9228b5a1
+  - function: hydro_fetch.delivery.shapes.read_shapefile
+    before: 2f8298a44c52cbac
+    after: fbdb55785bf577fb
+  - function: hydro_fetch.delivery.shapes.write_shapefile
+    before: c96c4dd1058e816f
+    after: fd19d74681a8f833
+  - function: hydro_fetch.delivery.swmm_series.TABLE
+    before: null
+    after: 5987e93cba250d30
+  - function: hydro_fetch.delivery.swmm_series.TABLE_COLUMNS
+    before: null
+    after: 8a061eef0daa1019
+  - function: hydro_fetch.delivery.swmm_series._listed
+    before: null
+    after: c3997cfb1572c69e
+  - function: hydro_fetch.delivery.swmm_series.read
+    before: bd92f4eb34a82315
+    after: 086255b5ed61438a
+  - function: hydro_fetch.delivery.swmm_series.write
+    before: 874f17ee3439cd34
+    after: 393fba2614645cc9
+  behaviour: different
+  evidence: 'git diff of delivery/: marks of the kind none are carried beside values, the map is taken
+    out, equal rainfall series share one SWMM file listed in features.csv, shapefiles write float flags
+    as text too'
+  passages_above: 17
+  open: []
+  became_wrong: 10
+  change_by: 2027-01-01_1729_hydro-fetch-specialist_build-coder_58c6af
+  by: claude-sonnet-5-6 ReductionDocsEditor
+  editor: claude-sonnet-5-6 ReductionDocsEditor
+  date: '2027-01-01'
+- functions:
+  - function: hydro_fetch.product.options.LIBRARIES
+    before: 63a0d4b50a6b30ed
+    after: a053411cf5e9cf19
+  - function: hydro_fetch.query.region._CORNER_SHARE
+    before: null
+    after: 0c9e410e2e2a85fc
+  - function: hydro_fetch.query.region._QUARTER_DEGREES
+    before: null
+    after: 3bd6a2c5f983683d
+  - function: hydro_fetch.query.region._corner_side
+    before: null
+    after: d9e7a5c20d1e399e
+  - function: hydro_fetch.query.region._polygons_of_any
+    before: null
+    after: a863685e6c6d4489
+  - function: hydro_fetch.query.region._cell_problems
+    before: cb9e534d07102b26
+    after: a49b2fd314afa255
+  - function: hydro_fetch.query.region.read_features
+    before: 85c0136beda5343d
+    after: a1d742684b9ae65e
+  - function: hydro_fetch.query.region.check_features
+    before: null
+    after: 70e500ce26b0991e
+  - function: hydro_fetch.query.region.cells_of_placed
+    before: null
+    after: 920e402bcc926e85
+  - function: hydro_fetch.query.region.cells_sharing_ground
+    before: null
+    after: ba0876ed683e2e70
+  - function: hydro_fetch.query.region.degrees_with_corners
+    before: null
+    after: 6cb97519d995fd3a
+  - function: hydro_fetch.query.region.placed_on_grid
+    before: null
+    after: 008439253877b692
+  behaviour: different
+  evidence: 'git diff of region.py and options.py: the cells a feature needs are now found by placed_on_grid,
+    which cuts at the poles and quarter turns, and pyproj joined the libraries of the shared value version'
+  passages_above: 41
+  open: []
+  became_wrong: 48
+  change_by: 2027-01-01_1658_hydro-fetch-specialist_build-coder_44b3e4
+  by: claude-sonnet-5-6 ReductionDocsEditor
+  editor: claude-sonnet-5-6 ReductionDocsEditor
+  date: '2027-01-01'
+- functions:
+  - function: hydro_fetch.query.request.Request
+    before: db2803134db26f7b
+    after: a40ba806ca7b49f7
+  - function: hydro_fetch.query.request._FirstPart
+    before: 8af52006054ac7fb
+    after: 403d41c312634f01
+  - function: hydro_fetch.query.request._check_class
+    before: null
+    after: da1d119ea6b1c418
+  behaviour: different
+  evidence: 'git diff of request.py: a class that does not fit the shapes of the features is refused,
+    and Request gives the saved features'
+  passages_above: 41
+  open: []
+  became_wrong: 47
+  change_by: 2027-01-01_1729_hydro-fetch-specialist_build-coder_8a84ea
+  by: claude-sonnet-5-6 ReductionDocsEditor
+  editor: claude-sonnet-5-6 ReductionDocsEditor
+  date: '2027-01-01'
+- functions:
+  - function: hydro_fetch.query.region._MAX_STRETCH
+    before: null
+    after: 8050355f8c66067d
+  - function: hydro_fetch.query.region._ground_lengths
+    before: null
+    after: 279e7e756c7916ab
+  - function: hydro_fetch.query.region._project_onto
+    before: 1610768bf0203ddb
+    after: c34377529a8fe8b7
+  - function: hydro_fetch.query.region._project_ring
+    before: 7254a9aec2d4d7e9
+    after: c12e82ead8d96bf1
+  - function: hydro_fetch.query.region._projected
+    before: null
+    after: d22338df05c19271
+  behaviour: same
+  evidence: 'git diff of region.py: the literal 20.0 got a name, the edge lengths and the projection without
+    the overlap check moved into functions of their own, with the same expressions'
+  passages_above: 41
+  open: []
+  became_wrong: 0
+  change_by: 2027-01-01_1658_hydro-fetch-specialist_build-coder_44b3e4
+  by: claude-sonnet-5-6 ReductionDocsEditor
+  editor: claude-sonnet-5-6 ReductionDocsEditor
+  date: '2027-01-01'
+- functions:
   - function: hydro_fetch.equivalence.compare.ACCEPTED
     before: null
     after: 720da5751a9866e4
@@ -7257,156 +7514,6 @@ decisions:
   editor: gpt-6-2-sol page editor
   date: '2027-01-01'
 - functions:
-  - function: hydro_fetch.delivery.changes.FLAG
-    before: null
-    after: 778999c316ffbb20
-  - function: hydro_fetch.delivery.changes.exact_marks
-    before: null
-    after: 4238d5c299dbb6b7
-  - function: hydro_fetch.delivery.changes.shorten
-    before: a8ace7f11a2ee28e
-    after: 040f613e7ac3790c
-  - function: hydro_fetch.delivery.deliver.MAP_COORDS
-    before: null
-    after: dde7475b55385bfd
-  - function: hydro_fetch.delivery.deliver.MAP_DIM
-    before: null
-    after: 14697b20e16d0995
-  - function: hydro_fetch.delivery.deliver._take_map
-    before: null
-    after: 625f9ea05d703dd3
-  - function: hydro_fetch.delivery.form.SAME_MAP
-    before: null
-    after: 6e07cc3f890aad5c
-  - function: hydro_fetch.delivery.shapes._column
-    before: be4721aee0f1a85f
-    after: 0dc7578e9228b5a1
-  - function: hydro_fetch.delivery.shapes.read_shapefile
-    before: 2f8298a44c52cbac
-    after: fbdb55785bf577fb
-  - function: hydro_fetch.delivery.shapes.write_shapefile
-    before: c96c4dd1058e816f
-    after: fd19d74681a8f833
-  - function: hydro_fetch.delivery.swmm_series.TABLE
-    before: null
-    after: 5987e93cba250d30
-  - function: hydro_fetch.delivery.swmm_series.TABLE_COLUMNS
-    before: null
-    after: 8a061eef0daa1019
-  - function: hydro_fetch.delivery.swmm_series._listed
-    before: null
-    after: c3997cfb1572c69e
-  - function: hydro_fetch.delivery.swmm_series.read
-    before: bd92f4eb34a82315
-    after: 086255b5ed61438a
-  - function: hydro_fetch.delivery.swmm_series.write
-    before: 874f17ee3439cd34
-    after: 393fba2614645cc9
-  behaviour: different
-  evidence: 'git diff of delivery/: marks of the kind none are carried beside values, the map is taken
-    out, equal rainfall series share one SWMM file listed in features.csv, shapefiles write float flags
-    as text too'
-  passages_above: 17
-  open: []
-  became_wrong: 10
-  change_by: 2027-01-01_1729_hydro-fetch-specialist_build-coder_58c6af
-  by: claude-sonnet-5-6 ReductionDocsEditor
-  editor: claude-sonnet-5-6 ReductionDocsEditor
-  date: '2027-01-01'
-- functions:
-  - function: hydro_fetch.product.options.LIBRARIES
-    before: 63a0d4b50a6b30ed
-    after: a053411cf5e9cf19
-  - function: hydro_fetch.query.region._CORNER_SHARE
-    before: null
-    after: 0c9e410e2e2a85fc
-  - function: hydro_fetch.query.region._QUARTER_DEGREES
-    before: null
-    after: 3bd6a2c5f983683d
-  - function: hydro_fetch.query.region._corner_side
-    before: null
-    after: d9e7a5c20d1e399e
-  - function: hydro_fetch.query.region._polygons_of_any
-    before: null
-    after: a863685e6c6d4489
-  - function: hydro_fetch.query.region._cell_problems
-    before: cb9e534d07102b26
-    after: a49b2fd314afa255
-  - function: hydro_fetch.query.region.read_features
-    before: 85c0136beda5343d
-    after: a1d742684b9ae65e
-  - function: hydro_fetch.query.region.check_features
-    before: null
-    after: 70e500ce26b0991e
-  - function: hydro_fetch.query.region.cells_of_placed
-    before: null
-    after: 920e402bcc926e85
-  - function: hydro_fetch.query.region.cells_sharing_ground
-    before: null
-    after: ba0876ed683e2e70
-  - function: hydro_fetch.query.region.degrees_with_corners
-    before: null
-    after: 6cb97519d995fd3a
-  - function: hydro_fetch.query.region.placed_on_grid
-    before: null
-    after: 008439253877b692
-  behaviour: different
-  evidence: 'git diff of region.py and options.py: the cells a feature needs are now found by placed_on_grid,
-    which cuts at the poles and quarter turns, and pyproj joined the libraries of the shared value version'
-  passages_above: 41
-  open: []
-  became_wrong: 48
-  change_by: 2027-01-01_1658_hydro-fetch-specialist_build-coder_44b3e4
-  by: claude-sonnet-5-6 ReductionDocsEditor
-  editor: claude-sonnet-5-6 ReductionDocsEditor
-  date: '2027-01-01'
-- functions:
-  - function: hydro_fetch.query.request.Request
-    before: db2803134db26f7b
-    after: a40ba806ca7b49f7
-  - function: hydro_fetch.query.request._FirstPart
-    before: 8af52006054ac7fb
-    after: 403d41c312634f01
-  - function: hydro_fetch.query.request._check_class
-    before: null
-    after: da1d119ea6b1c418
-  behaviour: different
-  evidence: 'git diff of request.py: a class that does not fit the shapes of the features is refused,
-    and Request gives the saved features'
-  passages_above: 41
-  open: []
-  became_wrong: 47
-  change_by: 2027-01-01_1729_hydro-fetch-specialist_build-coder_8a84ea
-  by: claude-sonnet-5-6 ReductionDocsEditor
-  editor: claude-sonnet-5-6 ReductionDocsEditor
-  date: '2027-01-01'
-- functions:
-  - function: hydro_fetch.query.region._MAX_STRETCH
-    before: null
-    after: 8050355f8c66067d
-  - function: hydro_fetch.query.region._ground_lengths
-    before: null
-    after: 279e7e756c7916ab
-  - function: hydro_fetch.query.region._project_onto
-    before: 1610768bf0203ddb
-    after: c34377529a8fe8b7
-  - function: hydro_fetch.query.region._project_ring
-    before: 7254a9aec2d4d7e9
-    after: c12e82ead8d96bf1
-  - function: hydro_fetch.query.region._projected
-    before: null
-    after: d22338df05c19271
-  behaviour: same
-  evidence: 'git diff of region.py: the literal 20.0 got a name, the edge lengths and the projection without
-    the overlap check moved into functions of their own, with the same expressions'
-  passages_above: 41
-  open: []
-  became_wrong: 0
-  change_by: 2027-01-01_1658_hydro-fetch-specialist_build-coder_44b3e4
-  by: claude-sonnet-5-6 ReductionDocsEditor
-  editor: claude-sonnet-5-6 ReductionDocsEditor
-  date: '2027-01-01'
-- functions:
   - function: hydro_fetch.product.options.LIBRARIES
     before: 6697dcd1a6f3f3d5
     after: 172aefa7230ef265
@@ -7499,10 +7606,10 @@ agreements:
   editor: gpt-6-2-sol second editor
   date: '2027-01-01'
 - page: docs/projects.md
-  page_is: 4541378a368a0608
-  change_by: 2027-01-01_2350_main_coordinator
-  editor: claude-sonnet-5-6 ReductionTrunkMerge
-  date: '2027-01-01'
+  page_is: a9a8891d61947c34
+  change_by: 2027-01-01_2256_hydro-fetch-specialist_build-coder_e697ca
+  editor: 2027-01-02_0934_hydro-fetch-specialist_build-coder_bfd789
+  date: '2027-01-02'
 - page: docs/python/change-time-step.md
   page_is: bc5a912b12e274a6
   change_by: 2027-01-01_2350_main_coordinator
@@ -7519,8 +7626,8 @@ agreements:
   editor: claude-sonnet-5-6 ReductionTrunkMerge
   date: '2027-01-01'
 - page: docs/python/open-a-product.md
-  page_is: f4beee0b97ed8a4d
-  change_by: normalization and reduction contributors
+  page_is: f52f976aaa9f62b3
+  change_by: normalization and product record contributors
   editor: gpt-6-2-sol page editor
   date: '2027-01-02'
 - page: docs/python/reduce-to-features.md

@@ -220,7 +220,7 @@ def test_a_selection_accepts_a_mapping_or_a_pair_as_its_content(tmp_path):
     assert [item.name for item in mapping.retrievals] == ["a.grib"]
 
 
-def test_days_must_be_contiguous_and_a_single_day_is_both_ends(tmp_path):
+def test_consecutive_days_form_one_run_and_a_gap_starts_another(tmp_path):
     origin = origin_from_records(
         [
             Selection(
@@ -231,6 +231,13 @@ def test_days_must_be_contiguous_and_a_single_day_is_both_ends(tmp_path):
         lost_days={},
     )
     assert origin.retrievals[0].days == ("2026-01-01", "2026-01-03")
+
+    gapped = record_obj(files=[file_obj("a.grib", days=["2026-01-03", "2026-01-01"])])
+    origin = origin_from_records([Selection(gapped, ["a.grib"])], source=SOURCE, lost_days={})
+    runs = ("2026-01-01", "2026-01-01", "2026-01-03", "2026-01-03")
+    assert origin.retrievals[0].days == runs
+    path = emit(artifact(tmp_path / "a.nc"), origin=origin, run_context=RUN)
+    assert json.loads(root_of(path)["source_files"])[0]["days"] == list(runs)
 
 
 @pytest.mark.parametrize(
@@ -243,7 +250,6 @@ def test_days_must_be_contiguous_and_a_single_day_is_both_ends(tmp_path):
         ({"files": [file_obj(sha256=None)]}, {}, "'sha256'"),
         ({"files": [file_obj(name="other.grib")]}, {}, "holds no file named 'unit.grib'"),
         ({"files": [file_obj(), file_obj(digest="1" * 64)]}, {}, "twice"),
-        ({"files": [file_obj(days=["2026-01-01", "2026-01-03"])]}, {}, "gap"),
         ({"files": [file_obj(area="")]}, {}, "'area'"),
         ({"files": [file_obj(days=[])]}, {}, "days"),
     ],

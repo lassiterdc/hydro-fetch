@@ -44,7 +44,8 @@ from hydro_fetch.product.emit import Artifact, RunContext, emit, origin_from_rec
 from hydro_fetch.product.identity import SourceEntry
 from hydro_fetch.product.names import hold_name
 from hydro_fetch.product.options import current_value_versions, load_registry
-from hydro_fetch.product.record import ROOT_ID
+from hydro_fetch.product.profile import load_profile
+from hydro_fetch.product.record import PROFILE_URI, ROOT_ID
 
 if TYPE_CHECKING:
     # The request is read with pydantic, which `prepare` does not need.
@@ -260,6 +261,8 @@ def _difference(
     try:
         graph = json.loads(record.read_text(encoding="utf-8"))["@graph"]
         root = next(item for item in graph if item["@id"] == ROOT_ID)
+        if root.get("conforms_to") != canonical_json(f"{PROFILE_URI}/{load_profile().version}"):
+            return "conforms_to"
         grid = entry["class"] == "grid"
         if [item["key"] for item in json.loads(root["source_list"])] != [source.key]:
             return "source"

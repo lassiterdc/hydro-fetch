@@ -307,6 +307,16 @@ shared:
   label: '1'
   change: same
   reason: merge of the MRMS reanalysis change into the reduction maps; computed values are unchanged
+- digest: ecdd2d3d060a99db28472d49d2af1ba3615c722ac25c999a4593c15f909fd57f
+  label: '1'
+  change: same
+  reason: the record names the source files of a derived product by day and merges like inputs; computed
+    values are unchanged
+- digest: 460b4948762950ede44bfe0fad13860110f5a5563960a9be8ed5696dfcbd87fa
+  label: '1'
+  change: same
+  reason: merge of the reduction maps into the record that names derived source files by day; computed
+    values are unchanged
 - digest: d574160864087c4fde24423747951cab72b15278d3de2bc2195524849f732762
   label: '1'
   change: same
@@ -370,6 +380,16 @@ shared:
   change: same
   reason: Chunked netCDF writes complete in their own pool and already aligned inputs keep their axes;
     neither change alters the values the methods compute.
+- digest: f8ed868750ae726649f3ee663aac7e864a9a4b30f66f7a5f31bcd10d0cc37008
+  label: '1'
+  change: same
+  reason: The merged product form 4.0 groups provenance and source checksums without changing any computed
+    values.
+- digest: 15f8f72774554fd843a859968ca7640c9d8c3b304fe0b2a6778134f5324e925a
+  label: '1'
+  change: same
+  reason: Normalization requires the current record form when reusing a product; the values it computes
+    are unchanged.
 options:
   cell_to_feature.area_mean:
   - digest: e125d65e230cd9467e3799dfb3f2681d1b31a82e3dba5b6571a7a0ee25d9e4fb
@@ -519,6 +539,16 @@ options:
     label: '1'
     change: same
     reason: the SWMM writer names the legacy table it replaces; computed values are unchanged
+  - digest: 974d179eb0a86e90280d0b924d9d9ba796e557fdac52888f91755e822d529111
+    label: '1'
+    change: same
+    reason: the record names the source files of a derived product by day and merges like inputs; computed
+      values are unchanged
+  - digest: b2be31db0a26e3413cbcdfd2bc00c717febda377c686df6858408355bbf026f5
+    label: '1'
+    change: same
+    reason: merge of the reduction maps into the record that names derived source files by day; computed
+      values are unchanged
   delivery_missing_ends.dry:
   - digest: 97e19fe23e5c5163c13eb7c8ad137ab93173a37795a2a4578ce275e11916acc0
     label: '1'

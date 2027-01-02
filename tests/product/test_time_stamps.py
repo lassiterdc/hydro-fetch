@@ -274,7 +274,7 @@ def test_a_parent_of_profile_1_0_is_refused_naming_both_versions(tmp_path):
             run_context=RUN,
         )
     message = str(caught.value)
-    assert "1.0" in message and "3.2" in message
+    assert "1.0" in message and "4.0" in message
 
 
 def test_a_parent_without_a_record_is_accepted_only_when_the_child_states_the_position(tmp_path):

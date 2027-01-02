@@ -88,7 +88,7 @@ def test_no_record_is_built_with_an_unknown_version(monkeypatch, build):
 
 
 def _core_fields() -> dict[str, str]:
-    stated = set(record.DERIVED_FIELDS)
+    stated = set(record.PRODUCT_DERIVED_FIELDS)
     return {name: '""' for name in record.load_profile().fields_in("core") if name not in stated}
 
 

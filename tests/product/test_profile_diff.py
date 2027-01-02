@@ -23,7 +23,7 @@ RESULT_PATH = ROOT / "src" / "hydro_fetch" / "product" / "result.yaml"
 def _document() -> dict:
     document = yaml.safe_load(PROFILE_PATH.read_text(encoding="utf-8"))
     # The cases below state their new versions, so the old one is fixed here and not the profile's.
-    document["version"] = "3.1"
+    document["version"] = "4.0"
     return document
 
 
@@ -71,7 +71,7 @@ def test_correct_minor_addition_passes(tmp_path):
     old = _document()
     _, profile, base = _repo_with_profile(tmp_path, old)
     new = copy.deepcopy(old)
-    new["version"] = "3.2"
+    new["version"] = "4.1"
     new["fields"]["wind_speed"] = {
         "group": "core",
         "determinism": "deterministic",
@@ -87,7 +87,7 @@ def test_added_field_without_classification_is_refused(tmp_path, missing):
     old = _document()
     _, profile, base = _repo_with_profile(tmp_path, old)
     new = copy.deepcopy(old)
-    new["version"] = "3.2"
+    new["version"] = "4.1"
     new["fields"]["wind_speed"] = {"group": "core", "determinism": "deterministic", "subsumption": "exact"}
     del new["fields"]["wind_speed"][missing]
     _write(profile, new)
@@ -100,7 +100,7 @@ def test_changed_entry_without_major_increase_is_refused(tmp_path):
     old = _document()
     _, profile, base = _repo_with_profile(tmp_path, old)
     new = copy.deepcopy(old)
-    new["version"] = "3.2"
+    new["version"] = "4.1"
     new["classes"]["grid"]["physical"]["datum"] = "optional"
     _write(profile, new)
     code, message = _run(profile, base)
@@ -112,7 +112,7 @@ def test_removed_entry_without_major_increase_is_refused(tmp_path):
     old = _document()
     _, profile, base = _repo_with_profile(tmp_path, old)
     new = copy.deepcopy(old)
-    new["version"] = "3.2"
+    new["version"] = "4.1"
     del new["fields"]["config_identity"]
     _write(profile, new)
     code, message = _run(profile, base)
@@ -137,10 +137,10 @@ def test_addition_without_minor_increase_is_refused(tmp_path):
 
 def test_version_going_down_is_refused(tmp_path):
     old = _document()
-    old["version"] = "3.2"
+    old["version"] = "4.1"
     _, profile, base = _repo_with_profile(tmp_path, old)
     new = copy.deepcopy(old)
-    new["version"] = "3.1"
+    new["version"] = "4.0"
     _write(profile, new)
     code, message = _run(profile, base)
     assert code == 1
@@ -151,7 +151,7 @@ def test_major_increase_allows_changing_and_removing_entries(tmp_path):
     old = _document()
     _, profile, base = _repo_with_profile(tmp_path, old)
     new = copy.deepcopy(old)
-    new["version"] = "4.0"
+    new["version"] = "5.0"
     new["classes"]["grid"]["physical"]["datum"] = "optional"
     del new["fields"]["config_identity"]
     _write(profile, new)
@@ -233,7 +233,7 @@ def test_cli_entry_point_returns_the_gate_code(tmp_path):
     old = _document()
     _, profile, base = _repo_with_profile(tmp_path, old)
     new = copy.deepcopy(old)
-    new["version"] = "3.2"
+    new["version"] = "4.1"
     new["fields"]["wind_speed"] = {"group": "core", "determinism": "deterministic", "subsumption": "exact"}
     _write(profile, new)
     completed = subprocess.run(
