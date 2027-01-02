@@ -10,7 +10,7 @@ cluster-image.md:
       printed: 0.2.0rc2.dev74+g2eb341db6
     digest-of-the-image:
       outcome: successful
-      printed: 0ccc6ffc10320e725cabbf5cdbe6728ca8f0c758c322d1122bb361cc9d94cd6f  /scratch/dcl3nd/hydro-fetch/images/hydro-fetch.sif
+      printed: 0ccc6ffc10320e725cabbf5cdbe6728ca8f0c758c322d1122bb361cc9d94cd6f  …/hydro-fetch.sif
   state:
     steps:
       version-in-the-image: b1169f8a0b8c3b33
