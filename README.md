@@ -22,12 +22,12 @@ pip install hydro-fetch
 ## Documentation
 <!-- passage: documentation
 system: documentation-and-examples
-relies: [file:.readthedocs.yaml]
+relies: [file:docs/host.yaml]
 -->
 
-The pages are at [ReadTheDocs](https://hydro-fetch.readthedocs.io/): start with
-[installation](https://hydro-fetch.readthedocs.io/en/latest/installation/) and with
-[what the package cannot do yet](https://hydro-fetch.readthedocs.io/en/latest/limits/). The file
+The pages are at [hydro-fetch-docs.daniel-lassiter.workers.dev](https://hydro-fetch-docs.daniel-lassiter.workers.dev/): start with
+[installation](https://hydro-fetch-docs.daniel-lassiter.workers.dev/en/latest/installation/) and with
+[what the package cannot do yet](https://hydro-fetch-docs.daniel-lassiter.workers.dev/en/latest/limits/). The file
 `CONTRIBUTING.md` of [the repository](https://github.com/lassiterdc/hydro-fetch) says how to work on
 the code.
 

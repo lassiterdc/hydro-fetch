@@ -8,7 +8,7 @@ from pathlib import Path
 import yaml
 
 ROOT = Path(__file__).resolve().parents[2]
-SITE = "https://hydro-fetch.readthedocs.io/en/latest/"
+SITE = "https://hydro-fetch-docs.daniel-lassiter.workers.dev/en/latest/"
 
 
 def test_every_link_of_the_readme_is_absolute_and_each_page_of_the_site_it_names_exists():
