@@ -4,6 +4,7 @@ from __future__ import annotations
 
 import sys
 from pathlib import Path
+from types import SimpleNamespace
 
 import pytest
 
@@ -90,5 +91,6 @@ def test_the_copy_the_site_is_built_from_shows_no_mark(tmp_path):
     docs.mkdir()
     shown = f"Write `<!-- passage: name -->` under a heading.\n\n```\n{mark('shown')}\n```\n<!-- a comment -->\n"
     (docs / "index.md").write_text(f"# A\n{mark('a')}\n{shown}", encoding="utf-8")
-    build.write_copy(docs, copy, [{"page": "index.md"}])
+    choice = SimpleNamespace(texts={"index.md": (docs / "index.md").read_text(encoding="utf-8")})
+    build.write_copy(docs, copy, choice)
     assert (copy / "index.md").read_text(encoding="utf-8") == "# A" + "\n" * (mark("a").count("\n") + 2) + shown

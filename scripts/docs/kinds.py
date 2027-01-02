@@ -1,14 +1,14 @@
 #!/usr/bin/env python3
 """Find all public text, sort it into the kinds of `kinds.yaml` and hand it to the checks.
 
-Run as a program, this builds the site, sorts every candidate and prints each kind with the number
-of texts read and each part left out. A check gets its texts from `texts(check)`, which reads the
-finished site of the last build.
+Run as a program, this sorts every candidate and prints each kind with the number of texts read
+and each part left out. A check gets its texts from `texts(check)`. Both read the finished site of
+the last build; `build.py` makes it.
 
     uv run --locked --group docs --python 3.13 python scripts/docs/kinds.py
 
 Status 0 means every candidate has its place; 1 that one has none, that a row of the list found
-nothing without saying why it may, or that the site was refused.
+nothing without saying why it may, or that there is no finished site.
 """
 
 from __future__ import annotations
@@ -200,13 +200,9 @@ def texts(check: str, root: Path = ROOT, table: Path = TABLE, entries: Mapping[s
 
 
 def main() -> int:
-    import build  # needs the libraries of the site, which the checks that only ask for texts do not
-    import tools
-
     try:
-        build.build()
         result = survey()
-    except (build.BuildError, tools.ToolError, KindsError) as reason:
+    except KindsError as reason:
         print(f"the texts cannot be sorted:\n{reason}", file=sys.stderr)
         return 1
     print(result.report())

@@ -7,6 +7,9 @@
 It needs only Python and `uv`; the libraries of a step come from `uv.lock`. Test reports are left
 in `build/reports/`. To run the tests on another Python, set `UV_PYTHON`.
 
+The step `docs` runs the steps of the pages with the wheel in `--files DIR`, and without it builds
+one; on GitHub it builds none. On a version tag it builds the site of that version.
+
 Status 0 means every step passed, 1 that a step failed, 2 that a step is not known.
 """
 
@@ -18,7 +21,13 @@ import os
 import re
 import subprocess
 import sys
+import tempfile
 from pathlib import Path
+
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+
+from check_package import CheckError  # noqa: E402
+from check_package import build as build_package  # noqa: E402
 
 ROOT = Path(__file__).resolve().parent.parent
 REPORTS = "build/reports"
@@ -104,30 +113,56 @@ def corpus(args: argparse.Namespace) -> None:
         uv(*locked, "--", "-m", "hydro_fetch.equivalence.release_check")
 
 
+def wheel_folder(given: str | None, scratch: Path) -> str:
+    """The folder of the wheel that runs the steps of the pages: `given`, or one built into `scratch`."""
+    if given:
+        return given
+    if os.environ.get("GITHUB_ACTIONS"):
+        raise StepError("on GitHub no wheel is built here; `--files DIR` names that of the job `package`")
+    try:
+        build_package(scratch, "--wheel")
+    except CheckError as error:
+        raise StepError(str(error)) from error
+    return str(scratch)
+
+
 def docs(args: argparse.Namespace) -> None:
     """Every part of the documentation checks. All of them run; a failed one fails the step."""
     group = ("--group", "docs", "--python", "3.13")
-    parts = (
-        (*group, "--extra", "test", "python", "-m", "pytest", "-q", "tests/documentation"),
-        (*group, "python", "scripts/docs/kinds.py"),
-        (*group, "python", "scripts/docs/build.py"),
-        (*group, "python", "scripts/docs/text_check.py"),
-        (*group, "python", "scripts/docs/repeats.py"),
-        (*group, "python", "scripts/docs/review.py", "check"),
-    )
+    ref = os.environ.get("GITHUB_REF", "")
+    # The tag of a version, for which the site of that version is built and its steps ask the sources.
+    tag = ref.removeprefix("refs/tags/") if ref.startswith("refs/tags/v") else None
     failed = []
-    try:
-        base = accepted_base()
-    except StepError as reason:
-        failed.append(str(reason))
-    else:
-        against = ("--base", base) if base else ()
-        parts += ((*group, "python", "scripts/docs/changes.py", *against),)
-    for part in parts:
+    with tempfile.TemporaryDirectory(prefix="hydro-fetch-wheel-") as scratch:
+        parts = [(*group, "--extra", "test", "python", "-m", "pytest", "-q", "tests/documentation")]
         try:
-            uv(*part)
+            files = wheel_folder(args.files, Path(scratch))
         except StepError as reason:
             failed.append(str(reason))
+        else:
+            version = ("--version", tag) if tag else ()
+            parts.append((*group, "python", "scripts/docs/build.py", "--files", files, *version))
+        if not tag:
+            # What a release of this commit would refuse; it is said and fails nothing.
+            parts.append((*group, "python", "scripts/docs/build.py", "--report-release"))
+        parts += [
+            (*group, "python", "scripts/docs/kinds.py"),
+            (*group, "python", "scripts/docs/text_check.py"),
+            (*group, "python", "scripts/docs/repeats.py"),
+            (*group, "python", "scripts/docs/review.py", "check"),
+        ]
+        try:
+            base = accepted_base()
+        except StepError as reason:
+            failed.append(str(reason))
+        else:
+            against = ("--base", base) if base else ()
+            parts.append((*group, "python", "scripts/docs/changes.py", *against))
+        for part in parts:
+            try:
+                uv(*part)
+            except StepError as reason:
+                failed.append(str(reason))
     if failed:
         raise StepError("\n".join(failed))
 
@@ -203,6 +238,7 @@ def main(argv: list[str] | None = None) -> int:
     parser.add_argument("steps", nargs="*", metavar="STEP", help=", ".join(STEPS))
     parser.add_argument("--require-private", action="store_true", help="fail the scan without the private patterns")
     parser.add_argument("--output", metavar="DIR", help="keep the package files and their checksums there")
+    parser.add_argument("--files", metavar="DIR", help="the folder of the wheel that runs the steps of the pages")
     args = parser.parse_args(argv)
     unknown = [name for name in args.steps if name not in STEPS]
     if unknown:

@@ -6,17 +6,17 @@ confirmations:
   thing: file:.github/settings.yaml
   passage_is: 11a4589640a3630b
   thing_is:
-    text: 1431529970ee8631
+    text: 88f3598e8af3f6b2
     allowed: 74234e98afe7498f
     default: 74234e98afe7498f
     value_version: 74234e98afe7498f
     code: {}
     uses: {}
-  change_by: 2026-12-31_1753_hydro-fetch-specialist_build-coder_c88d7d
-  by: 2026-12-31_1809_hydro-fetch-specialist_build-reviewer_789a02
-  looked_at: the passage and the files, scripts and entry texts it relies on, at 02915b8ac37c; longer
-    modules read in part, not every function further down
-  editor: 2026-12-31_1809_hydro-fetch-specialist_build-reviewer_789a02
+  change_by: 2027-01-01_1927_hydro-fetch-specialist_build-coder_f54cd0
+  by: 2027-01-01_1943_hydro-fetch-specialist_build-reviewer_970d59
+  looked_at: step names, the run on GitHub and the required check `checks-passed` still hold against check.py,
+    checks.yml, settings.yaml, pages.yaml and pyproject.toml
+  editor: 2027-01-01_1943_hydro-fetch-specialist_build-reviewer_970d59
   led_to: unchanged
 - passage:
     page: CONTRIBUTING.md
@@ -24,17 +24,17 @@ confirmations:
   thing: file:.github/workflows/checks.yml
   passage_is: 11a4589640a3630b
   thing_is:
-    text: f191c42af00daa2f
+    text: e52b3309376b2821
     allowed: 74234e98afe7498f
     default: 74234e98afe7498f
     value_version: 74234e98afe7498f
     code: {}
     uses: {}
-  change_by: 2026-12-31_1753_hydro-fetch-specialist_build-coder_c88d7d
-  by: 2026-12-31_1809_hydro-fetch-specialist_build-reviewer_789a02
-  looked_at: the passage and the files, scripts and entry texts it relies on, at 02915b8ac37c; longer
-    modules read in part, not every function further down
-  editor: 2026-12-31_1809_hydro-fetch-specialist_build-reviewer_789a02
+  change_by: 2027-01-01_1927_hydro-fetch-specialist_build-coder_f54cd0
+  by: 2027-01-01_1943_hydro-fetch-specialist_build-reviewer_970d59
+  looked_at: step names, the run on GitHub and the required check `checks-passed` still hold against check.py,
+    checks.yml, settings.yaml, pages.yaml and pyproject.toml
+  editor: 2027-01-01_1943_hydro-fetch-specialist_build-reviewer_970d59
   led_to: unchanged
 - passage:
     page: CONTRIBUTING.md
@@ -42,17 +42,17 @@ confirmations:
   thing: file:pyproject.toml
   passage_is: 55a0c99a14a9f03e
   thing_is:
-    text: ccab62ca8be0f00c
+    text: 65ee4577e01cbabd
     allowed: 74234e98afe7498f
     default: 74234e98afe7498f
     value_version: 74234e98afe7498f
     code: {}
     uses: {}
-  change_by: hydro-fetch-builder-sonnet-5-6-bg
-  by: 2027-01-01_0124_hydro-fetch-specialist_build-reviewer_c46427
-  looked_at: 'Read the passage against the diff of file:pyproject.toml since the last confirmation (changed:
-    text); what it says still holds.'
-  editor: 2027-01-01_0124_hydro-fetch-specialist_build-reviewer_c46427
+  change_by: 2027-01-01_1927_hydro-fetch-specialist_build-coder_f54cd0
+  by: 2027-01-01_1943_hydro-fetch-specialist_build-reviewer_970d59
+  looked_at: step names, the run on GitHub and the required check `checks-passed` still hold against check.py,
+    checks.yml, settings.yaml, pages.yaml and pyproject.toml
+  editor: 2027-01-01_1943_hydro-fetch-specialist_build-reviewer_970d59
   led_to: unchanged
 - passage:
     page: CONTRIBUTING.md
@@ -151,19 +151,17 @@ confirmations:
   thing: file:scripts/check.py
   passage_is: 904635f64c7ace72
   thing_is:
-    text: b985ccf38a24ea9e
+    text: 09bcc3342aa35bf8
     allowed: 74234e98afe7498f
     default: 74234e98afe7498f
     value_version: 74234e98afe7498f
     code: {}
     uses: {}
-  change_by: 2026-12-31_1911_hydro-fetch-specialist_build-coder_aac44a
-  by: 2026-12-31_1922_hydro-fetch-specialist_build-reviewer_80770f
-  looked_at: new and changed passages against projection.open_file, identity.reconstruct_identity, container.payload_digest,
-    delivery/form.py, query/project.py, scripts/submit_tests, publish.yml and the registry; moved passages
-    by comparing their text with the confirmed rows of docs/usage.md and README.md; changed things by
-    their diff since 192f42c; modules read in part, not every function further down; at f355d3e
-  editor: 2026-12-31_1922_hydro-fetch-specialist_build-reviewer_80770f
+  change_by: 2027-01-01_1927_hydro-fetch-specialist_build-coder_f54cd0
+  by: 2027-01-01_1943_hydro-fetch-specialist_build-reviewer_970d59
+  looked_at: step names, the run on GitHub and the required check `checks-passed` still hold against check.py,
+    checks.yml, settings.yaml, pages.yaml and pyproject.toml
+  editor: 2027-01-01_1943_hydro-fetch-specialist_build-reviewer_970d59
   led_to: unchanged
 - passage:
     page: CONTRIBUTING.md
@@ -212,17 +210,17 @@ confirmations:
   thing: file:docs/pages.yaml
   passage_is: 8b6bc4660c57b295
   thing_is:
-    text: c501ddb2a9188f19
+    text: 98172fdc332f5735
     allowed: 74234e98afe7498f
     default: 74234e98afe7498f
     value_version: 74234e98afe7498f
     code: {}
     uses: {}
-  change_by: hydro-fetch-builder-sonnet-5-6-bg
-  by: 2027-01-01_0124_hydro-fetch-specialist_build-reviewer_c46427
-  looked_at: 'Read the passage against the diff of file:docs/pages.yaml since the last confirmation (changed:
-    text); what it says still holds.'
-  editor: 2027-01-01_0124_hydro-fetch-specialist_build-reviewer_c46427
+  change_by: 2027-01-01_1927_hydro-fetch-specialist_build-coder_f54cd0
+  by: 2027-01-01_1943_hydro-fetch-specialist_build-reviewer_970d59
+  looked_at: step names, the run on GitHub and the required check `checks-passed` still hold against check.py,
+    checks.yml, settings.yaml, pages.yaml and pyproject.toml
+  editor: 2027-01-01_1943_hydro-fetch-specialist_build-reviewer_970d59
   led_to: unchanged
 - passage:
     page: README.md
@@ -250,35 +248,34 @@ confirmations:
   thing: file:.readthedocs.yaml
   passage_is: 1e2aa859cad1ad57
   thing_is:
-    text: 31eb963a97d59220
+    text: 92defb51e7b55c7b
     allowed: 74234e98afe7498f
     default: 74234e98afe7498f
     value_version: 74234e98afe7498f
     code: {}
     uses: {}
-  change_by: claude-sonnet-5-6 page repair
-  by: claude-sonnet-5-6 editor, 2026-12-31
-  looked_at: judged the passage's changes in f55bc58 (unchanged sentences not rechecked); read the two
-    added sentences against the registry (no dataset); the repository link was not opened
-  editor: claude-sonnet-5-6 editor, 2026-12-31
+  change_by: 2027-01-01_1927_hydro-fetch-specialist_build-coder_f54cd0
+  by: 2027-01-01_1943_hydro-fetch-specialist_build-reviewer_970d59
+  looked_at: .readthedocs.yaml now builds the wheel first; the address and the links still hold
+  editor: 2027-01-01_1943_hydro-fetch-specialist_build-reviewer_970d59
   led_to: unchanged
 - passage:
     page: README.md
     name: install
   thing: file:.github/workflows/publish.yml
-  passage_is: 587abedef2a884fe
+  passage_is: 73313729ac366d81
   thing_is:
-    text: db7311d0e44367c8
+    text: ac2b41aee9d3e685
     allowed: 74234e98afe7498f
     default: 74234e98afe7498f
     value_version: 74234e98afe7498f
     code: {}
     uses: {}
-  change_by: 2026-12-31_1942_hydro-fetch-specialist_build-coder_ac5319
-  by: 2026-12-31_1948_hydro-fetch-specialist_build-reviewer_1b0c25
-  looked_at: the passages against the diff b0a436f..0e10182 of publish.yml, scripts/docs/reading.py, review.py's
-    commands and checks, build.py's page list and special forms, passages.py's keys and check.py's steps
-  editor: 2026-12-31_1948_hydro-fetch-specialist_build-reviewer_1b0c25
+  change_by: 2027-01-01_1927_hydro-fetch-specialist_build-coder_f54cd0
+  by: 2027-01-01_1943_hydro-fetch-specialist_build-reviewer_970d59
+  looked_at: read against publish.yml, pyproject.toml; the change of those files adds the documentation
+    jobs and the groups of the steps and changes no claim of the passage
+  editor: 2027-01-01_1943_hydro-fetch-specialist_build-reviewer_970d59
   led_to: unchanged
 - passage:
     page: README.md
@@ -457,7 +454,7 @@ confirmations:
     page: docs/cluster-image.md
     name: name-the-image
   thing: machine-file:run.image
-  passage_is: d762b784785a3f72
+  passage_is: b161af0d3350e9c8
   thing_is:
     text: 4c784647e28df07c
     allowed: 948884d4e129fe58
@@ -476,17 +473,17 @@ confirmations:
       hydro_fetch.query.rules._MACHINE: 933261c0961822f6
       hydro_fetch.query.rules._Problem: 539b69df8212106a
       hydro_fetch.query.rules.rule: 7e9081a12b21d864
-  change_by: writer
-  by: editor
-  looked_at: 'The passage read against the branch: options.yaml, the acquisition command and the changed
-    functions it reaches.'
-  editor: editor
+  change_by: 2027-01-01_1927_hydro-fetch-specialist_build-coder_f54cd0
+  by: 2027-01-01_1943_hydro-fetch-specialist_build-reviewer_970d59
+  looked_at: the passages name the file `hydro-fetch.sif` and mark two blocks by hand; container/Dockerfile
+    and build_image.py are unchanged and the text agrees with them
+  editor: 2027-01-01_1943_hydro-fetch-specialist_build-reviewer_970d59
   led_to: unchanged
 - passage:
     page: docs/cluster-image.md
     name: name-the-image
   thing: script:scripts/build_image.py
-  passage_is: d762b784785a3f72
+  passage_is: b161af0d3350e9c8
   thing_is:
     text: bc096bd145a8ee07
     allowed: 74234e98afe7498f
@@ -495,17 +492,17 @@ confirmations:
     code:
       scripts/build_image.py: 45ff2b8c875e2d98
     uses: {}
-  change_by: claude-sonnet-5-6 page repair
-  by: claude-sonnet-5-6 editor, 2026-12-31
-  looked_at: judged the passage's changes in f55bc58 (unchanged sentences not rechecked); against scripts/build_image.py,
-    container/Dockerfile and the image key in query/machine_file.py
-  editor: claude-sonnet-5-6 editor, 2026-12-31
+  change_by: 2027-01-01_1927_hydro-fetch-specialist_build-coder_f54cd0
+  by: 2027-01-01_1943_hydro-fetch-specialist_build-reviewer_970d59
+  looked_at: the passages name the file `hydro-fetch.sif` and mark two blocks by hand; container/Dockerfile
+    and build_image.py are unchanged and the text agrees with them
+  editor: 2027-01-01_1943_hydro-fetch-specialist_build-reviewer_970d59
   led_to: unchanged
 - passage:
     page: docs/cluster-image.md
     name: run-in-the-image
   thing: file:container/Dockerfile
-  passage_is: 7eff1d2365095356
+  passage_is: 3a3f3c3b1e337550
   thing_is:
     text: d7da580d73ee86ed
     allowed: 74234e98afe7498f
@@ -513,11 +510,11 @@ confirmations:
     value_version: 74234e98afe7498f
     code: {}
     uses: {}
-  change_by: 2026-12-31_1753_hydro-fetch-specialist_build-coder_c88d7d
-  by: 2026-12-31_1809_hydro-fetch-specialist_build-reviewer_789a02
-  looked_at: the passage and the files, scripts and entry texts it relies on, at 02915b8ac37c; longer
-    modules read in part, not every function further down
-  editor: 2026-12-31_1809_hydro-fetch-specialist_build-reviewer_789a02
+  change_by: 2027-01-01_1927_hydro-fetch-specialist_build-coder_f54cd0
+  by: 2027-01-01_1943_hydro-fetch-specialist_build-reviewer_970d59
+  looked_at: the passages name the file `hydro-fetch.sif` and mark two blocks by hand; container/Dockerfile
+    and build_image.py are unchanged and the text agrees with them
+  editor: 2027-01-01_1943_hydro-fetch-specialist_build-reviewer_970d59
   led_to: unchanged
 - passage:
     page: docs/cluster-image.md
@@ -578,37 +575,39 @@ confirmations:
     page: docs/contributing/editor.md
     name: read-all-pages-before-a-release
   thing: file:.github/workflows/publish.yml
-  passage_is: 9106b5d953ae2f65
+  passage_is: 957dbc561a18fa3e
   thing_is:
-    text: db7311d0e44367c8
+    text: ac2b41aee9d3e685
     allowed: 74234e98afe7498f
     default: 74234e98afe7498f
     value_version: 74234e98afe7498f
     code: {}
     uses: {}
-  change_by: claude-sonnet-5-6 page repair
-  by: claude-sonnet-5-6 editor, 2026-12-31
-  looked_at: judged the passage's changes in f55bc58 (unchanged sentences not rechecked); against scripts/docs/review.py
-    and reading.py and the publish workflow
-  editor: claude-sonnet-5-6 editor, 2026-12-31
+  change_by: 2027-01-01_1927_hydro-fetch-specialist_build-coder_f54cd0
+  by: 2027-01-01_1943_hydro-fetch-specialist_build-reviewer_970d59
+  looked_at: read against steps.py, run_pages.py, start_files.py, by_hand.py, build.py, check.py, reading.py
+    and publish.yml; the three fates, the four marks, the expiry of a run by hand and the stop of a trial
+    without a reading are as written
+  editor: 2027-01-01_1943_hydro-fetch-specialist_build-reviewer_970d59
   led_to: unchanged
 - passage:
     page: docs/contributing/editor.md
     name: read-all-pages-before-a-release
   thing: file:scripts/docs/reading.py
-  passage_is: 9106b5d953ae2f65
+  passage_is: 957dbc561a18fa3e
   thing_is:
-    text: e115add78c0af20e
+    text: 72067fcceb7e8691
     allowed: 74234e98afe7498f
     default: 74234e98afe7498f
     value_version: 74234e98afe7498f
     code: {}
     uses: {}
-  change_by: claude-sonnet-5-6 page repair
-  by: claude-sonnet-5-6 editor, 2026-12-31
-  looked_at: judged the passage's changes in f55bc58 (unchanged sentences not rechecked); against scripts/docs/review.py
-    and reading.py and the publish workflow
-  editor: claude-sonnet-5-6 editor, 2026-12-31
+  change_by: 2027-01-01_1927_hydro-fetch-specialist_build-coder_f54cd0
+  by: 2027-01-01_1943_hydro-fetch-specialist_build-reviewer_970d59
+  looked_at: read against steps.py, run_pages.py, start_files.py, by_hand.py, build.py, check.py, reading.py
+    and publish.yml; the three fates, the four marks, the expiry of a run by hand and the stop of a trial
+    without a reading are as written
+  editor: 2027-01-01_1943_hydro-fetch-specialist_build-reviewer_970d59
   led_to: unchanged
 - passage:
     page: docs/contributing/editor.md
@@ -666,6 +665,101 @@ confirmations:
   led_to: unchanged
 - passage:
     page: docs/contributing/pages.md
+    name: code-on-a-page
+  thing: file:docs/pages.yaml
+  passage_is: a0a820f8ebc45ce5
+  thing_is:
+    text: 98172fdc332f5735
+    allowed: 74234e98afe7498f
+    default: 74234e98afe7498f
+    value_version: 74234e98afe7498f
+    code: {}
+    uses: {}
+  change_by: 2027-01-01_1927_hydro-fetch-specialist_build-coder_f54cd0
+  by: 2027-01-01_1943_hydro-fetch-specialist_build-reviewer_970d59
+  looked_at: read against steps.py, run_pages.py, start_files.py, by_hand.py, build.py, check.py, reading.py
+    and publish.yml; the three fates, the four marks, the expiry of a run by hand and the stop of a trial
+    without a reading are as written
+  editor: 2027-01-01_1943_hydro-fetch-specialist_build-reviewer_970d59
+  led_to: unchanged
+- passage:
+    page: docs/contributing/pages.md
+    name: code-on-a-page
+  thing: file:scripts/docs/by_hand.py
+  passage_is: a0a820f8ebc45ce5
+  thing_is:
+    text: e98a56285e5d55c6
+    allowed: 74234e98afe7498f
+    default: 74234e98afe7498f
+    value_version: 74234e98afe7498f
+    code: {}
+    uses: {}
+  change_by: 2027-01-01_1927_hydro-fetch-specialist_build-coder_f54cd0
+  by: 2027-01-01_1943_hydro-fetch-specialist_build-reviewer_970d59
+  looked_at: read against steps.py, run_pages.py, start_files.py, by_hand.py, build.py, check.py, reading.py
+    and publish.yml; the three fates, the four marks, the expiry of a run by hand and the stop of a trial
+    without a reading are as written
+  editor: 2027-01-01_1943_hydro-fetch-specialist_build-reviewer_970d59
+  led_to: unchanged
+- passage:
+    page: docs/contributing/pages.md
+    name: code-on-a-page
+  thing: file:scripts/docs/run_pages.py
+  passage_is: a0a820f8ebc45ce5
+  thing_is:
+    text: 1384e19937b429b0
+    allowed: 74234e98afe7498f
+    default: 74234e98afe7498f
+    value_version: 74234e98afe7498f
+    code: {}
+    uses: {}
+  change_by: 2027-01-01_1927_hydro-fetch-specialist_build-coder_f54cd0
+  by: 2027-01-01_1943_hydro-fetch-specialist_build-reviewer_970d59
+  looked_at: read against steps.py, run_pages.py, start_files.py, by_hand.py, build.py, check.py, reading.py
+    and publish.yml; the three fates, the four marks, the expiry of a run by hand and the stop of a trial
+    without a reading are as written
+  editor: 2027-01-01_1943_hydro-fetch-specialist_build-reviewer_970d59
+  led_to: unchanged
+- passage:
+    page: docs/contributing/pages.md
+    name: code-on-a-page
+  thing: file:scripts/docs/start_files.py
+  passage_is: a0a820f8ebc45ce5
+  thing_is:
+    text: ad74094331c105af
+    allowed: 74234e98afe7498f
+    default: 74234e98afe7498f
+    value_version: 74234e98afe7498f
+    code: {}
+    uses: {}
+  change_by: 2027-01-01_1927_hydro-fetch-specialist_build-coder_f54cd0
+  by: 2027-01-01_1943_hydro-fetch-specialist_build-reviewer_970d59
+  looked_at: read against steps.py, run_pages.py, start_files.py, by_hand.py, build.py, check.py, reading.py
+    and publish.yml; the three fates, the four marks, the expiry of a run by hand and the stop of a trial
+    without a reading are as written
+  editor: 2027-01-01_1943_hydro-fetch-specialist_build-reviewer_970d59
+  led_to: unchanged
+- passage:
+    page: docs/contributing/pages.md
+    name: code-on-a-page
+  thing: file:scripts/docs/steps.py
+  passage_is: a0a820f8ebc45ce5
+  thing_is:
+    text: 3c9abaa4f2fbd8ce
+    allowed: 74234e98afe7498f
+    default: 74234e98afe7498f
+    value_version: 74234e98afe7498f
+    code: {}
+    uses: {}
+  change_by: 2027-01-01_1927_hydro-fetch-specialist_build-coder_f54cd0
+  by: 2027-01-01_1943_hydro-fetch-specialist_build-reviewer_970d59
+  looked_at: read against steps.py, run_pages.py, start_files.py, by_hand.py, build.py, check.py, reading.py
+    and publish.yml; the three fates, the four marks, the expiry of a run by hand and the stop of a trial
+    without a reading are as written
+  editor: 2027-01-01_1943_hydro-fetch-specialist_build-reviewer_970d59
+  led_to: unchanged
+- passage:
+    page: docs/contributing/pages.md
     name: the-form-of-a-passage
   thing: file:scripts/docs/passages.py
   passage_is: 361c53454fe4f8a0
@@ -688,59 +782,62 @@ confirmations:
   thing: file:scripts/docs/uses.py
   passage_is: 361c53454fe4f8a0
   thing_is:
-    text: 45e3ce47c1611bfb
+    text: 98092fb499671c5f
     allowed: 74234e98afe7498f
     default: 74234e98afe7498f
     value_version: 74234e98afe7498f
     code: {}
     uses: {}
-  change_by: claude-sonnet-5-6 page repair
-  by: claude-sonnet-5-6 editor, 2026-12-31
-  looked_at: judged the passage's changes in f55bc58 (unchanged sentences not rechecked); against scripts/check.py
-    (docs step), kinds.yaml and Terms.yml; other documentation scripts not reopened
-  editor: claude-sonnet-5-6 editor, 2026-12-31
+  change_by: 2027-01-01_1927_hydro-fetch-specialist_build-coder_f54cd0
+  by: 2027-01-01_1943_hydro-fetch-specialist_build-reviewer_970d59
+  looked_at: read against steps.py, run_pages.py, start_files.py, by_hand.py, build.py, check.py, reading.py
+    and publish.yml; the three fates, the four marks, the expiry of a run by hand and the stop of a trial
+    without a reading are as written
+  editor: 2027-01-01_1943_hydro-fetch-specialist_build-reviewer_970d59
   led_to: unchanged
 - passage:
     page: docs/contributing/pages.md
     name: what-the-checks-ask
   thing: file:scripts/check.py
-  passage_is: 0d821d825ac30e6b
+  passage_is: 43036106ea51600e
   thing_is:
-    text: b985ccf38a24ea9e
+    text: 09bcc3342aa35bf8
     allowed: 74234e98afe7498f
     default: 74234e98afe7498f
     value_version: 74234e98afe7498f
     code: {}
     uses: {}
-  change_by: claude-sonnet-5-6 page repair
-  by: claude-sonnet-5-6 editor, 2026-12-31
-  looked_at: judged the passage's changes in f55bc58 (unchanged sentences not rechecked); against scripts/check.py
-    (docs step), kinds.yaml and Terms.yml; other documentation scripts not reopened
-  editor: claude-sonnet-5-6 editor, 2026-12-31
+  change_by: 2027-01-01_1927_hydro-fetch-specialist_build-coder_f54cd0
+  by: 2027-01-01_1943_hydro-fetch-specialist_build-reviewer_970d59
+  looked_at: read against steps.py, run_pages.py, start_files.py, by_hand.py, build.py, check.py, reading.py
+    and publish.yml; the three fates, the four marks, the expiry of a run by hand and the stop of a trial
+    without a reading are as written
+  editor: 2027-01-01_1943_hydro-fetch-specialist_build-reviewer_970d59
   led_to: unchanged
 - passage:
     page: docs/contributing/pages.md
     name: what-the-checks-ask
   thing: file:scripts/docs/build.py
-  passage_is: 0d821d825ac30e6b
+  passage_is: 43036106ea51600e
   thing_is:
-    text: 63eb67b85a0e6495
+    text: 47b17d8200d858f3
     allowed: 74234e98afe7498f
     default: 74234e98afe7498f
     value_version: 74234e98afe7498f
     code: {}
     uses: {}
-  change_by: claude-sonnet-5-6 page repair
-  by: claude-sonnet-5-6 editor, 2026-12-31
-  looked_at: judged the passage's changes in f55bc58 (unchanged sentences not rechecked); against scripts/check.py
-    (docs step), kinds.yaml and Terms.yml; other documentation scripts not reopened
-  editor: claude-sonnet-5-6 editor, 2026-12-31
+  change_by: 2027-01-01_1927_hydro-fetch-specialist_build-coder_f54cd0
+  by: 2027-01-01_1943_hydro-fetch-specialist_build-reviewer_970d59
+  looked_at: read against steps.py, run_pages.py, start_files.py, by_hand.py, build.py, check.py, reading.py
+    and publish.yml; the three fates, the four marks, the expiry of a run by hand and the stop of a trial
+    without a reading are as written
+  editor: 2027-01-01_1943_hydro-fetch-specialist_build-reviewer_970d59
   led_to: unchanged
 - passage:
     page: docs/contributing/pages.md
     name: what-the-checks-ask
   thing: file:scripts/docs/repeats.py
-  passage_is: 0d821d825ac30e6b
+  passage_is: 43036106ea51600e
   thing_is:
     text: 46638bdb2737484f
     allowed: 74234e98afe7498f
@@ -748,17 +845,18 @@ confirmations:
     value_version: 74234e98afe7498f
     code: {}
     uses: {}
-  change_by: claude-sonnet-5-6 page repair
-  by: claude-sonnet-5-6 editor, 2026-12-31
-  looked_at: judged the passage's changes in f55bc58 (unchanged sentences not rechecked); against scripts/check.py
-    (docs step), kinds.yaml and Terms.yml; other documentation scripts not reopened
-  editor: claude-sonnet-5-6 editor, 2026-12-31
+  change_by: 2027-01-01_1927_hydro-fetch-specialist_build-coder_f54cd0
+  by: 2027-01-01_1943_hydro-fetch-specialist_build-reviewer_970d59
+  looked_at: read against steps.py, run_pages.py, start_files.py, by_hand.py, build.py, check.py, reading.py
+    and publish.yml; the three fates, the four marks, the expiry of a run by hand and the stop of a trial
+    without a reading are as written
+  editor: 2027-01-01_1943_hydro-fetch-specialist_build-reviewer_970d59
   led_to: unchanged
 - passage:
     page: docs/contributing/pages.md
     name: what-the-checks-ask
   thing: file:scripts/docs/review.py
-  passage_is: 0d821d825ac30e6b
+  passage_is: 43036106ea51600e
   thing_is:
     text: d865360b491eb633
     allowed: 74234e98afe7498f
@@ -766,17 +864,18 @@ confirmations:
     value_version: 74234e98afe7498f
     code: {}
     uses: {}
-  change_by: claude-sonnet-5-6 page repair
-  by: claude-sonnet-5-6 editor, 2026-12-31
-  looked_at: judged the passage's changes in f55bc58 (unchanged sentences not rechecked); against scripts/check.py
-    (docs step), kinds.yaml and Terms.yml; other documentation scripts not reopened
-  editor: claude-sonnet-5-6 editor, 2026-12-31
+  change_by: 2027-01-01_1927_hydro-fetch-specialist_build-coder_f54cd0
+  by: 2027-01-01_1943_hydro-fetch-specialist_build-reviewer_970d59
+  looked_at: read against steps.py, run_pages.py, start_files.py, by_hand.py, build.py, check.py, reading.py
+    and publish.yml; the three fates, the four marks, the expiry of a run by hand and the stop of a trial
+    without a reading are as written
+  editor: 2027-01-01_1943_hydro-fetch-specialist_build-reviewer_970d59
   led_to: unchanged
 - passage:
     page: docs/contributing/pages.md
     name: what-the-checks-ask
   thing: file:scripts/docs/text_check.py
-  passage_is: 0d821d825ac30e6b
+  passage_is: 43036106ea51600e
   thing_is:
     text: 1bc08d24cf8feb18
     allowed: 74234e98afe7498f
@@ -784,11 +883,12 @@ confirmations:
     value_version: 74234e98afe7498f
     code: {}
     uses: {}
-  change_by: claude-sonnet-5-6 page repair
-  by: claude-sonnet-5-6 editor, 2026-12-31
-  looked_at: judged the passage's changes in f55bc58 (unchanged sentences not rechecked); against scripts/check.py
-    (docs step), kinds.yaml and Terms.yml; other documentation scripts not reopened
-  editor: claude-sonnet-5-6 editor, 2026-12-31
+  change_by: 2027-01-01_1927_hydro-fetch-specialist_build-coder_f54cd0
+  by: 2027-01-01_1943_hydro-fetch-specialist_build-reviewer_970d59
+  looked_at: read against steps.py, run_pages.py, start_files.py, by_hand.py, build.py, check.py, reading.py
+    and publish.yml; the three fates, the four marks, the expiry of a run by hand and the stop of a trial
+    without a reading are as written
+  editor: 2027-01-01_1943_hydro-fetch-specialist_build-reviewer_970d59
   led_to: unchanged
 - passage:
     page: docs/contributing/pages.md
@@ -796,17 +896,18 @@ confirmations:
   thing: file:docs/pages.yaml
   passage_is: e3e6c18f6e36412a
   thing_is:
-    text: c501ddb2a9188f19
+    text: 98172fdc332f5735
     allowed: 74234e98afe7498f
     default: 74234e98afe7498f
     value_version: 74234e98afe7498f
     code: {}
     uses: {}
-  change_by: hydro-fetch-builder-sonnet-5-6-bg
-  by: 2027-01-01_0124_hydro-fetch-specialist_build-reviewer_c46427
-  looked_at: 'Read the passage against the diff of file:docs/pages.yaml since the last confirmation (changed:
-    text); what it says still holds.'
-  editor: 2027-01-01_0124_hydro-fetch-specialist_build-reviewer_c46427
+  change_by: 2027-01-01_1927_hydro-fetch-specialist_build-coder_f54cd0
+  by: 2027-01-01_1943_hydro-fetch-specialist_build-reviewer_970d59
+  looked_at: read against steps.py, run_pages.py, start_files.py, by_hand.py, build.py, check.py, reading.py
+    and publish.yml; the three fates, the four marks, the expiry of a run by hand and the stop of a trial
+    without a reading are as written
+  editor: 2027-01-01_1943_hydro-fetch-specialist_build-reviewer_970d59
   led_to: unchanged
 - passage:
     page: docs/contributing/pages.md
@@ -814,17 +915,18 @@ confirmations:
   thing: file:scripts/docs/build.py
   passage_is: e3e6c18f6e36412a
   thing_is:
-    text: 63eb67b85a0e6495
+    text: 47b17d8200d858f3
     allowed: 74234e98afe7498f
     default: 74234e98afe7498f
     value_version: 74234e98afe7498f
     code: {}
     uses: {}
-  change_by: 2026-12-31_1942_hydro-fetch-specialist_build-coder_ac5319
-  by: 2026-12-31_1948_hydro-fetch-specialist_build-reviewer_1b0c25
-  looked_at: the passages against the diff b0a436f..0e10182 of publish.yml, scripts/docs/reading.py, review.py's
-    commands and checks, build.py's page list and special forms, passages.py's keys and check.py's steps
-  editor: 2026-12-31_1948_hydro-fetch-specialist_build-reviewer_1b0c25
+  change_by: 2027-01-01_1927_hydro-fetch-specialist_build-coder_f54cd0
+  by: 2027-01-01_1943_hydro-fetch-specialist_build-reviewer_970d59
+  looked_at: read against steps.py, run_pages.py, start_files.py, by_hand.py, build.py, check.py, reading.py
+    and publish.yml; the three fates, the four marks, the expiry of a run by hand and the stop of a trial
+    without a reading are as written
+  editor: 2027-01-01_1943_hydro-fetch-specialist_build-reviewer_970d59
   led_to: unchanged
 - passage:
     page: docs/extending.md
@@ -1366,81 +1468,82 @@ confirmations:
     page: docs/installation.md
     name: build-the-documentation
   thing: file:pyproject.toml
-  passage_is: 10e10e0164eee164
+  passage_is: fadf9ae6a71c81d7
   thing_is:
-    text: ccab62ca8be0f00c
+    text: 65ee4577e01cbabd
     allowed: 74234e98afe7498f
     default: 74234e98afe7498f
     value_version: 74234e98afe7498f
     code: {}
     uses: {}
-  change_by: hydro-fetch-builder-sonnet-5-6-bg
-  by: 2027-01-01_0124_hydro-fetch-specialist_build-reviewer_c46427
-  looked_at: 'Read the passage against the diff of file:pyproject.toml since the last confirmation (changed:
-    text); what it says still holds.'
-  editor: 2027-01-01_0124_hydro-fetch-specialist_build-reviewer_c46427
+  change_by: 2027-01-01_1927_hydro-fetch-specialist_build-coder_f54cd0
+  by: 2027-01-01_1943_hydro-fetch-specialist_build-reviewer_970d59
+  looked_at: ran the two commands of the block in a clone of f968da2; the site was built in build/docs/site/.
+    The change in what build.py uses further down (divergence_ledger.Ledger) touches no claim of the passage
+  editor: 2027-01-01_1943_hydro-fetch-specialist_build-reviewer_970d59
   led_to: unchanged
 - passage:
     page: docs/installation.md
     name: build-the-documentation
   thing: script:scripts/docs/build.py
-  passage_is: 10e10e0164eee164
+  passage_is: fadf9ae6a71c81d7
   thing_is:
-    text: d11c58cbb01c07c6
+    text: 4da13b5d290aaf70
     allowed: 74234e98afe7498f
     default: 74234e98afe7498f
     value_version: 74234e98afe7498f
     code:
-      scripts/docs/build.py: 73d88a9f271569ae
+      scripts/docs/build.py: 6a14b15d643d24e1
     uses:
       hydro_fetch.acquisition.checked_store.CheckedStore: d3b5b610750f06c6
+      hydro_fetch.equivalence.divergence_ledger.Ledger: b5a4c233ea201633
       hydro_fetch.equivalence.red_on_arrival.RunReport: b8d31e283ea27eb0
       hydro_fetch.equivalence.red_on_arrival.Table: 430f4f05f2ee0f5a
       hydro_fetch.equivalence.register.Row: 93815bb7c2d1b762
       hydro_fetch.product.identity.Identity: 8bd82613319c0dae
       hydro_fetch.product.identity.MethodStep: a61c5b048bf09d34
       hydro_fetch.product.identity.SourceEntry: 2bb2a117c841a0dd
-  change_by: writer
-  by: editor
-  looked_at: 'The passage read against the branch: options.yaml, the acquisition command and the changed
-    functions it reaches.'
-  editor: editor
+  change_by: 2027-01-01_1927_hydro-fetch-specialist_build-coder_f54cd0
+  by: 2027-01-01_1943_hydro-fetch-specialist_build-reviewer_970d59
+  looked_at: ran the two commands of the block in a clone of f968da2; the site was built in build/docs/site/.
+    The change in what build.py uses further down (divergence_ledger.Ledger) touches no claim of the passage
+  editor: 2027-01-01_1943_hydro-fetch-specialist_build-reviewer_970d59
   led_to: unchanged
 - passage:
     page: docs/installation.md
     name: install-a-release
   thing: file:.github/workflows/publish.yml
-  passage_is: bfa166717c4355d7
+  passage_is: 5fd564ef2783e813
   thing_is:
-    text: db7311d0e44367c8
+    text: ac2b41aee9d3e685
     allowed: 74234e98afe7498f
     default: 74234e98afe7498f
     value_version: 74234e98afe7498f
     code: {}
     uses: {}
-  change_by: claude-sonnet-5-6 page repair
-  by: claude-sonnet-5-6 editor, 2026-12-31
-  looked_at: judged the passage's changes in f55bc58 (unchanged sentences not rechecked); against src/hydro_fetch/__init__.py
-    at tag v0.1.0
-  editor: claude-sonnet-5-6 editor, 2026-12-31
+  change_by: 2027-01-01_1927_hydro-fetch-specialist_build-coder_f54cd0
+  by: 2027-01-01_1943_hydro-fetch-specialist_build-reviewer_970d59
+  looked_at: read against publish.yml, pyproject.toml; the change of those files adds the documentation
+    jobs and the groups of the steps and changes no claim of the passage
+  editor: 2027-01-01_1943_hydro-fetch-specialist_build-reviewer_970d59
   led_to: unchanged
 - passage:
     page: docs/installation.md
     name: install-a-release
   thing: file:pyproject.toml
-  passage_is: bfa166717c4355d7
+  passage_is: 5fd564ef2783e813
   thing_is:
-    text: ccab62ca8be0f00c
+    text: 65ee4577e01cbabd
     allowed: 74234e98afe7498f
     default: 74234e98afe7498f
     value_version: 74234e98afe7498f
     code: {}
     uses: {}
-  change_by: hydro-fetch-builder-sonnet-5-6-bg
-  by: 2027-01-01_0124_hydro-fetch-specialist_build-reviewer_c46427
-  looked_at: 'Read the passage against the diff of file:pyproject.toml since the last confirmation (changed:
-    text); what it says still holds.'
-  editor: 2027-01-01_0124_hydro-fetch-specialist_build-reviewer_c46427
+  change_by: 2027-01-01_1927_hydro-fetch-specialist_build-coder_f54cd0
+  by: 2027-01-01_1943_hydro-fetch-specialist_build-reviewer_970d59
+  looked_at: read against publish.yml, pyproject.toml; the change of those files adds the documentation
+    jobs and the groups of the steps and changes no claim of the passage
+  editor: 2027-01-01_1943_hydro-fetch-specialist_build-reviewer_970d59
   led_to: unchanged
 - passage:
     page: docs/installation.md
@@ -1448,23 +1551,23 @@ confirmations:
   thing: file:pyproject.toml
   passage_is: da2e4be1a393af2c
   thing_is:
-    text: ccab62ca8be0f00c
+    text: 65ee4577e01cbabd
     allowed: 74234e98afe7498f
     default: 74234e98afe7498f
     value_version: 74234e98afe7498f
     code: {}
     uses: {}
-  change_by: hydro-fetch-builder-sonnet-5-6-bg
-  by: 2027-01-01_0124_hydro-fetch-specialist_build-reviewer_c46427
-  looked_at: 'Read the passage against the diff of file:pyproject.toml since the last confirmation (changed:
-    text); what it says still holds.'
-  editor: 2027-01-01_0124_hydro-fetch-specialist_build-reviewer_c46427
+  change_by: 2027-01-01_1927_hydro-fetch-specialist_build-coder_f54cd0
+  by: 2027-01-01_1943_hydro-fetch-specialist_build-reviewer_970d59
+  looked_at: read against publish.yml, pyproject.toml; the change of those files adds the documentation
+    jobs and the groups of the steps and changes no claim of the passage
+  editor: 2027-01-01_1943_hydro-fetch-specialist_build-reviewer_970d59
   led_to: unchanged
 - passage:
     page: docs/limits.md
     name: first-example
   thing: file:src/hydro_fetch/product/emit.py
-  passage_is: 472f9b872b41e99f
+  passage_is: 8bf1f884db22d06b
   thing_is:
     text: a5e355619d43e8c8
     allowed: 74234e98afe7498f
@@ -1472,11 +1575,10 @@ confirmations:
     value_version: 74234e98afe7498f
     code: {}
     uses: {}
-  change_by: claude-sonnet-5-6 page repair
-  by: claude-sonnet-5-6 editor, 2026-12-31
-  looked_at: judged the passage's changes in f55bc58 (unchanged sentences not rechecked); against options.yaml,
-    emit.py, query/command.py and the head of orchestration/steps.py
-  editor: claude-sonnet-5-6 editor, 2026-12-31
+  change_by: 2027-01-01_1927_hydro-fetch-specialist_build-coder_f54cd0
+  by: 2027-01-01_1943_hydro-fetch-specialist_build-reviewer_970d59
+  looked_at: emit.py is as described; pages now offer made-up products, as the passage says
+  editor: 2027-01-01_1943_hydro-fetch-specialist_build-reviewer_970d59
   led_to: unchanged
 - passage:
     page: docs/limits.md
@@ -1715,7 +1817,7 @@ confirmations:
     page: docs/projects.md
     name: coverage-listing
   thing: script:src/hydro_fetch/query/span.py
-  passage_is: 169e313273494484
+  passage_is: 95b62f186f1cbd9d
   thing_is:
     text: 6fb8ec19b98482fc
     allowed: 74234e98afe7498f
@@ -1727,12 +1829,12 @@ confirmations:
       hydro_fetch.acquisition.checked_store.CheckedStore: d3b5b610750f06c6
       hydro_fetch.equivalence.red_on_arrival.Table: 430f4f05f2ee0f5a
       hydro_fetch.equivalence.register.Row: 93815bb7c2d1b762
-  change_by: writer
-  by: editor
-  looked_at: 'The passage read against the branch: options.yaml, the acquisition command and the changed
-    functions it reaches.'
-  editor: editor
-  led_to: corrected
+  change_by: 2027-01-01_1927_hydro-fetch-specialist_build-coder_f54cd0
+  by: 2027-01-01_1943_hydro-fetch-specialist_build-reviewer_970d59
+  looked_at: read against the built page; the example resolves with mrms_v12 and prints the verdicts the
+    prose explains; the keys and rules described are unchanged
+  editor: 2027-01-01_1943_hydro-fetch-specialist_build-reviewer_970d59
+  led_to: unchanged
 - passage:
     page: docs/projects.md
     name: projects-and-requests
@@ -1901,7 +2003,7 @@ confirmations:
     page: docs/projects.md
     name: the-command
   thing: script:src/hydro_fetch/query/command.py
-  passage_is: 05615998e0609102
+  passage_is: 20fb00427b24dcab
   thing_is:
     text: 4bd19b0c9b221ee8
     allowed: 74234e98afe7498f
@@ -1926,17 +2028,17 @@ confirmations:
       hydro_fetch.query.verdict.Verdict: 68406af5952faf8e
       hydro_fetch.query.verdict.judge: 43ecfb2d02055c2c
       hydro_fetch.query.verdict.judge_raw: 4fddb2f16b772c23
-  change_by: writer
-  by: editor
-  looked_at: 'The passage read against the branch: options.yaml, the acquisition command and the changed
-    functions it reaches.'
-  editor: editor
-  led_to: corrected
+  change_by: 2027-01-01_1927_hydro-fetch-specialist_build-coder_f54cd0
+  by: 2027-01-01_1943_hydro-fetch-specialist_build-reviewer_970d59
+  looked_at: read against the built page; the example resolves with mrms_v12 and prints the verdicts the
+    prose explains; the keys and rules described are unchanged
+  editor: 2027-01-01_1943_hydro-fetch-specialist_build-reviewer_970d59
+  led_to: unchanged
 - passage:
     page: docs/projects.md
     name: the-command
   thing: script:src/hydro_fetch/query/request.py
-  passage_is: 05615998e0609102
+  passage_is: 20fb00427b24dcab
   thing_is:
     text: 744e5f39545e1885
     allowed: 74234e98afe7498f
@@ -2015,12 +2117,12 @@ confirmations:
       hydro_fetch.query.span.input_days: 6aed3c35bb97d37e
       hydro_fetch.query.span.product_day_state: 2e793b21709caa0e
       hydro_fetch.query.verdict.input_need: 9bc1b12aa9657a21
-  change_by: writer
-  by: editor
-  looked_at: 'The passage read against the branch: options.yaml, the acquisition command and the changed
-    functions it reaches.'
-  editor: editor
-  led_to: corrected
+  change_by: 2027-01-01_1927_hydro-fetch-specialist_build-coder_f54cd0
+  by: 2027-01-01_1943_hydro-fetch-specialist_build-reviewer_970d59
+  looked_at: read against the built page; the example resolves with mrms_v12 and prints the verdicts the
+    prose explains; the keys and rules described are unchanged
+  editor: 2027-01-01_1943_hydro-fetch-specialist_build-reviewer_970d59
+  led_to: unchanged
 - passage:
     page: docs/projects.md
     name: the-folder-for-projects
@@ -2173,7 +2275,7 @@ confirmations:
     page: docs/projects.md
     name: wanted-results
   thing: project-file:periods.end
-  passage_is: 8c87ab0c711f9f23
+  passage_is: 43287bb94ecdcfd1
   thing_is:
     text: 5b4bba25d2ecc0ee
     allowed: e9e5c1c9e4f62773
@@ -2192,17 +2294,17 @@ confirmations:
       hydro_fetch.query.rules._Problem: 539b69df8212106a
       hydro_fetch.query.rules.rule: 7e9081a12b21d864
       hydro_fetch.query.rules.validated: bca8f2738d1a85c1
-  change_by: writer
-  by: editor
-  looked_at: read the passage against the new refusal of a method or reducer of another decision; no statement
-    in it differs
-  editor: editor
+  change_by: 2027-01-01_1927_hydro-fetch-specialist_build-coder_f54cd0
+  by: 2027-01-01_1943_hydro-fetch-specialist_build-reviewer_970d59
+  looked_at: read against the built page; the example resolves with mrms_v12 and prints the verdicts the
+    prose explains; the keys and rules described are unchanged
+  editor: 2027-01-01_1943_hydro-fetch-specialist_build-reviewer_970d59
   led_to: unchanged
 - passage:
     page: docs/projects.md
     name: wanted-results
   thing: project-file:periods.name
-  passage_is: 8c87ab0c711f9f23
+  passage_is: 43287bb94ecdcfd1
   thing_is:
     text: cd787967ca03dbcc
     allowed: 74264ac62e868e5d
@@ -2222,17 +2324,17 @@ confirmations:
       hydro_fetch.query.rules._Problem: 539b69df8212106a
       hydro_fetch.query.rules.rule: 7e9081a12b21d864
       hydro_fetch.query.rules.validated: bca8f2738d1a85c1
-  change_by: writer
-  by: editor
-  looked_at: 'The passage read against the branch: options.yaml, the acquisition command and the changed
-    functions it reaches.'
-  editor: editor
-  led_to: corrected
+  change_by: 2027-01-01_1927_hydro-fetch-specialist_build-coder_f54cd0
+  by: 2027-01-01_1943_hydro-fetch-specialist_build-reviewer_970d59
+  looked_at: read against the built page; the example resolves with mrms_v12 and prints the verdicts the
+    prose explains; the keys and rules described are unchanged
+  editor: 2027-01-01_1943_hydro-fetch-specialist_build-reviewer_970d59
+  led_to: unchanged
 - passage:
     page: docs/projects.md
     name: wanted-results
   thing: project-file:periods.start
-  passage_is: 8c87ab0c711f9f23
+  passage_is: 43287bb94ecdcfd1
   thing_is:
     text: 1ac7fcb6acef949c
     allowed: e9e5c1c9e4f62773
@@ -2251,17 +2353,17 @@ confirmations:
       hydro_fetch.query.rules._Problem: 539b69df8212106a
       hydro_fetch.query.rules.rule: 7e9081a12b21d864
       hydro_fetch.query.rules.validated: bca8f2738d1a85c1
-  change_by: writer
-  by: editor
-  looked_at: read the passage against the new refusal of a method or reducer of another decision; no statement
-    in it differs
-  editor: editor
+  change_by: 2027-01-01_1927_hydro-fetch-specialist_build-coder_f54cd0
+  by: 2027-01-01_1943_hydro-fetch-specialist_build-reviewer_970d59
+  looked_at: read against the built page; the example resolves with mrms_v12 and prints the verdicts the
+    prose explains; the keys and rules described are unchanged
+  editor: 2027-01-01_1943_hydro-fetch-specialist_build-reviewer_970d59
   led_to: unchanged
 - passage:
     page: docs/projects.md
     name: wanted-results
   thing: project-file:wanted_results.alignment
-  passage_is: 8c87ab0c711f9f23
+  passage_is: 43287bb94ecdcfd1
   thing_is:
     text: f354ca3067bd007c
     allowed: 5124646c8e9401dc
@@ -2287,17 +2389,17 @@ confirmations:
       hydro_fetch.query.rules._checked_entries: a042ebf68a77ed96
       hydro_fetch.query.rules.rule: 7e9081a12b21d864
       hydro_fetch.query.rules.validated: bca8f2738d1a85c1
-  change_by: writer
-  by: editor
-  looked_at: 'The passage read against the branch: options.yaml, the acquisition command and the changed
-    functions it reaches.'
-  editor: editor
-  led_to: corrected
+  change_by: 2027-01-01_1927_hydro-fetch-specialist_build-coder_f54cd0
+  by: 2027-01-01_1943_hydro-fetch-specialist_build-reviewer_970d59
+  looked_at: read against the built page; the example resolves with mrms_v12 and prints the verdicts the
+    prose explains; the keys and rules described are unchanged
+  editor: 2027-01-01_1943_hydro-fetch-specialist_build-reviewer_970d59
+  led_to: unchanged
 - passage:
     page: docs/projects.md
     name: wanted-results
   thing: project-file:wanted_results.options
-  passage_is: 8c87ab0c711f9f23
+  passage_is: 43287bb94ecdcfd1
   thing_is:
     text: 6d80503d0ab6b7c3
     allowed: 8d1d5b9f06febd62
@@ -2323,17 +2425,17 @@ confirmations:
       hydro_fetch.query.rules._checked_entries: a042ebf68a77ed96
       hydro_fetch.query.rules.rule: 7e9081a12b21d864
       hydro_fetch.query.rules.validated: bca8f2738d1a85c1
-  change_by: writer
-  by: editor
-  looked_at: 'The passage read against the branch: options.yaml, the acquisition command and the changed
-    functions it reaches.'
-  editor: editor
-  led_to: corrected
+  change_by: 2027-01-01_1927_hydro-fetch-specialist_build-coder_f54cd0
+  by: 2027-01-01_1943_hydro-fetch-specialist_build-reviewer_970d59
+  looked_at: read against the built page; the example resolves with mrms_v12 and prints the verdicts the
+    prose explains; the keys and rules described are unchanged
+  editor: 2027-01-01_1943_hydro-fetch-specialist_build-reviewer_970d59
+  led_to: unchanged
 - passage:
     page: docs/projects.md
     name: wanted-results
   thing: project-file:wanted_results.options.limits
-  passage_is: 8c87ab0c711f9f23
+  passage_is: 43287bb94ecdcfd1
   thing_is:
     text: aaa0b0c93a18e80b
     allowed: 5124646c8e9401dc
@@ -2345,17 +2447,17 @@ confirmations:
       hydro_fetch.query.config._preserved_of: 7c530514e12135e3
       hydro_fetch.query.config._registry_of: 17e7777c4a1714e7
       hydro_fetch.query.rules.validated: bca8f2738d1a85c1
-  change_by: writer
-  by: editor
-  looked_at: read the passage against the new refusal of a method or reducer of another decision; no statement
-    in it differs
-  editor: editor
+  change_by: 2027-01-01_1927_hydro-fetch-specialist_build-coder_f54cd0
+  by: 2027-01-01_1943_hydro-fetch-specialist_build-reviewer_970d59
+  looked_at: read against the built page; the example resolves with mrms_v12 and prints the verdicts the
+    prose explains; the keys and rules described are unchanged
+  editor: 2027-01-01_1943_hydro-fetch-specialist_build-reviewer_970d59
   led_to: unchanged
 - passage:
     page: docs/projects.md
     name: wanted-results
   thing: project-file:wanted_results.periods
-  passage_is: 8c87ab0c711f9f23
+  passage_is: 43287bb94ecdcfd1
   thing_is:
     text: ec825ce13d0f57b7
     allowed: 164c1a88fff4b475
@@ -2386,17 +2488,17 @@ confirmations:
       hydro_fetch.query.rules._checked_entries: a042ebf68a77ed96
       hydro_fetch.query.rules.rule: 7e9081a12b21d864
       hydro_fetch.query.rules.validated: bca8f2738d1a85c1
-  change_by: writer
-  by: editor
-  looked_at: 'The passage read against the branch: options.yaml, the acquisition command and the changed
-    functions it reaches.'
-  editor: editor
-  led_to: corrected
+  change_by: 2027-01-01_1927_hydro-fetch-specialist_build-coder_f54cd0
+  by: 2027-01-01_1943_hydro-fetch-specialist_build-reviewer_970d59
+  looked_at: read against the built page; the example resolves with mrms_v12 and prints the verdicts the
+    prose explains; the keys and rules described are unchanged
+  editor: 2027-01-01_1943_hydro-fetch-specialist_build-reviewer_970d59
+  led_to: unchanged
 - passage:
     page: docs/projects.md
     name: wanted-results
   thing: project-file:wanted_results.products
-  passage_is: 8c87ab0c711f9f23
+  passage_is: 43287bb94ecdcfd1
   thing_is:
     text: 6743818e414deed7
     allowed: a17a0c0b8aa44600
@@ -2427,17 +2529,17 @@ confirmations:
       hydro_fetch.query.rules._labels: e626dd46f4c0c589
       hydro_fetch.query.rules.rule: 7e9081a12b21d864
       hydro_fetch.query.rules.validated: bca8f2738d1a85c1
-  change_by: writer
-  by: editor
-  looked_at: 'The passage read against the branch: options.yaml, the acquisition command and the changed
-    functions it reaches.'
-  editor: editor
-  led_to: corrected
+  change_by: 2027-01-01_1927_hydro-fetch-specialist_build-coder_f54cd0
+  by: 2027-01-01_1943_hydro-fetch-specialist_build-reviewer_970d59
+  looked_at: read against the built page; the example resolves with mrms_v12 and prints the verdicts the
+    prose explains; the keys and rules described are unchanged
+  editor: 2027-01-01_1943_hydro-fetch-specialist_build-reviewer_970d59
+  led_to: unchanged
 - passage:
     page: docs/projects.md
     name: wanted-results
   thing: project-file:wanted_results.smallest_share
-  passage_is: 8c87ab0c711f9f23
+  passage_is: 43287bb94ecdcfd1
   thing_is:
     text: 5bef17c38bae1d25
     allowed: 420b9b9222cd4530
@@ -2450,17 +2552,17 @@ confirmations:
       hydro_fetch.query.config._preserved_of: 7c530514e12135e3
       hydro_fetch.query.config._registry_of: 17e7777c4a1714e7
       hydro_fetch.query.rules.validated: bca8f2738d1a85c1
-  change_by: writer
-  by: editor
-  looked_at: read the passage against the new refusal of a method or reducer of another decision; no statement
-    in it differs
-  editor: editor
+  change_by: 2027-01-01_1927_hydro-fetch-specialist_build-coder_f54cd0
+  by: 2027-01-01_1943_hydro-fetch-specialist_build-reviewer_970d59
+  looked_at: read against the built page; the example resolves with mrms_v12 and prints the verdicts the
+    prose explains; the keys and rules described are unchanged
+  editor: 2027-01-01_1943_hydro-fetch-specialist_build-reviewer_970d59
   led_to: unchanged
 - passage:
     page: docs/projects.md
     name: wanted-results
   thing: rule:step_choice_fits_the_registry
-  passage_is: 8c87ab0c711f9f23
+  passage_is: 43287bb94ecdcfd1
   thing_is:
     text: 492bdb0f9853f90f
     allowed: 74234e98afe7498f
@@ -2477,17 +2579,17 @@ confirmations:
       hydro_fetch.query.rules._FETCH: 559e01b95cbbe179
       hydro_fetch.query.rules._Problem: 539b69df8212106a
       hydro_fetch.query.rules.rule: 7e9081a12b21d864
-  change_by: writer
-  by: editor
-  looked_at: 'The passage read against the branch: options.yaml, the acquisition command and the changed
-    functions it reaches.'
-  editor: editor
-  led_to: corrected
+  change_by: 2027-01-01_1927_hydro-fetch-specialist_build-coder_f54cd0
+  by: 2027-01-01_1943_hydro-fetch-specialist_build-reviewer_970d59
+  looked_at: read against the built page; the example resolves with mrms_v12 and prints the verdicts the
+    prose explains; the keys and rules described are unchanged
+  editor: 2027-01-01_1943_hydro-fetch-specialist_build-reviewer_970d59
+  led_to: unchanged
 - passage:
     page: docs/projects.md
     name: wanted-results
   thing: rule:wanted_result_fits_its_products
-  passage_is: 8c87ab0c711f9f23
+  passage_is: 43287bb94ecdcfd1
   thing_is:
     text: c1786beec7f0283b
     allowed: 74234e98afe7498f
@@ -2509,17 +2611,17 @@ confirmations:
       hydro_fetch.query.rules._Problem: 539b69df8212106a
       hydro_fetch.query.rules._checked_entries: a042ebf68a77ed96
       hydro_fetch.query.rules.rule: 7e9081a12b21d864
-  change_by: writer
-  by: editor
-  looked_at: 'The passage read against the branch: options.yaml, the acquisition command and the changed
-    functions it reaches.'
-  editor: editor
-  led_to: corrected
+  change_by: 2027-01-01_1927_hydro-fetch-specialist_build-coder_f54cd0
+  by: 2027-01-01_1943_hydro-fetch-specialist_build-reviewer_970d59
+  looked_at: read against the built page; the example resolves with mrms_v12 and prints the verdicts the
+    prose explains; the keys and rules described are unchanged
+  editor: 2027-01-01_1943_hydro-fetch-specialist_build-reviewer_970d59
+  led_to: unchanged
 - passage:
     page: docs/projects.md
     name: worked-example
   thing: machine-file:outputs_root
-  passage_is: a186cc1c7b3ed1f6
+  passage_is: a004f573a943f5ca
   thing_is:
     text: 54b9645319356f81
     allowed: 12ad3ec3d9e6b420
@@ -2530,17 +2632,17 @@ confirmations:
       hydro_fetch.query.machine_file._Part._stated: 300ae169538b68bd
     uses:
       hydro_fetch.query.rules.validated: bca8f2738d1a85c1
-  change_by: writer
-  by: editor
-  looked_at: 'The passage read against the branch: options.yaml, the acquisition command and the changed
-    functions it reaches.'
-  editor: editor
-  led_to: corrected
+  change_by: 2027-01-01_1927_hydro-fetch-specialist_build-coder_f54cd0
+  by: 2027-01-01_1943_hydro-fetch-specialist_build-reviewer_970d59
+  looked_at: read against the built page; the example resolves with mrms_v12 and prints the verdicts the
+    prose explains; the keys and rules described are unchanged
+  editor: 2027-01-01_1943_hydro-fetch-specialist_build-reviewer_970d59
+  led_to: unchanged
 - passage:
     page: docs/projects.md
     name: worked-example
   thing: machine-file:stores
-  passage_is: a186cc1c7b3ed1f6
+  passage_is: a004f573a943f5ca
   thing_is:
     text: 09a7f23026dd6c9d
     allowed: 5da42c5869d2df9f
@@ -2554,17 +2656,17 @@ confirmations:
     uses:
       hydro_fetch.query.rules.validated: bca8f2738d1a85c1
       hydro_fetch.query.store_list.NAME_PATTERN: 37bed0f3177ccd79
-  change_by: writer
-  by: editor
-  looked_at: 'The passage read against the branch: options.yaml, the acquisition command and the changed
-    functions it reaches.'
-  editor: editor
-  led_to: corrected
+  change_by: 2027-01-01_1927_hydro-fetch-specialist_build-coder_f54cd0
+  by: 2027-01-01_1943_hydro-fetch-specialist_build-reviewer_970d59
+  looked_at: read against the built page; the example resolves with mrms_v12 and prints the verdicts the
+    prose explains; the keys and rules described are unchanged
+  editor: 2027-01-01_1943_hydro-fetch-specialist_build-reviewer_970d59
+  led_to: unchanged
 - passage:
     page: docs/projects.md
     name: worked-example
   thing: project-file:excluded_periods
-  passage_is: a186cc1c7b3ed1f6
+  passage_is: a004f573a943f5ca
   thing_is:
     text: caf7269681dc06a3
     allowed: fe32e18dc4308bc5
@@ -2576,17 +2678,17 @@ confirmations:
       hydro_fetch.query.config._preserved_of: 7c530514e12135e3
       hydro_fetch.query.config._registry_of: 17e7777c4a1714e7
       hydro_fetch.query.rules.validated: bca8f2738d1a85c1
-  change_by: writer
-  by: editor
-  looked_at: 'The passage read against the branch: options.yaml, the acquisition command and the changed
-    functions it reaches.'
-  editor: editor
-  led_to: corrected
+  change_by: 2027-01-01_1927_hydro-fetch-specialist_build-coder_f54cd0
+  by: 2027-01-01_1943_hydro-fetch-specialist_build-reviewer_970d59
+  looked_at: read against the built page; the example resolves with mrms_v12 and prints the verdicts the
+    prose explains; the keys and rules described are unchanged
+  editor: 2027-01-01_1943_hydro-fetch-specialist_build-reviewer_970d59
+  led_to: unchanged
 - passage:
     page: docs/projects.md
     name: worked-example
   thing: project-file:extent
-  passage_is: a186cc1c7b3ed1f6
+  passage_is: a004f573a943f5ca
   thing_is:
     text: cb003ef5cd87310b
     allowed: 22b4e39f7422a6b5
@@ -2608,17 +2710,17 @@ confirmations:
       hydro_fetch.query.rules._entry_mappings: 967017f65c794cd9
       hydro_fetch.query.rules.rule: 7e9081a12b21d864
       hydro_fetch.query.rules.validated: bca8f2738d1a85c1
-  change_by: writer
-  by: editor
-  looked_at: 'The passage read against the branch: options.yaml, the acquisition command and the changed
-    functions it reaches.'
-  editor: editor
-  led_to: corrected
+  change_by: 2027-01-01_1927_hydro-fetch-specialist_build-coder_f54cd0
+  by: 2027-01-01_1943_hydro-fetch-specialist_build-reviewer_970d59
+  looked_at: read against the built page; the example resolves with mrms_v12 and prints the verdicts the
+    prose explains; the keys and rules described are unchanged
+  editor: 2027-01-01_1943_hydro-fetch-specialist_build-reviewer_970d59
+  led_to: unchanged
 - passage:
     page: docs/projects.md
     name: worked-example
   thing: project-file:location.buffer
-  passage_is: a186cc1c7b3ed1f6
+  passage_is: a004f573a943f5ca
   thing_is:
     text: c4f2c9274315377d
     allowed: 5124646c8e9401dc
@@ -2630,17 +2732,17 @@ confirmations:
       hydro_fetch.query.config._preserved_of: 7c530514e12135e3
       hydro_fetch.query.config._registry_of: 17e7777c4a1714e7
       hydro_fetch.query.rules.validated: bca8f2738d1a85c1
-  change_by: writer
-  by: editor
-  looked_at: 'The passage read against the branch: options.yaml, the acquisition command and the changed
-    functions it reaches.'
-  editor: editor
-  led_to: corrected
+  change_by: 2027-01-01_1927_hydro-fetch-specialist_build-coder_f54cd0
+  by: 2027-01-01_1943_hydro-fetch-specialist_build-reviewer_970d59
+  looked_at: read against the built page; the example resolves with mrms_v12 and prints the verdicts the
+    prose explains; the keys and rules described are unchanged
+  editor: 2027-01-01_1943_hydro-fetch-specialist_build-reviewer_970d59
+  led_to: unchanged
 - passage:
     page: docs/projects.md
     name: worked-example
   thing: project-file:location.points
-  passage_is: a186cc1c7b3ed1f6
+  passage_is: a004f573a943f5ca
   thing_is:
     text: 4c1b252b411414f2
     allowed: 74264ac62e868e5d
@@ -2652,17 +2754,17 @@ confirmations:
       hydro_fetch.query.config._preserved_of: 7c530514e12135e3
       hydro_fetch.query.config._registry_of: 17e7777c4a1714e7
       hydro_fetch.query.rules.validated: bca8f2738d1a85c1
-  change_by: writer
-  by: editor
-  looked_at: 'The passage read against the branch: options.yaml, the acquisition command and the changed
-    functions it reaches.'
-  editor: editor
-  led_to: corrected
+  change_by: 2027-01-01_1927_hydro-fetch-specialist_build-coder_f54cd0
+  by: 2027-01-01_1943_hydro-fetch-specialist_build-reviewer_970d59
+  looked_at: read against the built page; the example resolves with mrms_v12 and prints the verdicts the
+    prose explains; the keys and rules described are unchanged
+  editor: 2027-01-01_1943_hydro-fetch-specialist_build-reviewer_970d59
+  led_to: unchanged
 - passage:
     page: docs/projects.md
     name: worked-example
   thing: project-file:location.polygon
-  passage_is: a186cc1c7b3ed1f6
+  passage_is: a004f573a943f5ca
   thing_is:
     text: 112ebeca82f55394
     allowed: 74264ac62e868e5d
@@ -2674,17 +2776,17 @@ confirmations:
       hydro_fetch.query.config._preserved_of: 7c530514e12135e3
       hydro_fetch.query.config._registry_of: 17e7777c4a1714e7
       hydro_fetch.query.rules.validated: bca8f2738d1a85c1
-  change_by: writer
-  by: editor
-  looked_at: 'The passage read against the branch: options.yaml, the acquisition command and the changed
-    functions it reaches.'
-  editor: editor
-  led_to: corrected
+  change_by: 2027-01-01_1927_hydro-fetch-specialist_build-coder_f54cd0
+  by: 2027-01-01_1943_hydro-fetch-specialist_build-reviewer_970d59
+  looked_at: read against the built page; the example resolves with mrms_v12 and prints the verdicts the
+    prose explains; the keys and rules described are unchanged
+  editor: 2027-01-01_1943_hydro-fetch-specialist_build-reviewer_970d59
+  led_to: unchanged
 - passage:
     page: docs/projects.md
     name: worked-example
   thing: project-file:lost_days
-  passage_is: a186cc1c7b3ed1f6
+  passage_is: a004f573a943f5ca
   thing_is:
     text: d41ddab249743cec
     allowed: fe32e18dc4308bc5
@@ -2696,17 +2798,17 @@ confirmations:
       hydro_fetch.query.config._preserved_of: 7c530514e12135e3
       hydro_fetch.query.config._registry_of: 17e7777c4a1714e7
       hydro_fetch.query.rules.validated: bca8f2738d1a85c1
-  change_by: writer
-  by: editor
-  looked_at: 'The passage read against the branch: options.yaml, the acquisition command and the changed
-    functions it reaches.'
-  editor: editor
-  led_to: corrected
+  change_by: 2027-01-01_1927_hydro-fetch-specialist_build-coder_f54cd0
+  by: 2027-01-01_1943_hydro-fetch-specialist_build-reviewer_970d59
+  looked_at: read against the built page; the example resolves with mrms_v12 and prints the verdicts the
+    prose explains; the keys and rules described are unchanged
+  editor: 2027-01-01_1943_hydro-fetch-specialist_build-reviewer_970d59
+  led_to: unchanged
 - passage:
     page: docs/projects.md
     name: worked-example
   thing: project-file:products.*.datasets
-  passage_is: a186cc1c7b3ed1f6
+  passage_is: a004f573a943f5ca
   thing_is:
     text: 8a1b7934be4822f5
     allowed: 2b8bb2c3485032ed
@@ -2746,17 +2848,17 @@ confirmations:
       hydro_fetch.query.rules._reached: 7e3a5b08f0513ff4
       hydro_fetch.query.rules.rule: 7e9081a12b21d864
       hydro_fetch.query.rules.validated: bca8f2738d1a85c1
-  change_by: writer
-  by: editor
-  looked_at: 'The passage read against the branch: options.yaml, the acquisition command and the changed
-    functions it reaches.'
-  editor: editor
-  led_to: corrected
+  change_by: 2027-01-01_1927_hydro-fetch-specialist_build-coder_f54cd0
+  by: 2027-01-01_1943_hydro-fetch-specialist_build-reviewer_970d59
+  looked_at: read against the built page; the example resolves with mrms_v12 and prints the verdicts the
+    prose explains; the keys and rules described are unchanged
+  editor: 2027-01-01_1943_hydro-fetch-specialist_build-reviewer_970d59
+  led_to: unchanged
 - passage:
     page: docs/projects.md
     name: worked-example
   thing: project-file:products.*.input
-  passage_is: a186cc1c7b3ed1f6
+  passage_is: a004f573a943f5ca
   thing_is:
     text: 1004e43b4d7aa20a
     allowed: 74264ac62e868e5d
@@ -2784,17 +2886,17 @@ confirmations:
       hydro_fetch.query.rules._raw_edges: 3d1254fa46dcc86e
       hydro_fetch.query.rules.rule: 7e9081a12b21d864
       hydro_fetch.query.rules.validated: bca8f2738d1a85c1
-  change_by: writer
-  by: editor
-  looked_at: 'The passage read against the branch: options.yaml, the acquisition command and the changed
-    functions it reaches.'
-  editor: editor
-  led_to: corrected
+  change_by: 2027-01-01_1927_hydro-fetch-specialist_build-coder_f54cd0
+  by: 2027-01-01_1943_hydro-fetch-specialist_build-reviewer_970d59
+  looked_at: read against the built page; the example resolves with mrms_v12 and prints the verdicts the
+    prose explains; the keys and rules described are unchanged
+  editor: 2027-01-01_1943_hydro-fetch-specialist_build-reviewer_970d59
+  led_to: unchanged
 - passage:
     page: docs/projects.md
     name: worked-example
   thing: project-file:products.*.steps
-  passage_is: a186cc1c7b3ed1f6
+  passage_is: a004f573a943f5ca
   thing_is:
     text: d8cc77cbc3ef0b3a
     allowed: fe32e18dc4308bc5
@@ -2806,17 +2908,17 @@ confirmations:
       hydro_fetch.query.config._preserved_of: 7c530514e12135e3
       hydro_fetch.query.config._registry_of: 17e7777c4a1714e7
       hydro_fetch.query.rules.validated: bca8f2738d1a85c1
-  change_by: writer
-  by: editor
-  looked_at: 'The passage read against the branch: options.yaml, the acquisition command and the changed
-    functions it reaches.'
-  editor: editor
-  led_to: corrected
+  change_by: 2027-01-01_1927_hydro-fetch-specialist_build-coder_f54cd0
+  by: 2027-01-01_1943_hydro-fetch-specialist_build-reviewer_970d59
+  looked_at: read against the built page; the example resolves with mrms_v12 and prints the verdicts the
+    prose explains; the keys and rules described are unchanged
+  editor: 2027-01-01_1943_hydro-fetch-specialist_build-reviewer_970d59
+  led_to: unchanged
 - passage:
     page: docs/projects.md
     name: worked-example
   thing: project-file:raw_store
-  passage_is: a186cc1c7b3ed1f6
+  passage_is: a004f573a943f5ca
   thing_is:
     text: 4750c6ef72e65a52
     allowed: 74264ac62e868e5d
@@ -2841,17 +2943,17 @@ confirmations:
       hydro_fetch.query.rules._entry_mappings: 967017f65c794cd9
       hydro_fetch.query.rules.rule: 7e9081a12b21d864
       hydro_fetch.query.rules.validated: bca8f2738d1a85c1
-  change_by: writer
-  by: editor
-  looked_at: 'The passage read against the branch: options.yaml, the acquisition command and the changed
-    functions it reaches.'
-  editor: editor
-  led_to: corrected
+  change_by: 2027-01-01_1927_hydro-fetch-specialist_build-coder_f54cd0
+  by: 2027-01-01_1943_hydro-fetch-specialist_build-reviewer_970d59
+  looked_at: read against the built page; the example resolves with mrms_v12 and prints the verdicts the
+    prose explains; the keys and rules described are unchanged
+  editor: 2027-01-01_1943_hydro-fetch-specialist_build-reviewer_970d59
+  led_to: unchanged
 - passage:
     page: docs/projects.md
     name: worked-example
   thing: project-file:retain_raw
-  passage_is: a186cc1c7b3ed1f6
+  passage_is: a004f573a943f5ca
   thing_is:
     text: 3c4b6da777bd1bfb
     allowed: a5b031ab62bc416d
@@ -2863,17 +2965,17 @@ confirmations:
       hydro_fetch.query.config._preserved_of: 7c530514e12135e3
       hydro_fetch.query.config._registry_of: 17e7777c4a1714e7
       hydro_fetch.query.rules.validated: bca8f2738d1a85c1
-  change_by: writer
-  by: editor
-  looked_at: 'The passage read against the branch: options.yaml, the acquisition command and the changed
-    functions it reaches.'
-  editor: editor
-  led_to: corrected
+  change_by: 2027-01-01_1927_hydro-fetch-specialist_build-coder_f54cd0
+  by: 2027-01-01_1943_hydro-fetch-specialist_build-reviewer_970d59
+  looked_at: read against the built page; the example resolves with mrms_v12 and prints the verdicts the
+    prose explains; the keys and rules described are unchanged
+  editor: 2027-01-01_1943_hydro-fetch-specialist_build-reviewer_970d59
+  led_to: unchanged
 - passage:
     page: docs/projects.md
     name: worked-example
   thing: project-file:stores_file
-  passage_is: a186cc1c7b3ed1f6
+  passage_is: a004f573a943f5ca
   thing_is:
     text: 8ca0ac36edd373c1
     allowed: 25fd27275185d7fb
@@ -2897,17 +2999,17 @@ confirmations:
       hydro_fetch.query.rules._compared: 756ef7cf0731e981
       hydro_fetch.query.rules.rule: 7e9081a12b21d864
       hydro_fetch.query.rules.validated: bca8f2738d1a85c1
-  change_by: writer
-  by: editor
-  looked_at: 'The passage read against the branch: options.yaml, the acquisition command and the changed
-    functions it reaches.'
-  editor: editor
-  led_to: corrected
+  change_by: 2027-01-01_1927_hydro-fetch-specialist_build-coder_f54cd0
+  by: 2027-01-01_1943_hydro-fetch-specialist_build-reviewer_970d59
+  looked_at: read against the built page; the example resolves with mrms_v12 and prints the verdicts the
+    prose explains; the keys and rules described are unchanged
+  editor: 2027-01-01_1943_hydro-fetch-specialist_build-reviewer_970d59
+  led_to: unchanged
 - passage:
     page: docs/projects.md
     name: worked-example
   thing: project-file:time.first
-  passage_is: a186cc1c7b3ed1f6
+  passage_is: a004f573a943f5ca
   thing_is:
     text: a6c453a68128011c
     allowed: e9e5c1c9e4f62773
@@ -2930,17 +3032,17 @@ confirmations:
       hydro_fetch.query.rules._order_problem: 2677ec4ee52c4952
       hydro_fetch.query.rules.rule: 7e9081a12b21d864
       hydro_fetch.query.rules.validated: bca8f2738d1a85c1
-  change_by: writer
-  by: editor
-  looked_at: 'The passage read against the branch: options.yaml, the acquisition command and the changed
-    functions it reaches.'
-  editor: editor
-  led_to: corrected
+  change_by: 2027-01-01_1927_hydro-fetch-specialist_build-coder_f54cd0
+  by: 2027-01-01_1943_hydro-fetch-specialist_build-reviewer_970d59
+  looked_at: read against the built page; the example resolves with mrms_v12 and prints the verdicts the
+    prose explains; the keys and rules described are unchanged
+  editor: 2027-01-01_1943_hydro-fetch-specialist_build-reviewer_970d59
+  led_to: unchanged
 - passage:
     page: docs/projects.md
     name: worked-example
   thing: project-file:time.last
-  passage_is: a186cc1c7b3ed1f6
+  passage_is: a004f573a943f5ca
   thing_is:
     text: 4df83bc87905ca10
     allowed: e9e5c1c9e4f62773
@@ -2963,17 +3065,17 @@ confirmations:
       hydro_fetch.query.rules._order_problem: 2677ec4ee52c4952
       hydro_fetch.query.rules.rule: 7e9081a12b21d864
       hydro_fetch.query.rules.validated: bca8f2738d1a85c1
-  change_by: writer
-  by: editor
-  looked_at: 'The passage read against the branch: options.yaml, the acquisition command and the changed
-    functions it reaches.'
-  editor: editor
-  led_to: corrected
+  change_by: 2027-01-01_1927_hydro-fetch-specialist_build-coder_f54cd0
+  by: 2027-01-01_1943_hydro-fetch-specialist_build-reviewer_970d59
+  looked_at: read against the built page; the example resolves with mrms_v12 and prints the verdicts the
+    prose explains; the keys and rules described are unchanged
+  editor: 2027-01-01_1943_hydro-fetch-specialist_build-reviewer_970d59
+  led_to: unchanged
 - passage:
     page: docs/projects.md
     name: worked-example
   thing: store-list:stores
-  passage_is: a186cc1c7b3ed1f6
+  passage_is: a004f573a943f5ca
   thing_is:
     text: d2af952c6ee071d6
     allowed: b3edd08c65f8a0c0
@@ -2990,17 +3092,17 @@ confirmations:
       hydro_fetch.query.rules.rule: 7e9081a12b21d864
       hydro_fetch.query.store_list.NAME_PATTERN: 37bed0f3177ccd79
       hydro_fetch.query.store_list.STORE_CLASSES: 868f2683b5a82cae
-  change_by: writer
-  by: editor
-  looked_at: 'The passage read against the branch: options.yaml, the acquisition command and the changed
-    functions it reaches.'
-  editor: editor
-  led_to: corrected
+  change_by: 2027-01-01_1927_hydro-fetch-specialist_build-coder_f54cd0
+  by: 2027-01-01_1943_hydro-fetch-specialist_build-reviewer_970d59
+  looked_at: read against the built page; the example resolves with mrms_v12 and prints the verdicts the
+    prose explains; the keys and rules described are unchanged
+  editor: 2027-01-01_1943_hydro-fetch-specialist_build-reviewer_970d59
+  led_to: unchanged
 - passage:
     page: docs/python/change-time-step.md
     name: another-grid-and-time-axis
   thing: file:src/hydro_fetch/resampling/align.py
-  passage_is: 50a40aae1d71a0ca
+  passage_is: d23226702fb5378b
   thing_is:
     text: 1bb8c677a4e5673a
     allowed: 74234e98afe7498f
@@ -3008,17 +3110,16 @@ confirmations:
     value_version: 74234e98afe7498f
     code: {}
     uses: {}
-  change_by: writer
-  by: editor
-  looked_at: 'read the passage against the diff of align.py: a reducer without a smallest share is now
-    refused; the passage now says so'
-  editor: editor
-  led_to: corrected
+  change_by: 2027-01-01_1927_hydro-fetch-specialist_build-coder_f54cd0
+  by: 2027-01-01_1943_hydro-fetch-specialist_build-reviewer_970d59
+  looked_at: every step ran in the built site; shown output agrees with the prose
+  editor: 2027-01-01_1943_hydro-fetch-specialist_build-reviewer_970d59
+  led_to: unchanged
 - passage:
     page: docs/python/change-time-step.md
     name: another-grid-and-time-axis
   thing: option:spatial_method.average
-  passage_is: 50a40aae1d71a0ca
+  passage_is: d23226702fb5378b
   thing_is:
     text: 1b85a61b2d79e130
     allowed: b54ed9760f83ecc1
@@ -3031,17 +3132,16 @@ confirmations:
       hydro_fetch.resampling.grids.Window: 5ca2509a46da4b28
       hydro_fetch.resampling.grids._regrid: b55dcea1debcf2a8
       hydro_fetch.resampling.share.Sampled: 0eda48da2fa41aa5
-  change_by: writer
-  by: editor
-  looked_at: 'read the passage against the diff of _regrid: one task per block and run of time steps;
-    still lazy, nothing the passage says differs'
-  editor: editor
+  change_by: 2027-01-01_1927_hydro-fetch-specialist_build-coder_f54cd0
+  by: 2027-01-01_1943_hydro-fetch-specialist_build-reviewer_970d59
+  looked_at: every step ran in the built site; shown output agrees with the prose
+  editor: 2027-01-01_1943_hydro-fetch-specialist_build-reviewer_970d59
   led_to: unchanged
 - passage:
     page: docs/python/change-time-step.md
     name: another-grid-and-time-axis
   thing: option:spatial_method.bilinear
-  passage_is: 50a40aae1d71a0ca
+  passage_is: d23226702fb5378b
   thing_is:
     text: cbe934a01e2c3c79
     allowed: b54ed9760f83ecc1
@@ -3053,17 +3153,16 @@ confirmations:
       hydro_fetch.resampling.grids.Window: 5ca2509a46da4b28
       hydro_fetch.resampling.grids._regrid: b55dcea1debcf2a8
       hydro_fetch.resampling.share.Sampled: 0eda48da2fa41aa5
-  change_by: writer
-  by: editor
-  looked_at: 'read the passage against the diff of _regrid: one task per block and run of time steps;
-    still lazy, nothing the passage says differs'
-  editor: editor
+  change_by: 2027-01-01_1927_hydro-fetch-specialist_build-coder_f54cd0
+  by: 2027-01-01_1943_hydro-fetch-specialist_build-reviewer_970d59
+  looked_at: every step ran in the built site; shown output agrees with the prose
+  editor: 2027-01-01_1943_hydro-fetch-specialist_build-reviewer_970d59
   led_to: unchanged
 - passage:
     page: docs/python/change-time-step.md
     name: another-grid-and-time-axis
   thing: option:spatial_method.nearest
-  passage_is: 50a40aae1d71a0ca
+  passage_is: d23226702fb5378b
   thing_is:
     text: 460be8953934d8a0
     allowed: b54ed9760f83ecc1
@@ -3075,17 +3174,16 @@ confirmations:
       hydro_fetch.resampling.grids.Window: 5ca2509a46da4b28
       hydro_fetch.resampling.grids._regrid: b55dcea1debcf2a8
       hydro_fetch.resampling.share.Sampled: 0eda48da2fa41aa5
-  change_by: writer
-  by: editor
-  looked_at: 'read the passage against the diff of _regrid: one task per block and run of time steps;
-    still lazy, nothing the passage says differs'
-  editor: editor
+  change_by: 2027-01-01_1927_hydro-fetch-specialist_build-coder_f54cd0
+  by: 2027-01-01_1943_hydro-fetch-specialist_build-reviewer_970d59
+  looked_at: every step ran in the built site; shown output agrees with the prose
+  editor: 2027-01-01_1943_hydro-fetch-specialist_build-reviewer_970d59
   led_to: unchanged
 - passage:
     page: docs/python/change-time-step.md
     name: another-grid-and-time-axis
   thing: option:time_axis.within_period
-  passage_is: 50a40aae1d71a0ca
+  passage_is: d23226702fb5378b
   thing_is:
     text: 17e4437a084e2697
     allowed: b54ed9760f83ecc1
@@ -3099,17 +3197,16 @@ confirmations:
       hydro_fetch.resampling.reducers._PERIOD_START: eeefdac8cee756a2
       hydro_fetch.resampling.reducers._reduce: a21e1b1b20a2e2d5
       hydro_fetch.resampling.share.Sampled: 0eda48da2fa41aa5
-  change_by: writer
-  by: editor
-  looked_at: read the passage against the new refusal of a method or reducer of another decision; no statement
-    in it differs
-  editor: editor
+  change_by: 2027-01-01_1927_hydro-fetch-specialist_build-coder_f54cd0
+  by: 2027-01-01_1943_hydro-fetch-specialist_build-reviewer_970d59
+  looked_at: every step ran in the built site; shown output agrees with the prose
+  editor: 2027-01-01_1943_hydro-fetch-specialist_build-reviewer_970d59
   led_to: unchanged
 - passage:
     page: docs/python/change-time-step.md
     name: change-the-time-step
   thing: file:src/hydro_fetch/resampling/aggregate.py
-  passage_is: 1f17fdec14e2640d
+  passage_is: efbf04ecdb7e3690
   thing_is:
     text: 0e7691e0db9b3281
     allowed: 74234e98afe7498f
@@ -3117,17 +3214,16 @@ confirmations:
     value_version: 74234e98afe7498f
     code: {}
     uses: {}
-  change_by: writer
-  by: editor
-  looked_at: 'read the passage against the diff of aggregate.py: parent reads now hold one lock; nothing
-    the passage says differs'
-  editor: editor
+  change_by: 2027-01-01_1927_hydro-fetch-specialist_build-coder_f54cd0
+  by: 2027-01-01_1943_hydro-fetch-specialist_build-reviewer_970d59
+  looked_at: every step ran in the built site; shown output agrees with the prose
+  editor: 2027-01-01_1943_hydro-fetch-specialist_build-reviewer_970d59
   led_to: unchanged
 - passage:
     page: docs/python/change-time-step.md
     name: change-the-time-step
   thing: option:instant_rate_period.from_stamp
-  passage_is: 1f17fdec14e2640d
+  passage_is: efbf04ecdb7e3690
   thing_is:
     text: 80683ce8529423e0
     allowed: b54ed9760f83ecc1
@@ -3140,17 +3236,16 @@ confirmations:
       hydro_fetch.resampling.instants._state: bab34b8df0a584f7
       hydro_fetch.resampling.periods.Periods: d40aa2386cba78ce
       hydro_fetch.resampling.share.Sampled: 0eda48da2fa41aa5
-  change_by: writer
-  by: editor
-  looked_at: read the passage against the new refusal of a method or reducer of another decision; no statement
-    in it differs
-  editor: editor
+  change_by: 2027-01-01_1927_hydro-fetch-specialist_build-coder_f54cd0
+  by: 2027-01-01_1943_hydro-fetch-specialist_build-reviewer_970d59
+  looked_at: every step ran in the built site; shown output agrees with the prose
+  editor: 2027-01-01_1943_hydro-fetch-specialist_build-reviewer_970d59
   led_to: unchanged
 - passage:
     page: docs/python/change-time-step.md
     name: change-the-time-step
   thing: option:instant_rate_period.to_stamp
-  passage_is: 1f17fdec14e2640d
+  passage_is: efbf04ecdb7e3690
   thing_is:
     text: 31cbf8525bbfa80e
     allowed: b54ed9760f83ecc1
@@ -3163,17 +3258,16 @@ confirmations:
       hydro_fetch.resampling.instants._state: bab34b8df0a584f7
       hydro_fetch.resampling.periods.Periods: d40aa2386cba78ce
       hydro_fetch.resampling.share.Sampled: 0eda48da2fa41aa5
-  change_by: writer
-  by: editor
-  looked_at: read the passage against the new refusal of a method or reducer of another decision; no statement
-    in it differs
-  editor: editor
+  change_by: 2027-01-01_1927_hydro-fetch-specialist_build-coder_f54cd0
+  by: 2027-01-01_1943_hydro-fetch-specialist_build-reviewer_970d59
+  looked_at: every step ran in the built site; shown output agrees with the prose
+  editor: 2027-01-01_1943_hydro-fetch-specialist_build-reviewer_970d59
   led_to: unchanged
 - passage:
     page: docs/python/change-time-step.md
     name: change-the-time-step
   thing: option:temporal_reducer.instantaneous
-  passage_is: 1f17fdec14e2640d
+  passage_is: efbf04ecdb7e3690
   thing_is:
     text: 8d8fcda487cb1349
     allowed: b54ed9760f83ecc1
@@ -3187,17 +3281,16 @@ confirmations:
       hydro_fetch.resampling.reducers._reduce: a21e1b1b20a2e2d5
       hydro_fetch.resampling.reducers._refuse: c53f49d960e412ac
       hydro_fetch.resampling.share.Sampled: 0eda48da2fa41aa5
-  change_by: writer
-  by: editor
-  looked_at: read the passage against the new refusal of a method or reducer of another decision; no statement
-    in it differs
-  editor: editor
+  change_by: 2027-01-01_1927_hydro-fetch-specialist_build-coder_f54cd0
+  by: 2027-01-01_1943_hydro-fetch-specialist_build-reviewer_970d59
+  looked_at: every step ran in the built site; shown output agrees with the prose
+  editor: 2027-01-01_1943_hydro-fetch-specialist_build-reviewer_970d59
   led_to: unchanged
 - passage:
     page: docs/python/change-time-step.md
     name: change-the-time-step
   thing: option:temporal_reducer.max
-  passage_is: 1f17fdec14e2640d
+  passage_is: efbf04ecdb7e3690
   thing_is:
     text: c3310242e3096249
     allowed: b54ed9760f83ecc1
@@ -3209,17 +3302,16 @@ confirmations:
       hydro_fetch.resampling.periods.Periods: d40aa2386cba78ce
       hydro_fetch.resampling.reducers._extreme: fdd27c7c8f7cd449
       hydro_fetch.resampling.share.Sampled: 0eda48da2fa41aa5
-  change_by: writer
-  by: editor
-  looked_at: read the passage against the new refusal of a method or reducer of another decision; no statement
-    in it differs
-  editor: editor
+  change_by: 2027-01-01_1927_hydro-fetch-specialist_build-coder_f54cd0
+  by: 2027-01-01_1943_hydro-fetch-specialist_build-reviewer_970d59
+  looked_at: every step ran in the built site; shown output agrees with the prose
+  editor: 2027-01-01_1943_hydro-fetch-specialist_build-reviewer_970d59
   led_to: unchanged
 - passage:
     page: docs/python/change-time-step.md
     name: change-the-time-step
   thing: option:temporal_reducer.mean
-  passage_is: 1f17fdec14e2640d
+  passage_is: efbf04ecdb7e3690
   thing_is:
     text: 60d51698b4043292
     allowed: b54ed9760f83ecc1
@@ -3235,17 +3327,16 @@ confirmations:
       hydro_fetch.resampling.reducers._refuse: c53f49d960e412ac
       hydro_fetch.resampling.reducers._registry_unit: d422adcdc9c91a2f
       hydro_fetch.resampling.share.Sampled: 0eda48da2fa41aa5
-  change_by: writer
-  by: editor
-  looked_at: read the passage against the new refusal of a method or reducer of another decision; no statement
-    in it differs
-  editor: editor
+  change_by: 2027-01-01_1927_hydro-fetch-specialist_build-coder_f54cd0
+  by: 2027-01-01_1943_hydro-fetch-specialist_build-reviewer_970d59
+  looked_at: every step ran in the built site; shown output agrees with the prose
+  editor: 2027-01-01_1943_hydro-fetch-specialist_build-reviewer_970d59
   led_to: unchanged
 - passage:
     page: docs/python/change-time-step.md
     name: change-the-time-step
   thing: option:temporal_reducer.min
-  passage_is: 1f17fdec14e2640d
+  passage_is: efbf04ecdb7e3690
   thing_is:
     text: e5ef08bc41b9d589
     allowed: b54ed9760f83ecc1
@@ -3257,17 +3348,16 @@ confirmations:
       hydro_fetch.resampling.periods.Periods: d40aa2386cba78ce
       hydro_fetch.resampling.reducers._extreme: fdd27c7c8f7cd449
       hydro_fetch.resampling.share.Sampled: 0eda48da2fa41aa5
-  change_by: writer
-  by: editor
-  looked_at: read the passage against the new refusal of a method or reducer of another decision; no statement
-    in it differs
-  editor: editor
+  change_by: 2027-01-01_1927_hydro-fetch-specialist_build-coder_f54cd0
+  by: 2027-01-01_1943_hydro-fetch-specialist_build-reviewer_970d59
+  looked_at: every step ran in the built site; shown output agrees with the prose
+  editor: 2027-01-01_1943_hydro-fetch-specialist_build-reviewer_970d59
   led_to: unchanged
 - passage:
     page: docs/python/change-time-step.md
     name: change-the-time-step
   thing: option:temporal_reducer.sum
-  passage_is: 1f17fdec14e2640d
+  passage_is: efbf04ecdb7e3690
   thing_is:
     text: 20994883ffb0663f
     allowed: b54ed9760f83ecc1
@@ -3284,11 +3374,10 @@ confirmations:
       hydro_fetch.resampling.reducers._refuse: c53f49d960e412ac
       hydro_fetch.resampling.reducers._registry_unit: d422adcdc9c91a2f
       hydro_fetch.resampling.share.Sampled: 0eda48da2fa41aa5
-  change_by: writer
-  by: editor
-  looked_at: read the passage against the new refusal of a method or reducer of another decision; no statement
-    in it differs
-  editor: editor
+  change_by: 2027-01-01_1927_hydro-fetch-specialist_build-coder_f54cd0
+  by: 2027-01-01_1943_hydro-fetch-specialist_build-reviewer_970d59
+  looked_at: every step ran in the built site; shown output agrees with the prose
+  editor: 2027-01-01_1943_hydro-fetch-specialist_build-reviewer_970d59
   led_to: unchanged
 - passage:
     page: docs/python/change-time-step.md
@@ -3470,7 +3559,7 @@ confirmations:
     page: docs/python/compare-products.md
     name: compare-two-products
   thing: function:hydro_fetch.product.container.payload_digest
-  passage_is: b87d54b299304b79
+  passage_is: b33ee8e2bda4ef41
   thing_is:
     text: 214b692ade68fe20
     allowed: d94cdd1786e11783
@@ -3486,17 +3575,16 @@ confirmations:
       hydro_fetch.product.container._hash_values: 2b224ddca99171d9
       hydro_fetch.product.container.open_artifact: c3e9c9445eb99008
       hydro_fetch.product.profile.Profile: 156a53efd023ce54
-  change_by: writer
-  by: editor
-  looked_at: read the passage against the new refusal of a method or reducer of another decision; no statement
-    in it differs
-  editor: editor
+  change_by: 2027-01-01_1927_hydro-fetch-specialist_build-coder_f54cd0
+  by: 2027-01-01_1943_hydro-fetch-specialist_build-reviewer_970d59
+  looked_at: every step ran in the built site; shown output agrees with the prose
+  editor: 2027-01-01_1943_hydro-fetch-specialist_build-reviewer_970d59
   led_to: unchanged
 - passage:
     page: docs/python/compare-products.md
     name: how-they-differ
   thing: function:hydro_fetch.product.identity.reconstruct_identity
-  passage_is: f25c08c90bf9ec8e
+  passage_is: 87640587bc883b01
   thing_is:
     text: 52d23881b45092b0
     allowed: 02c4cf1a3f46d870
@@ -3513,17 +3601,16 @@ confirmations:
       hydro_fetch.product.identity.SOURCE_LIST: 42da7e85dc9e309e
       hydro_fetch.product.identity.STEP_LIST: f97a9d15f98e8cde
       hydro_fetch.product.profile.Profile: 156a53efd023ce54
-  change_by: writer
-  by: editor
-  looked_at: read the passage against the new refusal of a method or reducer of another decision; no statement
-    in it differs
-  editor: editor
+  change_by: 2027-01-01_1927_hydro-fetch-specialist_build-coder_f54cd0
+  by: 2027-01-01_1943_hydro-fetch-specialist_build-reviewer_970d59
+  looked_at: every step ran in the built site; shown output agrees with the prose
+  editor: 2027-01-01_1943_hydro-fetch-specialist_build-reviewer_970d59
   led_to: unchanged
 - passage:
     page: docs/python/compare-products.md
     name: how-they-differ
   thing: function:hydro_fetch.product.projection.open_file
-  passage_is: f25c08c90bf9ec8e
+  passage_is: 87640587bc883b01
   thing_is:
     text: 3b51812faf7d333d
     allowed: e787f07bad869bb8
@@ -3543,17 +3630,16 @@ confirmations:
       hydro_fetch.product.result.check_result_version: 6a1770cabb95b8c4
       hydro_fetch.product.result.is_result_file: 4576d2847c5482b6
       hydro_fetch.product.result.is_result_record: faad0975f3bb9897
-  change_by: writer
-  by: editor
-  looked_at: read the passage against the new refusal of a method or reducer of another decision; no statement
-    in it differs
-  editor: editor
+  change_by: 2027-01-01_1927_hydro-fetch-specialist_build-coder_f54cd0
+  by: 2027-01-01_1943_hydro-fetch-specialist_build-reviewer_970d59
+  looked_at: every step ran in the built site; shown output agrees with the prose
+  editor: 2027-01-01_1943_hydro-fetch-specialist_build-reviewer_970d59
   led_to: unchanged
 - passage:
     page: docs/python/deliver.md
     name: deliver-a-product
   thing: form:csv
-  passage_is: 257724d04e801794
+  passage_is: af6a84d1b61147c0
   thing_is:
     text: 2af84681572fcc51
     allowed: 16b2c6157c303f53
@@ -3574,17 +3660,16 @@ confirmations:
       hydro_fetch.delivery.tables._zone: c9eb14a796e8dae6
       hydro_fetch.delivery.tables.rows: 0573c2920174581d
       hydro_fetch.markers.replaces: d9cb67d8d7c1ce48
-  change_by: writer
-  by: editor
-  looked_at: read the passage against the new refusal of a method or reducer of another decision; no statement
-    in it differs
-  editor: editor
+  change_by: 2027-01-01_1927_hydro-fetch-specialist_build-coder_f54cd0
+  by: 2027-01-01_1943_hydro-fetch-specialist_build-reviewer_970d59
+  looked_at: every step ran in the built site; shown output agrees with the prose
+  editor: 2027-01-01_1943_hydro-fetch-specialist_build-reviewer_970d59
   led_to: unchanged
 - passage:
     page: docs/python/deliver.md
     name: deliver-a-product
   thing: form:json
-  passage_is: 257724d04e801794
+  passage_is: af6a84d1b61147c0
   thing_is:
     text: 669f42563fa04adb
     allowed: 16b2c6157c303f53
@@ -3607,17 +3692,16 @@ confirmations:
       hydro_fetch.equivalence.red_on_arrival.RunReport: b8d31e283ea27eb0
       hydro_fetch.markers.replaces: d9cb67d8d7c1ce48
       hydro_fetch.query.entries.StepUse: e99140e22dae5e46
-  change_by: writer
-  by: editor
-  looked_at: read the passage against the new refusal of a method or reducer of another decision; no statement
-    in it differs
-  editor: editor
+  change_by: 2027-01-01_1927_hydro-fetch-specialist_build-coder_f54cd0
+  by: 2027-01-01_1943_hydro-fetch-specialist_build-reviewer_970d59
+  looked_at: every step ran in the built site; shown output agrees with the prose
+  editor: 2027-01-01_1943_hydro-fetch-specialist_build-reviewer_970d59
   led_to: unchanged
 - passage:
     page: docs/python/deliver.md
     name: deliver-a-product
   thing: form:shapefile
-  passage_is: 257724d04e801794
+  passage_is: af6a84d1b61147c0
   thing_is:
     text: c25bff3afe4108ea
     allowed: 16b2c6157c303f53
@@ -3651,17 +3735,16 @@ confirmations:
       hydro_fetch.equivalence.register.Row: 93815bb7c2d1b762
       hydro_fetch.markers.replaces: d9cb67d8d7c1ce48
       hydro_fetch.query.results._Steps: d9476d8693e4e39d
-  change_by: writer
-  by: editor
-  looked_at: 'The passage read against the branch: options.yaml, the acquisition command and the changed
-    functions it reaches.'
-  editor: editor
+  change_by: 2027-01-01_1927_hydro-fetch-specialist_build-coder_f54cd0
+  by: 2027-01-01_1943_hydro-fetch-specialist_build-reviewer_970d59
+  looked_at: every step ran in the built site; shown output agrees with the prose
+  editor: 2027-01-01_1943_hydro-fetch-specialist_build-reviewer_970d59
   led_to: unchanged
 - passage:
     page: docs/python/deliver.md
     name: deliver-a-product
   thing: form:swmm_time_series
-  passage_is: 257724d04e801794
+  passage_is: af6a84d1b61147c0
   thing_is:
     text: 71ee17588ff88963
     allowed: 51712be3083c4c0e
@@ -3689,17 +3772,16 @@ confirmations:
       hydro_fetch.equivalence.red_on_arrival.Table: 430f4f05f2ee0f5a
       hydro_fetch.equivalence.register.Row: 93815bb7c2d1b762
       hydro_fetch.markers.replaces: d9cb67d8d7c1ce48
-  change_by: writer
-  by: editor
-  looked_at: 'The passage read against the branch: options.yaml, the acquisition command and the changed
-    functions it reaches.'
-  editor: editor
+  change_by: 2027-01-01_1927_hydro-fetch-specialist_build-coder_f54cd0
+  by: 2027-01-01_1943_hydro-fetch-specialist_build-reviewer_970d59
+  looked_at: every step ran in the built site; shown output agrees with the prose
+  editor: 2027-01-01_1943_hydro-fetch-specialist_build-reviewer_970d59
   led_to: unchanged
 - passage:
     page: docs/python/deliver.md
     name: deliver-a-product
   thing: function:hydro_fetch.delivery.deliver.deliver
-  passage_is: 257724d04e801794
+  passage_is: af6a84d1b61147c0
   thing_is:
     text: 622b341f218677a2
     allowed: f47d86d716232e79
@@ -3735,17 +3817,16 @@ confirmations:
       hydro_fetch.product.emit.ParentArtifact: 1eadc1d06c95d671
       hydro_fetch.product.emit.emit: 52619f6639f33c55
       hydro_fetch.product.identity.MethodStep: a61c5b048bf09d34
-  change_by: writer
-  by: editor
-  looked_at: 'The passage read against the branch: options.yaml, the acquisition command and the changed
-    functions it reaches.'
-  editor: editor
+  change_by: 2027-01-01_1927_hydro-fetch-specialist_build-coder_f54cd0
+  by: 2027-01-01_1943_hydro-fetch-specialist_build-reviewer_970d59
+  looked_at: every step ran in the built site; shown output agrees with the prose
+  editor: 2027-01-01_1943_hydro-fetch-specialist_build-reviewer_970d59
   led_to: unchanged
 - passage:
     page: docs/python/deliver.md
     name: deliver-a-product
   thing: option:delivery_clock.zone
-  passage_is: 257724d04e801794
+  passage_is: af6a84d1b61147c0
   thing_is:
     text: 166cc6d8777906b8
     allowed: b54ed9760f83ecc1
@@ -3758,17 +3839,16 @@ confirmations:
       hydro_fetch.delivery.changes.TIME: c7610bcfffb7d301
       hydro_fetch.delivery.changes._checked_clock: ed145f5b1b8c1aff
       hydro_fetch.delivery.changes._offset_text: 19d2c7bde151ec9a
-  change_by: claude-sonnet-5-6 page repair
-  by: claude-sonnet-5-6 editor, 2026-12-31
-  looked_at: judged the passage's changes in f55bc58 (unchanged sentences not rechecked); against delivery/deliver.py,
-    changes.py, swmm_series.py, rain_gage.py, tables.py and form.py
-  editor: claude-sonnet-5-6 editor, 2026-12-31
+  change_by: 2027-01-01_1927_hydro-fetch-specialist_build-coder_f54cd0
+  by: 2027-01-01_1943_hydro-fetch-specialist_build-reviewer_970d59
+  looked_at: every step ran in the built site; shown output agrees with the prose
+  editor: 2027-01-01_1943_hydro-fetch-specialist_build-reviewer_970d59
   led_to: unchanged
 - passage:
     page: docs/python/deliver.md
     name: deliver-a-product
   thing: option:delivery_form.registered
-  passage_is: 257724d04e801794
+  passage_is: af6a84d1b61147c0
   thing_is:
     text: fe283792cdbecdb1
     allowed: b54ed9760f83ecc1
@@ -3777,17 +3857,16 @@ confirmations:
     code:
       hydro_fetch.delivery.form.registered: 0f634a6f878e2b53
     uses: {}
-  change_by: claude-sonnet-5-6 page repair
-  by: claude-sonnet-5-6 editor, 2026-12-31
-  looked_at: judged the passage's changes in f55bc58 (unchanged sentences not rechecked); against delivery/deliver.py,
-    changes.py, swmm_series.py, rain_gage.py, tables.py and form.py
-  editor: claude-sonnet-5-6 editor, 2026-12-31
+  change_by: 2027-01-01_1927_hydro-fetch-specialist_build-coder_f54cd0
+  by: 2027-01-01_1943_hydro-fetch-specialist_build-reviewer_970d59
+  looked_at: every step ran in the built site; shown output agrees with the prose
+  editor: 2027-01-01_1943_hydro-fetch-specialist_build-reviewer_970d59
   led_to: unchanged
 - passage:
     page: docs/python/deliver.md
     name: deliver-a-product
   thing: option:delivery_missing_ends.dry
-  passage_is: 257724d04e801794
+  passage_is: af6a84d1b61147c0
   thing_is:
     text: 7ab5aaf31bf0ebc0
     allowed: b54ed9760f83ecc1
@@ -3798,17 +3877,16 @@ confirmations:
     uses:
       hydro_fetch.delivery.changes._filled: cd1fbd076760de7e
       hydro_fetch.delivery.changes._inner: 03ba8c85ca73da14
-  change_by: claude-sonnet-5-6 page repair
-  by: claude-sonnet-5-6 editor, 2026-12-31
-  looked_at: judged the passage's changes in f55bc58 (unchanged sentences not rechecked); against delivery/deliver.py,
-    changes.py, swmm_series.py, rain_gage.py, tables.py and form.py
-  editor: claude-sonnet-5-6 editor, 2026-12-31
+  change_by: 2027-01-01_1927_hydro-fetch-specialist_build-coder_f54cd0
+  by: 2027-01-01_1943_hydro-fetch-specialist_build-reviewer_970d59
+  looked_at: every step ran in the built site; shown output agrees with the prose
+  editor: 2027-01-01_1943_hydro-fetch-specialist_build-reviewer_970d59
   led_to: unchanged
 - passage:
     page: docs/python/deliver.md
     name: deliver-a-product
   thing: option:delivery_missing_ends.hold
-  passage_is: 257724d04e801794
+  passage_is: af6a84d1b61147c0
   thing_is:
     text: 67b4e5286ddab0e4
     allowed: b54ed9760f83ecc1
@@ -3820,17 +3898,16 @@ confirmations:
       hydro_fetch.delivery.changes._filled: cd1fbd076760de7e
       hydro_fetch.delivery.changes._inner: 03ba8c85ca73da14
       hydro_fetch.query.results._Steps: d9476d8693e4e39d
-  change_by: claude-sonnet-5-6 page repair
-  by: claude-sonnet-5-6 editor, 2026-12-31
-  looked_at: judged the passage's changes in f55bc58 (unchanged sentences not rechecked); against delivery/deliver.py,
-    changes.py, swmm_series.py, rain_gage.py, tables.py and form.py
-  editor: claude-sonnet-5-6 editor, 2026-12-31
+  change_by: 2027-01-01_1927_hydro-fetch-specialist_build-coder_f54cd0
+  by: 2027-01-01_1943_hydro-fetch-specialist_build-reviewer_970d59
+  looked_at: every step ran in the built site; shown output agrees with the prose
+  editor: 2027-01-01_1943_hydro-fetch-specialist_build-reviewer_970d59
   led_to: unchanged
 - passage:
     page: docs/python/deliver.md
     name: deliver-a-product
   thing: option:delivery_missing_inside.dry
-  passage_is: 257724d04e801794
+  passage_is: af6a84d1b61147c0
   thing_is:
     text: 7ab5aaf31bf0ebc0
     allowed: b54ed9760f83ecc1
@@ -3843,17 +3920,16 @@ confirmations:
       hydro_fetch.delivery.changes._inner: 03ba8c85ca73da14
       hydro_fetch.equivalence.citation_join.Declared: e9e21fb0f40e99d6
       hydro_fetch.query.entries.StepUse: e99140e22dae5e46
-  change_by: writer
-  by: editor
-  looked_at: read the passage against the new refusal of a method or reducer of another decision; no statement
-    in it differs
-  editor: editor
+  change_by: 2027-01-01_1927_hydro-fetch-specialist_build-coder_f54cd0
+  by: 2027-01-01_1943_hydro-fetch-specialist_build-reviewer_970d59
+  looked_at: every step ran in the built site; shown output agrees with the prose
+  editor: 2027-01-01_1943_hydro-fetch-specialist_build-reviewer_970d59
   led_to: unchanged
 - passage:
     page: docs/python/deliver.md
     name: deliver-a-product
   thing: option:delivery_missing_inside.interpolate
-  passage_is: 257724d04e801794
+  passage_is: af6a84d1b61147c0
   thing_is:
     text: 9b143a32c23f77d1
     allowed: b54ed9760f83ecc1
@@ -3866,17 +3942,16 @@ confirmations:
       hydro_fetch.delivery.changes._inner: 03ba8c85ca73da14
       hydro_fetch.equivalence.citation_join.Declared: e9e21fb0f40e99d6
       hydro_fetch.query.entries.StepUse: e99140e22dae5e46
-  change_by: writer
-  by: editor
-  looked_at: read the passage against the new refusal of a method or reducer of another decision; no statement
-    in it differs
-  editor: editor
+  change_by: 2027-01-01_1927_hydro-fetch-specialist_build-coder_f54cd0
+  by: 2027-01-01_1943_hydro-fetch-specialist_build-reviewer_970d59
+  looked_at: every step ran in the built site; shown output agrees with the prose
+  editor: 2027-01-01_1943_hydro-fetch-specialist_build-reviewer_970d59
   led_to: unchanged
 - passage:
     page: docs/python/deliver.md
     name: deliver-a-product
   thing: option:delivery_names.shorten
-  passage_is: 257724d04e801794
+  passage_is: af6a84d1b61147c0
   thing_is:
     text: ae192e2deafdba12
     allowed: b54ed9760f83ecc1
@@ -3889,17 +3964,16 @@ confirmations:
       hydro_fetch.delivery.changes._RESERVED_COLUMNS: 5685b17f62423abb
       hydro_fetch.delivery.changes._free_name: 25209633e3d67527
       hydro_fetch.delivery.changes.marks: d7ceda6feb8de450
-  change_by: claude-sonnet-5-6 page repair
-  by: claude-sonnet-5-6 editor, 2026-12-31
-  looked_at: judged the passage's changes in f55bc58 (unchanged sentences not rechecked); against delivery/deliver.py,
-    changes.py, swmm_series.py, rain_gage.py, tables.py and form.py
-  editor: claude-sonnet-5-6 editor, 2026-12-31
+  change_by: 2027-01-01_1927_hydro-fetch-specialist_build-coder_f54cd0
+  by: 2027-01-01_1943_hydro-fetch-specialist_build-reviewer_970d59
+  looked_at: every step ran in the built site; shown output agrees with the prose
+  editor: 2027-01-01_1943_hydro-fetch-specialist_build-reviewer_970d59
   led_to: unchanged
 - passage:
     page: docs/python/deliver.md
     name: deliver-a-product
   thing: option:delivery_units.linear
-  passage_is: 257724d04e801794
+  passage_is: af6a84d1b61147c0
   thing_is:
     text: 59d4996ed30c2740
     allowed: b54ed9760f83ecc1
@@ -3913,17 +3987,16 @@ confirmations:
       hydro_fetch.delivery.changes._scale: 5e85844e3e02796f
       hydro_fetch.equivalence.red_on_arrival.Table: 430f4f05f2ee0f5a
       hydro_fetch.equivalence.register.Row: 93815bb7c2d1b762
-  change_by: writer
-  by: editor
-  looked_at: 'The passage read against the branch: options.yaml, the acquisition command and the changed
-    functions it reaches.'
-  editor: editor
+  change_by: 2027-01-01_1927_hydro-fetch-specialist_build-coder_f54cd0
+  by: 2027-01-01_1943_hydro-fetch-specialist_build-reviewer_970d59
+  looked_at: every step ran in the built site; shown output agrees with the prose
+  editor: 2027-01-01_1943_hydro-fetch-specialist_build-reviewer_970d59
   led_to: unchanged
 - passage:
     page: docs/python/deliver.md
     name: rainfall-for-a-rain-gage
   thing: form:swmm_time_series
-  passage_is: 4c56125bd5113439
+  passage_is: 2a00e86ca3ccf9e0
   thing_is:
     text: 71ee17588ff88963
     allowed: 51712be3083c4c0e
@@ -3951,17 +4024,16 @@ confirmations:
       hydro_fetch.equivalence.red_on_arrival.Table: 430f4f05f2ee0f5a
       hydro_fetch.equivalence.register.Row: 93815bb7c2d1b762
       hydro_fetch.markers.replaces: d9cb67d8d7c1ce48
-  change_by: writer
-  by: editor
-  looked_at: 'The passage read against the branch: options.yaml, the acquisition command and the changed
-    functions it reaches.'
-  editor: editor
+  change_by: 2027-01-01_1927_hydro-fetch-specialist_build-coder_f54cd0
+  by: 2027-01-01_1943_hydro-fetch-specialist_build-reviewer_970d59
+  looked_at: every step ran in the built site; shown output agrees with the prose
+  editor: 2027-01-01_1943_hydro-fetch-specialist_build-reviewer_970d59
   led_to: unchanged
 - passage:
     page: docs/python/deliver.md
     name: rainfall-for-a-rain-gage
   thing: function:hydro_fetch.delivery.deliver.deliver
-  passage_is: 4c56125bd5113439
+  passage_is: 2a00e86ca3ccf9e0
   thing_is:
     text: 622b341f218677a2
     allowed: f47d86d716232e79
@@ -3997,17 +4069,16 @@ confirmations:
       hydro_fetch.product.emit.ParentArtifact: 1eadc1d06c95d671
       hydro_fetch.product.emit.emit: 52619f6639f33c55
       hydro_fetch.product.identity.MethodStep: a61c5b048bf09d34
-  change_by: writer
-  by: editor
-  looked_at: 'The passage read against the branch: options.yaml, the acquisition command and the changed
-    functions it reaches.'
-  editor: editor
+  change_by: 2027-01-01_1927_hydro-fetch-specialist_build-coder_f54cd0
+  by: 2027-01-01_1943_hydro-fetch-specialist_build-reviewer_970d59
+  looked_at: every step ran in the built site; shown output agrees with the prose
+  editor: 2027-01-01_1943_hydro-fetch-specialist_build-reviewer_970d59
   led_to: unchanged
 - passage:
     page: docs/python/deliver.md
     name: rainfall-for-a-rain-gage
   thing: option:delivery_stamps.interval_start
-  passage_is: 4c56125bd5113439
+  passage_is: 2a00e86ca3ccf9e0
   thing_is:
     text: 3653dda251501347
     allowed: b54ed9760f83ecc1
@@ -4018,11 +4089,10 @@ confirmations:
     uses:
       hydro_fetch.delivery.changes.TIME: c7610bcfffb7d301
       hydro_fetch.markers.replaces: d9cb67d8d7c1ce48
-  change_by: hydro-fetch-builder-sonnet-5-6-bg
-  by: 2027-01-01_0124_hydro-fetch-specialist_build-reviewer_c46427
-  looked_at: 'The new link: the linked page says how a rate at an instant gets a period; delivery code
-    is unchanged.'
-  editor: 2027-01-01_0124_hydro-fetch-specialist_build-reviewer_c46427
+  change_by: 2027-01-01_1927_hydro-fetch-specialist_build-coder_f54cd0
+  by: 2027-01-01_1943_hydro-fetch-specialist_build-reviewer_970d59
+  looked_at: every step ran in the built site; shown output agrees with the prose
+  editor: 2027-01-01_1943_hydro-fetch-specialist_build-reviewer_970d59
   led_to: unchanged
 - passage:
     page: docs/python/deliver.md
@@ -4100,7 +4170,7 @@ confirmations:
     page: docs/python/open-a-product.md
     name: how-it-was-made
   thing: function:hydro_fetch.product.identity.reconstruct_identity
-  passage_is: ac0161a8477ac3a7
+  passage_is: bbabc46a3a51a945
   thing_is:
     text: 52d23881b45092b0
     allowed: 02c4cf1a3f46d870
@@ -4117,17 +4187,16 @@ confirmations:
       hydro_fetch.product.identity.SOURCE_LIST: 42da7e85dc9e309e
       hydro_fetch.product.identity.STEP_LIST: f97a9d15f98e8cde
       hydro_fetch.product.profile.Profile: 156a53efd023ce54
-  change_by: writer
-  by: editor
-  looked_at: read the passage against the new refusal of a method or reducer of another decision; no statement
-    in it differs
-  editor: editor
+  change_by: 2027-01-01_1927_hydro-fetch-specialist_build-coder_f54cd0
+  by: 2027-01-01_1943_hydro-fetch-specialist_build-reviewer_970d59
+  looked_at: every step ran in the built site; shown output agrees with the prose
+  editor: 2027-01-01_1943_hydro-fetch-specialist_build-reviewer_970d59
   led_to: unchanged
 - passage:
     page: docs/python/open-a-product.md
     name: open-a-product
   thing: function:hydro_fetch.product.projection.open_file
-  passage_is: 5344cf9932be0d81
+  passage_is: c7c309147b3f1e30
   thing_is:
     text: 3b51812faf7d333d
     allowed: e787f07bad869bb8
@@ -4147,17 +4216,16 @@ confirmations:
       hydro_fetch.product.result.check_result_version: 6a1770cabb95b8c4
       hydro_fetch.product.result.is_result_file: 4576d2847c5482b6
       hydro_fetch.product.result.is_result_record: faad0975f3bb9897
-  change_by: writer
-  by: editor
-  looked_at: read the passage against the new refusal of a method or reducer of another decision; no statement
-    in it differs
-  editor: editor
+  change_by: 2027-01-01_1927_hydro-fetch-specialist_build-coder_f54cd0
+  by: 2027-01-01_1943_hydro-fetch-specialist_build-reviewer_970d59
+  looked_at: every step ran in the built site; shown output agrees with the prose
+  editor: 2027-01-01_1943_hydro-fetch-specialist_build-reviewer_970d59
   led_to: unchanged
 - passage:
     page: docs/python/open-a-product.md
     name: what-making-it-again-needs
   thing: file:src/hydro_fetch/product/record.py
-  passage_is: e0f0af48ea0812fe
+  passage_is: 30ac9ab7cb178ac9
   thing_is:
     text: 2668f994ce763e98
     allowed: 74234e98afe7498f
@@ -4165,17 +4233,16 @@ confirmations:
     value_version: 74234e98afe7498f
     code: {}
     uses: {}
-  change_by: claude-sonnet-5-6 page repair
-  by: claude-sonnet-5-6 editor, 2026-12-31
-  looked_at: judged the passage's changes in f55bc58 (unchanged sentences not rechecked); against product/projection.py,
-    identity.py and options.current_value_versions
-  editor: claude-sonnet-5-6 editor, 2026-12-31
+  change_by: 2027-01-01_1927_hydro-fetch-specialist_build-coder_f54cd0
+  by: 2027-01-01_1943_hydro-fetch-specialist_build-reviewer_970d59
+  looked_at: every step ran in the built site; shown output agrees with the prose
+  editor: 2027-01-01_1943_hydro-fetch-specialist_build-reviewer_970d59
   led_to: unchanged
 - passage:
     page: docs/python/open-a-product.md
     name: what-making-it-again-needs
   thing: function:hydro_fetch.product.identity.reconstruct_identity
-  passage_is: e0f0af48ea0812fe
+  passage_is: 30ac9ab7cb178ac9
   thing_is:
     text: 52d23881b45092b0
     allowed: 02c4cf1a3f46d870
@@ -4192,17 +4259,16 @@ confirmations:
       hydro_fetch.product.identity.SOURCE_LIST: 42da7e85dc9e309e
       hydro_fetch.product.identity.STEP_LIST: f97a9d15f98e8cde
       hydro_fetch.product.profile.Profile: 156a53efd023ce54
-  change_by: writer
-  by: editor
-  looked_at: read the passage against the new refusal of a method or reducer of another decision; no statement
-    in it differs
-  editor: editor
+  change_by: 2027-01-01_1927_hydro-fetch-specialist_build-coder_f54cd0
+  by: 2027-01-01_1943_hydro-fetch-specialist_build-reviewer_970d59
+  looked_at: every step ran in the built site; shown output agrees with the prose
+  editor: 2027-01-01_1943_hydro-fetch-specialist_build-reviewer_970d59
   led_to: unchanged
 - passage:
     page: docs/python/open-a-product.md
     name: what-the-record-says
   thing: file:src/hydro_fetch/product/record.py
-  passage_is: 7974743e84c27dc5
+  passage_is: 0ac8b6bd7ebd26ed
   thing_is:
     text: 2668f994ce763e98
     allowed: 74234e98afe7498f
@@ -4210,17 +4276,16 @@ confirmations:
     value_version: 74234e98afe7498f
     code: {}
     uses: {}
-  change_by: claude-sonnet-5-6 page repair
-  by: claude-sonnet-5-6 editor, 2026-12-31
-  looked_at: judged the passage's changes in f55bc58 (unchanged sentences not rechecked); against product/projection.py,
-    identity.py and options.current_value_versions
-  editor: claude-sonnet-5-6 editor, 2026-12-31
+  change_by: 2027-01-01_1927_hydro-fetch-specialist_build-coder_f54cd0
+  by: 2027-01-01_1943_hydro-fetch-specialist_build-reviewer_970d59
+  looked_at: every step ran in the built site; shown output agrees with the prose
+  editor: 2027-01-01_1943_hydro-fetch-specialist_build-reviewer_970d59
   led_to: unchanged
 - passage:
     page: docs/python/open-a-product.md
     name: what-the-record-says
   thing: function:hydro_fetch.product.projection.open_file
-  passage_is: 7974743e84c27dc5
+  passage_is: 0ac8b6bd7ebd26ed
   thing_is:
     text: 3b51812faf7d333d
     allowed: e787f07bad869bb8
@@ -4240,11 +4305,10 @@ confirmations:
       hydro_fetch.product.result.check_result_version: 6a1770cabb95b8c4
       hydro_fetch.product.result.is_result_file: 4576d2847c5482b6
       hydro_fetch.product.result.is_result_record: faad0975f3bb9897
-  change_by: writer
-  by: editor
-  looked_at: read the passage against the new refusal of a method or reducer of another decision; no statement
-    in it differs
-  editor: editor
+  change_by: 2027-01-01_1927_hydro-fetch-specialist_build-coder_f54cd0
+  by: 2027-01-01_1943_hydro-fetch-specialist_build-reviewer_970d59
+  looked_at: every step ran in the built site; shown output agrees with the prose
+  editor: 2027-01-01_1943_hydro-fetch-specialist_build-reviewer_970d59
   led_to: unchanged
 - passage:
     page: docs/releasing.md
@@ -4252,17 +4316,18 @@ confirmations:
   thing: file:.github/workflows/publish.yml
   passage_is: bd26ed851b338362
   thing_is:
-    text: db7311d0e44367c8
+    text: ac2b41aee9d3e685
     allowed: 74234e98afe7498f
     default: 74234e98afe7498f
     value_version: 74234e98afe7498f
     code: {}
     uses: {}
-  change_by: claude-sonnet-5-6 page repair
-  by: claude-sonnet-5-6 editor, 2026-12-31
-  looked_at: judged the passage's changes in f55bc58 (unchanged sentences not rechecked); against scripts/check_statements.py,
-    release.py, publish.yml and settings.yaml; statements on what Zenodo does are unverified
-  editor: claude-sonnet-5-6 editor, 2026-12-31
+  change_by: 2027-01-01_1927_hydro-fetch-specialist_build-coder_f54cd0
+  by: 2027-01-01_1943_hydro-fetch-specialist_build-reviewer_970d59
+  looked_at: read against publish.yml, publish-docs.yml, release_check.py, release_pages.py, ready.py,
+    reading.py and settings.yaml; the jobs, their order, the left-out passages and the repair of a failed
+    job are as written
+  editor: 2027-01-01_1943_hydro-fetch-specialist_build-reviewer_970d59
   led_to: unchanged
 - passage:
     page: docs/releasing.md
@@ -4270,17 +4335,18 @@ confirmations:
   thing: file:.github/settings.yaml
   passage_is: 40edddf38bd727cc
   thing_is:
-    text: 1431529970ee8631
+    text: 88f3598e8af3f6b2
     allowed: 74234e98afe7498f
     default: 74234e98afe7498f
     value_version: 74234e98afe7498f
     code: {}
     uses: {}
-  change_by: 2026-12-31_1753_hydro-fetch-specialist_build-coder_c88d7d
-  by: 2026-12-31_1809_hydro-fetch-specialist_build-reviewer_789a02
-  looked_at: the passage and the files, scripts and entry texts it relies on, at 02915b8ac37c; longer
-    modules read in part, not every function further down
-  editor: 2026-12-31_1809_hydro-fetch-specialist_build-reviewer_789a02
+  change_by: 2027-01-01_1927_hydro-fetch-specialist_build-coder_f54cd0
+  by: 2027-01-01_1943_hydro-fetch-specialist_build-reviewer_970d59
+  looked_at: read against publish.yml, publish-docs.yml, release_check.py, release_pages.py, ready.py,
+    reading.py and settings.yaml; the jobs, their order, the left-out passages and the repair of a failed
+    job are as written
+  editor: 2027-01-01_1943_hydro-fetch-specialist_build-reviewer_970d59
   led_to: unchanged
 - passage:
     page: docs/releasing.md
@@ -4288,17 +4354,18 @@ confirmations:
   thing: file:.github/workflows/publish.yml
   passage_is: 40edddf38bd727cc
   thing_is:
-    text: db7311d0e44367c8
+    text: ac2b41aee9d3e685
     allowed: 74234e98afe7498f
     default: 74234e98afe7498f
     value_version: 74234e98afe7498f
     code: {}
     uses: {}
-  change_by: 2026-12-31_1942_hydro-fetch-specialist_build-coder_ac5319
-  by: 2026-12-31_1948_hydro-fetch-specialist_build-reviewer_1b0c25
-  looked_at: the passages against the diff b0a436f..0e10182 of publish.yml, scripts/docs/reading.py, review.py's
-    commands and checks, build.py's page list and special forms, passages.py's keys and check.py's steps
-  editor: 2026-12-31_1948_hydro-fetch-specialist_build-reviewer_1b0c25
+  change_by: 2027-01-01_1927_hydro-fetch-specialist_build-coder_f54cd0
+  by: 2027-01-01_1943_hydro-fetch-specialist_build-reviewer_970d59
+  looked_at: read against publish.yml, publish-docs.yml, release_check.py, release_pages.py, ready.py,
+    reading.py and settings.yaml; the jobs, their order, the left-out passages and the repair of a failed
+    job are as written
+  editor: 2027-01-01_1943_hydro-fetch-specialist_build-reviewer_970d59
   led_to: unchanged
 - passage:
     page: docs/releasing.md
@@ -4306,41 +4373,43 @@ confirmations:
   thing: file:scripts/check_settings.py
   passage_is: 40edddf38bd727cc
   thing_is:
-    text: 305ed5d5e9ed61de
+    text: 182e6822ac47b164
     allowed: 74234e98afe7498f
     default: 74234e98afe7498f
     value_version: 74234e98afe7498f
     code: {}
     uses: {}
-  change_by: 2026-12-31_1753_hydro-fetch-specialist_build-coder_c88d7d
-  by: 2026-12-31_1809_hydro-fetch-specialist_build-reviewer_789a02
-  looked_at: the passage and the files, scripts and entry texts it relies on, at 02915b8ac37c; longer
-    modules read in part, not every function further down
-  editor: 2026-12-31_1809_hydro-fetch-specialist_build-reviewer_789a02
+  change_by: 2027-01-01_1927_hydro-fetch-specialist_build-coder_f54cd0
+  by: 2027-01-01_1943_hydro-fetch-specialist_build-reviewer_970d59
+  looked_at: read against publish.yml, publish-docs.yml, release_check.py, release_pages.py, ready.py,
+    reading.py and settings.yaml; the jobs, their order, the left-out passages and the repair of a failed
+    job are as written
+  editor: 2027-01-01_1943_hydro-fetch-specialist_build-reviewer_970d59
   led_to: unchanged
 - passage:
     page: docs/releasing.md
     name: prepare-the-version
   thing: file:src/hydro_fetch/equivalence/release_check.py
-  passage_is: c9cb106c6cf3c530
+  passage_is: de85d29dbea5646a
   thing_is:
-    text: 1bfe95a3b7bfdd99
+    text: 7de2d0d0c48616c1
     allowed: 74234e98afe7498f
     default: 74234e98afe7498f
     value_version: 74234e98afe7498f
     code: {}
     uses: {}
-  change_by: claude-sonnet-5-6 page repair
-  by: claude-sonnet-5-6 editor, 2026-12-31
-  looked_at: judged the passage's changes in f55bc58 (unchanged sentences not rechecked); against scripts/check_statements.py,
-    release.py, publish.yml and settings.yaml; statements on what Zenodo does are unverified
-  editor: claude-sonnet-5-6 editor, 2026-12-31
+  change_by: 2027-01-01_1927_hydro-fetch-specialist_build-coder_f54cd0
+  by: 2027-01-01_1943_hydro-fetch-specialist_build-reviewer_970d59
+  looked_at: read against publish.yml, publish-docs.yml, release_check.py, release_pages.py, ready.py,
+    reading.py and settings.yaml; the jobs, their order, the left-out passages and the repair of a failed
+    job are as written
+  editor: 2027-01-01_1943_hydro-fetch-specialist_build-reviewer_970d59
   led_to: unchanged
 - passage:
     page: docs/releasing.md
     name: prepare-the-version
   thing: script:scripts/check_statements.py
-  passage_is: c9cb106c6cf3c530
+  passage_is: de85d29dbea5646a
   thing_is:
     text: 6d94ffee4450bc91
     allowed: 74234e98afe7498f
@@ -4353,58 +4422,61 @@ confirmations:
       hydro_fetch.equivalence.red_on_arrival.RunReport: b8d31e283ea27eb0
       hydro_fetch.equivalence.red_on_arrival.Table: 430f4f05f2ee0f5a
       hydro_fetch.equivalence.register.Row: 93815bb7c2d1b762
-  change_by: writer
-  by: editor
-  looked_at: 'The passage read against the branch: options.yaml, the acquisition command and the changed
-    functions it reaches.'
-  editor: editor
+  change_by: 2027-01-01_1927_hydro-fetch-specialist_build-coder_f54cd0
+  by: 2027-01-01_1943_hydro-fetch-specialist_build-reviewer_970d59
+  looked_at: read against publish.yml, publish-docs.yml, release_check.py, release_pages.py, ready.py,
+    reading.py and settings.yaml; the jobs, their order, the left-out passages and the repair of a failed
+    job are as written
+  editor: 2027-01-01_1943_hydro-fetch-specialist_build-reviewer_970d59
   led_to: unchanged
 - passage:
     page: docs/releasing.md
     name: prepare-the-version
   thing: script:scripts/docs/reading.py
-  passage_is: c9cb106c6cf3c530
+  passage_is: de85d29dbea5646a
   thing_is:
-    text: fb48f00f5fc5841c
+    text: 5ddab4cbf1e025cd
     allowed: 74234e98afe7498f
     default: 74234e98afe7498f
     value_version: 74234e98afe7498f
     code:
-      scripts/docs/reading.py: dffece28d1b2fcf3
+      scripts/docs/reading.py: 095e10567bfd8d7d
     uses:
       hydro_fetch.acquisition.checked_store.CheckedStore: d3b5b610750f06c6
       hydro_fetch.equivalence.red_on_arrival.RunReport: b8d31e283ea27eb0
       hydro_fetch.equivalence.red_on_arrival.Table: 430f4f05f2ee0f5a
       hydro_fetch.equivalence.register.Row: 93815bb7c2d1b762
-  change_by: writer
-  by: editor
-  looked_at: 'The passage read against the branch: options.yaml, the acquisition command and the changed
-    functions it reaches.'
-  editor: editor
+  change_by: 2027-01-01_1927_hydro-fetch-specialist_build-coder_f54cd0
+  by: 2027-01-01_1943_hydro-fetch-specialist_build-reviewer_970d59
+  looked_at: read against publish.yml, publish-docs.yml, release_check.py, release_pages.py, ready.py,
+    reading.py and settings.yaml; the jobs, their order, the left-out passages and the repair of a failed
+    job are as written
+  editor: 2027-01-01_1943_hydro-fetch-specialist_build-reviewer_970d59
   led_to: unchanged
 - passage:
     page: docs/releasing.md
     name: publish
   thing: file:.github/workflows/publish.yml
-  passage_is: d07bc9abc6f55cf5
+  passage_is: 47e6fe5a04721514
   thing_is:
-    text: db7311d0e44367c8
+    text: ac2b41aee9d3e685
     allowed: 74234e98afe7498f
     default: 74234e98afe7498f
     value_version: 74234e98afe7498f
     code: {}
     uses: {}
-  change_by: claude-sonnet-5-6 page repair
-  by: claude-sonnet-5-6 editor, 2026-12-31
-  looked_at: judged the passage's changes in f55bc58 (unchanged sentences not rechecked); against scripts/check_statements.py,
-    release.py, publish.yml and settings.yaml; statements on what Zenodo does are unverified
-  editor: claude-sonnet-5-6 editor, 2026-12-31
+  change_by: 2027-01-01_1927_hydro-fetch-specialist_build-coder_f54cd0
+  by: 2027-01-01_1943_hydro-fetch-specialist_build-reviewer_970d59
+  looked_at: read against publish.yml, publish-docs.yml, release_check.py, release_pages.py, ready.py,
+    reading.py and settings.yaml; the jobs, their order, the left-out passages and the repair of a failed
+    job are as written
+  editor: 2027-01-01_1943_hydro-fetch-specialist_build-reviewer_970d59
   led_to: unchanged
 - passage:
     page: docs/releasing.md
     name: publish
   thing: script:scripts/release.py
-  passage_is: d07bc9abc6f55cf5
+  passage_is: 47e6fe5a04721514
   thing_is:
     text: 1df6109d8d814ea2
     allowed: 74234e98afe7498f
@@ -4419,29 +4491,30 @@ confirmations:
       hydro_fetch.equivalence.red_on_arrival.Table: 430f4f05f2ee0f5a
       hydro_fetch.equivalence.register.Row: 93815bb7c2d1b762
       hydro_fetch.query.command._Parser: 25df50d98470cc9b
-  change_by: writer
-  by: editor
-  looked_at: 'The passage read against the branch: options.yaml, the acquisition command and the changed
-    functions it reaches.'
-  editor: editor
+  change_by: 2027-01-01_1927_hydro-fetch-specialist_build-coder_f54cd0
+  by: 2027-01-01_1943_hydro-fetch-specialist_build-reviewer_970d59
+  looked_at: read against publish.yml, publish-docs.yml, release_check.py, release_pages.py, ready.py,
+    reading.py and settings.yaml; the jobs, their order, the left-out passages and the repair of a failed
+    job are as written
+  editor: 2027-01-01_1943_hydro-fetch-specialist_build-reviewer_970d59
   led_to: unchanged
 - passage:
     page: docs/releasing.md
     name: releasing
   thing: file:.github/workflows/publish.yml
-  passage_is: 7e2046a749e44196
+  passage_is: 8a55362f1d0c3fa0
   thing_is:
-    text: db7311d0e44367c8
+    text: ac2b41aee9d3e685
     allowed: 74234e98afe7498f
     default: 74234e98afe7498f
     value_version: 74234e98afe7498f
     code: {}
     uses: {}
-  change_by: 2026-12-31_1942_hydro-fetch-specialist_build-coder_ac5319
-  by: 2026-12-31_1948_hydro-fetch-specialist_build-reviewer_1b0c25
-  looked_at: the passages against the diff b0a436f..0e10182 of publish.yml, scripts/docs/reading.py, review.py's
-    commands and checks, build.py's page list and special forms, passages.py's keys and check.py's steps
-  editor: 2026-12-31_1948_hydro-fetch-specialist_build-reviewer_1b0c25
+  change_by: 2027-01-01_1927_hydro-fetch-specialist_build-coder_f54cd0
+  by: 2027-01-01_1943_hydro-fetch-specialist_build-reviewer_970d59
+  looked_at: 'publish.yml: approval is asked by the environments testpypi and pypi, as the sentence now
+    says; a trial goes to the test site only and is marked as a pre-release'
+  editor: 2027-01-01_1943_hydro-fetch-specialist_build-reviewer_970d59
   led_to: unchanged
 - passage:
     page: docs/releasing.md
@@ -4449,17 +4522,18 @@ confirmations:
   thing: file:.github/settings.yaml
   passage_is: 1b8e14a473a64d57
   thing_is:
-    text: 1431529970ee8631
+    text: 88f3598e8af3f6b2
     allowed: 74234e98afe7498f
     default: 74234e98afe7498f
     value_version: 74234e98afe7498f
     code: {}
     uses: {}
-  change_by: claude-sonnet-5-6 page repair
-  by: claude-sonnet-5-6 editor, 2026-12-31
-  looked_at: judged the passage's changes in f55bc58 (unchanged sentences not rechecked); against scripts/check_statements.py,
-    release.py, publish.yml and settings.yaml; statements on what Zenodo does are unverified
-  editor: claude-sonnet-5-6 editor, 2026-12-31
+  change_by: 2027-01-01_1927_hydro-fetch-specialist_build-coder_f54cd0
+  by: 2027-01-01_1943_hydro-fetch-specialist_build-reviewer_970d59
+  looked_at: read against publish.yml, publish-docs.yml, release_check.py, release_pages.py, ready.py,
+    reading.py and settings.yaml; the jobs, their order, the left-out passages and the repair of a failed
+    job are as written
+  editor: 2027-01-01_1943_hydro-fetch-specialist_build-reviewer_970d59
   led_to: unchanged
 - passage:
     page: docs/releasing.md
@@ -4467,17 +4541,18 @@ confirmations:
   thing: file:.github/workflows/publish.yml
   passage_is: 1b8e14a473a64d57
   thing_is:
-    text: db7311d0e44367c8
+    text: ac2b41aee9d3e685
     allowed: 74234e98afe7498f
     default: 74234e98afe7498f
     value_version: 74234e98afe7498f
     code: {}
     uses: {}
-  change_by: claude-sonnet-5-6 page repair
-  by: claude-sonnet-5-6 editor, 2026-12-31
-  looked_at: judged the passage's changes in f55bc58 (unchanged sentences not rechecked); against scripts/check_statements.py,
-    release.py, publish.yml and settings.yaml; statements on what Zenodo does are unverified
-  editor: claude-sonnet-5-6 editor, 2026-12-31
+  change_by: 2027-01-01_1927_hydro-fetch-specialist_build-coder_f54cd0
+  by: 2027-01-01_1943_hydro-fetch-specialist_build-reviewer_970d59
+  looked_at: read against publish.yml, publish-docs.yml, release_check.py, release_pages.py, ready.py,
+    reading.py and settings.yaml; the jobs, their order, the left-out passages and the repair of a failed
+    job are as written
+  editor: 2027-01-01_1943_hydro-fetch-specialist_build-reviewer_970d59
   led_to: unchanged
 below:
   hydro_fetch.acquisition.checked_store.CheckedStore: d3b5b610750f06c6
@@ -4496,13 +4571,14 @@ below:
   hydro_fetch.acquisition.input._registered_axis: 087f89637ce6487a
   hydro_fetch.acquisition.input.cell_bounds: 882bdcf6290dcf32
   hydro_fetch.acquisition.input.touched_cells: 46c71b98fcd7de82
-  hydro_fetch.acquisition.source.Adapter: 8f957d1bbdabd085
+  hydro_fetch.acquisition.source.Adapter: 3b7b03fd2c5bb903
   hydro_fetch.acquisition.source.Answer: fd2c0200e063ed39
   hydro_fetch.acquisition.source.Asked: 36c4d39901ff2979
   hydro_fetch.acquisition.source.Found: fd2a978eef747ea8
   hydro_fetch.acquisition.source.FoundFile: 8de396450e2f8b68
   hydro_fetch.acquisition.source.KeptReply: ad8c2f4c7f6024d7
   hydro_fetch.acquisition.source._SCHEMA: b6310b2996f5c2a8
+  hydro_fetch.acquisition.source.stored_files: 0eead0f3751cf9fd
   hydro_fetch.acquisition.sources.aorc.Aorc: dfeb76a49d1bbbad
   hydro_fetch.acquisition.sources.aorc._BUCKET: b06d1afc6c73d0ec
   hydro_fetch.acquisition.sources.aorc._COORDINATES: 37169e6628533e0c
@@ -4517,12 +4593,13 @@ below:
   hydro_fetch.acquisition.transfer.Fetched: ac284aca265b2ff6
   hydro_fetch.acquisition.transfer.Lacking: 2642af96bda9e723
   hydro_fetch.acquisition.transfer.Listed: df95a2c738aa77d1
-  hydro_fetch.acquisition.transfer.LocalSource: 9a9f1b645f38a736
+  hydro_fetch.acquisition.transfer.LocalSource: d07aa43d750a2e1c
   hydro_fetch.acquisition.transfer.MarkChanged: 9957ab49342208b7
   hydro_fetch.acquisition.transfer.Refused: d9f0ac9de66fff4a
   hydro_fetch.acquisition.transfer.Repetition: 5ec750328441d7c8
   hydro_fetch.acquisition.transfer.Reply: e64b0806dba4c674
   hydro_fetch.acquisition.transfer.S3Source: c43a7282c60de598
+  hydro_fetch.acquisition.transfer.StoredSource: c2e89f0fbda35aee
   hydro_fetch.acquisition.transfer.T: 815c446c36ead823
   hydro_fetch.acquisition.transfer.TooLarge: 88e2b092943850df
   hydro_fetch.acquisition.transfer.TransferError: 1e8a16595a3f9ad8
@@ -5514,6 +5591,16 @@ below:
   hydro_fetch.query.verdict._verdict: 7739d078f371c6bb
   hydro_fetch.query.verdict.find_product: 34ef9431360fbf2f
   hydro_fetch.query.verdict.input_need: 9bc1b12aa9657a21
+  hydro_fetch.resampling.align.Axis: ab22884dc82a2dfe
+  hydro_fetch.resampling.align._bounds: 624791b70244a8f1
+  hydro_fetch.resampling.align._is_shorter: 034089ced99727d7
+  hydro_fetch.resampling.align._same_step: 5e442236e36a4177
+  hydro_fetch.resampling.align._time_axis: 76100a3366889251
+  hydro_fetch.resampling.align._wanted: 9092612fe8124b58
+  hydro_fetch.resampling.align.align: ad6e82bd0e42728e
+  hydro_fetch.resampling.calendar._UNITS: b1acf7e0830632f7
+  hydro_fetch.resampling.calendar.calendar_borders: 9bc8cd304dfbc894
+  hydro_fetch.resampling.grids.Window: 5ca2509a46da4b28
   hydro_fetch.resampling.grids._Job: 6b62e2ca207067ca
   hydro_fetch.resampling.grids._Line: 63672d19208db2ee
   hydro_fetch.resampling.grids._Part: c80278dd1a543963
@@ -5523,44 +5610,71 @@ below:
   hydro_fetch.resampling.grids._blocks: cc1c0f97c0f8024a
   hydro_fetch.resampling.grids._filled: dded1c3fe62a7329
   hydro_fetch.resampling.grids._indices: a38d1a113b4b5e03
+  hydro_fetch.resampling.grids._regrid: b55dcea1debcf2a8
   hydro_fetch.resampling.grids._run: da206eae066b2884
+  hydro_fetch.resampling.grids.average: 1efd8e47f807b769
+  hydro_fetch.resampling.grids.bilinear: 5176db346c38e8b5
+  hydro_fetch.resampling.grids.nearest: 4ba750fc5bf67f61
   hydro_fetch.resampling.grids.same_crs: 88ee1892d1874c80
+  hydro_fetch.resampling.instants._state: bab34b8df0a584f7
+  hydro_fetch.resampling.instants.from_stamp: c25333009fdf3c62
+  hydro_fetch.resampling.instants.to_stamp: 6af8d933bd5928ce
   hydro_fetch.resampling.legacy._DAY: fda45be4bb259199
   hydro_fetch.resampling.legacy._HOUR: 3276524b0d8f1d3c
+  hydro_fetch.resampling.legacy._NO_DATA: 124bd5869f70374e
   hydro_fetch.resampling.legacy._PERIOD_START: eeefdac8cee756a2
   hydro_fetch.resampling.legacy._carried: 6c0718d4c6cd9902
+  hydro_fetch.resampling.legacy._fill: 73a84d01af3395b3
   hydro_fetch.resampling.legacy._full_seconds: dab4a2c5f296fa6d
   hydro_fetch.resampling.legacy._lazy: 5d79e2bacf5ae8fe
+  hydro_fetch.resampling.legacy._period: 8328deaf58315b1e
   hydro_fetch.resampling.legacy._push: 86b41fc515a48bc1
+  hydro_fetch.resampling.legacy.average_one_area: 4e19b44ff74cadcf
+  hydro_fetch.resampling.legacy.fill_backward: 564b96cccd2e31c5
+  hydro_fetch.resampling.legacy.fill_forward: af2d47643ac38349
   hydro_fetch.resampling.legacy.mean_present: 517cce78b9de37d1
   hydro_fetch.resampling.legacy.scaled_up: f3f0b91e60f09262
+  hydro_fetch.resampling.legacy.sum_scaled_up: 8da741eb7e1b3b89
   hydro_fetch.resampling.periods.INSTANT: ed6836eba13b791d
   hydro_fetch.resampling.periods.POSITIONS: 3e59b29eb4a5bab9
+  hydro_fetch.resampling.periods.Periods: d40aa2386cba78ce
   hydro_fetch.resampling.periods.SECOND: 8978d4be12dfd486
   hydro_fetch.resampling.periods._DAY_SECONDS: 76c1d17fea55318e
   hydro_fetch.resampling.periods._DURATION: 873c5449f19c3deb
   hydro_fetch.resampling.periods.contributions: 9e516c7e53928fd0
   hydro_fetch.resampling.periods.input_periods: 13a40b688677c7b7
   hydro_fetch.resampling.periods.nanoseconds: 648065bde6ffea16
+  hydro_fetch.resampling.periods.periods: 47de6875af6e023f
   hydro_fetch.resampling.periods.step_seconds: e7a7f3c5825c63a3
+  hydro_fetch.resampling.periods.wanted_periods: 2b5e8d2e648ab17d
   hydro_fetch.resampling.reducers._CALENDAR_UNITS: 37a22fa491dd9fe4
   hydro_fetch.resampling.reducers._HOUR: 3276524b0d8f1d3c
   hydro_fetch.resampling.reducers._PERIOD_START: eeefdac8cee756a2
   hydro_fetch.resampling.reducers._Rule: 3dc1f5ea4d57e281
   hydro_fetch.resampling.reducers._add: 68105ff329335aed
+  hydro_fetch.resampling.reducers._extreme: fdd27c7c8f7cd449
   hydro_fetch.resampling.reducers._finish: c01f4501f1af09ea
   hydro_fetch.resampling.reducers._lazy: fe3cf06227955972
   hydro_fetch.resampling.reducers._marks: df48f0a202508b90
   hydro_fetch.resampling.reducers._readings: c1be11557b64af48
   hydro_fetch.resampling.reducers._reduce: a21e1b1b20a2e2d5
   hydro_fetch.resampling.reducers._refuse: c53f49d960e412ac
+  hydro_fetch.resampling.reducers._registry_unit: d422adcdc9c91a2f
   hydro_fetch.resampling.reducers._start: d35b699b339f7536
   hydro_fetch.resampling.reducers.held_periods: 9875d0c5c48f54ad
+  hydro_fetch.resampling.reducers.largest: 6732476b173ba574
+  hydro_fetch.resampling.reducers.mean: c807acd3fd9abd68
+  hydro_fetch.resampling.reducers.reading: df7fb14cea8fd54f
+  hydro_fetch.resampling.reducers.smallest: fbf9bd7e24838215
+  hydro_fetch.resampling.reducers.total: 4ea33ce602d8d189
+  hydro_fetch.resampling.reducers.within_period: 415777f7ca460113
   hydro_fetch.resampling.share.FULL: 18f11945032a696e
   hydro_fetch.resampling.share.ResamplingError: 2f4df870bfb2e06b
+  hydro_fetch.resampling.share.Sampled: 0eda48da2fa41aa5
   hydro_fetch.resampling.share.TOLERANCE: 939c1dc4a821391b
   hydro_fetch.resampling.share._PUT_TOGETHER: beeb2abc5c17927a
   hydro_fetch.resampling.share.divisible: 5e2c545355ffd416
+  hydro_fetch.resampling.share.in_time: 09cf5d0a843878af
 decisions:
 - functions:
   - function: hydro_fetch.query.project.StrictLoader
@@ -5922,6 +6036,172 @@ decisions:
   by: 2027-01-01_1719_software-engineering-specialist_build-reviewer_d33349
   editor: 2027-01-01_1719_software-engineering-specialist_build-reviewer_d33349
   date: '2027-01-01'
+- functions:
+  - function: hydro_fetch.acquisition.source.Adapter
+    before: 8f957d1bbdabd085
+    after: 3b7b03fd2c5bb903
+  - function: hydro_fetch.acquisition.source.stored_files
+    before: null
+    after: 0eead0f3751cf9fd
+  behaviour: same
+  evidence: Adapter.source makes the same source as before while the module variable `stored_files` is
+    None, which is its value unless the checks set it.
+  passages_above: 38
+  open: []
+  became_wrong: 0
+  change_by: 2027-01-01_1927_hydro-fetch-specialist_build-coder_f54cd0
+  by: 2027-01-01_1943_hydro-fetch-specialist_build-reviewer_970d59
+  editor: 2027-01-01_1943_hydro-fetch-specialist_build-reviewer_970d59
+  date: '2027-01-01'
+- functions:
+  - function: hydro_fetch.acquisition.transfer.LocalSource
+    before: 9a9f1b645f38a736
+    after: d07aa43d750a2e1c
+  behaviour: same
+  evidence: list() now takes mark and length from self.mark(), which for a local file is the same `mtime_ns:size`
+    as before.
+  passages_above: 38
+  open: []
+  became_wrong: 0
+  change_by: 2027-01-01_1927_hydro-fetch-specialist_build-coder_f54cd0
+  by: 2027-01-01_1943_hydro-fetch-specialist_build-reviewer_970d59
+  editor: 2027-01-01_1943_hydro-fetch-specialist_build-reviewer_970d59
+  date: '2027-01-01'
+- functions:
+  - function: hydro_fetch.acquisition.transfer.StoredSource
+    before: null
+    after: c2e89f0fbda35aee
+  behaviour: same
+  evidence: A new class, used only when `stored_files` is set; no source a user reaches changes.
+  passages_above: 38
+  open: []
+  became_wrong: 0
+  change_by: 2027-01-01_1927_hydro-fetch-specialist_build-coder_f54cd0
+  by: 2027-01-01_1943_hydro-fetch-specialist_build-reviewer_970d59
+  editor: 2027-01-01_1943_hydro-fetch-specialist_build-reviewer_970d59
+  date: '2027-01-01'
+- functions:
+  - function: hydro_fetch.resampling.align.Axis
+    before: null
+    after: ab22884dc82a2dfe
+  - function: hydro_fetch.resampling.align._bounds
+    before: null
+    after: 624791b70244a8f1
+  - function: hydro_fetch.resampling.align._is_shorter
+    before: null
+    after: 034089ced99727d7
+  - function: hydro_fetch.resampling.align._same_step
+    before: null
+    after: 5e442236e36a4177
+  - function: hydro_fetch.resampling.align._time_axis
+    before: null
+    after: 76100a3366889251
+  - function: hydro_fetch.resampling.align._wanted
+    before: null
+    after: 9092612fe8124b58
+  - function: hydro_fetch.resampling.align.align
+    before: null
+    after: ad6e82bd0e42728e
+  - function: hydro_fetch.resampling.calendar._UNITS
+    before: null
+    after: b1acf7e0830632f7
+  - function: hydro_fetch.resampling.calendar.calendar_borders
+    before: null
+    after: 9bc8cd304dfbc894
+  - function: hydro_fetch.resampling.grids.Window
+    before: null
+    after: 5ca2509a46da4b28
+  - function: hydro_fetch.resampling.grids._regrid
+    before: null
+    after: b55dcea1debcf2a8
+  - function: hydro_fetch.resampling.grids.average
+    before: null
+    after: 1efd8e47f807b769
+  - function: hydro_fetch.resampling.grids.bilinear
+    before: null
+    after: 5176db346c38e8b5
+  - function: hydro_fetch.resampling.grids.nearest
+    before: null
+    after: 4ba750fc5bf67f61
+  - function: hydro_fetch.resampling.instants._state
+    before: null
+    after: bab34b8df0a584f7
+  - function: hydro_fetch.resampling.instants.from_stamp
+    before: null
+    after: c25333009fdf3c62
+  - function: hydro_fetch.resampling.instants.to_stamp
+    before: null
+    after: 6af8d933bd5928ce
+  - function: hydro_fetch.resampling.legacy._NO_DATA
+    before: null
+    after: 124bd5869f70374e
+  - function: hydro_fetch.resampling.legacy._fill
+    before: null
+    after: 73a84d01af3395b3
+  - function: hydro_fetch.resampling.legacy._period
+    before: null
+    after: 8328deaf58315b1e
+  - function: hydro_fetch.resampling.legacy.average_one_area
+    before: null
+    after: 4e19b44ff74cadcf
+  - function: hydro_fetch.resampling.legacy.fill_backward
+    before: null
+    after: 564b96cccd2e31c5
+  - function: hydro_fetch.resampling.legacy.fill_forward
+    before: null
+    after: af2d47643ac38349
+  - function: hydro_fetch.resampling.legacy.sum_scaled_up
+    before: null
+    after: 8da741eb7e1b3b89
+  - function: hydro_fetch.resampling.periods.Periods
+    before: null
+    after: d40aa2386cba78ce
+  - function: hydro_fetch.resampling.periods.periods
+    before: null
+    after: 47de6875af6e023f
+  - function: hydro_fetch.resampling.periods.wanted_periods
+    before: null
+    after: 2b5e8d2e648ab17d
+  - function: hydro_fetch.resampling.reducers._extreme
+    before: null
+    after: fdd27c7c8f7cd449
+  - function: hydro_fetch.resampling.reducers._registry_unit
+    before: null
+    after: d422adcdc9c91a2f
+  - function: hydro_fetch.resampling.reducers.largest
+    before: null
+    after: 6732476b173ba574
+  - function: hydro_fetch.resampling.reducers.mean
+    before: null
+    after: c807acd3fd9abd68
+  - function: hydro_fetch.resampling.reducers.reading
+    before: null
+    after: df7fb14cea8fd54f
+  - function: hydro_fetch.resampling.reducers.smallest
+    before: null
+    after: fbf9bd7e24838215
+  - function: hydro_fetch.resampling.reducers.total
+    before: null
+    after: 4ea33ce602d8d189
+  - function: hydro_fetch.resampling.reducers.within_period
+    before: null
+    after: 415777f7ca460113
+  - function: hydro_fetch.resampling.share.Sampled
+    before: null
+    after: 0eda48da2fa41aa5
+  - function: hydro_fetch.resampling.share.in_time
+    before: null
+    after: 09cf5d0a843878af
+  behaviour: same
+  evidence: '`git diff f0ec900 cd58d3ec -- src/hydro_fetch/resampling` is empty; listed because calls.yaml
+    now names align.align as a caller of reduced_kind().'
+  passages_above: 38
+  open: []
+  became_wrong: 0
+  change_by: 2027-01-01_1927_hydro-fetch-specialist_build-coder_f54cd0
+  by: 2027-01-01_1943_hydro-fetch-specialist_build-reviewer_970d59
+  editor: 2027-01-01_1943_hydro-fetch-specialist_build-reviewer_970d59
+  date: '2027-01-01'
 agreements:
 - page: CONTRIBUTING.md
   page_is: 365334c2afd13cf4
@@ -5929,72 +6209,72 @@ agreements:
   editor: 2026-12-31_1948_hydro-fetch-specialist_build-reviewer_1b0c25
   date: '2026-12-31'
 - page: README.md
-  page_is: 3dfa9f39e994fd48
-  change_by: writer
-  editor: editor
+  page_is: a1e7ddc9bb635dcd
+  change_by: 2027-01-01_1927_hydro-fetch-specialist_build-coder_f54cd0
+  editor: 2027-01-01_1943_hydro-fetch-specialist_build-reviewer_970d59
   date: '2027-01-01'
 - page: docs/cluster-image.md
-  page_is: b9e8046c85a79856
-  change_by: claude-sonnet-5-6 page repair
-  editor: claude-sonnet-5-6 editor, 2026-12-31
-  date: '2026-12-31'
+  page_is: d802c78b563bda4f
+  change_by: 2027-01-01_1927_hydro-fetch-specialist_build-coder_f54cd0
+  editor: 2027-01-01_1943_hydro-fetch-specialist_build-reviewer_970d59
+  date: '2027-01-01'
 - page: docs/contributing/editor.md
-  page_is: e0e731d29ba91949
-  change_by: claude-sonnet-5-6 page repair
-  editor: claude-sonnet-5-6 editor, 2026-12-31
-  date: '2026-12-31'
+  page_is: 2085fb02fc1f7153
+  change_by: 2027-01-01_1927_hydro-fetch-specialist_build-coder_f54cd0
+  editor: 2027-01-01_1943_hydro-fetch-specialist_build-reviewer_970d59
+  date: '2027-01-01'
 - page: docs/contributing/pages.md
-  page_is: 033969a990518ebe
-  change_by: claude-sonnet-5-6 page repair
-  editor: claude-sonnet-5-6 editor, 2026-12-31
-  date: '2026-12-31'
+  page_is: 3c703bdb3e82ce39
+  change_by: 2027-01-01_1927_hydro-fetch-specialist_build-coder_f54cd0
+  editor: 2027-01-01_1943_hydro-fetch-specialist_build-reviewer_970d59
+  date: '2027-01-01'
 - page: docs/extending.md
   page_is: 098d653baf875f19
   change_by: writer
   editor: editor
   date: '2027-01-01'
 - page: docs/index.md
-  page_is: ea6286f42753ca13
-  change_by: writer
-  editor: editor
+  page_is: f1ba3f77f9e3af56
+  change_by: 2027-01-01_1927_hydro-fetch-specialist_build-coder_f54cd0
+  editor: 2027-01-01_1943_hydro-fetch-specialist_build-reviewer_970d59
   date: '2027-01-01'
 - page: docs/installation.md
-  page_is: e49ea01abdafbf96
-  change_by: claude-sonnet-5-6 page repair
-  editor: claude-sonnet-5-6 editor, 2026-12-31
-  date: '2026-12-31'
+  page_is: 0cb3084858800daa
+  change_by: 2027-01-01_1927_hydro-fetch-specialist_build-coder_f54cd0
+  editor: 2027-01-01_1943_hydro-fetch-specialist_build-reviewer_970d59
+  date: '2027-01-01'
 - page: docs/limits.md
-  page_is: fa42456c05facaa3
-  change_by: hydro-fetch-builder-sonnet-5-6-bu
-  editor: 2027-01-01_1719_software-engineering-specialist_build-reviewer_d33349
+  page_is: 976af8b1ab68cb5d
+  change_by: 2027-01-01_1927_hydro-fetch-specialist_build-coder_f54cd0
+  editor: 2027-01-01_1943_hydro-fetch-specialist_build-reviewer_970d59
   date: '2027-01-01'
 - page: docs/projects.md
-  page_is: 700db8f9477413cd
-  change_by: writer
-  editor: editor
+  page_is: 7fe2efdf07e54b3e
+  change_by: 2027-01-01_1927_hydro-fetch-specialist_build-coder_f54cd0
+  editor: 2027-01-01_1943_hydro-fetch-specialist_build-reviewer_970d59
   date: '2027-01-01'
 - page: docs/python/change-time-step.md
-  page_is: 80259f837bd97d75
-  change_by: writer
-  editor: editor
+  page_is: 5e0bd4bd3d6188a1
+  change_by: 2027-01-01_1927_hydro-fetch-specialist_build-coder_f54cd0
+  editor: 2027-01-01_1943_hydro-fetch-specialist_build-reviewer_970d59
   date: '2027-01-01'
 - page: docs/python/compare-products.md
-  page_is: 787aa9d7dec7cd65
-  change_by: hydro-fetch-builder-sonnet-5-6-bg
-  editor: 2027-01-01_0124_hydro-fetch-specialist_build-reviewer_c46427
+  page_is: 7f9f2563f5eaf4c2
+  change_by: 2027-01-01_1927_hydro-fetch-specialist_build-coder_f54cd0
+  editor: 2027-01-01_1943_hydro-fetch-specialist_build-reviewer_970d59
   date: '2027-01-01'
 - page: docs/python/deliver.md
-  page_is: ae33c01de12e1937
-  change_by: hydro-fetch-builder-sonnet-5-6-bg
-  editor: 2027-01-01_0124_hydro-fetch-specialist_build-reviewer_c46427
+  page_is: 2d49cd3130716145
+  change_by: 2027-01-01_1927_hydro-fetch-specialist_build-coder_f54cd0
+  editor: 2027-01-01_1943_hydro-fetch-specialist_build-reviewer_970d59
   date: '2027-01-01'
 - page: docs/python/open-a-product.md
-  page_is: 5f91f685e50a12ba
-  change_by: claude-sonnet-5-6 page repair
-  editor: claude-sonnet-5-6 editor, 2026-12-31
-  date: '2026-12-31'
+  page_is: 2aa63429df3b223f
+  change_by: 2027-01-01_1927_hydro-fetch-specialist_build-coder_f54cd0
+  editor: 2027-01-01_1943_hydro-fetch-specialist_build-reviewer_970d59
+  date: '2027-01-01'
 - page: docs/releasing.md
-  page_is: fa40d05549e814f2
-  change_by: claude-sonnet-5-6 page repair
-  editor: claude-sonnet-5-6 editor, 2026-12-31
-  date: '2026-12-31'
+  page_is: b0445537bb221a0f
+  change_by: 2027-01-01_1927_hydro-fetch-specialist_build-coder_f54cd0
+  editor: 2027-01-01_1943_hydro-fetch-specialist_build-reviewer_970d59
+  date: '2027-01-01'

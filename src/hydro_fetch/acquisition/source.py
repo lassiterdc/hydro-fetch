@@ -41,6 +41,9 @@ __all__ = [
 
 _SCHEMA = 1
 
+# A folder of stored files that stand in for every source, or None. Only ``Adapter.source`` reads it.
+stored_files: Path | None = None
+
 
 @dataclass(frozen=True)
 class KeptReply:
@@ -199,7 +202,12 @@ class Adapter(ABC):
     def source(self) -> Any:
         """Return the S3, web or local source, made on first use unless one was handed in."""
         if self._source is None:
-            self._source = self.make_source()
+            if stored_files is None:
+                self._source = self.make_source()
+            else:
+                from hydro_fetch.acquisition.transfer import StoredSource
+
+                self._source = StoredSource(stored_files)
         return self._source
 
     @abstractmethod

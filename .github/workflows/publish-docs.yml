@@ -1,0 +1,137 @@
+# Publishes the folder of all versions. It builds no site: it takes the stored folder of `develop`
+# and the folders attached to the releases. It runs after `checks` has passed on `develop`, and at
+# the end of `publish.yml`. Started by hand it tries the host, and makes nothing public.
+name: publish-docs
+
+on:
+  workflow_run:
+    workflows: [checks]
+    types: [completed]
+    branches: [develop]
+  workflow_call:
+  workflow_dispatch:
+    inputs:
+      run:
+        description: The run of `checks` whose stored folder is tried; the newest of `develop` without it
+        required: false
+        type: string
+
+permissions:
+  contents: read
+  actions: read
+
+jobs:
+  publish:
+    # A call from `publish.yml` has the event of the tag.
+    if: >-
+      github.event_name != 'workflow_dispatch' && (github.event_name != 'workflow_run'
+      || (github.event.workflow_run.conclusion == 'success' && github.event.workflow_run.event == 'push'))
+    runs-on: ubuntu-latest
+    environment: documentation
+    concurrency:
+      group: publish-docs
+      cancel-in-progress: false
+    env:
+      CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+      CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          ref: develop
+      - uses: astral-sh/setup-uv@v6
+      - uses: actions/setup-node@v5
+        with:
+          node-version: "22"
+      - run: npm ci
+        working-directory: scripts/docs/cloudflare
+      - name: Take the newest stored folder of develop
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          id=$(gh run list --workflow checks.yml --branch develop --event push --status success \
+            --limit 1 --json databaseId --jq '.[0].databaseId')
+          test -n "$id"
+          gh run download "$id" --name documentation --dir dev
+      - name: Put all versions side by side
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: uv run --locked --group docs --python 3.13 python scripts/docs/versions.py --dev dev --output all
+      - id: upload
+        run: uv run --locked --group docs --python 3.13 python scripts/docs/hosts.py upload --result all
+      - name: Compare what the trial address serves
+        env:
+          ADDRESS: ${{ steps.upload.outputs.preview_url }}
+        run: python3 scripts/docs/compare_served.py all --address "$ADDRESS"
+      - name: Make the compared upload public
+        env:
+          VERSION_ID: ${{ steps.upload.outputs.version_id }}
+        run: >-
+          uv run --locked --group docs --python 3.13 python scripts/docs/hosts.py make-public
+          --result all --version-id "$VERSION_ID"
+
+  trial:
+    if: github.event_name == 'workflow_dispatch'
+    runs-on: ubuntu-latest
+    environment: documentation
+    concurrency:
+      group: publish-docs
+      cancel-in-progress: false
+    env:
+      CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+      CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+    steps:
+      - uses: actions/checkout@v6
+      - uses: astral-sh/setup-uv@v6
+      - uses: actions/setup-node@v5
+        with:
+          node-version: "22"
+      - run: npm ci
+        working-directory: scripts/docs/cloudflare
+      - name: Take the stored folder
+        env:
+          GH_TOKEN: ${{ github.token }}
+          RUN: ${{ inputs.run }}
+        run: |
+          id=${RUN:-$(gh run list --workflow checks.yml --branch develop --event push --status success \
+            --limit 1 --json databaseId --jq '.[0].databaseId')}
+          test -n "$id"
+          gh run download "$id" --name documentation --dir dev
+      - run: >-
+          uv run --locked --group docs --python 3.13 python scripts/docs/versions.py
+          --trial dev --output trial
+      - name: Compare the sound folder and three damaged ones
+        shell: bash
+        run: |
+          hosts() { uv run --locked --group docs --python 3.13 python scripts/docs/hosts.py "$@"; }
+          upload() { hosts upload --result "$1" | sed -n 's/^preview_url=//p'; }
+          mkdir trials
+          address=$(upload trial)
+          python3 scripts/docs/compare_served.py trial --address "$address" --output trials/sound.json
+          for kind in altered-page altered-map missing-map; do
+            hosts damage --result trial --kind "$kind" --output "$kind"
+            address=$(upload "$kind")
+            # Each damaged upload is compared with the sound folder, and that has to fail.
+            if python3 scripts/docs/compare_served.py trial --address "$address" --output "trials/$kind.json"; then
+              echo "$kind was not found out"
+              exit 1
+            fi
+            test -s "trials/$kind.json"
+          done
+      # The results for `docs/host.yaml`.
+      - uses: actions/upload-artifact@v5
+        if: ${{ !cancelled() }}
+        with:
+          name: trial-cloudflare
+          path: trials/
+          overwrite: true
+      # The folders for the trial at Read the Docs.
+      - uses: actions/upload-artifact@v5
+        with:
+          name: trial-folders
+          path: |
+            trial/
+            altered-page/
+            altered-map/
+            missing-map/
+          include-hidden-files: true
+          overwrite: true

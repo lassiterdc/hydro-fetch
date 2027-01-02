@@ -10,10 +10,11 @@ pytest's exit code. For each released system it checks the whole inventory (ever
 and all its declared cases) against the tests that ran, and four kinds of evidence: a VOID, a
 missing, outdated or damaged stored value, an old-against-today difference without a ruling, and
 an old text that never ran and has no ruling. Every other system is printed with its waiting and
-evidence counts. With ``--tag``, HISTORY.md must name every unreleased system for that version, and
-no passage of the user documentation may be about one or need one; the marks of the passages say
-which. A trial version (``rc``) only reports the passages of ``docs/``. The README is part of the
-package: its words are searched for the names too, and it stops a trial version as well.
+evidence counts. With ``--tag``, HISTORY.md must name every unreleased system for that version. The
+site of a version leaves out the passages of ``docs/`` about an unreleased system, so only their
+marks are checked, and a trial version (``rc``) only reports a wrong one. The README is part of the
+package and is shown whole: no passage of it may be about an unreleased system or need one, and its
+words are searched for the names. It stops a trial version as well.
 """
 
 from __future__ import annotations
@@ -498,7 +499,7 @@ def _passage_reader() -> Any:
 def _docs_problems(
     root: Path, unreleased: Sequence[str], systems: Sequence[str], *, trial: bool
 ) -> tuple[list[str], list[str]]:
-    """What the user documentation says about unreleased systems: the stops and the reports."""
+    """Wrong marks in the user documentation and what the README says about unreleased systems."""
     passages = _passage_reader()
     stops: list[str] = []
     reports: list[str] = []
@@ -513,17 +514,16 @@ def _docs_problems(
         found, wrong = passages.read(relative, text, systems)
         # A mark that is absent or wrong hides what its passage is about.
         (reports if trial else stops).extend(wrong)
-        judged = reports if trial and not readme else stops
+        if not readme:
+            continue
         for passage in found:
             for name in unreleased:
                 if name == passage.system or name in passage.needs:
                     verb = "describes" if name == passage.system else "needs"
-                    judged.append(
+                    stops.append(
                         f"{relative}:{passage.line}: passage `{passage.name}`: "
                         f"user documentation {verb} unreleased system {name}"
                     )
-        if not readme:
-            continue
         lines = passages.without_marks(text).splitlines()
         for name in unreleased:
             for number, line in enumerate(lines, 1):

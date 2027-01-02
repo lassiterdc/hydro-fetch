@@ -15,14 +15,15 @@ A function held in a variable, or fetched by a name worked out at run time, cann
       # formats: reader            the reader, or writer, of every delivery form
       # from_caller: REASON        the function comes from the caller, which names it
 
-`observed_calls` records which functions really call each other while code runs.
+`Observed` says which of the calls that happened are missing, as `check_env/observe.py` records them:
+in this process with `observed_calls`, or in the processes of a documentation step.
 """
 
 from __future__ import annotations
 
 import ast
+import json
 import re
-import sys
 from collections.abc import Iterable, Iterator
 from contextlib import contextmanager
 from dataclasses import dataclass, field
@@ -32,6 +33,7 @@ from typing import NamedTuple
 import passages
 import reference
 import yaml
+from check_env import observe
 
 CALLS = Path("docs", "calls.yaml")
 _KINDS = ("options_of", "formats", "functions", "from_caller")
@@ -545,6 +547,65 @@ class Observed:
 
     uses: Uses
     calls: set[tuple[str, tuple[str, ...], bool]] = field(default_factory=set)
+    # Every function that ran outside an import, also one that no function of the package called.
+    reached: set[str] = field(default_factory=set)
+
+    def __post_init__(self) -> None:
+        self.package = str(Path(self.uses.sources.search_path).resolve() / self.uses.sources.package)
+        self._spans: dict[str, list[tuple[int, int, str]]] = {}
+        for name, unit in self.uses.units.items():
+            path = str(unit.module.path.relative_to(self.package))
+            for node in unit.nodes:
+                first = min([node.lineno, *(item.lineno for item in getattr(node, "decorator_list", []))])
+                self._spans.setdefault(path, []).append((first, node.end_lineno, name))
+
+    def _unit(self, frame: observe.Frame) -> str | None:
+        """The narrowest unit around a function of the record, or nothing."""
+        path, line, _ = frame
+        spans = self._spans.get(path, ())
+        around = [(last - first, name) for first, last, name in spans if first <= line <= last]
+        return min(around)[1] if around else None
+
+    def add(self, callee: observe.Frame, callers: Iterable[observe.Frame], generator: bool) -> None:
+        """Take one call of the recorder."""
+        unit = self._unit(callee)
+        if unit is None:
+            return
+        outer = []
+        for frame in callers:
+            name = self._unit(frame)
+            if name is None:
+                return  # code that runs at import
+            if name != unit:
+                outer.append(name)
+        # A lambda that runs while its function does, also when it was handed further down, is that
+        # function's own code and no call of it.
+        if callee[2] == "<lambda>" and any(self._unit(frame) == unit for frame in callers):
+            return
+        self.reached.add(unit)
+        if outer:
+            self.calls.add((unit, tuple(outer), generator))
+
+    def _overrides(self, callee: str, caller: str) -> bool:
+        """Whether a method of `caller`'s class, called on `self`, reached the one of a subclass."""
+        owner, _, method = callee.rpartition(".")
+        base = caller.rpartition(".")[0]
+        if f"{base}.{method}" not in self.uses.units or owner not in self.uses.units:
+            return False
+        unit = self.uses.units[owner]
+        return any(
+            self.uses.resolve(unit.module.bindings.get(ast.unparse(parent), "")) == base
+            for node in unit.nodes
+            for parent in getattr(node, "bases", ())
+        )
+
+    def read(self, folder: Path) -> None:
+        """Take the calls that the processes of a run have written into `folder`."""
+        path = folder / observe.FILE
+        if path.is_file():
+            with path.open(encoding="utf-8") as lines:
+                for line in lines:
+                    self.add(*json.loads(line))
 
     def unlisted(self) -> list[str]:
         """The calls that neither the code of the caller names nor a row gives it."""
@@ -564,7 +625,7 @@ class Observed:
             own = callee.rpartition(".")[0] if self.uses.units[callee].kind == "method" else callee
             if own == caller or own == (caller.rpartition(".")[0] if unit.kind == "method" else caller):
                 continue
-            if holds(caller, callee):
+            if holds(caller, callee) or self._overrides(callee, caller):
                 continue
             # A function handed on is named further out; a generator starts where it is first used.
             handed = any(where == caller and reason is not None for (where, _), (_, reason) in self.uses.rows.items())
@@ -577,57 +638,9 @@ class Observed:
 @contextmanager
 def observed_calls(uses: Uses | None = None) -> Iterator[Observed]:
     """Record which functions of the package call each other while the block runs."""
-    uses = uses or Uses()
-    observed = Observed(uses)
-    spans: dict[str, list[tuple[int, int, str]]] = {}
-    for name, unit in uses.units.items():
-        for node in unit.nodes:
-            first = min([node.lineno, *(item.lineno for item in getattr(node, "decorator_list", []))])
-            spans.setdefault(str(unit.module.path), []).append((first, node.end_lineno, name))
-
-    def unit_at(code) -> str | None:
-        """The narrowest unit around the code, or nothing for code that runs at import."""
-        line = code.co_firstlineno
-        around = [(last - first, name) for first, last, name in spans[code.co_filename] if first <= line <= last]
-        if not around:
-            return None
-        name = min(around)[1]
-        # A class body carries the name of its class and runs when the module is imported.
-        return None if uses.units[name].kind == "class" and code.co_name == name.rpartition(".")[2] else name
-
-    monitoring = sys.monitoring
-    tool = monitoring.PROFILER_ID
-
-    def started(code, _offset):
-        if code.co_filename not in spans:
-            return monitoring.DISABLE
-        name = code.co_name
-        if name == "<module>" or (name.startswith("__") and name not in _CONSTRUCTION):
-            return None
-        callee = unit_at(code)
-        if callee is None:
-            return None
-        callers: list[str] = []
-        frame = sys._getframe(1).f_back
-        while frame is not None:
-            if frame.f_code.co_filename in spans:
-                caller = None if frame.f_code.co_name == "<module>" else unit_at(frame.f_code)
-                if caller is None:
-                    return None  # an import
-                if caller != callee:
-                    callers.append(caller)
-            frame = frame.f_back
-        if callers:
-            observed.calls.add((callee, tuple(callers), bool(code.co_flags & 0x20)))
-        return None
-
-    monitoring.use_tool_id(tool, "observed_calls")
+    observed = Observed(uses or Uses())
+    stop = observe.record(observed.package, observed.add)
     try:
-        monitoring.register_callback(tool, monitoring.events.PY_START, started)
-        monitoring.restart_events()
-        monitoring.set_events(tool, monitoring.events.PY_START)
         yield observed
     finally:
-        monitoring.set_events(tool, monitoring.events.NO_EVENTS)
-        monitoring.register_callback(tool, monitoring.events.PY_START, None)
-        monitoring.free_tool_id(tool)
+        stop()

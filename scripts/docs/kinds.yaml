@@ -118,6 +118,20 @@ kinds:
     checks: [vale]
     found: {pages: listed}
 
+  - name: notebooks and start files of the pages
+    owner: documentation-and-examples
+    source: what run_pages.py offers for download
+    checks: [links]
+    found: {site: ["_downloads/**"]}
+    may_be_empty: a build without steps offers none
+
+  - name: pictures the pages show
+    owner: documentation-and-examples
+    source: docs/ and what a step draws
+    checks: [links]
+    found: {site: ["_images/**"]}
+    may_be_empty: no page shows a picture
+
   - name: page the site program adds
     owner: documentation-and-examples
     source: the search page, the index of names and the page for an absent address

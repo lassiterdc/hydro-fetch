@@ -3,17 +3,29 @@
 
 The written pages are copied to a temporary folder, the made pages of `reference.py` are written
 beside them, the menus are written into the copy from `docs/pages.yaml`, the marks of passages
-are taken out, Sphinx builds the copy and the finished folder is checked. It is handed on as
-`build/docs/site/` with `build/docs/contents.json`.
+are taken out, the steps of the pages are run with the wheel of `--files`, Sphinx builds the copy and the finished folder is checked. It is handed on as
+`build/docs/site/` with `contents.json`, `files.json` and `record.json` beside it. Without a
+version the site is the development copy, whose steps read the stored files; with one it shows what
+`release_pages.py` chooses, and its steps ask the sources. `--without-steps` runs and checks no step,
+and the record of the site says so. Every build asks `by_hand.py` about the steps run by hand: one
+that is not recorded as successful refuses the site, and an expired run is told to a change and
+refuses a version that holds its page.
 
-    uv run --locked --group docs --python 3.13 python scripts/docs/build.py
+    uv run --locked --group docs --python 3.13 python scripts/docs/build.py --files DIR [--version V]
+    uv run --locked --group docs --python 3.13 python scripts/docs/build.py --without-steps
+    uv run --locked --group docs --python 3.13 python scripts/docs/build.py --report-release
 
-Status 0 means the site is built and passed; 1 that it was refused.
+Status 0 means the site is built and passed; 1 that it was refused. `--report-release` builds the
+choice for a release beside the site, says what would break, and ends with status 0.
 """
 
 from __future__ import annotations
 
+import argparse
+import hashlib
 import json
+import os
+import platform
 import posixpath
 import re
 import shutil
@@ -22,9 +34,13 @@ import sys
 import tempfile
 from pathlib import Path
 
+import by_hand
 import kinds
 import reference
+import release_pages
+import run_pages
 import site_check
+import sphinx as site_program
 import tools
 import yaml
 from markdown_it import MarkdownIt
@@ -47,13 +63,22 @@ class BuildError(Exception):
     """Why the site is refused."""
 
 
-def choose(pages: list[dict]) -> list[dict]:
-    """The pages and passages of this build: all of them."""
-    return pages
+def run_steps(
+    copy: Path, pages: list[dict], *, root: Path = ROOT, wheel: Path | None = None, stored: Path | None = None
+) -> tuple[list[dict], dict[str, str]]:
+    """Run the steps of the pages in `copy` and put their results into it; see `run_pages.run`."""
+    try:
+        return run_pages.run(root, copy, pages, wheel, stored)
+    except run_pages.RunError as reason:
+        raise BuildError(str(reason)) from reason
 
 
-def run_steps(_copy: Path) -> None:
-    """Run the steps the pages hold: there are none that run."""
+def find_wheel(folder: Path) -> Path:
+    """The one wheel in `folder`."""
+    found = sorted(folder.glob("*.whl"))
+    if len(found) != 1:
+        raise BuildError(f"{folder}: {len(found)} files *.whl, one is needed")
+    return found[0]
 
 
 def special_forms(text: str) -> list[str]:
@@ -121,16 +146,20 @@ def headings(text: str) -> list[str]:
     ]
 
 
-def write_copy(docs: Path, copy: Path, pages: list[dict]) -> None:
-    """The written pages without the marks of passages."""
-    for page in pages:
-        if page.get("made"):
-            continue
-        text = (docs / page["page"]).read_text(encoding="utf-8")
-        text = without_marks(text)
-        target = copy / page["page"]
+def choose(root: Path, pages: list[dict], version: str | None) -> release_pages.Choice:
+    """The pages and passages that the site of `version` shows."""
+    try:
+        return release_pages.choose(root, pages, version)
+    except release_pages.ChoiceError as reason:
+        raise BuildError(str(reason)) from reason
+
+
+def write_copy(docs: Path, copy: Path, choice: release_pages.Choice) -> None:
+    """The chosen written pages without the marks of passages."""
+    for name, text in choice.texts.items():
+        target = copy / name
         target.parent.mkdir(parents=True, exist_ok=True)
-        target.write_text(text, encoding="utf-8")
+        target.write_text(without_marks(text), encoding="utf-8")
     # Pictures and other files the pages show go along as they are.
     for path in docs.rglob("*"):
         if path.is_file() and path.suffix not in (".md", ".py", ".yaml", ".pyc"):
@@ -153,7 +182,9 @@ def write_menus(copy: Path, pages: list[dict], made: list[reference.Made]) -> No
                 page.write(f"\n```{{toctree}}\n:hidden:\n\n{lines}\n```\n")
 
 
-def sphinx(docs: Path, copy: Path, output: Path, doctrees: Path) -> None:
+def sphinx(docs: Path, copy: Path, output: Path, doctrees: Path, version: str, commit: str | None) -> None:
+    """Build the copy; `conf.py` reads the version and the commit from the environment."""
+    facts = {"HYDRO_FETCH_DOCS_VERSION": version, "HYDRO_FETCH_DOCS_COMMIT": commit or "unknown"}
     done = subprocess.run(
         [
             *(sys.executable, "-m", "sphinx", "-b", "dirhtml", "-W", "--keep-going", "-q"),
@@ -161,27 +192,110 @@ def sphinx(docs: Path, copy: Path, output: Path, doctrees: Path) -> None:
         ],
         capture_output=True,
         text=True,
+        env=os.environ | facts,
     )
     if done.returncode:
         raise BuildError(f"Sphinx refused the pages:\n{done.stdout}{done.stderr}".rstrip())
 
 
-def build(root: Path = ROOT, sources: reference.Sources | None = None) -> Path:
+def _commit(root: Path) -> str | None:
+    done = subprocess.run(["git", "rev-parse", "HEAD"], cwd=root, capture_output=True, text=True)
+    return None if done.returncode else done.stdout.strip()
+
+
+def _sha256(path: Path) -> str:
+    with path.open("rb") as file:
+        return hashlib.file_digest(file, "sha256").hexdigest()
+
+
+def write_evidence(
+    root: Path,
+    result: Path,
+    choice: release_pages.Choice,
+    version: str,
+    commit: str | None,
+    run: tuple[str, Path | None, list[dict], dict[str, str]],
+    runs_by_hand: dict[str, dict],
+) -> None:
+    """Write `files.json`, every file of the site, and `record.json`, what the site was built from and shows.
+
+    `run` is the mode of the run of the steps, its wheel, the record of each step and, for each page,
+    where its results come from.
+    """
+    mode, wheel, records, origins = run
+    site, lock = result / "site", root / "uv.lock"
+    files = {
+        path.relative_to(site).as_posix(): {"sha256": _sha256(path), "size": path.stat().st_size}
+        for path in sorted(site.rglob("*"))
+        if path.is_file()
+    }
+    record = {
+        "version": version,
+        "commit": commit,
+        "python": platform.python_version(),
+        "lock_digest": _sha256(lock) if lock.is_file() else None,
+        "site_program": f"sphinx {site_program.__version__}",
+        "wheel": _sha256(wheel) if wheel else None,
+        "mode": mode,
+        "left_out": [system.name for system in choice.left_out],
+        "steps": records,
+        "pages": origins,
+        "by_hand": runs_by_hand,
+    }
+    for name, content in (("files.json", files), ("record.json", record)):
+        (result / name).write_text(json.dumps(content, indent=2) + "\n", encoding="utf-8")
+
+
+def check_by_hand(
+    root: Path, sources: reference.Sources | None, choice: release_pages.Choice, version: str | None
+) -> dict[str, dict]:
+    """The state of each run by hand; refuse a step without one, and for a version an expired one."""
+    try:
+        runs = by_hand.check(root, sources)
+    except by_hand.RefusedError as reason:
+        raise BuildError(str(reason)) from reason
+    expired = {
+        page: f"{page}: the run by hand has expired: {', '.join(run['expired'])}"
+        for page, run in runs.items()
+        if run["expired"]
+    }
+    held = {row["page"] for row in choice.pages} | set(by_hand.OUTSIDE)
+    if version is not None and (refused := [told for page, told in expired.items() if page in held]):
+        raise BuildError("\n".join(refused))
+    for told in expired.values():
+        print(told)
+    return runs
+
+
+def build(
+    root: Path = ROOT,
+    sources: reference.Sources | None = None,
+    version: str | None = None,
+    result: Path | None = None,
+    wheel: Path | None = None,
+    steps: bool = True,
+) -> Path:
     """Build and check the site of the pages in `root/docs`; return the folder of the finished site.
 
-    `sources` is what the made pages are written from; without it, the package.
+    `sources` is what the made pages are written from; without it, the package. `version` is the
+    release the site is chosen for; without it, the site is the development copy. `result` is the
+    folder that gets the site and its evidence, `root/build/docs` unless given. The steps of the
+    pages are run with `wheel`, which pages with steps need; with `steps` false none is run.
     """
-    docs, result = root / "docs", root / "build" / "docs"
+    docs, result = root / "docs", result or root / "build" / "docs"
     # A refused build leaves no site behind that could be taken for a passed one.
     shutil.rmtree(result, ignore_errors=True)
-    pages = choose(read_pages(docs))
+    choice = choose(root, read_pages(docs), version)
+    runs_by_hand = check_by_hand(root, sources, choice, version)
+    pages = choice.pages
     moved = yaml.safe_load((docs / "moved.yaml").read_text(encoding="utf-8")) or {}
+    shown, commit = version or "dev", _commit(root)
     with tempfile.TemporaryDirectory(prefix="hydro-fetch-docs-") as scratch:
         copy, site = Path(scratch) / "pages", Path(scratch) / "site"
-        write_copy(docs, copy, pages)
+        write_copy(docs, copy, choice)
         written = [page["page"] for page in pages if not page.get("made")]
         try:
-            made = reference.write(copy, written, len(written) < len(pages), sources)
+            made = reference.write(copy, written, len(written) < len(pages), sources, choice.systems)
         except reference.RefusedError as reason:
             raise BuildError(str(reason)) from reason
         # The made pages stand where `pages.yaml` has their row, their start first.
@@ -202,9 +316,20 @@ def build(root: Path = ROOT, sources: reference.Sources | None = None) -> Path:
                 for name, entries in listed
             ]
         }
+        if version is not None:
+            # An old address whose page the version leaves out leads to its start page.
+            addresses = {page["page"] for page in contents["pages"]}
+            moved = {old: new if new in addresses else "" for old, new in moved.items()}
+        contents["moved"] = moved
+        if steps:
+            stored = None if version is not None else Path(__file__).resolve().parent / "stored"
+            mode = "change" if version is None else "release"
+            records, origins = run_steps(copy, pages, root=root, wheel=wheel, stored=stored)
+        else:
+            mode, records, origins = "without-steps", [], {page["page"]: "none" for page in pages}
+        # After the run, which reads the pages as they are written.
         write_menus(copy, pages, made)
-        run_steps(copy)
-        sphinx(docs, copy, site, Path(scratch) / "doctrees")
+        sphinx(docs, copy, site, Path(scratch) / "doctrees", shown, commit)
         for name in LEFT_OUT_OF_SITE:
             (site / name).unlink(missing_ok=True)
         shutil.rmtree(site / ".doctrees", ignore_errors=True)
@@ -213,12 +338,37 @@ def build(root: Path = ROOT, sources: reference.Sources | None = None) -> Path:
             raise BuildError("\n".join(problems))
         shutil.copytree(site, result / "site")
     (result / "contents.json").write_text(json.dumps(contents, indent=2) + "\n", encoding="utf-8")
+    write_evidence(root, result, choice, shown, commit, (mode, wheel, records, origins), runs_by_hand)
     return result / "site"
 
 
-def main() -> int:
+def report_release(root: Path = ROOT) -> None:
+    """Build the choice for a release away from the site, and say what would break."""
+    with tempfile.TemporaryDirectory(prefix="hydro-fetch-release-") as scratch:
+        try:
+            build(root, version="release", result=Path(scratch) / "docs", steps=False)
+        except BuildError as reason:
+            print(f"a release would be refused; this stops no change:\n{reason}")
+        else:
+            print("the choice for a release builds")
+
+
+def main(argv: list[str] | None = None) -> int:
+    parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
+    parser.add_argument("--version", help="the release to build the site of; a leading `v` is dropped")
+    parser.add_argument("--report-release", action="store_true", help="only say what a release would break")
+    parser.add_argument("--files", type=Path, metavar="DIR", help="the folder of the wheel that runs the steps")
+    parser.add_argument("--without-steps", action="store_true", help="build without running or checking a step")
+    args = parser.parse_args(argv)
     try:
-        site = build()
+        if args.report_release:
+            report_release()
+            return 0
+        site = build(
+            version=args.version.removeprefix("v") if args.version else None,
+            wheel=find_wheel(args.files) if args.files else None,
+            steps=not args.without_steps,
+        )
     except (BuildError, tools.ToolError) as reason:
         print(f"the site is refused:\n{reason}", file=sys.stderr)
         return 1

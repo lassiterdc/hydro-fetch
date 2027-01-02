@@ -21,9 +21,18 @@ GUIDE = "# Guide\n<!-- passage: guide\nsystem: query\nrelies: nothing\nbecause: 
 def root(tmp_path):
     (tmp_path / "docs").mkdir()
     (tmp_path / "docs" / "pages.yaml").write_text(PAGES, encoding="utf-8")
-    (tmp_path / "docs" / "index.md").write_text("# Start\n\nThe [guide](guide.md).\n", encoding="utf-8")
     (tmp_path / "docs" / "guide.md").write_text(GUIDE, encoding="utf-8")
     (tmp_path / "README.md").write_text("# Small\n", encoding="utf-8")
+    register = tmp_path / "tests" / "equivalence" / "register"
+    register.mkdir(parents=True)
+    (register / "systems.toml").write_text(
+        '[[system]]\nname = "query"\ncomplete = true\n[[system]]\nname = "fitness"\nsentence = "Judging."\n',
+        encoding="utf-8",
+    )
+    (tmp_path / "docs" / "index.md").write_text(
+        "# Start\n<!-- passage: start\nsystem: query\nrelies: nothing\nbecause: a test\n-->\n\nThe [guide](guide.md).\n",
+        encoding="utf-8",
+    )
     return tmp_path
 
 
@@ -69,15 +78,26 @@ def test_every_question_needs_an_answer(root, tmp_path_factory):
     assert status(root) == 0
 
 
-@pytest.mark.parametrize("changed", [False, True])
-def test_a_release_stops_and_a_trial_is_only_told(root, tmp_path_factory, capsys, changed):
-    if changed:
-        record(root, digest(root, tmp_path_factory))
-        (root / "docs" / "guide.md").write_text(GUIDE + "More.\n", encoding="utf-8")
-    assert status(root, "v0.2.0") == 1
-    capsys.readouterr()
-    assert status(root, "v0.2.0rc1") == 0
-    assert "reported: readings.yaml: no reading of these pages" in capsys.readouterr().out
+@pytest.mark.parametrize("tag", ["v0.2.0", "v0.2.0rc1"])
+def test_a_missing_reading_stops_a_release_and_a_trial(root, tmp_path_factory, capsys, tag):
+    record(root, digest(root, tmp_path_factory))  # of the development copy
+    (root / "docs" / "guide.md").write_text(GUIDE + "More.\n", encoding="utf-8")
+    assert status(root, tag) == 1
+    assert "readings.yaml: no reading of these pages" in capsys.readouterr().out
+
+
+def test_the_reading_of_a_version_is_of_the_chosen_pages(root, tmp_path):
+    guide = root / "docs" / "guide.md"
+    guide.write_text(
+        GUIDE + "\n## Later\n<!-- passage: later\nsystem: fitness\nrelies: nothing\nbecause: x\n-->\n\nSoon.\n"
+    )
+    chosen = reading.write_pages(root, tmp_path / "chosen", version="0.2.0")
+    assert "Soon." not in (tmp_path / "chosen" / "guide.md").read_text(encoding="utf-8")
+    record(root, chosen)
+    assert status(root, "v0.2.0") == 0
+    assert status(root) == 1  # the development copy shows more
+    guide.write_text(guide.read_text(encoding="utf-8").replace("Soon.", "Very soon."), encoding="utf-8")
+    assert status(root, "v0.2.0") == 0  # what the version leaves out is not read
 
 
 def test_a_record_without_its_form_fails_even_for_a_matching_digest(root, tmp_path_factory):

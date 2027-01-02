@@ -34,6 +34,38 @@ relies: [function:hydro_fetch.delivery.deliver.deliver, form:csv]
 
 A passage that relies on no entry says `relies: nothing` and gives the reason under `because`.
 
+## Code on a page
+<!-- passage: code-on-a-page
+system: documentation-and-examples
+relies: [file:scripts/docs/steps.py, file:scripts/docs/run_pages.py, file:scripts/docs/start_files.py,
+  file:scripts/docs/by_hand.py, file:docs/pages.yaml]
+-->
+
+The checks run the code of a page as a reader would. A block in `python` or `bash` is one of three:
+
+- A step is run, in the order of the page, in a folder of its own and with the package installed. Every
+  `python` block is a step, and so is a `bash` block that is neither of the other two.
+- A checkout command is a `bash` block that calls `git`, `gh`, `uv`, or a file or module that the
+  installed package does not hold. It is not run: `bash` has to read it, each file it names has to be
+  tracked, and a script has to know each option.
+- A run by hand is a `bash` block with the mark `by-hand`, for what needs a cluster. A person runs it
+  and stores the outcome with `scripts/docs/by_hand.py`, which records it in `docs/by_hand.yaml`. The
+  record expires when the step, the example files, the lock file, the image recipe or what the page
+  relies on changes. An expired record stops a version that holds the page.
+
+Type no result. What a step prints is put below it, with each picture. These marks are HTML comments:
+
+| Mark | Where it stands | What it does |
+| --- | --- | --- |
+| `<!-- value: NAME -->` | in a sentence | puts in the value of a Python name after the last step of the passage |
+| `<!-- file: PATH -->` | on a line of its own | shows a file of `docs/examples/` |
+| `<!-- output: hidden -->` | before a step | runs the step and shows nothing of it |
+| `<!-- by-hand: NAME, needs: cluster -->` | before a `bash` block | names a run by hand |
+
+In `docs/pages.yaml`, `start` lists the files a page begins with: files of `docs/examples/`, or ones
+that `scripts/docs/start_files.py` makes. The page offers them for download. `example: true` says that
+the page has to have a step.
+
 ## What the checks ask
 <!-- passage: what-the-checks-ask
 system: documentation-and-examples
@@ -47,6 +79,7 @@ python3 scripts/check.py docs style scan
 
 The step `docs` runs the tests of the documentation scripts and then these checks:
 
+- Every step of a page passes, and every run by hand is recorded as successful.
 - The site builds without a warning, and every link inside it leads somewhere.
 - Every public text, such as a page, a docstring or a message, is of a known kind; `scripts/docs/kinds.yaml` lists the kinds.
 - The words follow the rules in `styles/`: one word for one thing (`styles/HydroFetch/Terms.yml` lists them), American spelling, and no unfinished text. A finding that has to stand goes into `docs/exceptions.yaml` with its reason.

@@ -76,6 +76,15 @@ docs = [
     "griffe",
     "beautifulsoup4",
     "zensical",
+    # They make the notebook of a page and run its steps.
+    "jupytext",
+    "nbclient",
+]
+# What the environment of the steps gets beside the wheel: the kernel that runs them, and `pip`, so that
+# a page can show how to install the package.
+steps = [
+    "ipykernel",
+    "pip",
 ]
 
 [tool.setuptools]

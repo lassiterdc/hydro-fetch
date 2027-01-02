@@ -38,10 +38,16 @@ def test_a_link_to_our_code_on_a_branch_is_found_however_it_is_written(link):
     assert site_check._branch_of_own_code(link) == "develop"
 
 
-def test_the_step_docs_runs_every_part_and_fails_when_one_failed(monkeypatch):
+def load_check():
     spec = importlib.util.spec_from_file_location("check_under_review", ROOT / "scripts" / "check.py")
     check = importlib.util.module_from_spec(spec)
     spec.loader.exec_module(check)
+    return check
+
+
+def test_the_step_docs_runs_every_part_and_fails_when_one_failed(monkeypatch):
+    monkeypatch.delenv("GITHUB_REF", raising=False)
+    check = load_check()
     ran = []
 
     def fail_the_first(*command):
@@ -51,7 +57,59 @@ def test_the_step_docs_runs_every_part_and_fails_when_one_failed(monkeypatch):
 
     monkeypatch.setattr(check, "uv", fail_the_first)
     with pytest.raises(check.StepError, match="the first part failed"):
-        check.docs(argparse.Namespace())
-    parts = ["tests/documentation", "kinds.py", "build.py", "text_check.py", "repeats.py", "review.py", "changes.py"]
+        check.docs(argparse.Namespace(files="dist"))
+    parts = ["tests/documentation", "build.py", "build.py", "kinds.py"]
+    parts += ["text_check.py", "repeats.py", "review.py", "changes.py"]
     named = [next(word for word in command if word.startswith(("tests/", "scripts/"))) for command in ran]
     assert [name.removeprefix("scripts/docs/") for name in named] == parts
+
+
+def docs_parts(monkeypatch, check, files):
+    """The commands the step `docs` starts."""
+    ran = []
+    monkeypatch.setattr(check, "uv", lambda *command: ran.append(command))
+    monkeypatch.setattr(check, "accepted_base", lambda: None)
+    check.docs(argparse.Namespace(files=files))
+    return ran
+
+
+def builds(ran):
+    return [
+        command[command.index("scripts/docs/build.py") + 1 :] for command in ran if "scripts/docs/build.py" in command
+    ]
+
+
+@pytest.mark.parametrize("tag", ["v0.2.0", "v0.2.0rc1"])
+def test_on_a_version_tag_the_site_is_built_once_and_for_that_version(monkeypatch, tag):
+    monkeypatch.setenv("GITHUB_REF", f"refs/tags/{tag}")
+    ran = docs_parts(monkeypatch, load_check(), "dist")
+    assert builds(ran) == [("--files", "dist", "--version", tag)]
+
+
+def test_off_a_tag_the_development_copy_is_built_and_the_release_only_reported(monkeypatch):
+    monkeypatch.setenv("GITHUB_REF", "refs/heads/develop")
+    ran = docs_parts(monkeypatch, load_check(), "dist")
+    assert builds(ran) == [("--files", "dist"), ("--report-release",)]
+
+
+def test_on_github_a_missing_wheel_fails_and_none_is_built(monkeypatch):
+    monkeypatch.setenv("GITHUB_ACTIONS", "true")
+    monkeypatch.delenv("GITHUB_REF", raising=False)
+    check = load_check()
+    monkeypatch.setattr(check, "build_package", lambda *_: pytest.fail("a wheel was built"))
+    ran = []
+    monkeypatch.setattr(check, "uv", lambda *command: ran.append(command))
+    monkeypatch.setattr(check, "accepted_base", lambda: None)
+    with pytest.raises(check.StepError, match="--files"):
+        check.docs(argparse.Namespace(files=None))
+    assert builds(ran) == [("--report-release",)]
+
+
+def test_on_a_laptop_the_step_builds_the_wheel_it_runs(monkeypatch):
+    monkeypatch.delenv("GITHUB_REF", raising=False)
+    check = load_check()
+    built = []
+    monkeypatch.setattr(check, "build_package", lambda folder, *options: built.append((str(folder), options)))
+    ran = docs_parts(monkeypatch, check, None)
+    ((folder, options),) = built
+    assert options == ("--wheel",) and builds(ran)[0] == ("--files", folder)

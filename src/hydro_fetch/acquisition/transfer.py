@@ -57,6 +57,7 @@ __all__ = [
     "Reply",
     "Repetition",
     "S3Source",
+    "StoredSource",
     "TooLarge",
     "TransferError",
     "TransferFailed",
@@ -861,15 +862,10 @@ class LocalSource:
             if not name.startswith(prefix):
                 continue
             try:
-                stat = path.stat()
+                mark = self.mark(path)
             except FileNotFoundError:
                 continue
-            yield Listed(
-                name=name,
-                address=str(path),
-                mark=f"{stat.st_mtime_ns}:{stat.st_size}",
-                length=stat.st_size,
-            )
+            yield Listed(name=name, address=str(path), mark=mark, length=int(mark.rsplit(":", 1)[1]))
 
     def _attempt(
         self,
@@ -908,6 +904,30 @@ class LocalSource:
         if after != before:
             raise MarkChanged(f"{listed.address}: the file changed while it was copied")
         return _Attempt(listed.mark, length, digest, _stamp(clock()))
+
+
+class StoredSource(LocalSource):
+    """Stored files that stand in for a source, each under its name there and marked by its content."""
+
+    def mark(self, path: str | Path) -> str:
+        """The mark of one stored file: its SHA-256 and size, the same in every checkout."""
+        with open(path, "rb") as stored:
+            digest = hashlib.file_digest(stored, "sha256")
+            return f"{digest.hexdigest()}:{stored.tell()}"
+
+    def _attempt(
+        self,
+        listed: Listed,
+        part: Path,
+        *,
+        gate: _PauseGate,
+        clock: Callable[[], datetime],
+        room: _Room,
+    ) -> _Attempt:
+        path = self.root / listed.name
+        if listed.address != str(path) or not path.is_file():
+            raise Refused(f"{listed.address}: not stored")
+        return super()._attempt(listed, part, gate=gate, clock=clock, room=room)
 
 
 def _lacking_reason(exc: TransferError, repetition: Repetition) -> str:
