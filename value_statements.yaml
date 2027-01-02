@@ -365,6 +365,11 @@ shared:
   change: same
   reason: Combines the normalization and reduction records and updates ledger provenance; the option value
     contracts are unchanged.
+- digest: 9fbe5f5e654b7485dd433d2deca55c4f59f6e065130c6a52589d504445bb4afc
+  label: '1'
+  change: same
+  reason: Chunked netCDF writes complete in their own pool and already aligned inputs keep their axes;
+    neither change alters the values the methods compute.
 options:
   cell_to_feature.area_mean:
   - digest: e125d65e230cd9467e3799dfb3f2681d1b31a82e3dba5b6571a7a0ee25d9e4fb
@@ -406,6 +411,15 @@ options:
     change: same
     reason: Combines the normalization and reduction records and updates ledger provenance; the option
       value contracts are unchanged.
+  - digest: 7c4950c1a87171b9a739e7d4a0b8c94d80c0a166feb9372481d2f7bde1772e85
+    label: '1'
+    change: same
+    reason: The ledger now records that cell-centre coordinates are compared; only the ledger version
+      in the option changes.
+  - digest: 4272194a21281b77fd6dd796d6b248d016611c683d89a94daa038a194baa8dd0
+    label: '1'
+    change: same
+    reason: The tide-gage reader restamp changes the ledger version only; the option values are unchanged.
   cell_to_feature.legacy_nearest_cell:
   - digest: 76fb6bd3976cff9da88d39742dfb6893edb68aacf6e264da77c57fa48e0401a5
     label: '1'
@@ -426,6 +440,15 @@ options:
     change: same
     reason: Combines the normalization and reduction records and updates ledger provenance; the option
       value contracts are unchanged.
+  - digest: f7bc008acd0526ab70d714fa7c4a16146f091cfb274ff238460d24f2f0a3cec1
+    label: '1'
+    change: same
+    reason: The ledger now records that cell-centre coordinates are compared; only the ledger version
+      in the option changes.
+  - digest: 78413cb998efbe5bc168ca5c7722c04333ac9671163d0c0ecb26a2cd0262aec9
+    label: '1'
+    change: same
+    reason: The tide-gage reader restamp changes the ledger version only; the option values are unchanged.
   cell_to_feature.one_cell:
   - digest: 0c7bfdbef19c30ad3df9c3d84421d74b891d1c3e5a44b570a599bb30f437bfd0
     label: '1'
@@ -627,6 +650,11 @@ options:
     label: '1'
     change: new
     reason: first recorded state of the option for two records of one time
+  - digest: 295861c1725171519ac6f92a61aab90343d7daaa273c2c838b742885fdefea79
+    label: '1'
+    change: same
+    reason: Records drawn from one dataset already share non-time axes; duplicate comparison and retained
+      values are unchanged.
   instant_rate_period.fill_backward:
   - digest: e3aac4e53abe807190465e4cccdd8abbabf4f4be69eaf90e0ad32b7ba5b2348a
     label: '1'
@@ -715,6 +743,15 @@ options:
     change: same
     reason: Combines the normalization and reduction records and updates ledger provenance; the option
       value contracts are unchanged.
+  - digest: 919926a37d893deb8bd01cfe8319a07cfdc5866e34b9081ad07301a638b32186
+    label: '1'
+    change: same
+    reason: The ledger now records that cell-centre coordinates are compared; only the ledger version
+      in the option changes.
+  - digest: cc40fe6c2abb9b22a1a457bac4d10020a696159253a4fba704269232bc828edd
+    label: '1'
+    change: same
+    reason: The tide-gage reader restamp changes the ledger version only; the option values are unchanged.
   instant_rate_period.fill_forward:
   - digest: 6020d1961d47b7012286a03eaeaa094bc88a6f44004f59ac6cf54402390c31de
     label: '1'
@@ -803,6 +840,15 @@ options:
     change: same
     reason: Combines the normalization and reduction records and updates ledger provenance; the option
       value contracts are unchanged.
+  - digest: 477c16460843b29c0d39803871fdeea50834da5117266c92d7ccddbbaf065466
+    label: '1'
+    change: same
+    reason: The ledger now records that cell-centre coordinates are compared; only the ledger version
+      in the option changes.
+  - digest: e29f78a55cb95670e2728b193af8df1d9eda93c2a7ccb6247b2c3578da9b2c23
+    label: '1'
+    change: same
+    reason: The tide-gage reader restamp changes the ledger version only; the option values are unchanged.
   instant_rate_period.from_stamp:
   - digest: df5b19c0306a0d3f9ba52a12d37156e8c663ecb9629e8d40b5e249f2faecc1d6
     label: '1'
@@ -944,6 +990,15 @@ options:
     change: same
     reason: Combines the normalization and reduction records and updates ledger provenance; the option
       value contracts are unchanged.
+  - digest: e48af1abb10352417dc043b40434056c9baf844a5fa86398581585f6e810de86
+    label: '1'
+    change: same
+    reason: The ledger now records that cell-centre coordinates are compared; only the ledger version
+      in the option changes.
+  - digest: aa5527b35837d02ff98781bf1b1f5aaad839b52efc40c9e79cdc0cf55264fd41
+    label: '1'
+    change: same
+    reason: The tide-gage reader restamp changes the ledger version only; the option values are unchanged.
   spatial_method.bilinear:
   - digest: c940c3070624a4331854b8c90cf61d444fdfa4664f932996593a90fc86b97821
     label: '1'
@@ -1207,6 +1262,15 @@ options:
     change: same
     reason: Combines the normalization and reduction records and updates ledger provenance; the option
       value contracts are unchanged.
+  - digest: 1d80a4ec8fa435b8823b41d94afd12e14b392187703b421b32bebc7829beaf98
+    label: '1'
+    change: same
+    reason: The ledger now records that cell-centre coordinates are compared; only the ledger version
+      in the option changes.
+  - digest: d19a28d0ec7ea2639d0b022765d93c68d7b91449b7aa2addca375b4c2e9aa2c0
+    label: '1'
+    change: same
+    reason: The tide-gage reader restamp changes the ledger version only; the option values are unchanged.
   time_axis.within_period:
   - digest: f5601dda49126e01bea3c1e7e444895a5495aeb10f4b0acf578594d6760d27a4
     label: '1'

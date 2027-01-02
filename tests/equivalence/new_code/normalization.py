@@ -259,7 +259,11 @@ def _day_rules(inputs):
     timestep, day = _OLD_STEP_AND_DAY[int((times[1] - times[0]) / np.timedelta64(1, "m"))]
     position = "interval_end" if held.attrs["time_units"] == "preceding" else "interval_start"
     description = replace(_MRMS, timestep=timestep, time_stamp_position=position)
-    data = _records(held["rainrate"].values, times, held["latitude"].values, held["longitude"].values)
+    # Preparation follows grid placement. Start from the declared reference grid;
+    # unlike RainyDay, preparation does not relabel cells from another file.
+    data = _records(
+        held["rainrate"].values, times, inputs["v_lats_most_recent"].values, inputs["v_lons_most_recent"].values
+    )
     product = _prepared(data, expected((day, day), timestep, position), description)
     rain, stamps = _values(product), product["time"].values
     step = pd.Timedelta(timestep)
@@ -268,7 +272,12 @@ def _day_rules(inputs):
     if position == "interval_end":
         # The old stamps stood at the start of each period.
         stamps = stamps - step.to_timedelta64()
-    return {"rainrate": rain, "time": stamps.astype("datetime64[s]")}
+    return {
+        "rainrate": rain,
+        "time": stamps.astype("datetime64[s]"),
+        "latitude": product["latitude"].values,
+        "longitude": product["longitude"].values,
+    }
 
 
 @entry("_old_code_to_refactor/hpc/_i_extract_mrms_at_gages.py:69-145")

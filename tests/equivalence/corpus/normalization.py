@@ -1466,8 +1466,12 @@ def cmbn_process_prepare(loaded):
 
 
 def _cmbn_process_pick(namespace):
-    # The rain and the times are kept. The RainyDay corner shift, the output format, the
-    # descriptive attributes and the list of problems are left out.
+    # Compare the cell centres, not the final RainyDay upper-left corners.
+    def centres(name, direction):
+        corners = np.asarray(result[name].values, dtype="float64")
+        spacing = np.abs(np.diff(corners))
+        return np.round(corners + direction * np.append(spacing, spacing[-1]) / 2, 9)
+
     built = getattr(__import__("builtins"), "__equivalence_case_inputs__", None)
     if built is None:
         raise RuntimeError("the declared case inputs are not installed")
@@ -1477,6 +1481,8 @@ def _cmbn_process_pick(namespace):
     return {
         "rainrate": np.asarray(result["rainrate"].values, dtype="float64"),
         "time": np.asarray(result["time"].values).astype("datetime64[s]"),
+        "latitude": centres("latitude", -1),
+        "longitude": centres("longitude", 1),
     }
 
 

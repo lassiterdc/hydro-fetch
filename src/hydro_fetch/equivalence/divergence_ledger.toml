@@ -837,7 +837,7 @@ pre_refactor_ast_digest = "sha256:9ef664fd75a3b1fa06b2698a98d98f8c93989cca22eb23
 departure = "Cells stay centres on the registered grid, and neither descriptive texts nor a list of problems are written."
 reason = "One form for every product; the product carries its own record."
 assumption_set = "The six cases."
-measured_consequence = "Only rain and times are compared."
+measured_consequence = "Rain, times and both cell-centre coordinates are compared; the old upper-left corners are converted back to centres."
 date = "2027-01-01"
 
 [[row]]
@@ -876,6 +876,11 @@ assumption_set = "One conflicting six-minute level and one conflicting predictio
 measured_consequence = "Both replies are refused. With the second reading removed, times and values are equal."
 date = "2027-01-01"
 
+[[row.restamps]]
+digest = "sha256:baa790de3c9d934e23dc5bb28c07c556d593320756aac8ebcdc19aa94593b320"
+reason = "Replies have only a time axis, and the station columns are reindexed to one common time axis before concatenation. The departure is unchanged."
+date = "2027-01-02"
+
 [[row]]
 pair_id = "tide-gage-replies"
 pre_refactor_location = "_old_code_to_refactor/from_multidriver_swg/_a_dwnld_and_process_water-level-data.py:207-273"
@@ -887,6 +892,11 @@ reason = "A reader of the product must be able to tell a gap from a time that wa
 assumption_set = "One empty six-minute level and one hourly level without a prediction."
 measured_consequence = "The product holds both times. At the times that levels and predictions both have, times and values are equal."
 date = "2027-01-01"
+
+[[row.restamps]]
+digest = "sha256:baa790de3c9d934e23dc5bb28c07c556d593320756aac8ebcdc19aa94593b320"
+reason = "Replies have only a time axis, and the station columns are reindexed to one common time axis before concatenation. The departure is unchanged."
+date = "2027-01-02"
 
 [[row]]
 pair_id = "tide-gage-replies"
@@ -900,6 +910,11 @@ assumption_set = "Levels and predictions of the two cases, asked for in feet."
 measured_consequence = "Turned back into feet and rounded to 0.001, no value differs."
 date = "2027-01-01"
 
+[[row.restamps]]
+digest = "sha256:baa790de3c9d934e23dc5bb28c07c556d593320756aac8ebcdc19aa94593b320"
+reason = "Replies have only a time axis, and the station columns are reindexed to one common time axis before concatenation. The departure is unchanged."
+date = "2027-01-02"
+
 [[row]]
 pair_id = "tide-gage-replies"
 pre_refactor_location = "_old_code_to_refactor/from_multidriver_swg/_a_dwnld_and_process_water-level-data.py:207-273"
@@ -912,6 +927,11 @@ assumption_set = "The stamps of the two cases, shifted by five hours before they
 measured_consequence = "Times are equal."
 date = "2027-01-01"
 
+[[row.restamps]]
+digest = "sha256:baa790de3c9d934e23dc5bb28c07c556d593320756aac8ebcdc19aa94593b320"
+reason = "Replies have only a time axis, and the station columns are reindexed to one common time axis before concatenation. The departure is unchanged."
+date = "2027-01-02"
+
 [[row]]
 pair_id = "tide-gage-replies"
 pre_refactor_location = "_old_code_to_refactor/from_multidriver_swg/_a_dwnld_and_process_water-level-data.py:207-273"
@@ -923,3 +943,8 @@ reason = "A series with a time step has its values at the stamps of that step on
 assumption_set = "One made-up hourly level at 00:12, of the case with repeated times."
 measured_consequence = "The product is refused. With the time taken as given, the value equals the old one."
 date = "2027-01-01"
+
+[[row.restamps]]
+digest = "sha256:baa790de3c9d934e23dc5bb28c07c556d593320756aac8ebcdc19aa94593b320"
+reason = "Replies have only a time axis, and the station columns are reindexed to one common time axis before concatenation. The departure is unchanged."
+date = "2027-01-02"

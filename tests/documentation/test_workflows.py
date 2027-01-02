@@ -1,11 +1,7 @@
-"""What the workflows and the configuration of Read the Docs do with the site."""
+"""What the workflows do with the site."""
 
 from __future__ import annotations
 
-import json
-import os
-import shutil
-import subprocess
 from pathlib import Path
 
 import pytest
@@ -101,37 +97,3 @@ def test_the_trial_damages_three_uploads_and_wants_each_found_out():
     run = commands(trial)
     assert "versions.py --trial" in run and "make-public" not in run
     assert "altered-page altered-map missing-map" in run
-
-
-def test_the_lines_of_read_the_docs_build_the_site(tmp_path):
-    """The lines of the file, in a copy of the checkout with one small page in place of its pages."""
-    copy = tmp_path / "checkout"
-    tracked = subprocess.run(["git", "ls-files", "-z"], cwd=ROOT, check=True, capture_output=True, text=True).stdout
-    for name in filter(None, tracked.split("\0")):
-        if name.startswith("docs/") and name.endswith(".md") or not (ROOT / name).is_file():
-            continue
-        (copy / name).parent.mkdir(parents=True, exist_ok=True)
-        shutil.copyfile(ROOT / name, copy / name)
-    (copy / "docs" / "by_hand.yaml").unlink(missing_ok=True)
-    (copy / "docs" / "index.md").write_text(
-        "# Start\n\n<!-- passage: start\nsystem: product\nrelies: nothing\nbecause: a test\n-->\n\n"
-        "```python\nimport hydro_fetch\n```\n",
-        encoding="utf-8",
-    )
-    (copy / "docs" / "pages.yaml").write_text("- {page: index.md, title: Home}\n", encoding="utf-8")
-    (copy / "docs" / "moved.yaml").write_text("{}\n", encoding="utf-8")
-    for name in ("README.md", "CONTRIBUTING.md"):
-        (copy / name).write_text("# Text\n", encoding="utf-8")
-    git = ["git", "-C", str(copy), "-c", "user.name=a", "-c", "user.email=a@b", "-c", "commit.gpgsign=false"]
-    for command in (["init", "-q"], ["add", "-A"], ["commit", "-q", "--no-verify", "-m", "one"]):
-        subprocess.run([*git, *command], check=True)
-
-    jobs = yaml.safe_load((ROOT / ".readthedocs.yaml").read_text(encoding="utf-8"))["build"]["jobs"]
-    lines = [*jobs["create_environment"], *jobs["install"], *jobs["build"]["html"]]
-    env = {name: value for name, value in os.environ.items() if name != "VIRTUAL_ENV"}
-    env |= {"READTHEDOCS_VIRTUALENV_PATH": str(tmp_path / "env"), "READTHEDOCS_OUTPUT": str(tmp_path / "out")}
-    subprocess.run(["bash", "-e", "-c", "\n".join(lines)], cwd=copy, env=env, check=True)
-
-    assert (tmp_path / "out" / "html" / "index.html").is_file()
-    record = json.loads((copy / "build" / "docs" / "record.json").read_text(encoding="utf-8"))
-    assert record["wheel"] and [step["outcome"] for step in record["steps"]] == ["passed"]

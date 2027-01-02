@@ -18,7 +18,6 @@ from typing import Any
 import dask
 import numpy as np
 import xarray as xr
-from dask.delayed import Delayed
 from xarray.backends import NetCDF4DataStore
 from xarray.backends.common import ArrayWriter
 from zarr.codecs import BloscCodec
@@ -71,15 +70,13 @@ def _threaded() -> bool:
     return dask.config.get("scheduler", None) in (None, "threads", "threading")
 
 
-def _compute(write: Delayed) -> None:
-    """Do the `dask` work of a write in a pool of threads of its own, and wait for it.
+def _write_pool() -> ThreadPoolExecutor:
+    """Wait for this write's workers before a caller cleans up a failed artifact.
 
-    A failed block makes `dask` raise while other threads still write; without the wait they would
-    put parts back after the caller has removed them. The pool is handed to this work alone, so no
-    setting of `dask` changes under another write.
+    A failed block makes Dask raise while other threads may still write. The pool
+    belongs to this write alone, so there is no change to Dask's global settings.
     """
-    with ThreadPoolExecutor(dask.config.get("num_workers", None) or os.cpu_count()) as pool:
-        write.compute(scheduler="threads", pool=pool)
+    return ThreadPoolExecutor(dask.config.get("num_workers", None) or os.cpu_count())
 
 
 def _netcdf_in_own_pool(data: xr.Dataset, path: Path) -> None:
@@ -91,9 +88,9 @@ def _netcdf_in_own_pool(data: xr.Dataset, path: Path) -> None:
     try:
         writer = ArrayWriter()
         data.dump_to_store(store, writer=writer)
-        write = writer.sync(compute=False)  # None when every value is in memory and written
-        if write is not None:
-            _compute(write)
+        if writer.sources:
+            with _write_pool() as pool:
+                writer.sync(chunkmanager_store_kwargs={"scheduler": "threads", "pool": pool})
     finally:
         store.close()
 
@@ -182,7 +179,9 @@ def write_zarr(
         out = _prepare(data, path, fields, record, COMPRESSION["zarr"] if compression is None else compression)
         out = _zarr_text(out)
         if _threaded():
-            _compute(out.to_zarr(path, mode="w-", zarr_format=3, consolidated=False, compute=False))
+            write = out.to_zarr(path, mode="w-", zarr_format=3, consolidated=False, compute=False)
+            with _write_pool() as pool:
+                write.compute(scheduler="threads", pool=pool)
         else:
             out.to_zarr(path, mode="w-", zarr_format=3, consolidated=False)
     except ContainerError:

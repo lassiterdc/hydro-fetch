@@ -487,7 +487,7 @@ decisions:
           ledger_version:
             text: "Version of the divergence ledger."
             type: str
-            default: "sha256:f583f60c0778b750"
+            default: "sha256:67f880210be23df7"
             ground: "the ledger that states the departures of this method"
             relation: not_compared
       fill_backward:
@@ -518,7 +518,7 @@ decisions:
           ledger_version:
             text: "Version of the divergence ledger."
             type: str
-            default: "sha256:f583f60c0778b750"
+            default: "sha256:67f880210be23df7"
             ground: "the ledger that states the departures of this method"
             relation: not_compared
   temporal_reducer:
@@ -687,7 +687,7 @@ decisions:
           ledger_version:
             text: "Version of the divergence ledger."
             type: str
-            default: "sha256:f583f60c0778b750"
+            default: "sha256:67f880210be23df7"
             ground: "the ledger that states the departures of this method"
             relation: not_compared
   time_axis:
@@ -795,7 +795,7 @@ decisions:
           ledger_version:
             text: "Version of the divergence ledger."
             type: str
-            default: "sha256:f583f60c0778b750"
+            default: "sha256:67f880210be23df7"
             ground: "the ledger that states the departures of this method"
             relation: not_compared
       nearest:
@@ -985,7 +985,7 @@ decisions:
           ledger_version:
             text: "Version of the divergence ledger."
             type: str
-            default: "sha256:f583f60c0778b750"
+            default: "sha256:67f880210be23df7"
             ground: "the ledger that states the departures of this method"
             relation: not_compared
       legacy_cell_mean:
@@ -1034,7 +1034,7 @@ decisions:
           ledger_version:
             text: "Version of the divergence ledger."
             type: str
-            default: "sha256:f583f60c0778b750"
+            default: "sha256:67f880210be23df7"
             ground: "the ledger that states the departures of this method"
             relation: not_compared
 

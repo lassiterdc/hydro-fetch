@@ -76,7 +76,8 @@ def _day_rules(first_values):
         },
         attrs={"time_units": "proceeding", "rainrate_units": "mm_per_hour"},
     )
-    return red.new_side(DAY_RULES, ROOT)({"ds_comb": held})
+    inputs = {"ds_comb": held, "v_lats_most_recent": held["latitude"], "v_lons_most_recent": held["longitude"]}
+    return red.new_side(DAY_RULES, ROOT)(inputs)
 
 
 def test_the_day_rules_keep_rain_from_9000_and_read_a_code_as_missing():

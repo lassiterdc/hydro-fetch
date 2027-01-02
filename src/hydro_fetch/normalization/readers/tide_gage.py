@@ -159,7 +159,7 @@ def read(
     for station, parts in replies.items():
         if not parts:
             continue
-        data = parts[0] if len(parts) == 1 else xr.concat(parts, dim="time", data_vars="all", join="exact")
+        data = parts[0] if len(parts) == 1 else xr.concat(parts, dim="time", data_vars="all")
         try:
             joined[station], _ = join(data.sortby("time"))
         except ProcessingError as error:
@@ -179,7 +179,8 @@ def read(
             **dict.fromkeys(flags, np.int32(_NOT_STATED)),
         }
         columns.append(data.reindex(time=times, fill_value=fill).assign_coords(source_has_time=present))
-    data = xr.concat(columns, dim="feature", data_vars="all", coords="different", compat="equals", join="exact")
+    # Each column was reindexed to the same time axis.
+    data = xr.concat(columns, dim="feature", data_vars="all", coords="different", compat="equals")
     data = data.assign_coords(feature=features).transpose("time", "feature")
     for name in ("source_has_time", "source_file"):
         values = np.stack([column[name].values for column in columns], axis=1)

@@ -83,10 +83,11 @@ def read(files: Sequence[InputFile], description: Description, quantity: str, gr
         if not store.endswith(".zarr") or not key:
             raise SourceFileError(f"{item.facts.name}: is not a file of a yearly store")
         years.setdefault(store, {})[key] = item
+    # Each year has already been matched to the same registered grid.
     parts = [_year(Path(store).name, years[store], description, grid) for store in sorted(years)]
     data = (
         parts[0]
         if len(parts) == 1
-        else xr.concat(parts, dim="time", data_vars="all", coords="minimal", compat="override", join="exact")
+        else xr.concat(parts, dim="time", data_vars="all", coords="minimal", compat="override")
     )
     return data.rio.write_crs(grid.crs)

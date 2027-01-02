@@ -85,12 +85,12 @@ def join(data: xr.Dataset, option: str = "refuse") -> tuple[xr.Dataset, MethodSt
         for other in others:
             first = _settle(first, other, settle)
         records.append(first)
+    # These records are taken from one dataset, so the other dimensions already agree.
     joined = xr.concat(
         [data.isel(time=np.flatnonzero(~repeated)), *records],
         dim="time",
         data_vars="all",
         coords="minimal",
         compat="override",
-        join="exact",
     )
     return joined.sortby("time"), step

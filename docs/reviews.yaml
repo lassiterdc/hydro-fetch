@@ -248,20 +248,24 @@ confirmations:
 - passage:
     page: README.md
     name: documentation
-  thing: file:.readthedocs.yaml
-  passage_is: 1e2aa859cad1ad57
+  thing: file:docs/host.yaml
+  passage_is: 63be8f3441003ad5
   thing_is:
-    text: 92defb51e7b55c7b
+    text: 933c19ef0a1229dd
     allowed: 74234e98afe7498f
     default: 74234e98afe7498f
     value_version: 74234e98afe7498f
     code: {}
     uses: {}
-  change_by: 2027-01-01_1927_hydro-fetch-specialist_build-coder_f54cd0
-  by: 2027-01-01_1943_hydro-fetch-specialist_build-reviewer_970d59
-  looked_at: .readthedocs.yaml now builds the wheel first; the address and the links still hold
-  editor: 2027-01-01_1943_hydro-fetch-specialist_build-reviewer_970d59
-  led_to: unchanged
+  change_by: documentation-change-2027-01-02
+  by: documentation-editor-2027-01-02
+  looked_at: Read the passage, the host file it relies on and the forwarding map. The start page and the
+    installation page of the site answer, and the limits page answers under the development copy; with
+    the forwarding map in this change the publish also writes the limits address of the passage, taking
+    the reader to that page, and for a version without such a page to its start page. The contribution
+    file of the repository says how to work on the code.
+  editor: documentation-editor-2027-01-02
+  led_to: corrected
 - passage:
     page: README.md
     name: install
@@ -358,8 +362,9 @@ confirmations:
       hydro_fetch.product.identity.MethodStep: a61c5b048bf09d34
   change_by: normalization and reduction contributors
   by: gpt-6-2-sol page editor
-  looked_at: Checked the emission path and product publication. For deferred container data the valid-value
-    check runs as the data is written; delivery still publishes the requested form with its provenance.
+  looked_at: 'Checked the netCDF write and publication path: queued chunks now finish in the private pool,
+    and the store closes before the artifact can be published or cleaned up. Product values, fields, provenance
+    and the documented delivery and reduction interfaces are unchanged.'
   editor: gpt-6-2-sol page editor
   led_to: unchanged
 - passage:
@@ -1339,8 +1344,9 @@ confirmations:
       hydro_fetch.product.identity.MethodStep: a61c5b048bf09d34
   change_by: normalization and reduction contributors
   by: gpt-6-2-sol page editor
-  looked_at: Checked the emission path and product publication. For deferred container data the valid-value
-    check runs as the data is written; delivery still publishes the requested form with its provenance.
+  looked_at: 'Checked the netCDF write and publication path: queued chunks now finish in the private pool,
+    and the store closes before the artifact can be published or cleaned up. Product values, fields, provenance
+    and the documented delivery and reduction interfaces are unchanged.'
   editor: gpt-6-2-sol page editor
   led_to: unchanged
 - passage:
@@ -1442,7 +1448,7 @@ confirmations:
   thing: file:src/hydro_fetch/product/options.yaml
   passage_is: 71e4090442eede7a
   thing_is:
-    text: b12e7122fc1163f7
+    text: d622874d83a47087
     allowed: 74234e98afe7498f
     default: 74234e98afe7498f
     value_version: 74234e98afe7498f
@@ -1450,8 +1456,8 @@ confirmations:
     uses: {}
   change_by: normalization and reduction contributors
   by: gpt-6-2-sol page editor
-  looked_at: Checked the registry now recording both normalization and reduction. The introduction still
-    describes recorded products and examples that start from an existing one.
+  looked_at: Only the preserved defaults changed to record the restamped ledger version. The registry
+    support, correction and source limits, and the examples are unchanged.
   editor: gpt-6-2-sol page editor
   led_to: unchanged
 - passage:
@@ -1496,8 +1502,9 @@ confirmations:
       hydro_fetch.product.identity.MethodStep: a61c5b048bf09d34
   change_by: normalization and reduction contributors
   by: gpt-6-2-sol page editor
-  looked_at: Checked the emission path and product publication. For deferred container data the valid-value
-    check runs as the data is written; delivery still publishes the requested form with its provenance.
+  looked_at: 'Checked the netCDF write and publication path: queued chunks now finish in the private pool,
+    and the store closes before the artifact can be published or cleaned up. Product values, fields, provenance
+    and the documented delivery and reduction interfaces are unchanged.'
   editor: gpt-6-2-sol page editor
   led_to: unchanged
 - passage:
@@ -1707,7 +1714,7 @@ confirmations:
   thing: file:src/hydro_fetch/product/options.yaml
   passage_is: 4c1a8ea4a1638090
   thing_is:
-    text: b12e7122fc1163f7
+    text: d622874d83a47087
     allowed: 74234e98afe7498f
     default: 74234e98afe7498f
     value_version: 74234e98afe7498f
@@ -1715,8 +1722,8 @@ confirmations:
     uses: {}
   change_by: normalization and reduction contributors
   by: gpt-6-2-sol page editor
-  looked_at: 'Checked the merged decision list: duplicate record handling and cell-to-feature reduction
-    do not correct one product by another.'
+  looked_at: Only the preserved defaults changed to record the restamped ledger version. The registry
+    support, correction and source limits, and the examples are unchanged.
   editor: gpt-6-2-sol page editor
   led_to: unchanged
 - passage:
@@ -1902,7 +1909,7 @@ confirmations:
   thing: file:src/hydro_fetch/product/options.yaml
   passage_is: 38847ecb0e98f0c3
   thing_is:
-    text: b12e7122fc1163f7
+    text: d622874d83a47087
     allowed: 74234e98afe7498f
     default: 74234e98afe7498f
     value_version: 74234e98afe7498f
@@ -1910,9 +1917,8 @@ confirmations:
     uses: {}
   change_by: normalization and reduction contributors
   by: gpt-6-2-sol page editor
-  looked_at: Checked the named datasets and the duplicate-record refusal option in the merged registry.
-    The cell-to-feature options act after product creation and do not affect the source-download limits
-    stated here.
+  looked_at: Only the preserved defaults changed to record the restamped ledger version. The registry
+    support, correction and source limits, and the examples are unchanged.
   editor: gpt-6-2-sol page editor
   led_to: unchanged
 - passage:
@@ -1943,7 +1949,7 @@ confirmations:
   thing: file:src/hydro_fetch/product/options.yaml
   passage_is: c3f1d2a99f870df3
   thing_is:
-    text: b12e7122fc1163f7
+    text: d622874d83a47087
     allowed: 74234e98afe7498f
     default: 74234e98afe7498f
     value_version: 74234e98afe7498f
@@ -1951,8 +1957,8 @@ confirmations:
     uses: {}
   change_by: normalization and reduction contributors
   by: gpt-6-2-sol page editor
-  looked_at: Checked the merged registry and the distinction between the released package and development
-    checkout; the new options do not change that distinction.
+  looked_at: Only the preserved defaults changed to record the restamped ledger version. The registry
+    support, correction and source limits, and the examples are unchanged.
   editor: gpt-6-2-sol page editor
   led_to: unchanged
 - passage:
@@ -4050,8 +4056,9 @@ confirmations:
       hydro_fetch.product.identity.MethodStep: a61c5b048bf09d34
   change_by: normalization and reduction contributors
   by: gpt-6-2-sol page editor
-  looked_at: Checked the emission path and product publication. For deferred container data the valid-value
-    check runs as the data is written; delivery still publishes the requested form with its provenance.
+  looked_at: 'Checked the netCDF write and publication path: queued chunks now finish in the private pool,
+    and the store closes before the artifact can be published or cleaned up. Product values, fields, provenance
+    and the documented delivery and reduction interfaces are unchanged.'
   editor: gpt-6-2-sol page editor
   led_to: unchanged
 - passage:
@@ -4322,8 +4329,9 @@ confirmations:
       hydro_fetch.product.identity.MethodStep: a61c5b048bf09d34
   change_by: normalization and reduction contributors
   by: gpt-6-2-sol page editor
-  looked_at: Checked the emission path and product publication. For deferred container data the valid-value
-    check runs as the data is written; delivery still publishes the requested form with its provenance.
+  looked_at: 'Checked the netCDF write and publication path: queued chunks now finish in the private pool,
+    and the store closes before the artifact can be published or cleaned up. Product values, fields, provenance
+    and the documented delivery and reduction interfaces are unchanged.'
   editor: gpt-6-2-sol page editor
   led_to: unchanged
 - passage:
@@ -4666,8 +4674,9 @@ confirmations:
       hydro_fetch.resampling.periods.INSTANT: ed6836eba13b791d
   change_by: normalization and reduction contributors
   by: gpt-6-2-sol page editor
-  looked_at: 'Checked the reduction call into emit: the deferred-value check runs during container writing,
-    and the feature-series product, its fields and its record are published together as described.'
+  looked_at: 'Checked the netCDF write and publication path: queued chunks now finish in the private pool,
+    and the store closes before the artifact can be published or cleaned up. Product values, fields, provenance
+    and the documented delivery and reduction interfaces are unchanged.'
   editor: gpt-6-2-sol page editor
   led_to: unchanged
 - passage:
@@ -4999,8 +5008,9 @@ confirmations:
       hydro_fetch.resampling.periods.INSTANT: ed6836eba13b791d
   change_by: normalization and reduction contributors
   by: gpt-6-2-sol page editor
-  looked_at: 'Checked the reduction call into emit: the deferred-value check runs during container writing,
-    and the feature-series product, its fields and its record are published together as described.'
+  looked_at: 'Checked the netCDF write and publication path: queued chunks now finish in the private pool,
+    and the store closes before the artifact can be published or cleaned up. Product values, fields, provenance
+    and the documented delivery and reduction interfaces are unchanged.'
   editor: gpt-6-2-sol page editor
   led_to: unchanged
 - passage:
@@ -5577,16 +5587,17 @@ below:
   hydro_fetch.product.container._attribute: f1846f21eb99a2e8
   hydro_fetch.product.container._compute: 5d79845bc70b7614
   hydro_fetch.product.container._hash_values: 2b224ddca99171d9
-  hydro_fetch.product.container._netcdf_in_own_pool: 866414203f89785f
+  hydro_fetch.product.container._netcdf_in_own_pool: aefaf5ec13866d7c
   hydro_fetch.product.container._prepare: ed56846170f24aba
   hydro_fetch.product.container._threaded: ee7aad7fa20a3c35
+  hydro_fetch.product.container._write_pool: c7bb4b643cf2d131
   hydro_fetch.product.container._zarr_text: f7d8c53d0acd9f00
   hydro_fetch.product.container.open_artifact: c3e9c9445eb99008
   hydro_fetch.product.container.payload_digest: 981ac07f86ab5d5e
   hydro_fetch.product.container.read_netcdf: 3989e8071b7153b1
   hydro_fetch.product.container.read_zarr: cccedb18510f59b1
   hydro_fetch.product.container.write_netcdf: e248a0b5ba712dd8
-  hydro_fetch.product.container.write_zarr: 1f9614957f90c969
+  hydro_fetch.product.container.write_zarr: 084d494a4d459ce2
   hydro_fetch.product.emit.Artifact: 8c2048981698dd35
   hydro_fetch.product.emit.EmitError: 251e585c313ef768
   hydro_fetch.product.emit.FromRequest: 3adf144125b9d1dd
@@ -7409,6 +7420,38 @@ decisions:
   by: gpt-6-2-sol page editor
   editor: gpt-6-2-sol page editor
   date: '2027-01-02'
+- functions:
+  - function: hydro_fetch.product.container._write_pool
+    before: null
+    after: c7bb4b643cf2d131
+  - function: hydro_fetch.product.container.write_zarr
+    before: 1f9614957f90c969
+    after: 084d494a4d459ce2
+  behaviour: same
+  evidence: Zarr still computes its delayed write in a private thread pool, waits for workers and preserves
+    an explicitly selected non-threaded scheduler. The pool constructor is now shared with netCDF.
+  passages_above: 7
+  open: []
+  became_wrong: 0
+  change_by: normalization and reduction contributors
+  by: gpt-6-2-sol page editor
+  editor: gpt-6-2-sol page editor
+  date: '2027-01-02'
+- functions:
+  - function: hydro_fetch.product.container._netcdf_in_own_pool
+    before: 866414203f89785f
+    after: aefaf5ec13866d7c
+  behaviour: different
+  evidence: The netCDF writer lets ArrayWriter run queued chunks in the private pool. It no longer assumes
+    the deferred work is one Delayed object, so valid chunked products do not fail when xarray returns
+    a tuple.
+  passages_above: 7
+  open: []
+  became_wrong: 0
+  change_by: normalization and reduction contributors
+  by: gpt-6-2-sol page editor
+  editor: gpt-6-2-sol page editor
+  date: '2027-01-02'
 agreements:
 - page: CONTRIBUTING.md
   page_is: 365334c2afd13cf4
@@ -7416,10 +7459,10 @@ agreements:
   editor: 2026-12-31_1948_hydro-fetch-specialist_build-reviewer_1b0c25
   date: '2026-12-31'
 - page: README.md
-  page_is: 63d1282f4d38574a
-  change_by: claude-sonnet-5-6 README editor
-  editor: gpt-6-2-sol second editor
-  date: '2027-01-01'
+  page_is: bb03754ae0a9b9b4
+  change_by: normalization and reduction contributors
+  editor: gpt-6-2-sol page editor
+  date: '2027-01-02'
 - page: docs/cluster-image.md
   page_is: d802c78b563bda4f
   change_by: 2027-01-01_1927_hydro-fetch-specialist_build-coder_f54cd0
