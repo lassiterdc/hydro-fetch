@@ -99,7 +99,19 @@ FEATURE_CELLS = ("holds_point", "shares_ground")
 ANY_ROLE = "any"
 DATUM_NONE = "none"
 # The numerical libraries whose versions the shared value version holds for.
-LIBRARIES = ("numpy", "xarray", "zarr", "netcdf4", "shapely", "rioxarray", "rasterio", "pandas", "pint", "geopandas")
+LIBRARIES = (
+    "numpy",
+    "xarray",
+    "zarr",
+    "netcdf4",
+    "shapely",
+    "rioxarray",
+    "rasterio",
+    "pandas",
+    "pint",
+    "geopandas",
+    "pyproj",
+)
 # The role entry that applies to the single input of a step that names no role itself.
 INPUT_ROLE = "input"
 SOURCE_ROLE = "source"

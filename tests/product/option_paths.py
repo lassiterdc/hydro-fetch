@@ -123,6 +123,29 @@ def _run_grid_step(selection: str) -> tuple[Any, Any]:
     return out.values.to_dataset(name="stage"), replace(step, produces=("stage",))
 
 
+def _run_cell_to_feature(selection: str) -> tuple[Any, Any]:
+    from dataclasses import replace
+
+    import xarray as xr
+    from shapely.geometry import box
+
+    from hydro_fetch.product.grid import Grid
+    from hydro_fetch.product.options import implementation, resolve
+    from hydro_fetch.query.region import Features
+
+    grid = Grid("EPSG:4326", (0, 2), (0, 2), 2, 2)
+    features = Features(("a",), (box(0.25, 0.25, 0.75, 0.75),), "EPSG:4326", "the test", "digest")
+    settings = {} if selection == "made_up" else {"smallest_share": 0.5}
+    step = resolve("cell_to_feature", selection, settings)
+    made = implementation(step)(features, grid, **step.settings)
+    out = xr.Dataset({"stage": (("map_entry",), made.weight, {"units": "mm"})})
+    return out, replace(step, produces=("stage",))
+
+
+MAP_MODULE_SOURCE = (
+    "from hydro_fetch.reduction.maps import one_cell\n\n\n"
+    "def option(features, grid, **settings):\n    return one_cell(features, grid, **settings)\n"
+)
 MODULE_SOURCE = "def option(data):\n    return data * 2, {}\n"
 STEP_MODULE_SOURCE = "from dataclasses import replace\n\n\ndef option(given, wanted):\n    return replace(given, values=given.values * 2)\n"
 STEP_DECISIONS = ("instant_rate_period", "temporal_reducer", "time_axis")
@@ -132,4 +155,5 @@ PATHS: Mapping[str, OptionPath | ResultPath] = MappingProxyType(
     {decision: OptionPath(MODULE_SOURCE, _run_change(decision)) for decision in CHANGE_DECISIONS}
     | {decision: OptionPath(STEP_MODULE_SOURCE, _run_step(decision)) for decision in STEP_DECISIONS}
     | {"spatial_method": OptionPath(STEP_MODULE_SOURCE, _run_grid_step)}
+    | {"cell_to_feature": OptionPath(MAP_MODULE_SOURCE, _run_cell_to_feature)}
 )

@@ -30,6 +30,7 @@ says how one comes to be.
 - [Open a product](python/open-a-product.md) and read how it was made.
 - [Compare two products](python/compare-products.md).
 - [Change the time step](python/change-time-step.md) of a product.
+- [Reduce gridded products](python/reduce-to-features.md) to gauges and areas.
 - [Deliver a product](python/deliver.md) to a model.
 
 Read [Installation](installation.md) first, then the pages above in their order.

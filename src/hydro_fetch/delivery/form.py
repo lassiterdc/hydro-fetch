@@ -6,6 +6,9 @@ format whose module holds no ``FORMS``.
 
 ``registered`` is the option of the decision ``delivery_form``. Its value version stands for the
 code that writes every form, so a change to that code is stated like a change to any other option.
+
+The data a writer gets may hold the attribute ``SAME_MAP``: for a product that states its map, the
+first feature with the same map entries for each feature.
 """
 
 from __future__ import annotations
@@ -20,7 +23,9 @@ import xarray as xr
 from hydro_fetch.delivery.changes import DeliveryError
 from hydro_fetch.product.profile import load_profile
 
-__all__ = ["Form", "load_form", "registered"]
+__all__ = ["SAME_MAP", "Form", "load_form", "registered"]
+
+SAME_MAP = "hydro_fetch_same_map"
 
 
 @dataclass(frozen=True)

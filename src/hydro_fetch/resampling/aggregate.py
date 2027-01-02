@@ -6,28 +6,22 @@ says which periods begin on a listed day.
 
 from __future__ import annotations
 
-import json
-import threading
 from collections.abc import Mapping, Sequence
 from dataclasses import replace
 from datetime import date
 from pathlib import Path
 from typing import Any
 
-import dask
-import dask.array as da
 import numpy as np
 import xarray as xr
 
-from hydro_fetch.product.container import BLOCK_BYTES, open_artifact
 from hydro_fetch.product.emit import Artifact, FromParents, ParentArtifact, RunContext, emit, span_days
-from hydro_fetch.product.identity import Identity, MethodStep
+from hydro_fetch.product.identity import MethodStep
 from hydro_fetch.product.options import days_read, follow_kind, implementation, load_registry, margin_days
-from hydro_fetch.product.profile import load_profile
-from hydro_fetch.product.projection import read_parent
 from hydro_fetch.product.record import day_of
 from hydro_fetch.product.series import join_in_time
 from hydro_fetch.resampling.calendar import on_days
+from hydro_fetch.resampling.parents import CARRIED, STATED, clean, fact, open_parent, read_records
 from hydro_fetch.resampling.periods import INSTANT, wanted_periods
 from hydro_fetch.resampling.reducers import held_periods
 from hydro_fetch.resampling.share import ResamplingError, Sampled, in_time
@@ -36,10 +30,6 @@ __all__ = ["OWNER", "aggregate", "apply"]
 
 OWNER = "resampling"
 _SHARES = ("time_share", "area_share")
-# The physical facts read for each variable, and those a parent's record may state per variable
-# and that the new variables take over.
-_STATED = ("units", "quantity_kind", "timestep", "time_stamp_position")
-_CARRIED = ("timezone", "crs", "datum")
 
 
 def apply(given: Sampled, step: MethodStep, days: Sequence[date]) -> Sampled:
@@ -68,80 +58,15 @@ def apply(given: Sampled, step: MethodStep, days: Sequence[date]) -> Sampled:
     return replace(out, steps=(*given.steps, step))
 
 
-def _fact(value: Any, name: str) -> Any:
-    return value.get(name) if isinstance(value, Mapping) else value
-
-
-def _read_records(parents: Sequence[str | Path]) -> list[dict[str, Any]]:
-    """Return the fields of each parent's record that a step reads, decoded from their JSON text."""
-    names = (*_STATED, *_CARRIED, "product_class", "retrieved_span")
-    found = []
-    for path in parents:
-        with _READING:
-            root = read_parent(path).root
-        if root is None or not {*_STATED, "product_class", "retrieved_span", "step_list"} <= set(root):
-            raise ResamplingError(f"{path}: its record does not tell what it holds")
-        facts = {name: json.loads(root[name]) for name in names if name in root}
-        identity = Identity.from_fields(root["source_list"], root["step_list"])
-        facts["steps"] = identity.steps
-        facts["datasets"] = {source.dataset for source in identity.sources}
-        found.append(facts)
-    return found
-
-
-# One parent file is open at a time; see `_open` for the reason.
-_READING = threading.Lock()
-
-
-def _block(path: str | Path, name: str, start: int, stop: int) -> np.ndarray:
-    """Read one run of time slices of a variable, and close the file again."""
-    with _READING, open_artifact(path) as data:
-        return data[name].isel(time=slice(start, stop)).values
-
-
-def _open(path: str | Path) -> xr.Dataset:
-    """Open a parent with its values lazy, in runs of time slices of about one block of bytes.
-
-    No file is held open: netCDF 4.10 with HDF5 2.2 crashes when a file that holds text is opened
-    twice while another handle on it is open. The record, in the `hf_` variables, is read apart.
-    """
-    with _READING, open_artifact(path) as data:
-        if "time" not in data.dims:
-            raise ResamplingError(f"{path}: it has no time axis")
-        steps = data.sizes["time"]
-        row = max(
-            (v.dtype.itemsize * v.size // max(1, steps) for v in data.data_vars.values() if "time" in v.dims),
-            default=1,
-        )
-        run = max(1, BLOCK_BYTES // max(1, row))
-        coords = {name: v.variable.load() for name, v in data.coords.items() if not str(name).startswith("hf_")}
-        variables = {}
-        for name, v in data.data_vars.items():
-            if str(name).startswith("hf_"):
-                continue
-            if "time" not in v.dims:
-                variables[name] = v.variable.load()
-                continue
-            axis = v.dims.index("time")
-            blocks = []
-            for start in range(0, steps, run):
-                length = min(run, steps - start)
-                shape = (*v.shape[:axis], length, *v.shape[axis + 1 :])
-                block = dask.delayed(_block, pure=True)(path, name, start, start + length)
-                blocks.append(da.from_delayed(block, shape, dtype=v.dtype))
-            variables[name] = xr.Variable(v.dims, da.concatenate(blocks, axis=axis), v.attrs, v.encoding)
-        return xr.Dataset(variables, coords=coords, attrs=data.attrs)
-
-
 def _sampled(data: xr.Dataset, name: str, records: Sequence[Mapping[str, Any]]) -> Sampled | None:
     """Return one variable of the joined parents, or None for one without a kind."""
-    stated = {fact: _fact(records[0][fact], name) for fact in _STATED}
+    stated = {key: fact(records[0][key], name) for key in STATED}
     for record in records[1:]:
-        if any(_fact(record[fact], name) != value for fact, value in stated.items()):
+        if any(fact(record[key], name) != value for key, value in stated.items()):
             raise ResamplingError(f"{name}: the parents state different facts")
     if stated["quantity_kind"] == "none":
         return None
-    if any(_fact(record.get("timezone"), name) != "UTC" for record in records):
+    if any(fact(record.get("timezone"), name) != "UTC" for record in records):
         raise ResamplingError(f"{name}: periods follow UTC, and a parent states another time zone")
     if "time" not in data[name].dims:
         raise ResamplingError(f"{name}: it has a kind of quantity and no time axis")
@@ -196,15 +121,6 @@ def _without_listed(given: Sampled, listed: Sequence[tuple[np.ndarray, set[date]
     )
 
 
-def _clean(array: xr.DataArray, attrs: Mapping[str, Any]) -> xr.DataArray:
-    """Return `array` with `attrs` and no physical fact as an attribute, which the record states."""
-    out = array.copy(deep=False)
-    facts = load_profile().fields_in("physical")
-    out.attrs = {key: value for key, value in attrs.items() if key not in facts}
-    out.encoding = {}
-    return out
-
-
 def _held_lost_days(
     lost_days: Mapping[str, Sequence[Any]], steps: Sequence[MethodStep], days: Sequence[date], held: tuple[date, date]
 ) -> dict[str, list[date]]:
@@ -244,7 +160,7 @@ def aggregate(
     """
     if not parents or not steps:
         raise ResamplingError("a product needs a parent and a step")
-    records = _read_records(parents)
+    records = read_records(parents)
     registry = load_registry()
     # The days each step has to produce: what the steps after it read.
     needed = [tuple(days)]
@@ -254,7 +170,7 @@ def aggregate(
     opened: list[xr.Dataset] = []
     try:
         for path in parents:
-            opened.append(_open(path))
+            opened.append(open_parent(path))
         joined = join_in_time(opened)
         listed = _listed(records, opened, lost_days)
         # A reading at an instant has a period, and so a day it begins on, only after this step.
@@ -275,32 +191,41 @@ def aggregate(
                 given = _without_listed(given, listed)
             results[name] = given
             bases[name] = name
-            variables[name] = _clean(given.values, joined[name].attrs if given.kind == kind else {})
+            variables[name] = clean(given.values, joined[name].attrs if given.kind == kind else {})
             for share in _SHARES:
                 found = getattr(given, share)
                 if found is not None:
                     made = f"{name}_{share}"
                     bases[made] = name
-                    variables[made] = _clean(found, {})
+                    variables[made] = clean(found, {})
         if not results:
             raise ResamplingError("no variable of the parents has a kind of quantity")
 
-        physical: dict[str, dict[str, Any]] = {fact: {} for fact in _STATED}
+        physical: dict[str, dict[str, Any]] = {key: {} for key in STATED}
         for made, name in bases.items():
             result, share = results[name], made != name
             physical["units"][made] = "1" if share else result.unit
             physical["quantity_kind"][made] = "none" if share else result.kind
             physical["timestep"][made] = result.timestep
             physical["time_stamp_position"][made] = result.position
-        for fact in _CARRIED:
+        for key in CARRIED:
             # A fact stated once is carried by `product`; one stated per variable covers no share.
-            if isinstance(records[0].get(fact), Mapping):
-                physical[fact] = {made: records[0][fact][name] for made, name in bases.items()}
+            if isinstance(records[0].get(key), Mapping):
+                physical[key] = {made: records[0][key][name] for made, name in bases.items()}
 
-        for fact, stated in physical.items():
+        for key, stated in physical.items():
             if len(set(stated.values())) == 1:
-                physical[fact] = next(iter(stated.values()))
+                physical[key] = next(iter(stated.values()))
         out = xr.Dataset(variables)
+        # A coordinate without a time axis describes the features or cells, also when no variable
+        # carries it, such as the map of a reduced product.
+        out = out.assign_coords(
+            {
+                name: coord
+                for name, coord in joined.coords.items()
+                if name not in out.coords and "time" not in coord.dims
+            }
+        )
         if not out.sizes["time"]:
             raise ResamplingError("no period of the days holds a reading of the parents")
         # The span the product holds: a step that only states periods keeps the stamps present.

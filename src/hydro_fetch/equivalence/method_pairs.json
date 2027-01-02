@@ -10,6 +10,11 @@
     "legacy": "_old_code_to_refactor/hpc/d_download_AORC.sh:1-65"
   },
   {
+    "pair_id": "cell-mean",
+    "current": "hydro_fetch.reduction.maps:area_mean",
+    "legacy": "hydro_fetch.reduction.legacy:cell_mean"
+  },
+  {
     "pair_id": "csv-level-table",
     "current": "hydro_fetch.delivery.tables:write_csv",
     "legacy": "_old_code_to_refactor/from_multidriver_swg/_a_dwnld_and_process_water-level-data.py:207-273"
@@ -18,6 +23,26 @@
     "pair_id": "domain-box-cut",
     "current": "hydro_fetch.acquisition.input:cut",
     "legacy": "_old_code_to_refactor/hpc/_da2_resampling_to_same_tstep.py:208-214"
+  },
+  {
+    "pair_id": "feature-series",
+    "current": "hydro_fetch.reduction.reduce:reduce",
+    "legacy": "_old_code_to_refactor/from_multidriver_swg/_b_gen_wshed-precip-tseries-from-mrms.py:261-294"
+  },
+  {
+    "pair_id": "feature-series-aorc",
+    "current": "hydro_fetch.reduction.reduce:reduce",
+    "legacy": "_old_code_to_refactor/from_multidriver_swg/_b_gen_wshed-precip-tseries-from-mrms.py:295-299"
+  },
+  {
+    "pair_id": "feature-series-mrms",
+    "current": "hydro_fetch.reduction.reduce:reduce",
+    "legacy": "_old_code_to_refactor/from_multidriver_swg/_b_gen_wshed-precip-tseries-from-mrms.py:300-307"
+  },
+  {
+    "pair_id": "feature-table",
+    "current": "hydro_fetch.delivery.swmm_series:write",
+    "legacy": "_old_code_to_refactor/from_multidriver_swg/_b_gen_wshed-precip-tseries-from-mrms.py:252-258"
   },
   {
     "pair_id": "gage-box-cut",
@@ -38,6 +63,11 @@
     "pair_id": "json-station",
     "current": "hydro_fetch.delivery.tables:write_json",
     "legacy": "_old_code_to_refactor/from_multidriver_swg/_a_dwnld_and_process_water-level-data.py:207-273"
+  },
+  {
+    "pair_id": "nearest-cell",
+    "current": "hydro_fetch.reduction.maps:one_cell",
+    "legacy": "hydro_fetch.reduction.legacy:nearest_cell"
   },
   {
     "pair_id": "older-mrms-damaged-file",

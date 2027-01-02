@@ -4,8 +4,9 @@ A delivery is a directory holding ``series.shp`` and its companion files. Each r
 the table forms is a point: x is the coordinate named ``longitude`` and y the coordinate named
 ``latitude``, in the coordinate system of the record. Each variable has two columns, the number
 for a map program and the same value as text with the suffix ``_t``, the shortest text that reads
-back to the same 64-bit number. A missing value is empty in both. The reader takes the text, and
-restores the full names from the sidecar.
+back to the same 64-bit number. A missing value is empty in both. A float mark that is a flag of
+the product, such as a share, has the two columns too. The reader takes the text, and restores the
+full names from the sidecar.
 """
 
 from __future__ import annotations
@@ -23,7 +24,7 @@ import pandas as pd
 import xarray as xr
 
 from hydro_fetch.delivery import tables
-from hydro_fetch.delivery.changes import FEATURE, TIME, DeliveryError, marks
+from hydro_fetch.delivery.changes import FEATURE, TIME, DeliveryError, exact_marks, marks
 from hydro_fetch.delivery.form import Form
 from hydro_fetch.markers import replaces
 from hydro_fetch.product.identity import STEP_LIST
@@ -230,7 +231,8 @@ def write_shapefile(data: xr.Dataset, path: str | Path, *, fields: Mapping[str, 
             warnings.simplefilter("ignore", UserWarning)
             empty.to_file(target / SERIES)
         return
-    variables = [str(name) for name in data.data_vars]
+    # The columns written as a number and as text.
+    variables = [*(str(name) for name in data.data_vars), *exact_marks(data)]
     positions = _short_positions(fields)
     table = _table(data, _clock(fields, target), variables, positions)
     x = np.asarray(table.pop(positions[POSITION[0]]), dtype="float64")
@@ -299,9 +301,12 @@ def _full(name: str, columns: Mapping[str, str], target: Path) -> str:
     raise DeliveryError(f"{target}: the record does not name the column {name!r}")
 
 
-def _column(name: str, variables: set[str], suffix: str) -> tuple[str, bool]:
-    """Classify a column: the variable it names and whether it is the exact-text column."""
-    if suffix and name.endswith(suffix) and name[: -len(suffix)] in variables:
+def _column(name: str, columns: Mapping[str, str], suffix: str) -> tuple[str, bool]:
+    """Classify a column: the name it stands for and whether it is an exact-text column.
+
+    The record names every variable and mark, and no exact-text column.
+    """
+    if suffix and name not in columns and name.endswith(suffix) and name[: -len(suffix)] in columns:
         return name[: -len(suffix)], True
     return name, False
 
@@ -329,10 +334,12 @@ def read_shapefile(path: str | Path) -> xr.Dataset:
         if required not in attributes:
             raise DeliveryError(f"{target}: the shapefile lacks the column {required!r}")
     values: dict[str, Any] = {TIME: frame[TIME], FEATURE_ID: frame[FEATURE_ID].astype(str)}
-    for name in attributes:
-        if name in (TIME, FEATURE_ID) or name in variables:
+    classified = {name: _column(name, columns, suffix) for name in attributes}
+    # A name that has an exact-text column is read from that column alone.
+    texts = variables | {stem for stem, exact in classified.values() if exact}
+    for name, (stem, exact) in classified.items():
+        if name in (TIME, FEATURE_ID) or name in texts:
             continue
-        stem, exact = _column(name, variables, suffix)
         if exact:
             full = _full(stem, columns, target)
             try:

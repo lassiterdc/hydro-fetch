@@ -386,7 +386,7 @@ def test_features_are_compared_by_their_names_once_they_are_read(
         return rain(
             steps=[{"decision": "feature_value", "option": "point"}],
             features={"file": file, "name_column": "name", "named_by": "me"},
-            **{"class": "time_series"},
+            **{"class": "area_series"},
         )
 
     data = fetch(pair("one", "two"), entries={"one": entry("one.geojson"), "two": entry("two.geojson")})
