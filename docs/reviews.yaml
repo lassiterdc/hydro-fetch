@@ -245,20 +245,24 @@ confirmations:
 - passage:
     page: README.md
     name: documentation
-  thing: file:.readthedocs.yaml
-  passage_is: 1e2aa859cad1ad57
+  thing: file:docs/host.yaml
+  passage_is: 63be8f3441003ad5
   thing_is:
-    text: 92defb51e7b55c7b
+    text: 933c19ef0a1229dd
     allowed: 74234e98afe7498f
     default: 74234e98afe7498f
     value_version: 74234e98afe7498f
     code: {}
     uses: {}
-  change_by: 2027-01-01_1927_hydro-fetch-specialist_build-coder_f54cd0
-  by: 2027-01-01_1943_hydro-fetch-specialist_build-reviewer_970d59
-  looked_at: .readthedocs.yaml now builds the wheel first; the address and the links still hold
-  editor: 2027-01-01_1943_hydro-fetch-specialist_build-reviewer_970d59
-  led_to: unchanged
+  change_by: documentation-change-2027-01-02
+  by: documentation-editor-2027-01-02
+  looked_at: Read the passage, the host file it relies on and the forwarding map. The start page and the
+    installation page of the site answer, and the limits page answers under the development copy; with
+    the forwarding map in this change the publish also writes the limits address of the passage, taking
+    the reader to that page, and for a version without such a page to its start page. The contribution
+    file of the repository says how to work on the code.
+  editor: documentation-editor-2027-01-02
+  led_to: corrected
 - passage:
     page: README.md
     name: install
@@ -6850,10 +6854,10 @@ agreements:
   editor: 2026-12-31_1948_hydro-fetch-specialist_build-reviewer_1b0c25
   date: '2026-12-31'
 - page: README.md
-  page_is: a1e7ddc9bb635dcd
-  change_by: 2027-01-01_1927_hydro-fetch-specialist_build-coder_f54cd0
-  editor: 2027-01-01_1943_hydro-fetch-specialist_build-reviewer_970d59
-  date: '2027-01-01'
+  page_is: abf6f4f216a4bf6a
+  change_by: documentation-change-2027-01-02
+  editor: documentation-editor-2027-01-02
+  date: '2027-01-02'
 - page: docs/cluster-image.md
   page_is: d802c78b563bda4f
   change_by: 2027-01-01_1927_hydro-fetch-specialist_build-coder_f54cd0
