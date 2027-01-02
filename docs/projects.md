@@ -41,67 +41,12 @@ relies: [
   store-list:stores, machine-file:stores, machine-file:outputs_root]
 -->
 
-The package's registry lists no dataset named `mrms`, so it refuses a project that names it. The
-example assumes the two entries below have been added to it, in
-`src/hydro_fetch/product/options.yaml` of a checkout (see [Add a dataset](extending.md#add-a-dataset)).
-Their facts are only for the example. The first entry is a dataset. The second is an option for
-[wanted results](#wanted-results); its names are made up, and the command does not load the module it
-names.
-
-<!-- example: registry -->
-```yaml
-datasets:
-  mrms:
-    text: Radar rainfall on a grid.
-    state: supported
-    quantities:
-      rainfall: {kind: rate, time: period, closing_file: same_day}
-    classes: [grid]
-    axes: [valid_time, horizontal]
-    arose: analysis
-    version: "12"
-    first_day: 2020-10-14
-    grid: {crs: EPSG:4326, x: [-130, -60], y: [20, 55], nx: 7000, ny: 3500}
-decisions:
-  description:
-    text: How a product is described.
-    owner: product
-    policy: selection_required
-    options:
-      wet_days:
-        text: Count the wet days of a product.
-        state: supported
-        gives: result
-        value_version: "1"
-        implementation: "my_package.results:wet_days"
-        roles: {of: one}
-        kinds:
-          - accepts: {of: any}
-        settings:
-          threshold: {text: Depth that makes a day wet., type: float, default: 1.0, ground: one millimetre is a wet day}
-```
+The example uses the dataset `mrms_v12` and its quantity `rainfall_rate`, which the registry of the
+package lists. This page offers the files of the example for download.
 
 A project is found as `{estate}/{domain}/{project}/fetch.yaml`, here `estate/norfolk/storms/`:
 
-<!-- example: fetch.yaml -->
-```yaml
-location:
-  points: gages.geojson
-  buffer: {distance: 5, unit: km}
-time: {first: 2024-06-10, last: 2024-06-13}
-products:
-  rain:
-    quantity: rainfall
-    datasets: [mrms]
-    class: grid
-    timestep: PT2M
-    steps: []
-lost_days:
-  - {dataset: mrms, day: 2024-06-11}
-raw_store: mrms_raw
-retain_raw: false
-stores_file: stores.yaml
-```
+<!-- file: estate/norfolk/storms/fetch.yaml -->
 
 Each entry under `products` has a label, here `rain`. Its `quantity` is one that its datasets list,
 and its `class` a [product class](extending.md#add-a-product-class), `grid` or `time_series`. A product
@@ -117,32 +62,25 @@ the project folder. `python -m hydro_fetch.query.config` prints the JSON Schema 
 
 The location is a file of points with a required buffer, or a polygon with an optional one:
 
-<!-- example: gages.geojson -->
-```json
-{"type": "FeatureCollection", "features": [
-  {"type": "Feature", "properties": {}, "geometry": {"type": "Point", "coordinates": [-76.29, 36.85]}}
-]}
-```
+<!-- file: estate/norfolk/storms/gages.geojson -->
 
 The store list beside it names each store and its class, `raw-retrieval` or `derived`:
 
-<!-- example: stores.yaml -->
-```yaml
-stores:
-  mrms_raw: raw-retrieval
-  mrms_products: derived
-```
+<!-- file: estate/norfolk/storms/stores.yaml -->
 
 The machine file, `estate/machines/desk.yaml`, says where each store is, and under `outputs_root`
-where runs write:
+where runs write. It holds full paths, so the example makes it and the two stores in the folder that
+you are in:
 
-<!-- example: desk.yaml -->
-```yaml
+```bash
+mkdir -p data/mrms_raw data/mrms_products estate/machines
+cat > estate/machines/desk.yaml <<EOF
 description: a desktop workstation
-outputs_root: /data/runs
+outputs_root: $PWD/data/runs
 stores:
-  mrms_raw: /data/mrms_raw
-  mrms_products: /data/mrms_products
+  mrms_raw: $PWD/data/mrms_raw
+  mrms_products: $PWD/data/mrms_products
+EOF
 ```
 
 ### The coverage listing
@@ -154,24 +92,7 @@ relies: [script:src/hydro_fetch/query/span.py]
 A listing states what a source said about one dataset, or one station of it, over a run of days. It
 is a JSON file:
 
-<!-- example: listing.json -->
-```json
-{
-  "dataset": "mrms",
-  "first": "2024-06-10",
-  "last": "2024-06-13",
-  "looked_up_at": "2024-07-01T12:00:00Z",
-  "days": {
-    "2024-06-10": "published",
-    "2024-06-11": "published",
-    "2024-06-12": "published",
-    "2024-06-13": "not_published"
-  },
-  "files": [
-    {"name": "mrms_20240610.zarr", "days": ["2024-06-10"], "area": "POLYGON ((-77 36, -76 36, -76 37, -77 37, -77 36))", "mark": "v1"}
-  ]
-}
-```
+<!-- file: listing.json -->
 
 `days` holds a state for every day from `first` to `last`: `published`, `not_published` or
 `unanswered`. An unanswered day, or a day outside the run, is unknown. `station` is added for a
@@ -195,40 +116,8 @@ python -m hydro_fetch.query.command norfolk storms --coverage listing.json \
 
 `--estate` and `--machine` default to the environment variables `HYDRO_FETCH_PROJECTS` and
 `HYDRO_FETCH_MACHINE`. The machine `desk` is read from `machines/desk.yaml` of the estate.
-`--coverage` takes one or more files. The request is saved to `--output` and printed, here with
-`--check-stores`:
-
-<!-- example: output -->
-```text
-product rain: rainfall, grid, PT2M
-  region: rectangle, fill 0.866667, EPSG:4326 bounds -76.3461, 36.8049, -76.2339, 36.8951
-  rule: the location and circles of 5 km about points of its outline every 0.1 degree, 128 corners each drawn around the true circle, neighbours joined by their convex hull; the region in degrees kept where it lies on the grid
-  days: asked 2024-06-10 to 2024-06-13, covered 2024-06-10 to 2024-06-13
-  days to make: 2024-06-10, 2024-06-12
-  datasets: mrms 12
-  steps: none
-  days not published: 2024-06-13
-  days accepted as lost: 2024-06-11
-  listed days of mrms left out: 2024-06-11
-wanted results: none
-sets: none
-products digest: <sha256>
-results digest: <sha256>
-store mrms_raw (raw-retrieval), product rain:
-  days held: none
-  days missing: 2024-06-10, 2024-06-12
-    raw files are not kept: 2024-06-10, 2024-06-12
-  days not published: 2024-06-13
-  days accepted as lost: 2024-06-11
-  pieces of work: 2024-06-10; 2024-06-12
-store mrms_products (derived), product rain:
-  days held: none
-  days missing: 2024-06-10, 2024-06-12
-    the store holds no finished product: 2024-06-10, 2024-06-12
-  days not published: 2024-06-13
-  days accepted as lost: 2024-06-11
-  pieces of work: 2024-06-10; 2024-06-12
-```
+`--coverage` takes one or more files. The request is saved to `--output` and printed, here with the
+verdicts that `--check-stores` adds.
 
 The first line gives the label, quantity, class and time step of an entry. `fill` is the share of the
 cells of the rectangle that the location with its buffer touches. The `rule` line says how the buffer
@@ -323,13 +212,8 @@ each have a `name` and `settings`. The name of `method` is an option of the deci
 and that of `reducer` one of `temporal_reducer`;
 [Change the time step](python/change-time-step.md#another-grid-and-time-axis) says what they do.
 
-The options, their settings and the kinds of the products are checked when the project is read. With
-the entries of the example added to the registry, the request prints:
-
-<!-- example: wanted output -->
-```text
-wanted results:
-  {"alignment": null, "decision": "description", "flags": {}, "left_out": [], "limits": {"lower": null, "upper": 2.0}, "option": "wet_days", "periods": ["whole_span"], "products": {"of": "rain"}, "settings": {"threshold": 2.5}, "share": 0.9}
-```
+The options, their settings and the kinds of the products are checked when the project is read. The
+package has no option `wet_days`: it stands for one that you add, and until then a project that states
+it is refused.
 
 To run the package on a cluster, read about the [cluster image](cluster-image.md).

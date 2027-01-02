@@ -1,0 +1,8 @@
+{% extends "!layout.html" %}
+{#- Search engines are to list the releases, not the development copy. #}
+{%- block extrahead %}
+{{ super() }}
+{%- if development_copy %}
+<meta name="robots" content="noindex">
+{%- endif %}
+{%- endblock %}

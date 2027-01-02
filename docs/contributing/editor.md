@@ -20,6 +20,7 @@ Read the page as someone who knows only what the pages before it say. Refuse it 
 3. Each name in an example is defined there, or the page says where it comes from.
 4. Each term is explained where it first stands, or links to its explanation.
 5. Each claim agrees with what the passage relies on.
+6. Every number that comes from a run stands as a `value` mark.
 
 ## The statements
 <!-- passage: the-statements
@@ -72,4 +73,4 @@ The command prints the digest of the pages. The reader reads every page and note
     answer: The one that `clock` names, as the same passage says.
 ```
 
-`reading.py check` passes when a record has the digest of the present pages and each of its questions has an answer. A changed page makes the record void; a commit that adds only the record does not. The workflow that publishes a version stops a release without a valid record. For a trial version it only reports that.
+`reading.py check` passes when a record has the digest of the present pages and each of its questions has an answer. A changed page makes the record void; a commit that adds only the record does not. The workflow that publishes a version stops a release and a trial version without a valid record.

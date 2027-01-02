@@ -46,10 +46,11 @@ system: packaging-and-release
 relies: [file:container/Dockerfile]
 -->
 
-Copy the file to the cluster and run a command in it:
+Copy the file to the cluster, here under the name `hydro-fetch.sif`, and run a command in it:
 
+<!-- by-hand: version-in-the-image, needs: cluster -->
 ```bash
-apptainer exec hydro-fetch-{version}.sif python -c "import hydro_fetch; print(hydro_fetch.__version__)"
+apptainer exec hydro-fetch.sif python -c "import hydro_fetch; print(hydro_fetch.__version__)"
 ```
 
 A variable that is already set on the host, for example `OMP_NUM_THREADS` set by a batch system, does
@@ -71,6 +72,7 @@ as `run.image`: the absolute path of the image file. The package
 The digest of an image is the SHA-256 of its file. Inside a running image, Apptainer gives the path of
 the file in the variable `APPTAINER_CONTAINER`, so a step can compute the digest of the image it runs in:
 
+<!-- by-hand: digest-of-the-image, needs: cluster -->
 ```bash
 sha256sum "$APPTAINER_CONTAINER"
 ```

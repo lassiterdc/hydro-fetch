@@ -36,7 +36,7 @@ def stale_inventories() -> list[str]:
 
 def main() -> int:
     try:
-        site = build.build()
+        site = build.build(steps=False)
         lychee = tools.program("lychee")
     except (build.BuildError, tools.ToolError) as reason:
         print(reason, file=sys.stderr)

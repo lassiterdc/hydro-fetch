@@ -28,7 +28,7 @@ from hydro_fetch.acquisition.records import (
     publish_unit,
 )
 from hydro_fetch.acquisition.source import Adapter, FoundFile
-from hydro_fetch.acquisition.transfer import Listed, Repetition, fetch_files
+from hydro_fetch.acquisition.transfer import Listed, Repetition, StoredSource, fetch_files
 from hydro_fetch.failures import ConfigurationError, Problem, RetrievalError
 
 __all__ = ["delete_unit", "retrieve_unit"]
@@ -135,9 +135,10 @@ def retrieve_unit(
                 Path(got.path).relative_to(claim.root).as_posix(),
             )
 
-    return publish_unit(
-        claim, dataset, name, [items[item.name] for item in files], job=job, keep=keep, accepted=accepted
-    )
+    recorded = [items[item.name] for item in files]
+    if isinstance(adapter.source(), StoredSource):
+        recorded = [replace(item, address=f"stored-files:{item.address}") for item in recorded]
+    return publish_unit(claim, dataset, name, recorded, job=job, keep=keep, accepted=accepted)
 
 
 def delete_unit(unit: Mapping[str, Any], *, root: str | Path, run: str) -> None:

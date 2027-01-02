@@ -70,6 +70,8 @@ def answers():
         }
         for name in TAGS
     ]
+    # No person approves a publication of the site.
+    environments.append({**environments[0], "name": "documentation", "protection_rules": []})
     stored = {
         f"{REPO}/rulesets?includes_parents=false": [{"id": i, "name": r["name"]} for i, r in enumerate(RULESETS)],
         f"{REPO}/environments": {"environments": environments},
@@ -81,6 +83,9 @@ def answers():
         stored[f"{REPO}/environments/{name}/deployment-branch-policies"] = {
             "branch_policies": [{"id": i, "name": tag, "type": "tag"} for i, tag in enumerate(tags)]
         }
+    stored[f"{REPO}/environments/documentation/deployment-branch-policies"] = {
+        "branch_policies": [{"id": 0, "name": "v*", "type": "tag"}, {"id": 1, "name": "develop", "type": "branch"}]
+    }
     return copy.deepcopy(stored)
 
 
@@ -161,4 +166,18 @@ def test_apply_sets_an_environment_and_only_its_tags():
     assert written[1:] == [
         ("DELETE", f"{policies}/4", None),
         ("POST", policies, {"name": "v*.[0-9][0-9]", "type": "tag"}),
+    ]
+
+
+def test_apply_sets_the_branches_of_an_environment_beside_its_tags():
+    stored = answers()
+    policies = f"{REPO}/environments/documentation/deployment-branch-policies"
+    stored[policies]["branch_policies"] = [{"id": 5, "name": "develop", "type": "tag"}]
+    written = []
+    assert check_settings.main(["--apply", "documentation"], stub(stored, written)) == 0
+    assert written[0][2]["reviewers"] == []
+    assert written[1:] == [
+        ("DELETE", f"{policies}/5", None),
+        ("POST", policies, {"name": "v*", "type": "tag"}),
+        ("POST", policies, {"name": "develop", "type": "branch"}),
     ]

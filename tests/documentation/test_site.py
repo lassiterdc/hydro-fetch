@@ -47,6 +47,7 @@ def project(tmp_path):
     docs = tmp_path / "docs"
     docs.mkdir()
     shutil.copyfile(ROOT / "docs" / "conf.py", docs / "conf.py")
+    shutil.copytree(ROOT / "docs" / "_templates", docs / "_templates")
     (tmp_path / "pyproject.toml").write_text(
         '[project]\nname = "x"\ndescription = "What it is."\nauthors = [{name = "A"}]\n', encoding="utf-8"
     )

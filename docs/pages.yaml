@@ -2,13 +2,13 @@
 # menus from this list, and refuses a page that is not on it.
 - {page: index.md, title: Home}
 - {page: limits.md, title: What it cannot do yet}
-- {page: installation.md, title: Installation}
-- {page: python/open-a-product.md, title: Open a product}
-- {page: python/compare-products.md, title: Compare two products}
-- {page: python/change-time-step.md, title: Change the time step}
-- {page: python/deliver.md, title: Deliver a product}
-- {page: projects.md, title: The folder for projects}
-- {page: cluster-image.md, title: Cluster image}
+- {page: installation.md, title: Installation, example: true}
+- {page: python/open-a-product.md, title: Open a product, example: true, start: [sewells_point.nc]}
+- {page: python/compare-products.md, title: Compare two products, example: true, start: [first.nc, second.nc]}
+- {page: python/change-time-step.md, title: Change the time step, example: true, start: [request.json, hourly_rain.nc]}
+- {page: python/deliver.md, title: Deliver a product, example: true, start: [sewells_point.nc, rain_at_gages.nc]}
+- {page: projects.md, title: The folder for projects, example: true, start: [estate, listing.json]}
+- {page: cluster-image.md, title: Cluster image, example: true}
 - {page: extending.md, title: Extending Hydro Fetch}
 - {page: contributing/pages.md, title: Write a page}
 - {page: contributing/editor.md, title: The documentation editor}

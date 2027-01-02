@@ -10,20 +10,25 @@ relies: [file:src/hydro_fetch/resampling/aggregate.py, option:temporal_reducer.s
 
 `hydro_fetch.resampling.aggregate.aggregate` makes a product with longer or shorter periods, up to
 months and years, from other products, with the steps that a [resolved request](../projects.md#the-command)
-gives:
+gives. The example reads `request.json`, a saved request whose entry `daily` adds hourly rain up to days,
+and `hourly_rain.nc`, a product with made-up values. This page offers both for download.
 
+<!-- output: hidden -->
 ```python
 from datetime import date
 
 from hydro_fetch.product.emit import RunContext
+from hydro_fetch.query.request import read_request
 from hydro_fetch.resampling.aggregate import aggregate
 
 # Two texts of your choice that name the code that runs and its settings; the record keeps both.
 run = RunContext("my-script-1", "my-settings-1")
 
+request = read_request("request.json")
+parents = ["hourly_rain.nc"]  # the paths of the products to read, in the order of time
 days = request.document["products"]["entries"]["daily"]["days"]["covered"]
 aggregate(
-    parents,  # the paths of the products to read, in the order of time
+    parents,
     request.steps("daily"),
     "daily.nc",
     format="netcdf",
@@ -109,9 +114,13 @@ grid, time stamps, time step and time stamp position. A grid is a `hydro_fetch.p
 which holds the coordinate system, the outer edges in x and in y, and the count of cells along each.
 
 In this example `rain` holds rates in mm/h every two minutes, with the dimensions `time`, `y` and `x`
-and the cell centers of `fine` as coordinates, and `hours` holds the time stamps of the wanted hours:
+and the cell centers of `fine` as coordinates, and `hours` holds the time stamps of the wanted hours. The
+example makes both with made-up values:
 
 ```python
+import numpy as np
+import xarray as xr
+
 from hydro_fetch.product.grid import Grid
 from hydro_fetch.product.options import resolve
 from hydro_fetch.resampling.align import Axis, align
@@ -119,6 +128,13 @@ from hydro_fetch.resampling.share import Sampled
 
 fine = Grid("EPSG:4326", (-76.5, -76.0), (36.5, 37.0), 50, 50)
 coarse = Grid("EPSG:4326", (-76.5, -76.0), (36.5, 37.0), 5, 5)
+hours = np.array(["2026-01-01T00:00"], dtype="datetime64[ns]")
+centers = (np.arange(50) + 0.5) * 0.01
+rain = xr.DataArray(
+    np.full((30, 50, 50), 2.0),
+    coords={"time": hours[0] + np.arange(30) * np.timedelta64(2, "m"), "y": 37.0 - centers, "x": -76.5 + centers},
+    dims=("time", "y", "x"),
+)
 out = align(
     Sampled(rain, None, None, "rate", "mm/h", "PT2M", "interval_start", grid=fine),
     Axis(coarse, hours, "PT1H", "interval_start"),

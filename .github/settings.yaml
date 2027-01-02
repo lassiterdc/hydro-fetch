@@ -62,7 +62,7 @@ public_repository:
         - type: update
         - type: deletion
 
-  # `tags` are the only refs that may deploy to the environment.
+  # `tags` and `branches` are the only refs that may deploy to the environment.
   environments:
     testpypi:
       set_when: before the trial release
@@ -72,6 +72,12 @@ public_repository:
       set_when: before the trial release
       reviewers: [lassiterdc]
       tags: ["v*.[0-9]", "v*.[0-9][0-9]"]
+    # The publication of the site, which `publish-docs.yml` runs for `develop` and for a release.
+    documentation:
+      set_when: before the trial of the host
+      reviewers: []
+      branches: [develop]
+      tags: ["v*"]
 
 # GitHub offers no rules for a private repository on this plan.
 private_repository:
@@ -87,3 +93,21 @@ by_hand:
   - setting: publisher link at PyPI and at its test site
     has_to_be: workflow `publish.yml` with the environments `pypi` and `testpypi`
     set_when: before the trial release
+  - setting: account at Cloudflare
+    has_to_be: free account with its `workers.dev` name
+    set_when: before the trial of the host
+  - setting: Worker `hydro-fetch-docs` at Cloudflare
+    has_to_be: there with one empty page, and addresses for versions switched on
+    set_when: before the trial of the host
+  - setting: token of Cloudflare
+    has_to_be: may edit this Worker and nothing else
+    set_when: before the trial of the host
+  - setting: secrets of the environment `documentation`
+    has_to_be: "`CLOUDFLARE_API_TOKEN` and `CLOUDFLARE_ACCOUNT_ID`"
+    set_when: before the trial of the host
+  - setting: trial at Read the Docs
+    has_to_be: the trial branch switched on as a hidden version, with a forwarding rule for its addresses alone
+    set_when: for the trial of the host
+  - setting: forwarding of the old address at Read the Docs
+    has_to_be: switched on, and off again if the check of the public address fails
+    set_when: after the new site is public

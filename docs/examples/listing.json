@@ -1,0 +1,15 @@
+{
+  "dataset": "mrms_v12",
+  "first": "2024-06-10",
+  "last": "2024-06-13",
+  "looked_up_at": "2024-07-01T12:00:00Z",
+  "days": {
+    "2024-06-10": "published",
+    "2024-06-11": "published",
+    "2024-06-12": "published",
+    "2024-06-13": "not_published"
+  },
+  "files": [
+    {"name": "mrms_20240610.zarr", "days": ["2024-06-10"], "area": "POLYGON ((-77 36, -76 36, -76 37, -77 37, -77 36))", "mark": "v1"}
+  ]
+}

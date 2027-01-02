@@ -80,9 +80,15 @@ def environment_view(api: Api, repository: str, environment: dict) -> dict:
     return {"reviewers": sorted(reviewers), "prevent_self_review": prevent_self_review, "tags": tags}
 
 
+def wanted_refs(entry: dict) -> list[tuple[str, str]]:
+    """The refs that may deploy to an environment, each as its type and name."""
+    return [("tag", name) for name in entry["tags"]] + [("branch", name) for name in entry.get("branches", [])]
+
+
 def wanted_environment(entry: dict) -> dict:
     # The one reviewer also starts the release, so reviewing one's own run has to stay allowed.
-    return {"reviewers": sorted(entry["reviewers"]), "prevent_self_review": False, "tags": sorted(entry["tags"])}
+    refs = sorted(name if kind == "tag" else f"branch {name}" for kind, name in wanted_refs(entry))
+    return {"reviewers": sorted(entry["reviewers"]), "prevent_self_review": False, "tags": refs}
 
 
 def differing(found: Any, wanted: Any, where: str) -> list[str]:
@@ -151,14 +157,15 @@ def apply_environment(api: Api, repository: str, name: str, wanted: dict) -> Non
         "deployment_branch_policy": {"protected_branches": False, "custom_branch_policies": True},
     }
     api("PUT", path, body)
-    missing = list(wanted["tags"])
+    missing = wanted_refs(wanted)
     for entry in api("GET", f"{path}/deployment-branch-policies")["branch_policies"]:
-        if entry.get("type") == "tag" and entry["name"] in missing:
-            missing.remove(entry["name"])
+        found = (entry.get("type"), entry["name"])
+        if found in missing:
+            missing.remove(found)
         else:
             api("DELETE", f"{path}/deployment-branch-policies/{entry['id']}")
-    for tag in missing:
-        api("POST", f"{path}/deployment-branch-policies", {"name": tag, "type": "tag"})
+    for kind, name in missing:
+        api("POST", f"{path}/deployment-branch-policies", {"name": name, "type": kind})
 
 
 def main(argv: list[str] | None = None, api: Api = gh) -> int:

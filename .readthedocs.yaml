@@ -18,6 +18,8 @@ build:
       - UV_PROJECT_ENVIRONMENT="${READTHEDOCS_VIRTUALENV_PATH}" uv sync --locked --group docs
     build:
       html:
-        - '"${READTHEDOCS_VIRTUALENV_PATH}/bin/python" scripts/docs/build.py'
+        # The steps of the pages run with the wheel of this commit.
+        - uv build --wheel --out-dir build/wheel
+        - '"${READTHEDOCS_VIRTUALENV_PATH}/bin/python" scripts/docs/build.py --files build/wheel'
         - mkdir -p "${READTHEDOCS_OUTPUT}"
         - cp -r build/docs/site "${READTHEDOCS_OUTPUT}/html"
