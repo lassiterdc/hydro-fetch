@@ -10,13 +10,14 @@ from __future__ import annotations
 
 import json
 import os
-from collections.abc import Callable, Iterable, Mapping, Sequence
+from collections.abc import Callable, Collection, Iterable, Mapping, Sequence
 from dataclasses import dataclass, field, replace
 from datetime import UTC, date, datetime, timedelta
 from functools import cache
 from importlib import import_module
 from pathlib import Path
 from tempfile import TemporaryDirectory
+from types import MappingProxyType
 from typing import Any
 
 import xarray as xr
@@ -79,7 +80,7 @@ from hydro_fetch.product.result import (
     missing_origin_fields,
     normalize_inputs,
 )
-from hydro_fetch.product.schema import NOT_APPLICABLE, SchemaError, declare
+from hydro_fetch.product.schema import NOT_APPLICABLE, SchemaError, ValueWatch, declare
 from hydro_fetch.product.transform import Disposition, TransformError, identity_map
 
 __all__ = [
@@ -249,7 +250,9 @@ def _carried(name: str, roots: Sequence[Mapping[str, Any]], variables: Sequence[
     return {variable: value[variable] for variable in variables}
 
 
-def _declared_fields(artifact: Artifact, roots: Sequence[Mapping[str, Any]], profile: Profile) -> dict[str, str]:
+def _declared_fields(
+    artifact: Artifact, roots: Sequence[Mapping[str, Any]], profile: Profile, watched: Collection[str]
+) -> dict[str, str]:
     """Return the physical and extension fields of the new record as canonical JSON text."""
     variables = list(artifact.variables)
     on_variables = {
@@ -276,6 +279,7 @@ def _declared_fields(artifact: Artifact, roots: Sequence[Mapping[str, Any]], pro
         physical,
         profile=profile,
         calendar=profile.formats[artifact.format].channel_class == "container",
+        watched=watched,
     )
     for name in entry.extension_fields:
         if extension.get(name) is None:
@@ -821,6 +825,7 @@ def _write_under(
     writer: Callable[..., None],
     *,
     fields: Mapping[str, str] | None = None,
+    watches: Mapping[str, ValueWatch] = MappingProxyType({}),
 ) -> Path:
     """Write the artifact and its sidecar into the held name's `new/` and publish the pair."""
     if not held.active:
@@ -835,6 +840,9 @@ def _write_under(
             writer(artifact.data, staged, fields=record.fields if fields is None else fields, record=record.in_band())
         except REFUSALS as exc:
             raise EmitError(f"{path}: {exc}") from exc
+        for name, watch in watches.items():
+            if not watch.holds():
+                raise EmitError(f"{path}: {name}: holds no valid value")
         staged_sidecar.write_text(record.sidecar(), encoding="utf-8")
         return held.publish()
     finally:
@@ -1031,7 +1039,13 @@ def emit(
             inputs = list(records)
         stated = _stated_days(origin)
         identity = derive(parents, origin.steps, variables=artifact.variables, extent=artifact.extent, profile=profile)
-        declared = _declared_fields(artifact, roots, profile)
+        # A value that is not yet worked out is looked for while it is written, not in a pass before.
+        watches = (
+            {name: ValueWatch(artifact.data[name]) for name in held_variables if artifact.data[name].chunks is not None}
+            if profile.formats[artifact.format].channel_class == "container"
+            else {}
+        )
+        declared = _declared_fields(artifact, roots, profile, watches.keys())
         _check_quantity_kinds(origin, artifact.variables, declared, roots, parents, records)
         _check_kind_units(artifact, identity, declared, profile)
         registry = load_registry()
@@ -1069,11 +1083,14 @@ def emit(
     except REFUSALS as exc:
         raise EmitError(f"{path}: {exc}") from exc
 
-    artifact = replace(artifact, data=_with_units(artifact.data, artifact.variables, declared))
+    data = _with_units(artifact.data, artifact.variables, declared)
+    if watches:
+        data = data.assign({name: watch.watched(data.variables[name]) for name, watch in watches.items()})
+    artifact = replace(artifact, data=data)
     if held_name is not None:
-        return _write_under(artifact, path, held_name, record, writer)
+        return _write_under(artifact, path, held_name, record, writer, watches=watches)
     with hold_name(path, "emit", replace=False) as held:
-        return _write_under(artifact, path, held, record, writer)
+        return _write_under(artifact, path, held, record, writer, watches=watches)
 
 
 def _time_with_offset(value: Any) -> datetime | None:

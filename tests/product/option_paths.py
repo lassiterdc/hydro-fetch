@@ -123,6 +123,16 @@ def _run_grid_step(selection: str) -> tuple[Any, Any]:
     return out.values.to_dataset(name="stage"), replace(step, produces=("stage",))
 
 
+def _run_join(selection: str) -> tuple[Any, Any]:
+    from dataclasses import replace
+
+    from hydro_fetch.normalization.repeats import join
+
+    series = _series()
+    out, step = join(series.isel(time=[0, 0, 1]), selection)
+    return out, replace(step, produces=("stage",))
+
+
 def _run_cell_to_feature(selection: str) -> tuple[Any, Any]:
     from dataclasses import replace
 
@@ -146,7 +156,9 @@ MAP_MODULE_SOURCE = (
     "from hydro_fetch.reduction.maps import one_cell\n\n\n"
     "def option(features, grid, **settings):\n    return one_cell(features, grid, **settings)\n"
 )
+
 MODULE_SOURCE = "def option(data):\n    return data * 2, {}\n"
+PAIR_MODULE_SOURCE = "def option(first, second):\n    return first\n"
 STEP_MODULE_SOURCE = "from dataclasses import replace\n\n\ndef option(given, wanted):\n    return replace(given, values=given.values * 2)\n"
 STEP_DECISIONS = ("instant_rate_period", "temporal_reducer", "time_axis")
 
@@ -155,5 +167,6 @@ PATHS: Mapping[str, OptionPath | ResultPath] = MappingProxyType(
     {decision: OptionPath(MODULE_SOURCE, _run_change(decision)) for decision in CHANGE_DECISIONS}
     | {decision: OptionPath(STEP_MODULE_SOURCE, _run_step(decision)) for decision in STEP_DECISIONS}
     | {"spatial_method": OptionPath(STEP_MODULE_SOURCE, _run_grid_step)}
+    | {"duplicate_records": OptionPath(PAIR_MODULE_SOURCE, _run_join)}
     | {"cell_to_feature": OptionPath(MAP_MODULE_SOURCE, _run_cell_to_feature)}
 )

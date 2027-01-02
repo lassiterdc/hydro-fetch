@@ -117,29 +117,56 @@ moved = []
 
 [[row]]
 item = "_old_code_to_refactor/hpc/_da_cmbn_to_dly_ncs_frmtd_for_RainyDay.py:182-410"
-result = "nothing changed"
+result = "The descriptive attributes leave the comparison by the ruling on the new product; the rain, times and coordinates stay."
 added = []
-removed = []
+removed = [
+  "recent/attrs",
+  "reindexed/attrs",
+]
 moved = []
 
 [[row]]
 item = "_old_code_to_refactor/hpc/_da_cmbn_to_dly_ncs_frmtd_for_RainyDay.py:429-651"
-result = "The reason drops the RainyDay corner shift and format. The test stops asking for the whole legacy dataset (the coordinates shifted to the upper left and the RainyDay attributes) and asks the rule outcomes: the bad-value masked and unit-converted rainrate, the cell-centre coordinates, the time axis, the rule attributes and the problems."
+result = "The reason drops the RainyDay corner shift and format. The test asks for rainrate after the value and unit rules, the time axis, and both cell-centre coordinates. The old corners are converted back to centres for comparison. The descriptive attributes and list of problems leave the comparison by the ruling on the new product."
 added = [
-  "standard/processed",
-  "convert/processed",
-  "nonstandard/processed",
-  "even_gap/processed",
-  "fifteen_minutes/processed",
-  "unrecognized/processed",
+  "standard/rainrate",
+  "standard/latitude",
+  "standard/longitude",
+  "convert/rainrate",
+  "convert/latitude",
+  "convert/longitude",
+  "nonstandard/rainrate",
+  "nonstandard/latitude",
+  "nonstandard/longitude",
+  "even_gap/rainrate",
+  "even_gap/latitude",
+  "even_gap/longitude",
+  "fifteen_minutes/rainrate",
+  "fifteen_minutes/latitude",
+  "fifteen_minutes/longitude",
+  "unrecognized/rainrate",
+  "unrecognized/latitude",
+  "unrecognized/longitude",
 ]
 removed = [
   "standard/ds_comb",
+  "standard/processed",
+  "standard/problems",
   "convert/ds_comb",
+  "convert/processed",
+  "convert/problems",
   "nonstandard/ds_comb",
+  "nonstandard/processed",
+  "nonstandard/problems",
   "even_gap/ds_comb",
+  "even_gap/processed",
+  "even_gap/problems",
   "fifteen_minutes/ds_comb",
+  "fifteen_minutes/processed",
+  "fifteen_minutes/problems",
   "unrecognized/ds_comb",
+  "unrecognized/processed",
+  "unrecognized/problems",
 ]
 moved = []
 

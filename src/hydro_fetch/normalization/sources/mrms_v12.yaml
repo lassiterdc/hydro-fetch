@@ -1,0 +1,17 @@
+# MRMS two-minute precipitation rate, as `noaa-mrms-pds` sends it.
+format: grib2
+quantity: rainfall_rate
+field: {discipline: 209, category: 6, number: 1}
+unit: mm/h # given by the field number
+to_registered: 1
+packed: null
+step: 0.1
+codes: {-3: no radar coverage, -1: missing}
+timestep: PT2M
+time_stamp_position: instantaneous
+name_time: {pattern: '(\d{8}-\d{6})', format: '%Y%m%d-%H%M%S'}
+grid:
+  x: {first: 230.005, step: 0.01}
+  y: {first: 54.995, step: -0.01}
+  difference: longitudes count from 0 to 360
+flags: null

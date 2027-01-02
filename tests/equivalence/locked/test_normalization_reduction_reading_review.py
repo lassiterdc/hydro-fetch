@@ -2,8 +2,8 @@
 
 A test asks for what its row's reason keeps. Each mutation below breaks one kept behaviour in a
 copy of the stored text; equal outputs mean a new implementation without it passes. The last test
-asks that the processed dataset holds the cell centres themselves, because coordinates are compared
-exactly and a new implementation has no dropped corner shift to reproduce.
+checks the cell centres so the comparison does not ask a new implementation to reproduce the
+legacy shift to upper-left corners.
 """
 
 from __future__ import annotations
@@ -88,12 +88,10 @@ def test_a_broken_kept_behaviour_changes_some_case(tmp_path, declaration, picker
     assert changed, "every case gives the same outputs with the kept behaviour broken"
 
 
-@pytest.mark.parametrize("case", ["standard", "nonstandard", "even_gap", "fifteen_minutes", "unrecognized"])
+@pytest.mark.parametrize("case", ["standard", "convert", "nonstandard", "even_gap", "fifteen_minutes", "unrecognized"])
 def test_processed_coordinates_are_the_cell_centres(case):
     declaration = normalization.cmbn_process_prepare
     values = declaration.cases[case].values()
     outputs = lift_runner.run_lift(ROOT, declaration, normalization.cmbn_process_pick_standard, case=case).outputs
-    processed = outputs["processed"]
-
-    np.testing.assert_array_equal(processed["latitude"].values, values["recent_latitude"])
-    np.testing.assert_array_equal(processed["longitude"].values, values["recent_longitude"])
+    np.testing.assert_array_equal(outputs["latitude"], values["recent_latitude"])
+    np.testing.assert_array_equal(outputs["longitude"], values["recent_longitude"])

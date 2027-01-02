@@ -14,7 +14,7 @@ with its options. Adding one of these changes no existing code:
 | To add | Edit | Also write |
 | --- | --- | --- |
 | an option of a decision | `options.yaml` | one module that implements it |
-| a dataset | `options.yaml` | nothing |
+| a dataset | `options.yaml` | for a supported dataset, a description of its source files or a note |
 | a product class | `profile.yaml` | nothing |
 | an axis role | `profile.yaml` | nothing |
 | a delivery form | `profile.yaml` | one module that writes it |
@@ -90,7 +90,8 @@ how to run it. The test fails for a registered decision that has none.
 ## Add a dataset
 <!-- passage: add-a-dataset
 system: product
-relies: [script:src/hydro_fetch/product/options.py]
+relies: [script:src/hydro_fetch/product/options.py, file:src/hydro_fetch/acquisition/sources/__init__.py,
+  file:src/hydro_fetch/normalization/sources/__init__.py, file:src/hydro_fetch/normalization/normalize.py]
 -->
 
 List the dataset with the quantities it supplies, the product classes and axis roles of its data, and
@@ -115,8 +116,13 @@ datasets:
     grid: {crs: EPSG:4326, x: [-130, -60], y: [20, 55], nx: 7000, ny: 3500}
 ```
 
-The entry describes the dataset and retrieves nothing; the code that retrieves it lives in `src/hydro_fetch/acquisition/sources/`, and no page of this site shows how to write one. Mark a dataset `supported` once code can retrieve it. Writing a
-product from a dataset that is not listed as supported is refused.
+The registry entry describes the dataset and retrieves nothing. The code that retrieves it lives in
+`src/hydro_fetch/acquisition/sources/`. Mark a dataset `supported` once code can retrieve it.
+For each supported dataset, add one file under `src/hydro_fetch/normalization/sources/`: either
+`{dataset}.yaml`, a description of its source files, or `{dataset}.note.yaml` when there is no
+usable description yet. Do not add both. To make a product from source files, the package needs a
+description that agrees with the registry and a reader for the described file format. Neither is
+needed to write a product from values that are already prepared with `hydro_fetch.product.emit.emit`.
 
 ## Add a product class
 <!-- passage: add-a-product-class

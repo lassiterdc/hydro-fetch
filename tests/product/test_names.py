@@ -105,6 +105,8 @@ shared:
     pandas: ["3.1.2"]
     pint: ["0.25.3"]
     geopandas: ["1.2.1"]
+    eccodes: ["2.51.0"]
+    eccodeslib: ["2.50.2.38"]
     pyproj: ["3.8.0"]
 units:
   rate: mm/h

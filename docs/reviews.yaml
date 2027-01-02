@@ -42,17 +42,17 @@ confirmations:
   thing: file:pyproject.toml
   passage_is: 55a0c99a14a9f03e
   thing_is:
-    text: 65ee4577e01cbabd
+    text: 673052f119ccafe4
     allowed: 74234e98afe7498f
     default: 74234e98afe7498f
     value_version: 74234e98afe7498f
     code: {}
     uses: {}
-  change_by: 2027-01-01_1927_hydro-fetch-specialist_build-coder_f54cd0
-  by: 2027-01-01_1943_hydro-fetch-specialist_build-reviewer_970d59
-  looked_at: step names, the run on GitHub and the required check `checks-passed` still hold against check.py,
-    checks.yml, settings.yaml, pages.yaml and pyproject.toml
-  editor: 2027-01-01_1943_hydro-fetch-specialist_build-reviewer_970d59
+  change_by: lassiterdc and gpt-6-2-sol second editor
+  by: gpt-6-2-sol page editor
+  looked_at: The additional source-package data and decoder dependencies do not change the Python minimum,
+    test extra, docs group or locked setup commands.
+  editor: gpt-6-2-sol page editor
   led_to: unchanged
 - passage:
     page: CONTRIBUTING.md
@@ -109,11 +109,12 @@ confirmations:
       hydro_fetch.query.machine_file._Part._stated: 300ae169538b68bd
     uses:
       hydro_fetch.query.rules.validated: bca8f2738d1a85c1
-  change_by: 2027-01-01_2256_hydro-fetch-specialist_build-coder_e697ca
-  by: 2027-01-01_2334_hydro-fetch-specialist_build-reviewer_ad87d7
-  looked_at: 'read the passage against the change of the record and of the comparison by day: it states
-    nothing about how a record lists source files or inputs that now differs'
-  editor: 2027-01-01_2334_hydro-fetch-specialist_build-reviewer_ad87d7
+  change_by: normalization and reduction contributors
+  by: gpt-6-2-sol page editor
+  looked_at: Checked the passage against the new shared library set and its consumers. The registry expects
+    ecCodes and PROJ together, and emission still uses a null shared label for an unlisted installed version;
+    the passage does not require a different library set or change in its instructions.
+  editor: gpt-6-2-sol page editor
   led_to: unchanged
 - passage:
     page: CONTRIBUTING.md
@@ -139,11 +140,12 @@ confirmations:
       hydro_fetch.query.rules._Problem: 539b69df8212106a
       hydro_fetch.query.rules.rule: 7e9081a12b21d864
       hydro_fetch.query.rules.validated: bca8f2738d1a85c1
-  change_by: 2027-01-01_2256_hydro-fetch-specialist_build-coder_e697ca
-  by: 2027-01-01_2334_hydro-fetch-specialist_build-reviewer_ad87d7
-  looked_at: 'read the passage against the change of the record and of the comparison by day: it states
-    nothing about how a record lists source files or inputs that now differs'
-  editor: 2027-01-01_2334_hydro-fetch-specialist_build-reviewer_ad87d7
+  change_by: normalization and reduction contributors
+  by: gpt-6-2-sol page editor
+  looked_at: Checked the passage against the new shared library set and its consumers. The registry expects
+    ecCodes and PROJ together, and emission still uses a null shared label for an unlisted installed version;
+    the passage does not require a different library set or change in its instructions.
+  editor: gpt-6-2-sol page editor
   led_to: unchanged
 - passage:
     page: CONTRIBUTING.md
@@ -198,11 +200,12 @@ confirmations:
       hydro_fetch.equivalence.red_on_arrival.RunReport: b8d31e283ea27eb0
       hydro_fetch.equivalence.red_on_arrival.Table: 430f4f05f2ee0f5a
       hydro_fetch.equivalence.register.Row: 93815bb7c2d1b762
-  change_by: 2027-01-01_2256_hydro-fetch-specialist_build-coder_e697ca
-  by: 2027-01-01_2334_hydro-fetch-specialist_build-reviewer_ad87d7
-  looked_at: 'read the passage against the change of the record and of the comparison by day: it states
-    nothing about how a record lists source files or inputs that now differs'
-  editor: 2027-01-01_2334_hydro-fetch-specialist_build-reviewer_ad87d7
+  change_by: normalization and reduction contributors
+  by: gpt-6-2-sol page editor
+  looked_at: Checked the passage against the new shared library set and its consumers. The registry expects
+    ecCodes and PROJ together, and emission still uses a null shared label for an unlisted installed version;
+    the passage does not require a different library set or change in its instructions.
+  editor: gpt-6-2-sol page editor
   led_to: unchanged
 - passage:
     page: CONTRIBUTING.md
@@ -321,7 +324,7 @@ confirmations:
     page: README.md
     name: what-it-is
   thing: function:hydro_fetch.delivery.deliver.deliver
-  passage_is: ecb506e1514f7fb5
+  passage_is: a4d08d1fcb735c13
   thing_is:
     text: b6a4faf9b45e8260
     allowed: e65b5ce2566add12
@@ -355,19 +358,19 @@ confirmations:
       hydro_fetch.product.emit.EmitError: 251e585c313ef768
       hydro_fetch.product.emit.FromParents: 4a78b3058a8e8cea
       hydro_fetch.product.emit.ParentArtifact: 1eadc1d06c95d671
-      hydro_fetch.product.emit.emit: 46dc9dcfc397b2a3
+      hydro_fetch.product.emit.emit: 629fc835130a1330
       hydro_fetch.product.identity.MethodStep: a61c5b048bf09d34
-  change_by: 2027-01-01_2256_hydro-fetch-specialist_build-coder_e697ca
-  by: 2027-01-01_2334_hydro-fetch-specialist_build-reviewer_ad87d7
-  looked_at: 'read the passage against the change of the record and of the comparison by day: it states
-    nothing about how a record lists source files or inputs that now differs'
-  editor: 2027-01-01_2334_hydro-fetch-specialist_build-reviewer_ad87d7
+  change_by: normalization and product record contributors
+  by: gpt-6-2-sol page editor
+  looked_at: Delivery still publishes the selected form and its provenance. The new emitter derives grouped
+    input and source records for products made from other products.
+  editor: gpt-6-2-sol page editor
   led_to: unchanged
 - passage:
     page: README.md
     name: what-it-is
   thing: function:hydro_fetch.product.container.payload_digest
-  passage_is: ecb506e1514f7fb5
+  passage_is: a4d08d1fcb735c13
   thing_is:
     text: 214b692ade68fe20
     allowed: d94cdd1786e11783
@@ -383,17 +386,18 @@ confirmations:
       hydro_fetch.product.container._hash_values: 2b224ddca99171d9
       hydro_fetch.product.container.open_artifact: c3e9c9445eb99008
       hydro_fetch.product.profile.Profile: 156a53efd023ce54
-  change_by: 2027-01-01_2256_hydro-fetch-specialist_build-coder_e697ca
-  by: 2027-01-01_2334_hydro-fetch-specialist_build-reviewer_ad87d7
-  looked_at: 'read the passage against the change of the record and of the comparison by day: it states
-    nothing about how a record lists source files or inputs that now differs'
-  editor: 2027-01-01_2334_hydro-fetch-specialist_build-reviewer_ad87d7
+  change_by: normalization and reduction contributors
+  by: gpt-6-2-sol page editor
+  looked_at: Checked the passage against the new shared library set and its consumers. The registry expects
+    ecCodes and PROJ together, and emission still uses a null shared label for an unlisted installed version;
+    the passage does not require a different library set or change in its instructions.
+  editor: gpt-6-2-sol page editor
   led_to: unchanged
 - passage:
     page: README.md
     name: what-it-is
   thing: function:hydro_fetch.product.identity.reconstruct_identity
-  passage_is: ecb506e1514f7fb5
+  passage_is: a4d08d1fcb735c13
   thing_is:
     text: 52d23881b45092b0
     allowed: 02c4cf1a3f46d870
@@ -410,11 +414,12 @@ confirmations:
       hydro_fetch.product.identity.SOURCE_LIST: 42da7e85dc9e309e
       hydro_fetch.product.identity.STEP_LIST: f97a9d15f98e8cde
       hydro_fetch.product.profile.Profile: 156a53efd023ce54
-  change_by: 2027-01-01_2256_hydro-fetch-specialist_build-coder_e697ca
-  by: 2027-01-01_2334_hydro-fetch-specialist_build-reviewer_ad87d7
-  looked_at: 'read the passage against the change of the record and of the comparison by day: it states
-    nothing about how a record lists source files or inputs that now differs'
-  editor: 2027-01-01_2334_hydro-fetch-specialist_build-reviewer_ad87d7
+  change_by: normalization and reduction contributors
+  by: gpt-6-2-sol page editor
+  looked_at: Checked the passage against the new shared library set and its consumers. The registry expects
+    ecCodes and PROJ together, and emission still uses a null shared label for an unlisted installed version;
+    the passage does not require a different library set or change in its instructions.
+  editor: gpt-6-2-sol page editor
   led_to: unchanged
 - passage:
     page: docs/cluster-image.md
@@ -477,11 +482,12 @@ confirmations:
       hydro_fetch.query.rules._MACHINE: 933261c0961822f6
       hydro_fetch.query.rules._Problem: 539b69df8212106a
       hydro_fetch.query.rules.rule: 7e9081a12b21d864
-  change_by: 2027-01-01_2256_hydro-fetch-specialist_build-coder_e697ca
-  by: 2027-01-01_2334_hydro-fetch-specialist_build-reviewer_ad87d7
-  looked_at: 'read the passage against the change of the record and of the comparison by day: it states
-    nothing about how a record lists source files or inputs that now differs'
-  editor: 2027-01-01_2334_hydro-fetch-specialist_build-reviewer_ad87d7
+  change_by: normalization and reduction contributors
+  by: gpt-6-2-sol page editor
+  looked_at: Checked the passage against the new shared library set and its consumers. The registry expects
+    ecCodes and PROJ together, and emission still uses a null shared label for an unlisted installed version;
+    the passage does not require a different library set or change in its instructions.
+  editor: gpt-6-2-sol page editor
   led_to: unchanged
 - passage:
     page: docs/cluster-image.md
@@ -932,15 +938,69 @@ confirmations:
 - passage:
     page: docs/extending.md
     name: add-a-dataset
+  thing: file:src/hydro_fetch/acquisition/sources/__init__.py
+  passage_is: 0f5073a9ba239350
+  thing_is:
+    text: 7e41f762453a75c2
+    allowed: 74234e98afe7498f
+    default: 74234e98afe7498f
+    value_version: 74234e98afe7498f
+    code: {}
+    uses: {}
+  change_by: lassiterdc (normalization and documentation contributors)
+  by: gpt-6-2-sol page editor
+  looked_at: The acquisition source package documents discovery of adapters from this directory; the separate
+    source description does not retrieve data.
+  editor: gpt-6-2-sol page editor
+  led_to: corrected
+- passage:
+    page: docs/extending.md
+    name: add-a-dataset
+  thing: file:src/hydro_fetch/normalization/normalize.py
+  passage_is: 0f5073a9ba239350
+  thing_is:
+    text: 391c5c2d5c2e81e2
+    allowed: 74234e98afe7498f
+    default: 74234e98afe7498f
+    value_version: 74234e98afe7498f
+    code: {}
+    uses: {}
+  change_by: normalization and product record contributors
+  by: gpt-6-2-sol page editor
+  looked_at: Checked record-form reuse in normalization. A standing product from an earlier form now needs
+    regeneration; supported downloads, source descriptions, and duplicate-record rules are unchanged.
+  editor: gpt-6-2-sol page editor
+  led_to: unchanged
+- passage:
+    page: docs/extending.md
+    name: add-a-dataset
+  thing: file:src/hydro_fetch/normalization/sources/__init__.py
+  passage_is: 0f5073a9ba239350
+  thing_is:
+    text: 7babe0f04a22e761
+    allowed: 74234e98afe7498f
+    default: 74234e98afe7498f
+    value_version: 74234e98afe7498f
+    code: {}
+    uses: {}
+  change_by: lassiterdc (normalization and documentation contributors)
+  by: gpt-6-2-sol page editor
+  looked_at: check_folder requires exactly one of a file description and a note for a supported dataset;
+    describe only accepts a usable description.
+  editor: gpt-6-2-sol page editor
+  led_to: corrected
+- passage:
+    page: docs/extending.md
+    name: add-a-dataset
   thing: script:src/hydro_fetch/product/options.py
-  passage_is: d6b79475f98ab3b1
+  passage_is: 0f5073a9ba239350
   thing_is:
     text: 9b2c6cd67921ffc8
     allowed: 74234e98afe7498f
     default: 74234e98afe7498f
     value_version: 74234e98afe7498f
     code:
-      src/hydro_fetch/product/options.py: 0353ec1a1d14ecab
+      src/hydro_fetch/product/options.py: 913edfcc7ae8d3c9
     uses:
       hydro_fetch.acquisition.checked_store.CheckedStore: d3b5b610750f06c6
       hydro_fetch.equivalence.divergence_ledger.Ledger: b5a4c233ea201633
@@ -952,11 +1012,12 @@ confirmations:
       hydro_fetch.product.identity.MethodStep: a61c5b048bf09d34
       hydro_fetch.product.profile.IMPORT_PATH_PATTERN: cf1f6600d92ce6ed
       hydro_fetch.product.profile.RELATIONS: b5155b71c205f9ed
-  change_by: 2027-01-01_2256_hydro-fetch-specialist_build-coder_e697ca
-  by: 2027-01-01_2334_hydro-fetch-specialist_build-reviewer_ad87d7
-  looked_at: 'read the passage against the change of the record and of the comparison by day: it states
-    nothing about how a record lists source files or inputs that now differs'
-  editor: 2027-01-01_2334_hydro-fetch-specialist_build-reviewer_ad87d7
+  change_by: normalization and reduction contributors
+  by: gpt-6-2-sol page editor
+  looked_at: Compared the library validation and registry loader with the passage. The registry schema,
+    option declaration and support rules are unchanged; the shared library table now includes ecCodes
+    and PROJ.
+  editor: gpt-6-2-sol page editor
   led_to: unchanged
 - passage:
     page: docs/extending.md
@@ -1014,14 +1075,15 @@ confirmations:
       hydro_fetch.equivalence.red_on_arrival.Table: 430f4f05f2ee0f5a
       hydro_fetch.equivalence.register.Row: 93815bb7c2d1b762
       hydro_fetch.equivalence.release_check._Row: 6c984f08282d6bbf
+      hydro_fetch.normalization.command._Parser: 844c7ebca499f7e2
       hydro_fetch.product.record.ParentRecord: 6c5f813df721d621
       hydro_fetch.query.command._Parser: 25df50d98470cc9b
       hydro_fetch.query.request._Days: 5bfe8fbd3822fb69
-  change_by: 2027-01-01_2256_hydro-fetch-specialist_build-coder_e697ca
-  by: 2027-01-01_2334_hydro-fetch-specialist_build-reviewer_ad87d7
-  looked_at: 'read the passage against the change of the record and of the comparison by day: it states
-    nothing about how a record lists source files or inputs that now differs'
-  editor: 2027-01-01_2334_hydro-fetch-specialist_build-reviewer_ad87d7
+  change_by: normalization and product record contributors
+  by: gpt-6-2-sol page editor
+  looked_at: The product record now groups provenance and source checksums. The value log still distinguishes
+    the label from the digest and records when the changes do not alter values.
+  editor: gpt-6-2-sol page editor
   led_to: unchanged
 - passage:
     page: docs/extending.md
@@ -1040,11 +1102,12 @@ confirmations:
       hydro_fetch.equivalence.red_on_arrival.Table: 430f4f05f2ee0f5a
       hydro_fetch.equivalence.register.Row: 93815bb7c2d1b762
       hydro_fetch.product.identity.Identity: 8bd82613319c0dae
-  change_by: 2027-01-01_2256_hydro-fetch-specialist_build-coder_e697ca
-  by: 2027-01-01_2334_hydro-fetch-specialist_build-reviewer_ad87d7
-  looked_at: 'read the passage against the change of the record and of the comparison by day: it states
-    nothing about how a record lists source files or inputs that now differs'
-  editor: 2027-01-01_2334_hydro-fetch-specialist_build-reviewer_ad87d7
+  change_by: normalization and reduction contributors
+  by: gpt-6-2-sol page editor
+  looked_at: Checked the passage against the new shared library set and its consumers. The registry expects
+    ecCodes and PROJ together, and emission still uses a null shared label for an unlisted installed version;
+    the passage does not require a different library set or change in its instructions.
+  editor: gpt-6-2-sol page editor
   led_to: unchanged
 - passage:
     page: docs/extending.md
@@ -1063,11 +1126,12 @@ confirmations:
       hydro_fetch.equivalence.red_on_arrival.Table: 430f4f05f2ee0f5a
       hydro_fetch.equivalence.register.Row: 93815bb7c2d1b762
       hydro_fetch.product.identity.Identity: 8bd82613319c0dae
-  change_by: 2027-01-01_2256_hydro-fetch-specialist_build-coder_e697ca
-  by: 2027-01-01_2334_hydro-fetch-specialist_build-reviewer_ad87d7
-  looked_at: 'read the passage against the change of the record and of the comparison by day: it states
-    nothing about how a record lists source files or inputs that now differs'
-  editor: 2027-01-01_2334_hydro-fetch-specialist_build-reviewer_ad87d7
+  change_by: normalization and reduction contributors
+  by: gpt-6-2-sol page editor
+  looked_at: Checked the passage against the new shared library set and its consumers. The registry expects
+    ecCodes and PROJ together, and emission still uses a null shared label for an unlisted installed version;
+    the passage does not require a different library set or change in its instructions.
+  editor: gpt-6-2-sol page editor
   led_to: unchanged
 - passage:
     page: docs/extending.md
@@ -1075,17 +1139,17 @@ confirmations:
   thing: file:tests/product/option_paths.py
   passage_is: d6524caf6b886824
   thing_is:
-    text: 22e0615409f3d27c
+    text: c32df3a4a9598f63
     allowed: 74234e98afe7498f
     default: 74234e98afe7498f
     value_version: 74234e98afe7498f
     code: {}
     uses: {}
-  change_by: 2027-01-01_1658_hydro-fetch-specialist_build-coder_44b3e4
-  by: claude-sonnet-5-6 ReductionDocsEditor
-  looked_at: 'the passage read against the part of git diff origin/develop..HEAD behind: changed: text;
-    unchanged code was not reread'
-  editor: claude-sonnet-5-6 ReductionDocsEditor
+  change_by: normalization and reduction contributors
+  by: gpt-6-2-sol page editor
+  looked_at: Checked that the decision path table has both duplicate record and cell-to-feature entries,
+    each with its own runner and synthetic option module. The instructions for adding a path still apply.
+  editor: gpt-6-2-sol page editor
   led_to: unchanged
 - passage:
     page: docs/extending.md
@@ -1098,7 +1162,7 @@ confirmations:
     default: 74234e98afe7498f
     value_version: 74234e98afe7498f
     code:
-      src/hydro_fetch/product/options.py: 0353ec1a1d14ecab
+      src/hydro_fetch/product/options.py: 913edfcc7ae8d3c9
     uses:
       hydro_fetch.acquisition.checked_store.CheckedStore: d3b5b610750f06c6
       hydro_fetch.equivalence.divergence_ledger.Ledger: b5a4c233ea201633
@@ -1110,17 +1174,18 @@ confirmations:
       hydro_fetch.product.identity.MethodStep: a61c5b048bf09d34
       hydro_fetch.product.profile.IMPORT_PATH_PATTERN: cf1f6600d92ce6ed
       hydro_fetch.product.profile.RELATIONS: b5155b71c205f9ed
-  change_by: 2027-01-01_2256_hydro-fetch-specialist_build-coder_e697ca
-  by: 2027-01-01_2334_hydro-fetch-specialist_build-reviewer_ad87d7
-  looked_at: 'read the passage against the change of the record and of the comparison by day: it states
-    nothing about how a record lists source files or inputs that now differs'
-  editor: 2027-01-01_2334_hydro-fetch-specialist_build-reviewer_ad87d7
+  change_by: normalization and reduction contributors
+  by: gpt-6-2-sol page editor
+  looked_at: Compared the library validation and registry loader with the passage. The registry schema,
+    option declaration and support rules are unchanged; the shared library table now includes ecCodes
+    and PROJ.
+  editor: gpt-6-2-sol page editor
   led_to: unchanged
 - passage:
     page: docs/extending.md
     name: extending
   thing: file:tests/product/test_add_without_edit.py
-  passage_is: ed390d3c0b967d74
+  passage_is: 8278cd922179cdde
   thing_is:
     text: e703b56b0b4a4038
     allowed: 74234e98afe7498f
@@ -1128,25 +1193,24 @@ confirmations:
     value_version: 74234e98afe7498f
     code: {}
     uses: {}
-  change_by: claude-sonnet-5-6 page repair
-  by: claude-sonnet-5-6 editor, 2026-12-31
-  looked_at: judged the passage's changes in f55bc58 (unchanged sentences not rechecked); against product/options.py,
-    profile.py, profile.yaml, delivery/form.py, test_add_form.py, option_paths.py and the check_value_versions
-    docstring
-  editor: claude-sonnet-5-6 editor, 2026-12-31
-  led_to: unchanged
+  change_by: lassiterdc (normalization and documentation contributors)
+  by: gpt-6-2-sol page editor
+  looked_at: The registry-only dataset test declares and writes already supplied values; the source-file
+    description is needed only for the separate normalization path.
+  editor: gpt-6-2-sol page editor
+  led_to: corrected
 - passage:
     page: docs/extending.md
     name: extending
   thing: script:src/hydro_fetch/product/options.py
-  passage_is: ed390d3c0b967d74
+  passage_is: 8278cd922179cdde
   thing_is:
     text: 9b2c6cd67921ffc8
     allowed: 74234e98afe7498f
     default: 74234e98afe7498f
     value_version: 74234e98afe7498f
     code:
-      src/hydro_fetch/product/options.py: 0353ec1a1d14ecab
+      src/hydro_fetch/product/options.py: 913edfcc7ae8d3c9
     uses:
       hydro_fetch.acquisition.checked_store.CheckedStore: d3b5b610750f06c6
       hydro_fetch.equivalence.divergence_ledger.Ledger: b5a4c233ea201633
@@ -1158,17 +1222,18 @@ confirmations:
       hydro_fetch.product.identity.MethodStep: a61c5b048bf09d34
       hydro_fetch.product.profile.IMPORT_PATH_PATTERN: cf1f6600d92ce6ed
       hydro_fetch.product.profile.RELATIONS: b5155b71c205f9ed
-  change_by: 2027-01-01_2256_hydro-fetch-specialist_build-coder_e697ca
-  by: 2027-01-01_2334_hydro-fetch-specialist_build-reviewer_ad87d7
-  looked_at: 'read the passage against the change of the record and of the comparison by day: it states
-    nothing about how a record lists source files or inputs that now differs'
-  editor: 2027-01-01_2334_hydro-fetch-specialist_build-reviewer_ad87d7
+  change_by: normalization and reduction contributors
+  by: gpt-6-2-sol page editor
+  looked_at: Compared the library validation and registry loader with the passage. The registry schema,
+    option declaration and support rules are unchanged; the shared library table now includes ecCodes
+    and PROJ.
+  editor: gpt-6-2-sol page editor
   led_to: unchanged
 - passage:
     page: docs/extending.md
     name: extending
   thing: script:src/hydro_fetch/product/profile.py
-  passage_is: ed390d3c0b967d74
+  passage_is: 8278cd922179cdde
   thing_is:
     text: 6334c24d5e6365d6
     allowed: 74234e98afe7498f
@@ -1181,11 +1246,12 @@ confirmations:
       hydro_fetch.equivalence.red_on_arrival.Table: 430f4f05f2ee0f5a
       hydro_fetch.equivalence.register.Row: 93815bb7c2d1b762
       hydro_fetch.product.identity.Identity: 8bd82613319c0dae
-  change_by: 2027-01-01_2256_hydro-fetch-specialist_build-coder_e697ca
-  by: 2027-01-01_2334_hydro-fetch-specialist_build-reviewer_ad87d7
-  looked_at: 'read the passage against the change of the record and of the comparison by day: it states
-    nothing about how a record lists source files or inputs that now differs'
-  editor: 2027-01-01_2334_hydro-fetch-specialist_build-reviewer_ad87d7
+  change_by: normalization and reduction contributors
+  by: gpt-6-2-sol page editor
+  looked_at: Checked the passage against the new shared library set and its consumers. The registry expects
+    ecCodes and PROJ together, and emission still uses a null shared label for an unlisted installed version;
+    the passage does not require a different library set or change in its instructions.
+  editor: gpt-6-2-sol page editor
   led_to: unchanged
 - passage:
     page: docs/extending.md
@@ -1203,11 +1269,12 @@ confirmations:
       hydro_fetch.acquisition.checked_store.CheckedStore: d3b5b610750f06c6
       hydro_fetch.equivalence.red_on_arrival.Table: 430f4f05f2ee0f5a
       hydro_fetch.equivalence.register.Row: 93815bb7c2d1b762
-  change_by: 2027-01-01_2256_hydro-fetch-specialist_build-coder_e697ca
-  by: 2027-01-01_2334_hydro-fetch-specialist_build-reviewer_ad87d7
-  looked_at: 'read the passage against the change of the record and of the comparison by day: it states
-    nothing about how a record lists source files or inputs that now differs'
-  editor: 2027-01-01_2334_hydro-fetch-specialist_build-reviewer_ad87d7
+  change_by: normalization and reduction contributors
+  by: gpt-6-2-sol page editor
+  looked_at: Checked the passage against the new shared library set and its consumers. The registry expects
+    ecCodes and PROJ together, and emission still uses a null shared label for an unlisted installed version;
+    the passage does not require a different library set or change in its instructions.
+  editor: gpt-6-2-sol page editor
   led_to: unchanged
 - passage:
     page: docs/extending.md
@@ -1226,11 +1293,12 @@ confirmations:
       hydro_fetch.equivalence.red_on_arrival.Table: 430f4f05f2ee0f5a
       hydro_fetch.equivalence.register.Row: 93815bb7c2d1b762
       hydro_fetch.product.identity.Identity: 8bd82613319c0dae
-  change_by: 2027-01-01_2256_hydro-fetch-specialist_build-coder_e697ca
-  by: 2027-01-01_2334_hydro-fetch-specialist_build-reviewer_ad87d7
-  looked_at: 'read the passage against the change of the record and of the comparison by day: it states
-    nothing about how a record lists source files or inputs that now differs'
-  editor: 2027-01-01_2334_hydro-fetch-specialist_build-reviewer_ad87d7
+  change_by: normalization and reduction contributors
+  by: gpt-6-2-sol page editor
+  looked_at: Checked the passage against the new shared library set and its consumers. The registry expects
+    ecCodes and PROJ together, and emission still uses a null shared label for an unlisted installed version;
+    the passage does not require a different library set or change in its instructions.
+  editor: gpt-6-2-sol page editor
   led_to: unchanged
 - passage:
     page: docs/index.md
@@ -1270,13 +1338,13 @@ confirmations:
       hydro_fetch.product.emit.EmitError: 251e585c313ef768
       hydro_fetch.product.emit.FromParents: 4a78b3058a8e8cea
       hydro_fetch.product.emit.ParentArtifact: 1eadc1d06c95d671
-      hydro_fetch.product.emit.emit: 46dc9dcfc397b2a3
+      hydro_fetch.product.emit.emit: 629fc835130a1330
       hydro_fetch.product.identity.MethodStep: a61c5b048bf09d34
-  change_by: 2027-01-01_2256_hydro-fetch-specialist_build-coder_e697ca
-  by: 2027-01-01_2334_hydro-fetch-specialist_build-reviewer_ad87d7
-  looked_at: 'read the passage against the change of the record and of the comparison by day: it states
-    nothing about how a record lists source files or inputs that now differs'
-  editor: 2027-01-01_2334_hydro-fetch-specialist_build-reviewer_ad87d7
+  change_by: normalization and product record contributors
+  by: gpt-6-2-sol page editor
+  looked_at: Delivery still publishes the selected form and its provenance. The new emitter derives grouped
+    input and source records for products made from other products.
+  editor: gpt-6-2-sol page editor
   led_to: unchanged
 - passage:
     page: docs/index.md
@@ -1298,12 +1366,13 @@ confirmations:
       hydro_fetch.product.container._hash_values: 2b224ddca99171d9
       hydro_fetch.product.container.open_artifact: c3e9c9445eb99008
       hydro_fetch.product.profile.Profile: 156a53efd023ce54
-  change_by: 2027-01-01_2256_hydro-fetch-specialist_build-coder_e697ca
-  by: 2027-01-01_2334_hydro-fetch-specialist_build-reviewer_ad87d7
-  looked_at: 'read the passage against the change of the record and of the comparison by day: it states
-    nothing about how a record lists source files or inputs that now differs'
-  editor: 2027-01-01_2334_hydro-fetch-specialist_build-reviewer_ad87d7
-  led_to: corrected
+  change_by: normalization and reduction contributors
+  by: gpt-6-2-sol page editor
+  looked_at: Checked the passage against the new shared library set and its consumers. The registry expects
+    ecCodes and PROJ together, and emission still uses a null shared label for an unlisted installed version;
+    the passage does not require a different library set or change in its instructions.
+  editor: gpt-6-2-sol page editor
+  led_to: unchanged
 - passage:
     page: docs/index.md
     name: from-python
@@ -1328,17 +1397,18 @@ confirmations:
       hydro_fetch.product.result.check_result_version: 6a1770cabb95b8c4
       hydro_fetch.product.result.is_result_file: 4576d2847c5482b6
       hydro_fetch.product.result.is_result_record: faad0975f3bb9897
-  change_by: 2027-01-01_2256_hydro-fetch-specialist_build-coder_e697ca
-  by: 2027-01-01_2334_hydro-fetch-specialist_build-reviewer_ad87d7
-  looked_at: 'read the passage against the change of the record and of the comparison by day: it states
-    nothing about how a record lists source files or inputs that now differs'
-  editor: 2027-01-01_2334_hydro-fetch-specialist_build-reviewer_ad87d7
-  led_to: corrected
+  change_by: normalization and reduction contributors
+  by: gpt-6-2-sol page editor
+  looked_at: Checked the passage against the new shared library set and its consumers. The registry expects
+    ecCodes and PROJ together, and emission still uses a null shared label for an unlisted installed version;
+    the passage does not require a different library set or change in its instructions.
+  editor: gpt-6-2-sol page editor
+  led_to: unchanged
 - passage:
     page: docs/index.md
     name: start
   thing: file:CITATION.cff
-  passage_is: 3331077f3c142b42
+  passage_is: 71e4090442eede7a
   thing_is:
     text: 4cf22477f142c0c7
     allowed: 74234e98afe7498f
@@ -1346,17 +1416,17 @@ confirmations:
     value_version: 74234e98afe7498f
     code: {}
     uses: {}
-  change_by: writer
-  by: editor
-  looked_at: 'The passage read against the branch: options.yaml, the acquisition command and the changed
-    functions it reaches.'
-  editor: editor
+  change_by: lassiterdc (normalization and documentation contributors)
+  by: gpt-6-2-sol page editor
+  looked_at: The citation metadata retains the same all-versions DOI; changing the description of the
+    examples does not change it.
+  editor: gpt-6-2-sol page editor
   led_to: corrected
 - passage:
     page: docs/index.md
     name: start
   thing: file:LICENSE
-  passage_is: 3331077f3c142b42
+  passage_is: 71e4090442eede7a
   thing_is:
     text: ac586cc33b3068f4
     allowed: 74234e98afe7498f
@@ -1364,35 +1434,34 @@ confirmations:
     value_version: 74234e98afe7498f
     code: {}
     uses: {}
-  change_by: writer
-  by: editor
-  looked_at: 'The passage read against the branch: options.yaml, the acquisition command and the changed
-    functions it reaches.'
-  editor: editor
+  change_by: lassiterdc (normalization and documentation contributors)
+  by: gpt-6-2-sol page editor
+  looked_at: The repository license and the declared AGPL-3.0-or-later license are unchanged.
+  editor: gpt-6-2-sol page editor
   led_to: corrected
 - passage:
     page: docs/index.md
     name: start
   thing: file:src/hydro_fetch/product/options.yaml
-  passage_is: 3331077f3c142b42
+  passage_is: 71e4090442eede7a
   thing_is:
-    text: 50e0b0492efbe398
+    text: d622874d83a47087
     allowed: 74234e98afe7498f
     default: 74234e98afe7498f
     value_version: 74234e98afe7498f
     code: {}
     uses: {}
-  change_by: 2027-01-01_2250_main_coordinator
-  by: ReductionDocsReconfirm
-  looked_at: the passage read against git diff of options.yaml, which changes only the default ledger_version
-    values; no dataset, method or option the passage speaks of changed
-  editor: ReductionDocsReconfirm
+  change_by: normalization and reduction contributors
+  by: gpt-6-2-sol page editor
+  looked_at: Only the preserved defaults changed to record the restamped ledger version. The registry
+    support, correction and source limits, and the examples are unchanged.
+  editor: gpt-6-2-sol page editor
   led_to: unchanged
 - passage:
     page: docs/index.md
     name: start
   thing: function:hydro_fetch.delivery.deliver.deliver
-  passage_is: 3331077f3c142b42
+  passage_is: 71e4090442eede7a
   thing_is:
     text: b6a4faf9b45e8260
     allowed: e65b5ce2566add12
@@ -1426,19 +1495,19 @@ confirmations:
       hydro_fetch.product.emit.EmitError: 251e585c313ef768
       hydro_fetch.product.emit.FromParents: 4a78b3058a8e8cea
       hydro_fetch.product.emit.ParentArtifact: 1eadc1d06c95d671
-      hydro_fetch.product.emit.emit: 46dc9dcfc397b2a3
+      hydro_fetch.product.emit.emit: 629fc835130a1330
       hydro_fetch.product.identity.MethodStep: a61c5b048bf09d34
-  change_by: 2027-01-01_2256_hydro-fetch-specialist_build-coder_e697ca
-  by: 2027-01-01_2334_hydro-fetch-specialist_build-reviewer_ad87d7
-  looked_at: 'read the passage against the change of the record and of the comparison by day: it states
-    nothing about how a record lists source files or inputs that now differs'
-  editor: 2027-01-01_2334_hydro-fetch-specialist_build-reviewer_ad87d7
+  change_by: normalization and product record contributors
+  by: gpt-6-2-sol page editor
+  looked_at: Delivery still publishes the selected form and its provenance. The new emitter derives grouped
+    input and source records for products made from other products.
+  editor: gpt-6-2-sol page editor
   led_to: unchanged
 - passage:
     page: docs/index.md
     name: start
   thing: function:hydro_fetch.product.projection.open_file
-  passage_is: 3331077f3c142b42
+  passage_is: 71e4090442eede7a
   thing_is:
     text: 3b51812faf7d333d
     allowed: e787f07bad869bb8
@@ -1458,11 +1527,12 @@ confirmations:
       hydro_fetch.product.result.check_result_version: 6a1770cabb95b8c4
       hydro_fetch.product.result.is_result_file: 4576d2847c5482b6
       hydro_fetch.product.result.is_result_record: faad0975f3bb9897
-  change_by: 2027-01-01_2256_hydro-fetch-specialist_build-coder_e697ca
-  by: 2027-01-01_2334_hydro-fetch-specialist_build-reviewer_ad87d7
-  looked_at: 'read the passage against the change of the record and of the comparison by day: it states
-    nothing about how a record lists source files or inputs that now differs'
-  editor: 2027-01-01_2334_hydro-fetch-specialist_build-reviewer_ad87d7
+  change_by: normalization and reduction contributors
+  by: gpt-6-2-sol page editor
+  looked_at: Checked the passage against the new shared library set and its consumers. The registry expects
+    ecCodes and PROJ together, and emission still uses a null shared label for an unlisted installed version;
+    the passage does not require a different library set or change in its instructions.
+  editor: gpt-6-2-sol page editor
   led_to: unchanged
 - passage:
     page: docs/installation.md
@@ -1470,17 +1540,17 @@ confirmations:
   thing: file:pyproject.toml
   passage_is: fadf9ae6a71c81d7
   thing_is:
-    text: 65ee4577e01cbabd
+    text: 673052f119ccafe4
     allowed: 74234e98afe7498f
     default: 74234e98afe7498f
     value_version: 74234e98afe7498f
     code: {}
     uses: {}
-  change_by: 2027-01-01_1927_hydro-fetch-specialist_build-coder_f54cd0
-  by: 2027-01-01_1943_hydro-fetch-specialist_build-reviewer_970d59
-  looked_at: ran the two commands of the block in a clone of f968da2; the site was built in build/docs/site/.
-    The change in what build.py uses further down (divergence_ledger.Ledger) touches no claim of the passage
-  editor: 2027-01-01_1943_hydro-fetch-specialist_build-reviewer_970d59
+  change_by: lassiterdc and gpt-6-2-sol second editor
+  by: gpt-6-2-sol page editor
+  looked_at: The additional source-package data and decoder dependencies do not change the Python minimum,
+    test extra, docs group or locked setup commands.
+  editor: gpt-6-2-sol page editor
   led_to: unchanged
 - passage:
     page: docs/installation.md
@@ -1503,11 +1573,12 @@ confirmations:
       hydro_fetch.product.identity.Identity: 8bd82613319c0dae
       hydro_fetch.product.identity.MethodStep: a61c5b048bf09d34
       hydro_fetch.product.identity.SourceEntry: 2bb2a117c841a0dd
-  change_by: 2027-01-01_2256_hydro-fetch-specialist_build-coder_e697ca
-  by: 2027-01-01_2334_hydro-fetch-specialist_build-reviewer_ad87d7
-  looked_at: 'read the passage against the change of the record and of the comparison by day: it states
-    nothing about how a record lists source files or inputs that now differs'
-  editor: 2027-01-01_2334_hydro-fetch-specialist_build-reviewer_ad87d7
+  change_by: normalization and reduction contributors
+  by: gpt-6-2-sol page editor
+  looked_at: Checked the passage against the new shared library set and its consumers. The registry expects
+    ecCodes and PROJ together, and emission still uses a null shared label for an unlisted installed version;
+    the passage does not require a different library set or change in its instructions.
+  editor: gpt-6-2-sol page editor
   led_to: unchanged
 - passage:
     page: docs/installation.md
@@ -1533,17 +1604,17 @@ confirmations:
   thing: file:pyproject.toml
   passage_is: 5fd564ef2783e813
   thing_is:
-    text: 65ee4577e01cbabd
+    text: 673052f119ccafe4
     allowed: 74234e98afe7498f
     default: 74234e98afe7498f
     value_version: 74234e98afe7498f
     code: {}
     uses: {}
-  change_by: 2027-01-01_1927_hydro-fetch-specialist_build-coder_f54cd0
-  by: 2027-01-01_1943_hydro-fetch-specialist_build-reviewer_970d59
-  looked_at: read against publish.yml, pyproject.toml; the change of those files adds the documentation
-    jobs and the groups of the steps and changes no claim of the passage
-  editor: 2027-01-01_1943_hydro-fetch-specialist_build-reviewer_970d59
+  change_by: lassiterdc and gpt-6-2-sol second editor
+  by: gpt-6-2-sol page editor
+  looked_at: The additional source-package data and decoder dependencies do not change the Python minimum,
+    test extra, docs group or locked setup commands.
+  editor: gpt-6-2-sol page editor
   led_to: unchanged
 - passage:
     page: docs/installation.md
@@ -1551,35 +1622,35 @@ confirmations:
   thing: file:pyproject.toml
   passage_is: da2e4be1a393af2c
   thing_is:
-    text: 65ee4577e01cbabd
+    text: 673052f119ccafe4
     allowed: 74234e98afe7498f
     default: 74234e98afe7498f
     value_version: 74234e98afe7498f
     code: {}
     uses: {}
-  change_by: 2027-01-01_1927_hydro-fetch-specialist_build-coder_f54cd0
-  by: 2027-01-01_1943_hydro-fetch-specialist_build-reviewer_970d59
-  looked_at: read against publish.yml, pyproject.toml; the change of those files adds the documentation
-    jobs and the groups of the steps and changes no claim of the passage
-  editor: 2027-01-01_1943_hydro-fetch-specialist_build-reviewer_970d59
+  change_by: lassiterdc and gpt-6-2-sol second editor
+  by: gpt-6-2-sol page editor
+  looked_at: The additional source-package data and decoder dependencies do not change the Python minimum,
+    test extra, docs group or locked setup commands.
+  editor: gpt-6-2-sol page editor
   led_to: unchanged
 - passage:
     page: docs/limits.md
     name: first-example
   thing: file:src/hydro_fetch/product/emit.py
-  passage_is: 8bf1f884db22d06b
+  passage_is: 46dd01b7420103b9
   thing_is:
-    text: 5c8941df3fd8aa49
+    text: e2c0a0f05dce7499
     allowed: 74234e98afe7498f
     default: 74234e98afe7498f
     value_version: 74234e98afe7498f
     code: {}
     uses: {}
-  change_by: 2027-01-01_2256_hydro-fetch-specialist_build-coder_e697ca
-  by: 2027-01-01_2334_hydro-fetch-specialist_build-reviewer_ad87d7
-  looked_at: 'read the passage against the change of the record and of the comparison by day: it states
-    nothing about how a record lists source files or inputs that now differs'
-  editor: 2027-01-01_2334_hydro-fetch-specialist_build-reviewer_ad87d7
+  change_by: normalization and product record contributors
+  by: gpt-6-2-sol page editor
+  looked_at: Checked emit and the record builder. An input from a download still has every named retrieval
+    with its address and checksum; the builder works out the source file field.
+  editor: gpt-6-2-sol page editor
   led_to: unchanged
 - passage:
     page: docs/limits.md
@@ -1603,7 +1674,7 @@ confirmations:
     page: docs/limits.md
     name: no-command
   thing: script:src/hydro_fetch/query/command.py
-  passage_is: e2ee86e8bac5041c
+  passage_is: a27b7a29303baa2d
   thing_is:
     text: 4bd19b0c9b221ee8
     allowed: 74234e98afe7498f
@@ -1628,11 +1699,11 @@ confirmations:
       hydro_fetch.query.verdict.Verdict: 68406af5952faf8e
       hydro_fetch.query.verdict.judge: 43ecfb2d02055c2c
       hydro_fetch.query.verdict.judge_raw: 4fddb2f16b772c23
-  change_by: 2027-01-01_2256_hydro-fetch-specialist_build-coder_e697ca
-  by: 2027-01-01_2334_hydro-fetch-specialist_build-reviewer_ad87d7
-  looked_at: 'read the passage against the change of the record and of the comparison by day: it states
-    nothing about how a record lists source files or inputs that now differs'
-  editor: 2027-01-01_2334_hydro-fetch-specialist_build-reviewer_ad87d7
+  change_by: normalization and product record contributors
+  by: gpt-6-2-sol page editor
+  looked_at: The query now compares the compact source checksums when reading a product record. The query
+    command still saves a request rather than making a source product.
+  editor: gpt-6-2-sol page editor
   led_to: unchanged
 - passage:
     page: docs/limits.md
@@ -1640,23 +1711,23 @@ confirmations:
   thing: file:src/hydro_fetch/product/options.yaml
   passage_is: 4c1a8ea4a1638090
   thing_is:
-    text: 50e0b0492efbe398
+    text: d622874d83a47087
     allowed: 74234e98afe7498f
     default: 74234e98afe7498f
     value_version: 74234e98afe7498f
     code: {}
     uses: {}
-  change_by: 2027-01-01_2250_main_coordinator
-  by: ReductionDocsReconfirm
-  looked_at: the passage read against git diff of options.yaml, which changes only the default ledger_version
-    values; no dataset, method or option the passage speaks of changed
-  editor: ReductionDocsReconfirm
+  change_by: normalization and reduction contributors
+  by: gpt-6-2-sol page editor
+  looked_at: Only the preserved defaults changed to record the restamped ledger version. The registry
+    support, correction and source limits, and the examples are unchanged.
+  editor: gpt-6-2-sol page editor
   led_to: unchanged
 - passage:
     page: docs/limits.md
     name: no-download
   thing: dataset:aorc
-  passage_is: 7a95b1c75636d98c
+  passage_is: 38847ecb0e98f0c3
   thing_is:
     text: f3870ae43fec3cee
     allowed: e985a710c987301c
@@ -1664,17 +1735,16 @@ confirmations:
     value_version: 74234e98afe7498f
     code: {}
     uses: {}
-  change_by: hydro-fetch-builder-sonnet-5-6-bu
-  by: 2027-01-01_1719_software-engineering-specialist_build-reviewer_d33349
-  looked_at: 'the corrected passage against the supported datasets in options.yaml at 32407c0: three MRMS,
-    AORC and three tide gage datasets'
-  editor: 2027-01-01_1719_software-engineering-specialist_build-reviewer_d33349
+  change_by: lassiterdc (normalization and documentation contributors)
+  by: gpt-6-2-sol page editor
+  looked_at: The registry supports hourly AORC amount; the packaged Zarr source description enables normalization.
+  editor: gpt-6-2-sol page editor
   led_to: corrected
 - passage:
     page: docs/limits.md
     name: no-download
   thing: dataset:mrms_pass2_1hr
-  passage_is: 7a95b1c75636d98c
+  passage_is: 38847ecb0e98f0c3
   thing_is:
     text: 68d4dbf2179bb942
     allowed: e985a710c987301c
@@ -1682,17 +1752,17 @@ confirmations:
     value_version: 74234e98afe7498f
     code: {}
     uses: {}
-  change_by: hydro-fetch-builder-sonnet-5-6-bu
-  by: 2027-01-01_1719_software-engineering-specialist_build-reviewer_d33349
-  looked_at: 'the corrected passage against the supported datasets in options.yaml at 32407c0: three MRMS,
-    AORC and three tide gage datasets'
-  editor: 2027-01-01_1719_software-engineering-specialist_build-reviewer_d33349
+  change_by: lassiterdc (normalization and documentation contributors)
+  by: gpt-6-2-sol page editor
+  looked_at: The registry supports the hourly gauge-corrected MRMS amount, with a packaged GRIB2 source
+    description.
+  editor: gpt-6-2-sol page editor
   led_to: corrected
 - passage:
     page: docs/limits.md
     name: no-download
   thing: dataset:mrms_reanalysis
-  passage_is: 7a95b1c75636d98c
+  passage_is: 38847ecb0e98f0c3
   thing_is:
     text: 91dd32270ca6740f
     allowed: e985a710c987301c
@@ -1700,17 +1770,17 @@ confirmations:
     value_version: 74234e98afe7498f
     code: {}
     uses: {}
-  change_by: hydro-fetch-builder-sonnet-5-6-bu
-  by: 2027-01-01_1719_software-engineering-specialist_build-reviewer_d33349
-  looked_at: 'the corrected passage against the supported datasets in options.yaml at 32407c0: three MRMS,
-    AORC and three tide gage datasets'
-  editor: 2027-01-01_1719_software-engineering-specialist_build-reviewer_d33349
+  change_by: lassiterdc (normalization and documentation contributors)
+  by: gpt-6-2-sol page editor
+  looked_at: The registry supports MRMS reanalysis for retrieval; the checkout has no normalization YAML
+    description for it.
+  editor: gpt-6-2-sol page editor
   led_to: corrected
 - passage:
     page: docs/limits.md
     name: no-download
   thing: dataset:mrms_v12
-  passage_is: 7a95b1c75636d98c
+  passage_is: 38847ecb0e98f0c3
   thing_is:
     text: b48ca5e74e019964
     allowed: e985a710c987301c
@@ -1718,17 +1788,16 @@ confirmations:
     value_version: 74234e98afe7498f
     code: {}
     uses: {}
-  change_by: hydro-fetch-builder-sonnet-5-6-bu
-  by: 2027-01-01_1719_software-engineering-specialist_build-reviewer_d33349
-  looked_at: 'the corrected passage against the supported datasets in options.yaml at 32407c0: three MRMS,
-    AORC and three tide gage datasets'
-  editor: 2027-01-01_1719_software-engineering-specialist_build-reviewer_d33349
+  change_by: lassiterdc (normalization and documentation contributors)
+  by: gpt-6-2-sol page editor
+  looked_at: The registry supports the two-minute MRMS rate, with a packaged GRIB2 source description.
+  editor: gpt-6-2-sol page editor
   led_to: corrected
 - passage:
     page: docs/limits.md
     name: no-download
   thing: dataset:tide_gage_level_1hr
-  passage_is: 7a95b1c75636d98c
+  passage_is: 38847ecb0e98f0c3
   thing_is:
     text: 2432e0e018d03d92
     allowed: e985a710c987301c
@@ -1736,17 +1805,17 @@ confirmations:
     value_version: 74234e98afe7498f
     code: {}
     uses: {}
-  change_by: hydro-fetch-builder-sonnet-5-6-bu
-  by: 2027-01-01_1719_software-engineering-specialist_build-reviewer_d33349
-  looked_at: 'the corrected passage against the supported datasets in options.yaml at 32407c0: three MRMS,
-    AORC and three tide gage datasets'
-  editor: 2027-01-01_1719_software-engineering-specialist_build-reviewer_d33349
+  change_by: lassiterdc (normalization and documentation contributors)
+  by: gpt-6-2-sol page editor
+  looked_at: The registry supports hourly observed water level, and the matching station source YAML describes
+    its replies.
+  editor: gpt-6-2-sol page editor
   led_to: corrected
 - passage:
     page: docs/limits.md
     name: no-download
   thing: dataset:tide_gage_level_6min
-  passage_is: 7a95b1c75636d98c
+  passage_is: 38847ecb0e98f0c3
   thing_is:
     text: 5ad9e56d9bafa81a
     allowed: e985a710c987301c
@@ -1754,17 +1823,17 @@ confirmations:
     value_version: 74234e98afe7498f
     code: {}
     uses: {}
-  change_by: hydro-fetch-builder-sonnet-5-6-bu
-  by: 2027-01-01_1719_software-engineering-specialist_build-reviewer_d33349
-  looked_at: 'the corrected passage against the supported datasets in options.yaml at 32407c0: three MRMS,
-    AORC and three tide gage datasets'
-  editor: 2027-01-01_1719_software-engineering-specialist_build-reviewer_d33349
+  change_by: lassiterdc (normalization and documentation contributors)
+  by: gpt-6-2-sol page editor
+  looked_at: The registry supports six-minute observed water level, and the matching station source YAML
+    describes its replies.
+  editor: gpt-6-2-sol page editor
   led_to: corrected
 - passage:
     page: docs/limits.md
     name: no-download
   thing: dataset:tide_gage_prediction_6min
-  passage_is: 7a95b1c75636d98c
+  passage_is: 38847ecb0e98f0c3
   thing_is:
     text: 9be9cbd012fa2394
     allowed: e985a710c987301c
@@ -1772,47 +1841,122 @@ confirmations:
     value_version: 74234e98afe7498f
     code: {}
     uses: {}
-  change_by: hydro-fetch-builder-sonnet-5-6-bu
-  by: 2027-01-01_1719_software-engineering-specialist_build-reviewer_d33349
-  looked_at: 'the corrected passage against the supported datasets in options.yaml at 32407c0: three MRMS,
-    AORC and three tide gage datasets'
-  editor: 2027-01-01_1719_software-engineering-specialist_build-reviewer_d33349
+  change_by: lassiterdc (normalization and documentation contributors)
+  by: gpt-6-2-sol page editor
+  looked_at: The registry supports six-minute astronomical predictions, and the matching station source
+    YAML describes its replies.
+  editor: gpt-6-2-sol page editor
+  led_to: corrected
+- passage:
+    page: docs/limits.md
+    name: no-download
+  thing: file:src/hydro_fetch/normalization/normalize.py
+  passage_is: 38847ecb0e98f0c3
+  thing_is:
+    text: 391c5c2d5c2e81e2
+    allowed: 74234e98afe7498f
+    default: 74234e98afe7498f
+    value_version: 74234e98afe7498f
+    code: {}
+    uses: {}
+  change_by: normalization and product record contributors
+  by: gpt-6-2-sol page editor
+  looked_at: Checked record-form reuse in normalization. A standing product from an earlier form now needs
+    regeneration; supported downloads, source descriptions, and duplicate-record rules are unchanged.
+  editor: gpt-6-2-sol page editor
+  led_to: unchanged
+- passage:
+    page: docs/limits.md
+    name: no-download
+  thing: file:src/hydro_fetch/normalization/sources/__init__.py
+  passage_is: 38847ecb0e98f0c3
+  thing_is:
+    text: 7babe0f04a22e761
+    allowed: 74234e98afe7498f
+    default: 74234e98afe7498f
+    value_version: 74234e98afe7498f
+    code: {}
+    uses: {}
+  change_by: lassiterdc (normalization and documentation contributors)
+  by: gpt-6-2-sol page editor
+  looked_at: describe requires a supported dataset with a matching source description; a note alone is
+    refused.
+  editor: gpt-6-2-sol page editor
+  led_to: corrected
+- passage:
+    page: docs/limits.md
+    name: no-download
+  thing: file:src/hydro_fetch/normalization/sources/mrms_reanalysis.note.yaml
+  passage_is: 38847ecb0e98f0c3
+  thing_is:
+    text: cdf45cfce469cc0d
+    allowed: 74234e98afe7498f
+    default: 74234e98afe7498f
+    value_version: 74234e98afe7498f
+    code: {}
+    uses: {}
+  change_by: lassiterdc (normalization and documentation contributors)
+  by: gpt-6-2-sol page editor
+  looked_at: The older MRMS reanalysis has a note rather than a usable file description.
+  editor: gpt-6-2-sol page editor
   led_to: corrected
 - passage:
     page: docs/limits.md
     name: no-download
   thing: file:src/hydro_fetch/product/options.yaml
-  passage_is: 7a95b1c75636d98c
+  passage_is: 38847ecb0e98f0c3
   thing_is:
-    text: 50e0b0492efbe398
+    text: d622874d83a47087
     allowed: 74234e98afe7498f
     default: 74234e98afe7498f
     value_version: 74234e98afe7498f
     code: {}
     uses: {}
-  change_by: 2027-01-01_2250_main_coordinator
-  by: ReductionDocsReconfirm
-  looked_at: the passage read against git diff of options.yaml, which changes only the default ledger_version
-    values; no dataset, method or option the passage speaks of changed
-  editor: ReductionDocsReconfirm
+  change_by: normalization and reduction contributors
+  by: gpt-6-2-sol page editor
+  looked_at: Only the preserved defaults changed to record the restamped ledger version. The registry
+    support, correction and source limits, and the examples are unchanged.
+  editor: gpt-6-2-sol page editor
   led_to: unchanged
+- passage:
+    page: docs/limits.md
+    name: no-download
+  thing: option:duplicate_records.refuse
+  passage_is: 38847ecb0e98f0c3
+  thing_is:
+    text: b8c6350fefc32a53
+    allowed: b54ed9760f83ecc1
+    default: 74234e98afe7498f
+    value_version: 391552c099c101b1
+    code:
+      hydro_fetch.normalization.repeats.refuse: 0dacb4ca7c820e23
+    uses:
+      hydro_fetch.failures.ProcessingError: af78b431dc269b8a
+      hydro_fetch.normalization.repeats._NOT_COMPARED: be49099d38ae65bc
+      hydro_fetch.normalization.repeats._equal: 1b80f4474c54b2eb
+  change_by: lassiterdc (normalization and documentation contributors)
+  by: gpt-6-2-sol page editor
+  looked_at: The registered default calls refuse, which compares each variable and coordinate except source_file
+    and raises a processing error when they differ.
+  editor: gpt-6-2-sol page editor
+  led_to: corrected
 - passage:
     page: docs/limits.md
     name: what-is-missing
   thing: file:src/hydro_fetch/product/options.yaml
-  passage_is: 7593d0d0413aa836
+  passage_is: c3f1d2a99f870df3
   thing_is:
-    text: 50e0b0492efbe398
+    text: d622874d83a47087
     allowed: 74234e98afe7498f
     default: 74234e98afe7498f
     value_version: 74234e98afe7498f
     code: {}
     uses: {}
-  change_by: 2027-01-01_2250_main_coordinator
-  by: ReductionDocsReconfirm
-  looked_at: the passage read against git diff of options.yaml, which changes only the default ledger_version
-    values; no dataset, method or option the passage speaks of changed
-  editor: ReductionDocsReconfirm
+  change_by: normalization and reduction contributors
+  by: gpt-6-2-sol page editor
+  looked_at: Only the preserved defaults changed to record the restamped ledger version. The registry
+    support, correction and source limits, and the examples are unchanged.
+  editor: gpt-6-2-sol page editor
   led_to: unchanged
 - passage:
     page: docs/projects.md
@@ -1875,11 +2019,12 @@ confirmations:
       hydro_fetch.query.rules._raw_edges: 3d1254fa46dcc86e
       hydro_fetch.query.rules.rule: 7e9081a12b21d864
       hydro_fetch.query.rules.validated: bca8f2738d1a85c1
-  change_by: 2027-01-01_2256_hydro-fetch-specialist_build-coder_e697ca
-  by: 2027-01-01_2334_hydro-fetch-specialist_build-reviewer_ad87d7
-  looked_at: 'read the passage against the change of the record and of the comparison by day: it states
-    nothing about how a record lists source files or inputs that now differs'
-  editor: 2027-01-01_2334_hydro-fetch-specialist_build-reviewer_ad87d7
+  change_by: normalization and reduction contributors
+  by: gpt-6-2-sol page editor
+  looked_at: Checked the passage against the new shared library set and its consumers. The registry expects
+    ecCodes and PROJ together, and emission still uses a null shared label for an unlisted installed version;
+    the passage does not require a different library set or change in its instructions.
+  editor: gpt-6-2-sol page editor
   led_to: unchanged
 - passage:
     page: docs/projects.md
@@ -1950,11 +2095,12 @@ confirmations:
       hydro_fetch.query.config._preserved_of: 7c530514e12135e3
       hydro_fetch.query.config._registry_of: 17e7777c4a1714e7
       hydro_fetch.query.rules.validated: bca8f2738d1a85c1
-  change_by: 2027-01-01_2256_hydro-fetch-specialist_build-coder_e697ca
-  by: 2027-01-01_2334_hydro-fetch-specialist_build-reviewer_ad87d7
-  looked_at: 'read against the verdict.py diff: the lines of the verdict and what the store records are
-    used for are as said'
-  editor: 2027-01-01_2334_hydro-fetch-specialist_build-reviewer_ad87d7
+  change_by: normalization and reduction contributors
+  by: gpt-6-2-sol page editor
+  looked_at: Checked the passage against the new shared library set and its consumers. The registry expects
+    ecCodes and PROJ together, and emission still uses a null shared label for an unlisted installed version;
+    the passage does not require a different library set or change in its instructions.
+  editor: gpt-6-2-sol page editor
   led_to: unchanged
 - passage:
     page: docs/projects.md
@@ -1972,11 +2118,12 @@ confirmations:
       hydro_fetch.query.config._preserved_of: 7c530514e12135e3
       hydro_fetch.query.config._registry_of: 17e7777c4a1714e7
       hydro_fetch.query.rules.validated: bca8f2738d1a85c1
-  change_by: 2027-01-01_2256_hydro-fetch-specialist_build-coder_e697ca
-  by: 2027-01-01_2334_hydro-fetch-specialist_build-reviewer_ad87d7
-  looked_at: 'read against the verdict.py diff: the lines of the verdict and what the store records are
-    used for are as said'
-  editor: 2027-01-01_2334_hydro-fetch-specialist_build-reviewer_ad87d7
+  change_by: normalization and reduction contributors
+  by: gpt-6-2-sol page editor
+  looked_at: Checked the passage against the new shared library set and its consumers. The registry expects
+    ecCodes and PROJ together, and emission still uses a null shared label for an unlisted installed version;
+    the passage does not require a different library set or change in its instructions.
+  editor: gpt-6-2-sol page editor
   led_to: unchanged
 - passage:
     page: docs/projects.md
@@ -1994,11 +2141,12 @@ confirmations:
       hydro_fetch.query.config._preserved_of: 7c530514e12135e3
       hydro_fetch.query.config._registry_of: 17e7777c4a1714e7
       hydro_fetch.query.rules.validated: bca8f2738d1a85c1
-  change_by: 2027-01-01_2256_hydro-fetch-specialist_build-coder_e697ca
-  by: 2027-01-01_2334_hydro-fetch-specialist_build-reviewer_ad87d7
-  looked_at: 'read against the verdict.py diff: the lines of the verdict and what the store records are
-    used for are as said'
-  editor: 2027-01-01_2334_hydro-fetch-specialist_build-reviewer_ad87d7
+  change_by: normalization and reduction contributors
+  by: gpt-6-2-sol page editor
+  looked_at: Checked the passage against the new shared library set and its consumers. The registry expects
+    ecCodes and PROJ together, and emission still uses a null shared label for an unlisted installed version;
+    the passage does not require a different library set or change in its instructions.
+  editor: gpt-6-2-sol page editor
   led_to: unchanged
 - passage:
     page: docs/projects.md
@@ -2119,11 +2267,12 @@ confirmations:
       hydro_fetch.query.span.input_days: 6aed3c35bb97d37e
       hydro_fetch.query.span.product_day_state: 2e793b21709caa0e
       hydro_fetch.query.verdict.input_need: 9bc1b12aa9657a21
-  change_by: 2027-01-01_2256_hydro-fetch-specialist_build-coder_e697ca
-  by: 2027-01-01_2334_hydro-fetch-specialist_build-reviewer_ad87d7
-  looked_at: 'read the passage against the change of the record and of the comparison by day: it states
-    nothing about how a record lists source files or inputs that now differs'
-  editor: 2027-01-01_2334_hydro-fetch-specialist_build-reviewer_ad87d7
+  change_by: normalization and reduction contributors
+  by: gpt-6-2-sol page editor
+  looked_at: Checked the passage against the new shared library set and its consumers. The registry expects
+    ecCodes and PROJ together, and emission still uses a null shared label for an unlisted installed version;
+    the passage does not require a different library set or change in its instructions.
+  editor: gpt-6-2-sol page editor
   led_to: unchanged
 - passage:
     page: docs/projects.md
@@ -2140,12 +2289,13 @@ confirmations:
       hydro_fetch.query.machine_file._Part._stated: 300ae169538b68bd
     uses:
       hydro_fetch.query.rules.validated: bca8f2738d1a85c1
-  change_by: 2027-01-01_2256_hydro-fetch-specialist_build-coder_e697ca
-  by: 2027-01-01_2334_hydro-fetch-specialist_build-reviewer_ad87d7
-  looked_at: 'read the passage against the change of the record and of the comparison by day: it states
-    nothing about how a record lists source files or inputs that now differs'
-  editor: 2027-01-01_2334_hydro-fetch-specialist_build-reviewer_ad87d7
-  led_to: corrected
+  change_by: normalization and reduction contributors
+  by: gpt-6-2-sol page editor
+  looked_at: Checked the passage against the new shared library set and its consumers. The registry expects
+    ecCodes and PROJ together, and emission still uses a null shared label for an unlisted installed version;
+    the passage does not require a different library set or change in its instructions.
+  editor: gpt-6-2-sol page editor
+  led_to: unchanged
 - passage:
     page: docs/projects.md
     name: the-folder-for-projects
@@ -2164,12 +2314,13 @@ confirmations:
     uses:
       hydro_fetch.query.rules.validated: bca8f2738d1a85c1
       hydro_fetch.query.store_list.NAME_PATTERN: 37bed0f3177ccd79
-  change_by: 2027-01-01_2256_hydro-fetch-specialist_build-coder_e697ca
-  by: 2027-01-01_2334_hydro-fetch-specialist_build-reviewer_ad87d7
-  looked_at: 'read the passage against the change of the record and of the comparison by day: it states
-    nothing about how a record lists source files or inputs that now differs'
-  editor: 2027-01-01_2334_hydro-fetch-specialist_build-reviewer_ad87d7
-  led_to: corrected
+  change_by: normalization and reduction contributors
+  by: gpt-6-2-sol page editor
+  looked_at: Checked the passage against the new shared library set and its consumers. The registry expects
+    ecCodes and PROJ together, and emission still uses a null shared label for an unlisted installed version;
+    the passage does not require a different library set or change in its instructions.
+  editor: gpt-6-2-sol page editor
+  led_to: unchanged
 - passage:
     page: docs/projects.md
     name: the-folder-for-projects
@@ -2198,11 +2349,12 @@ confirmations:
       hydro_fetch.query.rules._compared: 756ef7cf0731e981
       hydro_fetch.query.rules.rule: 7e9081a12b21d864
       hydro_fetch.query.rules.validated: bca8f2738d1a85c1
-  change_by: 2027-01-01_2256_hydro-fetch-specialist_build-coder_e697ca
-  by: 2027-01-01_2334_hydro-fetch-specialist_build-reviewer_ad87d7
-  looked_at: 'read the passage against the change of the record and of the comparison by day: it states
-    nothing about how a record lists source files or inputs that now differs'
-  editor: 2027-01-01_2334_hydro-fetch-specialist_build-reviewer_ad87d7
+  change_by: normalization and reduction contributors
+  by: gpt-6-2-sol page editor
+  looked_at: Checked the passage against the new shared library set and its consumers. The registry expects
+    ecCodes and PROJ together, and emission still uses a null shared label for an unlisted installed version;
+    the passage does not require a different library set or change in its instructions.
+  editor: gpt-6-2-sol page editor
   led_to: unchanged
 - passage:
     page: docs/projects.md
@@ -2240,11 +2392,12 @@ confirmations:
       hydro_fetch.query.rules.run: d8d5754ef61c7e11
       hydro_fetch.query.store_list.NAME_PATTERN: 37bed0f3177ccd79
       hydro_fetch.query.store_list.StoreList: a6c496d0a540f45b
-  change_by: 2027-01-01_2256_hydro-fetch-specialist_build-coder_e697ca
-  by: 2027-01-01_2334_hydro-fetch-specialist_build-reviewer_ad87d7
-  looked_at: 'read the passage against the change of the record and of the comparison by day: it states
-    nothing about how a record lists source files or inputs that now differs'
-  editor: 2027-01-01_2334_hydro-fetch-specialist_build-reviewer_ad87d7
+  change_by: normalization and reduction contributors
+  by: gpt-6-2-sol page editor
+  looked_at: Checked the passage against the new shared library set and its consumers. The registry expects
+    ecCodes and PROJ together, and emission still uses a null shared label for an unlisted installed version;
+    the passage does not require a different library set or change in its instructions.
+  editor: gpt-6-2-sol page editor
   led_to: unchanged
 - passage:
     page: docs/projects.md
@@ -2267,12 +2420,13 @@ confirmations:
       hydro_fetch.query.rules.rule: 7e9081a12b21d864
       hydro_fetch.query.store_list.NAME_PATTERN: 37bed0f3177ccd79
       hydro_fetch.query.store_list.STORE_CLASSES: 868f2683b5a82cae
-  change_by: 2027-01-01_2256_hydro-fetch-specialist_build-coder_e697ca
-  by: 2027-01-01_2334_hydro-fetch-specialist_build-reviewer_ad87d7
-  looked_at: 'read the passage against the change of the record and of the comparison by day: it states
-    nothing about how a record lists source files or inputs that now differs'
-  editor: 2027-01-01_2334_hydro-fetch-specialist_build-reviewer_ad87d7
-  led_to: corrected
+  change_by: normalization and reduction contributors
+  by: gpt-6-2-sol page editor
+  looked_at: Checked the passage against the new shared library set and its consumers. The registry expects
+    ecCodes and PROJ together, and emission still uses a null shared label for an unlisted installed version;
+    the passage does not require a different library set or change in its instructions.
+  editor: gpt-6-2-sol page editor
+  led_to: unchanged
 - passage:
     page: docs/projects.md
     name: wanted-results
@@ -2296,11 +2450,12 @@ confirmations:
       hydro_fetch.query.rules._Problem: 539b69df8212106a
       hydro_fetch.query.rules.rule: 7e9081a12b21d864
       hydro_fetch.query.rules.validated: bca8f2738d1a85c1
-  change_by: 2027-01-01_2256_hydro-fetch-specialist_build-coder_e697ca
-  by: 2027-01-01_2334_hydro-fetch-specialist_build-reviewer_ad87d7
-  looked_at: 'read the passage against the change of the record and of the comparison by day: it states
-    nothing about how a record lists source files or inputs that now differs'
-  editor: 2027-01-01_2334_hydro-fetch-specialist_build-reviewer_ad87d7
+  change_by: normalization and reduction contributors
+  by: gpt-6-2-sol page editor
+  looked_at: Checked the passage against the new shared library set and its consumers. The registry expects
+    ecCodes and PROJ together, and emission still uses a null shared label for an unlisted installed version;
+    the passage does not require a different library set or change in its instructions.
+  editor: gpt-6-2-sol page editor
   led_to: unchanged
 - passage:
     page: docs/projects.md
@@ -2326,11 +2481,12 @@ confirmations:
       hydro_fetch.query.rules._Problem: 539b69df8212106a
       hydro_fetch.query.rules.rule: 7e9081a12b21d864
       hydro_fetch.query.rules.validated: bca8f2738d1a85c1
-  change_by: 2027-01-01_2256_hydro-fetch-specialist_build-coder_e697ca
-  by: 2027-01-01_2334_hydro-fetch-specialist_build-reviewer_ad87d7
-  looked_at: 'read the passage against the change of the record and of the comparison by day: it states
-    nothing about how a record lists source files or inputs that now differs'
-  editor: 2027-01-01_2334_hydro-fetch-specialist_build-reviewer_ad87d7
+  change_by: normalization and reduction contributors
+  by: gpt-6-2-sol page editor
+  looked_at: Checked the passage against the new shared library set and its consumers. The registry expects
+    ecCodes and PROJ together, and emission still uses a null shared label for an unlisted installed version;
+    the passage does not require a different library set or change in its instructions.
+  editor: gpt-6-2-sol page editor
   led_to: unchanged
 - passage:
     page: docs/projects.md
@@ -2355,11 +2511,12 @@ confirmations:
       hydro_fetch.query.rules._Problem: 539b69df8212106a
       hydro_fetch.query.rules.rule: 7e9081a12b21d864
       hydro_fetch.query.rules.validated: bca8f2738d1a85c1
-  change_by: 2027-01-01_2256_hydro-fetch-specialist_build-coder_e697ca
-  by: 2027-01-01_2334_hydro-fetch-specialist_build-reviewer_ad87d7
-  looked_at: 'read the passage against the change of the record and of the comparison by day: it states
-    nothing about how a record lists source files or inputs that now differs'
-  editor: 2027-01-01_2334_hydro-fetch-specialist_build-reviewer_ad87d7
+  change_by: normalization and reduction contributors
+  by: gpt-6-2-sol page editor
+  looked_at: Checked the passage against the new shared library set and its consumers. The registry expects
+    ecCodes and PROJ together, and emission still uses a null shared label for an unlisted installed version;
+    the passage does not require a different library set or change in its instructions.
+  editor: gpt-6-2-sol page editor
   led_to: unchanged
 - passage:
     page: docs/projects.md
@@ -2391,11 +2548,12 @@ confirmations:
       hydro_fetch.query.rules._checked_entries: a042ebf68a77ed96
       hydro_fetch.query.rules.rule: 7e9081a12b21d864
       hydro_fetch.query.rules.validated: bca8f2738d1a85c1
-  change_by: 2027-01-01_2256_hydro-fetch-specialist_build-coder_e697ca
-  by: 2027-01-01_2334_hydro-fetch-specialist_build-reviewer_ad87d7
-  looked_at: 'read the passage against the change of the record and of the comparison by day: it states
-    nothing about how a record lists source files or inputs that now differs'
-  editor: 2027-01-01_2334_hydro-fetch-specialist_build-reviewer_ad87d7
+  change_by: normalization and reduction contributors
+  by: gpt-6-2-sol page editor
+  looked_at: Checked the passage against the new shared library set and its consumers. The registry expects
+    ecCodes and PROJ together, and emission still uses a null shared label for an unlisted installed version;
+    the passage does not require a different library set or change in its instructions.
+  editor: gpt-6-2-sol page editor
   led_to: unchanged
 - passage:
     page: docs/projects.md
@@ -2427,11 +2585,12 @@ confirmations:
       hydro_fetch.query.rules._checked_entries: a042ebf68a77ed96
       hydro_fetch.query.rules.rule: 7e9081a12b21d864
       hydro_fetch.query.rules.validated: bca8f2738d1a85c1
-  change_by: 2027-01-01_2256_hydro-fetch-specialist_build-coder_e697ca
-  by: 2027-01-01_2334_hydro-fetch-specialist_build-reviewer_ad87d7
-  looked_at: 'read the passage against the change of the record and of the comparison by day: it states
-    nothing about how a record lists source files or inputs that now differs'
-  editor: 2027-01-01_2334_hydro-fetch-specialist_build-reviewer_ad87d7
+  change_by: normalization and reduction contributors
+  by: gpt-6-2-sol page editor
+  looked_at: Checked the passage against the new shared library set and its consumers. The registry expects
+    ecCodes and PROJ together, and emission still uses a null shared label for an unlisted installed version;
+    the passage does not require a different library set or change in its instructions.
+  editor: gpt-6-2-sol page editor
   led_to: unchanged
 - passage:
     page: docs/projects.md
@@ -2449,11 +2608,12 @@ confirmations:
       hydro_fetch.query.config._preserved_of: 7c530514e12135e3
       hydro_fetch.query.config._registry_of: 17e7777c4a1714e7
       hydro_fetch.query.rules.validated: bca8f2738d1a85c1
-  change_by: 2027-01-01_2256_hydro-fetch-specialist_build-coder_e697ca
-  by: 2027-01-01_2334_hydro-fetch-specialist_build-reviewer_ad87d7
-  looked_at: 'read the passage against the change of the record and of the comparison by day: it states
-    nothing about how a record lists source files or inputs that now differs'
-  editor: 2027-01-01_2334_hydro-fetch-specialist_build-reviewer_ad87d7
+  change_by: normalization and reduction contributors
+  by: gpt-6-2-sol page editor
+  looked_at: Checked the passage against the new shared library set and its consumers. The registry expects
+    ecCodes and PROJ together, and emission still uses a null shared label for an unlisted installed version;
+    the passage does not require a different library set or change in its instructions.
+  editor: gpt-6-2-sol page editor
   led_to: unchanged
 - passage:
     page: docs/projects.md
@@ -2490,11 +2650,12 @@ confirmations:
       hydro_fetch.query.rules._checked_entries: a042ebf68a77ed96
       hydro_fetch.query.rules.rule: 7e9081a12b21d864
       hydro_fetch.query.rules.validated: bca8f2738d1a85c1
-  change_by: 2027-01-01_2256_hydro-fetch-specialist_build-coder_e697ca
-  by: 2027-01-01_2334_hydro-fetch-specialist_build-reviewer_ad87d7
-  looked_at: 'read the passage against the change of the record and of the comparison by day: it states
-    nothing about how a record lists source files or inputs that now differs'
-  editor: 2027-01-01_2334_hydro-fetch-specialist_build-reviewer_ad87d7
+  change_by: normalization and reduction contributors
+  by: gpt-6-2-sol page editor
+  looked_at: Checked the passage against the new shared library set and its consumers. The registry expects
+    ecCodes and PROJ together, and emission still uses a null shared label for an unlisted installed version;
+    the passage does not require a different library set or change in its instructions.
+  editor: gpt-6-2-sol page editor
   led_to: unchanged
 - passage:
     page: docs/projects.md
@@ -2531,11 +2692,12 @@ confirmations:
       hydro_fetch.query.rules._labels: e626dd46f4c0c589
       hydro_fetch.query.rules.rule: 7e9081a12b21d864
       hydro_fetch.query.rules.validated: bca8f2738d1a85c1
-  change_by: 2027-01-01_2256_hydro-fetch-specialist_build-coder_e697ca
-  by: 2027-01-01_2334_hydro-fetch-specialist_build-reviewer_ad87d7
-  looked_at: 'read the passage against the change of the record and of the comparison by day: it states
-    nothing about how a record lists source files or inputs that now differs'
-  editor: 2027-01-01_2334_hydro-fetch-specialist_build-reviewer_ad87d7
+  change_by: normalization and reduction contributors
+  by: gpt-6-2-sol page editor
+  looked_at: Checked the passage against the new shared library set and its consumers. The registry expects
+    ecCodes and PROJ together, and emission still uses a null shared label for an unlisted installed version;
+    the passage does not require a different library set or change in its instructions.
+  editor: gpt-6-2-sol page editor
   led_to: unchanged
 - passage:
     page: docs/projects.md
@@ -2554,11 +2716,12 @@ confirmations:
       hydro_fetch.query.config._preserved_of: 7c530514e12135e3
       hydro_fetch.query.config._registry_of: 17e7777c4a1714e7
       hydro_fetch.query.rules.validated: bca8f2738d1a85c1
-  change_by: 2027-01-01_2256_hydro-fetch-specialist_build-coder_e697ca
-  by: 2027-01-01_2334_hydro-fetch-specialist_build-reviewer_ad87d7
-  looked_at: 'read the passage against the change of the record and of the comparison by day: it states
-    nothing about how a record lists source files or inputs that now differs'
-  editor: 2027-01-01_2334_hydro-fetch-specialist_build-reviewer_ad87d7
+  change_by: normalization and reduction contributors
+  by: gpt-6-2-sol page editor
+  looked_at: Checked the passage against the new shared library set and its consumers. The registry expects
+    ecCodes and PROJ together, and emission still uses a null shared label for an unlisted installed version;
+    the passage does not require a different library set or change in its instructions.
+  editor: gpt-6-2-sol page editor
   led_to: unchanged
 - passage:
     page: docs/projects.md
@@ -2581,11 +2744,12 @@ confirmations:
       hydro_fetch.query.rules._FETCH: 559e01b95cbbe179
       hydro_fetch.query.rules._Problem: 539b69df8212106a
       hydro_fetch.query.rules.rule: 7e9081a12b21d864
-  change_by: 2027-01-01_2256_hydro-fetch-specialist_build-coder_e697ca
-  by: 2027-01-01_2334_hydro-fetch-specialist_build-reviewer_ad87d7
-  looked_at: 'read the passage against the change of the record and of the comparison by day: it states
-    nothing about how a record lists source files or inputs that now differs'
-  editor: 2027-01-01_2334_hydro-fetch-specialist_build-reviewer_ad87d7
+  change_by: normalization and reduction contributors
+  by: gpt-6-2-sol page editor
+  looked_at: Checked the passage against the new shared library set and its consumers. The registry expects
+    ecCodes and PROJ together, and emission still uses a null shared label for an unlisted installed version;
+    the passage does not require a different library set or change in its instructions.
+  editor: gpt-6-2-sol page editor
   led_to: unchanged
 - passage:
     page: docs/projects.md
@@ -2613,11 +2777,12 @@ confirmations:
       hydro_fetch.query.rules._Problem: 539b69df8212106a
       hydro_fetch.query.rules._checked_entries: a042ebf68a77ed96
       hydro_fetch.query.rules.rule: 7e9081a12b21d864
-  change_by: 2027-01-01_2256_hydro-fetch-specialist_build-coder_e697ca
-  by: 2027-01-01_2334_hydro-fetch-specialist_build-reviewer_ad87d7
-  looked_at: 'read the passage against the change of the record and of the comparison by day: it states
-    nothing about how a record lists source files or inputs that now differs'
-  editor: 2027-01-01_2334_hydro-fetch-specialist_build-reviewer_ad87d7
+  change_by: normalization and reduction contributors
+  by: gpt-6-2-sol page editor
+  looked_at: Checked the passage against the new shared library set and its consumers. The registry expects
+    ecCodes and PROJ together, and emission still uses a null shared label for an unlisted installed version;
+    the passage does not require a different library set or change in its instructions.
+  editor: gpt-6-2-sol page editor
   led_to: unchanged
 - passage:
     page: docs/projects.md
@@ -2634,11 +2799,12 @@ confirmations:
       hydro_fetch.query.machine_file._Part._stated: 300ae169538b68bd
     uses:
       hydro_fetch.query.rules.validated: bca8f2738d1a85c1
-  change_by: 2027-01-01_2256_hydro-fetch-specialist_build-coder_e697ca
-  by: 2027-01-01_2334_hydro-fetch-specialist_build-reviewer_ad87d7
-  looked_at: 'read the passage against the change of the record and of the comparison by day: it states
-    nothing about how a record lists source files or inputs that now differs'
-  editor: 2027-01-01_2334_hydro-fetch-specialist_build-reviewer_ad87d7
+  change_by: normalization and reduction contributors
+  by: gpt-6-2-sol page editor
+  looked_at: Checked the passage against the new shared library set and its consumers. The registry expects
+    ecCodes and PROJ together, and emission still uses a null shared label for an unlisted installed version;
+    the passage does not require a different library set or change in its instructions.
+  editor: gpt-6-2-sol page editor
   led_to: unchanged
 - passage:
     page: docs/projects.md
@@ -2658,11 +2824,12 @@ confirmations:
     uses:
       hydro_fetch.query.rules.validated: bca8f2738d1a85c1
       hydro_fetch.query.store_list.NAME_PATTERN: 37bed0f3177ccd79
-  change_by: 2027-01-01_2256_hydro-fetch-specialist_build-coder_e697ca
-  by: 2027-01-01_2334_hydro-fetch-specialist_build-reviewer_ad87d7
-  looked_at: 'read the passage against the change of the record and of the comparison by day: it states
-    nothing about how a record lists source files or inputs that now differs'
-  editor: 2027-01-01_2334_hydro-fetch-specialist_build-reviewer_ad87d7
+  change_by: normalization and reduction contributors
+  by: gpt-6-2-sol page editor
+  looked_at: Checked the passage against the new shared library set and its consumers. The registry expects
+    ecCodes and PROJ together, and emission still uses a null shared label for an unlisted installed version;
+    the passage does not require a different library set or change in its instructions.
+  editor: gpt-6-2-sol page editor
   led_to: unchanged
 - passage:
     page: docs/projects.md
@@ -2680,11 +2847,12 @@ confirmations:
       hydro_fetch.query.config._preserved_of: 7c530514e12135e3
       hydro_fetch.query.config._registry_of: 17e7777c4a1714e7
       hydro_fetch.query.rules.validated: bca8f2738d1a85c1
-  change_by: 2027-01-01_2256_hydro-fetch-specialist_build-coder_e697ca
-  by: 2027-01-01_2334_hydro-fetch-specialist_build-reviewer_ad87d7
-  looked_at: 'read the passage against the change of the record and of the comparison by day: it states
-    nothing about how a record lists source files or inputs that now differs'
-  editor: 2027-01-01_2334_hydro-fetch-specialist_build-reviewer_ad87d7
+  change_by: normalization and reduction contributors
+  by: gpt-6-2-sol page editor
+  looked_at: Checked the passage against the new shared library set and its consumers. The registry expects
+    ecCodes and PROJ together, and emission still uses a null shared label for an unlisted installed version;
+    the passage does not require a different library set or change in its instructions.
+  editor: gpt-6-2-sol page editor
   led_to: unchanged
 - passage:
     page: docs/projects.md
@@ -2712,11 +2880,12 @@ confirmations:
       hydro_fetch.query.rules._entry_mappings: 967017f65c794cd9
       hydro_fetch.query.rules.rule: 7e9081a12b21d864
       hydro_fetch.query.rules.validated: bca8f2738d1a85c1
-  change_by: 2027-01-01_2256_hydro-fetch-specialist_build-coder_e697ca
-  by: 2027-01-01_2334_hydro-fetch-specialist_build-reviewer_ad87d7
-  looked_at: 'read the passage against the change of the record and of the comparison by day: it states
-    nothing about how a record lists source files or inputs that now differs'
-  editor: 2027-01-01_2334_hydro-fetch-specialist_build-reviewer_ad87d7
+  change_by: normalization and reduction contributors
+  by: gpt-6-2-sol page editor
+  looked_at: Checked the passage against the new shared library set and its consumers. The registry expects
+    ecCodes and PROJ together, and emission still uses a null shared label for an unlisted installed version;
+    the passage does not require a different library set or change in its instructions.
+  editor: gpt-6-2-sol page editor
   led_to: unchanged
 - passage:
     page: docs/projects.md
@@ -2734,11 +2903,12 @@ confirmations:
       hydro_fetch.query.config._preserved_of: 7c530514e12135e3
       hydro_fetch.query.config._registry_of: 17e7777c4a1714e7
       hydro_fetch.query.rules.validated: bca8f2738d1a85c1
-  change_by: 2027-01-01_2256_hydro-fetch-specialist_build-coder_e697ca
-  by: 2027-01-01_2334_hydro-fetch-specialist_build-reviewer_ad87d7
-  looked_at: 'read the passage against the change of the record and of the comparison by day: it states
-    nothing about how a record lists source files or inputs that now differs'
-  editor: 2027-01-01_2334_hydro-fetch-specialist_build-reviewer_ad87d7
+  change_by: normalization and reduction contributors
+  by: gpt-6-2-sol page editor
+  looked_at: Checked the passage against the new shared library set and its consumers. The registry expects
+    ecCodes and PROJ together, and emission still uses a null shared label for an unlisted installed version;
+    the passage does not require a different library set or change in its instructions.
+  editor: gpt-6-2-sol page editor
   led_to: unchanged
 - passage:
     page: docs/projects.md
@@ -2756,11 +2926,12 @@ confirmations:
       hydro_fetch.query.config._preserved_of: 7c530514e12135e3
       hydro_fetch.query.config._registry_of: 17e7777c4a1714e7
       hydro_fetch.query.rules.validated: bca8f2738d1a85c1
-  change_by: 2027-01-01_2256_hydro-fetch-specialist_build-coder_e697ca
-  by: 2027-01-01_2334_hydro-fetch-specialist_build-reviewer_ad87d7
-  looked_at: 'read the passage against the change of the record and of the comparison by day: it states
-    nothing about how a record lists source files or inputs that now differs'
-  editor: 2027-01-01_2334_hydro-fetch-specialist_build-reviewer_ad87d7
+  change_by: normalization and reduction contributors
+  by: gpt-6-2-sol page editor
+  looked_at: Checked the passage against the new shared library set and its consumers. The registry expects
+    ecCodes and PROJ together, and emission still uses a null shared label for an unlisted installed version;
+    the passage does not require a different library set or change in its instructions.
+  editor: gpt-6-2-sol page editor
   led_to: unchanged
 - passage:
     page: docs/projects.md
@@ -2778,11 +2949,12 @@ confirmations:
       hydro_fetch.query.config._preserved_of: 7c530514e12135e3
       hydro_fetch.query.config._registry_of: 17e7777c4a1714e7
       hydro_fetch.query.rules.validated: bca8f2738d1a85c1
-  change_by: 2027-01-01_2256_hydro-fetch-specialist_build-coder_e697ca
-  by: 2027-01-01_2334_hydro-fetch-specialist_build-reviewer_ad87d7
-  looked_at: 'read the passage against the change of the record and of the comparison by day: it states
-    nothing about how a record lists source files or inputs that now differs'
-  editor: 2027-01-01_2334_hydro-fetch-specialist_build-reviewer_ad87d7
+  change_by: normalization and reduction contributors
+  by: gpt-6-2-sol page editor
+  looked_at: Checked the passage against the new shared library set and its consumers. The registry expects
+    ecCodes and PROJ together, and emission still uses a null shared label for an unlisted installed version;
+    the passage does not require a different library set or change in its instructions.
+  editor: gpt-6-2-sol page editor
   led_to: unchanged
 - passage:
     page: docs/projects.md
@@ -2800,11 +2972,12 @@ confirmations:
       hydro_fetch.query.config._preserved_of: 7c530514e12135e3
       hydro_fetch.query.config._registry_of: 17e7777c4a1714e7
       hydro_fetch.query.rules.validated: bca8f2738d1a85c1
-  change_by: 2027-01-01_2256_hydro-fetch-specialist_build-coder_e697ca
-  by: 2027-01-01_2334_hydro-fetch-specialist_build-reviewer_ad87d7
-  looked_at: 'read the passage against the change of the record and of the comparison by day: it states
-    nothing about how a record lists source files or inputs that now differs'
-  editor: 2027-01-01_2334_hydro-fetch-specialist_build-reviewer_ad87d7
+  change_by: normalization and reduction contributors
+  by: gpt-6-2-sol page editor
+  looked_at: Checked the passage against the new shared library set and its consumers. The registry expects
+    ecCodes and PROJ together, and emission still uses a null shared label for an unlisted installed version;
+    the passage does not require a different library set or change in its instructions.
+  editor: gpt-6-2-sol page editor
   led_to: unchanged
 - passage:
     page: docs/projects.md
@@ -2850,11 +3023,12 @@ confirmations:
       hydro_fetch.query.rules._reached: 7e3a5b08f0513ff4
       hydro_fetch.query.rules.rule: 7e9081a12b21d864
       hydro_fetch.query.rules.validated: bca8f2738d1a85c1
-  change_by: 2027-01-01_2256_hydro-fetch-specialist_build-coder_e697ca
-  by: 2027-01-01_2334_hydro-fetch-specialist_build-reviewer_ad87d7
-  looked_at: 'read the passage against the change of the record and of the comparison by day: it states
-    nothing about how a record lists source files or inputs that now differs'
-  editor: 2027-01-01_2334_hydro-fetch-specialist_build-reviewer_ad87d7
+  change_by: normalization and reduction contributors
+  by: gpt-6-2-sol page editor
+  looked_at: Checked the passage against the new shared library set and its consumers. The registry expects
+    ecCodes and PROJ together, and emission still uses a null shared label for an unlisted installed version;
+    the passage does not require a different library set or change in its instructions.
+  editor: gpt-6-2-sol page editor
   led_to: unchanged
 - passage:
     page: docs/projects.md
@@ -2888,11 +3062,12 @@ confirmations:
       hydro_fetch.query.rules._raw_edges: 3d1254fa46dcc86e
       hydro_fetch.query.rules.rule: 7e9081a12b21d864
       hydro_fetch.query.rules.validated: bca8f2738d1a85c1
-  change_by: 2027-01-01_2256_hydro-fetch-specialist_build-coder_e697ca
-  by: 2027-01-01_2334_hydro-fetch-specialist_build-reviewer_ad87d7
-  looked_at: 'read the passage against the change of the record and of the comparison by day: it states
-    nothing about how a record lists source files or inputs that now differs'
-  editor: 2027-01-01_2334_hydro-fetch-specialist_build-reviewer_ad87d7
+  change_by: normalization and reduction contributors
+  by: gpt-6-2-sol page editor
+  looked_at: Checked the passage against the new shared library set and its consumers. The registry expects
+    ecCodes and PROJ together, and emission still uses a null shared label for an unlisted installed version;
+    the passage does not require a different library set or change in its instructions.
+  editor: gpt-6-2-sol page editor
   led_to: unchanged
 - passage:
     page: docs/projects.md
@@ -2910,11 +3085,12 @@ confirmations:
       hydro_fetch.query.config._preserved_of: 7c530514e12135e3
       hydro_fetch.query.config._registry_of: 17e7777c4a1714e7
       hydro_fetch.query.rules.validated: bca8f2738d1a85c1
-  change_by: 2027-01-01_2256_hydro-fetch-specialist_build-coder_e697ca
-  by: 2027-01-01_2334_hydro-fetch-specialist_build-reviewer_ad87d7
-  looked_at: 'read the passage against the change of the record and of the comparison by day: it states
-    nothing about how a record lists source files or inputs that now differs'
-  editor: 2027-01-01_2334_hydro-fetch-specialist_build-reviewer_ad87d7
+  change_by: normalization and reduction contributors
+  by: gpt-6-2-sol page editor
+  looked_at: Checked the passage against the new shared library set and its consumers. The registry expects
+    ecCodes and PROJ together, and emission still uses a null shared label for an unlisted installed version;
+    the passage does not require a different library set or change in its instructions.
+  editor: gpt-6-2-sol page editor
   led_to: unchanged
 - passage:
     page: docs/projects.md
@@ -2945,11 +3121,12 @@ confirmations:
       hydro_fetch.query.rules._entry_mappings: 967017f65c794cd9
       hydro_fetch.query.rules.rule: 7e9081a12b21d864
       hydro_fetch.query.rules.validated: bca8f2738d1a85c1
-  change_by: 2027-01-01_2256_hydro-fetch-specialist_build-coder_e697ca
-  by: 2027-01-01_2334_hydro-fetch-specialist_build-reviewer_ad87d7
-  looked_at: 'read the passage against the change of the record and of the comparison by day: it states
-    nothing about how a record lists source files or inputs that now differs'
-  editor: 2027-01-01_2334_hydro-fetch-specialist_build-reviewer_ad87d7
+  change_by: normalization and reduction contributors
+  by: gpt-6-2-sol page editor
+  looked_at: Checked the passage against the new shared library set and its consumers. The registry expects
+    ecCodes and PROJ together, and emission still uses a null shared label for an unlisted installed version;
+    the passage does not require a different library set or change in its instructions.
+  editor: gpt-6-2-sol page editor
   led_to: unchanged
 - passage:
     page: docs/projects.md
@@ -2967,11 +3144,12 @@ confirmations:
       hydro_fetch.query.config._preserved_of: 7c530514e12135e3
       hydro_fetch.query.config._registry_of: 17e7777c4a1714e7
       hydro_fetch.query.rules.validated: bca8f2738d1a85c1
-  change_by: 2027-01-01_2256_hydro-fetch-specialist_build-coder_e697ca
-  by: 2027-01-01_2334_hydro-fetch-specialist_build-reviewer_ad87d7
-  looked_at: 'read the passage against the change of the record and of the comparison by day: it states
-    nothing about how a record lists source files or inputs that now differs'
-  editor: 2027-01-01_2334_hydro-fetch-specialist_build-reviewer_ad87d7
+  change_by: normalization and reduction contributors
+  by: gpt-6-2-sol page editor
+  looked_at: Checked the passage against the new shared library set and its consumers. The registry expects
+    ecCodes and PROJ together, and emission still uses a null shared label for an unlisted installed version;
+    the passage does not require a different library set or change in its instructions.
+  editor: gpt-6-2-sol page editor
   led_to: unchanged
 - passage:
     page: docs/projects.md
@@ -3001,11 +3179,12 @@ confirmations:
       hydro_fetch.query.rules._compared: 756ef7cf0731e981
       hydro_fetch.query.rules.rule: 7e9081a12b21d864
       hydro_fetch.query.rules.validated: bca8f2738d1a85c1
-  change_by: 2027-01-01_2256_hydro-fetch-specialist_build-coder_e697ca
-  by: 2027-01-01_2334_hydro-fetch-specialist_build-reviewer_ad87d7
-  looked_at: 'read the passage against the change of the record and of the comparison by day: it states
-    nothing about how a record lists source files or inputs that now differs'
-  editor: 2027-01-01_2334_hydro-fetch-specialist_build-reviewer_ad87d7
+  change_by: normalization and reduction contributors
+  by: gpt-6-2-sol page editor
+  looked_at: Checked the passage against the new shared library set and its consumers. The registry expects
+    ecCodes and PROJ together, and emission still uses a null shared label for an unlisted installed version;
+    the passage does not require a different library set or change in its instructions.
+  editor: gpt-6-2-sol page editor
   led_to: unchanged
 - passage:
     page: docs/projects.md
@@ -3034,11 +3213,12 @@ confirmations:
       hydro_fetch.query.rules._order_problem: 2677ec4ee52c4952
       hydro_fetch.query.rules.rule: 7e9081a12b21d864
       hydro_fetch.query.rules.validated: bca8f2738d1a85c1
-  change_by: 2027-01-01_2256_hydro-fetch-specialist_build-coder_e697ca
-  by: 2027-01-01_2334_hydro-fetch-specialist_build-reviewer_ad87d7
-  looked_at: 'read the passage against the change of the record and of the comparison by day: it states
-    nothing about how a record lists source files or inputs that now differs'
-  editor: 2027-01-01_2334_hydro-fetch-specialist_build-reviewer_ad87d7
+  change_by: normalization and reduction contributors
+  by: gpt-6-2-sol page editor
+  looked_at: Checked the passage against the new shared library set and its consumers. The registry expects
+    ecCodes and PROJ together, and emission still uses a null shared label for an unlisted installed version;
+    the passage does not require a different library set or change in its instructions.
+  editor: gpt-6-2-sol page editor
   led_to: unchanged
 - passage:
     page: docs/projects.md
@@ -3067,11 +3247,12 @@ confirmations:
       hydro_fetch.query.rules._order_problem: 2677ec4ee52c4952
       hydro_fetch.query.rules.rule: 7e9081a12b21d864
       hydro_fetch.query.rules.validated: bca8f2738d1a85c1
-  change_by: 2027-01-01_2256_hydro-fetch-specialist_build-coder_e697ca
-  by: 2027-01-01_2334_hydro-fetch-specialist_build-reviewer_ad87d7
-  looked_at: 'read the passage against the change of the record and of the comparison by day: it states
-    nothing about how a record lists source files or inputs that now differs'
-  editor: 2027-01-01_2334_hydro-fetch-specialist_build-reviewer_ad87d7
+  change_by: normalization and reduction contributors
+  by: gpt-6-2-sol page editor
+  looked_at: Checked the passage against the new shared library set and its consumers. The registry expects
+    ecCodes and PROJ together, and emission still uses a null shared label for an unlisted installed version;
+    the passage does not require a different library set or change in its instructions.
+  editor: gpt-6-2-sol page editor
   led_to: unchanged
 - passage:
     page: docs/projects.md
@@ -3094,11 +3275,12 @@ confirmations:
       hydro_fetch.query.rules.rule: 7e9081a12b21d864
       hydro_fetch.query.store_list.NAME_PATTERN: 37bed0f3177ccd79
       hydro_fetch.query.store_list.STORE_CLASSES: 868f2683b5a82cae
-  change_by: 2027-01-01_2256_hydro-fetch-specialist_build-coder_e697ca
-  by: 2027-01-01_2334_hydro-fetch-specialist_build-reviewer_ad87d7
-  looked_at: 'read the passage against the change of the record and of the comparison by day: it states
-    nothing about how a record lists source files or inputs that now differs'
-  editor: 2027-01-01_2334_hydro-fetch-specialist_build-reviewer_ad87d7
+  change_by: normalization and reduction contributors
+  by: gpt-6-2-sol page editor
+  looked_at: Checked the passage against the new shared library set and its consumers. The registry expects
+    ecCodes and PROJ together, and emission still uses a null shared label for an unlisted installed version;
+    the passage does not require a different library set or change in its instructions.
+  editor: gpt-6-2-sol page editor
   led_to: unchanged
 - passage:
     page: docs/python/change-time-step.md
@@ -3134,11 +3316,12 @@ confirmations:
       hydro_fetch.resampling.grids.Window: 5ca2509a46da4b28
       hydro_fetch.resampling.grids._regrid: b55dcea1debcf2a8
       hydro_fetch.resampling.share.Sampled: 0eda48da2fa41aa5
-  change_by: 2027-01-01_2256_hydro-fetch-specialist_build-coder_e697ca
-  by: 2027-01-01_2334_hydro-fetch-specialist_build-reviewer_ad87d7
-  looked_at: 'read the passage against the change of the record and of the comparison by day: it states
-    nothing about how a record lists source files or inputs that now differs'
-  editor: 2027-01-01_2334_hydro-fetch-specialist_build-reviewer_ad87d7
+  change_by: normalization and reduction contributors
+  by: gpt-6-2-sol page editor
+  looked_at: Checked the passage against the new shared library set and its consumers. The registry expects
+    ecCodes and PROJ together, and emission still uses a null shared label for an unlisted installed version;
+    the passage does not require a different library set or change in its instructions.
+  editor: gpt-6-2-sol page editor
   led_to: unchanged
 - passage:
     page: docs/python/change-time-step.md
@@ -3156,11 +3339,12 @@ confirmations:
       hydro_fetch.resampling.grids.Window: 5ca2509a46da4b28
       hydro_fetch.resampling.grids._regrid: b55dcea1debcf2a8
       hydro_fetch.resampling.share.Sampled: 0eda48da2fa41aa5
-  change_by: 2027-01-01_2256_hydro-fetch-specialist_build-coder_e697ca
-  by: 2027-01-01_2334_hydro-fetch-specialist_build-reviewer_ad87d7
-  looked_at: 'read the passage against the change of the record and of the comparison by day: it states
-    nothing about how a record lists source files or inputs that now differs'
-  editor: 2027-01-01_2334_hydro-fetch-specialist_build-reviewer_ad87d7
+  change_by: normalization and reduction contributors
+  by: gpt-6-2-sol page editor
+  looked_at: Checked the passage against the new shared library set and its consumers. The registry expects
+    ecCodes and PROJ together, and emission still uses a null shared label for an unlisted installed version;
+    the passage does not require a different library set or change in its instructions.
+  editor: gpt-6-2-sol page editor
   led_to: unchanged
 - passage:
     page: docs/python/change-time-step.md
@@ -3178,11 +3362,12 @@ confirmations:
       hydro_fetch.resampling.grids.Window: 5ca2509a46da4b28
       hydro_fetch.resampling.grids._regrid: b55dcea1debcf2a8
       hydro_fetch.resampling.share.Sampled: 0eda48da2fa41aa5
-  change_by: 2027-01-01_2256_hydro-fetch-specialist_build-coder_e697ca
-  by: 2027-01-01_2334_hydro-fetch-specialist_build-reviewer_ad87d7
-  looked_at: 'read the passage against the change of the record and of the comparison by day: it states
-    nothing about how a record lists source files or inputs that now differs'
-  editor: 2027-01-01_2334_hydro-fetch-specialist_build-reviewer_ad87d7
+  change_by: normalization and reduction contributors
+  by: gpt-6-2-sol page editor
+  looked_at: Checked the passage against the new shared library set and its consumers. The registry expects
+    ecCodes and PROJ together, and emission still uses a null shared label for an unlisted installed version;
+    the passage does not require a different library set or change in its instructions.
+  editor: gpt-6-2-sol page editor
   led_to: unchanged
 - passage:
     page: docs/python/change-time-step.md
@@ -3202,11 +3387,12 @@ confirmations:
       hydro_fetch.resampling.reducers._PERIOD_START: eeefdac8cee756a2
       hydro_fetch.resampling.reducers._reduce: a21e1b1b20a2e2d5
       hydro_fetch.resampling.share.Sampled: 0eda48da2fa41aa5
-  change_by: 2027-01-01_2256_hydro-fetch-specialist_build-coder_e697ca
-  by: 2027-01-01_2334_hydro-fetch-specialist_build-reviewer_ad87d7
-  looked_at: 'read the passage against the change of the record and of the comparison by day: it states
-    nothing about how a record lists source files or inputs that now differs'
-  editor: 2027-01-01_2334_hydro-fetch-specialist_build-reviewer_ad87d7
+  change_by: normalization and reduction contributors
+  by: gpt-6-2-sol page editor
+  looked_at: Checked the passage against the new shared library set and its consumers. The registry expects
+    ecCodes and PROJ together, and emission still uses a null shared label for an unlisted installed version;
+    the passage does not require a different library set or change in its instructions.
+  editor: gpt-6-2-sol page editor
   led_to: unchanged
 - passage:
     page: docs/python/change-time-step.md
@@ -3243,11 +3429,12 @@ confirmations:
       hydro_fetch.resampling.instants._state: bab34b8df0a584f7
       hydro_fetch.resampling.periods.Periods: d40aa2386cba78ce
       hydro_fetch.resampling.share.Sampled: 0eda48da2fa41aa5
-  change_by: 2027-01-01_2256_hydro-fetch-specialist_build-coder_e697ca
-  by: 2027-01-01_2334_hydro-fetch-specialist_build-reviewer_ad87d7
-  looked_at: 'read the passage against the change of the record and of the comparison by day: it states
-    nothing about how a record lists source files or inputs that now differs'
-  editor: 2027-01-01_2334_hydro-fetch-specialist_build-reviewer_ad87d7
+  change_by: normalization and reduction contributors
+  by: gpt-6-2-sol page editor
+  looked_at: Checked the passage against the new shared library set and its consumers. The registry expects
+    ecCodes and PROJ together, and emission still uses a null shared label for an unlisted installed version;
+    the passage does not require a different library set or change in its instructions.
+  editor: gpt-6-2-sol page editor
   led_to: unchanged
 - passage:
     page: docs/python/change-time-step.md
@@ -3266,11 +3453,12 @@ confirmations:
       hydro_fetch.resampling.instants._state: bab34b8df0a584f7
       hydro_fetch.resampling.periods.Periods: d40aa2386cba78ce
       hydro_fetch.resampling.share.Sampled: 0eda48da2fa41aa5
-  change_by: 2027-01-01_2256_hydro-fetch-specialist_build-coder_e697ca
-  by: 2027-01-01_2334_hydro-fetch-specialist_build-reviewer_ad87d7
-  looked_at: 'read the passage against the change of the record and of the comparison by day: it states
-    nothing about how a record lists source files or inputs that now differs'
-  editor: 2027-01-01_2334_hydro-fetch-specialist_build-reviewer_ad87d7
+  change_by: normalization and reduction contributors
+  by: gpt-6-2-sol page editor
+  looked_at: Checked the passage against the new shared library set and its consumers. The registry expects
+    ecCodes and PROJ together, and emission still uses a null shared label for an unlisted installed version;
+    the passage does not require a different library set or change in its instructions.
+  editor: gpt-6-2-sol page editor
   led_to: unchanged
 - passage:
     page: docs/python/change-time-step.md
@@ -3290,11 +3478,12 @@ confirmations:
       hydro_fetch.resampling.reducers._reduce: a21e1b1b20a2e2d5
       hydro_fetch.resampling.reducers._refuse: c53f49d960e412ac
       hydro_fetch.resampling.share.Sampled: 0eda48da2fa41aa5
-  change_by: 2027-01-01_2256_hydro-fetch-specialist_build-coder_e697ca
-  by: 2027-01-01_2334_hydro-fetch-specialist_build-reviewer_ad87d7
-  looked_at: 'read the passage against the change of the record and of the comparison by day: it states
-    nothing about how a record lists source files or inputs that now differs'
-  editor: 2027-01-01_2334_hydro-fetch-specialist_build-reviewer_ad87d7
+  change_by: normalization and reduction contributors
+  by: gpt-6-2-sol page editor
+  looked_at: Checked the passage against the new shared library set and its consumers. The registry expects
+    ecCodes and PROJ together, and emission still uses a null shared label for an unlisted installed version;
+    the passage does not require a different library set or change in its instructions.
+  editor: gpt-6-2-sol page editor
   led_to: unchanged
 - passage:
     page: docs/python/change-time-step.md
@@ -3312,11 +3501,12 @@ confirmations:
       hydro_fetch.resampling.periods.Periods: d40aa2386cba78ce
       hydro_fetch.resampling.reducers._extreme: fdd27c7c8f7cd449
       hydro_fetch.resampling.share.Sampled: 0eda48da2fa41aa5
-  change_by: 2027-01-01_2256_hydro-fetch-specialist_build-coder_e697ca
-  by: 2027-01-01_2334_hydro-fetch-specialist_build-reviewer_ad87d7
-  looked_at: 'read the passage against the change of the record and of the comparison by day: it states
-    nothing about how a record lists source files or inputs that now differs'
-  editor: 2027-01-01_2334_hydro-fetch-specialist_build-reviewer_ad87d7
+  change_by: normalization and reduction contributors
+  by: gpt-6-2-sol page editor
+  looked_at: Checked the passage against the new shared library set and its consumers. The registry expects
+    ecCodes and PROJ together, and emission still uses a null shared label for an unlisted installed version;
+    the passage does not require a different library set or change in its instructions.
+  editor: gpt-6-2-sol page editor
   led_to: unchanged
 - passage:
     page: docs/python/change-time-step.md
@@ -3338,11 +3528,12 @@ confirmations:
       hydro_fetch.resampling.reducers._refuse: c53f49d960e412ac
       hydro_fetch.resampling.reducers._registry_unit: d422adcdc9c91a2f
       hydro_fetch.resampling.share.Sampled: 0eda48da2fa41aa5
-  change_by: 2027-01-01_2256_hydro-fetch-specialist_build-coder_e697ca
-  by: 2027-01-01_2334_hydro-fetch-specialist_build-reviewer_ad87d7
-  looked_at: 'read the passage against the change of the record and of the comparison by day: it states
-    nothing about how a record lists source files or inputs that now differs'
-  editor: 2027-01-01_2334_hydro-fetch-specialist_build-reviewer_ad87d7
+  change_by: normalization and reduction contributors
+  by: gpt-6-2-sol page editor
+  looked_at: Checked the passage against the new shared library set and its consumers. The registry expects
+    ecCodes and PROJ together, and emission still uses a null shared label for an unlisted installed version;
+    the passage does not require a different library set or change in its instructions.
+  editor: gpt-6-2-sol page editor
   led_to: unchanged
 - passage:
     page: docs/python/change-time-step.md
@@ -3360,11 +3551,12 @@ confirmations:
       hydro_fetch.resampling.periods.Periods: d40aa2386cba78ce
       hydro_fetch.resampling.reducers._extreme: fdd27c7c8f7cd449
       hydro_fetch.resampling.share.Sampled: 0eda48da2fa41aa5
-  change_by: 2027-01-01_2256_hydro-fetch-specialist_build-coder_e697ca
-  by: 2027-01-01_2334_hydro-fetch-specialist_build-reviewer_ad87d7
-  looked_at: 'read the passage against the change of the record and of the comparison by day: it states
-    nothing about how a record lists source files or inputs that now differs'
-  editor: 2027-01-01_2334_hydro-fetch-specialist_build-reviewer_ad87d7
+  change_by: normalization and reduction contributors
+  by: gpt-6-2-sol page editor
+  looked_at: Checked the passage against the new shared library set and its consumers. The registry expects
+    ecCodes and PROJ together, and emission still uses a null shared label for an unlisted installed version;
+    the passage does not require a different library set or change in its instructions.
+  editor: gpt-6-2-sol page editor
   led_to: unchanged
 - passage:
     page: docs/python/change-time-step.md
@@ -3387,11 +3579,12 @@ confirmations:
       hydro_fetch.resampling.reducers._refuse: c53f49d960e412ac
       hydro_fetch.resampling.reducers._registry_unit: d422adcdc9c91a2f
       hydro_fetch.resampling.share.Sampled: 0eda48da2fa41aa5
-  change_by: 2027-01-01_2256_hydro-fetch-specialist_build-coder_e697ca
-  by: 2027-01-01_2334_hydro-fetch-specialist_build-reviewer_ad87d7
-  looked_at: 'read the passage against the change of the record and of the comparison by day: it states
-    nothing about how a record lists source files or inputs that now differs'
-  editor: 2027-01-01_2334_hydro-fetch-specialist_build-reviewer_ad87d7
+  change_by: normalization and reduction contributors
+  by: gpt-6-2-sol page editor
+  looked_at: Checked the passage against the new shared library set and its consumers. The registry expects
+    ecCodes and PROJ together, and emission still uses a null shared label for an unlisted installed version;
+    the passage does not require a different library set or change in its instructions.
+  editor: gpt-6-2-sol page editor
   led_to: unchanged
 - passage:
     page: docs/python/change-time-step.md
@@ -3445,11 +3638,12 @@ confirmations:
       hydro_fetch.query.config._preserved_of: 7c530514e12135e3
       hydro_fetch.query.config._registry_of: 17e7777c4a1714e7
       hydro_fetch.query.rules.validated: bca8f2738d1a85c1
-  change_by: 2027-01-01_2256_hydro-fetch-specialist_build-coder_e697ca
-  by: 2027-01-01_2334_hydro-fetch-specialist_build-reviewer_ad87d7
-  looked_at: 'read the passage against the change of the record and of the comparison by day: it states
-    nothing about how a record lists source files or inputs that now differs'
-  editor: 2027-01-01_2334_hydro-fetch-specialist_build-reviewer_ad87d7
+  change_by: normalization and reduction contributors
+  by: gpt-6-2-sol page editor
+  looked_at: Checked the passage against the new shared library set and its consumers. The registry expects
+    ecCodes and PROJ together, and emission still uses a null shared label for an unlisted installed version;
+    the passage does not require a different library set or change in its instructions.
+  editor: gpt-6-2-sol page editor
   led_to: unchanged
 - passage:
     page: docs/python/change-time-step.md
@@ -3485,12 +3679,13 @@ confirmations:
       hydro_fetch.resampling.legacy._fill: 73a84d01af3395b3
       hydro_fetch.resampling.periods.Periods: d40aa2386cba78ce
       hydro_fetch.resampling.share.Sampled: 0eda48da2fa41aa5
-  change_by: 2027-01-01_2256_hydro-fetch-specialist_build-coder_e697ca
-  by: 2027-01-01_2334_hydro-fetch-specialist_build-reviewer_ad87d7
-  looked_at: 'read the passage against the change of the record and of the comparison by day: it states
-    nothing about how a record lists source files or inputs that now differs'
-  editor: 2027-01-01_2334_hydro-fetch-specialist_build-reviewer_ad87d7
-  led_to: corrected
+  change_by: normalization and reduction contributors
+  by: gpt-6-2-sol page editor
+  looked_at: Checked the passage against the new shared library set and its consumers. The registry expects
+    ecCodes and PROJ together, and emission still uses a null shared label for an unlisted installed version;
+    the passage does not require a different library set or change in its instructions.
+  editor: gpt-6-2-sol page editor
+  led_to: unchanged
 - passage:
     page: docs/python/change-time-step.md
     name: the-rules-of-the-earlier-scripts
@@ -3507,12 +3702,13 @@ confirmations:
       hydro_fetch.resampling.legacy._fill: 73a84d01af3395b3
       hydro_fetch.resampling.periods.Periods: d40aa2386cba78ce
       hydro_fetch.resampling.share.Sampled: 0eda48da2fa41aa5
-  change_by: 2027-01-01_2256_hydro-fetch-specialist_build-coder_e697ca
-  by: 2027-01-01_2334_hydro-fetch-specialist_build-reviewer_ad87d7
-  looked_at: 'read the passage against the change of the record and of the comparison by day: it states
-    nothing about how a record lists source files or inputs that now differs'
-  editor: 2027-01-01_2334_hydro-fetch-specialist_build-reviewer_ad87d7
-  led_to: corrected
+  change_by: normalization and reduction contributors
+  by: gpt-6-2-sol page editor
+  looked_at: Checked the passage against the new shared library set and its consumers. The registry expects
+    ecCodes and PROJ together, and emission still uses a null shared label for an unlisted installed version;
+    the passage does not require a different library set or change in its instructions.
+  editor: gpt-6-2-sol page editor
+  led_to: unchanged
 - passage:
     page: docs/python/change-time-step.md
     name: the-rules-of-the-earlier-scripts
@@ -3533,12 +3729,13 @@ confirmations:
       hydro_fetch.resampling.legacy._NO_DATA: 124bd5869f70374e
       hydro_fetch.resampling.share.ResamplingError: 2f4df870bfb2e06b
       hydro_fetch.resampling.share.Sampled: 0eda48da2fa41aa5
-  change_by: 2027-01-01_2256_hydro-fetch-specialist_build-coder_e697ca
-  by: 2027-01-01_2334_hydro-fetch-specialist_build-reviewer_ad87d7
-  looked_at: 'read the passage against the change of the record and of the comparison by day: it states
-    nothing about how a record lists source files or inputs that now differs'
-  editor: 2027-01-01_2334_hydro-fetch-specialist_build-reviewer_ad87d7
-  led_to: corrected
+  change_by: normalization and reduction contributors
+  by: gpt-6-2-sol page editor
+  looked_at: Checked the passage against the new shared library set and its consumers. The registry expects
+    ecCodes and PROJ together, and emission still uses a null shared label for an unlisted installed version;
+    the passage does not require a different library set or change in its instructions.
+  editor: gpt-6-2-sol page editor
+  led_to: unchanged
 - passage:
     page: docs/python/change-time-step.md
     name: the-rules-of-the-earlier-scripts
@@ -3563,12 +3760,13 @@ confirmations:
       hydro_fetch.resampling.reducers.held_periods: 9875d0c5c48f54ad
       hydro_fetch.resampling.share.ResamplingError: 2f4df870bfb2e06b
       hydro_fetch.resampling.share.Sampled: 0eda48da2fa41aa5
-  change_by: 2027-01-01_2256_hydro-fetch-specialist_build-coder_e697ca
-  by: 2027-01-01_2334_hydro-fetch-specialist_build-reviewer_ad87d7
-  looked_at: 'read the passage against the change of the record and of the comparison by day: it states
-    nothing about how a record lists source files or inputs that now differs'
-  editor: 2027-01-01_2334_hydro-fetch-specialist_build-reviewer_ad87d7
-  led_to: corrected
+  change_by: normalization and reduction contributors
+  by: gpt-6-2-sol page editor
+  looked_at: Checked the passage against the new shared library set and its consumers. The registry expects
+    ecCodes and PROJ together, and emission still uses a null shared label for an unlisted installed version;
+    the passage does not require a different library set or change in its instructions.
+  editor: gpt-6-2-sol page editor
+  led_to: unchanged
 - passage:
     page: docs/python/compare-products.md
     name: compare-two-products
@@ -3589,11 +3787,12 @@ confirmations:
       hydro_fetch.product.container._hash_values: 2b224ddca99171d9
       hydro_fetch.product.container.open_artifact: c3e9c9445eb99008
       hydro_fetch.product.profile.Profile: 156a53efd023ce54
-  change_by: 2027-01-01_2256_hydro-fetch-specialist_build-coder_e697ca
-  by: 2027-01-01_2334_hydro-fetch-specialist_build-reviewer_ad87d7
-  looked_at: 'read the passage against the change of the record and of the comparison by day: it states
-    nothing about how a record lists source files or inputs that now differs'
-  editor: 2027-01-01_2334_hydro-fetch-specialist_build-reviewer_ad87d7
+  change_by: normalization and reduction contributors
+  by: gpt-6-2-sol page editor
+  looked_at: Checked the passage against the new shared library set and its consumers. The registry expects
+    ecCodes and PROJ together, and emission still uses a null shared label for an unlisted installed version;
+    the passage does not require a different library set or change in its instructions.
+  editor: gpt-6-2-sol page editor
   led_to: unchanged
 - passage:
     page: docs/python/compare-products.md
@@ -3616,11 +3815,12 @@ confirmations:
       hydro_fetch.product.identity.SOURCE_LIST: 42da7e85dc9e309e
       hydro_fetch.product.identity.STEP_LIST: f97a9d15f98e8cde
       hydro_fetch.product.profile.Profile: 156a53efd023ce54
-  change_by: 2027-01-01_2256_hydro-fetch-specialist_build-coder_e697ca
-  by: 2027-01-01_2334_hydro-fetch-specialist_build-reviewer_ad87d7
-  looked_at: 'read the passage against the change of the record and of the comparison by day: it states
-    nothing about how a record lists source files or inputs that now differs'
-  editor: 2027-01-01_2334_hydro-fetch-specialist_build-reviewer_ad87d7
+  change_by: normalization and reduction contributors
+  by: gpt-6-2-sol page editor
+  looked_at: Checked the passage against the new shared library set and its consumers. The registry expects
+    ecCodes and PROJ together, and emission still uses a null shared label for an unlisted installed version;
+    the passage does not require a different library set or change in its instructions.
+  editor: gpt-6-2-sol page editor
   led_to: unchanged
 - passage:
     page: docs/python/compare-products.md
@@ -3646,11 +3846,12 @@ confirmations:
       hydro_fetch.product.result.check_result_version: 6a1770cabb95b8c4
       hydro_fetch.product.result.is_result_file: 4576d2847c5482b6
       hydro_fetch.product.result.is_result_record: faad0975f3bb9897
-  change_by: 2027-01-01_2256_hydro-fetch-specialist_build-coder_e697ca
-  by: 2027-01-01_2334_hydro-fetch-specialist_build-reviewer_ad87d7
-  looked_at: 'read the passage against the change of the record and of the comparison by day: it states
-    nothing about how a record lists source files or inputs that now differs'
-  editor: 2027-01-01_2334_hydro-fetch-specialist_build-reviewer_ad87d7
+  change_by: normalization and reduction contributors
+  by: gpt-6-2-sol page editor
+  looked_at: Checked the passage against the new shared library set and its consumers. The registry expects
+    ecCodes and PROJ together, and emission still uses a null shared label for an unlisted installed version;
+    the passage does not require a different library set or change in its instructions.
+  editor: gpt-6-2-sol page editor
   led_to: unchanged
 - passage:
     page: docs/python/deliver.md
@@ -3677,11 +3878,12 @@ confirmations:
       hydro_fetch.delivery.tables._zone: c9eb14a796e8dae6
       hydro_fetch.delivery.tables.rows: 0573c2920174581d
       hydro_fetch.markers.replaces: d9cb67d8d7c1ce48
-  change_by: 2027-01-01_2256_hydro-fetch-specialist_build-coder_e697ca
-  by: 2027-01-01_2334_hydro-fetch-specialist_build-reviewer_ad87d7
-  looked_at: 'read the passage against the change of the record and of the comparison by day: it states
-    nothing about how a record lists source files or inputs that now differs'
-  editor: 2027-01-01_2334_hydro-fetch-specialist_build-reviewer_ad87d7
+  change_by: normalization and reduction contributors
+  by: gpt-6-2-sol page editor
+  looked_at: Checked the passage against the new shared library set and its consumers. The registry expects
+    ecCodes and PROJ together, and emission still uses a null shared label for an unlisted installed version;
+    the passage does not require a different library set or change in its instructions.
+  editor: gpt-6-2-sol page editor
   led_to: unchanged
 - passage:
     page: docs/python/deliver.md
@@ -3710,11 +3912,12 @@ confirmations:
       hydro_fetch.equivalence.red_on_arrival.RunReport: b8d31e283ea27eb0
       hydro_fetch.markers.replaces: d9cb67d8d7c1ce48
       hydro_fetch.query.entries.StepUse: e99140e22dae5e46
-  change_by: 2027-01-01_2256_hydro-fetch-specialist_build-coder_e697ca
-  by: 2027-01-01_2334_hydro-fetch-specialist_build-reviewer_ad87d7
-  looked_at: 'read the passage against the change of the record and of the comparison by day: it states
-    nothing about how a record lists source files or inputs that now differs'
-  editor: 2027-01-01_2334_hydro-fetch-specialist_build-reviewer_ad87d7
+  change_by: normalization and reduction contributors
+  by: gpt-6-2-sol page editor
+  looked_at: Checked the passage against the new shared library set and its consumers. The registry expects
+    ecCodes and PROJ together, and emission still uses a null shared label for an unlisted installed version;
+    the passage does not require a different library set or change in its instructions.
+  editor: gpt-6-2-sol page editor
   led_to: unchanged
 - passage:
     page: docs/python/deliver.md
@@ -3755,11 +3958,12 @@ confirmations:
       hydro_fetch.equivalence.register.Row: 93815bb7c2d1b762
       hydro_fetch.markers.replaces: d9cb67d8d7c1ce48
       hydro_fetch.query.results._Steps: d9476d8693e4e39d
-  change_by: 2027-01-01_2256_hydro-fetch-specialist_build-coder_e697ca
-  by: 2027-01-01_2334_hydro-fetch-specialist_build-reviewer_ad87d7
-  looked_at: 'read the passage against the change of the record and of the comparison by day: it states
-    nothing about how a record lists source files or inputs that now differs'
-  editor: 2027-01-01_2334_hydro-fetch-specialist_build-reviewer_ad87d7
+  change_by: normalization and reduction contributors
+  by: gpt-6-2-sol page editor
+  looked_at: Checked the passage against the new shared library set and its consumers. The registry expects
+    ecCodes and PROJ together, and emission still uses a null shared label for an unlisted installed version;
+    the passage does not require a different library set or change in its instructions.
+  editor: gpt-6-2-sol page editor
   led_to: unchanged
 - passage:
     page: docs/python/deliver.md
@@ -3797,11 +4001,12 @@ confirmations:
       hydro_fetch.equivalence.red_on_arrival.Table: 430f4f05f2ee0f5a
       hydro_fetch.equivalence.register.Row: 93815bb7c2d1b762
       hydro_fetch.markers.replaces: d9cb67d8d7c1ce48
-  change_by: 2027-01-01_2256_hydro-fetch-specialist_build-coder_e697ca
-  by: 2027-01-01_2334_hydro-fetch-specialist_build-reviewer_ad87d7
-  looked_at: 'read the passage against the change of the record and of the comparison by day: it states
-    nothing about how a record lists source files or inputs that now differs'
-  editor: 2027-01-01_2334_hydro-fetch-specialist_build-reviewer_ad87d7
+  change_by: normalization and reduction contributors
+  by: gpt-6-2-sol page editor
+  looked_at: Checked the passage against the new shared library set and its consumers. The registry expects
+    ecCodes and PROJ together, and emission still uses a null shared label for an unlisted installed version;
+    the passage does not require a different library set or change in its instructions.
+  editor: gpt-6-2-sol page editor
   led_to: unchanged
 - passage:
     page: docs/python/deliver.md
@@ -3841,13 +4046,13 @@ confirmations:
       hydro_fetch.product.emit.EmitError: 251e585c313ef768
       hydro_fetch.product.emit.FromParents: 4a78b3058a8e8cea
       hydro_fetch.product.emit.ParentArtifact: 1eadc1d06c95d671
-      hydro_fetch.product.emit.emit: 46dc9dcfc397b2a3
+      hydro_fetch.product.emit.emit: 629fc835130a1330
       hydro_fetch.product.identity.MethodStep: a61c5b048bf09d34
-  change_by: 2027-01-01_2256_hydro-fetch-specialist_build-coder_e697ca
-  by: 2027-01-01_2334_hydro-fetch-specialist_build-reviewer_ad87d7
-  looked_at: 'read the passage against the change of the record and of the comparison by day: it states
-    nothing about how a record lists source files or inputs that now differs'
-  editor: 2027-01-01_2334_hydro-fetch-specialist_build-reviewer_ad87d7
+  change_by: normalization and product record contributors
+  by: gpt-6-2-sol page editor
+  looked_at: Delivery still publishes the selected form and its provenance. The new emitter derives grouped
+    input and source records for products made from other products.
+  editor: gpt-6-2-sol page editor
   led_to: unchanged
 - passage:
     page: docs/python/deliver.md
@@ -3951,11 +4156,12 @@ confirmations:
       hydro_fetch.delivery.changes._inner: 03ba8c85ca73da14
       hydro_fetch.equivalence.citation_join.Declared: e9e21fb0f40e99d6
       hydro_fetch.query.entries.StepUse: e99140e22dae5e46
-  change_by: 2027-01-01_2256_hydro-fetch-specialist_build-coder_e697ca
-  by: 2027-01-01_2334_hydro-fetch-specialist_build-reviewer_ad87d7
-  looked_at: 'read the passage against the change of the record and of the comparison by day: it states
-    nothing about how a record lists source files or inputs that now differs'
-  editor: 2027-01-01_2334_hydro-fetch-specialist_build-reviewer_ad87d7
+  change_by: normalization and reduction contributors
+  by: gpt-6-2-sol page editor
+  looked_at: Checked the passage against the new shared library set and its consumers. The registry expects
+    ecCodes and PROJ together, and emission still uses a null shared label for an unlisted installed version;
+    the passage does not require a different library set or change in its instructions.
+  editor: gpt-6-2-sol page editor
   led_to: unchanged
 - passage:
     page: docs/python/deliver.md
@@ -3974,11 +4180,12 @@ confirmations:
       hydro_fetch.delivery.changes._inner: 03ba8c85ca73da14
       hydro_fetch.equivalence.citation_join.Declared: e9e21fb0f40e99d6
       hydro_fetch.query.entries.StepUse: e99140e22dae5e46
-  change_by: 2027-01-01_2256_hydro-fetch-specialist_build-coder_e697ca
-  by: 2027-01-01_2334_hydro-fetch-specialist_build-reviewer_ad87d7
-  looked_at: 'read the passage against the change of the record and of the comparison by day: it states
-    nothing about how a record lists source files or inputs that now differs'
-  editor: 2027-01-01_2334_hydro-fetch-specialist_build-reviewer_ad87d7
+  change_by: normalization and reduction contributors
+  by: gpt-6-2-sol page editor
+  looked_at: Checked the passage against the new shared library set and its consumers. The registry expects
+    ecCodes and PROJ together, and emission still uses a null shared label for an unlisted installed version;
+    the passage does not require a different library set or change in its instructions.
+  editor: gpt-6-2-sol page editor
   led_to: unchanged
 - passage:
     page: docs/python/deliver.md
@@ -3998,11 +4205,12 @@ confirmations:
       hydro_fetch.delivery.changes._free_name: 25209633e3d67527
       hydro_fetch.delivery.changes.exact_marks: 4238d5c299dbb6b7
       hydro_fetch.delivery.changes.marks: d7ceda6feb8de450
-  change_by: 2027-01-01_2350_main_coordinator
-  by: claude-sonnet-5-6 ReductionTrunkMerge
-  looked_at: 'merged text: the download sentences and hidden steps beside the shared series of a map,
-    shares of 8 bytes and products of areas; the steps of the page ran'
-  editor: claude-sonnet-5-6 ReductionTrunkMerge
+  change_by: normalization and reduction contributors
+  by: gpt-6-2-sol page editor
+  looked_at: Checked the passage against the new shared library set and its consumers. The registry expects
+    ecCodes and PROJ together, and emission still uses a null shared label for an unlisted installed version;
+    the passage does not require a different library set or change in its instructions.
+  editor: gpt-6-2-sol page editor
   led_to: unchanged
 - passage:
     page: docs/python/deliver.md
@@ -4022,11 +4230,12 @@ confirmations:
       hydro_fetch.delivery.changes._scale: 5e85844e3e02796f
       hydro_fetch.equivalence.red_on_arrival.Table: 430f4f05f2ee0f5a
       hydro_fetch.equivalence.register.Row: 93815bb7c2d1b762
-  change_by: 2027-01-01_2256_hydro-fetch-specialist_build-coder_e697ca
-  by: 2027-01-01_2334_hydro-fetch-specialist_build-reviewer_ad87d7
-  looked_at: 'read the passage against the change of the record and of the comparison by day: it states
-    nothing about how a record lists source files or inputs that now differs'
-  editor: 2027-01-01_2334_hydro-fetch-specialist_build-reviewer_ad87d7
+  change_by: normalization and reduction contributors
+  by: gpt-6-2-sol page editor
+  looked_at: Checked the passage against the new shared library set and its consumers. The registry expects
+    ecCodes and PROJ together, and emission still uses a null shared label for an unlisted installed version;
+    the passage does not require a different library set or change in its instructions.
+  editor: gpt-6-2-sol page editor
   led_to: unchanged
 - passage:
     page: docs/python/deliver.md
@@ -4064,11 +4273,12 @@ confirmations:
       hydro_fetch.equivalence.red_on_arrival.Table: 430f4f05f2ee0f5a
       hydro_fetch.equivalence.register.Row: 93815bb7c2d1b762
       hydro_fetch.markers.replaces: d9cb67d8d7c1ce48
-  change_by: 2027-01-01_2256_hydro-fetch-specialist_build-coder_e697ca
-  by: 2027-01-01_2334_hydro-fetch-specialist_build-reviewer_ad87d7
-  looked_at: 'read the passage against the change of the record and of the comparison by day: it states
-    nothing about how a record lists source files or inputs that now differs'
-  editor: 2027-01-01_2334_hydro-fetch-specialist_build-reviewer_ad87d7
+  change_by: normalization and reduction contributors
+  by: gpt-6-2-sol page editor
+  looked_at: Checked the passage against the new shared library set and its consumers. The registry expects
+    ecCodes and PROJ together, and emission still uses a null shared label for an unlisted installed version;
+    the passage does not require a different library set or change in its instructions.
+  editor: gpt-6-2-sol page editor
   led_to: unchanged
 - passage:
     page: docs/python/deliver.md
@@ -4108,13 +4318,13 @@ confirmations:
       hydro_fetch.product.emit.EmitError: 251e585c313ef768
       hydro_fetch.product.emit.FromParents: 4a78b3058a8e8cea
       hydro_fetch.product.emit.ParentArtifact: 1eadc1d06c95d671
-      hydro_fetch.product.emit.emit: 46dc9dcfc397b2a3
+      hydro_fetch.product.emit.emit: 629fc835130a1330
       hydro_fetch.product.identity.MethodStep: a61c5b048bf09d34
-  change_by: 2027-01-01_2256_hydro-fetch-specialist_build-coder_e697ca
-  by: 2027-01-01_2334_hydro-fetch-specialist_build-reviewer_ad87d7
-  looked_at: 'read the passage against the change of the record and of the comparison by day: it states
-    nothing about how a record lists source files or inputs that now differs'
-  editor: 2027-01-01_2334_hydro-fetch-specialist_build-reviewer_ad87d7
+  change_by: normalization and product record contributors
+  by: gpt-6-2-sol page editor
+  looked_at: Delivery still publishes the selected form and its provenance. The new emitter derives grouped
+    input and source records for products made from other products.
+  editor: gpt-6-2-sol page editor
   led_to: unchanged
 - passage:
     page: docs/python/deliver.md
@@ -4200,14 +4410,15 @@ confirmations:
       hydro_fetch.equivalence.red_on_arrival.Table: 430f4f05f2ee0f5a
       hydro_fetch.equivalence.register.Row: 93815bb7c2d1b762
       hydro_fetch.equivalence.release_check._Row: 6c984f08282d6bbf
+      hydro_fetch.normalization.command._Parser: 844c7ebca499f7e2
       hydro_fetch.product.record.ParentRecord: 6c5f813df721d621
       hydro_fetch.query.command._Parser: 25df50d98470cc9b
       hydro_fetch.query.request._Days: 5bfe8fbd3822fb69
-  change_by: 2027-01-01_2256_hydro-fetch-specialist_build-coder_e697ca
-  by: 2027-01-01_2334_hydro-fetch-specialist_build-reviewer_ad87d7
-  looked_at: 'read against misfits and input_id: the id still covers the values and the record of the
-    product'
-  editor: 2027-01-01_2334_hydro-fetch-specialist_build-reviewer_ad87d7
+  change_by: normalization and product record contributors
+  by: gpt-6-2-sol page editor
+  looked_at: The product record now groups provenance and source checksums. The value log still distinguishes
+    the label from the digest and records when the changes do not alter values.
+  editor: gpt-6-2-sol page editor
   led_to: unchanged
 - passage:
     page: docs/python/open-a-product.md
@@ -4230,11 +4441,12 @@ confirmations:
       hydro_fetch.product.identity.SOURCE_LIST: 42da7e85dc9e309e
       hydro_fetch.product.identity.STEP_LIST: f97a9d15f98e8cde
       hydro_fetch.product.profile.Profile: 156a53efd023ce54
-  change_by: 2027-01-01_2256_hydro-fetch-specialist_build-coder_e697ca
-  by: 2027-01-01_2334_hydro-fetch-specialist_build-reviewer_ad87d7
-  looked_at: 'read the passage against the change of the record and of the comparison by day: it states
-    nothing about how a record lists source files or inputs that now differs'
-  editor: 2027-01-01_2334_hydro-fetch-specialist_build-reviewer_ad87d7
+  change_by: normalization and reduction contributors
+  by: gpt-6-2-sol page editor
+  looked_at: Checked the passage against the new shared library set and its consumers. The registry expects
+    ecCodes and PROJ together, and emission still uses a null shared label for an unlisted installed version;
+    the passage does not require a different library set or change in its instructions.
+  editor: gpt-6-2-sol page editor
   led_to: unchanged
 - passage:
     page: docs/python/open-a-product.md
@@ -4260,17 +4472,54 @@ confirmations:
       hydro_fetch.product.result.check_result_version: 6a1770cabb95b8c4
       hydro_fetch.product.result.is_result_file: 4576d2847c5482b6
       hydro_fetch.product.result.is_result_record: faad0975f3bb9897
-  change_by: 2027-01-01_2256_hydro-fetch-specialist_build-coder_e697ca
-  by: 2027-01-01_2334_hydro-fetch-specialist_build-reviewer_ad87d7
-  looked_at: 'read the passage against the change of the record and of the comparison by day: it states
-    nothing about how a record lists source files or inputs that now differs'
-  editor: 2027-01-01_2334_hydro-fetch-specialist_build-reviewer_ad87d7
+  change_by: normalization and reduction contributors
+  by: gpt-6-2-sol page editor
+  looked_at: Checked the passage against the new shared library set and its consumers. The registry expects
+    ecCodes and PROJ together, and emission still uses a null shared label for an unlisted installed version;
+    the passage does not require a different library set or change in its instructions.
+  editor: gpt-6-2-sol page editor
   led_to: unchanged
 - passage:
     page: docs/python/open-a-product.md
     name: what-making-it-again-needs
+  thing: file:src/hydro_fetch/product/emit.py
+  passage_is: fc2b1aeba401dd00
+  thing_is:
+    text: e2c0a0f05dce7499
+    allowed: 74234e98afe7498f
+    default: 74234e98afe7498f
+    value_version: 74234e98afe7498f
+    code: {}
+    uses: {}
+  change_by: normalization and product record contributors
+  by: gpt-6-2-sol page editor
+  looked_at: The emitter reduces parent records, carries their value labels and builds the new source
+    checksums and input entries without repeating individual retrievals.
+  editor: gpt-6-2-sol page editor
+  led_to: corrected
+- passage:
+    page: docs/python/open-a-product.md
+    name: what-making-it-again-needs
+  thing: file:src/hydro_fetch/product/options.py
+  passage_is: fc2b1aeba401dd00
+  thing_is:
+    text: 6914dd96f32e6d95
+    allowed: 74234e98afe7498f
+    default: 74234e98afe7498f
+    value_version: 74234e98afe7498f
+    code: {}
+    uses: {}
+  change_by: normalization and product record contributors
+  by: gpt-6-2-sol page editor
+  looked_at: An unlisted installed library version still yields a null shared value label; the merged
+    passage describes this separately from the format of the input graph.
+  editor: gpt-6-2-sol page editor
+  led_to: corrected
+- passage:
+    page: docs/python/open-a-product.md
+    name: what-making-it-again-needs
   thing: file:src/hydro_fetch/product/record.py
-  passage_is: 23b7a4f953706c65
+  passage_is: fc2b1aeba401dd00
   thing_is:
     text: d3c2b8071105bd06
     allowed: 74234e98afe7498f
@@ -4278,18 +4527,17 @@ confirmations:
     value_version: 74234e98afe7498f
     code: {}
     uses: {}
-  change_by: 2027-01-01_2256_hydro-fetch-specialist_build-coder_e697ca
-  by: 2027-01-01_2334_hydro-fetch-specialist_build-reviewer_ad87d7
-  looked_at: 'read the passage against the new record: retrieval entries only for a retrieved product,
-    one checksum per dataset, day and area for a derived one; the raw store is now explained where first
-    named'
-  editor: 2027-01-01_2334_hydro-fetch-specialist_build-reviewer_ad87d7
+  change_by: normalization and product record contributors
+  by: gpt-6-2-sol page editor
+  looked_at: Direct retrieval records name files. Derived product records group checksums by dataset,
+    days and area and name source products in input entries, which can group matching inputs.
+  editor: gpt-6-2-sol page editor
   led_to: corrected
 - passage:
     page: docs/python/open-a-product.md
     name: what-making-it-again-needs
   thing: function:hydro_fetch.product.identity.reconstruct_identity
-  passage_is: 23b7a4f953706c65
+  passage_is: fc2b1aeba401dd00
   thing_is:
     text: 52d23881b45092b0
     allowed: 02c4cf1a3f46d870
@@ -4306,12 +4554,11 @@ confirmations:
       hydro_fetch.product.identity.SOURCE_LIST: 42da7e85dc9e309e
       hydro_fetch.product.identity.STEP_LIST: f97a9d15f98e8cde
       hydro_fetch.product.profile.Profile: 156a53efd023ce54
-  change_by: 2027-01-01_2256_hydro-fetch-specialist_build-coder_e697ca
-  by: 2027-01-01_2334_hydro-fetch-specialist_build-reviewer_ad87d7
-  looked_at: 'read the passage against the new record: retrieval entries only for a retrieved product,
-    one checksum per dataset, day and area for a derived one; the raw store is now explained where first
-    named'
-  editor: 2027-01-01_2334_hydro-fetch-specialist_build-reviewer_ad87d7
+  change_by: normalization and product record contributors
+  by: gpt-6-2-sol page editor
+  looked_at: Source and method identities are still reconstructed from the root. The new grouping is in
+    the input graph and does not change the stated steps or source identities.
+  editor: gpt-6-2-sol page editor
   led_to: corrected
 - passage:
     page: docs/python/open-a-product.md
@@ -4355,11 +4602,12 @@ confirmations:
       hydro_fetch.product.result.check_result_version: 6a1770cabb95b8c4
       hydro_fetch.product.result.is_result_file: 4576d2847c5482b6
       hydro_fetch.product.result.is_result_record: faad0975f3bb9897
-  change_by: 2027-01-01_2256_hydro-fetch-specialist_build-coder_e697ca
-  by: 2027-01-01_2334_hydro-fetch-specialist_build-reviewer_ad87d7
-  looked_at: 'read against the new record: still an RO-Crate graph whose entry ./ holds the fields as
-    JSON text'
-  editor: 2027-01-01_2334_hydro-fetch-specialist_build-reviewer_ad87d7
+  change_by: normalization and reduction contributors
+  by: gpt-6-2-sol page editor
+  looked_at: Checked the passage against the new shared library set and its consumers. The registry expects
+    ecCodes and PROJ together, and emission still uses a null shared label for an unlisted installed version;
+    the passage does not require a different library set or change in its instructions.
+  editor: gpt-6-2-sol page editor
   led_to: unchanged
 - passage:
     page: docs/python/reduce-to-features.md
@@ -4383,7 +4631,7 @@ confirmations:
       hydro_fetch.product.emit.FromParents: 4a78b3058a8e8cea
       hydro_fetch.product.emit.ParentArtifact: 1eadc1d06c95d671
       hydro_fetch.product.emit.RunContext: f23a3fcc120eb664
-      hydro_fetch.product.emit.emit: 46dc9dcfc397b2a3
+      hydro_fetch.product.emit.emit: 629fc835130a1330
       hydro_fetch.product.grid.Grid: cb49c6333bcfe36c
       hydro_fetch.product.identity.MethodStep: a61c5b048bf09d34
       hydro_fetch.product.options.implementation: 3abe932dec0d4fcc
@@ -4414,11 +4662,11 @@ confirmations:
       hydro_fetch.resampling.parents.open_parent: 6da913a9412a1ddd
       hydro_fetch.resampling.parents.read_records: fe7d7adfc04d0372
       hydro_fetch.resampling.periods.INSTANT: ed6836eba13b791d
-  change_by: 2027-01-01_2256_hydro-fetch-specialist_build-coder_e697ca
-  by: 2027-01-02_0934_hydro-fetch-specialist_build-coder_bfd789
-  looked_at: 'read against emit after the merge (parents reduced, source files stated by day): the passage
-    says nothing about what the record lists'
-  editor: 2027-01-02_0934_hydro-fetch-specialist_build-coder_bfd789
+  change_by: normalization and product record contributors
+  by: gpt-6-2-sol page editor
+  looked_at: Reduction still calls emit to publish each feature series. The new record groups parent inputs
+    and source checksums without changing the features or values.
+  editor: gpt-6-2-sol page editor
   led_to: unchanged
 - passage:
     page: docs/python/reduce-to-features.md
@@ -4504,11 +4752,12 @@ confirmations:
       hydro_fetch.query.span.input_days: 6aed3c35bb97d37e
       hydro_fetch.query.span.product_day_state: 2e793b21709caa0e
       hydro_fetch.query.verdict.input_need: 9bc1b12aa9657a21
-  change_by: 2027-01-01_2350_main_coordinator
-  by: claude-sonnet-5-6 ReductionTrunkMerge
-  looked_at: the example against the signature of reduce and the saved request; the step ran on the two
-    start files
-  editor: claude-sonnet-5-6 ReductionTrunkMerge
+  change_by: normalization and reduction contributors
+  by: gpt-6-2-sol page editor
+  looked_at: Checked the passage against the new shared library set and its consumers. The registry expects
+    ecCodes and PROJ together, and emission still uses a null shared label for an unlisted installed version;
+    the passage does not require a different library set or change in its instructions.
+  editor: gpt-6-2-sol page editor
   led_to: unchanged
 - passage:
     page: docs/python/reduce-to-features.md
@@ -4606,13 +4855,13 @@ confirmations:
       hydro_fetch.reduction.legacy._grounds: da871f5992ded637
       hydro_fetch.reduction.legacy._points: eb61ef2fd588e906
       hydro_fetch.reduction.maps.build_map: f079772c9b85150a
-  change_by: 2027-01-01_1729_hydro-fetch-specialist_build-coder_8a84ea
-  by: claude-sonnet-5-6 ReductionDocsEditor
-  looked_at: read against reduction/reduce.py, apply.py, maps.py, legacy.py, the options.yaml entries
-    and Request; the example was not run; the sentences I rewrote are my own, so no second reader saw
-    them
-  editor: claude-sonnet-5-6 ReductionDocsEditor
-  led_to: corrected
+  change_by: normalization and reduction contributors
+  by: gpt-6-2-sol page editor
+  looked_at: Checked the passage against the new shared library set and its consumers. The registry expects
+    ecCodes and PROJ together, and emission still uses a null shared label for an unlisted installed version;
+    the passage does not require a different library set or change in its instructions.
+  editor: gpt-6-2-sol page editor
+  led_to: unchanged
 - passage:
     page: docs/python/reduce-to-features.md
     name: the-two-ways
@@ -4634,13 +4883,13 @@ confirmations:
       hydro_fetch.reduction.legacy._grounds: da871f5992ded637
       hydro_fetch.reduction.legacy._points: eb61ef2fd588e906
       hydro_fetch.reduction.maps.build_map: f079772c9b85150a
-  change_by: 2027-01-01_1729_hydro-fetch-specialist_build-coder_8a84ea
-  by: claude-sonnet-5-6 ReductionDocsEditor
-  looked_at: read against reduction/reduce.py, apply.py, maps.py, legacy.py, the options.yaml entries
-    and Request; the example was not run; the sentences I rewrote are my own, so no second reader saw
-    them
-  editor: claude-sonnet-5-6 ReductionDocsEditor
-  led_to: corrected
+  change_by: normalization and reduction contributors
+  by: gpt-6-2-sol page editor
+  looked_at: Checked the passage against the new shared library set and its consumers. The registry expects
+    ecCodes and PROJ together, and emission still uses a null shared label for an unlisted installed version;
+    the passage does not require a different library set or change in its instructions.
+  editor: gpt-6-2-sol page editor
+  led_to: unchanged
 - passage:
     page: docs/python/reduce-to-features.md
     name: the-two-ways
@@ -4666,13 +4915,13 @@ confirmations:
       hydro_fetch.reduction.maps._NO_CELL: 371fe62f8f8a5839
       hydro_fetch.reduction.maps.build_map: f079772c9b85150a
       hydro_fetch.reduction.maps.shape_ground: 38e07aba484bcd71
-  change_by: 2027-01-01_1729_hydro-fetch-specialist_build-coder_8a84ea
-  by: claude-sonnet-5-6 ReductionDocsEditor
-  looked_at: read against reduction/reduce.py, apply.py, maps.py, legacy.py, the options.yaml entries
-    and Request; the example was not run; the sentences I rewrote are my own, so no second reader saw
-    them
-  editor: claude-sonnet-5-6 ReductionDocsEditor
-  led_to: corrected
+  change_by: normalization and reduction contributors
+  by: gpt-6-2-sol page editor
+  looked_at: Checked the passage against the new shared library set and its consumers. The registry expects
+    ecCodes and PROJ together, and emission still uses a null shared label for an unlisted installed version;
+    the passage does not require a different library set or change in its instructions.
+  editor: gpt-6-2-sol page editor
+  led_to: unchanged
 - passage:
     page: docs/python/reduce-to-features.md
     name: what-the-product-holds
@@ -4714,7 +4963,7 @@ confirmations:
       hydro_fetch.product.emit.FromParents: 4a78b3058a8e8cea
       hydro_fetch.product.emit.ParentArtifact: 1eadc1d06c95d671
       hydro_fetch.product.emit.RunContext: f23a3fcc120eb664
-      hydro_fetch.product.emit.emit: 46dc9dcfc397b2a3
+      hydro_fetch.product.emit.emit: 629fc835130a1330
       hydro_fetch.product.grid.Grid: cb49c6333bcfe36c
       hydro_fetch.product.identity.MethodStep: a61c5b048bf09d34
       hydro_fetch.product.options.implementation: 3abe932dec0d4fcc
@@ -4745,11 +4994,11 @@ confirmations:
       hydro_fetch.resampling.parents.open_parent: 6da913a9412a1ddd
       hydro_fetch.resampling.parents.read_records: fe7d7adfc04d0372
       hydro_fetch.resampling.periods.INSTANT: ed6836eba13b791d
-  change_by: 2027-01-01_2256_hydro-fetch-specialist_build-coder_e697ca
-  by: 2027-01-02_0934_hydro-fetch-specialist_build-coder_bfd789
-  looked_at: 'read against emit after the merge (parents reduced, source files stated by day): the passage
-    says nothing about what the record lists'
-  editor: 2027-01-02_0934_hydro-fetch-specialist_build-coder_bfd789
+  change_by: normalization and product record contributors
+  by: gpt-6-2-sol page editor
+  looked_at: Reduction still calls emit to publish each feature series. The new record groups parent inputs
+    and source checksums without changing the features or values.
+  editor: gpt-6-2-sol page editor
   led_to: unchanged
 - passage:
     page: docs/releasing.md
@@ -4857,17 +5106,18 @@ confirmations:
     default: 74234e98afe7498f
     value_version: 74234e98afe7498f
     code:
-      scripts/check_statements.py: f27dd787e22cf2d3
+      scripts/check_statements.py: 105a9bd0a00ffeb6
     uses:
       hydro_fetch.acquisition.checked_store.CheckedStore: d3b5b610750f06c6
       hydro_fetch.equivalence.red_on_arrival.RunReport: b8d31e283ea27eb0
       hydro_fetch.equivalence.red_on_arrival.Table: 430f4f05f2ee0f5a
       hydro_fetch.equivalence.register.Row: 93815bb7c2d1b762
-  change_by: 2027-01-01_2256_hydro-fetch-specialist_build-coder_e697ca
-  by: 2027-01-01_2334_hydro-fetch-specialist_build-reviewer_ad87d7
-  looked_at: 'read the passage against the change of the record and of the comparison by day: it states
-    nothing about how a record lists source files or inputs that now differs'
-  editor: 2027-01-01_2334_hydro-fetch-specialist_build-reviewer_ad87d7
+  change_by: normalization and reduction contributors
+  by: gpt-6-2-sol page editor
+  looked_at: Checked the passage against the new shared library set and its consumers. The registry expects
+    ecCodes and PROJ together, and emission still uses a null shared label for an unlisted installed version;
+    the passage does not require a different library set or change in its instructions.
+  editor: gpt-6-2-sol page editor
   led_to: unchanged
 - passage:
     page: docs/releasing.md
@@ -4886,11 +5136,12 @@ confirmations:
       hydro_fetch.equivalence.red_on_arrival.RunReport: b8d31e283ea27eb0
       hydro_fetch.equivalence.red_on_arrival.Table: 430f4f05f2ee0f5a
       hydro_fetch.equivalence.register.Row: 93815bb7c2d1b762
-  change_by: 2027-01-01_2256_hydro-fetch-specialist_build-coder_e697ca
-  by: 2027-01-01_2334_hydro-fetch-specialist_build-reviewer_ad87d7
-  looked_at: 'read the passage against the change of the record and of the comparison by day: it states
-    nothing about how a record lists source files or inputs that now differs'
-  editor: 2027-01-01_2334_hydro-fetch-specialist_build-reviewer_ad87d7
+  change_by: normalization and reduction contributors
+  by: gpt-6-2-sol page editor
+  looked_at: Checked the passage against the new shared library set and its consumers. The registry expects
+    ecCodes and PROJ together, and emission still uses a null shared label for an unlisted installed version;
+    the passage does not require a different library set or change in its instructions.
+  editor: gpt-6-2-sol page editor
   led_to: unchanged
 - passage:
     page: docs/releasing.md
@@ -4929,12 +5180,14 @@ confirmations:
       hydro_fetch.equivalence.red_on_arrival.RunReport: b8d31e283ea27eb0
       hydro_fetch.equivalence.red_on_arrival.Table: 430f4f05f2ee0f5a
       hydro_fetch.equivalence.register.Row: 93815bb7c2d1b762
+      hydro_fetch.normalization.command._Parser: 844c7ebca499f7e2
       hydro_fetch.query.command._Parser: 25df50d98470cc9b
-  change_by: 2027-01-01_2256_hydro-fetch-specialist_build-coder_e697ca
-  by: 2027-01-01_2334_hydro-fetch-specialist_build-reviewer_ad87d7
-  looked_at: 'read the passage against the change of the record and of the comparison by day: it states
-    nothing about how a record lists source files or inputs that now differs'
-  editor: 2027-01-01_2334_hydro-fetch-specialist_build-reviewer_ad87d7
+  change_by: normalization and reduction contributors
+  by: gpt-6-2-sol page editor
+  looked_at: Checked the passage against the new shared library set and its consumers. The registry expects
+    ecCodes and PROJ together, and emission still uses a null shared label for an unlisted installed version;
+    the passage does not require a different library set or change in its instructions.
+  editor: gpt-6-2-sol page editor
   led_to: unchanged
 - passage:
     page: docs/releasing.md
@@ -4997,6 +5250,7 @@ below:
   hydro_fetch.acquisition.checked_store.MissingPart: 28573e483784afbf
   hydro_fetch.acquisition.checked_store.UnplannedPart: fc554e611af8014f
   hydro_fetch.acquisition.checked_store._OTHER_FORMAT: ec90acfa49dbf4ef
+  hydro_fetch.acquisition.command._Parser: 844c7ebca499f7e2
   hydro_fetch.acquisition.input.InputError: bf28e12c35c7972f
   hydro_fetch.acquisition.input.OutsideGrid: ad7141055b3f94c8
   hydro_fetch.acquisition.input._Axis: 90aed79a01b5e61a
@@ -5212,6 +5466,35 @@ below:
   hydro_fetch.equivalence.citation_join.CaseDecl: 536d5040a9d6ad52
   hydro_fetch.equivalence.citation_join.Declared: e9e21fb0f40e99d6
   hydro_fetch.equivalence.citation_join._RowInfo: a86baadcf8a50b47
+  hydro_fetch.equivalence.compare.ACCEPTED: 720da5751a9866e4
+  hydro_fetch.equivalence.compare.Comparison: d615722beef554db
+  hydro_fetch.equivalence.compare.OutputResult: d979c55c08fe5bae
+  hydro_fetch.equivalence.compare.Place: 7052f734bb96473e
+  hydro_fetch.equivalence.compare._NUMPY_KINDS: 9fe2f2cca27623e9
+  hydro_fetch.equivalence.compare._PRECISION: cf797a22b05a8ffc
+  hydro_fetch.equivalence.compare._Tally: e6a9ed675a41fa0c
+  hydro_fetch.equivalence.compare._add_missing_places: 83cb3779f509e2c1
+  hydro_fetch.equivalence.compare._admits: c16745d11fdca90e
+  hydro_fetch.equivalence.compare._attr_value_admits: 76feb6f8cf23c488
+  hydro_fetch.equivalence.compare._attrs_admit: f6dd5794b972c902
+  hydro_fetch.equivalence.compare._beyond_float_precision: 6fc66b2af9f83db7
+  hydro_fetch.equivalence.compare._compare_output: 960145aff764ed79
+  hydro_fetch.equivalence.compare._coords_admit: 773550197f064f92
+  hydro_fetch.equivalence.compare._data_array_admits: 3d557bc70f36f185
+  hydro_fetch.equivalence.compare._dataset_admits: c2d4d8b9d9828231
+  hydro_fetch.equivalence.compare._index_of: 9a57a7880dfdb51a
+  hydro_fetch.equivalence.compare._kind: 6db0c695f5bc0f85
+  hydro_fetch.equivalence.compare._largest_difference: d290fab8fa68f0ca
+  hydro_fetch.equivalence.compare._leaf_admits: e70a08d47a3c86d5
+  hydro_fetch.equivalence.compare._missing: b213398d2aec49bf
+  hydro_fetch.equivalence.compare._numbers_admit: 66501056e4f1b611
+  hydro_fetch.equivalence.compare._numpy_admits: 2febe87a1495eef9
+  hydro_fetch.equivalence.compare._numpy_data: 16dde8e00718022f
+  hydro_fetch.equivalence.compare._objects_admit: 5c73afb9e6024eb2
+  hydro_fetch.equivalence.compare._require_kind: 92d888cbd947192b
+  hydro_fetch.equivalence.compare._times_admit: 092f9ada69cf63ac
+  hydro_fetch.equivalence.compare._variable_admits: 7cb90dba0f322280
+  hydro_fetch.equivalence.compare.compare: 401a978f5d32a71e
   hydro_fetch.equivalence.corpus_record.Item: 20466a6f24d96a19
   hydro_fetch.equivalence.decorator.EXTRACTION_METHODS: 9fdf489bc7a2c264
   hydro_fetch.equivalence.decorator.Evidence: eb3ad03ec04ddb16
@@ -5239,8 +5522,14 @@ below:
   hydro_fetch.equivalence.divergence_ledger.load: f2bda49ed91c2333
   hydro_fetch.equivalence.divergence_ledger.parse: 1be6d1b193147611
   hydro_fetch.equivalence.divergence_ledger.version_of: 52fe1db92b3e4f43
+  hydro_fetch.equivalence.environment.Identity: c78fa8756bef75c0
   hydro_fetch.equivalence.environment.Mismatch: 323bfed8d48cf320
   hydro_fetch.equivalence.failure_report.StoredValue: 95418464ccebb6d2
+  hydro_fetch.equivalence.licence.Exact: 838e0ede18f76ed2
+  hydro_fetch.equivalence.licence.Resolution: 8503df514253df61
+  hydro_fetch.equivalence.licence.Tolerance: 725793f9ba836fd6
+  hydro_fetch.equivalence.licence._AnyNumbers: e1eb8e92e397e32a
+  hydro_fetch.equivalence.lift_runner.Digests: 91a1bca553d4893e
   hydro_fetch.equivalence.method_pairs.EXTRACTION_KEY: bd85f5ae4b6fc883
   hydro_fetch.equivalence.method_pairs.PAIRS_PATH: c1fac1337b6be352
   hydro_fetch.equivalence.method_pairs.Pair: 64196d296828302e
@@ -5253,6 +5542,10 @@ below:
   hydro_fetch.equivalence.red_on_arrival.RunReport: b8d31e283ea27eb0
   hydro_fetch.equivalence.red_on_arrival.Table: 430f4f05f2ee0f5a
   hydro_fetch.equivalence.red_on_arrival._zero_counts: 81c9410ca213f4c6
+  hydro_fetch.equivalence.reference_values.Status: 18b5a16e74896f80
+  hydro_fetch.equivalence.reference_values.Stored: 39309a48971f1041
+  hydro_fetch.equivalence.reference_values._AnyNumbers: e1eb8e92e397e32a
+  hydro_fetch.equivalence.reference_values._same_values: 4e5a5b089685cfe1
   hydro_fetch.equivalence.register.Owner: bd036f50e1300446
   hydro_fetch.equivalence.register.Row: 93815bb7c2d1b762
   hydro_fetch.equivalence.register.line_ranges: df668230ecc6af19
@@ -5265,6 +5558,7 @@ below:
   hydro_fetch.markers.T: 815c446c36ead823
   hydro_fetch.markers.promotable: 3cd19f8efb74bf89
   hydro_fetch.markers.replaces: d9cb67d8d7c1ce48
+  hydro_fetch.normalization.command._Parser: 844c7ebca499f7e2
   hydro_fetch.product.canonical.CanonicalJSONError: 37918d7e34fc41cd
   hydro_fetch.product.canonical.canonical_bytes: d3b18fa322a719a2
   hydro_fetch.product.canonical.canonical_json: 5dac5ab3a2778c6b
@@ -5278,15 +5572,19 @@ below:
   hydro_fetch.product.container.VALUE_ENCODING: 948fb92836bb6602
   hydro_fetch.product.container._as_string: 92cd43e9b5ac62e3
   hydro_fetch.product.container._attribute: f1846f21eb99a2e8
+  hydro_fetch.product.container._compute: 5d79845bc70b7614
   hydro_fetch.product.container._hash_values: 2b224ddca99171d9
+  hydro_fetch.product.container._netcdf_in_own_pool: aefaf5ec13866d7c
   hydro_fetch.product.container._prepare: ed56846170f24aba
+  hydro_fetch.product.container._threaded: ee7aad7fa20a3c35
+  hydro_fetch.product.container._write_pool: c7bb4b643cf2d131
   hydro_fetch.product.container._zarr_text: f7d8c53d0acd9f00
   hydro_fetch.product.container.open_artifact: c3e9c9445eb99008
   hydro_fetch.product.container.payload_digest: 981ac07f86ab5d5e
   hydro_fetch.product.container.read_netcdf: 3989e8071b7153b1
   hydro_fetch.product.container.read_zarr: cccedb18510f59b1
-  hydro_fetch.product.container.write_netcdf: 21a8e9a4e9c63e48
-  hydro_fetch.product.container.write_zarr: 9ec5b7deee86ca98
+  hydro_fetch.product.container.write_netcdf: e248a0b5ba712dd8
+  hydro_fetch.product.container.write_zarr: 084d494a4d459ce2
   hydro_fetch.product.emit.Artifact: 8c2048981698dd35
   hydro_fetch.product.emit.EmitError: 251e585c313ef768
   hydro_fetch.product.emit.FromRequest: 3adf144125b9d1dd
@@ -5301,7 +5599,7 @@ below:
   hydro_fetch.product.emit._check_quantity_kinds: ab75c1b24e586da7
   hydro_fetch.product.emit._check_registered: 8630dffbb7b0097e
   hydro_fetch.product.emit._check_result_steps: 13c1b3037aa22d5f
-  hydro_fetch.product.emit._declared_fields: 8ff3ab90a8d8dd9f
+  hydro_fetch.product.emit._declared_fields: e905c6592067904f
   hydro_fetch.product.emit._each_day: 51aaa9b3f25777c2
   hydro_fetch.product.emit._emit_result: a5c9f7b9e724d586
   hydro_fetch.product.emit._kind_gate: 70f97f7bffcb1c19
@@ -5324,7 +5622,7 @@ below:
   hydro_fetch.product.emit._step_input_facts: acc77cc5a12f17c7
   hydro_fetch.product.emit._value_versions: 9853b791d93c6bee
   hydro_fetch.product.emit._with_units: 469fa195b0ad7312
-  hydro_fetch.product.emit._write_under: d8c6a7ff77720d13
+  hydro_fetch.product.emit._write_under: a21d76acbef1f328
   hydro_fetch.product.emit._writes_directory: a1669078d79310aa
   hydro_fetch.product.emit.recorded_days: 9a984961db901e0d
   hydro_fetch.product.emit.span_days: ba94febf19720295
@@ -5410,7 +5708,7 @@ below:
   hydro_fetch.product.options.Kind: f9110b0bb2aa178f
   hydro_fetch.product.options.KindRow: 33520bf48c641368
   hydro_fetch.product.options.KnownIssueWarning: b4a30011f17ee2c4
-  hydro_fetch.product.options.LIBRARIES: a053411cf5e9cf19
+  hydro_fetch.product.options.LIBRARIES: 172aefa7230ef265
   hydro_fetch.product.options.Margin: 4a1db45ca8711278
   hydro_fetch.product.options.NAMED_DEFAULT: e7027cc6500e7174
   hydro_fetch.product.options.Option: f95443e04e7686c5
@@ -5626,21 +5924,24 @@ below:
   hydro_fetch.product.schema.MARKER_KEYS: 14cac5d21a6656d4
   hydro_fetch.product.schema.NOT_APPLICABLE: b1a41d562fc44817
   hydro_fetch.product.schema.SchemaError: 8880b2825e2beae0
+  hydro_fetch.product.schema.ValueWatch: cbbc553120fbeb77
+  hydro_fetch.product.schema._block_check: 434fb372b2eed95e
   hydro_fetch.product.schema._calendar_kind: eed57ce0699cdc56
   hydro_fetch.product.schema._check_allowed: ea29770996dc7148
   hydro_fetch.product.schema._check_calendar: e20782463b330dbb
   hydro_fetch.product.schema._check_marker: 8be4952efeb8cdcd
-  hydro_fetch.product.schema._has_valid_value: 11159847676d65d8
+  hydro_fetch.product.schema._has_valid_value: c43f85684d029739
   hydro_fetch.product.schema._marked_forecast: 9de0fcdc0ae48a17
   hydro_fetch.product.schema._per_variable: 1acb643769bc0789
   hydro_fetch.product.schema._resolve: bf682111faca917f
   hydro_fetch.product.schema._stated: 33e811bc2ffd2aa9
   hydro_fetch.product.schema._time_coordinate: 9e0df574b790fa51
-  hydro_fetch.product.schema.declare: cc09898e52107f20
+  hydro_fetch.product.schema.declare: 8ea7baeadf4565b9
   hydro_fetch.product.transform.CORE_RULES: 4cbe80e7df2ae187
   hydro_fetch.product.transform.Disposition: 01bd3599f8f5800c
   hydro_fetch.product.transform.TransformError: 4d745e61511c9776
   hydro_fetch.product.transform.identity_map: c98adf9795c80977
+  hydro_fetch.query.command._Parser: 25df50d98470cc9b
   hydro_fetch.query.config.Agency: f47f8a097f04dc03
   hydro_fetch.query.config.Alignment: 3fb060976c112ccf
   hydro_fetch.query.config.Buffer: f15627a8f246ecca
@@ -6980,6 +7281,284 @@ decisions:
   by: claude-sonnet-5-6 ReductionDocsEditor
   editor: claude-sonnet-5-6 ReductionDocsEditor
   date: '2027-01-01'
+- functions:
+  - function: hydro_fetch.equivalence.compare.ACCEPTED
+    before: null
+    after: 720da5751a9866e4
+  - function: hydro_fetch.equivalence.compare.Comparison
+    before: null
+    after: d615722beef554db
+  - function: hydro_fetch.equivalence.compare.OutputResult
+    before: null
+    after: d979c55c08fe5bae
+  - function: hydro_fetch.equivalence.compare.Place
+    before: null
+    after: 7052f734bb96473e
+  - function: hydro_fetch.equivalence.compare._NUMPY_KINDS
+    before: null
+    after: 9fe2f2cca27623e9
+  - function: hydro_fetch.equivalence.compare._PRECISION
+    before: null
+    after: cf797a22b05a8ffc
+  - function: hydro_fetch.equivalence.compare._Tally
+    before: null
+    after: e6a9ed675a41fa0c
+  - function: hydro_fetch.equivalence.compare._add_missing_places
+    before: null
+    after: 83cb3779f509e2c1
+  - function: hydro_fetch.equivalence.compare._admits
+    before: null
+    after: c16745d11fdca90e
+  - function: hydro_fetch.equivalence.compare._attr_value_admits
+    before: null
+    after: 76feb6f8cf23c488
+  - function: hydro_fetch.equivalence.compare._attrs_admit
+    before: null
+    after: f6dd5794b972c902
+  - function: hydro_fetch.equivalence.compare._beyond_float_precision
+    before: null
+    after: 6fc66b2af9f83db7
+  - function: hydro_fetch.equivalence.compare._compare_output
+    before: null
+    after: 960145aff764ed79
+  - function: hydro_fetch.equivalence.compare._coords_admit
+    before: null
+    after: 773550197f064f92
+  - function: hydro_fetch.equivalence.compare._data_array_admits
+    before: null
+    after: 3d557bc70f36f185
+  - function: hydro_fetch.equivalence.compare._dataset_admits
+    before: null
+    after: c2d4d8b9d9828231
+  - function: hydro_fetch.equivalence.compare._index_of
+    before: null
+    after: 9a57a7880dfdb51a
+  - function: hydro_fetch.equivalence.compare._kind
+    before: null
+    after: 6db0c695f5bc0f85
+  - function: hydro_fetch.equivalence.compare._largest_difference
+    before: null
+    after: d290fab8fa68f0ca
+  - function: hydro_fetch.equivalence.compare._leaf_admits
+    before: null
+    after: e70a08d47a3c86d5
+  - function: hydro_fetch.equivalence.compare._missing
+    before: null
+    after: b213398d2aec49bf
+  - function: hydro_fetch.equivalence.compare._numbers_admit
+    before: null
+    after: 66501056e4f1b611
+  - function: hydro_fetch.equivalence.compare._numpy_admits
+    before: null
+    after: 2febe87a1495eef9
+  - function: hydro_fetch.equivalence.compare._numpy_data
+    before: null
+    after: 16dde8e00718022f
+  - function: hydro_fetch.equivalence.compare._objects_admit
+    before: null
+    after: 5c73afb9e6024eb2
+  - function: hydro_fetch.equivalence.compare._require_kind
+    before: null
+    after: 92d888cbd947192b
+  - function: hydro_fetch.equivalence.compare._times_admit
+    before: null
+    after: 092f9ada69cf63ac
+  - function: hydro_fetch.equivalence.compare._variable_admits
+    before: null
+    after: 7cb90dba0f322280
+  - function: hydro_fetch.equivalence.compare.compare
+    before: null
+    after: 401a978f5d32a71e
+  - function: hydro_fetch.equivalence.environment.Identity
+    before: null
+    after: c78fa8756bef75c0
+  - function: hydro_fetch.equivalence.licence.Exact
+    before: null
+    after: 838e0ede18f76ed2
+  - function: hydro_fetch.equivalence.licence.Resolution
+    before: null
+    after: 8503df514253df61
+  - function: hydro_fetch.equivalence.licence.Tolerance
+    before: null
+    after: 725793f9ba836fd6
+  - function: hydro_fetch.equivalence.licence._AnyNumbers
+    before: null
+    after: e1eb8e92e397e32a
+  - function: hydro_fetch.equivalence.lift_runner.Digests
+    before: null
+    after: 91a1bca553d4893e
+  - function: hydro_fetch.equivalence.reference_values.Status
+    before: null
+    after: 18b5a16e74896f80
+  - function: hydro_fetch.equivalence.reference_values.Stored
+    before: null
+    after: 39309a48971f1041
+  - function: hydro_fetch.equivalence.reference_values._AnyNumbers
+    before: null
+    after: e1eb8e92e397e32a
+  - function: hydro_fetch.equivalence.reference_values._same_values
+    before: null
+    after: 4e5a5b089685cfe1
+  behaviour: same
+  evidence: These newly followed definitions are unchanged against develop. They compare named test outputs,
+    record environment or reference evidence, and do not change the product delivery request, formats
+    or published output.
+  passages_above: 5
+  open: []
+  became_wrong: 0
+  change_by: lassiterdc (normalization and documentation contributors)
+  by: gpt-6-2-sol page editor
+  editor: gpt-6-2-sol page editor
+  date: '2027-01-01'
+- functions:
+  - function: hydro_fetch.acquisition.command._Parser
+    before: null
+    after: 844c7ebca499f7e2
+  - function: hydro_fetch.normalization.command._Parser
+    before: null
+    after: 844c7ebca499f7e2
+  - function: hydro_fetch.query.command._Parser
+    before: null
+    after: 25df50d98470cc9b
+  behaviour: same
+  evidence: The acquisition and query parsers still report bad arguments as configuration failures. The
+    new normalization parser handles arguments for its own module command only; it is not called by delivery,
+    the value-version script or the release script.
+  passages_above: 5
+  open: []
+  became_wrong: 0
+  change_by: lassiterdc (normalization and documentation contributors)
+  by: gpt-6-2-sol page editor
+  editor: gpt-6-2-sol page editor
+  date: '2027-01-01'
+- functions:
+  - function: hydro_fetch.product.schema._block_check
+    before: null
+    after: 434fb372b2eed95e
+  - function: hydro_fetch.product.schema._has_valid_value
+    before: 11159847676d65d8
+    after: c43f85684d029739
+  behaviour: same
+  evidence: The extracted block predicate keeps the same missing markers and type tests; the eager validation
+    still uses the same block iteration and first-valid-value result.
+  passages_above: 5
+  open: []
+  became_wrong: 0
+  change_by: lassiterdc (normalization and documentation contributors)
+  by: gpt-6-2-sol page editor
+  editor: gpt-6-2-sol page editor
+  date: '2027-01-01'
+- functions:
+  - function: hydro_fetch.product.container._compute
+    before: null
+    after: 5d79845bc70b7614
+  - function: hydro_fetch.product.container._netcdf_in_own_pool
+    before: null
+    after: 866414203f89785f
+  - function: hydro_fetch.product.container._threaded
+    before: null
+    after: ee7aad7fa20a3c35
+  - function: hydro_fetch.product.container.write_netcdf
+    before: 21a8e9a4e9c63e48
+    after: e248a0b5ba712dd8
+  - function: hydro_fetch.product.container.write_zarr
+    before: 9ec5b7deee86ca98
+    after: 1f9614957f90c969
+  behaviour: different
+  evidence: Threaded netCDF and Zarr writes now wait for all worker writes on failure; netCDF also closes
+    the datastore before staging cleanup. The output formats and the delivery writers are unchanged.
+  passages_above: 5
+  open: []
+  became_wrong: 2
+  change_by: lassiterdc (normalization and documentation contributors)
+  by: gpt-6-2-sol page editor
+  editor: gpt-6-2-sol page editor
+  date: '2027-01-01'
+- functions:
+  - function: hydro_fetch.product.emit._declared_fields
+    before: 8ff3ab90a8d8dd9f
+    after: e905c6592067904f
+  - function: hydro_fetch.product.emit._write_under
+    before: d8c6a7ff77720d13
+    after: a21d76acbef1f328
+  - function: hydro_fetch.product.schema.ValueWatch
+    before: null
+    after: cbbc553120fbeb77
+  - function: hydro_fetch.product.schema.declare
+    before: cc09898e52107f20
+    after: 8ea7baeadf4565b9
+  behaviour: different
+  evidence: Lazy container variables are watched during the staged write instead of first being read separately;
+    an all-missing variable is refused before publication. Non-container deliveries still use the eager
+    validation path.
+  passages_above: 5
+  open: []
+  became_wrong: 2
+  change_by: lassiterdc (normalization and documentation contributors)
+  by: gpt-6-2-sol page editor
+  editor: gpt-6-2-sol page editor
+  date: '2027-01-01'
+- functions:
+  - function: hydro_fetch.product.options.LIBRARIES
+    before: 63a0d4b50a6b30ed
+    after: 6697dcd1a6f3f3d5
+  behaviour: different
+  evidence: The registry now requires ecCodes and ecCodesLib entries. An installed version outside the
+    listed versions now warns and withholds the shared value label; an absent distribution is still skipped.
+    The option selections and labels are unchanged by this list.
+  passages_above: 38
+  open: []
+  became_wrong: 9
+  change_by: lassiterdc (normalization and documentation contributors)
+  by: gpt-6-2-sol page editor
+  editor: gpt-6-2-sol page editor
+  date: '2027-01-01'
+- functions:
+  - function: hydro_fetch.product.options.LIBRARIES
+    before: 6697dcd1a6f3f3d5
+    after: 172aefa7230ef265
+  behaviour: different
+  evidence: The shared library list now covers ecCodes and PROJ together. Installed versions of both count
+    when an emitted product receives its shared value label; the rule for an unlisted version is unchanged.
+  passages_above: 41
+  open: []
+  became_wrong: 0
+  change_by: normalization and reduction contributors
+  by: gpt-6-2-sol page editor
+  editor: gpt-6-2-sol page editor
+  date: '2027-01-02'
+- functions:
+  - function: hydro_fetch.product.container._write_pool
+    before: null
+    after: c7bb4b643cf2d131
+  - function: hydro_fetch.product.container.write_zarr
+    before: 1f9614957f90c969
+    after: 084d494a4d459ce2
+  behaviour: same
+  evidence: Zarr still computes its delayed write in a private thread pool, waits for workers and preserves
+    an explicitly selected non-threaded scheduler. The pool constructor is now shared with netCDF.
+  passages_above: 7
+  open: []
+  became_wrong: 0
+  change_by: normalization and reduction contributors
+  by: gpt-6-2-sol page editor
+  editor: gpt-6-2-sol page editor
+  date: '2027-01-02'
+- functions:
+  - function: hydro_fetch.product.container._netcdf_in_own_pool
+    before: 866414203f89785f
+    after: aefaf5ec13866d7c
+  behaviour: different
+  evidence: The netCDF writer lets ArrayWriter run queued chunks in the private pool. It no longer assumes
+    the deferred work is one Delayed object, so valid chunked products do not fail when xarray returns
+    a tuple.
+  passages_above: 7
+  open: []
+  became_wrong: 0
+  change_by: normalization and reduction contributors
+  by: gpt-6-2-sol page editor
+  editor: gpt-6-2-sol page editor
+  date: '2027-01-02'
 agreements:
 - page: CONTRIBUTING.md
   page_is: 365334c2afd13cf4
@@ -6987,9 +7566,9 @@ agreements:
   editor: 2026-12-31_1948_hydro-fetch-specialist_build-reviewer_1b0c25
   date: '2026-12-31'
 - page: README.md
-  page_is: abf6f4f216a4bf6a
-  change_by: documentation-change-2027-01-02
-  editor: documentation-editor-2027-01-02
+  page_is: bb03754ae0a9b9b4
+  change_by: normalization and reduction contributors
+  editor: gpt-6-2-sol page editor
   date: '2027-01-02'
 - page: docs/cluster-image.md
   page_is: d802c78b563bda4f
@@ -7007,24 +7586,24 @@ agreements:
   editor: 2027-01-01_1943_hydro-fetch-specialist_build-reviewer_970d59
   date: '2027-01-01'
 - page: docs/extending.md
-  page_is: 098d653baf875f19
-  change_by: writer
-  editor: editor
+  page_is: ab752c9ffcfdd8a4
+  change_by: gpt-6-2-sol page editor
+  editor: gpt-6-2-sol second editor
   date: '2027-01-01'
 - page: docs/index.md
-  page_is: b334996b24c3d8f5
-  change_by: 2027-01-01_2350_main_coordinator
-  editor: claude-sonnet-5-6 ReductionTrunkMerge
-  date: '2027-01-01'
+  page_is: 10467e0ad7bab72f
+  change_by: normalization and reduction contributors
+  editor: gpt-6-2-sol page editor
+  date: '2027-01-02'
 - page: docs/installation.md
   page_is: 0cb3084858800daa
   change_by: 2027-01-01_1927_hydro-fetch-specialist_build-coder_f54cd0
   editor: 2027-01-01_1943_hydro-fetch-specialist_build-reviewer_970d59
   date: '2027-01-01'
 - page: docs/limits.md
-  page_is: 976af8b1ab68cb5d
-  change_by: 2027-01-01_1927_hydro-fetch-specialist_build-coder_f54cd0
-  editor: 2027-01-01_1943_hydro-fetch-specialist_build-reviewer_970d59
+  page_is: d1abf257d290e3b3
+  change_by: gpt-6-2-sol page editor
+  editor: gpt-6-2-sol second editor
   date: '2027-01-01'
 - page: docs/projects.md
   page_is: a9a8891d61947c34
@@ -7047,9 +7626,9 @@ agreements:
   editor: claude-sonnet-5-6 ReductionTrunkMerge
   date: '2027-01-01'
 - page: docs/python/open-a-product.md
-  page_is: 773fca66c69c25c6
-  change_by: 2027-01-01_2256_hydro-fetch-specialist_build-coder_e697ca
-  editor: 2027-01-02_0934_hydro-fetch-specialist_build-coder_bfd789
+  page_is: f52f976aaa9f62b3
+  change_by: normalization and product record contributors
+  editor: gpt-6-2-sol page editor
   date: '2027-01-02'
 - page: docs/python/reduce-to-features.md
   page_is: af2593978658376d

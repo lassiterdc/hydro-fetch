@@ -110,6 +110,8 @@ LIBRARIES = (
     "pandas",
     "pint",
     "geopandas",
+    "eccodes",
+    "eccodeslib",
     "pyproj",
 )
 # The role entry that applies to the single input of a step that names no role itself.

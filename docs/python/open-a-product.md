@@ -75,7 +75,8 @@ source, so it has no steps.
 ## What making it again needs
 <!-- passage: what-making-it-again-needs
 system: product
-relies: [function:hydro_fetch.product.identity.reconstruct_identity, file:src/hydro_fetch/product/record.py]
+relies: [function:hydro_fetch.product.identity.reconstruct_identity, file:src/hydro_fetch/product/record.py,
+  file:src/hydro_fetch/product/options.py, file:src/hydro_fetch/product/emit.py]
 -->
 
 The record of a product retrieved from a source names each source file, with the address and
@@ -91,10 +92,15 @@ To make the product again you need these files, the datasets and the steps above
 settings, and the version of the values. The entry `./` states that under `value_versions`: one label
 for each option used and one for the code all products share, in the form
 `{"options": [{"decision": …, "option": …, "labels": […]}], "shared": {"labels": […]}}`. A label
-changes when the values that the code gives change.
+changes when the values that the code gives change. When a product is written, an installed version
+of a library covered by the shared label that is not listed for it in `options.yaml` makes the label
+for that work `null`.
 
-A product made from other products has no such entries. Under `source_files` it states one checksum
-for each dataset, day and area, and each `#input-` entry names the products it was made from. The
-file names, addresses and checksums are in the records of the products retrieved from the source, and
-in the records of the raw store, the folder that holds files as they were downloaded. No command
-makes a product again yet. Next, [compare two products](compare-products.md).
+A product made from other products can also carry their labels. It has no `#retrieval-` entries.
+Its `source_files` field groups source checksums by dataset, days and area, and its `#input-`
+entries name the products it was made from, sometimes as a group. The source file names, addresses
+and checksums are in the records of the products made from downloads and in the raw store, the
+folder that holds files as they were downloaded.
+
+The record is not itself a request, and no command rebuilds the product from its record alone.
+Next, [compare two products](compare-products.md).

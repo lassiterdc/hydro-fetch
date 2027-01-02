@@ -21,7 +21,7 @@ import run_pages  # noqa: E402
 from jupyter_client.kernelspec import KernelSpecManager  # noqa: E402
 from jupyter_client.manager import AsyncKernelManager  # noqa: E402
 
-SYSTEMS = {"product": True, "delivery": False}
+SYSTEMS = {"product": True, "delivery": False, "normalization": False}
 MARK = "<!-- passage: {0}\nsystem: product\nneeds: [{1}]\nrelies: nothing\nbecause: a test\n-->\n"
 GUIDE = (
     f"# Guide\n{MARK.format('open', '')}\n```python\nfrom hydro_fetch.product.projection import open_file\n\n"

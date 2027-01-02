@@ -232,3 +232,14 @@ cases = ["year"]
 decision = "corrected"
 date = 2026-12-31
 words = "agreed on all"
+
+# G1Q1: both differences of the new rainfall product are accepted. Rain of 9,000 mm/h or more is kept,
+# which this entry states. The descriptive texts of the old script are not written; no test names them.
+[[ruling]]
+kind = "defect"
+item = "_old_code_to_refactor/hpc/_da_cmbn_to_dly_ncs_frmtd_for_RainyDay.py:429-651"
+output = "rainrate"
+cases = ["standard"]
+decision = "corrected"
+date = 2027-01-01
+words = "agreed on all"

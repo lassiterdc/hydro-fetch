@@ -17,7 +17,7 @@ from hydro_fetch.acquisition.checked_store import UnplannedPart
 from hydro_fetch.acquisition.claim import claimed
 from hydro_fetch.acquisition.look_up import look_up
 from hydro_fetch.acquisition.plan import make_plan
-from hydro_fetch.acquisition.records import _entry_to_obj, history
+from hydro_fetch.acquisition.records import as_data, history
 from hydro_fetch.acquisition.retrieve import retrieve_unit
 from hydro_fetch.acquisition.source import adapter_for
 from hydro_fetch.acquisition.transfer import LocalSource
@@ -67,7 +67,7 @@ def held(tmp_path: Path, source: Path, name: str, last: str, location: dict, *, 
         with claimed(root, name):
             for unit in plan["units"]:
                 retrieve_unit(adapter, unit, root=root, run=name, job="job", keep=True)
-    records = [_entry_to_obj(item) for item in history(root, "aorc")]
+    records = [as_data(item) for item in history(root, "aorc")]
     return judge_raw(request, "rain", records, True, registry=registry)
 
 

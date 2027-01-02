@@ -37,6 +37,15 @@
 - in: hydro_fetch.delivery.deliver.deliver
   call: "form_spec.check(data, fields, settings)"
   functions: [hydro_fetch.delivery.rain_gage.check, hydro_fetch.delivery.shapes.check, hydro_fetch.delivery.swmm_series.check]
+- in: hydro_fetch.normalization.repeats._settle
+  call: "option(first, second)"
+  options_of: [normalization]
+- in: hydro_fetch.normalization.repeats._settle
+  call: "option(first.drop_vars(lazy), second.drop_vars(lazy))"
+  options_of: [normalization]
+- in: hydro_fetch.normalization.values._block
+  call: "convert(field, times[time], np.asarray(files[(time, *rest)]))"
+  functions: [hydro_fetch.normalization.numbers._whole, hydro_fetch.normalization.values._clean]
 - in: hydro_fetch.product.container.open_artifact
   call: "getattr(import_module(module), attribute)(path, decode=decode)"
   formats: reader
@@ -49,6 +58,15 @@
 - in: hydro_fetch.product.identity._parse_entry
   call: "kind(**body, final=None if final is None else Final(**final))"
   functions: [hydro_fetch.product.identity.SourceEntry, hydro_fetch.product.identity.MethodStep]
+- in: hydro_fetch.product.schema.ValueWatch._note
+  call: "self.valid(block)"
+  from_caller: "`_block_check` writes the test inside itself and returns it"
+- in: hydro_fetch.product.schema._has_valid_value
+  call: "block_valid(np.asarray(variable.isel({first: slice(start, start + step)}).values))"
+  from_caller: "`_block_check` writes the test inside itself and returns it"
+- in: hydro_fetch.product.schema._has_valid_value
+  call: "block_valid(np.asarray(variable.values))"
+  from_caller: "`_block_check` writes the test inside itself and returns it"
 - in: hydro_fetch.query.entries._dataset_facts
   call: "report('followed.dataset', DatasetUse(label, entry, name, dataset))"
   from_caller: "`follow_entries` writes `report` in its own code"

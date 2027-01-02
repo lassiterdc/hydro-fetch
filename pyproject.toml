@@ -42,6 +42,10 @@ dependencies = [
     "tenacity>=9.0",
     "rioxarray>=0.18.2",
     "rasterio>=1.4",
+    "affine>=2.4.0",
+    "eccodes>=2.43",
+    # eccodes asks for its C library only in the metadata of some of its wheels, which a universal lock can miss.
+    "eccodeslib>=2.43; platform_system != 'Windows'",
     "dask>=2025.1",
     "snakemake>=9.15",
     "snakemake-executor-plugin-slurm>=2.0.3",
@@ -97,6 +101,7 @@ exclude = ["hydro_fetch.equivalence*"]
 
 [tool.setuptools.package-data]
 "hydro_fetch.product" = ["*.yaml"]
+"hydro_fetch.normalization.sources" = ["*.yaml"]
 
 # The version number is taken from the git tag.
 [tool.setuptools_scm]
