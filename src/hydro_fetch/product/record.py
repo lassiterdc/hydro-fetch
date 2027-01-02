@@ -4,15 +4,18 @@ The record has two forms. The sidecar form holds everything. The in-band form, e
 artifact, is the sidecar form without the volatile facts of the run that wrote it, so it is a
 function of the inputs alone. The records of the parents are merged into the graph, which makes
 the chain back to every retrieval readable from the last artifact.
+
+A product retrieved from a source names each source file. A product made from products names them
+by dataset, days and area with one checksum, and merges the inputs of each stage that are alike.
 """
 
 from __future__ import annotations
 
 import hashlib
 import json
-from collections.abc import Mapping, Sequence
-from dataclasses import dataclass, field
-from datetime import UTC, date, datetime
+from collections.abc import Iterable, Mapping, Sequence
+from dataclasses import dataclass, field, replace
+from datetime import UTC, date, datetime, timedelta
 from pathlib import Path
 from typing import Any
 from urllib.parse import quote
@@ -37,8 +40,12 @@ __all__ = [
     "Selection",
     "build_record",
     "build_result_record",
+    "day_checksums",
     "day_of",
+    "day_runs",
     "deterministic_record",
+    "files_checksum",
+    "input_id",
     "lasting_digest",
     "retrievals_from_selection",
     "source_files",
@@ -70,6 +77,12 @@ VOLATILE_TERMS = {
 }
 # Fields the builder states itself.
 DERIVED_FIELDS = ("conforms_to", "chain_complete")
+# The product builder works the source files out from its inputs as well.
+PRODUCT_DERIVED_FIELDS = (*DERIVED_FIELDS, "source_files")
+# The facts of a single file: parents that agree in all others form one input entry. Each axis of
+# the two spans is such a fact too.
+_FILE_FIELDS = ("name", "sha256", "recordSha256", "softwareVersion", "code_identity", "config_identity", "lost_days")
+_SPANS = ("requested_span", "retrieved_span")
 
 
 class RecordError(ValueError):
@@ -93,12 +106,26 @@ def day_of(value: Any, label: str = "day") -> date:
     raise RecordError(f"{label}: {value!r} is not a day")
 
 
+def day_runs(days: Iterable[Any]) -> tuple[str, ...]:
+    """Return the first and last day of each run of consecutive `days`, in order, as one flat tuple."""
+    parsed = sorted({day_of(day) for day in days})
+    if not parsed:
+        raise RecordError("days: must name at least one day")
+    ends = [parsed[0]]
+    for earlier, later in zip(parsed, parsed[1:], strict=False):
+        if (later - earlier).days != 1:
+            ends += (earlier, later)
+    ends.append(parsed[-1])
+    return tuple(day.isoformat() for day in ends)
+
+
 @dataclass(frozen=True)
 class Retrieval:
     """One retrieved source file: what arrived, where from, and the facts that tie it to its source.
 
-    `days` is the first and last UTC day the file holds and `area` is the text of the coverage
-    listing. `mark` is the text the source gives with the file, or None when it has none.
+    `days` is the first and last UTC day the file holds, or for a file with days absent in between
+    the first and last day of each run, and `area` is the text of the coverage listing. `mark` is
+    the text the source gives with the file, or None when it has none.
     """
 
     uri: str
@@ -107,7 +134,7 @@ class Retrieval:
     sha256: str
     dataset: str
     name: str
-    days: tuple[str, str]
+    days: tuple[str, ...]
     area: str
     mark: str | None
 
@@ -119,12 +146,15 @@ class Retrieval:
         if self.mark is not None and (not isinstance(self.mark, str) or not self.mark):
             raise RecordError(f"retrieval {self.name}: mark must be a text or None")
         days = self.days
-        if isinstance(days, str | bytes) or not isinstance(days, Sequence) or len(days) != 2:
-            raise RecordError(f"retrieval {self.name}: days must be a first and a last day")
-        first, last = (day_of(day, f"retrieval {self.name}: day").isoformat() for day in days)
-        if last < first:
-            raise RecordError(f"retrieval {self.name}: its days end before they start")
-        object.__setattr__(self, "days", (first, last))
+        if isinstance(days, str | bytes) or not isinstance(days, Sequence) or not days or len(days) % 2:
+            raise RecordError(f"retrieval {self.name}: days must be a first and a last day of each run")
+        parsed = [day_of(day, f"retrieval {self.name}: day") for day in days]
+        for index in range(0, len(parsed), 2):
+            if parsed[index + 1] < parsed[index]:
+                raise RecordError(f"retrieval {self.name}: its days end before they start")
+            if index and parsed[index] - parsed[index - 1] <= timedelta(days=1):
+                raise RecordError(f"retrieval {self.name}: its runs of days touch or are out of order")
+        object.__setattr__(self, "days", tuple(day.isoformat() for day in parsed))
 
 
 @dataclass(frozen=True)
@@ -172,7 +202,7 @@ def _text_fact(entry: Mapping[str, Any], key: str, where: str, *, allow_none: bo
     return value
 
 
-def _days_of(entry: Mapping[str, Any], name: str, where: str) -> tuple[str, str]:
+def _days_of(entry: Mapping[str, Any], name: str, where: str) -> tuple[str, ...]:
     if "days" not in entry:
         raise RecordError(f"{where}: file {name!r}: missing fact 'days'")
     raw = entry["days"]
@@ -180,13 +210,7 @@ def _days_of(entry: Mapping[str, Any], name: str, where: str) -> tuple[str, str]
         raise RecordError(f"{where}: file {name!r}: fact 'days' must be a non-empty list of day texts")
     if not all(isinstance(day, str) for day in raw):
         raise RecordError(f"{where}: file {name!r}: fact 'days' must hold day texts")
-    parsed = sorted({day_of(day, f"{where}: file {name!r}: days") for day in raw})
-    for earlier, later in zip(parsed, parsed[1:], strict=False):
-        if (later - earlier).days != 1:
-            raise RecordError(
-                f"{where}: file {name!r}: its days have a gap between {earlier.isoformat()} and {later.isoformat()}"
-            )
-    return parsed[0].isoformat(), parsed[-1].isoformat()
+    return day_runs(day_of(day, f"{where}: file {name!r}: days") for day in raw)
 
 
 def _retrieval_from_file(entry: Any, name: str, record: Mapping[str, Any], where: str) -> Retrieval:
@@ -225,9 +249,9 @@ def retrievals_from_selection(selection: Any) -> list[Retrieval]:
     """Turn the chosen files of one retrieval record, as plain data, into Retrievals.
 
     A selection is a :class:`Selection`, a mapping with ``record`` and ``files``, or a pair of
-    the record and the chosen file names. Refuses an unknown form, a missing fact, a file name
-    the record does not hold or holds twice, and days with a gap. Every refusal names the
-    archive, unit and claim of the record and the file or fact.
+    the record and the chosen file names. Refuses an unknown form, a missing fact and a file name
+    the record does not hold or holds twice. Every refusal names the archive, unit and claim of
+    the record and the file or fact.
     """
     record, names = _selection_parts(selection)
     where = _where_record(record)
@@ -272,11 +296,37 @@ def retrievals_from_selection(selection: Any) -> list[Retrieval]:
 
 @dataclass(frozen=True)
 class ParentRecord:
-    """One parent artifact: its payload digest and its record, or None when it carries none."""
+    """One parent artifact: its payload digest and its record, or None when it carries none.
+
+    `record_sha256` is stated once the record has been reduced, which drops what it was read from.
+    """
 
     path: Path
     digest: str
     document: Mapping[str, Any] | None = None
+    record_sha256: str | None = None
+
+    def reduced(self) -> ParentRecord:
+        """Return the parent with only what a record made from it needs, and the digest of its record.
+
+        The retrieval entries are dropped and the source files take the short form.
+        """
+        if self.document is None or self.record_sha256 is not None:
+            return self
+        graph = []
+        for entity in self.document["@graph"]:
+            identifier = entity["@id"]
+            if identifier.startswith("#retrieval-"):
+                continue
+            if identifier == ACTION_ID and "object" in entity:
+                kept = [ref for ref in entity["object"] if not ref["@id"].startswith("#retrieval-")]
+                entity = {**entity, "object": kept}
+            elif identifier == ROOT_ID and "source_files" in entity:
+                held = day_checksums(_parent_groups(entity))
+                entity = {**entity, "source_files": canonical_json(_checksum_groups(held))}
+            graph.append(entity)
+        document = {**self.document, "@graph": graph}
+        return replace(self, document=document, record_sha256=_record_digest(self.document))
 
     @property
     def root(self) -> Mapping[str, Any] | None:
@@ -374,17 +424,60 @@ def deterministic_record(document: Mapping[str, Any]) -> dict[str, Any]:
     return {"@context": [ROCRATE_CONTEXT, terms], "@graph": [entities[key] for key in sorted(entities)]}
 
 
+def _record_digest(document: Mapping[str, Any]) -> str:
+    return hashlib.sha256(canonical_bytes(deterministic_record(document))).hexdigest()
+
+
 def lasting_digest(sidecar: Path) -> str:
     """The digest of the record in ``sidecar`` without the volatile facts of the run that wrote it.
 
     A run writes its end into the sidecars of its products after others may have read them, so the
     digest of the file does not tell whether the record still says the same about the product.
     """
-    return hashlib.sha256(canonical_bytes(deterministic_record(json.loads(sidecar.read_bytes())))).hexdigest()
+    return _record_digest(json.loads(sidecar.read_bytes()))
 
 
-def _add_parent(graph: dict[str, dict[str, Any]], terms: dict[str, str], parent: ParentRecord) -> str:
-    """Add one parent and everything its record holds; return the id of its input entity."""
+@dataclass
+class _Stage:
+    """One input entry in the making: the facts all its files share and the facts of each file."""
+
+    shared: Mapping[str, Any]
+    earlier: tuple[str, ...]  # keys of the entries of the stage before
+    files: dict[str, Mapping[str, Any]] = field(default_factory=dict)
+
+
+def _add_file(
+    stages: dict[str, _Stage], shared: Mapping[str, Any], earlier: Iterable[str], facts: Mapping[str, Any]
+) -> str:
+    """Put one file into the entry of equal shared facts and equal earlier entries; return its key."""
+    before = tuple(sorted(set(earlier)))
+    key = canonical_json([shared, list(before)])
+    stage = stages.setdefault(key, _Stage(shared, before))
+    stage.files[canonical_json(facts)] = facts
+    return key
+
+
+def _split(entity: Mapping[str, Any]) -> tuple[dict[str, Any], dict[str, Any]]:
+    """Return the shared facts of an input entry and the facts of a single file, span axes apart."""
+    shared: dict[str, Any] = {}
+    facts: dict[str, Any] = {}
+    for name, value in entity.items():
+        if name in _FILE_FIELDS:
+            facts[name] = value
+            continue
+        if name in _SPANS:
+            axes = json.loads(value)
+            if isinstance(axes, Mapping) and axes:
+                facts.update((f"{name}.{axis}", bounds) for axis, bounds in axes.items())
+                continue
+        shared[name] = value
+    return shared, facts
+
+
+def _collect(
+    stages: dict[str, _Stage], graph: dict[str, dict[str, Any]], terms: dict[str, str], parent: ParentRecord
+) -> str:
+    """Collect a parent and every earlier stage its record names; return the key of its entry."""
     name = Path(parent.path).name
     entity = {"@type": "CreativeWork", "name": name, "sha256": parent.digest, "parentDigestScope": DIGEST_SCOPE}
     if parent.document is None:
@@ -393,26 +486,129 @@ def _add_parent(graph: dict[str, dict[str, Any]], terms: dict[str, str], parent:
             "description": "No record was found for this input, so the chain is incomplete here.",
             "chain_complete": "false",
         }
-        return _add(graph, {"@id": _digest_id("input", entity), **entity})
+        # Its path stands in the entry itself, so it is merged with no other parent.
+        return _add_file(stages, entity, (), {})
 
     parent_terms, entities = _stripped(parent.document)
     if ROOT_ID not in entities:
         raise RecordError(f"{parent.path}: its record has no root entity")
     terms.update(parent_terms)
-    input_id = _digest_id("input", {"name": name, "digest": parent.digest, "record": [parent_terms, entities]})
-    root = entities.pop(ROOT_ID)
-    entity |= {key: value for key, value in root.items() if key in parent_terms or key == "conformsTo"}
+    root = entities[ROOT_ID]
+    action = entities.get(ACTION_ID, {})
+    seen: dict[str, list[str]] = {}
 
-    # The parent's own descriptor, data entity and licence describe its crate, not this one.
-    for part in (DESCRIPTOR_ID, LICENSE_ID, *(ref["@id"] for ref in root.get("hasPart", ()))):
-        entities.pop(part, None)
-    action = entities.pop(ACTION_ID, None)
-    if action is not None:
-        action_id = input_id.replace("#input-", "#action-")
-        _add(graph, {**action, "@id": action_id, "result": _ref(input_id)})
-    for other in entities.values():
-        _add(graph, other)
-    return _add(graph, {"@id": input_id, **entity})
+    def earlier_keys(identifier: str) -> list[str]:
+        """Return the keys of the files of one entry of the parent's record."""
+        if identifier not in seen:
+            entry = {key: value for key, value in entities[identifier].items() if key != "@id"}
+            before = [key for ref in entry.pop("isBasedOn", ()) for key in earlier_keys(ref["@id"])]
+            if "identifier" in entry:
+                seen[identifier] = [_add_file(stages, entry, before, {})]
+            elif "inputFiles" in entry:
+                table = json.loads(entry.pop("inputFiles"))
+                count = len(table["name"])
+                del entry["name"]
+                shared, equal = _split(entry)
+                seen[identifier] = [
+                    _add_file(
+                        stages,
+                        shared,
+                        before,
+                        equal | {key: values[index] for key, values in table.items() if values[index] is not None},
+                    )
+                    for index in range(count)
+                ]
+            else:
+                shared, facts = _split(entry)
+                seen[identifier] = [_add_file(stages, shared, before, facts)]
+        return seen[identifier]
+
+    try:
+        before = [
+            key
+            for ref in action.get("object", ())
+            if ref["@id"].startswith("#input-")
+            for key in earlier_keys(ref["@id"])
+        ]
+        software = entities.get(action.get("instrument", {}).get("@id"), {})
+        entity["recordSha256"] = parent.record_sha256
+        if "softwareVersion" in software:
+            entity["softwareVersion"] = software["softwareVersion"]
+        entity |= {
+            key: value
+            for key, value in root.items()
+            if (key in parent_terms or key == "conformsTo") and key != "source_files"
+        }
+        shared, facts = _split(entity)
+    except (TypeError, ValueError, KeyError, AttributeError, IndexError) as exc:
+        raise RecordError(f"{parent.path}: its record holds unreadable inputs: {exc!r}") from exc
+
+    # The parent's own descriptor, data entity and licence describe its crate, and its action,
+    # software and retrievals how it was written; none of them is repeated here.
+    left_out = {ROOT_ID, DESCRIPTOR_ID, LICENSE_ID, ACTION_ID, *(ref["@id"] for ref in root.get("hasPart", ()))}
+    for identifier, other in entities.items():
+        if identifier not in left_out and not identifier.startswith(("#input-", "#retrieval-", "#software-")):
+            _add(graph, other)
+    return _add_file(stages, shared, before, facts)
+
+
+def _entry(stage: _Stage, earlier: Sequence[str]) -> dict[str, Any]:
+    """Return the input entry of `stage` without its id; `earlier` holds the ids of the stage before."""
+    files = sorted(
+        stage.files.values(),
+        key=lambda facts: (
+            facts.get("name", ""),
+            facts.get("sha256", ""),
+            facts.get("recordSha256", ""),
+            canonical_json(facts),
+        ),
+    )
+    entity = dict(stage.shared)
+    names = sorted({name for facts in files for name in facts})
+    equal = {
+        name: files[0].get(name) for name in names if len({canonical_json(facts.get(name)) for facts in files}) == 1
+    }
+    differing = [name for name in names if name not in equal]
+    if differing and "name" in equal:
+        differing.append("name")
+        del equal["name"]
+    spans: dict[str, dict[str, Any]] = {}
+    for name, value in equal.items():
+        span, dot, axis = name.partition(".")
+        if dot:
+            spans.setdefault(span, {})[axis] = value
+        else:
+            entity[name] = value
+    entity |= {span: canonical_json(axes) for span, axes in spans.items()}
+    if differing:
+        entity["name"] = str(len(files))
+        entity["inputFiles"] = canonical_json({name: [facts.get(name) for facts in files] for name in differing})
+    if earlier:
+        entity["isBasedOn"] = [_ref(identifier) for identifier in earlier]
+    return entity
+
+
+def _add_parents(graph: dict[str, dict[str, Any]], terms: dict[str, str], parents: Sequence[ParentRecord]) -> list[str]:
+    """Add the input entries of the parents and of every earlier stage; return each parent's entry id."""
+    stages: dict[str, _Stage] = {}
+    direct = [_collect(stages, graph, terms, parent.reduced()) for parent in parents]
+    ids: dict[str, str] = {}
+
+    def write(key: str) -> str:
+        if key not in ids:
+            stage = stages[key]
+            entity = _entry(stage, sorted({write(item) for item in stage.earlier}))
+            ids[key] = _add(graph, {"@id": _digest_id("input", entity), **entity})
+        return ids[key]
+
+    for key in stages:
+        write(key)
+    return [ids[key] for key in direct]
+
+
+def input_id(parent: ParentRecord) -> str:
+    """Return the id of the input entry of a product made from `parent` alone."""
+    return _add_parents({}, {}, [parent])[0]
 
 
 def _add_retrieval(graph: dict[str, dict[str, Any]], retrieval: Retrieval) -> str:
@@ -429,37 +625,82 @@ def _add_retrieval(graph: dict[str, dict[str, Any]], retrieval: Retrieval) -> st
     return _add(graph, {"@id": _digest_id("retrieval", entity), **entity})
 
 
-def _parent_files(root: Mapping[str, Any]) -> list[tuple[str, tuple[str, str], str, str, str | None]]:
-    """Return the source files a parent record states as dataset, days, area, name and mark."""
+def files_checksum(pairs: Iterable[tuple[str, str | None]]) -> str:
+    """Return the one checksum of the files of a day from the name and mark of each, each pair once."""
+    ordered = sorted(set(pairs), key=lambda pair: (pair[0], pair[1] is not None, pair[1] or ""))
+    return hashlib.sha256(canonical_bytes([list(pair) for pair in ordered])).hexdigest()
+
+
+_DayKey = tuple[str, tuple[str, ...], str]  # dataset, days, area
+
+
+def day_checksums(groups: Sequence[Mapping[str, Any]]) -> dict[_DayKey, set[str]]:
+    """Return the checksums that the source files of a record state, by dataset, days and area.
+
+    Both forms of the list are read: groups that name their files, and groups that state the
+    checksum of each day.
+    """
+    held: dict[_DayKey, set[str]] = {}
+    named: dict[_DayKey, list[tuple[str, str | None]]] = {}
+    try:
+        for group in groups:
+            dataset, area = group["dataset"], group["area"]
+            if "checksums" in group:
+                for days, checksum in group["checksums"]:
+                    held.setdefault((dataset, tuple(days), area), set()).add(checksum)
+            else:
+                named.setdefault((dataset, tuple(group["days"]), area), []).extend(
+                    (entry["name"], entry["mark"]) for entry in group["files"]
+                )
+        for key, pairs in named.items():
+            held.setdefault(key, set()).add(files_checksum(pairs))
+    except (TypeError, ValueError, KeyError, AttributeError) as exc:
+        raise RecordError(f"unreadable source files: {exc!r}") from exc
+    return held
+
+
+def _parent_groups(root: Mapping[str, Any]) -> list[Mapping[str, Any]]:
+    """Return the source files a parent record states, in either form."""
     text = root.get("source_files")
     if text is None:
         return []
     try:
-        held = json.loads(text)
-        return [
-            (group["dataset"], tuple(group["days"]), group["area"], entry["name"], entry.get("mark"))
-            for group in held
-            for entry in group["files"]
-        ]
-    except (TypeError, ValueError, KeyError, AttributeError) as exc:
+        return json.loads(text)
+    except (TypeError, ValueError) as exc:
         raise RecordError(f"a parent record holds unreadable source files: {exc}") from exc
 
 
-def source_files(retrievals: Sequence[Retrieval] = (), roots: Sequence[Mapping[str, Any]] = ()) -> list[dict[str, Any]]:
-    """Return the source files of a record, grouped by dataset, days and area.
+def _checksum_groups(held: Mapping[_DayKey, set[str]]) -> list[dict[str, Any]]:
+    """Return the short form of the source files, dataset and area stated once for all their days."""
+    groups: dict[tuple[str, str], list[list[Any]]] = {}
+    for (dataset, days, area), checksums in sorted(held.items()):
+        groups.setdefault((dataset, area), []).extend([list(days), checksum] for checksum in sorted(checksums))
+    return [
+        {"dataset": dataset, "area": area, "checksums": values} for (dataset, area), values in sorted(groups.items())
+    ]
 
-    The files are those of this write's retrievals and of the records of the parents. Groups
-    share dataset, area and days and list each file by name and mark. The same file with two
-    marks is kept twice, and the order in which files or parents are given changes nothing.
+
+def source_files(inputs: Sequence[ParentRecord | Retrieval]) -> list[dict[str, Any]]:
+    """Return the source files of a record made from `inputs`.
+
+    From retrievals alone each file is listed by name and mark, grouped by dataset, days and
+    area; the same file with two marks is kept twice. With a parent among the inputs, the files
+    are stated by dataset and area with one checksum for each day, and parents that state
+    different checksums for a day leave both. The order of the inputs changes nothing.
     """
-    groups: dict[tuple[str, tuple[str, str], str], set[tuple[str, str | None]]] = {}
-    for item in retrievals:
-        groups.setdefault((item.dataset, item.days, item.area), set()).add((item.name, item.mark))
-    for root in roots:
-        if not root:
-            continue
-        for dataset, days, area, name, mark in _parent_files(root):
-            groups.setdefault((dataset, days, area), set()).add((name, mark))
+    files: dict[_DayKey, set[tuple[str, str | None]]] = {}
+    parents: list[ParentRecord] = []
+    for item in inputs:
+        if isinstance(item, ParentRecord):
+            parents.append(item)
+        else:
+            files.setdefault((item.dataset, item.days, item.area), set()).add((item.name, item.mark))
+    if parents:
+        held = {key: {files_checksum(pairs)} for key, pairs in files.items()}
+        for parent in parents:
+            for key, checksums in day_checksums(_parent_groups(parent.root or {})).items():
+                held.setdefault(key, set()).update(checksums)
+        return _checksum_groups(held)
     return [
         {
             "dataset": dataset,
@@ -467,10 +708,10 @@ def source_files(retrievals: Sequence[Retrieval] = (), roots: Sequence[Mapping[s
             "area": area,
             "files": [
                 {"name": name, "mark": mark}
-                for name, mark in sorted(files, key=lambda pair: (pair[0], pair[1] is not None, pair[1] or ""))
+                for name, mark in sorted(pairs, key=lambda pair: (pair[0], pair[1] is not None, pair[1] or ""))
             ],
         }
-        for (dataset, days, area), files in sorted(groups.items())
+        for (dataset, days, area), pairs in sorted(files.items())
     ]
 
 
@@ -496,7 +737,8 @@ def build_record(
     """Build the record of the artifact `artifact_name`.
 
     `fields` holds the canonical JSON text of the deterministic fields; every core field is needed
-    except `conforms_to` and `chain_complete`, which are stated here. `inputs` are the parents or
+    except `conforms_to`, `chain_complete` and `source_files`, which are stated here and refused
+    from a caller. `inputs` are the parents or
     the retrievals the artifact was made from. `volatile` holds the values of volatile fields.
     `directory` marks an artifact that is a directory store.
     """
@@ -507,11 +749,11 @@ def build_record(
     wrong = sorted(
         name
         for name in fields
-        if name not in declared or declared[name].determinism != "deterministic" or name in DERIVED_FIELDS
+        if name not in declared or declared[name].determinism != "deterministic" or name in PRODUCT_DERIVED_FIELDS
     )
     if wrong:
         raise RecordError(f"not a deterministic field a caller states: {', '.join(wrong)}")
-    missing = [name for name in profile.fields_in("core") if name not in fields and name not in DERIVED_FIELDS]
+    missing = [name for name in profile.fields_in("core") if name not in fields and name not in PRODUCT_DERIVED_FIELDS]
     if missing:
         raise RecordError(f"missing core field(s) {', '.join(missing)}")
     wrong = sorted(name for name in volatile if name not in declared or declared[name].determinism != "volatile")
@@ -521,18 +763,26 @@ def build_record(
         raise RecordError("a record names at least one input, or its chain simply ends")
 
     profile_id = f"{PROFILE_URI}/{profile.version}"
-    complete = all(item.chain_complete for item in inputs if isinstance(item, ParentRecord))
-    values = {**fields, "conforms_to": canonical_json(profile_id), "chain_complete": canonical_json(complete)}
+    inputs = [item.reduced() if isinstance(item, ParentRecord) else item for item in inputs]
+    parents = [item for item in inputs if isinstance(item, ParentRecord)]
+    complete = all(item.chain_complete for item in parents)
+    values = {
+        **fields,
+        "source_files": canonical_json(source_files(inputs)),
+        "conforms_to": canonical_json(profile_id),
+        "chain_complete": canonical_json(complete),
+    }
 
     terms = {"hf": TERMS_URI}
     terms |= {name: f"hf:{name}" for name, entry in declared.items() if entry.determinism == "deterministic"}
     terms |= {name: f"hf:{name}" for name in ("retrievedAt", "parentDigestScope", "dataset", "mark")}
+    terms |= {name: f"hf:{name}" for name in ("inputFiles", "recordSha256")}
 
     graph: dict[str, dict[str, Any]] = {}
     input_ids = sorted(
         {
-            _add_parent(graph, terms, item) if isinstance(item, ParentRecord) else _add_retrieval(graph, item)
-            for item in inputs
+            *_add_parents(graph, terms, parents),
+            *(_add_retrieval(graph, item) for item in inputs if isinstance(item, Retrieval)),
         }
     )
 

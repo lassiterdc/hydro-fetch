@@ -1,4 +1,4 @@
-version: "3.1"
+version: "4.0"
 
 fields:
   conforms_to:
@@ -222,6 +222,23 @@ classes:
       crs: required
       datum: optional
       time_stamp_position: required
+  area_series:
+    text: "One series of values for each area."
+    geometry: areas
+    axes:
+      - valid_time
+      - horizontal
+    extension_fields:
+      - feature_id
+      - feature_authority
+    physical:
+      units: required
+      quantity_kind: required
+      timestep: required
+      timezone: required
+      crs: required
+      datum: optional
+      time_stamp_position: required
 
 formats:
   netcdf:
@@ -235,7 +252,7 @@ formats:
     writer: hydro_fetch.product.container:write_zarr
     reader: hydro_fetch.product.container:read_zarr
   swmm_time_series:
-    text: "Time series files that SWMM reads, one for each variable and feature."
+    text: "Time series files that SWMM reads, one for each variable and series."
     channel_class: comment
     writer: hydro_fetch.delivery.swmm_series:write
     reader: hydro_fetch.delivery.swmm_series:read

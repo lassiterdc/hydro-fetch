@@ -72,6 +72,7 @@ shared:
     pandas: ["3.1.2"]
     pint: ["0.25.3"]
     geopandas: ["1.2.1"]
+    pyproj: ["3.8.0"]
 units:
   rate: mm/h
   amount: mm
@@ -142,7 +143,11 @@ def test_chain_reaches_the_retrieval_from_the_last_artifact_alone(tmp_path, form
         path.rename(tmp_path / f"gone-{path.name}")
 
     entities = graph(third)
-    assert [e["url"] for e in entities.values() if "url" in e] == [RETRIEVAL.uri]
+    # No address of a source file: the chain ends at the product retrieved from the source.
+    assert not [e for e in entities.values() if "url" in e]
+    (direct,) = entities["#action"]["object"]
+    (earlier,) = entities[direct["@id"]]["isBasedOn"]
+    assert entities[earlier["@id"]]["name"] == first.name and "isBasedOn" not in entities[earlier["@id"]]
     assert {e["name"]: e["sha256"] for i, e in entities.items() if i.startswith("#input-")} == digests
     assert json.loads(entities[ROOT_ID]["chain_complete"]) is True
     assert json.loads(entities[ROOT_ID]["units"]) == "mm/h"

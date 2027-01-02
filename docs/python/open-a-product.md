@@ -45,7 +45,7 @@ for key in ("product_class", "units", "timestep", "timezone"):
 ```
 
 `product_class` says what shape the values have: `time_series`, one series for each point or
-feature, or `grid`, values on a grid of cells. [Record](../reference/record.md) lists every field.
+feature, `area_series`, one series for each area, or `grid`, values on a grid of cells. [Record](../reference/record.md) lists every field.
 
 ## How it was made
 <!-- passage: how-it-was-made
@@ -78,7 +78,8 @@ system: product
 relies: [function:hydro_fetch.product.identity.reconstruct_identity, file:src/hydro_fetch/product/record.py]
 -->
 
-The record names each source file that was retrieved, with the address and checksum:
+The record of a product retrieved from a source names each source file, with the address and
+checksum:
 
 ```python
 for entry in graph:
@@ -90,5 +91,10 @@ To make the product again you need these files, the datasets and the steps above
 settings, and the version of the values. The entry `./` states that under `value_versions`: one label
 for each option used and one for the code all products share, in the form
 `{"options": [{"decision": …, "option": …, "labels": […]}], "shared": {"labels": […]}}`. A label
-changes when the values that the code gives change. No command makes a product again yet. Next,
-[compare two products](compare-products.md).
+changes when the values that the code gives change.
+
+A product made from other products has no such entries. Under `source_files` it states one checksum
+for each dataset, day and area, and each `#input-` entry names the products it was made from. The
+file names, addresses and checksums are in the records of the products retrieved from the source, and
+in the records of the raw store, the folder that holds files as they were downloaded. No command
+makes a product again yet. Next, [compare two products](compare-products.md).

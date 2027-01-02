@@ -194,4 +194,5 @@ shared:
     pandas: ["1"]
     pint: ["1"]
     geopandas: ["1"]
+    pyproj: ["1"]
 units: {rate: mm/h, amount: mm, level: m}

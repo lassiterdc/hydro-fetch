@@ -233,8 +233,8 @@ def test_incomplete_or_common_cause_evidence_is_refused(tmp_path, spoil):
     assert hosts.main(["--host-file", str(file), "evidence"]) == 1
 
 
-def test_the_file_of_the_repository_holds_no_evidence_yet():
-    assert hosts.evidence_problems(hosts.read_host(versions.HOST_FILE))
+def test_the_file_of_the_repository_holds_the_complete_evidence():
+    assert hosts.evidence_problems(hosts.read_host(versions.HOST_FILE)) == []
 
 
 @pytest.mark.parametrize("kind", hosts.DAMAGE)

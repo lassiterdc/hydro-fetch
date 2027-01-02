@@ -28,7 +28,7 @@ import shapely
 import yaml
 from pydantic import ValidationError
 from pyproj import CRS
-from shapely.geometry import mapping, shape
+from shapely.geometry import MultiPoint, MultiPolygon, Point, Polygon, mapping, shape
 
 from hydro_fetch.failures import ConfigurationError, Problem, ProcessingError
 from hydro_fetch.product.canonical import canonical_bytes, canonical_json
@@ -63,7 +63,7 @@ from hydro_fetch.query.project import (
     load_project,
     lookups,
 )
-from hydro_fetch.query.region import Location, carry, read_features, read_location, region_on
+from hydro_fetch.query.region import Features, Location, carry, read_features, read_location, region_on
 from hydro_fetch.query.results import check_choices, check_pair, check_wanted, facts_of_request
 from hydro_fetch.query.span import CoverageListing, DayState, InputDays, NeedState, input_days, product_day_state
 
@@ -718,6 +718,7 @@ class _FirstPart:
             grid,
             shape(read["geometry"]),
         )
+        _check_class(entry.class_, found.shapes)
         self.contents[found.digest] = _plain(
             [{"name": name, "shape": mapping(item)} for name, item in zip(found.names, found.shapes, strict=True)]
         )
@@ -728,6 +729,19 @@ class _FirstPart:
             "named_by": found.named_by,
         }
         return record, replace(step, settings={**step.settings, wanted.setting: found.digest})
+
+
+def _check_class(stated: str, shapes: Sequence[Any]) -> None:
+    """Refuse a class that does not fit the shapes: points are series at points, areas are area series."""
+    if all(isinstance(item, Point | MultiPoint) for item in shapes):
+        wanted, kind = "time_series", "points"
+    elif all(isinstance(item, Polygon | MultiPolygon) for item in shapes):
+        wanted, kind = "area_series", "areas"
+    else:
+        message = "the file holds points and areas; give each kind a file and an entry of its own"
+        raise ConfigurationError([Problem("features.file", message, stated)])
+    if stated != wanted:
+        raise ConfigurationError([Problem("class", f"features that are {kind} need the class {wanted}", stated)])
 
 
 def _grid_record(grid: Grid | str) -> dict[str, Any] | None:
@@ -1132,6 +1146,20 @@ class Request:
             "valid_time": [stamp.strftime("%Y-%m-%dT%H:%M:%SZ") for stamp in bounds],
             "horizontal": dict(entry["region"]),
         }
+
+    def features(self, label: str) -> Features:
+        """Return the saved names and shapes of the features of an entry, with their digest."""
+        stated = self._entry(label).get("features")
+        if stated is None:
+            raise ConfigurationError([Problem(f"products.{label}.features", "the entry names no features", None)])
+        content = self.document["contents"][stated["digest"]]
+        return Features(
+            names=tuple(item["name"] for item in content),
+            shapes=tuple(shape(item["shape"]) for item in content),
+            crs=stated["crs"],
+            named_by=stated["named_by"],
+            digest=stated["digest"],
+        )
 
     def lost_days(self, label: str) -> dict[str, list[str]]:
         """Return the days a product of this entry accepts as lost, by dataset."""

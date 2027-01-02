@@ -108,4 +108,4 @@ def test_a_delivery_of_a_product_of_profile_2_0_is_refused_naming_both_versions(
     with pytest.raises(DeliveryError) as refused:
         deliver(source, "swmm_time_series", tmp_path / "out", settings, run_context=products.RUN)
     message = str(refused.value)
-    assert "2.0" in message and "3.1" in message
+    assert "2.0" in message and "4.0" in message

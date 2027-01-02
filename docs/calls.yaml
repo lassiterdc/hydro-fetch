@@ -146,9 +146,15 @@
 - in: hydro_fetch.resampling.legacy.sum_scaled_up
   call: "dask.delayed(_period, nout=3)(values[held], None if covered is None else covered[held], None if ground is None else ground[held], (ends[held] - starts[held]) / SECOND, int(start), wanted.timestep, wanted.seconds, amounts_of)"
   functions: [hydro_fetch.resampling.legacy._period]
-- in: hydro_fetch.resampling.aggregate._open
+- in: hydro_fetch.resampling.parents.open_parent
   call: dask.delayed(_block, pure=True)(path, name, start, start + length)
-  functions: [hydro_fetch.resampling.aggregate._block]
+  functions: [hydro_fetch.resampling.parents._block]
+- in: hydro_fetch.reduction.reduce.reduce
+  call: implementation(step)(features, grid, crs='EPSG:4326', **step.settings)
+  options_of: [reduction]
+- in: hydro_fetch.reduction.reduce.reduce
+  call: dask.delayed(work)(start, stop)
+  functions: [hydro_fetch.reduction.reduce._block]
 - in: hydro_fetch.resampling.aggregate.apply
   call: implementation(step)(given, wanted, **step.settings)
   options_of: [resampling]

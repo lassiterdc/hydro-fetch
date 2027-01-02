@@ -23,8 +23,8 @@ import numpy as np
 import pandas as pd
 import xarray as xr
 
-from hydro_fetch.delivery.changes import FEATURE, TIME, DeliveryError, apply, spans
-from hydro_fetch.delivery.form import Form, load_form
+from hydro_fetch.delivery.changes import FEATURE, FLAG, TIME, DeliveryError, apply, spans
+from hydro_fetch.delivery.form import SAME_MAP, Form, load_form
 from hydro_fetch.markers import replaces
 from hydro_fetch.product.canonical import CanonicalJSONError, canonical_json
 from hydro_fetch.product.container import FIELD_PREFIX, RECORD_NAME, ContainerError, open_artifact
@@ -32,7 +32,7 @@ from hydro_fetch.product.emit import Artifact, EmitError, FromParents, ParentArt
 from hydro_fetch.product.identity import SOURCE_LIST, STEP_LIST, Identity, MethodStep
 from hydro_fetch.product.options import OptionRefused, load_registry
 from hydro_fetch.product.projection import ProjectionError, read_parent
-from hydro_fetch.product.record import ACTION_ID, ROOT_ID, SIDECAR_SUFFIX, RecordError, _add_parent, day_of
+from hydro_fetch.product.record import ACTION_ID, ROOT_ID, SIDECAR_SUFFIX, RecordError, day_of, input_id
 
 __all__ = ["DeliveryError", "deliver", "load", "misfits"]
 
@@ -40,6 +40,9 @@ __all__ = ["DeliveryError", "deliver", "load", "misfits"]
 FORM_DECISION = "delivery_form"
 # The request keys that select a treatment of missing readings.
 TREATMENTS = ("missing_inside", "missing_ends")
+# The map of a reduced product: its dimension, and the feature, cell, weight and fact of each entry.
+MAP_DIM = "map_entry"
+MAP_COORDS = ("map_feature", "map_x", "map_y", "map_weight", "map_cell_inside")
 
 _OFFSET = re.compile(r"^[+-](?:[01]\d|2[0-3]):[0-5]\d$")
 _DURATION = re.compile(
@@ -55,18 +58,23 @@ def deliver(
     settings: Mapping[str, Any],
     *,
     run_context: Any,
-    product_class: str = "time_series",
+    product_class: str | None = None,
 ) -> Path:
     """Deliver the product at `product` in `form` to `target` and return the written path.
 
     `settings` is the request mapping: `units` and `clock` in every form, the form's own keys, and
     for a form whose reader fills gaps itself `run_period` and the treatments `missing_inside` and
     `missing_ends`. All missing and all unknown keys are named in one refusal, before the product
-    is opened. A refusal raises `DeliveryError` and leaves nothing on disk.
+    is opened. The class of the delivery is that of the product unless `product_class` names one.
+    A refusal raises `DeliveryError` and leaves nothing on disk.
     """
     request = _read_request(form, settings)
     form_spec, clock, period = request.form, request.clock, request.period
     data, fields = load(product)
+    if product_class is None:
+        product_class = fields.get("product_class")
+        if not isinstance(product_class, str):
+            raise DeliveryError(f"{product}: product_class: the product's record states none")
     if form_spec.check is not None:
         form_spec.check(data, fields, settings)
 
@@ -138,7 +146,7 @@ def misfits(
     target: str | Path,
     settings: Mapping[str, Any],
     *,
-    product_class: str = "time_series",
+    product_class: str | None = None,
 ) -> tuple[str, ...]:
     """Return why the delivery at `target` does not fit the wanted one, or nothing when it fits.
 
@@ -153,8 +161,11 @@ def misfits(
     """
     request = _read_request(form, settings)
     try:
-        wanted = _add_parent({}, {}, read_parent(product))
-    except (ContainerError, ProjectionError, RecordError) as exc:
+        parent = read_parent(product)
+        wanted = input_id(parent)
+        if product_class is None and parent.root is not None:
+            product_class = json.loads(parent.root.get("product_class", "null"))
+    except (ContainerError, ProjectionError, RecordError, ValueError) as exc:
         raise DeliveryError(f"{product}: cannot read the product: {exc}") from exc
     path = Path(target)
     sidecar = path.with_name(path.name + SIDECAR_SUFFIX)
@@ -220,7 +231,9 @@ def load(product: str | Path) -> tuple[xr.Dataset, dict[str, Any]]:
     The dataset returned has the dimensions `time` and `feature`, the identifiers of
     `feature_id` on the feature dimension and the unit of each data variable in its attributes.
     Every other coordinate beside the time and the features is a mark and is kept as a coordinate,
-    never as a measured variable.
+    never as a measured variable, and so is a variable of the kind ``none``, such as a share. The
+    map of a reduced product is taken out of the data, and the attribute ``SAME_MAP`` names for
+    each feature the first one with the same cells, weights and facts of lying inside.
     """
     path = Path(product)
     try:
@@ -263,6 +276,9 @@ def load(product: str | Path) -> tuple[xr.Dataset, dict[str, Any]]:
         ids = [str(value) for value in raw_ids]
     else:
         raise DeliveryError(f"{product}: feature_id {raw_ids!r}: must be one name or a list of names")
+    data.attrs.pop(SAME_MAP, None)
+    if MAP_DIM in data.dims:
+        data = _take_map(data, ids, path)
     others = [str(dim) for dim in data.dims if str(dim) != time_dim]
     if len(others) > 1:
         raise DeliveryError(f"{product}: dimensions {others}: at most one other dimension stands for the features")
@@ -286,6 +302,14 @@ def load(product: str | Path) -> tuple[xr.Dataset, dict[str, Any]]:
         data = data.expand_dims(FEATURE)
     data = data.assign_coords({FEATURE: ids})
 
+    kinds = fields.get("quantity_kind")
+    flags = [
+        name for name in data.data_vars if (kinds.get(str(name)) if isinstance(kinds, Mapping) else kinds) == "none"
+    ]
+    for name in flags:
+        data[name].attrs[FLAG] = True
+    data = data.set_coords(flags)
+
     units = fields.get("units")
     for name in list(data.data_vars):
         variable = data[str(name)]
@@ -298,6 +322,23 @@ def load(product: str | Path) -> tuple[xr.Dataset, dict[str, Any]]:
         transposed.attrs = {"units": unit}
         data[str(name)] = transposed
     return data, fields
+
+
+def _take_map(data: xr.Dataset, ids: Sequence[str], path: Path) -> xr.Dataset:
+    """Return the data without its map, noting for each feature the first one with equal entries."""
+    absent = [name for name in MAP_COORDS if name not in data.variables or data[name].dims != (MAP_DIM,)]
+    if absent:
+        raise DeliveryError(f"{path}: the map lacks {', '.join(absent)} on the dimension {MAP_DIM}")
+    entries: dict[str, list[tuple[Any, ...]]] = {}
+    for name, *entry in zip(*(data[name].values.tolist() for name in MAP_COORDS), strict=True):
+        entries.setdefault(str(name), []).append(tuple(entry))
+    unmapped = [name for name in ids if name not in entries]
+    if unmapped:
+        raise DeliveryError(f"{path}: the map holds no cell of the feature(s) {', '.join(unmapped)}")
+    first: dict[tuple[tuple[Any, ...], ...], str] = {}
+    out = data.drop_vars(list(MAP_COORDS))
+    out.attrs[SAME_MAP] = {name: first.setdefault(tuple(entries[name]), name) for name in ids}
+    return out
 
 
 def _one_fact(value: Any) -> Any:

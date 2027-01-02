@@ -22,7 +22,7 @@ from hydro_fetch.product.canonical import canonical_json
 from hydro_fetch.product.emit import Artifact, FromRequest, RunContext, emit
 from hydro_fetch.product.identity import SourceEntry
 from hydro_fetch.product.profile import RELATIONS, load_profile
-from hydro_fetch.product.record import ROOT_ID, SIDECAR_SUFFIX, Retrieval
+from hydro_fetch.product.record import ROOT_ID, SIDECAR_SUFFIX, Retrieval, day_runs
 from hydro_fetch.product.relation import SCOPES
 from hydro_fetch.query.request import Request
 from hydro_fetch.query.span import CoverageFile, CoverageListing, DayState
@@ -118,7 +118,7 @@ def store(
             "0" * 64,
             files.dataset,
             item.name,
-            (str(min(item.days)), str(max(item.days))),
+            day_runs(item.days),
             item.area,
             item.mark,
         )

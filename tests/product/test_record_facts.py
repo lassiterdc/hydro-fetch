@@ -23,7 +23,15 @@ from hydro_fetch.product.emit import (
 )
 from hydro_fetch.product.identity import MethodStep, SourceEntry
 from hydro_fetch.product.options import ValueVersionWarning, current_value_versions
-from hydro_fetch.product.record import ROOT_ID, SIDECAR_SUFFIX, ParentRecord, RecordError, Retrieval, build_record
+from hydro_fetch.product.record import (
+    ROOT_ID,
+    SIDECAR_SUFFIX,
+    ParentRecord,
+    RecordError,
+    Retrieval,
+    build_record,
+    files_checksum,
+)
 from hydro_fetch.product.relation import declare_relation
 
 from . import stores
@@ -132,6 +140,7 @@ shared:
     pandas: ["1.0"]
     pint: ["1.0"]
     geopandas: ["1.0"]
+    pyproj: ["1.0"]
 units:
   rate: mm/h
   amount: mm
@@ -469,8 +478,13 @@ def test_a_derived_product_holds_the_files_of_its_parents_each_once(tmp_path):
     child = emit(
         artifact(tmp_path / "child.nc", physical={"quantity_kind": "amount"}), origin=parents(one, two), run_context=RUN
     )
-    files = [entry["name"] for group in fields_of(child)["source_files"] for entry in group["files"]]
-    assert files == ["a.grib", "b.grib", "c.grib"]
+    # The product names no file: one checksum for what each parent had of the day, kept side by side.
+    (group,) = fields_of(child)["source_files"]
+    assert sorted(checksum for _, checksum in group["checksums"]) == sorted(
+        files_checksum([(name, "mark-1") for name in names]) for names in (("a.grib", "b.grib"), ("b.grib", "c.grib"))
+    )
+    (own,) = fields_of(one)["source_files"]
+    assert [entry["name"] for entry in own["files"]] == ["a.grib", "b.grib"]
 
 
 def test_one_file_with_two_marks_is_kept_twice(tmp_path, monkeypatch):
@@ -490,7 +504,9 @@ def test_one_file_with_two_marks_is_kept_twice(tmp_path, monkeypatch):
     )
     groups = fields_of(child)["source_files"]
     assert len(groups) == 1
-    assert groups[0]["files"] == [{"name": "a.grib", "mark": "new"}, {"name": "a.grib", "mark": "old"}]
+    assert sorted(checksum for _, checksum in groups[0]["checksums"]) == sorted(
+        files_checksum([("a.grib", mark)]) for mark in ("new", "old")
+    )
 
 
 def test_a_retrieval_must_state_every_fact_and_a_missing_mark_is_allowed():
@@ -628,9 +644,7 @@ def test_two_products_that_differ_only_in_code_version_and_configuration_show_bo
 # The size of a whole record.
 
 
-def _made_up_fields(files: list[Retrieval]) -> dict[str, str]:
-    from hydro_fetch.product.record import source_files
-
+def _made_up_fields() -> dict[str, str]:
     return {
         "source_list": canonical_json([]),
         "step_list": canonical_json([]),
@@ -639,7 +653,6 @@ def _made_up_fields(files: list[Retrieval]) -> dict[str, str]:
         "code_identity": canonical_json("code-1"),
         "config_identity": canonical_json("config-1"),
         "value_versions": canonical_json({"options": [], "shared": {"labels": ["shared-1"]}}),
-        "source_files": canonical_json(source_files(files)),
         "lost_days": canonical_json([]),
         "product_class": canonical_json("grid"),
         "units": canonical_json("mm"),
@@ -652,8 +665,6 @@ def _made_up_fields(files: list[Retrieval]) -> dict[str, str]:
 
 
 def test_reports_the_size_of_a_whole_record_for_one_day_of_two_minute_files_after_four_derivations(capsys):
-    from hydro_fetch.product.record import source_files
-
     day = "2026-07-01"
     area = "crs=EPSG:4326; x=0..1; y=0..1"
     files = [
@@ -670,7 +681,7 @@ def test_reports_the_size_of_a_whole_record_for_one_day_of_two_minute_files_afte
         )
         for index in range(720)
     ]
-    fields = {**_made_up_fields(files), "source_files": canonical_json(source_files(files))}
+    fields = _made_up_fields()
     record = build_record("product-0.nc", fields=fields, inputs=files)
     sizes = [len(record.in_band().encode("utf-8"))]
     for step in range(4):

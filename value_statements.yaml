@@ -17,7 +17,6 @@
 not_numerical:
 - pyyaml
 - pydantic
-- pyproj
 - boto3
 - botocore
 - urllib3
@@ -28,6 +27,11 @@ not_numerical:
 computes_no_value:
 - path: src/hydro_fetch/resampling/aggregate.py
   reason: reads the parents, calls the function each step's registry entry names and writes the product
+- path: src/hydro_fetch/resampling/parents.py
+  reason: reads the records and values of the parents of a product; it computes no stored value
+- path: src/hydro_fetch/reduction/reduce.py
+  reason: reads the parents, calls the map the step's registry entry names and apply_map, and writes the
+    product
 - path: src/hydro_fetch/resampling/align.py
   reason: asks the rule of two time axes and calls the function each step's registry entry names
 - path: src/hydro_fetch/equivalence
@@ -291,7 +295,96 @@ shared:
   change: same
   reason: The MRMS reanalysis became a supported dataset and one ledger row about its download was reworded;
     no computed value changed.
+- digest: 86ccd3827dd3a6265936be4eb2ab05cc4d41d97bec00c507ea580b3c5878a3b4
+  label: '1'
+  change: same
+  reason: the cells of a shape and their ground are shared by query and the maps, pyproj joins the numerical
+    libraries and the class area_series is added; computed values are unchanged
+- digest: d783a609676b6d38bbbc5f53c241705545a5fdfd072a4dc8fb2d1e6810d43da5
+  label: '1'
+  change: same
+  reason: merge of the MRMS reanalysis change into the reduction maps; computed values are unchanged
+- digest: ecdd2d3d060a99db28472d49d2af1ba3615c722ac25c999a4593c15f909fd57f
+  label: '1'
+  change: same
+  reason: the record names the source files of a derived product by day and merges like inputs; computed
+    values are unchanged
+- digest: 460b4948762950ede44bfe0fad13860110f5a5563960a9be8ed5696dfcbd87fa
+  label: '1'
+  change: same
+  reason: merge of the reduction maps into the record that names derived source files by day; computed
+    values are unchanged
 options:
+  cell_to_feature.area_mean:
+  - digest: e125d65e230cd9467e3799dfb3f2681d1b31a82e3dba5b6571a7a0ee25d9e4fb
+    label: '1'
+    change: new
+    reason: first values of the option
+  - digest: 8ba7c03db0ac27edddfb7482d4f7fde650390fb7acf18b0c99c497c6301c0ed7
+    label: '1'
+    change: same
+    reason: the map is now applied by apply_map in the same module; no product was made by this option
+      before
+  - digest: 1c406683b1cde2e9b1648e23dd0db1c724c0a6f873bdb9cb7a19d1ac11c7f438
+    label: '1'
+    change: same
+    reason: each names the preserved rule it replaces and a map that agrees marks is added; computed values
+      are unchanged
+  - digest: 7c948147a1fc18a95aacf1aa733fecf91f9b995461d5c33517bd9ca062c40e1f
+    label: '1'
+    change: same
+    reason: the preserved mean states the measured share of partly measured cells and the reduction names
+      the legacy lines it replaces; the option has made no released product and its values are unchanged
+  cell_to_feature.legacy_cell_mean:
+  - digest: 64bbbc945fb8bf3e11603cfb9dc18a24bb4ed9bfb3b9f857a3f13c5931fb52c2
+    label: '1'
+    change: new
+    reason: first values of the option
+  - digest: 1c69cdd2c7bb7987dc6d743b38556df5101fea1dd9ad49c5272cb7ab2f751761
+    label: '1'
+    change: same
+    reason: the preserved mean states the measured share of partly measured cells and the reduction names
+      the legacy lines it replaces; the option has made no released product and its values are unchanged
+  - digest: a66f62faecf49a00a875505d0a959ddded1a75b2f20cdd3d18a2022f97ad3008
+    label: '1'
+    change: same
+    reason: only the wording of ledger reasons changed, and the default ledger version with it; no computed
+      value changed
+  cell_to_feature.legacy_nearest_cell:
+  - digest: 76fb6bd3976cff9da88d39742dfb6893edb68aacf6e264da77c57fa48e0401a5
+    label: '1'
+    change: new
+    reason: first values of the option
+  - digest: a573df08cf544e926720ea2193a5ee5031237ea071d5b01772e4c15e567d6c7e
+    label: '1'
+    change: same
+    reason: the preserved mean states the measured share of partly measured cells and the reduction names
+      the legacy lines it replaces; the option has made no released product and its values are unchanged
+  - digest: 800d580361a7bc3ddacd2780a2be57f4449a27b156d9bf34a30e5e56a5e73220
+    label: '1'
+    change: same
+    reason: only the wording of ledger reasons changed, and the default ledger version with it; no computed
+      value changed
+  cell_to_feature.one_cell:
+  - digest: 0c7bfdbef19c30ad3df9c3d84421d74b891d1c3e5a44b570a599bb30f437bfd0
+    label: '1'
+    change: new
+    reason: first values of the option
+  - digest: d7162341bd3c2db6ca43d4d18c9d46e43694f2152a9f7bca6340c4641596ddf3
+    label: '1'
+    change: same
+    reason: the map is now applied by apply_map in the same module; no product was made by this option
+      before
+  - digest: 08ffc799bf88d4a548ffde7a0a480b035fd73b7add0e408f35d0a8c304e7595c
+    label: '1'
+    change: same
+    reason: each names the preserved rule it replaces and a map that agrees marks is added; computed values
+      are unchanged
+  - digest: 0c25ae06a75cf4804069024539cc03ba08835751ad4365824c6cb81c6490e2dc
+    label: '1'
+    change: same
+    reason: the preserved mean states the measured share of partly measured cells and the reduction names
+      the legacy lines it replaces; the option has made no released product and its values are unchanged
   delivery_clock.zone:
   - digest: f97f34807f393e26b946900193ead95a8d7ebe2ee7d7ff2d45be545f13d5c43b
     label: '1'
@@ -305,6 +398,11 @@ options:
     label: '1'
     change: same
     reason: docstrings added or reshaped; no code changed
+  - digest: e8ddc37e54234776159dfd056e47a550cc5b7edcc3e5b6cafd68dde80383e9a3
+    label: '1'
+    change: same
+    reason: the module of the delivery changes gained the float marks held as text; computed values are
+      unchanged
   delivery_form.registered:
   - digest: e374eeadfb8d4caa56acd430f90ee101fe5ef0b23dc984bacf1f6640e42d3cc9
     label: '1'
@@ -322,6 +420,31 @@ options:
     label: '1'
     change: same
     reason: docstrings added or reshaped; no code changed
+  - digest: ac91d382d47585fae8acc929939d7a7431ab51410e380e79215aab57ae14fc14
+    label: '1'
+    change: same
+    reason: 'a delivery takes reduced products: shares and marks are no values, equal rain series share
+      a SWMM file with a table, and the class is that of the product; files of products without a map
+      are unchanged'
+  - digest: ea72f2bcc6c3439572d9d6e7758f74160a96d9f4996af9f676c277405b4eb1d5
+    label: '1'
+    change: same
+    reason: a shapefile holds a float share as number and text too; files of products without shares are
+      unchanged
+  - digest: 4b6a1f5ad2c3abc81b358b13ac3deef76a9adb0bd27b78d68fa6d94e4a1dbc94
+    label: '1'
+    change: same
+    reason: the SWMM writer names the legacy table it replaces; computed values are unchanged
+  - digest: 974d179eb0a86e90280d0b924d9d9ba796e557fdac52888f91755e822d529111
+    label: '1'
+    change: same
+    reason: the record names the source files of a derived product by day and merges like inputs; computed
+      values are unchanged
+  - digest: b2be31db0a26e3413cbcdfd2bc00c717febda377c686df6858408355bbf026f5
+    label: '1'
+    change: same
+    reason: merge of the reduction maps into the record that names derived source files by day; computed
+      values are unchanged
   delivery_missing_ends.dry:
   - digest: 97e19fe23e5c5163c13eb7c8ad137ab93173a37795a2a4578ce275e11916acc0
     label: '1'
@@ -335,6 +458,11 @@ options:
     label: '1'
     change: same
     reason: docstrings added or reshaped; no code changed
+  - digest: ade53fe520379f4680187d798455d79e0db2ddf0ff4a723b6bc4cab0d7889ec8
+    label: '1'
+    change: same
+    reason: the module of the delivery changes gained the float marks held as text; computed values are
+      unchanged
   delivery_missing_ends.hold:
   - digest: 6967c420dc84861626ab9241eefd7019c89c8706ebad838b1fd13c868c0e4a3b
     label: '1'
@@ -348,6 +476,11 @@ options:
     label: '1'
     change: same
     reason: docstrings added or reshaped; no code changed
+  - digest: 4f99c403e77cbe0aa1e173a23b4e4cc428bf5fc77bf2a7ccdf6b9fa16ab455b3
+    label: '1'
+    change: same
+    reason: the module of the delivery changes gained the float marks held as text; computed values are
+      unchanged
   delivery_missing_inside.dry:
   - digest: a775bf483bb5f078d215c49cfcb8d3cab086a6d0660c4d570c2c259b7446b7cc
     label: '1'
@@ -361,6 +494,11 @@ options:
     label: '1'
     change: same
     reason: docstrings added or reshaped; no code changed
+  - digest: 7f56b86b3d8a5245230c99df6cbdf2271f143f0477d70f120cc3a146a7a6a9ce
+    label: '1'
+    change: same
+    reason: the module of the delivery changes gained the float marks held as text; computed values are
+      unchanged
   delivery_missing_inside.interpolate:
   - digest: 0d3fc8b3cd955e37ee68e962b4d080dcfff7aa052b80dae584ecfe307dc67b31
     label: '1'
@@ -374,6 +512,11 @@ options:
     label: '1'
     change: same
     reason: docstrings added or reshaped; no code changed
+  - digest: bfdf96a5df2b1550f108f1842f5ee1eae4ccde522987c1b02335c5dde0dabd1b
+    label: '1'
+    change: same
+    reason: the module of the delivery changes gained the float marks held as text; computed values are
+      unchanged
   delivery_names.shorten:
   - digest: 242eafc85cbcc158352eb2d71ffcadb5463d1e0737b6536c55e9b4fb679ae17e
     label: '1'
@@ -387,6 +530,11 @@ options:
     label: '1'
     change: same
     reason: docstrings added or reshaped; no code changed
+  - digest: 8b07d454bd6f530b74ca69194430c227356e069e56b3f9af39b95ac3f928619e
+    label: '1'
+    change: same
+    reason: a float share reserves room for its exact-text column; no earlier delivery held a share, so
+      no name changes
   delivery_stamps.interval_start:
   - digest: 179f0471e1301252e54ef7114853a36dde8307a59e43b616c72d1103cdedc0cf
     label: '1'
@@ -400,6 +548,11 @@ options:
     label: '1'
     change: same
     reason: docstrings added or reshaped; no code changed
+  - digest: 77db35a08ed5071f82a754b0432d8a1d4f32b5597b707762047bac9c379430b4
+    label: '1'
+    change: same
+    reason: the module of the delivery changes gained the float marks held as text; computed values are
+      unchanged
   delivery_units.linear:
   - digest: a6ba1bf1ec9ff3f097b0d9c5b670461dccdebb9cfaf0cd5f6fd59e9cdb2089b2
     label: '1'
@@ -413,6 +566,11 @@ options:
     label: '1'
     change: same
     reason: docstrings added or reshaped; no code changed
+  - digest: 0cd3ac2f7258770640ffe13857f6dfc5697bf91aaba3ec54aa97eb0a593a3983
+    label: '1'
+    change: same
+    reason: the module of the delivery changes gained the float marks held as text; computed values are
+      unchanged
   instant_rate_period.fill_backward:
   - digest: e3aac4e53abe807190465e4cccdd8abbabf4f4be69eaf90e0ad32b7ba5b2348a
     label: '1'
@@ -453,6 +611,35 @@ options:
     change: same
     reason: The MRMS reanalysis became a supported dataset and one ledger row about its download was reworded;
       no computed value changed.
+  - digest: db23c2b4c126a4e2edef4604a596fb4839a42210ea40e3360b18a75cb7db69d1
+    label: '1'
+    change: same
+    reason: only the default ledger_version moved, to the ledger with the restamped SWMM writer rows;
+      no value changes
+  - digest: d87e259728096e8bf3e60076bc4c96fac39a292f689be6973bd95cc54a378e41
+    label: '1'
+    change: same
+    reason: only the default ledger_version moved, to the ledger with the restamped shapefile writer rows;
+      no value changes
+  - digest: da845b6d0774669f18d22dd1e89de65f5fb2da8397fb0e451fa389facd011483
+    label: '1'
+    change: same
+    reason: merge of the MRMS reanalysis and the reduced-product delivery; no computed value changed
+  - digest: b800ca42c4c2cf724e79f79b32852c61cf9c80f2345831905ee592cf3bef2d3f
+    label: '1'
+    change: same
+    reason: the ledger version a preserved method states changed with the reduction rows; computed values
+      are unchanged
+  - digest: 023578ede259b92052e3b5befcf29359bc5504ccd55c612771bea9aec8bb28a9
+    label: '1'
+    change: same
+    reason: the ledger version a preserved method states changed with the reduction pairs; computed values
+      are unchanged
+  - digest: cfbb5a510ef9c8ba871cdb74f78eb7e4de2dd9d8191b052f965cec7df39ec2d8
+    label: '1'
+    change: same
+    reason: only the wording of ledger reasons changed, and the default ledger version with it; no computed
+      value changed
   instant_rate_period.fill_forward:
   - digest: 6020d1961d47b7012286a03eaeaa094bc88a6f44004f59ac6cf54402390c31de
     label: '1'
@@ -493,6 +680,35 @@ options:
     change: same
     reason: The MRMS reanalysis became a supported dataset and one ledger row about its download was reworded;
       no computed value changed.
+  - digest: e74bddb18ff5250b0f0bed9392c46d6079d9d203231fb6bc1515e4963adefdfa
+    label: '1'
+    change: same
+    reason: only the default ledger_version moved, to the ledger with the restamped SWMM writer rows;
+      no value changes
+  - digest: 0bcc48d50dfa37594730b78b9477122452e665de8cf5ef47e63df131bcaa9c48
+    label: '1'
+    change: same
+    reason: only the default ledger_version moved, to the ledger with the restamped shapefile writer rows;
+      no value changes
+  - digest: e46a42be4a0663b6c43eb3310b54fdbb50b6aadc6eda520fe07a6380988309fd
+    label: '1'
+    change: same
+    reason: merge of the MRMS reanalysis and the reduced-product delivery; no computed value changed
+  - digest: 3d01de1c49c64015be5f0f11e022acc11cf2c982a997eae237e33de87bedce24
+    label: '1'
+    change: same
+    reason: the ledger version a preserved method states changed with the reduction rows; computed values
+      are unchanged
+  - digest: cc7e6aadaefc4f9e0a5f0b47592d3831f66acde89e5bdd05a95d08c7bba03422
+    label: '1'
+    change: same
+    reason: the ledger version a preserved method states changed with the reduction pairs; computed values
+      are unchanged
+  - digest: 3d2caeaa73e499a08488e89bff0a28022412d46030c75bd315a59594399d8252
+    label: '1'
+    change: same
+    reason: only the wording of ledger reasons changed, and the default ledger version with it; no computed
+      value changed
   instant_rate_period.from_stamp:
   - digest: df5b19c0306a0d3f9ba52a12d37156e8c663ecb9629e8d40b5e249f2faecc1d6
     label: '1'
@@ -586,6 +802,35 @@ options:
     change: same
     reason: The MRMS reanalysis became a supported dataset and one ledger row about its download was reworded;
       no computed value changed.
+  - digest: 309056e999a5233d8c655e4867f2fd59fe26770d1a131b3f768c9c6c3c6dece8
+    label: '1'
+    change: same
+    reason: only the default ledger_version moved, to the ledger with the restamped SWMM writer rows;
+      no value changes
+  - digest: defb0cd3d4ed11cbc607ad13e8ba8b3109b386a02666d89cf239c07fc8fb97a6
+    label: '1'
+    change: same
+    reason: only the default ledger_version moved, to the ledger with the restamped shapefile writer rows;
+      no value changes
+  - digest: 49ea9ac09dc2b0f77e7ee59e3af566f1dc2f9c5f99f4c4b7857bfdcad3bffa56
+    label: '1'
+    change: same
+    reason: merge of the MRMS reanalysis and the reduced-product delivery; no computed value changed
+  - digest: f9705123009a0186268a8d1c7d88db4e457e199299430b33a59dd7a966e46095
+    label: '1'
+    change: same
+    reason: the ledger version a preserved method states changed with the reduction rows; computed values
+      are unchanged
+  - digest: 3112fcf447a2f8315aeffe085ac4dea402b789dc3df391154fb22d04b77384ec
+    label: '1'
+    change: same
+    reason: the ledger version a preserved method states changed with the reduction pairs; computed values
+      are unchanged
+  - digest: 90299f89b08af91e25613eb1510b9383a1c69e2973e3725f58a8ee27e94f32e2
+    label: '1'
+    change: same
+    reason: only the wording of ledger reasons changed, and the default ledger version with it; no computed
+      value changed
   spatial_method.bilinear:
   - digest: c940c3070624a4331854b8c90cf61d444fdfa4664f932996593a90fc86b97821
     label: '1'
@@ -801,6 +1046,35 @@ options:
     change: same
     reason: The MRMS reanalysis became a supported dataset and one ledger row about its download was reworded;
       no computed value changed.
+  - digest: 03002eda7b893ab0456120aef1cf236fd93c6e4f123c69fc4401c18740dd97f1
+    label: '1'
+    change: same
+    reason: only the default ledger_version moved, to the ledger with the restamped SWMM writer rows;
+      no value changes
+  - digest: 7e78d0e4b01e6f5c603a141c6ebab81d5c0918c7ca0a278dc12ae6087843037d
+    label: '1'
+    change: same
+    reason: only the default ledger_version moved, to the ledger with the restamped shapefile writer rows;
+      no value changes
+  - digest: 9836f473d1a3fde971c4061579dfa8468fcba87d2b6c9622595c5243a42b4a61
+    label: '1'
+    change: same
+    reason: merge of the MRMS reanalysis and the reduced-product delivery; no computed value changed
+  - digest: ee1bb5c84e41c28e450d0bd428d10e6b4892d954ebbfbe881f71aa1a70fc7772
+    label: '1'
+    change: same
+    reason: the ledger version a preserved method states changed with the reduction rows; computed values
+      are unchanged
+  - digest: e3c9159746e394aa2294cd4917119341058315ede9a2b0c94445de1b213a2db1
+    label: '1'
+    change: same
+    reason: the ledger version a preserved method states changed with the reduction pairs; computed values
+      are unchanged
+  - digest: 2f777e41618385f3b17f4a1edfd78725fcd4c035b09843ecd5803fc1ad07f6ce
+    label: '1'
+    change: same
+    reason: only the wording of ledger reasons changed, and the default ledger version with it; no computed
+      value changed
   time_axis.within_period:
   - digest: f5601dda49126e01bea3c1e7e444895a5495aeb10f4b0acf578594d6760d27a4
     label: '1'

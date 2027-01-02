@@ -26,12 +26,14 @@ from hydro_fetch.product.options import implementation, resolve
 
 __all__ = [
     "FEATURE",
+    "FLAG",
     "TIME",
     "DeliveryError",
     "apply",
     "clock_zone",
     "dry_ends",
     "dry_inside",
+    "exact_marks",
     "hold",
     "interpolate",
     "linear",
@@ -42,6 +44,8 @@ __all__ = [
 
 TIME = "time"
 FEATURE = "feature"
+# The attribute of a mark that is a variable of the kind ``none`` in the product, such as a share.
+FLAG = "hydro_fetch_flag"
 # Column names a serialized table already uses; a shortened name must not take one of them.
 _RESERVED_COLUMNS = ("time", "feature_id")
 
@@ -91,6 +95,11 @@ def spans(mask: np.ndarray, times: pd.DatetimeIndex) -> list[list[str]]:
 def marks(data: xr.Dataset) -> list[str]:
     """Return the names of the data's coordinates that are no dimension."""
     return sorted(str(name) for name in data.coords if str(name) not in data.dims)
+
+
+def exact_marks(data: xr.Dataset) -> list[str]:
+    """Return the marks a shapefile holds as text too: the float marks that are flags, such as shares."""
+    return [name for name in marks(data) if data[name].attrs.get(FLAG) and data[name].dtype.kind == "f"]
 
 
 def _inner(column: np.ndarray) -> slice:
@@ -306,8 +315,8 @@ def _free_name(full: str, room: int, taken: set[str], endings: tuple[str, ...]) 
 def shorten(data: xr.Dataset, length: int = 10, suffix: str = "_t") -> tuple[xr.Dataset, dict[str, Any]]:
     """Shorten the variable and coordinate names to `length` UTF-8 bytes and record the map.
 
-    A variable reserves room for its exact-text column, whose name is the shortened name plus
-    `suffix`. Names are cut at a whole character and kept apart without regard to case, with the
+    A variable, and a mark of `exact_marks`, reserves room for its exact-text column, whose name
+    is the shortened name plus `suffix`. Names are cut at a whole character and kept apart without regard to case, with the
     text columns and the fixed columns `time` and `feature_id` counted as taken.
     """
     if not isinstance(length, int) or isinstance(length, bool) or length < 1:
@@ -318,10 +327,11 @@ def shorten(data: xr.Dataset, length: int = 10, suffix: str = "_t") -> tuple[xr.
     taken = {name.casefold() for name in (*_RESERVED_COLUMNS, *(str(dim) for dim in data.dims))}
     assigned: dict[str, str] = {}
     variables = [str(name) for name in data.data_vars]
+    exact = {*variables, *exact_marks(data)}
     for full in [*variables, *marks(data)]:
-        is_variable = full in variables
-        endings = ("", suffix) if is_variable else ("",)
-        room = length - (suffix_bytes if is_variable else 0)
+        has_text = full in exact
+        endings = ("", suffix) if has_text else ("",)
+        room = length - (suffix_bytes if has_text else 0)
         if room < 1:
             raise DeliveryError(f"name length {length} is too small for suffix {suffix!r}")
         short = _free_name(full, room, taken, endings)

@@ -29,7 +29,6 @@ FIELDS = {
         "code_identity": "abc123",
         "config_identity": "def456",
         "value_versions": {"options": [], "shared": {"labels": ["1"]}},
-        "source_files": [],
         "lost_days": [],
         "product_class": "grid",
         "units": "mm",

@@ -292,15 +292,17 @@ def _features(shift: float) -> geopandas.GeoDataFrame:
     return geopandas.GeoDataFrame({"name": ["basin"]}, geometry=[shape], crs="EPSG:4326")
 
 
-def test_a_changed_shape_under_one_name_gives_another_step(tmp_path: Path):
-    data = fetch(
-        products={
-            "rain": entry(
-                steps=[{"decision": "feature_value", "option": "point", "settings": {}}],
-                features={"file": "basins.geojson", "name_column": "name", "named_by": "me"},
-            )
-        }
+def _featured(class_: str = "area_series") -> dict[str, Any]:
+    made = entry(
+        **{"class": class_},
+        steps=[{"decision": "feature_value", "option": "point", "settings": {}}],
+        features={"file": "basins.geojson", "name_column": "name", "named_by": "me"},
     )
+    return fetch(products={"rain": made})
+
+
+def test_a_changed_shape_under_one_name_gives_another_step(tmp_path: Path):
+    data = _featured()
     one = resolve(tmp_path / "one", data, files={"basins.geojson": _features(0.0)})
     two = resolve(tmp_path / "two", data, files={"basins.geojson": _features(0.005)})
 
@@ -309,6 +311,34 @@ def test_a_changed_shape_under_one_name_gives_another_step(tmp_path: Path):
     assert one.steps("rain")[0].settings["digest"] == digest
     assert one.steps("rain")[0].key != two.steps("rain")[0].key
     assert products(one)["grid"] is None
+
+
+def test_the_saved_features_come_back_as_data(tmp_path: Path):
+    request = resolve(tmp_path, _featured(), files={"basins.geojson": _features(0.0)})
+    request.save(tmp_path / "request.json")
+
+    found = read_request(tmp_path / "request.json").features("rain")
+
+    assert (found.names, found.named_by, found.crs) == (("basin",), "me", "EPSG:4326")
+    assert found.digest == products(request)["features"]["digest"]
+    assert found.shapes[0].equals(_features(0.0).geometry[0])
+    with pytest.raises(ConfigurationError, match="names no features"):
+        resolve(tmp_path / "plain", fetch()).features("rain")
+
+
+@pytest.mark.parametrize(
+    ("class_", "shapes", "message"),
+    [
+        ("time_series", [box(-90.02, 34.98, -89.98, 35.02)], "need the class area_series"),
+        ("area_series", [Point(-90.0, 35.0)], "need the class time_series"),
+        ("area_series", [box(-90.02, 34.98, -89.98, 35.02), Point(-90.0, 35.0)], "points and areas"),
+    ],
+)
+def test_a_class_that_does_not_fit_the_shapes_is_refused(tmp_path: Path, class_: str, shapes, message: str):
+    names = [f"f{index}" for index in range(len(shapes))]
+    frame = geopandas.GeoDataFrame({"name": names}, geometry=shapes, crs="EPSG:4326")
+    with pytest.raises(ConfigurationError, match=message):
+        resolve(tmp_path, _featured(class_), files={"basins.geojson": frame})
 
 
 # ---------------------------------------------------------------- narrowing

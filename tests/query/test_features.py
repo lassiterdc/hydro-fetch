@@ -12,7 +12,7 @@ from shapely.geometry.base import BaseGeometry
 
 from hydro_fetch.failures import ConfigurationError
 from hydro_fetch.product.grid import Grid
-from hydro_fetch.query.region import Features, read_features
+from hydro_fetch.query.region import Features, cells_sharing_ground, check_features, read_features
 
 # Cells of one degree: A is column 0, B column 1.
 _GRID = Grid("EPSG:4326", (-80.0, -76.0), (30.0, 34.0), 4, 4)
@@ -138,3 +138,53 @@ def test_a_projected_grid_needs_the_cells_the_shape_shares_ground_with(tmp_path:
     assert _read(path, grid=grid, region=shape).names == ("one-cell",)
     (problem,) = _problems(path, grid=grid, region=box(501_000.0, 3_400_000.0, 502_000.0, 3_401_000.0))
     assert problem.value == [(0, 0)]
+
+
+def test_check_features_names_each_fault_called_alone():
+    bowtie = Polygon([(-79.8, 30.2), (-79.2, 30.8), (-79.2, 30.2), (-79.8, 30.8)])
+    wide = Polygon([(-100.0, 30.0), (85.0, 30.0), (85.0, 31.0)])
+    good = box(-79.8, 30.2, -79.2, 30.8)
+
+    with pytest.raises(ConfigurationError) as caught:
+        check_features(
+            ["twice", "", "crossed", "wide", "far", "twice"],
+            [good, good, bowtie, wide, box(-10.0, 30.2, -9.0, 30.8), good],
+            "EPSG:4326",
+            "shares_ground",
+            _GRID,
+        )
+
+    assert [(problem.where, problem.message.split(";")[0]) for problem in caught.value.problems] == [
+        ("features.feature[1]", "the name is empty"),
+        ("features.name", "the name occurs 2 times, at features [0, 5]"),
+        ("features.feature[crossed]", "the outline crosses itself"),
+        ("features.feature[wide]", "an edge spans 180 degrees or more"),
+        ("features.feature[far]", "the feature needs no cell of the grid"),
+    ]
+    assert check_features(["one"], [good], "EPSG:4326", "shares_ground", _GRID)[0].equals(good)
+
+
+def test_check_features_names_a_cell_the_region_lacks():
+    with pytest.raises(ConfigurationError, match="does not hold 1"):
+        check_features(["b"], [box(-79.4, 30.2, -78.6, 30.8)], "EPSG:4326", "shares_ground", _GRID, _CELL_A)
+
+
+def test_a_projected_file_is_checked_on_the_cells_of_its_shapes_in_degrees(tmp_path: Path):
+    forward = Transformer.from_crs("EPSG:4326", "EPSG:32617", always_xy=True)
+    x, y = forward.transform([-79.4, -78.6, -78.6, -79.4], [30.2, 30.2, 30.8, 30.8])
+    path = _file(tmp_path, [Polygon(zip(x, y, strict=True))], ["a-and-b"], crs="EPSG:32617")
+
+    features = _read(path)
+    columns, rows = cells_sharing_ground(features.shapes[0], "EPSG:4326", _GRID)
+    (problem,) = _problems(path, region=_CELL_A)
+
+    assert list(zip(columns.tolist(), rows.tolist(), strict=True)) == [(0, 0), (1, 0)]
+    assert problem.value == [(1, 0)]
+
+
+def test_a_feature_across_the_cut_of_a_global_grid_needs_the_cells_of_both_sides():
+    globe = Grid("EPSG:4326", (-180.0, 180.0), (-90.0, 90.0), 360, 180)
+
+    columns, rows = cells_sharing_ground(box(179.5, 10.2, 180.5, 10.8), "EPSG:4326", globe)
+
+    assert (columns.tolist(), rows.tolist()) == ([0, 359], [100, 100])
