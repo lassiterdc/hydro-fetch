@@ -93,6 +93,8 @@
 #     pandas: ["3.1.2"]
 #     pint: ["0.25.3", "0.26.2"]
 #     geopandas: ["1.2.1"]
+#     eccodes: ["2.51.0"]
+#     eccodeslib: ["2.50.2.38"]
 #     pyproj: ["3.7.2", "3.8.0"]        # its version names the PROJ it holds
 #
 # units:                                  # one unit for each kind of quantity
@@ -136,6 +138,41 @@
 # leave these facts out, and may give `quantities` as a list of names.
 
 decisions:
+  duplicate_records:
+    text: "What happens when two records state one time."
+    owner: normalization
+    policy: named_default
+    default: refuse
+    ground: "it changes no value: it gives the record or nothing"
+    options:
+      refuse:
+        text: "Give one record when the two are equal, and refuse them otherwise."
+        state: supported
+        gives: product
+        value_version: "1"
+        implementation: hydro_fetch.normalization.repeats:refuse
+        window_dependence: {temporal: independent, spatial: independent}
+        datum_from: input
+        margins:
+          input: {cells: 0, days_before: 0, days_after: 0}
+        result_grid: {input: input}
+        kinds:
+          - accepts: {input: {kind: rate, time: instant}}
+            gives: {kind: rate, time: instant}
+          - accepts: {input: {kind: rate, time: period}}
+            gives: {kind: rate, time: period}
+          - accepts: {input: {kind: amount, time: period}}
+            gives: {kind: amount, time: period}
+          - accepts: {input: {kind: level, time: instant}}
+            gives: {kind: level, time: instant}
+          - accepts: {input: {kind: level, time: period}}
+            gives: {kind: level, time: period}
+      keep_first:
+        text: "Keep the record that was read first."
+        state: enabled_future
+      keep_last:
+        text: "Keep the record that was read last."
+        state: enabled_future
   delivery_form:
     text: "Which form a product is delivered in."
     owner: delivery
@@ -450,7 +487,7 @@ decisions:
           ledger_version:
             text: "Version of the divergence ledger."
             type: str
-            default: "sha256:04b0b5731dfcb5e5"
+            default: "sha256:f583f60c0778b750"
             ground: "the ledger that states the departures of this method"
             relation: not_compared
       fill_backward:
@@ -481,7 +518,7 @@ decisions:
           ledger_version:
             text: "Version of the divergence ledger."
             type: str
-            default: "sha256:04b0b5731dfcb5e5"
+            default: "sha256:f583f60c0778b750"
             ground: "the ledger that states the departures of this method"
             relation: not_compared
   temporal_reducer:
@@ -650,7 +687,7 @@ decisions:
           ledger_version:
             text: "Version of the divergence ledger."
             type: str
-            default: "sha256:04b0b5731dfcb5e5"
+            default: "sha256:f583f60c0778b750"
             ground: "the ledger that states the departures of this method"
             relation: not_compared
   time_axis:
@@ -758,7 +795,7 @@ decisions:
           ledger_version:
             text: "Version of the divergence ledger."
             type: str
-            default: "sha256:04b0b5731dfcb5e5"
+            default: "sha256:f583f60c0778b750"
             ground: "the ledger that states the departures of this method"
             relation: not_compared
       nearest:
@@ -948,7 +985,7 @@ decisions:
           ledger_version:
             text: "Version of the divergence ledger."
             type: str
-            default: "sha256:04b0b5731dfcb5e5"
+            default: "sha256:f583f60c0778b750"
             ground: "the ledger that states the departures of this method"
             relation: not_compared
       legacy_cell_mean:
@@ -997,7 +1034,7 @@ decisions:
           ledger_version:
             text: "Version of the divergence ledger."
             type: str
-            default: "sha256:04b0b5731dfcb5e5"
+            default: "sha256:f583f60c0778b750"
             ground: "the ledger that states the departures of this method"
             relation: not_compared
 
@@ -1014,6 +1051,8 @@ shared:
     pandas: ["3.1.2"]
     pint: ["0.25.3", "0.26.2"]
     geopandas: ["1.2.1"]
+    eccodes: ["2.51.0"]
+    eccodeslib: ["2.50.2.38"]
     pyproj: ["3.7.2", "3.8.0"]
 
 units:

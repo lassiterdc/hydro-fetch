@@ -24,6 +24,7 @@ not_numerical:
 - snakemake
 - snakemake-executor-plugin-slurm
 - dask
+- affine
 computes_no_value:
 - path: src/hydro_fetch/resampling/aggregate.py
   reason: reads the parents, calls the function each step's registry entry names and writes the product
@@ -83,6 +84,8 @@ computes_no_value:
 - path: src/hydro_fetch/query/verdict.py
   reason: says what a store can supply of a request from the records of its products; it computes no stored
     value
+- path: src/hydro_fetch/normalization/command.py
+  reason: runs the command that makes the products of one entry; it computes no stored value
 computed_imports:
   delivery_form.registered:
   - hydro_fetch.delivery.deliver
@@ -304,6 +307,64 @@ shared:
   label: '1'
   change: same
   reason: merge of the MRMS reanalysis change into the reduction maps; computed values are unchanged
+- digest: d574160864087c4fde24423747951cab72b15278d3de2bc2195524849f732762
+  label: '1'
+  change: same
+  reason: normalization gains the descriptions of the rainfall sources, their readers and the match with
+    the registered grid, and eccodes joins the held libraries; computed values are unchanged
+- digest: 61f67fca5e1ded023777bbadc18e120beb76c5cbd8869a88c486b38de91c8067
+  label: '1'
+  change: same
+  reason: merge of the run branch (older MRMS reanalysis) into the source readers; computed values are
+    unchanged
+- digest: 758c59d87ee4413138150fed2f0651500a1fa175d984e50bf7e11a7719a306bb
+  label: '1'
+  change: same
+  reason: the five steps after reading; a write waits for its own threads and looks for a value while
+    it writes; computed values are unchanged
+- digest: a1b0339ac70e1ac730adfa4f70c241364c772bc0b0875e24e71542bcaed4928c
+  label: '1'
+  change: same
+  reason: a write hands its own pool of threads to its own work and changes no dask setting; a block without
+    a value cannot undo one with a value; computed values are unchanged
+- digest: a93e12e00c0b33ebcf9ecad550c210c4a33fcf78c355c2dc6208640e11be0ea5
+  label: '1'
+  change: same
+  reason: a failed netCDF write closes its file before it raises; computed values are unchanged
+- digest: 1866071261bfd8f908ca72b646b74f6061286ac114a4e3f94b133d652044c587
+  label: '1'
+  change: same
+  reason: normalization gains one product from a request and its records with its command, and records
+    gain two functions that read them; computed values are unchanged
+- digest: 657c6cb0ac9b277dbafbf957c2177cef09ca0b06f1c469c8fdbd130270f31911
+  label: '1'
+  change: same
+  reason: a product of days with a gap and a range of days without a product are refused; computed values
+    are unchanged
+- digest: eafca4108ce08fc85dc1730e39d9bdf04d9fb34a3ffd048cbfd38c0469c66b1c
+  label: '1'
+  change: same
+  reason: normalization gains the reader and the descriptions of the tide gage replies; computed values
+    are unchanged
+- digest: fd95116deb3e3c6ee75e14a87eef912de1c0fa5704b5c958e178142e97631f70
+  label: '1'
+  change: same
+  reason: Comparison markers, a name-time function and the ledger version change no computed value.
+- digest: f15eb657563c784bba7d53acbde4d69b34eac484b8927cf4d5147589756b847b
+  label: '1'
+  change: same
+  reason: merge of the run branch (tide gage products) into the rainfall comparison; computed values are
+    unchanged
+- digest: b631d77de10bf3d12533d8cfd94d757d674b632c33c3fc91897a60522b0ed0e2
+  label: '1'
+  change: same
+  reason: The comparison with the tide gage range adds a marker and moves the ledger version; no computed
+    value changes.
+- digest: b1f36e0fc0a01b9e03600d1bbf738ee4bac598948aba266057eeef2f039d7148
+  label: '1'
+  change: same
+  reason: Combines the normalization and reduction records and updates ledger provenance; the option value
+    contracts are unchanged.
 options:
   cell_to_feature.area_mean:
   - digest: e125d65e230cd9467e3799dfb3f2681d1b31a82e3dba5b6571a7a0ee25d9e4fb
@@ -340,6 +401,11 @@ options:
     change: same
     reason: only the wording of ledger reasons changed, and the default ledger version with it; no computed
       value changed
+  - digest: a311341b0731e4bc3640ab1b6b3f25f599e01e96011f027efbf7064d25532d59
+    label: '1'
+    change: same
+    reason: Combines the normalization and reduction records and updates ledger provenance; the option
+      value contracts are unchanged.
   cell_to_feature.legacy_nearest_cell:
   - digest: 76fb6bd3976cff9da88d39742dfb6893edb68aacf6e264da77c57fa48e0401a5
     label: '1'
@@ -355,6 +421,11 @@ options:
     change: same
     reason: only the wording of ledger reasons changed, and the default ledger version with it; no computed
       value changed
+  - digest: 777fc147cdf839e08b99a759b4c00962ef7f999a360c8b6c831083e388dd9cad
+    label: '1'
+    change: same
+    reason: Combines the normalization and reduction records and updates ledger provenance; the option
+      value contracts are unchanged.
   cell_to_feature.one_cell:
   - digest: 0c7bfdbef19c30ad3df9c3d84421d74b891d1c3e5a44b570a599bb30f437bfd0
     label: '1'
@@ -551,6 +622,11 @@ options:
     change: same
     reason: the module of the delivery changes gained the float marks held as text; computed values are
       unchanged
+  duplicate_records.refuse:
+  - digest: 87013fc119f843c883424ba4e8c6aca4510a121c75753d7b25ffad2c693db320
+    label: '1'
+    change: new
+    reason: first recorded state of the option for two records of one time
   instant_rate_period.fill_backward:
   - digest: e3aac4e53abe807190465e4cccdd8abbabf4f4be69eaf90e0ad32b7ba5b2348a
     label: '1'
@@ -620,6 +696,25 @@ options:
     change: same
     reason: only the wording of ledger reasons changed, and the default ledger version with it; no computed
       value changed
+  - digest: 93fb4be0354d07a5cbae84ae164bc3f3308765db19ece6991039723d22014adc
+    label: '1'
+    change: same
+    reason: Comparison markers, a name-time function and the ledger version change no computed value.
+  - digest: d2cf529090a84626118a27d54e0ed52124142e315df48739c6024070bef1632d
+    label: '1'
+    change: same
+    reason: The comparison with the tide gage range adds a marker and moves the ledger version; no computed
+      value changes.
+  - digest: 8aa1305815bf87de5c72e1c758fa8b11b6ebc5ca18de9c65d2cd32fed8d47387
+    label: '1'
+    change: same
+    reason: The ledger states that a time off the time step is refused, and the ledger version moves;
+      no computed value changes.
+  - digest: 442297c5eec7c35c2d61a286e1e82ed69c9bd8d3be092d4d7d1eee41cc320a73
+    label: '1'
+    change: same
+    reason: Combines the normalization and reduction records and updates ledger provenance; the option
+      value contracts are unchanged.
   instant_rate_period.fill_forward:
   - digest: 6020d1961d47b7012286a03eaeaa094bc88a6f44004f59ac6cf54402390c31de
     label: '1'
@@ -689,6 +784,25 @@ options:
     change: same
     reason: only the wording of ledger reasons changed, and the default ledger version with it; no computed
       value changed
+  - digest: 18204c763231b7eca520e6e5411dbdf70d49c913c0fd6d99080af35d50a10fb6
+    label: '1'
+    change: same
+    reason: Comparison markers, a name-time function and the ledger version change no computed value.
+  - digest: 8c03abc7a92ceb0381fb5581774ae1feb528af26bd1f02948bfcecd164209d08
+    label: '1'
+    change: same
+    reason: The comparison with the tide gage range adds a marker and moves the ledger version; no computed
+      value changes.
+  - digest: 13c997f2aa998bb162cf54c9c99f7e1acca73746cad035cc0fa67f42c6ee26ce
+    label: '1'
+    change: same
+    reason: The ledger states that a time off the time step is refused, and the ledger version moves;
+      no computed value changes.
+  - digest: 10a29428575ac3e293d4744f8ebfc0640f85f25bd91ac162705beebb26090a2a
+    label: '1'
+    change: same
+    reason: Combines the normalization and reduction records and updates ledger provenance; the option
+      value contracts are unchanged.
   instant_rate_period.from_stamp:
   - digest: df5b19c0306a0d3f9ba52a12d37156e8c663ecb9629e8d40b5e249f2faecc1d6
     label: '1'
@@ -811,6 +925,25 @@ options:
     change: same
     reason: only the wording of ledger reasons changed, and the default ledger version with it; no computed
       value changed
+  - digest: 08da7150254e7faefc2938a44a3f06ad2f875f5e30ae329050c7d2e1b823ec60
+    label: '1'
+    change: same
+    reason: Comparison markers, a name-time function and the ledger version change no computed value.
+  - digest: 277870df191dc075e417db5fa9a118f9ab5c7694ca493fdecb795d9b70cf156e
+    label: '1'
+    change: same
+    reason: The comparison with the tide gage range adds a marker and moves the ledger version; no computed
+      value changes.
+  - digest: 95e1101e941e5b6c85798d8da5252497a6d9df1441ea47f27b80f04bebfc6d17
+    label: '1'
+    change: same
+    reason: The ledger states that a time off the time step is refused, and the ledger version moves;
+      no computed value changes.
+  - digest: eb3b5e984459026227c0a2ab25d7e306b609d92544420564ae5d29c5450493d5
+    label: '1'
+    change: same
+    reason: Combines the normalization and reduction records and updates ledger provenance; the option
+      value contracts are unchanged.
   spatial_method.bilinear:
   - digest: c940c3070624a4331854b8c90cf61d444fdfa4664f932996593a90fc86b97821
     label: '1'
@@ -1055,6 +1188,25 @@ options:
     change: same
     reason: only the wording of ledger reasons changed, and the default ledger version with it; no computed
       value changed
+  - digest: 9cffb5a36f00da7cd5befc3fba56edbd0c88d2f9f3f5ddc7c2b423785d74ddfa
+    label: '1'
+    change: same
+    reason: Comparison markers, a name-time function and the ledger version change no computed value.
+  - digest: 5c4c204069cd7e01be9ed7c08bbfaaf4e79000071ee001090a59b71a4724d710
+    label: '1'
+    change: same
+    reason: The comparison with the tide gage range adds a marker and moves the ledger version; no computed
+      value changes.
+  - digest: e36a66a7671987747e06f98e257c03c37c74c270ae6cbeaea0db82809bdaa590
+    label: '1'
+    change: same
+    reason: The ledger states that a time off the time step is refused, and the ledger version moves;
+      no computed value changes.
+  - digest: a13cea57e0ae3bd45629f19ff75ff83816e9a97235906be062b9b654a308d9f0
+    label: '1'
+    change: same
+    reason: Combines the normalization and reduction records and updates ledger provenance; the option
+      value contracts are unchanged.
   time_axis.within_period:
   - digest: f5601dda49126e01bea3c1e7e444895a5495aeb10f4b0acf578594d6760d27a4
     label: '1'

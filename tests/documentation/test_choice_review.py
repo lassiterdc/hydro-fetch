@@ -18,7 +18,17 @@ from hydro_fetch.equivalence.register import System  # noqa: E402
 
 
 def systems(*finished: str) -> list[System]:
-    names = ("query", "estate", "product", "delivery", "resampling", "acquisition", "orchestration", "reduction")
+    names = (
+        "query",
+        "estate",
+        "product",
+        "delivery",
+        "resampling",
+        "acquisition",
+        "orchestration",
+        "normalization",
+        "reduction",
+    )
     return [System(name, f"Sentence of {name}.", name in finished) for name in names]
 
 

@@ -7,8 +7,7 @@ relies: [file:CITATION.cff, file:LICENSE, function:hydro_fetch.product.projectio
 
 Hydro Fetch is a Python package for rainfall and water-level data for hydrologic models. It keeps with
 each product a record of what it was made from, and delivers a product in the form that a model reads.
-No download of rainfall or water levels
-ends in a product yet; [what it cannot do](limits.md) says what else is missing.
+The examples start from products you already have. See [what the released package cannot do](limits.md).
 
 <!-- The entrances stand in this order: Python, the command line, the cluster. Only the first is open. -->
 

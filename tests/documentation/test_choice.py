@@ -26,6 +26,7 @@ SYSTEMS = {
     "reduction": True,
     "delivery": False,
     "acquisition": False,
+    "normalization": False,
 }
 PAGES = (
     "- {page: index.md, title: Home}\n- {page: limits.md, title: Limits}\n- {page: guide.md, title: Guide}\n"
@@ -144,7 +145,7 @@ def test_every_page_of_a_version_names_it_and_the_evidence_is_of_the_site(projec
     record = json.loads((site.parent / "record.json").read_text(encoding="utf-8"))
     assert (record["version"], record["commit"]) == ("0.2.0", head(project))
     assert record["lock_digest"] == hashlib.sha256(b"locked\n").hexdigest()
-    assert record["left_out"] == ["delivery", "acquisition"]
+    assert record["left_out"] == ["delivery", "acquisition", "normalization"]
     assert "deliver.md" not in record["pages"] and record["pages"]["guide.md"] == "none"
     assert record["steps"] == [] and record["mode"] == "without-steps"
 

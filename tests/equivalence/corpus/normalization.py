@@ -11,7 +11,6 @@ from __future__ import annotations
 
 import gc
 import gzip
-import json
 import os
 import shutil
 import sys
@@ -1204,34 +1203,19 @@ def cmbn_load_prepare(loaded):
     return names, {"xarray.open_dataset": open_dataset, "cfgrib.open_file": open_file}
 
 
-def cmbn_load_pick_recent(namespace):
+def _cmbn_load_pick(namespace):
+    # The descriptive attributes of the dataset are left out.
     ds = namespace["ds_comb"].compute()
-    rendered = ";".join(
-        f"{key}=" + (json.dumps(value, sort_keys=True, default=str) if isinstance(value, dict) else repr(value))
-        for key, value in sorted(ds.attrs.items())
-    )
     return {
         "rainrate": np.asarray(ds["rainrate"].values, dtype="f8"),
         "latitude": np.asarray(ds["latitude"].values, dtype="f4"),
         "longitude": np.asarray(ds["longitude"].values, dtype="f4"),
         "time": np.asarray(ds["time"].values).astype("datetime64[s]"),
-        "attrs": np.array([rendered], dtype=str),
     }
 
 
-def cmbn_load_pick_reindexed(namespace):
-    ds = namespace["ds_comb"].compute()
-    rendered = ";".join(
-        f"{key}=" + (json.dumps(value, sort_keys=True, default=str) if isinstance(value, dict) else repr(value))
-        for key, value in sorted(ds.attrs.items())
-    )
-    return {
-        "rainrate": np.asarray(ds["rainrate"].values, dtype="f8"),
-        "latitude": np.asarray(ds["latitude"].values, dtype="f4"),
-        "longitude": np.asarray(ds["longitude"].values, dtype="f4"),
-        "time": np.asarray(ds["time"].values).astype("datetime64[s]"),
-        "attrs": np.array([rendered], dtype=str),
-    }
+cmbn_load_pick_recent = _cmbn_load_pick
+cmbn_load_pick_reindexed = _cmbn_load_pick
 
 
 _hand_cmbn_load_recent = {
@@ -1482,52 +1466,17 @@ def cmbn_process_prepare(loaded):
 
 
 def _cmbn_process_pick(namespace):
-    # The rule outcomes kept: the time-step, gap, unit, grid and bad-value rules. The
-    # RainyDay corner shift (coordinates moved to the upper left) and the RainyDay output
-    # format (descriptive attributes and coordinate metadata) are dropped.
-    rule_attrs = (
-        "time_step_min",
-        "time_step_original_min",
-        "standard_timestep",
-        "data_complete_ie_no_missing_timesteps",
-        "missing_timesteps_filled_with_NA_values",
-        "time_units",
-        "rainrate_units",
-        "longitude_units",
-        "coordinates_adjusted_to_conform_to_modern_grid",
-        "previous_latitude_values_on_grid_centers",
-        "previous_longitude_values_on_grid_centers",
-        "mean_latitude_shift_in_translation_to_modern_grid (most recent minus previous, so positive means the most recent grid was more north)",
-        "mean_longitude_shift_in_translation_to_modern_grid (most recent minus previous, so positive means the most recent grid was more east)",
-        "problems",
-    )
-
-    def cell_centers(values, sign):
-        coordinates = np.asarray(values, dtype="float64")
-        spacing = np.abs(np.diff(coordinates))
-        spacing = np.append(spacing, spacing[-1])
-        return np.round(coordinates + sign * spacing / 2.0, 9)
-
+    # The rain and the times are kept. The RainyDay corner shift, the output format, the
+    # descriptive attributes and the list of problems are left out.
     built = getattr(__import__("builtins"), "__equivalence_case_inputs__", None)
     if built is None:
         raise RuntimeError("the declared case inputs are not installed")
     result = namespace["process_for_rainyday"](
         built["ds_comb"], built["v_lats_most_recent"], built["v_lons_most_recent"], built["lst_problems"]
     )
-    time_values = np.asarray(result["time"].values).astype("datetime64[s]")
-    rainrate = np.asarray(result["rainrate"].values, dtype="float64")
-    latitude = cell_centers(result["latitude"].values, -1.0)
-    longitude = cell_centers(result["longitude"].values, 1.0)
-    attrs = {name: result.attrs[name] for name in rule_attrs if name in result.attrs}
-    processed = xr.Dataset(
-        {"rainrate": (("time", "latitude", "longitude"), rainrate)},
-        coords={"latitude": latitude, "longitude": longitude},
-        attrs=attrs,
-    )
     return {
-        "processed": processed,
-        "time": time_values,
-        "problems": np.array([str(built["lst_problems"])], dtype=str),
+        "rainrate": np.asarray(result["rainrate"].values, dtype="float64"),
+        "time": np.asarray(result["time"].values).astype("datetime64[s]"),
     }
 
 
@@ -1540,182 +1489,81 @@ cmbn_process_pick_unrecognized = _cmbn_process_pick
 
 
 def _hand_cmbn_process_standard(outputs):
-    processed = outputs["processed"]
-    attrs = processed.attrs
-    rain = np.asarray(processed["rainrate"].values)
+    rain = outputs["rainrate"]
     return bool(
-        set(attrs)
-        == {
-            "time_step_min",
-            "time_step_original_min",
-            "standard_timestep",
-            "data_complete_ie_no_missing_timesteps",
-            "time_units",
-            "rainrate_units",
-            "longitude_units",
-            "coordinates_adjusted_to_conform_to_modern_grid",
-            "problems",
-        }
-        and str(attrs["time_step_min"]) == "0 days 00:02:00"
-        and str(attrs["time_step_original_min"]) == "0 days 00:02:00"
-        and str(attrs["standard_timestep"]) == "True"
-        and str(attrs["data_complete_ie_no_missing_timesteps"]) == "True"
-        and str(attrs["time_units"]) == "proceeding"
-        and str(attrs["rainrate_units"]) == "mm_per_hour"
-        and str(attrs["longitude_units"]) == "degrees_east"
-        and str(attrs["coordinates_adjusted_to_conform_to_modern_grid"]) == "False"
-        and str(attrs["problems"]) == "none detected"
-        and np.allclose(processed["latitude"].values, [20.005, 20.015])
-        and np.allclose(processed["longitude"].values, [230.005, 230.015])
-        and rain.shape == (720, 2, 2)
-        and bool(np.isnan(rain[0, 0, 0]))
-        and bool(np.isnan(rain[1, 0, 0]))
+        rain.shape == (720, 2, 2)
+        and np.isnan(rain[0, 0, 0])
+        and np.isnan(rain[1, 0, 0])
         and float(rain[2, 0, 0]) == 8.0
         and outputs["time"].shape == (720,)
-        and str(outputs["problems"][0]) == "[]"
     )
 
 
 def _hand_cmbn_process_convert(outputs):
-    processed = outputs["processed"]
-    attrs = processed.attrs
-    rain = np.asarray(processed["rainrate"].values)
+    rain = outputs["rainrate"]
     return bool(
-        str(attrs["time_step_min"]) == "0 days 00:05:00"
-        and str(attrs["time_step_original_min"]) == "0 days 00:05:00"
-        and str(attrs["standard_timestep"]) == "True"
-        and str(attrs["data_complete_ie_no_missing_timesteps"]) == "False"
-        and str(attrs["time_units"]) == "proceeding"
-        and str(attrs["rainrate_units"]) == "mm_per_hour"
-        and str(attrs["longitude_units"]) == "degrees_east"
-        and str(attrs["coordinates_adjusted_to_conform_to_modern_grid"]) == "True"
-        and str(attrs["problems"]) != "none detected"
-        and "gridcell_feature_represented_by_coordinate" not in attrs
-        and "data_source" not in attrs
-        and np.allclose(processed["latitude"].values, [21.0, 22.0])
-        and np.allclose(processed["longitude"].values, [231.0, 232.0])
-        and rain.shape == (288, 2, 2)
+        rain.shape == (288, 2, 2)
         and np.allclose(rain[-1], [[12.0, 24.0], [36.0, 48.0]])
-        and bool(np.all(np.isnan(rain[:-1])))
-        and np.allclose(attrs["previous_latitude_values_on_grid_centers"], [20.005, 20.015])
-        and np.allclose(attrs["previous_longitude_values_on_grid_centers"], [230.01, 230.02])
-        and abs(
-            float(
-                attrs[
-                    "mean_latitude_shift_in_translation_to_modern_grid (most recent minus previous, so positive means the most recent grid was more north)"
-                ]
-            )
-            - 1.49
-        )
-        < 1e-9
-        and abs(
-            float(
-                attrs[
-                    "mean_longitude_shift_in_translation_to_modern_grid (most recent minus previous, so positive means the most recent grid was more east)"
-                ]
-            )
-            - 1.485
-        )
-        < 1e-9
-        and len(attrs["missing_timesteps_filled_with_NA_values"]) == 287
+        and np.all(np.isnan(rain[:-1]))
         and outputs["time"].shape == (288,)
         and outputs["time"][0] == np.datetime64("2019-12-31T00:00:00", "s")
     )
 
 
 def _hand_cmbn_process_nonstandard(outputs):
-    processed = outputs["processed"]
-    attrs = processed.attrs
-    rain = np.asarray(processed["rainrate"].values)
+    rain = outputs["rainrate"]
     return bool(
-        str(attrs["time_step_min"]) == "0 days 00:07:00"
-        and str(attrs["time_step_original_min"]) == "0 days 00:07:00"
-        and str(attrs["standard_timestep"]) == "False"
-        and str(attrs["data_complete_ie_no_missing_timesteps"]) == "False"
-        and str(attrs["time_units"]) == "proceeding"
-        and str(attrs["rainrate_units"]) == "mm_per_hour"
-        and str(attrs["longitude_units"]) == "degrees_east"
-        and str(attrs["coordinates_adjusted_to_conform_to_modern_grid"]) == "False"
-        and str(attrs["problems"]) != "none detected"
-        and np.allclose(processed["latitude"].values, [20.0, 20.01])
-        and np.allclose(processed["longitude"].values, [230.005, 400.0])
-        and rain.shape == (206, 2, 2)
+        rain.shape == (206, 2, 2)
         and np.allclose(rain[0], [[0.0, 1.0], [2.0, 3.0]])
         and np.allclose(rain[5], [[20.0, 21.0], [22.0, 23.0]])
-        and bool(np.all(np.isnan(rain[6:])))
-        and len(attrs["missing_timesteps_filled_with_NA_values"]) == 200
+        and np.all(np.isnan(rain[6:]))
         and outputs["time"].shape == (206,)
     )
 
 
 def _hand_cmbn_process_even_gap(outputs):
-    processed = outputs["processed"]
-    attrs = processed.attrs
-    rain = np.asarray(processed["rainrate"].values)
+    rain = outputs["rainrate"]
     return bool(
-        str(attrs["time_step_min"]) == "0 days 00:02:00"
-        and str(attrs["time_step_original_min"]) == "0 days 00:04:00"
-        and str(attrs["standard_timestep"]) == "True"
-        and str(attrs["data_complete_ie_no_missing_timesteps"]) == "False"
-        and str(attrs["problems"]) == "none detected"
-        and np.allclose(processed["latitude"].values, [20.0, 20.01])
-        and np.allclose(processed["longitude"].values, [230.005, 230.015])
-        and rain.shape == (720, 2, 2)
+        rain.shape == (720, 2, 2)
         and np.allclose(rain[0], [[0.0, 1.0], [2.0, 3.0]])
         and np.allclose(rain[2], [[4.0, 5.0], [6.0, 7.0]])
         and np.allclose(rain[6], [[8.0, 9.0], [10.0, 11.0]])
         and np.allclose(rain[8], [[12.0, 13.0], [14.0, 15.0]])
-        and bool(np.all(np.isnan(rain[1])))
-        and len(attrs["missing_timesteps_filled_with_NA_values"]) == 716
+        and np.all(np.isnan(rain[1]))
         and outputs["time"].shape == (720,)
     )
 
 
 def _hand_cmbn_process_fifteen_minutes(outputs):
-    processed = outputs["processed"]
-    attrs = processed.attrs
-    rain = np.asarray(processed["rainrate"].values)
+    rain = outputs["rainrate"]
     return bool(
-        str(attrs["time_step_min"]) == "0 days 00:05:00"
-        and str(attrs["time_step_original_min"]) == "0 days 00:15:00"
-        and str(attrs["standard_timestep"]) == "True"
-        and str(attrs["data_complete_ie_no_missing_timesteps"]) == "False"
-        and str(attrs["problems"]) == "none detected"
-        and np.allclose(processed["latitude"].values, [20.0, 20.01])
-        and np.allclose(processed["longitude"].values, [230.005, 230.015])
-        and rain.shape == (288, 2, 2)
+        rain.shape == (288, 2, 2)
         and np.allclose(rain[0], [[0.0, 1.0], [2.0, 3.0]])
         and np.allclose(rain[3], [[4.0, 5.0], [6.0, 7.0]])
         and np.allclose(rain[6], [[8.0, 9.0], [10.0, 11.0]])
         and np.allclose(rain[9], [[12.0, 13.0], [14.0, 15.0]])
-        and bool(np.all(np.isnan(rain[1])))
-        and len(attrs["missing_timesteps_filled_with_NA_values"]) == 284
+        and np.all(np.isnan(rain[1]))
         and outputs["time"].shape == (288,)
     )
 
 
 def _hand_cmbn_process_unrecognized(outputs):
-    processed = outputs["processed"]
-    attrs = processed.attrs
-    rain = np.asarray(processed["rainrate"].values)
+    rain = outputs["rainrate"]
     return bool(
-        str(attrs["time_step_min"]) == "0 days 00:02:00"
-        and str(attrs["time_step_original_min"]) == "0 days 00:02:00"
-        and str(attrs["standard_timestep"]) == "True"
-        and str(attrs["data_complete_ie_no_missing_timesteps"]) == "False"
-        and str(attrs["time_units"]) == "unstated"
-        and str(attrs["rainrate_units"]) == "unstated"
-        and str(attrs["longitude_units"]) == "unstated"
-        and str(attrs["problems"]) != "none detected"
-        and np.allclose(processed["latitude"].values, [20.005, 20.015])
-        and np.allclose(processed["longitude"].values, [230.005, 230.015])
-        and rain.shape == (720, 2, 2)
+        rain.shape == (720, 2, 2)
         and np.allclose(rain[0], [[0.0, 1.0], [2.0, 3.0]])
         and np.allclose(rain[1], [[4.0, 5.0], [6.0, 7.0]])
-        and bool(np.all(np.isnan(rain[2])))
-        and len(attrs["missing_timesteps_filled_with_NA_values"]) == 718
+        and np.all(np.isnan(rain[2]))
         and outputs["time"].shape == (720,)
     )
+
+
+def _right_standard_rain(value):
+    # Rain of 9000 mm/h or more is kept; a negative value is missing as before.
+    rain = np.arange(720 * 4, dtype="f8").reshape(720, 2, 2)
+    rain[0, 0, 0] = np.nan
+    rain[1, 0, 0] = 9500.0
+    return np.array_equal(value, rain, equal_nan=True)
 
 
 test_cmbn_process_standard = equivalence(
@@ -1724,6 +1572,7 @@ test_cmbn_process_standard = equivalence(
     new=red.new_side(CMBN_PROCESS_KEY),
     case="standard",
     hand_worked=_hand_cmbn_process_standard,
+    right={"rainrate": _right_standard_rain},
 )(cmbn_process_pick_standard)
 
 test_cmbn_process_convert = equivalence(

@@ -48,6 +48,7 @@ __all__ = [
     "UnitPublished",
     "Withdrawal",
     "append",
+    "as_data",
     "clear_unit",
     "compare",
     "current_state",
@@ -58,6 +59,7 @@ __all__ = [
     "history",
     "is_intact",
     "missing_files",
+    "newest_number",
     "newest_record",
     "publish_unit",
     "read_change_list",
@@ -293,7 +295,8 @@ def _file_to_obj(item: RetrievedFile) -> dict[str, Any]:
     }
 
 
-def _entry_to_obj(entry: RetrievalRecord | Withdrawal) -> dict[str, Any]:
+def as_data(entry: RetrievalRecord | Withdrawal) -> dict[str, Any]:
+    """Return the plain data of a record, as its file holds it."""
     if isinstance(entry, RetrievalRecord):
         return {
             "schema": _SCHEMA,
@@ -428,7 +431,7 @@ def append(root: str | Path, archive: str, entry: RetrievalRecord | Withdrawal, 
         raise ValueError(f"entry names archive {entry.archive!r}, not {archive!r}")
     path = _record_path(root, archive, number)
     try:
-        write_new(path, canonical_bytes(_entry_to_obj(entry)))
+        write_new(path, canonical_bytes(as_data(entry)))
     except FileExistsError:
         raise NumberTaken(f"record {number} of archive {archive!r} already exists") from None
     return path
@@ -483,17 +486,23 @@ def history(root: str | Path, archive: str, after: int = 0) -> list[RetrievalRec
     return entries
 
 
+def newest_number(root: str | Path, archive: str, unit: str) -> int | None:
+    """Return the number of the newest retrieval record of ``unit`` in ``archive``, or None."""
+    check_name(unit, "unit")
+    newest: int | None = None
+    for number, entry in enumerate(history(root, archive), start=1):
+        if isinstance(entry, RetrievalRecord) and entry.unit == unit:
+            newest = number
+    return newest
+
+
 def newest_record(root: str | Path, archive: str, unit: str) -> RetrievalRecord | None:
     """Return the newest retrieval record of ``unit`` in ``archive``, or None.
 
     A unit is complete exactly when it has a record, whether or not its claim has ended.
     """
-    check_name(unit, "unit")
-    newest: RetrievalRecord | None = None
-    for entry in history(root, archive):
-        if isinstance(entry, RetrievalRecord) and entry.unit == unit:
-            newest = entry
-    return newest
+    number = newest_number(root, archive, unit)
+    return None if number is None else read_record(root, archive, number)
 
 
 def file_path(root: str | Path, file: RetrievedFile | str) -> Path:

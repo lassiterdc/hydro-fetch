@@ -75,7 +75,8 @@ source, so it has no steps.
 ## What making it again needs
 <!-- passage: what-making-it-again-needs
 system: product
-relies: [function:hydro_fetch.product.identity.reconstruct_identity, file:src/hydro_fetch/product/record.py]
+relies: [function:hydro_fetch.product.identity.reconstruct_identity, file:src/hydro_fetch/product/record.py,
+  file:src/hydro_fetch/product/options.py, file:src/hydro_fetch/product/emit.py]
 -->
 
 The record names each source file that was retrieved, with the address and checksum:
@@ -90,5 +91,8 @@ To make the product again you need these files, the datasets and the steps above
 settings, and the version of the values. The entry `./` states that under `value_versions`: one label
 for each option used and one for the code all products share, in the form
 `{"options": [{"decision": …, "option": …, "labels": […]}], "shared": {"labels": […]}}`. A label
-changes when the values that the code gives change. No command makes a product again yet. Next,
-[compare two products](compare-products.md).
+changes when the values that the code gives change. When a product is written, an installed version
+of a library covered by the shared label that is not listed for it in `options.yaml` makes the label
+for that work `null`.
+A product made from other products can also carry their labels. The record is not itself a request
+to make a product. Next, [compare two products](compare-products.md).

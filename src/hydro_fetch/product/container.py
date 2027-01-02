@@ -7,14 +7,20 @@ The record fields are scalar coordinates named ``hf_{field}`` and the full recor
 from __future__ import annotations
 
 import hashlib
+import os
 from collections.abc import Mapping
+from concurrent.futures import ThreadPoolExecutor
 from importlib import import_module
 from pathlib import Path
 from types import MappingProxyType
 from typing import Any
 
+import dask
 import numpy as np
 import xarray as xr
+from dask.delayed import Delayed
+from xarray.backends import NetCDF4DataStore
+from xarray.backends.common import ArrayWriter
 from zarr.codecs import BloscCodec
 
 from hydro_fetch.product.canonical import canonical_bytes
@@ -60,6 +66,38 @@ class ContainerError(Exception):
         self.path = Path(path)
 
 
+def _threaded() -> bool:
+    """Whether `dask` runs the work of a write in threads; a caller's other scheduler is kept."""
+    return dask.config.get("scheduler", None) in (None, "threads", "threading")
+
+
+def _compute(write: Delayed) -> None:
+    """Do the `dask` work of a write in a pool of threads of its own, and wait for it.
+
+    A failed block makes `dask` raise while other threads still write; without the wait they would
+    put parts back after the caller has removed them. The pool is handed to this work alone, so no
+    setting of `dask` changes under another write.
+    """
+    with ThreadPoolExecutor(dask.config.get("num_workers", None) or os.cpu_count()) as pool:
+        write.compute(scheduler="threads", pool=pool)
+
+
+def _netcdf_in_own_pool(data: xr.Dataset, path: Path) -> None:
+    """Write `data` as netCDF with a pool of this write, and close the file also when it fails.
+
+    `to_netcdf(compute=False)` would leave the file of a failed write open.
+    """
+    store = NetCDF4DataStore.open(path, mode="w", format="NETCDF4")
+    try:
+        writer = ArrayWriter()
+        data.dump_to_store(store, writer=writer)
+        write = writer.sync(compute=False)  # None when every value is in memory and written
+        if write is not None:
+            _compute(write)
+    finally:
+        store.close()
+
+
 def _prepare(
     data: xr.Dataset,
     path: Path,
@@ -96,7 +134,10 @@ def write_netcdf(
     path = Path(path)
     try:
         out = _prepare(data, path, fields, record, COMPRESSION["netcdf"] if compression is None else compression)
-        out.to_netcdf(path, engine="netcdf4", format="NETCDF4")
+        if _threaded():
+            _netcdf_in_own_pool(out, path)
+        else:
+            out.to_netcdf(path, engine="netcdf4", format="NETCDF4")
     except ContainerError:
         raise
     except Exception as exc:  # backends raise many error types; each must carry the path
@@ -140,7 +181,10 @@ def write_zarr(
     try:
         out = _prepare(data, path, fields, record, COMPRESSION["zarr"] if compression is None else compression)
         out = _zarr_text(out)
-        out.to_zarr(path, mode="w-", zarr_format=3, consolidated=False)
+        if _threaded():
+            _compute(out.to_zarr(path, mode="w-", zarr_format=3, consolidated=False, compute=False))
+        else:
+            out.to_zarr(path, mode="w-", zarr_format=3, consolidated=False)
     except ContainerError:
         raise
     except Exception as exc:

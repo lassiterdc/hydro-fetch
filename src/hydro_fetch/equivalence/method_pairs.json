@@ -65,6 +65,71 @@
     "legacy": "_old_code_to_refactor/from_multidriver_swg/_a_dwnld_and_process_water-level-data.py:207-273"
   },
   {
+    "pair_id": "mrms-combined-day",
+    "current": "hydro_fetch.normalization.grid:match",
+    "legacy": "_old_code_to_refactor/hpc/_da_cmbn_to_dly_ncs_frmtd_for_RainyDay.py:182-410"
+  },
+  {
+    "pair_id": "mrms-day-files",
+    "current": "hydro_fetch.normalization.readers.grib2:read",
+    "legacy": "_old_code_to_refactor/hpc/_da_cmbn_to_dly_ncs_frmtd_for_RainyDay.py:134-168"
+  },
+  {
+    "pair_id": "mrms-day-rules",
+    "current": "hydro_fetch.normalization.normalize:prepare",
+    "legacy": "_old_code_to_refactor/hpc/_da_cmbn_to_dly_ncs_frmtd_for_RainyDay.py:429-651"
+  },
+  {
+    "pair_id": "mrms-file-longitudes",
+    "current": "hydro_fetch.normalization.sources:describe",
+    "legacy": "_old_code_to_refactor/hpc/__utils.py:153-156"
+  },
+  {
+    "pair_id": "mrms-gage-reference-grid",
+    "current": "hydro_fetch.normalization.grid:match",
+    "legacy": "_old_code_to_refactor/hpc/_i_extract_mrms_at_gages.py:69-145"
+  },
+  {
+    "pair_id": "mrms-grid-corners",
+    "current": "hydro_fetch.normalization.grid:centres",
+    "legacy": "_old_code_to_refactor/hpc/__utils.py:157-196"
+  },
+  {
+    "pair_id": "mrms-helper-coordinates",
+    "current": "hydro_fetch.normalization.normalize:prepare",
+    "legacy": "_old_code_to_refactor/hpc/__utils.py:135-152"
+  },
+  {
+    "pair_id": "mrms-joined-files",
+    "current": "hydro_fetch.normalization.normalize:prepare",
+    "legacy": "_old_code_to_refactor/local/a1_created_daily_and_monthly_local_mrms_netcdfs.py:11-35"
+  },
+  {
+    "pair_id": "mrms-name-time",
+    "current": "hydro_fetch.normalization.readers.grib2:name_time",
+    "legacy": "_old_code_to_refactor/hpc/_da_cmbn_to_dly_ncs_frmtd_for_RainyDay.py:169-181"
+  },
+  {
+    "pair_id": "mrms-registered-places",
+    "current": "hydro_fetch.normalization.grid:match",
+    "legacy": "_old_code_to_refactor/from_multidriver_swg/_b_gen_wshed-precip-tseries-from-mrms.py:144-149"
+  },
+  {
+    "pair_id": "mrms-signed-longitudes",
+    "current": "hydro_fetch.normalization.grid:signed",
+    "legacy": "_old_code_to_refactor/from_multidriver_swg/_b_gen_wshed-precip-tseries-from-mrms.py:139-143"
+  },
+  {
+    "pair_id": "mrms-utc-stamps",
+    "current": "hydro_fetch.normalization.normalize:_stated_fields",
+    "legacy": "_old_code_to_refactor/local/a2_create_mrms_vs_gage_csv.py:35-40"
+  },
+  {
+    "pair_id": "mrms-utc-tables",
+    "current": "hydro_fetch.normalization.normalize:_stated_fields",
+    "legacy": "_old_code_to_refactor/local/a2_create_mrms_vs_gage_csv.py:41-43"
+  },
+  {
     "pair_id": "nearest-cell",
     "current": "hydro_fetch.reduction.maps:one_cell",
     "legacy": "hydro_fetch.reduction.legacy:nearest_cell"
@@ -143,6 +208,11 @@
     "pair_id": "swmm-rain-stamps",
     "current": "hydro_fetch.delivery.rain_gage:interval_start",
     "legacy": "_old_code_to_refactor/from_multidriver_swg/_b_gen_wshed-precip-tseries-from-mrms.py:308-335"
+  },
+  {
+    "pair_id": "tide-gage-replies",
+    "current": "hydro_fetch.normalization.readers.tide_gage:read",
+    "legacy": "_old_code_to_refactor/from_multidriver_swg/_a_dwnld_and_process_water-level-data.py:207-273"
   },
   {
     "pair_id": "tide-product-reads",

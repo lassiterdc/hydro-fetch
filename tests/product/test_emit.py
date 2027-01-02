@@ -7,6 +7,8 @@ import os
 from dataclasses import replace
 from importlib import import_module
 
+import dask
+import dask.array as da
 import numpy as np
 import pytest
 import xarray as xr
@@ -72,6 +74,8 @@ shared:
     pandas: ["3.1.2"]
     pint: ["0.25.3"]
     geopandas: ["1.2.1"]
+    eccodes: ["2.51.0"]
+    eccodeslib: ["2.50.2.38"]
     pyproj: ["3.8.0"]
 units:
   rate: mm/h
@@ -244,3 +248,56 @@ def test_a_product_without_a_unit_gets_no_attribute(tmp_path, monkeypatch):
 
     with open_artifact(path) as written:
         assert "units" not in written["rain"].attrs
+
+
+def lazy_artifact(path, format, values, worked):
+    def block(index):
+        worked.append(index)
+        return np.full(2, values[index], dtype="float32")
+
+    parts = [da.from_delayed(dask.delayed(block)(i), shape=(2,), dtype="float32") for i in range(len(values))]
+    data = xr.Dataset({"rain": ("x", da.concatenate(parts))})
+    return Artifact(data, path, "grid", format, SPAN, SPAN, ["rain"], physical=PHYSICAL)
+
+
+@pytest.mark.parametrize("format", ["netcdf", "zarr"])
+def test_a_value_in_the_last_block_alone_is_written_and_each_block_is_worked_out_once(tmp_path, format):
+    worked = []
+    made = lazy_artifact(tmp_path / "a", format, [np.nan, np.nan, 1.0], worked)
+    path = emit(made, origin=request(), run_context=RUN)
+    assert sorted(worked) == [0, 1, 2]
+    with open_artifact(path) as written:
+        np.testing.assert_array_equal(written["rain"].values, [np.nan] * 4 + [1.0, 1.0])
+        assert written["rain"].attrs["units"] == "mm/h"
+
+
+@pytest.mark.parametrize("format", ["netcdf", "zarr"])
+def test_a_lazy_product_without_any_value_is_refused_and_leaves_nothing(tmp_path, format):
+    worked = []
+    with pytest.raises(EmitError, match="rain: holds no valid value"):
+        emit(lazy_artifact(tmp_path / "a", format, [np.nan] * 3, worked), origin=request(), run_context=RUN)
+    assert sorted(worked) == [0, 1, 2]
+    # What stays is the lock of the hold; nothing is staged or published.
+    assert [p.name for p in tmp_path.iterdir()] == [".hydro-fetch"]
+    assert [p.name for p in (tmp_path / ".hydro-fetch" / "a").iterdir()] == ["lock"]
+
+
+def missing_block():
+    return np.full(2, np.nan, dtype="float32")
+
+
+def present_block():
+    return np.ones(2, dtype="float32")
+
+
+@pytest.mark.parametrize(("block", "written"), [(present_block, True), (missing_block, False)])
+def test_blocks_worked_out_in_another_process_fall_back_to_a_check(tmp_path, block, written):
+    values = da.from_delayed(dask.delayed(block)(), shape=(2,), dtype="float32")
+    data = xr.Dataset({"rain": ("x", values)})
+    made = Artifact(data, tmp_path / "a", "grid", "zarr", SPAN, SPAN, ["rain"], physical=PHYSICAL)
+    with dask.config.set(scheduler="processes"):
+        if written:
+            assert emit(made, origin=request(), run_context=RUN).exists()
+        else:
+            with pytest.raises(EmitError, match="holds no valid value"):
+                emit(made, origin=request(), run_context=RUN)

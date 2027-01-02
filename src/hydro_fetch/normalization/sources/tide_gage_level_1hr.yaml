@@ -1,0 +1,15 @@
+# Hourly heights of the water of NOAA tide gages, replies of the CO-OPS data API.
+format: tide_gage
+quantity: water_surface_elevation
+field: {product: hourly_height, clock: gmt}
+unit: ft # the request asks for `english`, which keeps more digits than `metric`
+to_registered: 0.3048
+packed: null
+step: null
+codes: {.nan: empty reading}
+timestep: PT1H
+time_stamp_position: instantaneous
+name_time: null
+grid: null
+flags:
+  unmarked: [inferred, limit]

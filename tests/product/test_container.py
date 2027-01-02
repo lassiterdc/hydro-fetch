@@ -3,8 +3,12 @@
 from __future__ import annotations
 
 import json
+import threading
+import time
 import warnings
 
+import dask
+import dask.array as da
 import numpy as np
 import pytest
 import xarray as xr
@@ -129,3 +133,38 @@ def test_fixed_width_text_is_stored_in_zarr_as_string(tmp_path):
     assert meta["data_type"] == "string"
     with open_artifact(path) as back:
         assert list(back["name"].values) == ["aa", "bb"]
+
+
+@pytest.mark.parametrize("kind", FORMATS)
+def test_a_failed_write_has_no_thread_writing_after_it_raises(tmp_path, kind):
+    running = []
+
+    def block(index):
+        running.append(index)
+        try:
+            if index == 0:
+                raise ValueError("this block fails")
+            time.sleep(0.05)
+            return np.zeros((1, 4), dtype="float32")
+        finally:
+            running.remove(index)
+
+    parts = [da.from_delayed(dask.delayed(block)(i), shape=(1, 4), dtype="float32") for i in range(12)]
+    data = xr.Dataset({"rain": (("t", "x"), da.concatenate(parts))})
+    write, suffix = FORMATS[kind]
+    with dask.config.set(num_workers=4), pytest.raises(ContainerError, match="this block fails"):
+        write(data, tmp_path / f"bad{suffix}", fields={}, record="{}")
+    assert running == []
+
+
+def test_a_chosen_scheduler_is_kept(tmp_path):
+    threads = []
+
+    def block():
+        threads.append(threading.current_thread())
+        return np.zeros((1, 4), dtype="float32")
+
+    data = xr.Dataset({"rain": (("t", "x"), da.from_delayed(dask.delayed(block)(), shape=(1, 4), dtype="float32"))})
+    with dask.config.set(scheduler="synchronous"):
+        write_zarr(data, tmp_path / "a.zarr", fields={}, record="{}")
+    assert threads == [threading.main_thread()]

@@ -1,0 +1,16 @@
+# Six-minute water levels of NOAA tide gages, replies of the CO-OPS data API.
+format: tide_gage
+quantity: water_surface_elevation
+field: {product: water_level, clock: gmt}
+unit: ft # the request asks for `english`, which keeps more digits than `metric`
+to_registered: 0.3048
+packed: null
+step: null
+codes: {.nan: empty reading}
+timestep: PT6M
+time_stamp_position: instantaneous
+name_time: null
+grid: null
+flags:
+  p: [outside_band, flat, rate_of_change, limit]
+  v: [inferred, flat, rate_of_change, limit]

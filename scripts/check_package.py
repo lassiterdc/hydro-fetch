@@ -40,6 +40,7 @@ KINDS = (
     ("kept out", None, r"src/hydro_fetch/equivalence/.*"),
     ("released", "both", r"src/hydro_fetch/(.*/)?[^/]+\.py"),
     ("released", "both", r"src/hydro_fetch/product/(profile|options|result)\.yaml"),
+    ("released", "both", r"src/hydro_fetch/normalization/sources/[^/]+\.yaml"),
     ("released", "source", r"LICENSE|README\.md|pyproject\.toml|MANIFEST\.in"),
     ("released", "own", r"PKG-INFO|setup\.cfg|(src/)?[^/]+\.egg-info/.*|[^/]+\.dist-info/.*"),
     ("released", "beside", r"uv\.lock|CITATION\.cff"),
@@ -47,7 +48,10 @@ KINDS = (
     ("kept out", None, r"openwiki/.*|docs/.*|.*\.md"),
     ("kept out", None, r"(scripts|container|styles|\.github|\.githooks)/.*|\.[^/]+|value_statements\.yaml"),
 )
-DATA_FILES = tuple(f"src/hydro_fetch/product/{name}.yaml" for name in ("profile", "options", "result"))
+DATA_FILES = (
+    *(f"src/hydro_fetch/product/{name}.yaml" for name in ("profile", "options", "result")),
+    *(path.relative_to(ROOT).as_posix() for path in (ROOT / "src/hydro_fetch/normalization/sources").glob("*.yaml")),
+)
 SOURCE_FILES = ("LICENSE", "README.md", "pyproject.toml", "MANIFEST.in")
 # Import names that differ from the name of their library.
 LIBRARY_OF_IMPORT = {"yaml": "pyyaml"}

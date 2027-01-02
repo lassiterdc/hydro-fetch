@@ -4,22 +4,27 @@ system: product
 relies: [file:src/hydro_fetch/product/options.yaml]
 -->
 
-Each heading below is something you may want to do and cannot do yet.
+These limits describe the released package. The development checkout may have work that has not been released.
 
 ## Make a product from a download
 <!-- passage: no-download
 system: product
 relies: [file:src/hydro_fetch/product/options.yaml, dataset:mrms_v12, dataset:mrms_pass2_1hr, dataset:mrms_reanalysis,
-  dataset:aorc, dataset:tide_gage_level_6min, dataset:tide_gage_level_1hr, dataset:tide_gage_prediction_6min]
+  dataset:aorc, dataset:tide_gage_level_6min, dataset:tide_gage_level_1hr, dataset:tide_gage_prediction_6min,
+  option:duplicate_records.refuse, file:src/hydro_fetch/normalization/normalize.py,
+  file:src/hydro_fetch/normalization/sources/__init__.py,
+  file:src/hydro_fetch/normalization/sources/mrms_reanalysis.note.yaml]
 -->
 
-The registry of the package is its list of datasets and method options, the file `options.yaml`. It
+The development checkout lists datasets and method options in its registry, `options.yaml`. It
 supports three datasets of MRMS rainfall (`mrms_v12`, `mrms_pass2_1hr` and `mrms_reanalysis`, the
 reanalysis of 2001 to 2011), the AORC rainfall analysis (`aorc`) and three datasets of NOAA tide
 stations (`tide_gage_level_6min`, `tide_gage_level_1hr`, `tide_gage_prediction_6min`). A project
-that names a dataset the registry does not support is refused. The package can download the files of
-these datasets, but that part is not released, no page explains it yet, and it ends in files and not
-in a product.
+that names a dataset the registry does not support is refused. The checkout can download the
+files of these datasets and make products from the downloads except for `mrms_reanalysis`.
+When making a product from a download in the checkout, the default option `refuse` keeps one of
+two records for the same time if their values and coordinates agree, ignoring the source file name.
+Otherwise it refuses the product.
 
 ## Make a product with a command
 <!-- passage: no-command
@@ -28,7 +33,7 @@ relies: [script:src/hydro_fetch/query/command.py]
 -->
 
 The command of `hydro_fetch.query.command` saves a [request](projects.md#the-command). No command
-makes a product from a source.
+that is released makes a product from a source.
 
 ## Run on a cluster
 <!-- passage: no-cluster-run
@@ -53,8 +58,8 @@ system: documentation-and-examples
 relies: [file:src/hydro_fetch/product/emit.py]
 -->
 
-A first example cannot start from a source. The [pages for Python](index.md#from-python) start from a
-product that already exists. The package ships no sample product, and no page shows how to make one.
-The pages offer products with made-up values for download, so that you can follow their examples.
-Writing one takes code of your own, which retrieves the values of a dataset you have
-[added to the registry](extending.md#add-a-dataset) and hands them to `hydro_fetch.product.emit.emit`.
+The [pages for Python](index.md#from-python) start from a product that already exists. The package
+ships no sample product; the pages offer products with made-up values for download. If you already
+have prepared values for a dataset you have [added to the registry](extending.md#add-a-dataset),
+`hydro_fetch.product.emit.emit` writes them as a product. Supply their origin and a run context
+naming the code and settings used.

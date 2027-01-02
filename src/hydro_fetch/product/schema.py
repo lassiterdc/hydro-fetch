@@ -8,8 +8,9 @@ missing data, so that a missing value never reads back as zero.
 
 from __future__ import annotations
 
-from collections.abc import Mapping
+from collections.abc import Callable, Collection, Mapping
 from typing import Any
+from uuid import uuid4
 
 import numpy as np
 import xarray as xr
@@ -18,7 +19,7 @@ from hydro_fetch.product.canonical import CanonicalJSONError, canonical_json
 from hydro_fetch.product.container import BLOCK_BYTES, FIELD_PREFIX
 from hydro_fetch.product.profile import Profile, load_profile
 
-__all__ = ["NOT_APPLICABLE", "SchemaError", "declare"]
+__all__ = ["NOT_APPLICABLE", "SchemaError", "ValueWatch", "declare"]
 
 NOT_APPLICABLE = "not applicable"
 MARKER_KEYS = ("_FillValue", "missing_value")
@@ -34,8 +35,8 @@ def _stated(value: Any) -> bool:
     return value is not None and not (isinstance(value, str) and not value.strip()) and value != NOT_APPLICABLE
 
 
-def _has_valid_value(variable: xr.DataArray) -> bool:
-    """Whether `variable` holds a value that is not missing, reading one block at a time."""
+def _block_check(variable: xr.DataArray) -> Callable[[np.ndarray], bool]:
+    """Return the test of whether a block of `variable` holds a value that is not missing."""
     markers: list[Any] = []
     for source, packed in ((variable.attrs, False), (variable.encoding, True)):
         for key in MARKER_KEYS:
@@ -65,6 +66,44 @@ def _has_valid_value(variable: xr.DataArray) -> bool:
             return bool((~np.isnat(values)).any())
         return True
 
+    return block_valid
+
+
+class ValueWatch:
+    """Notes, as the blocks of a lazy variable are worked out, whether one holds a value.
+
+    `seen` stays false when no block was noted, as when the blocks ran in another process; then
+    `holds` reads the variable.
+    """
+
+    def __init__(self, variable: xr.DataArray) -> None:
+        self.variable = variable
+        self.valid = _block_check(variable)
+        self.seen = self.found = False
+
+    def _note(self, block: np.ndarray) -> np.ndarray:
+        if block.size:
+            # Blocks run side by side: one without a value must not undo one with a value.
+            if not self.found and self.valid(block):
+                self.found = True
+            self.seen = True
+        return block
+
+    def watched(self, variable: xr.Variable) -> xr.Variable:
+        """Return `variable` with each block of its values passing through this watch."""
+        data = variable.data
+        return variable.copy(
+            data=data.map_blocks(self._note, dtype=data.dtype, meta=data._meta, name=f"watch-{uuid4().hex}")
+        )
+
+    def holds(self) -> bool:
+        """Whether the variable holds a value; only after it has been worked out once."""
+        return self.found if self.seen else _has_valid_value(self.variable)
+
+
+def _has_valid_value(variable: xr.DataArray) -> bool:
+    """Whether `variable` holds a value that is not missing, reading one block at a time."""
+    block_valid = _block_check(variable)
     if variable.ndim == 0:
         return block_valid(np.asarray(variable.values))
     first = variable.dims[0]
@@ -200,6 +239,7 @@ def declare(
     *,
     profile: Profile | None = None,
     calendar: bool = True,
+    watched: Collection[str] = (),
 ) -> dict[str, str]:
     """Check the physical facts of `data` for the class `class_name` and serialize them.
 
@@ -207,6 +247,7 @@ def declare(
     A field the class does not apply to reads ``"not applicable"``. An unstated optional field is
     left out. `SchemaError` names the field or variable at fault. `calendar` applies the rules on
     calendar time steps and is false for a delivery format, whose time zone is its reader's clock.
+    The variables in `watched` are not read here: the caller asks a `ValueWatch` for their values.
     """
     profile = profile or load_profile()
     if class_name not in profile.classes:
@@ -221,7 +262,7 @@ def declare(
         raise SchemaError("a product holds at least one data variable")
     for name in names:
         _check_marker(name, data[name])
-        if not _has_valid_value(data[name]):
+        if name not in watched and not _has_valid_value(data[name]):
             raise SchemaError(f"{name}: holds no valid value")
 
     resolved: dict[str, Any] = {}
