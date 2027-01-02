@@ -18,7 +18,15 @@ import build  # noqa: E402
 import reference  # noqa: E402
 import tools  # noqa: E402
 
-SYSTEMS = {"query": True, "estate": True, "product": True, "resampling": True, "delivery": False, "acquisition": False}
+SYSTEMS = {
+    "query": True,
+    "estate": True,
+    "product": True,
+    "resampling": True,
+    "reduction": True,
+    "delivery": False,
+    "acquisition": False,
+}
 PAGES = (
     "- {page: index.md, title: Home}\n- {page: limits.md, title: Limits}\n- {page: guide.md, title: Guide}\n"
     "- {page: deliver.md, title: Delivering}\n- {page: reference/index.md, title: Reference, made: true}\n"

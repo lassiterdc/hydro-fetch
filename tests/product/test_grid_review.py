@@ -43,6 +43,7 @@ def test_a_dataset_without_a_quantity_is_refused_with_its_entry(tmp_path):
         "    pandas: ['1']\n"
         "    pint: ['1']\n"
         "    geopandas: ['1']\n"
+        "    pyproj: ['1']\n"
         "units: {rate: mm/h, amount: mm, level: m}\n",
         encoding="utf-8",
     )

@@ -15,7 +15,7 @@ projects. Each file of the estate has one purpose:
 | `{domain}/{project}/fetch.yaml` | The project file: which products are wanted, where and when. | [Project file](reference/project-file.md) |
 | The store list, beside it | The names of the stores and their classes. `stores_file` names it. | [Store list](reference/store-list.md) |
 | `machines/{name}.yaml` | The machine file: where one machine keeps each store and its runs. | [Machine file](reference/machine-file.md) |
-| A file of points or polygons | The location of a project, which `location` names. | |
+| A file of points or polygons | The location of a project, which `location` names, or the features of an entry, which its `features` names. | |
 | A file of periods | Named periods for wanted results. | |
 
 ## Projects and requests
@@ -49,7 +49,8 @@ A project is found as `{estate}/{domain}/{project}/fetch.yaml`, here `estate/nor
 <!-- file: estate/norfolk/storms/fetch.yaml -->
 
 Each entry under `products` has a label, here `rain`. Its `quantity` is one that its datasets list,
-and its `class` a [product class](extending.md#add-a-product-class), `grid` or `time_series`. A product
+and its `class` a [product class](extending.md#add-a-product-class), such as `grid`, `time_series` or
+`area_series`. A product
 starts from `datasets`, or from another entry named by `input`, and `steps` lists its method choices
 in order. `time` may leave out either day, and the listings then decide it; to leave out `first`, each
 listing must reach back to its dataset's first day. `lost_days` are days you accept as having no
@@ -57,8 +58,8 @@ values. `extent` says what area is retrieved: `rectangle` around the location, i
 `full_domain`, everything the dataset covers. Left out, points give the rectangle, and a polygon its
 shape when it touches less than 70% of the cells of its rectangle, else the rectangle.
 `excluded_periods` leaves periods out of the results; each names a `dataset` or a `product` label,
-not both, with a `first` and a `last` day. The paths in `location` and `stores_file` are relative to
-the project folder. `python -m hydro_fetch.query.config` prints the JSON Schema of every key.
+not both, with a `first` and a `last` day. The paths in `location`, `features` and `stores_file` are
+relative to the project folder. `python -m hydro_fetch.query.config` prints the JSON Schema of every key.
 
 The location is a file of points with a required buffer, or a polygon with an optional one:
 
@@ -82,6 +83,12 @@ stores:
   mrms_products: $PWD/data/mrms_products
 EOF
 ```
+
+An entry that [reduces a grid to gauges or areas](python/reduce-to-features.md) also states
+`features`: the `file` of points or polygons, the `name_column` that holds their names and who gave
+them, `named_by`. The class is `time_series` when the file holds points and `area_series` when it
+holds areas; another class, a file with both and a faulty file are refused before anything is
+retrieved.
 
 ### The coverage listing
 <!-- passage: coverage-listing
@@ -135,7 +142,9 @@ A run refused before the request is saved leaves no file. A store that cannot be
 that does not fit the records of another store, are found after it, so the request is there.
 
 A saved request holds no path. `hydro_fetch.query.request.read_request` reads it and checks its
-digests, and `for_days(first, last)` narrows it to some of its days without a new look-up. No page of this site shows a request taken further yet.
+digests, and `for_days(first, last)` narrows it to some of its days without a new look-up. To take a
+request further, [change the time step](python/change-time-step.md) of the products it names or
+[reduce a grid to gauges or areas](python/reduce-to-features.md).
 
 ### Read a verdict
 <!-- passage: read-a-verdict

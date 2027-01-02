@@ -7,3 +7,4 @@
 - {name: hydro_fetch.product.container.payload_digest, needs: [product]}
 - {name: hydro_fetch.resampling.aggregate.aggregate, needs: [resampling, product]}
 - {name: hydro_fetch.resampling.align.align, needs: [resampling, product]}
+- {name: hydro_fetch.reduction.reduce.reduce, needs: [reduction, query, product]}

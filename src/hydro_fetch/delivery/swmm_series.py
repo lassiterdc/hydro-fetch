@@ -4,10 +4,15 @@ A directory holds one file per variable and feature, named ``{variable}@{feature
 parts percent-encoded. Each row is a tab-separated ``MM/DD/YYYY`` date, ``HH:MM:SS`` time and
 value. The header states every record field, the variable, the feature and what the user enters in
 the model: the rain gage settings for rainfall, the lowest value and the outfall rule for a level.
+
+Rainfall of a product that states its map has one file for the features with the same map entries
+and the same values, named after the first of them, with all of them listed in its header. The
+table ``features.csv`` beside the files names the file of each variable and feature.
 """
 
 from __future__ import annotations
 
+import csv
 import json
 from collections.abc import Mapping
 from pathlib import Path
@@ -20,13 +25,15 @@ import xarray as xr
 
 from hydro_fetch.delivery import header, rain_gage
 from hydro_fetch.delivery.changes import DeliveryError
-from hydro_fetch.delivery.form import Form
+from hydro_fetch.delivery.form import SAME_MAP, Form
 from hydro_fetch.markers import replaces
 
 __all__ = ["EXTENSION", "FORMAT", "FORMS", "check", "read", "write"]
 
 FORMAT = "swmm_time_series"
 EXTENSION = ".dat"
+TABLE = "features.csv"
+TABLE_COLUMNS = ["variable", "feature", "file"]
 NAME_MAX = 255
 UNITS = ("m", "ft")
 OUTFALL_FACT = (
@@ -89,6 +96,10 @@ def _file_name(name: str, feature: str, target: Path) -> str:
 
 
 @replaces(
+    "_old_code_to_refactor/from_multidriver_swg/_b_gen_wshed-precip-tseries-from-mrms.py:252-258",
+    pair_id="feature-table",
+)
+@replaces(
     "_old_code_to_refactor/from_multidriver_swg/_b_gen_wshed-precip-tseries-from-mrms.py:308-335",
     pair_id="swmm-dry-rows",
 )
@@ -102,6 +113,9 @@ def _file_name(name: str, feature: str, target: Path) -> str:
 )
 def write(data: xr.Dataset, path: str | Path, *, fields: Mapping[str, Any], record: str) -> None:
     """Write `data` as a new directory of ``variable@feature.dat`` files.
+
+    With the attribute ``SAME_MAP``, a rainfall series that equals that of the first feature with
+    the same map entries is not written again, and ``features.csv`` names the file of each series.
 
     `fields` holds the record fields as canonical JSON text; each is stated in every header, with
     a fact stated per variable reduced to that file's variable. Every series and its file name are
@@ -132,27 +146,40 @@ def write(data: xr.Dataset, path: str | Path, *, fields: Mapping[str, Any], reco
     dates = local.strftime("%m/%d/%Y")
     clock = local.strftime("%H:%M:%S")
 
-    entries: list[tuple[str, str, str, np.ndarray]] = []
+    same = data.attrs.get(SAME_MAP)
+    kinds = {name: _per_variable(decoded.get("quantity_kind"), name, variables) for name in variables}
+    # Each file with its variable, its first feature, its values and the features it serves.
+    files: dict[str, tuple[str, str, np.ndarray, list[str]]] = {}
+    table: list[tuple[str, str, str]] = []
     for name in variables:
         variable = data[name]
         if TIME not in variable.dims or FEATURE not in variable.dims:
             raise DeliveryError(f"{name}: must have the dimensions {TIME} and {FEATURE}")
         values = np.asarray(variable.transpose(TIME, FEATURE).values, dtype="float64")
+        shares = same is not None and kinds[name] in rain_gage.RAINFALL_TYPES
+        written: dict[str, str] = {}
         for position, feature in enumerate(features):
-            file_name = _file_name(name, feature, target)
             column = values[:, position]
             if bool(np.isnan(column).any()):
                 raise DeliveryError(f"{name} at feature {feature!r}: a value is missing")
             if bool(np.isinf(column).any()):
                 raise DeliveryError(f"{name} at feature {feature!r}: a value is infinite")
-            entries.append((name, feature, file_name, column))
+            file_name = written.get(same[feature]) if shares else None
+            if file_name is None or not np.array_equal(column, files[file_name][2]):
+                file_name = written[feature] = _file_name(name, feature, target)
+                files[file_name] = (name, feature, column, [])
+            files[file_name][3].append(feature)
+            table.append((name, feature, file_name))
 
+    grouped = same is not None and any(kind in rain_gage.RAINFALL_TYPES for kind in kinds.values())
     target.mkdir(parents=True)
-    for name, feature, file_name, column in entries:
+    for file_name, (name, feature, column, members) in files.items():
         facts: dict[str, Any] = {"variable": name, "feature": feature}
+        if grouped:
+            facts["features"] = members
         for field_name, value in decoded.items():
             facts[field_name] = _per_variable(value, name, variables)
-        kind = facts.get("quantity_kind")
+        kind = kinds[name]
         if kind in rain_gage.RAINFALL_TYPES:
             facts["SWMM rain gage"] = rain_gage.settings_of_gage(kind, facts["units"], facts["timestep"])
         else:
@@ -161,6 +188,11 @@ def write(data: xr.Dataset, path: str | Path, *, fields: Mapping[str, Any], reco
         rows = (f"{date}\t{time}\t{float(number)!r}" for date, time, number in zip(dates, clock, column, strict=True))
         text = "\n".join([*header.lines(facts), *rows]) + "\n"
         (target / file_name).write_text(text, encoding="utf-8")
+    if grouped:
+        with (target / TABLE).open("w", encoding="utf-8", newline="") as stream:
+            writer = csv.writer(stream, lineterminator="\n")
+            writer.writerow(TABLE_COLUMNS)
+            writer.writerows(table)
 
 
 def _read_file(item: Path) -> dict[str, Any]:
@@ -197,6 +229,27 @@ def _read_file(item: Path) -> dict[str, Any]:
     }
 
 
+def _listed(table: Path, files: Mapping[str, dict[str, Any]]) -> list[dict[str, Any]]:
+    """Return one series for each row of the table, each read from the file the row names."""
+    try:
+        with table.open(encoding="utf-8", newline="") as stream:
+            rows = list(csv.reader(stream))
+    except (OSError, UnicodeDecodeError, csv.Error) as exc:
+        raise DeliveryError(f"{table}: cannot read the table: {exc}") from exc
+    if not rows or rows[0] != TABLE_COLUMNS:
+        raise DeliveryError(f"{table}: its columns are not {', '.join(TABLE_COLUMNS)}")
+    series = []
+    for row in rows[1:]:
+        item = files.get(row[2]) if len(row) == len(TABLE_COLUMNS) else None
+        if item is None or item["variable"] != row[0]:
+            raise DeliveryError(f"{table}: the row {row!r} names no file of its variable")
+        series.append({**item, "feature": row[1]})
+    unlisted = sorted(set(files) - {row[2] for row in rows[1:]})
+    if unlisted:
+        raise DeliveryError(f"{table}: lists no feature of the file(s) {', '.join(unlisted)}")
+    return series
+
+
 def read(path: str | Path) -> xr.Dataset:
     """Read the values, the UTC stamps and the identifiers from the files under `path` alone."""
     target = Path(path)
@@ -205,7 +258,9 @@ def read(path: str | Path) -> xr.Dataset:
     items = sorted(target.glob(f"*{EXTENSION}"))
     if not items:
         return xr.Dataset()
-    series = [_read_file(item) for item in items]
+    files = {item.name: _read_file(item) for item in items}
+    table = target / TABLE
+    series = _listed(table, files) if table.is_file() else list(files.values())
     seen_pairs: set[tuple[str, str]] = set()
     for item in series:
         pair = (item["variable"], item["feature"])
