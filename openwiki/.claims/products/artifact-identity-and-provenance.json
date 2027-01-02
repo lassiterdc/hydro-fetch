@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "pageVersion": "sha256:e7be02c0f9595e5f68d2b7bc8cc6bb7e07c5240e034735337c67149857f67623",
+  "pageVersion": "sha256:8c2ac3a555859f974f97c1d730c63db21ca3862986cd1058944b7fd0f4fb8c81",
   "claims": [
     {
       "id": "claim_77dafb80fb684658957d4153e12f325f",
@@ -235,12 +235,12 @@
       "statement": "Product lineage, logical payload and the nonvolatile record can be compared separately; lasting_digest omits volatile run facts, and input linkage for a recorded parent depends on both its payload digest and its nonvolatile record.",
       "evidence": [
         {
-          "resource": "repo://docs/python/compare-products.md#L32-L54",
-          "version": "repo-lines-v1:sha256:902833c9b948db6be3b008a848cc287a97606889f13e3baec37fe07f572a2b64:eyJzZWxlY3RlZExpbmVDb3VudCI6MjMsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjRlNjU0ZGE1ZDk5Mzk0ZDVjNTczMjZkYTFlODFjMjc5MzFlNjlhZDRkNzYzOGNjZDFiZTE4NWNmZDQ4YTk4OGMiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjY5OTllY2EzZDBlNGUxMGE0MDIwNmU3ZDlhMjAyNTJlNDY5N2Y2YTBhMWE4MTM0ZjUyNjI2MDIyMmM4MzlhZTYiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjA3MDIxMjE4YjQ3ZjQ2Yjg5YWE0MWE5YWQ1ZTc2MGI3OTMyZDU1OTI1ZDBkMmM1MDBiMjM1YmYwNjAxYjkwN2UiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjowLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUifQ"
+          "resource": "repo://docs/python/compare-products.md#L10-L18",
+          "version": "repo-lines-v1:sha256:d7c3e955d0ec40c06bc0bcbd982357f067b0b51ecc394789cd5c33b58ff2e69b:eyJzZWxlY3RlZExpbmVDb3VudCI6OSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiOGY4NzZhZmI3ZjBmZjJjYTc4Y2Q0OTBhMGFlYjhiMzJhYjJlNDZiOGNhMDgyYzFlODI0ZWJkNDQ0NDQ0M2U2ZiIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiNDBmZmFkNzZjNDA0MDlmMDllZTBhYmI3Y2MwZmYyNzEzY2MyMTQyYWE0NjQwM2NhNzIyMGY5YThkN2FlY2IyYyIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiMGM5NjFhNTZkY2UwYmMzOTcyZTY5NzdmMWEwN2IxODZhODc2OGFjOGI4NDk3NWQ1MmZmYTI3ZDBmMWM1NmU3MCIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiMWVhMGVmYmM1ZGQ1N2Q1MWM5ZjQ0OWQ4ZmE2NDRhOTNkZjFhNDYzYmUxMmI0NDFmMjVkYmNlNGM2OGQ0MmExNiJ9"
         },
         {
-          "resource": "repo://docs/python/compare-products.md#L7-L12",
-          "version": "repo-lines-v1:sha256:6b93b6eda2669cbf7b5c98b9b6c55dad491873384765c705896dd456860597e6:eyJzZWxlY3RlZExpbmVDb3VudCI6NiwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiZjBiNGIzNDRjYTIwNzQ2NTIzZDQxOWIzNDVhZTUyMTQ4YmMxOWNmNjEwMDM4YWI4OTM0YmQ3MjQ4YTZjNzgxYSIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiNDJlZTAzMTU0MDJkNmM1ODQ0OWEzMjJkOWNlYWMwODRjYjEwNGVlOTQ2MGJlNjgwNjQzZjIwNjQyN2ZmYjlkOCIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiMDNlNmQzNGQzYzI3MWMyOGQ5MDI2NmVjYTUzN2RmYTc4ZWQ0NDRjMmU2N2NhMjZhOTZkOTk4MzZmMDM3MWNiZCIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiNGM5ODEwNDg0NzAyODMzMmNjNmNhMWMwY2Q5OTM5MzI4ZjMxZTlkYTE4MjEwYmI0MGQyNWEyODI5ZjdmNjkzZSJ9"
+          "resource": "repo://docs/python/compare-products.md#L28-L45",
+          "version": "repo-lines-v1:sha256:6e82bd323b1ba1a93d40541201d281eb37d8db6aa47001d1ace0bf73df343df6:eyJzZWxlY3RlZExpbmVDb3VudCI6MTgsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjRlNjU0ZGE1ZDk5Mzk0ZDVjNTczMjZkYTFlODFjMjc5MzFlNjlhZDRkNzYzOGNjZDFiZTE4NWNmZDQ4YTk4OGMiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImNhNDMxZmQzNDFjOTEzYjEwN2U4ODlmMzQ5OTM1ZTYwMmNjMDk2OWVjZTllMzkwZjYwNjkwZThjMzRhZGMyMmUiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjA3MDIxMjE4YjQ3ZjQ2Yjg5YWE0MWE5YWQ1ZTc2MGI3OTMyZDU1OTI1ZDBkMmM1MDBiMjM1YmYwNjAxYjkwN2UiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjowLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUifQ"
         },
         {
           "resource": "repo://src/hydro_fetch/product/record.py#L356-L415",
@@ -283,10 +283,44 @@
           "version": "repo-lines-v1:sha256:5aa70504c6a51ca6eef74d3852ace94cfda6d3f76cc242b91af30de7b3d9c1cc:eyJzZWxlY3RlZExpbmVDb3VudCI6NjIsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImM2MmE3ZTBhOWNlZDRiZjI1ZmIzNTdiMjNhNzFmYWYwZjJhYzc2OWJiYjU0MWI0ZjlkMTk4N2Y1ZDI0NGE1Y2QiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImQxZjU0MmE0NjljYWU2Njg5ZDUwZjRkMzk5NmEyMDY5ODlhYzIxNDA2ODlkMDExNTUzYzJlOTllNzJmZGUwZTUiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6Ijk4Y2E5YjZhZDMzY2YyOWQ1OTIxMWQ0MjRmY2Y2NjIzMjcwMjc0N2ZmMzVkMzA4YzA1ZWEzMjE0NGNjYjI0ZWEiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjowLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUifQ"
         }
       ]
+    },
+    {
+      "id": "claim_2bc5acb24efe4a67993c3af903d17290",
+      "statement": "The comparison example's xarray subtraction compares only shared times and places, so coordinate coverage needs a separate check.",
+      "evidence": [
+        {
+          "resource": "repo://docs/python/compare-products.md#L28-L45",
+          "version": "repo-lines-v1:sha256:6e82bd323b1ba1a93d40541201d281eb37d8db6aa47001d1ace0bf73df343df6:eyJzZWxlY3RlZExpbmVDb3VudCI6MTgsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjRlNjU0ZGE1ZDk5Mzk0ZDVjNTczMjZkYTFlODFjMjc5MzFlNjlhZDRkNzYzOGNjZDFiZTE4NWNmZDQ4YTk4OGMiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImNhNDMxZmQzNDFjOTEzYjEwN2U4ODlmMzQ5OTM1ZTYwMmNjMDk2OWVjZTllMzkwZjYwNjkwZThjMzRhZGMyMmUiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjA3MDIxMjE4YjQ3ZjQ2Yjg5YWE0MWE5YWQ1ZTc2MGI3OTMyZDU1OTI1ZDBkMmM1MDBiMjM1YmYwNjAxYjkwN2UiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjowLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_37910ba51cd74bd4916230516f9cc91a",
+      "statement": "The method relation declaration combines profile field rules and registered setting relations with the strongest window dependence per arm across supported product steps, without comparing payload values.",
+      "evidence": [
+        {
+          "resource": "repo://src/hydro_fetch/product/relation.py#L108-L153",
+          "version": "repo-lines-v1:sha256:69a432abca736a0b37128eb71a564c227c57f0b4d808d6886a2e382c71f2bec0:eyJzZWxlY3RlZExpbmVDb3VudCI6NDYsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjM5OWIxNjUyNTRhMmUyZDhmYzE5NWFlZTNhMTA5YWFiMTZmZGFiYzg0ZDFjOTQ1NTQ5YmNjYjNlOGQ3NjFmOGEiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjMwYzFmMTg4ZjE0MmVkN2E4MjQ2ODBiMjA3MTcyYzU1MTliYzYxNGE0OGZkYTdjZjE2N2VkYjhkZGY3OTk1NmMiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjhjYzRhN2QxY2M3OTZhYmEzZTQ2NzIzMzI3ZjUxN2U5ZjgxMTk4MmQyNTBmMDcwMjk4NmU0YjU3NjRhZDk1ODkiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjcwY2UzZjI0YWI0N2MyZjVhOWQzMzdmMzc3ZWQ4NTczZmE1NjU4NDA3NjQwMmYxYWYwNTRhM2RlZDYxOTQ2MmYifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_bc205520a6084d51a00e4817f0309851",
+      "statement": "Temporal aggregation emits a canonical artifact with actual and requested extents, linking its input artifacts and resampling steps through FromParents.",
+      "evidence": [
+        {
+          "resource": "repo://docs/python/change-time-step.md#L11-L39",
+          "version": "repo-lines-v1:sha256:52ab599fb4b200869a58b3ea454b646616e00516f1d209ecfceabc909bad174e:eyJzZWxlY3RlZExpbmVDb3VudCI6MjksImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjlmNzY5NTQ1MDRjNDdkMTliN2YyNDgwMDc4OWRjYzUyNjBkN2U4Y2UwZDBmNDc4MmQ4YjBiOWZlNThhYjhjYjIiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImM0ZGYzNjVmMDFkZjUwZTYwYTU5YTQxYjFkOTUyOTMwMjdkOWE2MjJkYTEyNDU3ZmE5NzMyOGJhNTdiNmVlNzMiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjUwY2UwNmZmYTczNzdjNWM0NWU5ZGRkMzVhN2JmZGIyODhlYTE0ZTQ1YTg3MjljZjg5OWU5ODVmNTRkNWFiOGMiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImVkYTc2OTFjODE3YjEzYTViNDE1YjdlMmEzY2NkOWM0MGEyYjU5ZDk2MGRlYWQwNTVjMzM5ZGNiMGMwZDFlMTkifQ"
+        },
+        {
+          "resource": "repo://src/hydro_fetch/resampling/aggregate.py#L304-L331",
+          "version": "repo-lines-v1:sha256:48a1858dbbce20e51396a7fe097c9907b55efe05763fb6a9c949a360fdfa7b64:eyJzZWxlY3RlZExpbmVDb3VudCI6MjgsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjkwOGRmYjEyNWRhOGE5NTMxMTBmNTYxMDRlNmE2NjU0ZGFjMGZhNTE4ODBkMGY4ZTgyOTEyMDQ0MjBjYzZlMTIiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImE0ZWQzYjUwMGEzMDQxZTZjYmRjZWU3NDE5N2JkYTg5OTlmNzdiOWRlZGFkYmM2NGNkNjVmMzBlNmRiZWVmMzUiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjI3YjdhZGM3NDVlM2FmYjBjMjcyZWI2MmE2MjFlNzkxNTYyYzhmZTE4ODZlYzFjM2QyNWQxY2QzM2NmMjhkYjciLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjkzNmJmYTU2ZDAyODA0NzJhZDIxNjFlYWEzMzU0ZTAxNWM4MGMzYzgwMTlmZDE4ZjhmMzc4M2M0MTBlYjU2N2UifQ"
+        }
+      ]
     }
   ],
   "verification": {
     "by": "openwiki/0.9.0",
-    "at": "2027-01-01T05:25:58.978Z"
+    "at": "2027-01-02T05:57:08.904Z"
   }
 }

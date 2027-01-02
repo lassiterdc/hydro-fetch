@@ -5,7 +5,7 @@ description: Follows normalized MRMS and AORC grids into gage-area stores, neare
 tags: [mrms, aorc, gis, swmm, rainfall]
 verified:
   - by: openwiki/0.9.0
-    at: 2027-01-01T05:25:58.978Z
+    at: 2027-01-02T05:57:08.904Z
 sources:
   - id: openwiki-source-828e147ffd4218bc88d6e77d
     resource: repo://_old_code_to_refactor/from_multidriver_swg/_b_gen_wshed-precip-tseries-from-mrms.py
@@ -25,7 +25,7 @@ sources:
     resource: repo://src/hydro_fetch/delivery/deliver.py
   - id: openwiki-source-914226a9eab443e01dbd49e9
     resource: repo://src/hydro_fetch/delivery/swmm_series.py
-generated: { by: "omp", at: "2027-01-01T05:25:58.978Z" }
+generated: { by: "omp", at: "2027-01-02T05:57:08.904Z" }
 ---
 
 # Gage extraction and SWMM rainfall inputs
@@ -69,7 +69,7 @@ The export selects **all** columns as gage IDs, including `rain_mean` and potent
 
 ## Installed SWMM delivery starts from a point product
 
-The installed `swmm_time_series` form accepts `use="rainfall"` with an existing canonical `time_series` product holding one feature per gage. It does not select cells or create that product from a grid. It writes one file per variable and feature, with a header describing how to configure the rain gage. Unlike the legacy positive-only export, it writes explicit zero rows for dry intervals, and refuses unresolved missing readings. It moves interval-end stamps to interval starts so SWMM applies each reading over the correct interval.
+The installed `swmm_time_series` form accepts `use="rainfall"` with an existing canonical `time_series` product holding one feature per gage. It does not select cells or create that product from a grid. It writes one file per variable and feature, with a header describing how to configure the rain gage. Unlike the legacy positive-only export, it writes explicit zero rows for dry intervals, and refuses unresolved missing readings. It moves interval-end stamps to interval starts so SWMM applies each value for one recording interval. The operator enters the header settings in the model; SWMM does not read them from the file.
 
 The separate `use="water_level"` contract requires the recorded vertical datum to match the model datum. A `.dat` extension does not make rain-gage, water-level and legacy exports interchangeable. See [Model product delivery](model-product-delivery.md) for both installed contracts.
 

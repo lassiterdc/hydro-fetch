@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "pageVersion": "sha256:ddec35717b5d8d78a7f522e75ae81fd0ee11b6cf6aeecbc6b163b68db5feb22c",
+  "pageVersion": "sha256:ca46bfbfb84c837756b9a43f954d604ed95b7ce5049e682dd79a4311219f6fee",
   "claims": [
     {
       "id": "claim_94378342f5334af3a9be2059dcf8f4f1",
@@ -17,7 +17,7 @@
       "statement": "Delivery forms are declared by the module of a profile writer; canonical netCDF and Zarr containers are not delivery forms. Every delivery request requires consumer units and clock, and missing and unknown keys are rejected before loading.",
       "evidence": [
         {
-          "resource": "repo://docs/python/deliver.md#L44-L73",
+          "resource": "repo://docs/python/deliver.md#L46-L75",
           "version": "repo-lines-v1:sha256:57ed2f0fb83c1ca126a75580b9669cadbbf7d75faeeba216329caf5942831314:eyJzZWxlY3RlZExpbmVDb3VudCI6MzAsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjEwZmIzYTA0ZTIyYzU1OGIyZTg1Yjc4ZGRkMzI3MDE3NDhmMWQ4MGY0ZGJkMWE5ZTczNDc5ODFjMDc4MWQ2OWUiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImIzNjEyMjcyMzhmYTAwOWE0MjdjZmIwYTNiYmI0MmQwM2Q5YzY0ZWYxZjQ4NzRlOTI2MWY1YjYwYTYxMWM5YzUiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjlmYjFjNWY5MDVmY2Y5YmU5NGYxMDJhMWZmODEyYzAyZmU4MjJlMjI4MjljMjBkNTU1ZDVkMzgyNGE3MDgwNTciLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImYzYTBhZmVjODdhNzczNTk2ZDNhZWU3OWQ3MGJjNTZkOWZmYmQzNjY3YjUzOWI5N2YyOGVjMDE5ZjZhZWM5NGYifQ"
         },
         {
@@ -57,7 +57,7 @@
       "statement": "Both SWMM uses require a run period in the consumer clock, a fixed UTC offset over delivery and run, and no remaining missing readings. Interior gaps may be interpolated and water-level ends held; dry is not allowed for water levels.",
       "evidence": [
         {
-          "resource": "repo://docs/python/deliver.md#L44-L69",
+          "resource": "repo://docs/python/deliver.md#L46-L71",
           "version": "repo-lines-v1:sha256:daf4a27ee5ec7b56541b5dc5f3c41d8c24e8d04ce1036fb0a5f472f53cf83ba9:eyJzZWxlY3RlZExpbmVDb3VudCI6MjYsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjEwZmIzYTA0ZTIyYzU1OGIyZTg1Yjc4ZGRkMzI3MDE3NDhmMWQ4MGY0ZGJkMWE5ZTczNDc5ODFjMDc4MWQ2OWUiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjhlNmQxMjViYjRiZjA0MDUyZTgzZjZmMzc4MGZiZTFlYTA5MzFkOGUxOTQ3OTgyNGQzNDRjOWIyYWJjZGFmNmQiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjlmYjFjNWY5MDVmY2Y5YmU5NGYxMDJhMWZmODEyYzAyZmU4MjJlMjI4MjljMjBkNTU1ZDVkMzgyNGE3MDgwNTciLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjE3MTM3ZmNhN2E5ZWJiMDJmZmZkNzMwZDA0MmIzYzllZTdiNzJhMTc1MDBhM2JjYWNkYTkzZjY1ZWUxYjVmOGQifQ"
         },
         {
@@ -79,7 +79,7 @@
       "statement": "Each SWMM water-level file records the series minimum because a TIMESERIES outfall invert above that minimum causes SWMM to raise lower levels silently.",
       "evidence": [
         {
-          "resource": "repo://docs/python/deliver.md#L82-L84",
+          "resource": "repo://docs/python/deliver.md#L84-L86",
           "version": "repo-lines-v1:sha256:e66bc118e60c245e9d7f3eb42b47562e51ec244c0e73e1fef755e78d8bfde920:eyJzZWxlY3RlZExpbmVDb3VudCI6MywiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiYmU2OTExNTg2ZDU4N2M1YThhOTc2N2VmZTMxNGUwYzhlYWVjZjI5ZjVjOWYyYTBmOTllZDNmNzU5OGExZGUyYyIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiZGQxNDVmMzk2NzAyYTZkYjgzMjIzNTU1OWRmNGM5NTE4ZjZlYTk0OGIxMzBhOTA4NDE1M2MzNGZlOTliNjVjMiIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiOTYyMjFlYjEzNTQ3YzEyNDEyNDg2ZTQwMDE5NGI0ZWY1NGQwNzJhYjllZjc4YjEyZDRmNTk4ODg0M2UwZmJmMSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiNWQ0YTBiMTRlYzg0NDhjY2Q5ZjdhZjRjNWZjMjUzMjg4OGZjMjU1ZmYyOGJlMmM3YzY2NGVmMWU3ODk2NmEzYyJ9"
         },
         {
@@ -129,7 +129,7 @@
       "statement": "Delivery emits a derived artifact with the unchanged canonical product as parent; it records applied unit, clock and applicable name changes, only gap treatments that changed readings, and the requested run period in UTC when supplied.",
       "evidence": [
         {
-          "resource": "repo://docs/python/deliver.md#L36-L42",
+          "resource": "repo://docs/python/deliver.md#L38-L44",
           "version": "repo-lines-v1:sha256:dad713fcbf6c6645256cea47390e053aaa78f907434bf57df71408d62bc9227c:eyJzZWxlY3RlZExpbmVDb3VudCI6NywiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiYjU5NTc3NGRkODQwMmQxZjE1ZDM2NDE5NWU4MDdiZjkyZWE3ZWVjMThiYzNhNDMyMzQxMzQ4NzNiMTI3MTdiNCIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiMDUzODVmYWIwMTEyOGRmMTRjZmQzNzMzNjllMjJlYTUxNzBlZTRiNmQ4NWMzOTZmMzhiYjliODc4NGI3YTIxNyIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiZTUyN2Y2OGZkYzNhMTU3YjNhMzM5NmIyNzA2ZjNmYjU1Njk5N2Q2NTQyYmJkYzM4MzgxN2EzNjllZGRmYzBjZCIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiZDk0MTMwYjY2OWRmYjRlYzQ1NDA5ZmIxMWQyZjBmYjUxZTk0OTFiODRmNzFiNWI3YTA5OTkxYWZlZjdkM2QyYSJ9"
         },
         {
@@ -143,7 +143,7 @@
       "statement": "Delivery refuses an existing target and publishes a provenance sidecar with the output; CSV, JSON and shapefile are sidecar-only formats.",
       "evidence": [
         {
-          "resource": "repo://docs/python/deliver.md#L36-L42",
+          "resource": "repo://docs/python/deliver.md#L38-L44",
           "version": "repo-lines-v1:sha256:dad713fcbf6c6645256cea47390e053aaa78f907434bf57df71408d62bc9227c:eyJzZWxlY3RlZExpbmVDb3VudCI6NywiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiYjU5NTc3NGRkODQwMmQxZjE1ZDM2NDE5NWU4MDdiZjkyZWE3ZWVjMThiYzNhNDMyMzQxMzQ4NzNiMTI3MTdiNCIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiMDUzODVmYWIwMTEyOGRmMTRjZmQzNzMzNjllMjJlYTUxNzBlZTRiNmQ4NWMzOTZmMzhiYjliODc4NGI3YTIxNyIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiZTUyN2Y2OGZkYzNhMTU3YjNhMzM5NmIyNzA2ZjNmYjU1Njk5N2Q2NTQyYmJkYzM4MzgxN2EzNjllZGRmYzBjZCIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiZDk0MTMwYjY2OWRmYjRlYzQ1NDA5ZmIxMWQyZjBmYjUxZTk0OTFiODRmNzFiNWI3YTA5OTkxYWZlZjdkM2QyYSJ9"
         },
         {
@@ -161,8 +161,8 @@
       "statement": "For SWMM rain gages, delivery requires nonnegative interval rainfall, shifts interval-end stamps to interval starts, refuses hold, and writes the rain-gage settings in the header rather than configuring the model.",
       "evidence": [
         {
-          "resource": "repo://docs/python/deliver.md#L110-L120",
-          "version": "repo-lines-v1:sha256:e47d1ef7bfb091706dc449f0cace045324f18e6740cf18569425390dbdcb6c2f:eyJzZWxlY3RlZExpbmVDb3VudCI6MTEsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImIwZjk3Nzg0MTYzOTY0OWEzZWRlM2QzOTAxOGY2NGE1ZWU4OGQ4MjUxODhmN2MwMWVlYzljNDg4ZmFkOGY2NGEiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImZkNDE1YTBmODU3NDRhZDQ5MGJlMjQ0MTc5Y2UxM2UyMDFjNjQxYjkxYWRkMzlkNDliYTI1ZDA1YTk5ZjE5ZGIiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImVkYTc2OTFjODE3YjEzYTViNDE1YjdlMmEzY2NkOWM0MGEyYjU5ZDk2MGRlYWQwNTVjMzM5ZGNiMGMwZDFlMTkiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjY1MmNkOTE4NjBkNzk0MWRjMDZkZDllNzJmNjU1MWFlOWE0Mzk2ODkwMTE0ZjMyYTgxMzVkZGY4ZTA5MTZjMjAifQ"
+          "resource": "repo://docs/python/deliver.md#L113-L123",
+          "version": "repo-lines-v1:sha256:51c80cbace2d4382120aa2ac80464cf81234e235117ed8f54ad505dfc946a502:eyJzZWxlY3RlZExpbmVDb3VudCI6MTEsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImIwZjk3Nzg0MTYzOTY0OWEzZWRlM2QzOTAxOGY2NGE1ZWU4OGQ4MjUxODhmN2MwMWVlYzljNDg4ZmFkOGY2NGEiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjIwMTc1OWQ0YjJlNmYyOWZhZDhiZmNlMWIzYzA2ODc4ODliOTg3NzA5YmQ2MTgyOTA2NmI3YzdjMjA5ZjY5OGUiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImVkYTc2OTFjODE3YjEzYTViNDE1YjdlMmEzY2NkOWM0MGEyYjU5ZDk2MGRlYWQwNTVjMzM5ZGNiMGMwZDFlMTkiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjY1MmNkOTE4NjBkNzk0MWRjMDZkZDllNzJmNjU1MWFlOWE0Mzk2ODkwMTE0ZjMyYTgxMzVkZGY4ZTA5MTZjMjAifQ"
         },
         {
           "resource": "repo://src/hydro_fetch/delivery/deliver.py#L73-L81",
@@ -199,10 +199,28 @@
           "version": "repo-lines-v1:sha256:5092a79c804e574e0c9d1e06c6776024e52df3b69ffaf6027c63481efe007f05:eyJzZWxlY3RlZExpbmVDb3VudCI6MjMsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjgyMmFhZDAwMmYyZjNkMGNkNzA0YjY1MDQ3N2FlZDgwZjFiNjljZmIxZTI4MTMyZTA4MGNkYTFlODQ5ZGI1NDQiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImQ4NWMwNDZmODQ1YzhmOGZjYjczNjcyZjAyYThlNTk3N2Y2ZjcwYzBlYjU3MDVmZmU4OGUwOTAzNzNlZDkxOGUiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjU1ZGNlODA2NzZjYWU3MTM0NjkyMDk2MjllZWVhMWUwN2QyZDQxNjllMDJmY2U4ODEyODlkNjZiNTA3ZjUwN2MiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6Ijk0NGVmMGI2YmVjODg3MWJlYjE1YjlhNTQ5YmQ4NjZiOTI5MjIxYTM5NjhmYTI1ZDBjM2EyOTFlMjU1ZjY1YzIifQ"
         }
       ]
+    },
+    {
+      "id": "claim_63722f7d3576487eb950185459a3a08f",
+      "statement": "SWMM rain-gage delivery requires a fixed recording interval of whole seconds and at least one minute; instantaneous rates need a period before delivery.",
+      "evidence": [
+        {
+          "resource": "repo://docs/python/deliver.md#L119-L129",
+          "version": "repo-lines-v1:sha256:13d2a1dd60975c0e06f0022a99535db496790448ed84a9b7e0cdd8857d1670d7:eyJzZWxlY3RlZExpbmVDb3VudCI6MTEsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImY1NzA3MTRkYTQzZWIxODczNTExODBlZTk5OTljZGY3ZDQ0MDljMGU2ZjcyNTRmNWQ1NjRjYjM4YTgxYzg5MjYiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjI3NTU4NTBiMGNlNGRiMzU0Y2NkODQwYTA2MmU2YTEzNGNhNmVjNTg4ZjZiYTgzYWU1MTg1YjU0MzY4ZGNjMzMiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImE4OTgwZmUxMGE3NTBkYWUwNzNkZWM5NGQwMzY4MWNkZjc4YWU1ZTI4MWIwZWZmMjQyMDU2OWMyNjdkZjJkNTYiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjMyODRiODY0ZGZhODkyMjA1YmI4MDM0ODQyMmRhYzYxNGZkYjk0Y2M0ZmQ3MTRiNWFlYzY1NmNlYmZjNDg2ZTIifQ"
+        },
+        {
+          "resource": "repo://src/hydro_fetch/delivery/rain_gage.py#L62-L85",
+          "version": "repo-lines-v1:sha256:94847680824c1f20ffc1e9e3026f0f5ef36624a13d27eca5558885c6d1602060:eyJzZWxlY3RlZExpbmVDb3VudCI6MjQsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImVmNWJjZmE0ODc5M2Q2ZjYwY2MxYmJmYzk4Y2JkZTg2ZjkwNjc5Mzk2YzZmMDdkYzk4ZDlkMzYwMTIwMDEyZGUiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQ4OTNmNDBlMzc4MWViODk2YzgyZDA0NmEwODA2N2ExMWUzNWNkZjJmMWRmYWYyNmZlYTkwYjhkYjY2NzY0MTMiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImUwNWE3MTVhZTQ0Y2MxYTdlYmI2ZTg1YjRhMWY5MmZiOWFkYmMwYmMwNDk2YjRjMDJkNzhhNjg2OGVlMjBiNTEiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjRiNzFmMmUzNjA4Njc1ZTA5NjljMTJhZWE0ZmU3YjU3NzcxYzNjOGIzNmRiNjdiZTYyNjY5YWVhYTkwNGIzZTgifQ"
+        },
+        {
+          "resource": "repo://src/hydro_fetch/delivery/rain_gage.py#L92-L106",
+          "version": "repo-lines-v1:sha256:55412849da982e2d01b6b44d1efdad3dcecc4ecaf53ab3ebcb7fe996a10562cb:eyJzZWxlY3RlZExpbmVDb3VudCI6MTUsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjZmYjk5MzE4NWYxOTRjZjU3Y2E3NmNhNjY5YTJlOTIyODhlMTc2ZjNlZTM3NTIxNWEyYzdhMDg5NGY0YzNkZmYiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjY0NmU1MmVlOTRkZTY3NTQzMGNiM2MzNzZkYzc2MDQwMGQ3NmY0ODVhOTRiOWJiYjU1NDg1MTAxMjAyMTlhMjEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjFjMTI4YzIxZTdiMmY1NDQzYzRkNjkxZDM2MzFhZjk1OWU3YjZmNTg3MGQ0YmFhZDQ2OWRhMDM0ZTdmNDlhZmIiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjgyOTQ5ZDM3NjNmYzMxNWE5MGQ0OTZlNGFmMTU0ZDNjM2ZmYmJhYmYwZDZiMjhjYmZmMjZhNDlkNjBkODU0YzUifQ"
+        }
+      ]
     }
   ],
   "verification": {
     "by": "openwiki/0.9.0",
-    "at": "2027-01-01T05:25:58.978Z"
+    "at": "2027-01-02T05:57:08.904Z"
   }
 }

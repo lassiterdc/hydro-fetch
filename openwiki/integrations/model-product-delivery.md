@@ -5,7 +5,7 @@ description: Choose a delivery form for a canonical point time series and unders
 tags: [delivery, swmm, time-series, provenance]
 verified:
   - by: openwiki/0.9.0
-    at: 2027-01-01T05:25:58.978Z
+    at: 2027-01-02T05:57:08.904Z
 sources:
   - id: openwiki-source-04c24cab9b3799448fda83a0
     resource: repo://docs/python/deliver.md
@@ -25,7 +25,7 @@ sources:
     resource: repo://src/hydro_fetch/product/emit.py
   - id: openwiki-source-87a038027795c9171eee9772
     resource: repo://src/hydro_fetch/product/profile.yaml
-generated: { by: "omp", at: "2027-01-01T05:25:58.978Z" }
+generated: { by: "omp", at: "2027-01-02T05:57:08.904Z" }
 ---
 
 # Deliver canonical products to models
@@ -53,7 +53,7 @@ Each water-level `.dat` header states the delivered minimum. Set the TIMESERIES 
 
 ## Set the SWMM rain-gage contract
 
-Use `rainfall` without `vertical_datum`. Rates use `in/h` or `mm/h`; amounts use `in` or `mm`. Delivery refuses negative values and instantaneous stamps. It moves interval-end stamps back one timestep and records that change as `delivery_stamps`; the last row covers one interval after its stamp. Use `dry` to fill missing intervals with zero where appropriate; `hold` is refused for rainfall.
+Use `rainfall` without `vertical_datum`. Rates use `in/h` or `mm/h`; amounts use `in` or `mm`. Delivery refuses negative values and instantaneous stamps. First [give instantaneous rates a period](../../docs/python/change-time-step.md) with product resampling; delivery itself does not resample. The rain-gage recording interval must be at least a minute and an exact number of seconds. Delivery moves interval-end stamps back one timestep and records that change as `delivery_stamps`; the last row covers one interval after its stamp. Use `dry` to fill missing intervals with zero where appropriate; `hold` is refused for rainfall.
 
 Enter the rainfall type (`INTENSITY` for rates, `VOLUME` for amounts), recording interval and compatible model flow units from the `SWMM rain gage` header. SWMM does not configure the gage from that header. See [Watershed and SWMM rainfall](watershed-and-swmm-rainfall.md) for the upstream workflow.
 

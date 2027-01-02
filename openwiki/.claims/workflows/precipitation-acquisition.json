@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "pageVersion": "sha256:fe89e985a4cd96bd35eb26e67fdc1e2cd933ef7e0f6db9a34dde0ad52e5becd5",
+  "pageVersion": "sha256:bf80f7ad2feb03417027bd7460db9da0edf33a82a06814bd0901337879f97e74",
   "claims": [
     {
       "id": "claim_83334226410c450f9c4a89fc9df33e7c",
@@ -127,8 +127,8 @@
       "statement": "For a recorded input, `open_input` resolves the store, delegates opening to a caller-supplied reader, and cuts to a rectangle in grid coordinates when one is supplied.",
       "evidence": [
         {
-          "resource": "repo://src/hydro_fetch/acquisition/input.py#L1-L14",
-          "version": "repo-lines-v1:sha256:e8ee7b0009ff5360752f64dac9a1e1311f23fcada1eab859ec6d8d5b48e2bcf7:eyJzZWxlY3RlZExpbmVDb3VudCI6MTQsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjNkYmQ3MjIwYzNiM2FiODkyZTc2MDlmMjk5MzQyZmViNGExYjE2YTAxZmE0MTdkZWUzMzUxN2ZmZGE4MzEwYWEiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjExZjg3NjE0MmUwMDFhZTMyODVmZGRkZDMwMWRkNzllNWI1NTM5YzQzNzAzOGVmMDk3MTQ4YjFlZGUzMTlhNzUiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjowLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjFhYWY3NjM3Y2I2ZTdlNWRiODVkNjM0Mjc0NjAxNGRmMDQxY2NkNTU4YTkyMGIyOWViNmFjNzE5ZDdiYWY1YzIifQ"
+          "resource": "repo://src/hydro_fetch/acquisition/input.py#L478-L533",
+          "version": "repo-lines-v1:sha256:da367659b212abd47c72a46e3350f8daf6c86e5538f67777d7f6ead0ed7b8565:eyJzZWxlY3RlZExpbmVDb3VudCI6NTYsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjljMmFjZmVmYWYxYWIyOWRjMTc1ZmIwYjBiOGZiZmIyYWU1YjVhZmY2YTdjZGY2NDM2MThhYWVlZDAzNTE4YTAiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImYxMDQzMjIwMzg0Mzc4NzZjM2Q2ZGNhMDQxZGEwZjIxMmRiNmJkZjA2MWIwMzI4MmZmNTA4YjQ4ZjRmZDIxZWQiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImY1YjVkY2UwZGJhYWJkNmZhNjZiYWE3MDM1NzdhOTVhMzVjZDdjZjI5NDBhNWI2ODFiNDRjNTc3ODhjZGQ5OTAiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjowLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUifQ"
         }
       ]
     },
@@ -147,22 +147,72 @@
       ]
     },
     {
-      "id": "claim_4bc63689f8674e109be6e8dba0028853",
-      "statement": "The stock registry has no datasets, so a stock project cannot use a packaged MRMS or AORC downloader.",
+      "id": "claim_46577e2d45e545058d4d7edbbf8bb991",
+      "statement": "The registry supports MRMS v12, hourly Pass 2, the 2001–2011 reanalysis, and AORC 1.1; Iowa State MRMS v11 has an adapter but is not supported for stock project requests, and acquisition stops before canonical product creation.",
       "evidence": [
         {
-          "resource": "repo://docs/limits.md#L9-L17",
-          "version": "repo-lines-v1:sha256:19d122fcb2100be322cfbf48632f421867a298979e769e9eecd24c98546bbeb4:eyJzZWxlY3RlZExpbmVDb3VudCI6OSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiZTRiMmY0ZWUyNjAzMWI0MmY5MDdjYmFhNWIwZGU5ZTg3M2VhZjE3YmMyYTY0ZWI1ZTg3NzcyNDMwNzdiN2NiYSIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiMjUzM2I0ZjQwZjUxZDVmN2NkOTRlMTczNjhkNzAzMWU2Mjk5YTliOTY3ZGJhYTg2ZTc2ODkzZGJmODhmMzM3MyIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiMDRjZDg3OGJiNTI2MGVhYTgwZjQyN2EyY2IzNzlmZWZlNjY3OTUwZWE4NzczY2IzZDNlYWI4ZjJiZDk0N2ZhYSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiMDVlNTkwYzRiOTYzMmZmMjFmMWU5YTlhYWNkMzhhZGFkOTM3NWY1ZWM5MzliMjJjMGMyNDlhNTFhMjZhY2YzMCJ9"
+          "resource": "repo://docs/limits.md#L16-L22",
+          "version": "repo-lines-v1:sha256:4c0e4555b19f044fa5838a5e77168c42411fb2c5b3d6d7cdd4403fef11a0a632:eyJzZWxlY3RlZExpbmVDb3VudCI6NywiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiMWZjNTdkYzFiYzdlZGRlYTMxZDhiZTlkOTdjOGY2YmY4OTUwNWMzMmU5NDJlMmMzOGJlODNhMTU1NzRjMGU3MSIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiZGMxYjgwZjBlNjExMzM4ZmQ1ODQ1MDIzZGFiNzE1ZjMxNzUyNTI0NWUxMzNjZDMyMTBjZWFhNDIzNjYwZGU0MCIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiYzI1NDAyMjk3MTdlOTM0NDFkOTZjOGMzMmUzZTY0ODQ0ZDIyZTQ1NDIwNTMwNDQzMmE5ZjU5MzFhMGU2MDdiMiIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiMDVlNTkwYzRiOTYzMmZmMjFmMWU5YTlhYWNkMzhhZGFkOTM3NWY1ZWM5MzliMjJjMGMyNDlhNTFhMjZhY2YzMCJ9"
         },
         {
-          "resource": "repo://src/hydro_fetch/product/options.yaml#L406-L411",
-          "version": "repo-lines-v1:sha256:cf06c6cb4da5179ef806f8c8668becacdc5731372ec25f47671a7025a494b73b:eyJzZWxlY3RlZExpbmVDb3VudCI6NiwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiYmJmZjA0NjM5ZTM4NWU1ZWY2YzQxZmVlODQyOTE4YTlkN2E2Y2I3YTY1ZDc2YmE0MDUzOWI5ZGE1ZmQ1YTgwMiIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiNmJhMjYzMWJjNDQ1MzVhMTBmMTUwNmQ0NDg5YWFkZTNkYmJmN2VmMWMxNGRkZjBiZmQ4NmJhODlhMjRmMzg0ZSIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiOWZjMTYzODc3Y2JiMTA1Y2M4ZGEwM2Q0NDE5ZTJhY2MzZDU3ZGNlODhiN2UyNmYyY2MyYmY1MzQ3MDJmMDRiNyIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjAsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiZTNiMGM0NDI5OGZjMWMxNDlhZmJmNGM4OTk2ZmI5MjQyN2FlNDFlNDY0OWI5MzRjYTQ5NTk5MWI3ODUyYjg1NSJ9"
+          "resource": "repo://src/hydro_fetch/acquisition/sources/older_mrms.py#L60-L74",
+          "version": "repo-lines-v1:sha256:104613bbde8540ac782b88e0f596d30914b1ee30fb30ab0bb7788c79b96901a4:eyJzZWxlY3RlZExpbmVDb3VudCI6MTUsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjczMWIwMDU0ZGUwMTVkYzAzYTQ5YTc3ZWIwY2Q5ODNlNTczNTNkMDg0Yjc0MmYzMDM3OWMzZGZiZWFmNTVmY2MiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImEyOWFkN2JhNWY3NTQ1NjI0MjUwOWZmNmEzNDUwOTk4ODIzMTFhYzg1YTdiYzdjYTdiNDM4ZTMwMjY2Nzc2N2EiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjhjYzRhN2QxY2M3OTZhYmEzZTQ2NzIzMzI3ZjUxN2U5ZjgxMTk4MmQyNTBmMDcwMjk4NmU0YjU3NjRhZDk1ODkiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImYwYmE5MzdmYWZlOWJlYzA1NTU0ZmM1Y2I3YzhjZjUxYmE0ODkyNjJkYzdkYTBiMjI4YjJkZGRmYjFmYzQ2ZTQifQ"
+        },
+        {
+          "resource": "repo://src/hydro_fetch/product/options.yaml#L855-L907",
+          "version": "repo-lines-v1:sha256:b41e3c96167bce40ed6897f762389e001fe6b78828c6cbf60df76a4c85e0e289:eyJzZWxlY3RlZExpbmVDb3VudCI6NTMsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImFlYWRhMzRiODYzYmFhNWJiZmM5NmQ3ODM2YTA0N2ExNDY3YWVmOGIzYjJjMjRhZGJiMWRhNjdjMTY2YzJlNzgiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjdlODUzOTEyZjYyNDBlZjExODUyNTk5NjQ1MjAwYjAyNzYxZjU4ZGI3ZTMyMDc0ZWNlMzY3ZGI0NGQyYWNkZmEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImY3OTlkODBjNjg2YWFhNzU4MjIxYWQyZWFkNmQyYmUzN2EyYmFkN2JiMTY3ZTNiZjIyZmUxYmU3MWNjYzMyYmUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImIwZGQ5MThmMjcxOTIwZWQ5MjI4YzU0MDBlZDZkNTM5MzNjY2I2ZjUwZGMzNGI2MDY0MWNjMWUxMDI1YmI5MGMifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_b74c02d85a744a74adbb0887019fa348",
+      "statement": "Amazon MRMS v12 and Pass 2 discover matching compressed GRIB files per UTC day and group them by day; NSSL reanalysis discovers one tar per year by HEAD and pins the expired-certificate exception to the archive host and certificate.",
+      "evidence": [
+        {
+          "resource": "repo://src/hydro_fetch/acquisition/sources/mrms_amazon.py#L25-L71",
+          "version": "repo-lines-v1:sha256:b3c5c35d51d3f7bdcd5583383f3ab27bc1146c39396199154d61e907cd76106a:eyJzZWxlY3RlZExpbmVDb3VudCI6NDcsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImM2NDhjNzJjOGQyOTY4OTMxMjA0YmQ1N2U5Mzg3ODIwOTYzZWMyOWExOWZlZTA5MjlmNDcyNmFkYjhhOGM0ZWMiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjllNWRhNjc2ZmQyOWRlMjljNDJhM2IxZmJhN2IyZDBlYTc4ZjJjZDU4NWY2MGQ2N2QzN2E5Zjk4NjdhNDhiMjAiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjJiY2JlNmY0ZmIwZmIwNDczZTZjZTM1ZjhiNzMzMThhN2M3Njc3MjU3MjAxYmY3YjFjZTNmMjI0MjUwMGU3NmYiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjhiYWUzYjNmYTQ5NmU3N2FjZWI1N2I5ZjczNzIyNjJhMWU5NmNlMWM5ZWY4M2U1NjgwYTdjZmM4NzVkYWJkNWQifQ"
+        },
+        {
+          "resource": "repo://src/hydro_fetch/acquisition/sources/older_mrms.py#L131-L179",
+          "version": "repo-lines-v1:sha256:1cc2e052d8840c1458d0520ffc7455ed2bc564253142939de40236b7e46cd00d:eyJzZWxlY3RlZExpbmVDb3VudCI6NDksImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImVmN2NiNGI4ZWQ3NjYyZDFiOTUxZThlYjZjNmZjNDFlYjQzNTI0MmY0ZGU5YmZlZDQ4ZmExOGU4YmZhYTE5N2YiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjRmYmRkOWFmMjE4OTcxNzllYTA1YjVhMDUxOTVlYjUzNjkxNmQxZmZiNGIzODMyNTZmM2FjN2RjMTgyOThhMzYiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjEwMzMxZTcwNzk2YjdjYTEzMWMxNDIzNmFlODQ4OThiNjMwMjc0MjhlMDExMmE5NjVkNzg4MmY4ZWE5ZGRmMmYiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjAwMGNhZDk2NDg1MGI2OGJjYWQ3Y2JlMDVmNTI0NjBhMWEyNTg5ZGRkN2MyMmM0NTMzNmE2ZGJkYzZlN2E1NzYifQ"
+        },
+        {
+          "resource": "repo://src/hydro_fetch/acquisition/sources/older_mrms.py#L23-L29",
+          "version": "repo-lines-v1:sha256:4abb42204064e1897cbacc980dbcb25ab9a3236a8060807de53fc47a01fe0e19:eyJzZWxlY3RlZExpbmVDb3VudCI6NywiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiMjY3NjNhNDFmYWRhMmRjM2Y4NGU0ZjM3ZmVmMGI4MTUzODYyNDg1ZmNmNDNmZmU1NTc4MWY1MGViNWE1ZGIyZiIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiZmFmYmEwNTI3YzM5NTNjNGI2ZTBlNWI1NzM5YmE4MzYxMmY4MDUzYmNkYzk0NjY3MzAxOTNjZDFkNTkwYjQwOCIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiZTg1Mjc0NjE5YzM3MTFmMWQxZmIxOGJiNWVlNDE5MjllMDY2NDAwNGMxNjM4M2YxMGE4ZDdiOTZlMzE1ZjYxNiIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiYTA3YjZjMWM1ZDRhOGNiN2U4OGFiZTEwYjU2Nzk5YmIzZDNkMWIwNGM3YzRkODVlOTU3N2Q0MTY0YjM4MGJjZCJ9"
+        }
+      ]
+    },
+    {
+      "id": "claim_aa49926a38d549af816f5da978ab6aa3",
+      "statement": "AORC uses consolidated metadata and the requested days and region to plan original source Zarr keys, refusing incomplete days and unlisted needed parts; its checked read-only store prevents both missing planned keys and unplanned keys from being interpreted as fill.",
+      "evidence": [
+        {
+          "resource": "repo://src/hydro_fetch/acquisition/checked_store.py#L1-L7",
+          "version": "repo-lines-v1:sha256:9bb760514e376e7ae9c6727dbce9169750c686c9fe0e27fe606998c15528d398:eyJzZWxlY3RlZExpbmVDb3VudCI6NywiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiNTM4OGM1Yjg2ZWYzYzg3MTgwZDUwZTA3ODcxOTk3YTI3NjQyODg0MGNkMjViY2U0NTljM2M2NjcxNzZiZjVlMyIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiNjgxNWRjODA0NmQ0NGFiNzdiYzQ5NTQzNjc5ZjA2NmNlZDVlODM3YTM0YzhjOTY2ZTMzOGFkYjJiNmEzMjRjNCIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjAsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiZTNiMGM0NDI5OGZjMWMxNDlhZmJmNGM4OTk2ZmI5MjQyN2FlNDFlNDY0OWI5MzRjYTQ5NTk5MWI3ODUyYjg1NSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiMWFhZjc2MzdjYjZlN2U1ZGI4NWQ2MzQyNzQ2MDE0ZGYwNDFjY2Q1NThhOTIwYjI5ZWI2YWM3MTlkN2JhZjVjMiJ9"
+        },
+        {
+          "resource": "repo://src/hydro_fetch/acquisition/sources/aorc.py#L126-L160",
+          "version": "repo-lines-v1:sha256:72ba08841c8c2a1348eaf0845a6f129c44d3b94774556f353f3909e893963ab6:eyJzZWxlY3RlZExpbmVDb3VudCI6MzUsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjMwYzFmMTg4ZjE0MmVkN2E4MjQ2ODBiMjA3MTcyYzU1MTliYzYxNGE0OGZkYTdjZjE2N2VkYjhkZGY3OTk1NmMiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjE3OTkxOGJjNzNjYmMzODhiMGYxZmY2YTM5Njc1OGRjYTZmZGI4MzJiNWU2ZTEwYWRhOTdhMmQxMjZiMmUwN2IiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjBmNjc4MjM1NmNhMGE0OTY1MDBiYmY5Y2U1NTg1N2Y2MGQ1YzdhNDNhM2JhNTliODkzNTcxMTA2MDczZWI5YjgiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjJkZGNhYTgwNmYwYzU5M2Y1ZmEwMDBkYTI5MzMwY2JiMjU1YjQ0N2M3M2VlNmNlODU4ODFjNWZmYmJkOWFhZjMifQ"
+        },
+        {
+          "resource": "repo://src/hydro_fetch/acquisition/sources/aorc.py#L216-L246",
+          "version": "repo-lines-v1:sha256:fd31c20c4ac8b9d86dc6160bac0c4d54429efccd496db58c26c7fd5cb8510b5c:eyJzZWxlY3RlZExpbmVDb3VudCI6MzEsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImUyMzdmMTA5YmNjNzYxMDY0MzAyMmU0MmM4Zjg5NWY2NTFlMDcwYmRmNDEwOWQzNWMyZTFiZDNkZTUzMThkNzkiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjAxMGZlMjMxNThhYmY5MjIyNzA3MzFmZmQ0ZWZkN2U2OTQzOWIwN2RjZTY5ZjIxZjA2NGU5NjU1NGVlZWFlMDMiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjIwYmIyNzE3ZmYzNTRlZDY1MTRlZTg3Y2JmMDY5NTY2MDM1YTUxZDk3OTUwY2I0OTgwZDVjYTgzMDk4ZjIyYzYiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjFlY2M4Y2FjMjA0YmQyMmUyYzI4MmM5Y2QyN2Y0Yzk4NWI0N2IxMzU5ZmM5OGVkYjgyZjM1ZTZhMTYxMjM4MjYifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_0e31f3d737344663932c845fbd95d9a2",
+      "statement": "Hourly Pass 2 and AORC use a next-day closing-file rule for period amounts.",
+      "evidence": [
+        {
+          "resource": "repo://src/hydro_fetch/product/options.yaml#L867-L888",
+          "version": "repo-lines-v1:sha256:e2b875d5dc090a7c706498deec8d00cd7a89eef7821a9baea54fd0a466c1c8b7:eyJzZWxlY3RlZExpbmVDb3VudCI6MjIsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImFlZmM4YjFjMzJmNGMxMzRmYWI5OTc1NzRlMmU4YTZhM2UxYmM3NTVmMTkwZjc2Mzc5OWE3MjRlNTMxMWIwOGMiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjUxZDk4ZWQ3ZThhYjg4MDg2Y2Q0YTg1YTk3ZjhmZjBkNWMwNGFlOTZjYzNkNzA2MTFmYWY0MjIwMmM0MWEzN2IiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjY0ZjE0ZDUyNTI0MDQ2ZTQ5YmRkOTAwMDk4OTc1YjdhZGFhY2E2OTg0NjdkMGMyMTg0MjQ0NGI5MGFmNDIyOWMiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjgzNWNmZmM1MTZlNTNiMTI4NjJlMzM0N2NkZTVlMWJjMWYzYmNiMTY0ZDc3YTlmMjY4MjA2MzRiMjE2OTIwM2YifQ"
         }
       ]
     }
   ],
   "verification": {
     "by": "openwiki/0.9.0",
-    "at": "2027-01-01T05:25:58.978Z"
+    "at": "2027-01-02T05:57:08.904Z"
   }
 }

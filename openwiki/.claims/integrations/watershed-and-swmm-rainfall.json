@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "pageVersion": "sha256:eaefd2cae36cf57cf798a5dd775d2a262b724ad299f1519c841b84dd8d01fcfa",
+  "pageVersion": "sha256:c1e117fb1ad72e386d76c4f9e0cacd729845e17d357717c337887b7bc1edebfc",
   "claims": [
     {
       "id": "claim_21e3b6515d29465eb3b4ad85e98fbbf6",
@@ -114,15 +114,19 @@
     },
     {
       "id": "claim_7a12f387beaa474e8fffacbb6fbd379b",
-      "statement": "Installed SWMM rainfall delivery starts from an existing point product, writes per-variable, per-feature files with rain-gage settings and explicit dry zeros, shifts interval-end stamps to interval starts, and refuses unresolved missing readings; it does not perform legacy grid-cell extraction.",
+      "statement": "Installed SWMM rainfall delivery starts from an existing point product, writes per-variable, per-feature files with rain-gage settings for the operator to enter and explicit dry zeros, shifts interval-end stamps to interval starts, and refuses unresolved missing readings; it does not perform legacy grid-cell extraction.",
       "evidence": [
         {
           "resource": "repo://_old_code_to_refactor/from_multidriver_swg/_b_gen_wshed-precip-tseries-from-mrms.py#L317-L344",
           "version": "repo-lines-v1:sha256:970d553cc86532e1dbc1c006d41f2426b0f5492fb98a4c05a2d5c5e8c3a94de8:eyJzZWxlY3RlZExpbmVDb3VudCI6MjgsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImQwMmNhNDJlYWZhM2ZkY2QyYWNhNTgyM2Y1ZTEwZmUyYWMxZWY4OGZlYzVhYzc0ODk5NGQ5MWU4NDVkN2VhNGYiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjkwYWRkNWQ5ZTRjZTA4NmQyMmU4Yzc0YjNmNDE0MmZkYzVlMTA4ODVkZjRiMWI3MWE1ODkwYTkxZmUzYmRmZjAiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjgyNzlkNmQ3MzEwMDJkOWYyOWM3MTIwOTFiMTE4MzZlMWQxYjg4ZTM2NjA3NWMzNDRjYWViZDhiNDIzMTI5YzQiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjoyLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImIwNWNiMzVlZjQwZTNmZDE2MGM1OWIxZGU1Y2ExMThhZDBhNDNhOTdhOWNiYmUxZTVmOGY0NzE1YjhhYWEyN2EifQ"
         },
         {
-          "resource": "repo://docs/python/deliver.md#L93-L120",
-          "version": "repo-lines-v1:sha256:135f1e9187dfccda5286ac4e0c748e4aff9223c2cadeac91965a91b6cb47c3c5:eyJzZWxlY3RlZExpbmVDb3VudCI6MjgsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjdlM2I0ZDVhZjU0ZWUxZjA5ZWM5OWNhZTRmMzg5NWVhYjI4MTkwY2RjZTAxNzdlNTY1ZmEwNzU2NzhjNzA4ODciLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImZkNDE1YTBmODU3NDRhZDQ5MGJlMjQ0MTc5Y2UxM2UyMDFjNjQxYjkxYWRkMzlkNDliYTI1ZDA1YTk5ZjE5ZGIiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImExOGNhYjJkNjU5YzNkZDA3YTczM2I3MmYxNTJhZDY2N2I1YjY5YzM0Y2ViMjliNmNmYzZiYjQ1YzI3YWEyYWEiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjY1MmNkOTE4NjBkNzk0MWRjMDZkZDllNzJmNjU1MWFlOWE0Mzk2ODkwMTE0ZjMyYTgxMzVkZGY4ZTA5MTZjMjAifQ"
+          "resource": "repo://docs/python/deliver.md#L113-L123",
+          "version": "repo-lines-v1:sha256:51c80cbace2d4382120aa2ac80464cf81234e235117ed8f54ad505dfc946a502:eyJzZWxlY3RlZExpbmVDb3VudCI6MTEsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImIwZjk3Nzg0MTYzOTY0OWEzZWRlM2QzOTAxOGY2NGE1ZWU4OGQ4MjUxODhmN2MwMWVlYzljNDg4ZmFkOGY2NGEiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjIwMTc1OWQ0YjJlNmYyOWZhZDhiZmNlMWIzYzA2ODc4ODliOTg3NzA5YmQ2MTgyOTA2NmI3YzdjMjA5ZjY5OGUiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImVkYTc2OTFjODE3YjEzYTViNDE1YjdlMmEzY2NkOWM0MGEyYjU5ZDk2MGRlYWQwNTVjMzM5ZGNiMGMwZDFlMTkiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjY1MmNkOTE4NjBkNzk0MWRjMDZkZDllNzJmNjU1MWFlOWE0Mzk2ODkwMTE0ZjMyYTgxMzVkZGY4ZTA5MTZjMjAifQ"
+        },
+        {
+          "resource": "repo://docs/python/deliver.md#L62-L71",
+          "version": "repo-lines-v1:sha256:d7dfa66584b4180cec8e8248d55179d18ce0bd9f024c50dae86e895363b41712:eyJzZWxlY3RlZExpbmVDb3VudCI6MTAsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjZlMGExZTQzMWIwZDA1ZjBmMmZlNTBjNjQ0OTQ1NmUxMTE5OTFlN2M3MmZlZGYyZTJmZjY5ZDUxODY0Nzc4MzciLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjhlNmQxMjViYjRiZjA0MDUyZTgzZjZmMzc4MGZiZTFlYTA5MzFkOGUxOTQ3OTgyNGQzNDRjOWIyYWJjZGFmNmQiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjljZmQ2NDY4NzQxOWJiYzAzNDBlMmE1YTVkNDdiYWViZDJhMzFhNDRkMmI2NGJlYmViMTViYWNhYjlmMjM4YzEiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjE3MTM3ZmNhN2E5ZWJiMDJmZmZkNzMwZDA0MmIzYzllZTdiNzJhMTc1MDBhM2JjYWNkYTkzZjY1ZWUxYjVmOGQifQ"
         },
         {
           "resource": "repo://src/hydro_fetch/delivery/deliver.py#L243-L275",
@@ -141,6 +145,6 @@
   ],
   "verification": {
     "by": "openwiki/0.9.0",
-    "at": "2027-01-01T05:25:58.978Z"
+    "at": "2027-01-02T05:57:08.904Z"
   }
 }

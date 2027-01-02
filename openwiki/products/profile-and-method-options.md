@@ -5,12 +5,14 @@ description: How the product profile and option registry govern artifact declara
 tags: [products, profile, options, reuse, compatibility]
 verified:
   - by: openwiki/0.9.0
-    at: 2027-01-01T05:25:58.978Z
+    at: 2027-01-02T05:57:08.904Z
 sources:
   - id: openwiki-source-cd9ba4e69e55e460553a85cc
     resource: repo://.github/workflows/checks.yml
   - id: openwiki-source-a22f98fc06ad84d8c23bf6e0
     resource: repo://docs/extending.md
+  - id: openwiki-source-d564ae4c87d55c723425bd57
+    resource: repo://docs/limits.md
   - id: openwiki-source-bb09a76cd68531380aeea585
     resource: repo://scripts/check_profile_diff.py
   - id: openwiki-source-90fcb889628f0389686755f3
@@ -35,7 +37,7 @@ sources:
     resource: repo://src/hydro_fetch/product/relation.py
   - id: openwiki-source-8f0e567ba70735306a99d6a8
     resource: repo://src/hydro_fetch/product/result.yaml
-generated: { by: "omp", at: "2027-01-01T05:25:58.978Z" }
+generated: { by: "omp", at: "2027-01-02T05:57:08.904Z" }
 ---
 
 # Product profile, method options, and reuse declarations
@@ -50,7 +52,9 @@ New classes and axis roles can use the existing field and extent vocabularies wi
 
 ## The registry decides what can be selected
 
-[`options.yaml`](../../src/hydro_fetch/product/options.yaml) ships seven delivery decisions: output form, treatment of missing readings inside and at the ends of a series, unit conversion, clock conversion, timestamp placement, and name shortening. The `datasets` map is empty, so no dataset can be selected from the stock registry. `enabled_future`, `blocked`, and `ruled_out` document unavailable choices; only `supported` entries can be resolved. A dataset entry describes its quantities, classes, axes, and how the data arose; it does not implement retrieval.
+[`options.yaml`](../../src/hydro_fetch/product/options.yaml) registers delivery and resampling decisions. Its supported datasets are MRMS v12, MRMS Pass 2 hourly, the 2001–2011 MRMS reanalysis, AORC, NOAA tide-gage observations at six-minute and hourly intervals, and NOAA six-minute tide predictions. MRMS v11 and tide-gage high/low waters are marked `enabled_future`, not selectable. Only `supported` options and datasets can be resolved. A dataset entry describes its quantities, classes, axes, and how the data arose; it does not implement retrieval.
+
+Resampling decisions assign periods to instantaneous rates, reduce values onto new periods, or map values onto another time axis or grid. The registry also keeps `fill_forward`, `fill_backward`, `sum_scaled_up`, and `average_one_area` as supported options that reproduce legacy behavior; their settings record the method pair and divergence-ledger version. None is a method for correcting one rainfall product against another reference product; the registry has no such correction option. See [Change the time step](../../docs/python/change-time-step.md) for the public resampling workflow.
 
 `resolve` accepts an explicit option or uses its named default when permitted. It normalizes typed settings, fills in settled defaults, and refuses missing contested settings or unknown keys. It does not enforce the declared contested list or range, but it separately refuses negative numeric settings used by margins. It warns on known issues and returns a `MethodStep` without running the implementation; the caller supplies the inputs and produced variables. `resolve_source` requires explicitly named, supported datasets that provide the quantity and removes repeats in selection order. `emit` separately checks new steps and checks a retrieved source's registry support and version; it does not run either resolver for the caller.
 

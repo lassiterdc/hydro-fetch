@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "pageVersion": "sha256:797a832662e563f2aab00c466fb4d1440c77d0dc5c28b0fde9d760e9f525cfca",
+  "pageVersion": "sha256:3c8c63115743b9de5e72677408b57d56532227015b2aa8e2b529cae94ea21d64",
   "claims": [
     {
       "id": "claim_cab2d51263464e2d9f56c668472710bf",
@@ -155,7 +155,7 @@
       "statement": "The installed registry has no reference-based correction method; the supported delivery gap treatments use only the input series to interpolate or zero interior gaps and hold or zero the ends.",
       "evidence": [
         {
-          "resource": "repo://docs/limits.md#L37-L43",
+          "resource": "repo://docs/limits.md#L42-L48",
           "version": "repo-lines-v1:sha256:07da257e03a0b12f7170d343d223e3e8d67507f23afb74fb4231fddeac517b71:eyJzZWxlY3RlZExpbmVDb3VudCI6NywiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiM2RlZWNmNDAxNGY2NThmYmZjNjRkMzVhYjk1YjI5ZGFmYjQ4MGM0YjA0MDI3YzMxNjE4M2MwNzU2YWZkZWQ0MCIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiNjA3MGU1ZjI4YjVkNzEwOGUyNGJiYWVhYzFlZmVhMmNlMmRjZmFiMTg5MjA0MjU1YzMwNTM0ZTIyNWEyYTJjNyIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiMjQ2NTQ4Nzg4NGJhMGRmZDY0MjFhMDI2NjAxZDlmYTFjMTZlMGY5YmU5ODVkZGI1NGM5ZDA4YTg0OTUwOThkNSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiMTRjNjNlNWY4ODg1OTBiYTIzZTIyNzcxNTYwMDgwMDI0ZWFkZTc5OTU1NWEzZDFkNzQ3NmJhZTVkNTVmYWE3OCJ9"
         },
         {
@@ -163,14 +163,52 @@
           "version": "repo-lines-v1:sha256:895eabebb1073f717c387539781021f93994d5f668fd47149fba1d31f8278262:eyJzZWxlY3RlZExpbmVDb3VudCI6NTQsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImZiYjliNDg0NGRiOTcyODJhZGU1YmQzYTJhZDBjMjdmYTk0NjZmNzVlY2IxZjJmMjIxYTdhNzIwNzFkZDg3ODYiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjFmNzAyYTYyNGUyMjU0YmMzYTRkYjJlMThhMWZjZTViNTA4ZTE1Y2MxZDVjOWM1MjRjMGI4MTcwNjk2ZGE4MGMiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImM4YmJiOWRiY2E2YjRhNTEwZGE5Mzc0MzM0Mzg0OGRhNzNhZWI0ODA3ZTVjODUzN2YwNjBkMWFmNDhiZmJmMGMiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjdhODU0Mjk4YmZkMWVhOWFiZmE5MTEzYmY3ZjEzZjUxMjI4MWU5NzNhNWU1MTQ1NDg2ZjVhMTA3YzlhOWJhMzkifQ"
         },
         {
-          "resource": "repo://src/hydro_fetch/product/options.yaml#L164-L261",
+          "resource": "repo://src/hydro_fetch/product/options.yaml#L165-L262",
           "version": "repo-lines-v1:sha256:6c2ce7e02c661af1be85e77e0578347073d72fb0978397fd18fe70f75166bc52:eyJzZWxlY3RlZExpbmVDb3VudCI6OTgsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImI4NjQ4ODgxZWMyMzRjMzk2MjAwMjE5OTcxYTBhYmI3MmZiNGMxZGM4ZTIyYTU4YTdmMTFhMWY5NGM1ZjZkOWMiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImM3ZTM4NzQzZmNiN2I0ZTgwNTIxMGMwZjNhOTExYjZkYmRlYjQzZjdlNzgyYzA5MzFmZjNmNmNlODdkNTFlODQiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjAzMDQ5ZjMyYjc4YzU2NTIyMjE1N2MxN2I4NzgwZmYzNzMwMzAzY2VkMWE4NDMzZWVhYTEyZGJhNTFmMzhiMDMiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImVjOGYzNjE3YjdlZDU1NWQ2YTFhZDA1YTNmZTVhODFhNmUyZDllMDBkOWQxOWY2MWE2YTA0NmFmNmVlMWExNDAifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_1c519cd924a348dca30a72a0c4b67ef6",
+      "statement": "The installed `aggregate` API changes the cadence of existing products using resolved-request steps, tracking measured time share without scaling ordinary reductions up to a full period.",
+      "evidence": [
+        {
+          "resource": "repo://docs/python/change-time-step.md#L11-L55",
+          "version": "repo-lines-v1:sha256:db970733a9f6da0999f340d87f24d4956ad4e8b447925f5c8d95a75874122b66:eyJzZWxlY3RlZExpbmVDb3VudCI6NDUsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjlmNzY5NTQ1MDRjNDdkMTliN2YyNDgwMDc4OWRjYzUyNjBkN2U4Y2UwZDBmNDc4MmQ4YjBiOWZlNThhYjhjYjIiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImFiODlkODJkZDExYjJlNTMwZDE5NWUwMDFjM2UxYTJhYmI3Mjk2OTdkYTMxMzNmZWJlZTBhZWY3ZGZhMjc4ZTYiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjUwY2UwNmZmYTczNzdjNWM0NWU5ZGRkMzVhN2JmZGIyODhlYTE0ZTQ1YTg3MjljZjg5OWU5ODVmNTRkNWFiOGMiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImU0YzM1MWVjMTU1NGJlMzdhYjY5YmY1NjM1ODI2ZTc0M2I3Zjc4YzBiZWRmNGFmNWEyZWZlNmQxMGRlZTllN2IifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_5ab15fbd39924bb1b1e1ebc8eaabf51b",
+      "statement": "The installed `align` API puts a sampled variable on the grid and time axis of a second product without writing a product.",
+      "evidence": [
+        {
+          "resource": "repo://docs/python/change-time-step.md#L98-L114",
+          "version": "repo-lines-v1:sha256:43ba6e062ee2cdf03b3237f6fdb7303e0e6b5504202ee1577a646d01a8efe9a7:eyJzZWxlY3RlZExpbmVDb3VudCI6MTcsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjlmNGNkMThjYzQ2MmJiZDFiY2Q4M2U0NTc5Y2Y3MDc0NWI4OTU4OTEzZWZjNmZlYWFmNGEwMDQyYjZlZWZhNWIiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjU3MjAxMTgzZDg0NjY3YTkwOGJiNGUyMWViYjU5NGI4MDVlM2U1NDRhMmZiNWY4ODAyNWM0NmE3YzBmMDU4MWQiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjY4NDdiOWQ4MzJmZDIwNTJkNmUxZTAxNWRhNjhiN2YyMzViMGY0MzNjZmQ5MDBjMjIzMmU4YTE1MjA1Y2ZlOTIiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjQzMzJmMjIzOGQwZjRlN2JlMzQ0YjlkMDQ2ZmY0NGU4YTBlYTVlOGVjZGY3NTMxZjYzN2E0NGIyOTg4MDQwOWUifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_d09c108682774d758036a2d17b64bb6e",
+      "statement": "The four compatibility options preserve isolated legacy time and grid operations without a minimum-share threshold; they do not run the legacy reference-rainfall correction pipeline.",
+      "evidence": [
+        {
+          "resource": "repo://_old_code_to_refactor/hpc/_da2_resampling_to_same_tstep.py#L653-L726",
+          "version": "repo-lines-v1:sha256:ebf33a4541e624ce395d60d74e38e11ce89161b2f622083bf01f108631971298:eyJzZWxlY3RlZExpbmVDb3VudCI6NzQsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImMxYzVhZWI1YmMwNjg0MDRhYTVmNGI1NTAxNzQ0YzMxYmUyMmQ4NWY2NTQ4ZGFmMGJiNzVlNjkxMDgzMjJjNjgiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjY1OTNiM2VjYWZhNzVmNmM5MmQzMTc5ZTg1NTRiMTEyMWY5ODA1YTE5MzNkMzg2NzQyN2MxYzFhNzExOWE3NDgiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImMzMDkwNzQ1ODZlYTBkZTcxZTY1MGY2ZDhjNjhjOWZjYjlkMzMxNzIzNzVkN2VmYjcxYTRlZDk4ZGE2NmEyYTIiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImJlYjY4OTc5YmI4Mjg3YmU4YWVkMzljMGNmYzc0ZmQ0YmM2MWEzOTM0YmU4NWQxNTkzZmY2Y2JlMDA0MDRhOWEifQ"
+        },
+        {
+          "resource": "repo://docs/limits.md#L42-L48",
+          "version": "repo-lines-v1:sha256:07da257e03a0b12f7170d343d223e3e8d67507f23afb74fb4231fddeac517b71:eyJzZWxlY3RlZExpbmVDb3VudCI6NywiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiM2RlZWNmNDAxNGY2NThmYmZjNjRkMzVhYjk1YjI5ZGFmYjQ4MGM0YjA0MDI3YzMxNjE4M2MwNzU2YWZkZWQ0MCIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiNjA3MGU1ZjI4YjVkNzEwOGUyNGJiYWVhYzFlZmVhMmNlMmRjZmFiMTg5MjA0MjU1YzMwNTM0ZTIyNWEyYTJjNyIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiMjQ2NTQ4Nzg4NGJhMGRmZDY0MjFhMDI2NjAxZDlmYTFjMTZlMGY5YmU5ODVkZGI1NGM5ZDA4YTg0OTUwOThkNSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiMTRjNjNlNWY4ODg1OTBiYTIzZTIyNzcxNTYwMDgwMDI0ZWFkZTc5OTU1NWEzZDFkNzQ3NmJhZTVkNTVmYWE3OCJ9"
+        },
+        {
+          "resource": "repo://docs/python/change-time-step.md#L167-L187",
+          "version": "repo-lines-v1:sha256:62e0137c4b8c5c7649489bdd00de5aceab690ce56b2edb267092960bb8a0d11c:eyJzZWxlY3RlZExpbmVDb3VudCI6MjEsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImNmYThkNmYwNGNhMGRhN2Q4ZTMyMWZhNDM4ZmQ4Mzg5YTZkYTljMjdkMTYwZGJmNzAwNTIzMTRmNWIyNmVkMzMiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjU2NWI3ZjlmNzZmMzE3YzgwZDMwN2JhMTI5YzI0YTExNWJmYzU1MGEyMjZjZDc4Njk1N2FjYzc0M2Q4ODY1MTYiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImE0ZGNlZjhjMWRiMTIzYTE2NDI0M2E5M2E0NjAyMGFkMzFhYjc1Mzg4MDI5MjczNDIzYTU0MjJiMmQ3MmUzOTMiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjoxLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjE2NDUxNzg5MWU4ZjVmZmJkZmU0MzA0Nzk1YTQxMTA5NDgzZmQzYzQ2OTVkMGM0ZWRkMjBjMmNmNTBkMGU3NGQifQ"
         }
       ]
     }
   ],
   "verification": {
     "by": "openwiki/0.9.0",
-    "at": "2027-01-01T05:25:58.978Z"
+    "at": "2027-01-02T05:57:08.904Z"
   }
 }

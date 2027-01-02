@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "pageVersion": "sha256:3be957806d88138240986ced3e15278cf798a868fa464373cbfc6128b471e675",
+  "pageVersion": "sha256:4a7d1d1525de5b92f7dfb958b6f3e6f921b7723651896df34fe5ad3ea7870374",
   "claims": [
     {
       "id": "claim_9d11e41ae6344e9da47ce1c5950831f6",
@@ -177,14 +177,64 @@
       "statement": "The comparison guide's decoded-value subtraction only compares matching coordinate labels, so coordinate coverage should be checked separately.",
       "evidence": [
         {
-          "resource": "repo://docs/python/compare-products.md#L32-L54",
-          "version": "repo-lines-v1:sha256:902833c9b948db6be3b008a848cc287a97606889f13e3baec37fe07f572a2b64:eyJzZWxlY3RlZExpbmVDb3VudCI6MjMsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjRlNjU0ZGE1ZDk5Mzk0ZDVjNTczMjZkYTFlODFjMjc5MzFlNjlhZDRkNzYzOGNjZDFiZTE4NWNmZDQ4YTk4OGMiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjY5OTllY2EzZDBlNGUxMGE0MDIwNmU3ZDlhMjAyNTJlNDY5N2Y2YTBhMWE4MTM0ZjUyNjI2MDIyMmM4MzlhZTYiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjA3MDIxMjE4YjQ3ZjQ2Yjg5YWE0MWE5YWQ1ZTc2MGI3OTMyZDU1OTI1ZDBkMmM1MDBiMjM1YmYwNjAxYjkwN2UiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjowLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUifQ"
+          "resource": "repo://docs/python/compare-products.md#L28-L45",
+          "version": "repo-lines-v1:sha256:6e82bd323b1ba1a93d40541201d281eb37d8db6aa47001d1ace0bf73df343df6:eyJzZWxlY3RlZExpbmVDb3VudCI6MTgsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjRlNjU0ZGE1ZDk5Mzk0ZDVjNTczMjZkYTFlODFjMjc5MzFlNjlhZDRkNzYzOGNjZDFiZTE4NWNmZDQ4YTk4OGMiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImNhNDMxZmQzNDFjOTEzYjEwN2U4ODlmMzQ5OTM1ZTYwMmNjMDk2OWVjZTllMzkwZjYwNjkwZThjMzRhZGMyMmUiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjA3MDIxMjE4YjQ3ZjQ2Yjg5YWE0MWE5YWQ1ZTc2MGI3OTMyZDU1OTI1ZDBkMmM1MDBiMjM1YmYwNjAxYjkwN2UiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjowLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_1e9b298b8a694199bc21089ea6f2c71e",
+      "statement": "Ordinary canonical temporal sums integrate only measured support, report the measured share and do not extrapolate a partly measured period.",
+      "evidence": [
+        {
+          "resource": "repo://docs/python/change-time-step.md#L43-L62",
+          "version": "repo-lines-v1:sha256:188d86d01fd47e019dd1f2d5c75e38af0b32fb0cfcb235d6345dbd44fe6fe13d:eyJzZWxlY3RlZExpbmVDb3VudCI6MjAsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImI5MmNmY2EzYjU3OWE1MmVmYTYwOTM0ZjQ1ZTM4ZjQwMjIxZGZjNmNmZjIwNzgzYmQ3MTNlZTRiNzQ2MWY4YmUiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImM4NGJhZjQ4MGVkMjczNTc5NDUxMDBhNDRiNWJhZDU5NWZhMWNmMGI0MGY3ZGY2ZjQzNTNmNjFjY2FhZjE2NDAiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImVkYTc2OTFjODE3YjEzYTViNDE1YjdlMmEzY2NkOWM0MGEyYjU5ZDk2MGRlYWQwNTVjMzM5ZGNiMGMwZDFlMTkiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjVhMDMxMWQ4MDY3M2M2MzU5ZmIxZTMxNzE1NjdkYWYxNmQ3NDViNzU3NzliNGRjYjI2ZTBiNzExNjgyM2ZjNzQifQ"
+        },
+        {
+          "resource": "repo://src/hydro_fetch/resampling/reducers.py#L105-L161",
+          "version": "repo-lines-v1:sha256:29a3cbbae5749a3f478205c60eff5ec7002dc60d4bdd4f3427931ee53f14ff09:eyJzZWxlY3RlZExpbmVDb3VudCI6NTcsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjdkYTcwZjFiMzkzMmZjZmVkYWE2ODkxNzM3YmNmNWNlYjI3Yjk3YWRhMzU0MzZkYTQxNjMyZmY0ZTM1OGFmOWUiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjFlZWI0MDM2OTk2MzA4NmYwMmZkYTg0ZDVmZGM3M2Q0YjUwY2ZkZWJjYjU4NjRhYzBjMDYzMDc4MzY5ZjVkZWEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjYwMjNlYjg4NzA1NjVmZjA0ZDExMzU0MmQ4YzBlN2IzZmEzNDE4NDUyODU4NTY3MGQwMzE5MjcwMjg2ZWJiZjkiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjVhNzE1ZGUwMGYwYTM0NDRlNGM3Y2FhMTM4Mjk2YWRkZjU0NzdkNjI4YTcxNGUxMDUwNDAyMTE4MWNiOTU1NmQifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_32fa5468f8dd43f4b622457ffdb3b9a3",
+      "statement": "Query validates wanted-result settings and compatibility from entry facts or finished-product records; alignment checks use the leading product's axis without reading values, computing the result, or applying limits.",
+      "evidence": [
+        {
+          "resource": "repo://docs/projects.md#L207-L214",
+          "version": "repo-lines-v1:sha256:0f9f7c0744f011bf74af9535cbb45c725ef76e2c3ffe5b8f435ac0365a5a9cee:eyJzZWxlY3RlZExpbmVDb3VudCI6OCwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiYmZkMTM2ODcxNzJiZmFhNzM2NDg3N2FkZTY4YjY0ZjJkMDhlYTgxMzcwMWIwYzEwYzlkM2NkZGVhZDNlYWNjZCIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiMDFiYTQ3MTljODBiNmZlOTExYjA5MWE3YzA1MTI0YjY0ZWVlY2U5NjRlMDljMDU4ZWY4Zjk4MDVkYWNhNTQ2YiIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiNzM5ZjcyYTA1Njc1MWY2MDNlN2E1ZWJkZDgxOGNhMjI3M2Y2YjE0ZGQ2NzAzZmM2M2MzZTc3NzZkMzkzOTY4MyIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiMzBjNDAxZTcwMzM4YzY0Nzk3NTMyMmZlZTkzN2ZlYjdiNzJmMmRiYzIxYWVhMTQwMTI0MzAyMGY4MWRlYTRjZCJ9"
+        },
+        {
+          "resource": "repo://src/hydro_fetch/query/results.py#L1-L13",
+          "version": "repo-lines-v1:sha256:0ed5862566ea3f4dcbed801c5f342dfd3ab648706225ce6e49fba23e72164388:eyJzZWxlY3RlZExpbmVDb3VudCI6MTMsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjA0OGYyNjJkMGM3OGZjYjdmMWJmZTFjMjgzYmNjY2I3YmVlODI1YmM1NmZkOWZmYjM2YmZkMGI3NTVjN2YwYWEiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImYwZTBiYWExOGYyYjIzZTY2Nzc4MDdiZjNjNDExMWQ4MmVkMjQzOTMyZjQ4MWNlMDdkZjlmZjBiZWFiYjM0OGIiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjowLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjFhYWY3NjM3Y2I2ZTdlNWRiODVkNjM0Mjc0NjAxNGRmMDQxY2NkNTU4YTkyMGIyOWViNmFjNzE5ZDdiYWY1YzIifQ"
+        },
+        {
+          "resource": "repo://src/hydro_fetch/query/results.py#L467-L578",
+          "version": "repo-lines-v1:sha256:a593bc08e5cf7a7312485a29e3438359887068fad0685ef934998c5c3155c7a0:eyJzZWxlY3RlZExpbmVDb3VudCI6MTEyLCJmaXJzdFNlbGVjdGVkTGluZUhhc2giOiIzZjQwMzBhY2I5NDM1NjMzOTI3NTk2NWYwNzllN2Q5OTFkODQ4OWFhNDFjNGNjMWY1ZjlhMWY3YzRhOTdlYjQ4IiwibGFzdFNlbGVjdGVkTGluZUhhc2giOiI3ZjkxNmE3YzAzNzI1ZjI3ODQwM2ZhZmMzYjE3MGU1ZjMyMjQ5OGNiODBlMGVjZWZhNDI2ZGJmZjEzMGFmY2UwIiwicHJlY2VkaW5nQ29udGV4dExpbmVDb3VudCI6MywicHJlY2VkaW5nQ29udGV4dEhhc2giOiIzYzMyOTg2NTlhNjJkNzU1M2ExYjMzMzhmMTM1ODgzODU0M2U3ZGQ2NDZlYWYwMmEzY2EyZGZhYWI1NGE5OTUzIiwiZm9sbG93aW5nQ29udGV4dExpbmVDb3VudCI6MywiZm9sbG93aW5nQ29udGV4dEhhc2giOiJlNjJiNjI4ZWJkZTgyYzVkN2I3NTdhMjgyMTJkMjRkNTEwNzc0YTk2NzE3MzVkYjg3YTQ3MTVhYmY0MzUzZDJmIn0"
+        }
+      ]
+    },
+    {
+      "id": "claim_1f5d8aac2c874cafb34ff374518632b9",
+      "statement": "Caller-computed results are emitted from Result and FromProducts as marked containers with sidecars, keeping input roles, ordered methods and versions, periods, omitted periods, and limits; those last three fields must be stated even when empty.",
+      "evidence": [
+        {
+          "resource": "repo://src/hydro_fetch/product/emit.py#L920-L976",
+          "version": "repo-lines-v1:sha256:859ffce12f68cf40de662435ae5c7ecdfc5225ebbb759eea37a923d19203f4d3:eyJzZWxlY3RlZExpbmVDb3VudCI6NTcsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjNjMTM0ZjllZjA3YTQ3NDk3NGQwZTYwMTE2OWU5NmJmMmI1NDc5MDdiMmUzNGJmYmYzNThmZTFjMzk4MzgwYTEiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjE5YmU1ZjVjM2ZmMmEyNDcwMjgzZGRkYzMzMmY5OGQ3OTlmZjkzNjg1ZjNkYTk2ZGMzMmU3NmIwZDkyMGMyOTYiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjY2ODI4NTc2MTRmZTZlNjcyY2Y5Mjc5NDJlYTg3YTg4ZjRlMTAwMTZiMTc3OGYwNmE2MjlkZTM5NDg0ODVmMmMiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjMwYzdhZGY2ZjI3OGRhMDRhYTgxNmM2ZGM3OGJhOWFkODMxYWQzMzg5MDA3MWFhMTM1NDBmN2I0OGVkZjFhM2IifQ"
+        },
+        {
+          "resource": "repo://src/hydro_fetch/product/emit.py#L979-L999",
+          "version": "repo-lines-v1:sha256:719325bddec9c64f54f4abc5c467e94476ba9810c77474f18fd9b1c3ce517f0b:eyJzZWxlY3RlZExpbmVDb3VudCI6MjEsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjgxNTRhMGYyZmYzMjcxOGEyZjY4ZTQzMTdiNDc5ZDQwYmU0OWVhODMwNmZjOTkxMjFlNzk2Y2JiMTc0OGMxMmUiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImU0Nzk2YzM4ZTFiNTYyMjMwYTIyNzcxOWU5Mzk0ZGM2YWQwMWQyY2IzM2VmMGM1Mzg4ODM0MzhhMmNkMTI4N2YiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjRjYjU4M2IyY2Y2NzY4NmFmYjUyMTk3MzkyNTM0MWYwNzQ5MDI2ZGZkNGE0YzQ2NTM1NjcwMGY3OTkzYWRiZmQiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImEyN2JmZGU4YzcwNmE1YmFhNDc4N2ZmMjQ3YTQ2Y2E4NWFmMTJkMzlmYWQxMWI0YjRmY2UyZWFlZTQxMzRhNGMifQ"
+        },
+        {
+          "resource": "repo://src/hydro_fetch/product/result.py#L281-L309",
+          "version": "repo-lines-v1:sha256:4a19624e50471c6e44dc49b39171123592cdf5cc155290cf6e503e860d5c708e:eyJzZWxlY3RlZExpbmVDb3VudCI6MjksImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImY2OWExMzk3NWMyNTZlYzgzMjBlMjAxNjA4M2M5NmRmNjM3Y2EzZDM1YmViZGUyMzE0YmVlM2E0NzExYjU2Y2EiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjlkNzEwZGE4OTRkNTE0MGNhY2Y4NWIyZmU1NzQyMWRlNzI1NDA2NzcxMjViODU3Y2YyNjgwYzNkMmRkODA3Y2EiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjRhMjU4MDlhOTgzNWM2YTYyNzg4MjllYzc3ZmJlM2Y2MGVjMTU4MjhhODdmMjBhMjkwMTQ5OTg4NTNhZjU0OWUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImUxYjkwOGI1MDI1YzNjNjBmOTc2YmMyYTkyOTVjNDMyZGUwOTViMmEyNTZhYjJmNDk3YjNkZGYzOGM2MGEyYmQifQ"
         }
       ]
     }
   ],
   "verification": {
     "by": "openwiki/0.9.0",
-    "at": "2027-01-01T05:25:58.978Z"
+    "at": "2027-01-02T05:57:08.904Z"
   }
 }

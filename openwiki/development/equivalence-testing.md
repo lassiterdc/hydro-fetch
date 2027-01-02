@@ -5,7 +5,7 @@ description: Explains how cited legacy lifts, locked reference values, compariso
 tags: [equivalence, testing, legacy, migration]
 verified:
   - by: openwiki/0.9.0
-    at: 2027-01-01T05:25:58.978Z
+    at: 2027-01-02T05:57:08.904Z
 sources:
   - id: openwiki-source-cd9ba4e69e55e460553a85cc
     resource: repo://.github/workflows/checks.yml
@@ -19,17 +19,21 @@ sources:
     resource: repo://src/hydro_fetch/equivalence/capability_census.py
   - id: openwiki-source-28ba354aa244fee7ded9f75b
     resource: repo://src/hydro_fetch/equivalence/decorator.py
+  - id: openwiki-source-c98917fa93410ffb80f91c6d
+    resource: repo://src/hydro_fetch/equivalence/divergence_ledger.toml
   - id: openwiki-source-2511457a38d3d5d988e25411
     resource: repo://src/hydro_fetch/equivalence/environment.py
   - id: openwiki-source-74e9e0e5375664d807afd1d7
     resource: repo://src/hydro_fetch/equivalence/failure_report.py
+  - id: openwiki-source-52ea2c0442050c20663d0dbb
+    resource: repo://src/hydro_fetch/equivalence/ledger_check.py
   - id: openwiki-source-7d9e350eb93cb45b8656185a
     resource: repo://src/hydro_fetch/equivalence/lift_runner.py
   - id: openwiki-source-1abb400f748ec4b01f16e91a
     resource: repo://src/hydro_fetch/equivalence/reference_values.py
   - id: openwiki-source-ee09e1ca5155eb150e2bec82
     resource: repo://src/hydro_fetch/equivalence/release_check.py
-generated: { by: "omp", at: "2027-01-01T05:25:58.978Z" }
+generated: { by: "omp", at: "2027-01-02T05:57:08.904Z" }
 ---
 
 # Legacy equivalence tests and failure attribution
@@ -55,6 +59,13 @@ Only a usable `today` reference can make the live old result `ORACLE-UNSTABLE`; 
 
 The wrapper resolves each output's licence before comparison; an undeclared licence defaults to exact comparison. An output that is missing or differs without a ruling yields `NEW-WRONG`. A `kept` defect requires exact agreement and otherwise yields `OLD-WRONG-PRESERVED`; a `corrected` defect must satisfy the declared right value, and an accepted difference is recorded as `OLD-WRONG` without failing the test. Evidence, old-side, or comparator failures can instead void the comparison.
 
+## Read a method-pair departure
+
+`@replaces` declarations identify the current method and the old extraction or compatibility method. `method_pairs.json` lists those pairs; `divergence_ledger.toml` records individual departures, their assumptions, reasons, measured consequences and code digests. CI checks pair coverage and the recorded digests independently of the corpus. A ledger row explains a difference; it does not grant a comparison tolerance or stand in for a defect ruling.
+
+- **Acquisition:** `aorc-year-files` records that the adapter selects the metadata, coordinates and rainfall chunks the request needs rather than synchronizing the whole year. `older-mrms-reanalysis-unzip` records that acquisition leaves the archive packed; the comparison unpacks it to compare names and bytes. The reported matches are for those cases, not for every part of the old workflows.
+- **Resampling:** `total-scaled-up` compares `total` with `sum_scaled_up`. The ledger's incomplete-day case gives 18 mm rather than scaling to 24 mm. A different row records a relative tolerance for summation-order differences on comparable totals; that is not permission to scale up missing data.
+
 ## Run and interpret the corpus checks
 
 `checks.yml` runs `python3 scripts/check.py tests` on Python 3.11 and 3.14. Default pytest discovery excludes `corpus` and `locked` (and the separate `documentation` suite). The CI `corpus` job uses `python3 scripts/check.py corpus`: it runs corpus tests in the locked test environment, the time-zone test in the old environment, then the locked tests in the test environment. The `divergence-ledger` job checks the ledger independently.
@@ -63,6 +74,10 @@ For a focused run, use `uv run --locked python -m hydro_fetch.equivalence.enviro
 
 The corpus driver writes JUnit XML and lists sorted individual outcomes, including skip reasons, with an outcome digest for comparing machines. Read the reason rather than counting a skip as agreement. An unavailable or stale stored reference cannot by itself establish an unstable oracle, a missing dependency can void a comparison, and an accepted correction is an attributed difference rather than proof of exact legacy agreement.
 
+Test paths present only in Git history can explain how cases were designed, but are not runnable paths in this checkout and do not provide a test result.
+
 On `main`, the corpus step also invokes `release_check`. That check reruns the corpus and uses the run report, JUnit outcomes, register and stored evidence rather than relying on pytest's exit status. Inventory gaps and unresolved evidence block systems marked complete; corresponding evidence for unfinished systems is reported. The release decision is therefore separate from the outcome of any one test.
+
+With `--tag`, `release_check` also checks that `HISTORY.md` names unreleased systems and checks user-documentation boundaries. A trial reports bad site passage marks without blocking on them; README restrictions still apply because the package ships it whole.
 
 See [Legacy corpus records](legacy-corpus-records.md) for manifest and register ownership, and [Verification and release](verification-and-release.md) for the other build and validation paths.

@@ -1,11 +1,11 @@
 ---
 type: workflow
 title: Coastal water levels, tides, and surge characterization
-description: Describes the historical Sewells Point CO-OPS downloader, partial records, UTC surge products and characterization, and distinguishes legacy SWMM export from delivery of a canonical water-level product.
+description: Explains packaged NOAA CO-OPS retrieval and how it differs from legacy surge characterization and delivery of canonical water-level products to SWMM.
 tags: [coastal, water-level, tides, surge, noaa, qaqc]
 verified:
   - by: openwiki/0.9.0
-    at: 2027-01-01T05:25:58.978Z
+    at: 2027-01-02T05:57:08.904Z
 sources:
   - id: openwiki-source-be2bb014ab8f008d5bce1a23
     resource: repo://_old_code_to_refactor/from_multidriver_swg/_a_dwnld_and_process_water-level-data.py
@@ -17,24 +17,38 @@ sources:
     resource: repo://docs/limits.md
   - id: openwiki-source-04c24cab9b3799448fda83a0
     resource: repo://docs/python/deliver.md
+  - id: openwiki-source-3875df5131f17c7ffdf7cee6
+    resource: repo://src/hydro_fetch/acquisition/sources/tide_gages.py
   - id: openwiki-source-93e6971d9eb68b6074840b4d
     resource: repo://src/hydro_fetch/delivery/deliver.py
   - id: openwiki-source-914226a9eab443e01dbd49e9
     resource: repo://src/hydro_fetch/delivery/swmm_series.py
-  - id: openwiki-source-87a038027795c9171eee9772
-    resource: repo://src/hydro_fetch/product/profile.yaml
-generated: { by: "omp", at: "2027-01-01T05:25:58.978Z" }
+  - id: openwiki-source-a576f0803fb85ccd624ace8e
+    resource: repo://src/hydro_fetch/product/options.yaml
+generated: { by: "omp", at: "2027-01-02T05:57:08.904Z" }
 ---
 
 # Coastal water levels, tides, and surge characterization
 
-## Responsibility and entrypoint
+## Retrieve NOAA replies with the package
 
-The implementation is the legacy interactive-cell script `from_multidriver_swg/_a_dwnld_and_process_water-level-data.py`, not an installed `hydro_fetch` API. Hydro-fetch's absorption record claims acquisition and characterization; the section beginning `#%% transferred to script b2` is retained for context but remains `multidriver-swg` event-selection scope.
+The registry supports `tide_gage_level_6min` (`water_level`), `tide_gage_level_1hr` (`hourly_height`), and `tide_gage_prediction_6min` (`predictions`). The first two are observed elevations; the third is predicted astronomical tide. High/low observations are not supported by the packaged adapter. Acquisition ends with source JSON replies, not a canonical product or a calculated surge series.
+
+Supply both station and vertical datum using letters, digits, hyphens, or underscores. The adapter sends inclusive date ranges in GMT and requests English units. It rechecks overlapping recorded request spans first; new contiguous requests stay within a calendar month for six-minute products or a calendar year for hourly levels.
+
+The adapter retains replies with a nonblank value on at least one day in the span. It retries uncovered days in shorter spans or as individual days. An explicit NOAA no-data reply answers the span without adding coverage; a transfer or parse failure is recorded separately, and exceeding the reply-byte cap stops the lookup. These are day-level acquisition results, not a check that every expected reading is present.
+
+See [project requests](project-requests-and-store-verdicts.md) for planning and [the raw store](source-files-and-raw-store.md) for persistence.
+
+## Legacy Sewells Point workflow
+
+### Entrypoint
+
+The legacy implementation is the interactive-cell script `from_multidriver_swg/_a_dwnld_and_process_water-level-data.py`, not an installed `hydro_fetch` API. Hydro-fetch's absorption record claims acquisition and characterization; the section beginning `#%% transferred to script b2` is retained for context but remains `multidriver-swg` event-selection scope.
 
 Station and record selection are hard-coded: Sewells Point `8638610`, record start July 1, 1927, through the current date at execution. Requests use NAVD datum, English units and local standard time (`lst`). Although the product list names additional NOAA products, `dwnld_data` actually requests four: `water_level`, `predictions`, `hourly_height` and `high_low`. There is no generic station/configuration interface in this script.
 
-## Acquisition and failure behavior
+### Acquisition and failure behavior
 
 The annual loop constructs the first partial year, full intervening years and the current partial year. On its first pass it also attempts a preceding-day cushion to accommodate time conversion. The cushion flag is set after that attempt even when some products are absent.
 
@@ -42,7 +56,7 @@ Each product request has its own exception handler. Failure leaves that product 
 
 The caller appends only non-`None` results, prints product errors and records outer exceptions in `lst_problems`. This permits partial records, not guaranteed complete annual coverage. The later `pd.concat` calls assume nonempty product lists, so a product absent for the whole run can still stop downstream processing.
 
-## Surge, timestamps and retained rows
+### Surge, timestamps and retained rows
 
 For each product, duplicate timestamps keep the first occurrence. Water-level and tide series drop missing values independently; concatenation followed by `dropna()` retains only common valid observations. The derived field is:
 
@@ -52,7 +66,7 @@ The hourly branch pairs `hourly_height` with tide predictions and computes `surg
 
 Both combined indexes are localized to fixed `EST`, converted to UTC and then made timezone-naive. CSV timestamps therefore represent UTC but carry no timezone offset. This is a local-standard-time conversion, not daylight-saving-aware local civil time. Consumers must preserve that interpretation when reading the CSVs.
 
-## Outputs and path contract
+### Outputs and path contract
 
 `_paths.py` derives the root from `MULTIDRIVER_SWG_LEGACY_ROOT`, otherwise from two parents above the launch working directory. Water-level outputs are under the legacy stochastic-rescaling output tree, while the SWMM `.dat` resides in its SWMM time-series tree. The acquisition section does not create these output directories before writing.
 

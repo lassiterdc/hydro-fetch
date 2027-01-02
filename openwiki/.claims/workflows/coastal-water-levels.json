@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "pageVersion": "sha256:b4ca23524b0ba5e806994a322200ad1ceceb835cd793dd12608b754c2b927a20",
+  "pageVersion": "sha256:c01ec6de89d153a9e97a7b58f5abcb09ae3fd790a2d67060a7acd4e9efe40c8a",
   "claims": [
     {
       "id": "claim_e936112f9f5a4dbb8d45dc8aeb06f71f",
@@ -103,11 +103,7 @@
       "statement": "Modern SWMM water-level delivery starts from an existing canonical netCDF or Zarr product, not CO-OPS retrieval, surge calculation or legacy CSV input; every variable's recorded datum must match the model, and delivery emits one DAT per variable and feature plus a sidecar without changing the source.",
       "evidence": [
         {
-          "resource": "repo://docs/limits.md#L9-L17",
-          "version": "repo-lines-v1:sha256:19d122fcb2100be322cfbf48632f421867a298979e769e9eecd24c98546bbeb4:eyJzZWxlY3RlZExpbmVDb3VudCI6OSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiZTRiMmY0ZWUyNjAzMWI0MmY5MDdjYmFhNWIwZGU5ZTg3M2VhZjE3YmMyYTY0ZWI1ZTg3NzcyNDMwNzdiN2NiYSIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiMjUzM2I0ZjQwZjUxZDVmN2NkOTRlMTczNjhkNzAzMWU2Mjk5YTliOTY3ZGJhYTg2ZTc2ODkzZGJmODhmMzM3MyIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiMDRjZDg3OGJiNTI2MGVhYTgwZjQyN2EyY2IzNzlmZWZlNjY3OTUwZWE4NzczY2IzZDNlYWI4ZjJiZDk0N2ZhYSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiMDVlNTkwYzRiOTYzMmZmMjFmMWU5YTlhYWNkMzhhZGFkOTM3NWY1ZWM5MzliMjJjMGMyNDlhNTFhMjZhY2YzMCJ9"
-        },
-        {
-          "resource": "repo://docs/python/deliver.md#L22-L58",
+          "resource": "repo://docs/python/deliver.md#L24-L60",
           "version": "repo-lines-v1:sha256:5906cfa39fd81f1c0b915b6be1f7d909dccb55e8e911d632fd4b7eeacf542d44:eyJzZWxlY3RlZExpbmVDb3VudCI6MzcsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQ1Y2IxNjY4MDRhZmRhMTk4YTU5YmU2OWU1NWVjZTI3NGZlMTgzMTFhY2ZjOGVmMTQ3MzMzZWE2ZTk3NDgwMTciLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImQwNmQ5NDk5MTc4ZGY2YWM1YzI5OTRmZDFhNzg4MTE1MjhiNDg2MWY5MjZlZWU2OTg0ZDY1NDZkZDlhZjQ1ZjAiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImJhNTNlNjBiNGFiNmQ3YjQ2MmI5ODY5YWRjM2VhYjY5YTAxMDQ5ZmRiODM3MDUxZTc1MzU2Zjk1N2Q4MjBiY2QiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjEwNTE5ZjAzMjM0ZjJmYTAwNWFjYWZiZDRmZTkxZWExODVlYzNhZTQxNzE2Y2EyZWVmZjNkNzg0MjUwNWI3YmMifQ"
         },
         {
@@ -117,10 +113,6 @@
         {
           "resource": "repo://src/hydro_fetch/delivery/swmm_series.py#L248-L285",
           "version": "repo-lines-v1:sha256:ea0776a6378535b0960093ade775d668733172c589c74040224d8c94174e2c20:eyJzZWxlY3RlZExpbmVDb3VudCI6MzgsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjZmYjk5MzE4NWYxOTRjZjU3Y2E3NmNhNjY5YTJlOTIyODhlMTc2ZjNlZTM3NTIxNWEyYzdhMDg5NGY0YzNkZmYiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjYzZTE3OTc2ZmM1MmIxMmUzMTNhYmY4MzhkNGY2ODEzNTBjMDI0ZTczOTQzODQ1NjlmM2EwNWVlYzY4MTYwNzUiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjkyZDM0NWQzOWU1M2U4MGYzODc3ZmFlOWMxYjg2N2IxYWJkZjI0NmNmMzg3YWZhNGM5ZjRkMDk3MDdkZTMyZGYiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjIwYWYwYWZjYWMxZTIxMjk4ZjhlNWNhYzEzMmRiNzI5YjAyYzgwOTQ2ZmE3MjVmMzVkOWE3ZmE4YWY4ZWI3NzEifQ"
-        },
-        {
-          "resource": "repo://src/hydro_fetch/product/profile.yaml#L226-L241",
-          "version": "repo-lines-v1:sha256:8e7111ee424017e4880c3a621a82c9b783000c9c80365ae1bd0f455eb9be6462:eyJzZWxlY3RlZExpbmVDb3VudCI6MTYsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjUxMzg2YjY3YzlkMTgyMzk2ZGUwNGRjN2E2MTg5ZTc3NTUyOGI1MTVkZDc1ZWZmM2UyNjczMmQ2NjAzNTFkYzIiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjhmNzcwYTg4ZWM0NzQzNjE4ZDA1ODE1MmE1MTc2YzkwZjcyYjkxOTE2MzQzMjhmYTRiYzIxYWJkNjg2Nzg3NTIiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjJlODcxY2ViYzNjNmJjNzE2MWQ2NDE1NWE3NzczMzM3ODU1ZTQ2NjVjYjE0MzI3OTU4MDc1ZTNkNzM5ZGIxNGIiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImM2MTM3OTM1ZmJjOGJmN2RkMDliZmNiNzY5NjllNzM1MmY0ODUzYmU1OTgyMzBjZjYwOWFhMjlmMjcyZWRkMWEifQ"
         }
       ]
     },
@@ -129,7 +121,7 @@
       "statement": "SWMM water-level delivery takes metres or feet, a clock fixed over the delivery and run, and a run period; it supports interpolation for inner gaps and holding at the ends, but refuses dry filling because zero is an elevation.",
       "evidence": [
         {
-          "resource": "repo://docs/python/deliver.md#L44-L68",
+          "resource": "repo://docs/python/deliver.md#L46-L70",
           "version": "repo-lines-v1:sha256:1285839ac84b7d09d62cb821519bd50d14b3a36b9c495642fe95e4b62ac0ef6a:eyJzZWxlY3RlZExpbmVDb3VudCI6MjUsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjEwZmIzYTA0ZTIyYzU1OGIyZTg1Yjc4ZGRkMzI3MDE3NDhmMWQ4MGY0ZGJkMWE5ZTczNDc5ODFjMDc4MWQ2OWUiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjYyZTJiMGFiZDZhMWNhOWQzZjczODkzY2QyY2YzYjIyMjM3MjIzZmYyOWUxODM0OGI2ZmQyNDYxOWJhMmNhOWQiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjlmYjFjNWY5MDVmY2Y5YmU5NGYxMDJhMWZmODEyYzAyZmU4MjJlMjI4MjljMjBkNTU1ZDVkMzgyNGE3MDgwNTciLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjBkNTFlYjlhNTE5Njc0YTEwOTI4ZTk4MTMzODA4MjIxNmNhNmQ3N2JlZjQ4NzhmZjE4YjI5Y2M5YmI2YTljNTQifQ"
         },
         {
@@ -143,14 +135,60 @@
       "statement": "Each delivered water-level DAT states its minimum because SWMM silently raises a water level below the modeled outfall invert.",
       "evidence": [
         {
-          "resource": "repo://docs/python/deliver.md#L82-L84",
+          "resource": "repo://docs/python/deliver.md#L84-L86",
           "version": "repo-lines-v1:sha256:e66bc118e60c245e9d7f3eb42b47562e51ec244c0e73e1fef755e78d8bfde920:eyJzZWxlY3RlZExpbmVDb3VudCI6MywiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiYmU2OTExNTg2ZDU4N2M1YThhOTc2N2VmZTMxNGUwYzhlYWVjZjI5ZjVjOWYyYTBmOTllZDNmNzU5OGExZGUyYyIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiZGQxNDVmMzk2NzAyYTZkYjgzMjIzNTU1OWRmNGM5NTE4ZjZlYTk0OGIxMzBhOTA4NDE1M2MzNGZlOTliNjVjMiIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiOTYyMjFlYjEzNTQ3YzEyNDEyNDg2ZTQwMDE5NGI0ZWY1NGQwNzJhYjllZjc4YjEyZDRmNTk4ODg0M2UwZmJmMSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiNWQ0YTBiMTRlYzg0NDhjY2Q5ZjdhZjRjNWZjMjUzMjg4OGZjMjU1ZmYyOGJlMmM3YzY2NGVmMWU3ODk2NmEzYyJ9"
+        }
+      ]
+    },
+    {
+      "id": "claim_fea04ce4992b4404bf467a3ee2e5486d",
+      "statement": "The packaged CO-OPS adapters retrieve six-minute and hourly observed levels and six-minute predictions as source JSON; high/low is not supported and this stage does not emit a product or compute surge.",
+      "evidence": [
+        {
+          "resource": "repo://docs/limits.md#L16-L22",
+          "version": "repo-lines-v1:sha256:4c0e4555b19f044fa5838a5e77168c42411fb2c5b3d6d7cdd4403fef11a0a632:eyJzZWxlY3RlZExpbmVDb3VudCI6NywiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiMWZjNTdkYzFiYzdlZGRlYTMxZDhiZTlkOTdjOGY2YmY4OTUwNWMzMmU5NDJlMmMzOGJlODNhMTU1NzRjMGU3MSIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiZGMxYjgwZjBlNjExMzM4ZmQ1ODQ1MDIzZGFiNzE1ZjMxNzUyNTI0NWUxMzNjZDMyMTBjZWFhNDIzNjYwZGU0MCIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiYzI1NDAyMjk3MTdlOTM0NDFkOTZjOGMzMmUzZTY0ODQ0ZDIyZTQ1NDIwNTMwNDQzMmE5ZjU5MzFhMGU2MDdiMiIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiMDVlNTkwYzRiOTYzMmZmMjFmMWU5YTlhYWNkMzhhZGFkOTM3NWY1ZWM5MzliMjJjMGMyNDlhNTFhMjZhY2YzMCJ9"
+        },
+        {
+          "resource": "repo://src/hydro_fetch/acquisition/sources/tide_gages.py#L264-L289",
+          "version": "repo-lines-v1:sha256:2c58227708f9ad4850609e6fec627976c30f17eb3041a65e09d328848175e6bf:eyJzZWxlY3RlZExpbmVDb3VudCI6MjYsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImE1MTBjN2MzN2IwZjY5ZTgxMjdmZTg4NDU1OTE0YjlhZmYzMTQyNWMwMjI3NjE4ODQxZjlhMTZkODIxMzFiODMiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjAzOWMxNDAzNzU1MDAyYzI4ZjM5YmQ1ZDQ1YzBkOGM2MTI3OWM4MGY0ZjVkNzlmYzAwMTZhNjE5MTRlOTBiOTkiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjJhOGFlYTVjZGFhMjk3ODZmNjZkM2ZhMGEzYmU5ZTJjNzVlNGU5Njc2M2M1NjZkY2MxNGJmMDJmZDBjMzk2ODMiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjowLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUifQ"
+        },
+        {
+          "resource": "repo://src/hydro_fetch/product/options.yaml#L908-L956",
+          "version": "repo-lines-v1:sha256:03a1fb7a84177564d132bca3df48cfc5335fb4e221496349a70ab43c7e0cbec4:eyJzZWxlY3RlZExpbmVDb3VudCI6NDksImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImJhZDZmZGMyZDQ1ZWE1OTkxMDAwY2VjOGM0ODM1ZDZmOGNkMDVhMTYxYzM4YzM4ZDEzOTIzYWUyODFhYWFhNmMiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImQ0ZDQ5MTg5NjE2NzQ4ODQ3ZjIwYzE5MmNiNzMwZTEwOTY5ZmQ2NzQ1NTNiN2JiOTA0YjhjMDAzNTJhZTFmZGUiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImE2NzI5M2FlNjllNDM5NDM5ZGZkMjhiZmJmMjczMzA5YzAyNzM3ZTYxMDdkNTgzMTE2ZjdkMTMwNThjZjI2ZmYiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjowLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_355b2d3665924beb9dbdfff569eeaf05",
+      "statement": "CO-OPS lookup requires station and datum, requests GMT and English units, and rechecks overlapping recorded spans before planning new runs bounded by calendar month for six-minute data and year for hourly data.",
+      "evidence": [
+        {
+          "resource": "repo://src/hydro_fetch/acquisition/sources/tide_gages.py#L221-L289",
+          "version": "repo-lines-v1:sha256:b4b1745f9bae0462aa29c859cbac207aae75f5e423d78942e7ff9e6f7ef993b5:eyJzZWxlY3RlZExpbmVDb3VudCI6NjksImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImYxMDBmYmJlOWRmNmU3OTdiNDliMDQwOTFiODJhNzI4YTYyOGFmOGYwMTlmZWRjODUzYzJhODZjYWRhNWU1Y2MiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjAzOWMxNDAzNzU1MDAyYzI4ZjM5YmQ1ZDQ1YzBkOGM2MTI3OWM4MGY0ZjVkNzlmYzAwMTZhNjE5MTRlOTBiOTkiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImQ4NDg0OWJlYzU1YmViNTAzYTg4M2RlZGM0ZWNiODgyMTYwMzljNzQxODg2YTQ1ZGJiMGYxYzkyMjkwMjFmNmMiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjowLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUifQ"
+        },
+        {
+          "resource": "repo://src/hydro_fetch/acquisition/sources/tide_gages.py#L76-L154",
+          "version": "repo-lines-v1:sha256:e9f1d293ce2280b5868c3eb23eda813ab19070258407ba5f2e119f7067918c28:eyJzZWxlY3RlZExpbmVDb3VudCI6NzksImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjVhZGYxODIwMWUwZDUwY2FmNWFkOThlMDY4Y2E0ZWRjMGFkMjUzODBhYmQ1ZjQ4N2JjNTczZGRlMTZjMTcxNjUiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImExYWVkNzQ1YTU5Y2FhNGFjMzdlYmU2NWQyZWU0OTNhNzU2NDU5NjZmMGMxMDhmNDE1NDg2NzVhZTQ0ZjdjM2YiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjBhYTVmN2E0NTVhNTYzZmY4YjdhY2VmMTY1ZmU2YTVjZWNkYzNmZmY5OGRiYzI4MGFmNDMyZGU3NTFlMTAzYjgiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImYwNWI5NmQ4NWZjNmU1NGQ2OTg4MWYzYmRjYzE5MjMwZDRmOTI0MGM5ZDA2YTdhY2YyY2U3NDUxODhkYjkzYWMifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_f03c9e6d85174e1c844861bb1e53ce46",
+      "statement": "CO-OPS lookup tracks coverage by day with a nonblank reading, narrows requests for uncovered days, distinguishes explicit no data from transfer or parse failure, and stops on the reply-byte limit.",
+      "evidence": [
+        {
+          "resource": "repo://src/hydro_fetch/acquisition/sources/tide_gages.py#L159-L251",
+          "version": "repo-lines-v1:sha256:20a65fd146f4f197338aa7e62d027d20fcadd1c82c051b89509e867e6fffe8ec:eyJzZWxlY3RlZExpbmVDb3VudCI6OTMsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjY3OGU0YTZiZDQwNzQzNzk1YjNjMmQyZDE1ZjdkMDliY2I5NWM5ZTRiM2NmOWIyOGRhZmE3NjI0OGEwZTY2NDMiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjhmZjIyNjQ4ODhlN2Y0ZWI0OWQ2MTU3ZDZiYWZlMjZiYmUzOGQ0YjVjNTYyYWU5MGJmMDE5NWVmYjYxODljYWYiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjMyOGRkODM5NmVlNjAzMTkxYzIxMzM2ZmU1ZGVjMGUwNjZmZDRjNjE3ZGQ3ZWNkOWRmMDZlNzg4NWY2NTBjMmMiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjQ1Y2Y4ZWRjYmYyOTIwNGFkMDE5YTFkNzNiNmFiMWRiMDc2ZmYyOGUxNGU1YjcxNjY2YWYwODZkNTNhMTdmMjIifQ"
+        },
+        {
+          "resource": "repo://src/hydro_fetch/acquisition/sources/tide_gages.py#L50-L69",
+          "version": "repo-lines-v1:sha256:7e102de2be3bb6e1e258d4b1906aeef7de48e9f410cdb64c97cdfe65249354da:eyJzZWxlY3RlZExpbmVDb3VudCI6MjAsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjBmOGE2NGQzNTc4NzU5ZDEwOGJlNmNhYzExNTNhMjFjZGIyMjU5MDZlODJiMDdlNzIyODhhZDRjNTEyNmM4NWIiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImJlZGIwMDgzZDJkMmY3MzBhZjY2NTA4NTY0MmEwNmEyYjcxZTg5Mjc5ZDRiZTYzMDJmY2E1OWE5ZjEyYzljNDYiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImYzNWQyODBiNDI4Y2MyYjM2N2NiNWRmZDE3YzYwZDFiN2JiOWFhOTlmYzAyMGZhNmQ1MGU4NDU1MTk0YmVmOWMiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImJmYmIwOThlMDE1M2M2NjVjZGY1Y2RlMzNmOWNhODQwYmQyNTMyOWQzOTU5Y2Q3YjM2ZDMzY2U4MWM5MmZlZWUifQ"
         }
       ]
     }
   ],
   "verification": {
     "by": "openwiki/0.9.0",
-    "at": "2027-01-01T05:25:58.978Z"
+    "at": "2027-01-02T05:57:08.904Z"
   }
 }

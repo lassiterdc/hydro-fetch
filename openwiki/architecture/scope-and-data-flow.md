@@ -5,7 +5,7 @@ description: Maps project planning, acquisition, product writing and delivery, a
 tags: [architecture, hydrology, legacy, data-flow]
 verified:
   - by: openwiki/0.9.0
-    at: 2027-01-01T05:25:58.978Z
+    at: 2027-01-02T05:57:08.904Z
 sources:
   - id: openwiki-source-be2bb014ab8f008d5bce1a23
     resource: repo://_old_code_to_refactor/from_multidriver_swg/_a_dwnld_and_process_water-level-data.py
@@ -23,8 +23,14 @@ sources:
     resource: repo://_old_code_to_refactor/hpc/_i_extract_mrms_at_gages.py
   - id: openwiki-source-d564ae4c87d55c723425bd57
     resource: repo://docs/limits.md
+  - id: openwiki-source-06b65fc9252bf5deb7a0dbed
+    resource: repo://docs/python/change-time-step.md
   - id: openwiki-source-05ccef8d4cf1698187f20464
     resource: repo://pyproject.toml
+  - id: openwiki-source-e4fcd69c842c7e54a807f33e
+    resource: repo://src/hydro_fetch/acquisition/checked_store.py
+  - id: openwiki-source-b571edc77610f1c5899ec8bc
+    resource: repo://src/hydro_fetch/acquisition/command.py
   - id: openwiki-source-6f3c3d24b9af0b446f8b20c5
     resource: repo://src/hydro_fetch/acquisition/input.py
   - id: openwiki-source-f2391ed19aa5b23d95612bc6
@@ -41,20 +47,23 @@ sources:
     resource: repo://src/hydro_fetch/product/emit.py
   - id: openwiki-source-c8c163641d8259a23babb8e2
     resource: repo://src/hydro_fetch/query/command.py
-generated: { by: "omp", at: "2027-01-01T05:25:58.978Z" }
+generated: { by: "omp", at: "2027-01-02T05:57:08.904Z" }
 ---
 
 # System scope and hydrologic data flow
 
 ## Legacy workflows and installable infrastructure
 
-The installed package does not register a console script. Run `python -m hydro_fetch.query.command` to resolve a project against coverage listings, save the request and optionally report what existing stores can supply. The command neither retrieves data nor writes products. The historical provider-specific workflows described below live under `_old_code_to_refactor/`, including cluster scripts and scripts absorbed from `multidriver-swg`. Treat those scripts as research implementations to inspect and configure, not as a supported package API.
+The package declares no console script. Run `python -m hydro_fetch.query.command` to resolve a project against coverage listings, save the request and optionally report what existing stores can supply. The query command neither retrieves data nor writes products. This checkout also has an acquisition command, but the acquisition stage is not released and neither command turns a source into a product. The historical workflows below live under `_old_code_to_refactor/`; treat them as research implementations, not as a supported package API.
 
 ## Installable data boundaries
 
-- **Source to raw store.** The transfer API lists and fetches files from S3, the web and local disk. The raw store keeps numbered retrieval records separately from the bytes they describe. `open_input` resolves either a retrieval record or a product in a named store, delegates decoding to the caller's reader and optionally cuts gridded data to a rectangle.
-- **Processing to product.** The caller owns scientific processing and passes its result to `hydro_fetch.product.emit.emit`. The writer validates the artifact against the package profile, then writes it and its provenance sidecar. It takes the origin and run context explicitly, using retrieval metadata or the records of parent artifacts rather than inferring provenance from project configuration or logs. The raw-store retrieval record and product sidecar are distinct contracts. The packaged registry lists no datasets or rainfall-correction methods; composing the APIs does not make the legacy provider pipelines available through the package.
+- **Source discovery to raw store.** In this checkout, `python -m hydro_fetch.acquisition.command look-up` asks a dataset adapter and saves coverage and file listings. Feed the coverage to the query command; acquisition `plan` then reads the saved request and file listings and plans for published days not supplied by derived stores. `fetch` retrieves planned units and records their files. The transport supports S3, the web and local disk. The raw store keeps numbered retrieval records separately from the bytes they describe.
+- **Raw store or product to processing.** `open_input` resolves retrieval records or a product in a named store. For raw inputs it selects files for the requested days and passes their paths and facts to the reader; for a product it passes the artifact path and returns the sidecar as facts. An optional rectangle cuts the opened grid. Not all source reads follow this generic pattern: AORC's `CheckedStore` serves planned Zarr keys from retrieved files and refuses missing or unplanned parts instead of treating them as fill.
+- **Processing to product.** The caller owns source-to-product processing and passes its result to `hydro_fetch.product.emit.emit`. The writer validates the artifact against the package profile, then writes it and its provenance sidecar. It takes the origin and run context explicitly, using retrieval metadata or the records of parent artifacts rather than inferring provenance from project configuration or logs. The raw-store retrieval record and product sidecar are distinct contracts. The registry supports three MRMS rainfall datasets, AORC rainfall and three NOAA tide-station datasets, but lists no method that corrects one rainfall product by another.
 The historical flows below do not write through `emit`.
+
+- **Product to product or comparison.** `aggregate` makes a new product from existing parent products using resolved resampling steps. `align` maps a variable to a second product's time axis and grid without writing an artifact. Neither is a raw-source decoder.
 
 - **Product to consumer.** `deliver` opens a canonical product, applies the requested form's unit and clock settings and any applicable missing-reading treatment, then writes the result through `emit` with the canonical product as its parent.
 
@@ -118,4 +127,5 @@ The gage-area extractor overwrites its rainfall and QAQC Zarr outputs; the AORC 
 - [Source files and raw store](../workflows/source-files-and-raw-store.md): transfer, retrieval records and input selection.
 - [Model product delivery](../integrations/model-product-delivery.md): canonical product to consumer format.
 - [Project requests and store verdicts](../workflows/project-requests-and-store-verdicts.md): plan a request and check existing coverage.
+- [Product resampling and alignment](../workflows/product-resampling-and-alignment.md): change time steps or align products for comparison.
 - [Workflow engine](../operations/workflow-engine.md): step execution and run state.

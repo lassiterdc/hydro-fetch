@@ -1,11 +1,11 @@
 ---
 type: workflow
-title: Quality control, aggregation, and comparison products
-description: Scientific correction diagnostics, rainfall aggregation units, legacy format mismatches, and local gage and reference comparisons.
+title: Quality control, aggregates, and comparison products
+description: Distinguishes canonical product comparison and result records from scientific QAQC, historical rainfall aggregates, and legacy diagnostics.
 tags: [qaqc, precipitation, aggregation, legacy, verification]
 verified:
   - by: openwiki/0.9.0
-    at: 2027-01-01T05:25:58.978Z
+    at: 2027-01-02T05:57:08.904Z
 sources:
   - id: openwiki-source-c56d5a8dfeb0d9ff564c3488
     resource: repo://_old_code_to_refactor/from_multidriver_swg/_c_gen_ncei_hrly_and_daily_data.py
@@ -37,16 +37,28 @@ sources:
     resource: repo://_old_code_to_refactor/local/b_generate_visualizations_of_gaga_vs_mrms_events.py
   - id: openwiki-source-ceda3f46cce5973c24a14397
     resource: repo://_old_code_to_refactor/local/d_compare_gaga_vs_mrms_events_vs_stageIV.py
+  - id: openwiki-source-a8c6f663ae8078607af0ab5e
+    resource: repo://docs/projects.md
+  - id: openwiki-source-06b65fc9252bf5deb7a0dbed
+    resource: repo://docs/python/change-time-step.md
   - id: openwiki-source-4130c9bb72da7b02b40cae06
     resource: repo://docs/python/compare-products.md
   - id: openwiki-source-b9a05eb481a222ca50b605b8
     resource: repo://src/hydro_fetch/product/container.py
+  - id: openwiki-source-2e674159b17d0309113e2e99
+    resource: repo://src/hydro_fetch/product/emit.py
   - id: openwiki-source-edf675fb10e2eb597bbdb302
     resource: repo://src/hydro_fetch/product/identity.py
-generated: { by: "omp", at: "2027-01-01T05:25:58.978Z" }
+  - id: openwiki-source-fd6a1acc76c262d7d5443e83
+    resource: repo://src/hydro_fetch/product/result.py
+  - id: openwiki-source-78c323fde687dd6f0eac6c9b
+    resource: repo://src/hydro_fetch/query/results.py
+  - id: openwiki-source-735744188cb39d7a6e3515a2
+    resource: repo://src/hydro_fetch/resampling/reducers.py
+generated: { by: "omp", at: "2027-01-02T05:57:08.904Z" }
 ---
 
-# Quality control, aggregation, and comparison products
+# Quality control, aggregates, and comparison products
 
 ## Scientific QAQC is not software testing
 
@@ -60,7 +72,9 @@ Within those months, the script opens daily products, skips days whose first `bi
 
 `_da3b_qaqc_preprocessing.py` is an older consumer: it expects a single `_qaqc_of_resampled_data.nc` via h5netcdf, not those yearly Zarrs. It groups diagnostics by year, calendar month, or year-month and computes sum/min/max/mean and 0.1/0.5/0.9 quantiles. Its Stage IV template call supplies only one argument to `process_dans_stageiv`, whereas the current helper requires both source and target. These stages are not a seamless executable chain.
 
-## Rate to depth: aggregation semantics
+## Legacy rate-to-depth aggregation
+
+For new canonical products, use [resampling and alignment](product-resampling-and-alignment.md). The ordinary temporal sum integrates only measured support and records its share; it does not extrapolate a partly measured period like the historical scripts below.
 
 `_db_resampling_to_hourly_and_daily_timesteps.py` expects `<date>.nc`, opens only `rainrate`, and resets auxiliary coordinates. That conflicts with the currently configured consolidated Zarr outputs; an explicit format handoff is required.
 
@@ -86,5 +100,13 @@ The Stage IV counterpart shifts timestamps back one hour, masks negative and at-
 ## Compare installed products
 
 The [Python comparison guide](../../docs/python/compare-products.md) distinguishes payload, values, and provenance. `payload_digest` compares stored variables and coordinates, including types and attributes, but excludes record fields, file-level attributes, chunking, and compression. A mismatch does not identify the changed field. To quantify a difference with decoded values, check coordinates before subtracting xarray arrays: the subtraction in the guide only compares matching labels. `reconstruct_identity` compares stored sources and steps, not values. Neither check replaces scientific QAQC or the package's [legacy equivalence tests](../development/equivalence-testing.md).
+
+When axes actually differ, use the explicit time and grid choices described in [resampling and alignment](product-resampling-and-alignment.md) rather than treating xarray's matching labels as a regridding operation.
+
+## Result declarations, checks, and artifacts
+
+Query checks the facts of project entries or finished-product records, not the values. It validates the wanted option, settings, periods, minimum-share setting, and compatibility of input roles and comparisons. An alignment names the product whose axis leads, and the query checks the other products against that axis; it does not execute the alignment or evaluate the result's limits.
+
+To persist a result already calculated by caller code, pass `Result` and `FromProducts` to `emit`. This writes a result-marked container with a sidecar naming inputs by role, ordered methods and their versions, periods, omitted periods, and limits. The origin must explicitly state periods, omitted periods, and limits even when empty. Emitting this record does not itself compute the scientific measure or decide whether it passed.
 
 Resolve data provenance, units, observation coverage, path configuration, and format compatibility before interpreting any comparison as a scientific validation. For model-facing exports see [watershed and SWMM rainfall](../integrations/watershed-and-swmm-rainfall.md); for cluster execution see [legacy HPC execution](../operations/legacy-hpc-execution.md).
