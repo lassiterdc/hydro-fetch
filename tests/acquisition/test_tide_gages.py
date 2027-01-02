@@ -253,3 +253,24 @@ def test_no_data_for_recorded_data_is_a_withdrawal_and_a_failure_is_not(tmp_path
 def test_high_and_low_waters_are_refused_with_their_state():
     with pytest.raises(ConfigurationError, match="enabled_future"):
         adapter_for("tide_gage_high_low")
+
+
+def test_the_files_of_two_stations_state_different_areas(tmp_path):
+    """A derived product keeps one checksum for a dataset, days and area, so the area names the station."""
+    areas = []
+    for station in ("8638610", "8639348"):
+        service = Service(full)
+        adapter = type(adapter_for(SIX))(service, repetition=Repetition(attempts=2, pause=0.0))
+        _, found = look_up(
+            adapter,
+            D1,
+            D1,
+            root=tmp_path / station / "store",
+            run="r1",
+            folder=tmp_path / station / "r1",
+            now=NOW,
+            station=station,
+            datum="NAVD",
+        )
+        areas.append({item.area for item in found.files})
+    assert areas == [{"station 8638610"}, {"station 8639348"}]

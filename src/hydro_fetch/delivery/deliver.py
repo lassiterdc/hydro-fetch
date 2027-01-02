@@ -32,7 +32,7 @@ from hydro_fetch.product.emit import Artifact, EmitError, FromParents, ParentArt
 from hydro_fetch.product.identity import SOURCE_LIST, STEP_LIST, Identity, MethodStep
 from hydro_fetch.product.options import OptionRefused, load_registry
 from hydro_fetch.product.projection import ProjectionError, read_parent
-from hydro_fetch.product.record import ACTION_ID, ROOT_ID, SIDECAR_SUFFIX, RecordError, _add_parent, day_of
+from hydro_fetch.product.record import ACTION_ID, ROOT_ID, SIDECAR_SUFFIX, RecordError, day_of, input_id
 
 __all__ = ["DeliveryError", "deliver", "load", "misfits"]
 
@@ -162,7 +162,7 @@ def misfits(
     request = _read_request(form, settings)
     try:
         parent = read_parent(product)
-        wanted = _add_parent({}, {}, parent)
+        wanted = input_id(parent)
         if product_class is None and parent.root is not None:
             product_class = json.loads(parent.root.get("product_class", "null"))
     except (ContainerError, ProjectionError, RecordError, ValueError) as exc:

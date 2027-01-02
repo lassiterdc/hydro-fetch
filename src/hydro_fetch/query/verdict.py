@@ -35,7 +35,17 @@ from hydro_fetch.product.options import (
     load_registry,
 )
 from hydro_fetch.product.profile import RELATIONS, extent_contains, load_profile
-from hydro_fetch.product.record import PROFILE_URI, ROOT_ID, SIDECAR_SUFFIX, volatile_place
+from hydro_fetch.product.record import (
+    PROFILE_URI,
+    ROOT_ID,
+    SIDECAR_SUFFIX,
+    RecordError,
+    day_checksums,
+    day_of,
+    day_runs,
+    files_checksum,
+    volatile_place,
+)
 from hydro_fetch.product.relation import RelationDeclaration, declare_relation, stored_files
 from hydro_fetch.product.schema import NOT_APPLICABLE
 from hydro_fetch.query.extent import widen
@@ -72,8 +82,9 @@ _ADVICE = {
     "feature_authority": "change the request",
 }
 
-_FileKey = tuple[str, str, tuple[str, str], str]  # dataset, name, first and last day, area
+_FileKey = tuple[str, str, tuple[str, ...], str]  # dataset, name, runs of days, area
 _Held = Mapping[_FileKey, set[str | None]]  # the marks a store holds for each file
+_DayKey = tuple[str, tuple[str, ...], str]  # dataset, runs of days, area
 
 
 @dataclass(frozen=True)
@@ -205,6 +216,7 @@ class _Window:
     needed: Mapping[str, frozenset[date]]  # by dataset, margins and closing days apart
     files: Mapping[_FileKey, str | None]  # the needed files of the listings with their marks
     gone: Any  # tells whether a stored file the listings no longer name is needed
+    gone_day: Any  # tells the same of stored days for which the listings name no file
     lost: frozenset[tuple[str, str]]
 
 
@@ -246,6 +258,9 @@ class _Asked:
                     self.listed.setdefault((dataset, station), []).append(
                         (file.name, tuple(sorted(file.days)), file.area, file.mark)
                     )
+        self.listed_days: set[_DayKey] = {
+            (dataset, day_runs(days), area) for (dataset, _), files in self.listed.items() for _, days, area, _ in files
+        }
         self.regions: dict[str, Any] = {}
 
     def _reads(
@@ -313,14 +328,22 @@ class _Asked:
             dataset, station, _ = group
             for name, days, area, mark in self.listed.get((dataset, station), ()):
                 if needs(group, days, area):
-                    files[dataset, name, (days[0].isoformat(), days[-1].isoformat()), area] = mark
+                    files[dataset, name, day_runs(days), area] = mark
+
+        def needed_by_any(dataset: str, runs: Sequence[str], area: str) -> bool:
+            days = [
+                day
+                for first, last in zip(runs[::2], runs[1::2], strict=True)
+                for day in _run(date.fromisoformat(first), date.fromisoformat(last))
+            ]
+            return any(needs(group, days, area) for group in groups if group[0] == dataset)
 
         def gone(key: _FileKey) -> bool:
-            dataset, name, (first, last), area = key
-            if name in self.names.get(dataset, ()):
-                return False
-            days = _run(date.fromisoformat(first), date.fromisoformat(last))
-            return any(needs(group, days, area) for group in groups if group[0] == dataset)
+            dataset, name, runs, area = key
+            return name not in self.names.get(dataset, ()) and needed_by_any(dataset, runs, area)
+
+        def gone_day(key: _DayKey) -> bool:
+            return key not in self.listed_days and needed_by_any(*key)
 
         return _Window(
             asked=asked,
@@ -328,6 +351,7 @@ class _Asked:
             needed={dataset: frozenset(days) for dataset, days in needed.items()},
             files=files,
             gone=gone,
+            gone_day=gone_day,
             lost=frozenset(
                 (dataset, day.isoformat())
                 for dataset, days in needed.items()
@@ -361,6 +385,14 @@ def _files_hold(files: Mapping[_FileKey, str | None], held: _Held) -> bool:
     return all(mark is not None and held.get(key) == {mark} for key, mark in files.items())
 
 
+def _by_day(files: Mapping[_FileKey, str | None]) -> dict[_DayKey, list[tuple[str, str | None]]]:
+    """Return the name and mark of `files` by the dataset, days and area they share."""
+    found: dict[_DayKey, list[tuple[str, str | None]]] = {}
+    for (dataset, name, days, area), mark in files.items():
+        found.setdefault((dataset, days, area), []).append((name, mark))
+    return found
+
+
 # ---------------------------------------------------------------- the stored artifacts
 
 
@@ -369,7 +401,8 @@ class _Artifact:
     path: str
     fields: Mapping[str, Any]
     volatile: Mapping[str, Any]
-    held: _Held
+    held: _Held  # of a product that names its source files
+    checksums: Mapping[_DayKey, set[str]] | None  # of a product that states them by day
 
 
 def _record(path: Path) -> tuple[dict[str, Any], dict[str, Any]]:
@@ -393,14 +426,19 @@ def _record(path: Path) -> tuple[dict[str, Any], dict[str, Any]]:
 def _artifact(path: Path) -> _Artifact:
     fields, volatile = _record(path)
     held: dict[_FileKey, set[str | None]] = {}
+    checksums = None
     try:
-        for group in fields.get("source_files", ()):
-            days = (group["days"][0], group["days"][-1])
-            for file in group["files"]:
-                held.setdefault((group["dataset"], file["name"], days, group["area"]), set()).add(file["mark"])
-    except (TypeError, KeyError, IndexError) as exc:
+        groups = fields.get("source_files", ())
+        if any("checksums" in group for group in groups):
+            checksums = day_checksums(groups)
+        else:
+            for group in groups:
+                for file in group["files"]:
+                    key = (group["dataset"], file["name"], tuple(group["days"]), group["area"])
+                    held.setdefault(key, set()).add(file["mark"])
+    except (TypeError, KeyError, RecordError) as exc:
         raise ProcessingError(f"{path}: its record holds unreadable source files: {exc}") from exc
-    return _Artifact(str(path), fields, volatile, held)
+    return _Artifact(str(path), fields, volatile, held, checksums)
 
 
 def _products(root: str | Path) -> list[_Artifact]:
@@ -549,7 +587,13 @@ class _Comparison:
             found = set() if stored is None else {*(stored if isinstance(stored, list) else _values(stored, None))}
             return sorted(wanted), _set_holds(relation, found, wanted)
         if name == "source_files":
-            wanted_files = sorted((dataset, file, mark) for (dataset, file, _, _), mark in window.files.items())
+            if artifact.checksums is None:
+                wanted_files = sorted((dataset, file, mark) for (dataset, file, _, _), mark in window.files.items())
+            else:
+                wanted_files = sorted(
+                    (dataset, days, area, files_checksum(pairs))
+                    for (dataset, days, area), pairs in _by_day(window.files).items()
+                )
             return wanted_files, self._files(relation, artifact, window)
         if name == "datum":
             wanted = NOT_APPLICABLE if entry["datum"] is None else entry["datum"]
@@ -654,13 +698,22 @@ class _Comparison:
         return sorted(wanted), _set_holds(relation, held, wanted)
 
     def _files(self, relation: str, artifact: _Artifact, window: _Window) -> bool:
-        if not _files_hold(window.files, artifact.held):
-            return False
-        if any(window.gone(key) for key in artifact.held):
-            return False
         # Values that depend on the days processed allow no file beside the needed ones.
         exact = relation == _EXACT or self.days_dependent
-        return not exact or set(artifact.held) == set(window.files)
+        if artifact.checksums is None:
+            if not _files_hold(window.files, artifact.held):
+                return False
+            if any(window.gone(key) for key in artifact.held):
+                return False
+            return not exact or set(artifact.held) == set(window.files)
+        needed = _by_day(window.files)
+        for key, pairs in needed.items():
+            # All files that share dataset, days and area are needed together (a file without a mark is none).
+            if any(mark is None for _, mark in pairs) or artifact.checksums.get(key) != {files_checksum(pairs)}:
+                return False
+        if any(window.gone_day(key) for key in artifact.checksums):
+            return False
+        return not exact or set(artifact.checksums) == set(needed)
 
 
 # ---------------------------------------------------------------- the verdict
@@ -823,10 +876,10 @@ def _held_by_records(records: Iterable[Mapping[str, Any]]) -> dict[_FileKey, set
                     # Its bytes stayed with the run that retrieved them, not in the store.
                     newest[dataset, file["name"]] = None
                     continue
-                days = sorted(file["days"])
-                key = (dataset, file["name"], (days[0], days[-1]), file["area"])
+                days = day_runs(day_of(day) for day in file["days"])
+                key = (dataset, file["name"], days, file["area"])
                 newest[dataset, file["name"]] = (key, file["mark"])
-    except (TypeError, KeyError, IndexError, AttributeError) as exc:
+    except (TypeError, KeyError, IndexError, AttributeError, RecordError) as exc:
         raise ProcessingError(f"a retrieval record handed in cannot be read: {exc!r}") from exc
     return {item[0]: {item[1]} for item in newest.values() if item is not None}
 

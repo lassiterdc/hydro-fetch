@@ -19,7 +19,6 @@ FIELDS = {
         "code_identity",
         "config_identity",
         "value_versions",
-        "source_files",
         "lost_days",
         "product_class",
     )
@@ -60,7 +59,7 @@ def test_sidecar_and_in_band_copy_give_the_same_child_record(tmp_path, name, wri
     in_band = build_record("b.nc", fields=FIELDS, inputs=(read_parent(path),))
     assert in_band.in_band() == with_sidecar.in_band()
     assert in_band.fields["chain_complete"] == "true"
-    assert "https://example.org/unit" in in_band.in_band()
+    assert "https://example.org/unit" not in in_band.in_band()
 
 
 def test_three_hops_reach_the_retrieval_and_keep_each_digest(tmp_path):
@@ -77,9 +76,12 @@ def test_three_hops_reach_the_retrieval_and_keep_each_digest(tmp_path):
         if "url" in entity:
             break
         digests.append(entity["sha256"])
-        node = graph[entity["@id"].replace("#input-", "#action-")]
+        if "isBasedOn" not in entity:
+            break
+        node = {"object": entity["isBasedOn"]}
+    # The chain ends at the product retrieved from the source, named with its digests.
     assert digests == [second.digest, first.digest]
-    assert entity["url"] == RETRIEVAL.uri
+    assert entity["recordSha256"] == first.reduced().record_sha256
 
 
 def test_a_parent_without_a_record_is_named_and_breaks_the_chain(tmp_path):
@@ -99,7 +101,7 @@ def test_an_incomplete_parent_leaves_the_child_incomplete(tmp_path):
     assert child.fields["chain_complete"] == "false"
 
 
-@pytest.mark.parametrize(("version", "readable"), [("3.7", True), ("2.0", False), ("4.0", False), ("", False)])
+@pytest.mark.parametrize(("version", "readable"), [("4.7", True), ("3.1", False), ("5.0", False), ("", False)])
 def test_only_a_record_of_the_same_major_version_is_read(tmp_path, version, readable):
     path = tmp_path / "a.nc"
     _emit(path, (RETRIEVAL,))
@@ -114,7 +116,7 @@ def test_only_a_record_of_the_same_major_version_is_read(tmp_path, version, read
     else:
         with pytest.raises(ProjectionError) as refused:
             read_parent(path)
-        assert version in str(refused.value) and "3.2" in str(refused.value)
+        assert version in str(refused.value) and "4.0" in str(refused.value)
 
 
 def test_a_corrupt_sidecar_is_refused_rather_than_skipped(tmp_path):
